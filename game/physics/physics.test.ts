@@ -17,6 +17,7 @@ import {
   poseOf,
   setAnchor,
   stepWorld,
+  swingAlong,
   wiggle,
   worldAsleep,
   type Bounds,
@@ -284,6 +285,48 @@ describe("frog hop: one ballistic arc per tick, landing on each", () => {
     expect(squash).toBeGreaterThan(0.05);
     const b = world.bodies.get("frog")!;
     expect([b.x, b.y]).toEqual([208, 90]);
+  });
+});
+
+describe("Beaker's swing: knot to knot below the vine, landing level on each", () => { // the vine swing
+  it("dips below the vine between knots, leans into the swing, and rests exactly on the last knot", () => { // the main path
+    const world = createWorld({ bounds: BOARD }); // a moving world
+    const knots = [80, 130, 180].map((x) => ({ x, y: 90 })); // three knots along a vine at y = 90
+    addBody(world, "beaker", { x: 30, y: 90 }, HALF); // Beaker on the first knot
+    swingAlong(world, "beaker", knots); // swing to the third knot
+    const reached: Array<{ x: number; y: number }> = []; // where each swing ended
+    let dip = 0; // the deepest point below the vine
+    let lean = 0; // the biggest tilt
+    for (let i = 0; i < STEP_HZ * 5 && !worldAsleep(world); i++) { // run until he settles
+      const before = world.bodies.get("beaker")!.motion; // the swing in progress
+      stepWorld(world); // one step
+      const b = world.bodies.get("beaker")!; // Beaker now
+      dip = Math.max(dip, b.y - 90); // below the vine is +y
+      lean = Math.max(lean, Math.abs(b.angle)); // how far he tilts
+      if (before.kind === "swing" && b.motion !== before) reached.push({ x: b.x, y: b.y }); // a knot reached
+    }
+    expect(reached).toEqual(knots); // every knot in turn, exactly
+    expect(dip).toBeGreaterThan(10); // a real pendulum dip, not a slide along the line
+    expect(lean).toBeGreaterThan(0.2); // he visibly leans into each swing
+    const b = world.bodies.get("beaker")!; // at rest
+    expect([b.x, b.y, b.angle]).toEqual([180, 90, 0]); // on the last knot, level
+  });
+
+  it("a short nudge onto a knot barely dips", () => { // a drag released next to a knot
+    const world = createWorld({ bounds: BOARD }); // a moving world
+    addBody(world, "beaker", { x: 76, y: 90 }, HALF); // just short of the knot
+    swingAlong(world, "beaker", [{ x: 80, y: 90 }]); // settle onto it
+    const path = runUntilAsleep(world, "beaker"); // every step
+    expect(Math.max(...path.map((p) => p.y - 90))).toBeLessThanOrEqual(1.5); // 4 px away dips at most 1.4 px
+    expect(path.at(-1)).toEqual({ x: 80, y: 90 }); // on the knot
+  });
+
+  it("under reduced motion he is on the last knot at once", () => { // no animation
+    const world = createWorld({ bounds: BOARD, instant: true }); // the still world
+    addBody(world, "beaker", { x: 30, y: 90 }, HALF); // on the first knot
+    swingAlong(world, "beaker", [{ x: 80, y: 90 }, { x: 130, y: 90 }]); // two knots on
+    const b = world.bodies.get("beaker")!; // straight away
+    expect([b.x, b.y, b.angle]).toEqual([130, 90, 0]); // already there, level
   });
 });
 

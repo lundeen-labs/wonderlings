@@ -413,6 +413,8 @@ export default function Stage({
     lever,
     origin: { x: bounds.x, y: bounds.y },
     root: outerRef,
+    // Beaker swings knot to knot on the vine (the story's "Swing me to 4!"); every other piece on a line hops.
+    axisTravel: theme === "vines" && tier === "concrete" ? "swing" : "hop",
     onLand: (x, y) => {
       burst(emitter.current, x, y, LAND_PUFF);
       runParticles();

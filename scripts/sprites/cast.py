@@ -179,6 +179,18 @@ STILL = ("exactly the same pose, head angle, face, the same happy open smile, op
 
 
 def sequences(a: str) -> dict[str, list[str]]:
+    """Every frame sequence for animal `a`: the shared states, plus Beaker's vine swing. Returns sequence -> phrases."""
+    seqs = _sequences(a)  # the states every animal has
+    if a == "beaker":  # Beaker swings knot to knot on Banana Grove's vine (game/physics/world.ts swingAlong)
+        seqs["hang"] = [  # hanging under the vine, so the swing pivots at his hands (game/art.tsx HangingBeaker)
+            "hanging from a vine with both arms stretched straight up above the head, both hands gripping together at the "
+            "very top of the picture, the body hanging below the hands, legs dangling loosely, looking at the viewer with "
+            "a big happy smile",  # the hold, used at rest and through the swing
+        ]
+    return seqs  # every sequence for this animal
+
+
+def _sequences(a: str) -> dict[str, list[str]]:
     g = GESTURE[a]
     is_fish = a in ("clementine", "sal", "bella")
     welcome_end = (

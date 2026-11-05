@@ -64,6 +64,24 @@ export type Motion =
       elapsed: number;
       delay: number;
       started: boolean;
+    }
+  | {
+      /**
+       * A swing from one vine knot to the next (Beaker on the vine): the body travels along the vine with an
+       * eased start and stop, dips `sag` px below it at the middle of the swing (a pendulum's low point), and
+       * trails behind as it sets off then swings ahead as it arrives (`lean` radians), level again at each knot.
+       */
+      kind: "swing";
+      tx: number;
+      ty: number;
+      /** Where the swing starts: set from the body when it begins. */
+      fx: number;
+      fy: number;
+      steps: number;
+      elapsed: number;
+      sag: number;
+      lean: number;
+      started: boolean;
     };
 
 export interface Body {
@@ -221,6 +239,7 @@ function motionEnd(m: Motion, b: Body): Vec {
       return { x: m.ax, y: m.ay };
     case "flight":
     case "spring":
+    case "swing": // a swing ends on its knot
       return { x: m.tx, y: m.ty };
     default: {
       const never: never = m;
@@ -441,6 +460,34 @@ export function hopAlong(world: World, id: string, path: Vec[], opts: { carrier?
   command(world, b, hops[0], hops.slice(1));
 }
 
+/** Steps per knot of a swing (0.45 s): long enough to see Beaker swing, short enough for a ten-knot climb. */
+const SWING_STEPS = 54;
+/** How far below the vine Beaker dips in the middle of a full knot-to-knot swing (scene px). */
+const SWING_SAG = 26;
+/** How far Beaker trails behind and swings ahead during a swing (radians, about 20 degrees). */
+const SWING_LEAN = 0.35;
+
+/**
+ * Swing a body along `path`, knot by knot (Beaker on the vine), instead of hopping. Each swing's dip grows with its
+ * length (a short nudge onto a knot barely dips). Inputs: the world, the body's id, the knots in order. Changes the
+ * body's motion and queue; under reduced motion it jumps straight to the last knot (`command` finishes it).
+ */
+export function swingAlong(world: World, id: string, path: Vec[], opts: { carrier?: string | null } = {}): void {
+  const b = world.bodies.get(id); // the body to move
+  if (b === undefined || path.length === 0) return; // nothing to swing
+  leaveCarrier(world, b); // step off any pan
+  b.held = false; // let go of the hand
+  b.carrier = opts.carrier ?? null; // ride a pan if the last knot is on one
+  let from = { x: b.x, y: b.y }; // where each swing leaves from
+  const swings: Motion[] = path.map((to) => { // one swing per knot
+    const span = Math.hypot(to.x - from.x, to.y - from.y); // how far this swing goes
+    const sag = Math.min(SWING_SAG, span * 0.35); // a short swing dips less
+    from = to; // the next swing leaves from here
+    return { kind: "swing", tx: to.x, ty: to.y, fx: 0, fy: 0, steps: SWING_STEPS, elapsed: 0, sag, lean: SWING_LEAN, started: false }; // the swing
+  });
+  command(world, b, swings[0], swings.slice(1)); // start the first, queue the rest
+}
+
 /** Jump in place `height` px, `times` times, after `delay` steps (a celebration). */
 export function jump(world: World, id: string, height: number, times = 1, delay = 0): void {
   const b = world.bodies.get(id);
@@ -575,6 +622,33 @@ function stepMotion(world: World, b: Body): void {
       }
       return;
     }
+    case "swing": {
+      if (!m.started) { // the first step: remember where the swing leaves from
+        m.started = true; // started
+        m.fx = b.x; // the knot it leaves
+        m.fy = b.y; // on the vine
+      }
+      m.elapsed++; // one more step of the swing
+      const t = Math.min(1, m.elapsed / m.steps); // how far through the swing, 0 to 1
+      const e = t * t * (3 - 2 * t); // eased: sets off gently, speeds up, slows onto the knot
+      const px = b.x; // where it was a step ago
+      const py = b.y; // (to give it a velocity for the landing)
+      b.x = m.fx + (m.tx - m.fx) * e; // along the vine
+      b.y = m.fy + (m.ty - m.fy) * e + m.sag * Math.sin(Math.PI * e); // dipping below it mid-swing
+      b.vx = (b.x - px) / DT; // horizontal speed
+      b.vy = (b.y - py) / DT; // vertical speed
+      const dir = Math.sign(m.tx - m.fx) || 1; // swinging right (+1) or left (-1)
+      b.angle = -dir * m.lean * Math.sin(2 * Math.PI * e); // trails behind setting off, swings ahead arriving, level at the knots
+      b.spin = 0; // the swing sets the angle itself; the angle spring takes over only when it ends
+      if (m.elapsed >= m.steps) { // arrived on the knot
+        b.x = m.tx; // exactly on it
+        b.y = m.ty; // on the vine
+        b.vx = 0; // stopped
+        b.vy = 0;
+        nextMotion(world, b); // the next knot's swing, or rest
+      }
+      return;
+    }
     case "spring": {
       if (m.delay > 0) {
         m.delay--;
@@ -611,8 +685,10 @@ function stepFeel(b: Body): void {
   const following = b.motion.kind === "follow";
   // angle: wiggle spring, leaning into a drag
   const lean = following ? Math.max(-LEAN_MAX, Math.min(LEAN_MAX, b.vx * LEAN_PER_SPEED)) : 0;
-  b.spin += (-ANGLE_K * (b.angle - lean) - ANGLE_C * b.spin) * DT;
-  b.angle += b.spin * DT;
+  if (b.motion.kind !== "swing") { // a swing sets the angle itself (see stepMotion)
+    b.spin += (-ANGLE_K * (b.angle - lean) - ANGLE_C * b.spin) * DT; // the wiggle spring, pulling toward the lean
+    b.angle += b.spin * DT; // turn by the spin
+  }
   // squash spring
   b.squashSpeed += (-SQUASH_K * b.squash - SQUASH_C * b.squashSpeed) * DT;
   b.squash = Math.max(-SQUASH_LIMIT, Math.min(SQUASH_LIMIT, b.squash + b.squashSpeed * DT));
