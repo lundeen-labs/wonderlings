@@ -3,7 +3,7 @@ extends RefCounted
 ## Vector art for every piece skin — drawn in code, no image assets. Each skin is a
 ## distinct SHAPE as well as a colour (Okabe-Ito, deuteranopia-safe): berries are
 ## round with a leaf, blocks are cubes, towers are ten stacked cubes (the ten is
-## visible, not implied), the frog has eyes, stones are flat ovals.
+## visible, not implied), the number-line marker is a ringed disc, stones are flat ovals.
 
 const INK := Color("#1f2937")
 const BLUE := Color("#0072B2")
@@ -65,14 +65,11 @@ static func draw_piece(ci: CanvasItem, skin: String, size: Vector2, locked := fa
 			var seg := (size.y - 4) / 10.0
 			for i in 10:
 				rounded_box(ci, Rect2(Vector2(2, 2 + i * seg), Vector2(size.x - 4, seg)), PURPLE, INK, 3, 2)
-		"frog":
-			draw_ellipse(ci, c + Vector2(0, 4), r, r * 0.8, GREEN)
-			for sx in [-1.0, 1.0]:
-				var e := c + Vector2(sx * r * 0.45, -r * 0.45)
-				ci.draw_circle(e, r * 0.32, Color.WHITE)
-				ci.draw_arc(e, r * 0.32, 0, TAU, 24, INK, 1.5, true)
-				ci.draw_circle(e + Vector2(0, 1), r * 0.13, INK)
-			ci.draw_arc(c + Vector2(0, r * 0.1), r * 0.4, 0.3, PI - 0.3, 16, INK, 2.0, true)
+		"marker":
+			ci.draw_circle(c, r, ORANGE)
+			ci.draw_arc(c, r, 0, TAU, 32, INK, 2.0, true)
+			ci.draw_circle(c, r * 0.4, Color.WHITE)
+			ci.draw_arc(c, r * 0.4, 0, TAU, 24, INK, 1.5, true)
 		"stone":
 			draw_ellipse(ci, c + Vector2(0, 1), r, r * 0.8, STONE)
 			draw_ellipse(ci, c + Vector2(-r * 0.3, -r * 0.25), r * 0.3, r * 0.14, Color(1, 1, 1, 0.45), Color(1, 1, 1, 0), 0.0)

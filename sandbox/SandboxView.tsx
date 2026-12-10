@@ -8,7 +8,7 @@
 
 import { type CSSProperties, useId, useRef, useState } from "react";
 import { BoardFitContext } from "../game/boardFit"; // the board scales into the room left on screen
-import { HostSpeech, jungleButton } from "../game/environment/ui";
+import { BlocksIcon, HostSpeech, jungleButton } from "../game/environment/ui";
 import { PagedGrid } from "../game/PagedGrid"; // pages with arrows instead of scrolling
 import SandboxBoard from "./SandboxBoard";
 import { SANDBOX_BOARDS, type SandboxKind } from "./boards";
@@ -32,7 +32,7 @@ export default function SandboxView({ reducedMotion, calmMode, onExit }: Sandbox
 
   if (kind === null) {
     return (
-      // One screen, no scrolling: a slim header, Palette's short hello, then the toys on pages turned with arrows.
+      // One screen, no scrolling: a slim header, a short hello beside toy blocks (no animal: free play is no animal's place), then the toys on pages turned with arrows.
       <section data-testid="sandbox-picker" aria-labelledby={`${uid}-picker`} className="mx-auto flex h-full min-h-0 w-full max-w-4xl flex-col gap-2">
         <div className="flex items-center gap-3">
           <button type="button" data-testid="sandbox-exit" data-wiggle="" onClick={onExit} className={secondaryButton}>
@@ -44,7 +44,7 @@ export default function SandboxView({ reducedMotion, calmMode, onExit }: Sandbox
           </h1>
         </div>
         <div className="short:hidden">
-          <HostSpeech animal="palette" state="welcome" size={72} reducedMotion={reducedMotion} calm={calmMode} testid="sandbox-host">
+          <HostSpeech icon={<BlocksIcon size={52} />} state="welcome" size={72} reducedMotion={reducedMotion} calm={calmMode} testid="sandbox-host">
             <p className="m-0 text-lg font-bold">Pick something and build anything you like!</p>
           </HostSpeech>
         </div>

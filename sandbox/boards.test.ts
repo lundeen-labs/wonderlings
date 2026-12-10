@@ -111,16 +111,16 @@ describe("sandbox boards", () => {
     expect(sandboxCaption("base_ten", s)).toBe("10 tens and 10 ones is 110");
   });
 
-  it("frog's log: 0 to 20; the caption names the pad the frog is on", () => {
+  it("number log: 0 to 20; the caption names the pad the marker is on", () => {
     const s = buildSandboxScene("number_line");
     expect(s.snaps).toHaveLength(21);
-    expect(sandboxCaption("number_line", s)).toBe("The frog is on 0");
+    expect(sandboxCaption("number_line", s)).toBe("The marker is on 0");
     moveEntityToSnap(s, "marker", "tick-12");
-    expect(sandboxCaption("number_line", s)).toBe("The frog is on 12");
+    expect(sandboxCaption("number_line", s)).toBe("The marker is on 12");
     beginDrag(s, "marker");
     dragTo(s, "marker", s.snaps.find((t) => t.id === "tick-20")!.pos);
     endDrag(s, "marker");
-    expect(sandboxCaption("number_line", s)).toBe("The frog is on 20");
+    expect(sandboxCaption("number_line", s)).toBe("The marker is on 20");
   });
 
   it("seesaw: two empty pans, ten stones under each; left 8, right 8: balanced", () => {

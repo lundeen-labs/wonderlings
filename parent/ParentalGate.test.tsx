@@ -26,6 +26,12 @@ describe("ParentalGate", () => {
     expect(screen.queryByTestId("gate-error")).toBeNull();
   });
 
+  it("asks beside a gear, with no animal: the grown-ups' gate is no animal's place", () => {
+    render(<ParentalGate onPass={vi.fn()} onCancel={vi.fn()} />);
+    expect(screen.getByTestId("gate-host")).not.toHaveAttribute("data-animal");
+    expect(screen.getByTestId("parental-gate").querySelector('[data-animal], [data-icon="gear"]')?.getAttribute("data-icon")).toBe("gear");
+  });
+
   it("does NOT call onPass on a wrong answer and shows a retry message", async () => {
     const user = userEvent.setup();
     const onPass = vi.fn();

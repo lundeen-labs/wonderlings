@@ -233,7 +233,7 @@ static func hint(a: Dictionary, answer, misses: int) -> String:
 		"make_ten":
 			return "Count the empty spaces. Each one needs a berry!"
 		"number_line_jump":
-			return "Count each hop from %d, one lily pad at a time." % a.start
+			return "Count each swing from %d, one vine at a time." % a.start
 		"base_ten_compose":
 			return "How many tens are in %d? How many ones are left?" % a.value
 		"balance_equation":

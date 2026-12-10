@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 /** Wrong answers in a row before the gate rests, and how long it rests. */
 export const GATE_TRIES = 3;
 export const GATE_REST_MS = 30_000;
-import { HostSpeech, jungleButton } from "../game/environment/ui";
+import { GearIcon, HostSpeech, jungleButton } from "../game/environment/ui";
 import { checkGate, makeGateChallenge } from "./gate";
 
 export interface ParentalGateProps {
@@ -16,7 +16,7 @@ export interface ParentalGateProps {
 }
 
 /**
- * Parental gate (spec §203). Sage the Jaguar, who hosts the grown-ups' area, asks for a grown-up
+ * Parental gate (spec §203). A gear beside a speech bubble (no animal: Sage lives in Jaguar Rocks only) asks for a grown-up
  * and shows a single-digit multiplication problem; a correct answer calls `onPass`, a wrong one
  * surfaces a gentle retry message (aria-live) and asks a new question, so a child cannot reach the
  * answer by trying numbers in turn; after three wrong answers in a row the gate rests for 30 s.
@@ -52,7 +52,7 @@ export default function ParentalGate({ onPass, onCancel, reducedMotion, calmMode
 
   return (
     <div data-testid="parental-gate" className="mx-auto flex h-full min-h-0 max-w-xl flex-col justify-center gap-3 text-jg-ink short:gap-1">
-      <HostSpeech animal="sage" state="idle" size={80} reducedMotion={reducedMotion} calm={calmMode} testid="gate-host">
+      <HostSpeech icon={<GearIcon size={56} />} state="idle" size={80} reducedMotion={reducedMotion} calm={calmMode} testid="gate-host">
         <p className="m-0 text-2xl font-black">Ask a grown-up</p>
         <p className="m-0 text-sm font-bold sm:text-base short:sr-only">This part is for grown-ups. Please solve this to continue.</p>
       </HostSpeech>

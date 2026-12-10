@@ -12,8 +12,8 @@
  * Around every activity: the place's own animal gives the hint ladder and corrections, in its own
  * voice (there is no companion animal, 2026-12-10). The same guide, in its corner, breathes with the child
  * on a third miss and gives the biggest cheer when a skill is mastered: Zen the Sloth lives only in Hammock
- * Hollow and Journey the Butterfly only in Butterfly Meadow, never in every activity. Echo the Parrot reads
- * the prompt again.
+ * Hollow and Journey the Butterfly only in Butterfly Meadow, never in every activity. Echo the Parrot lives only in Parrot Perch;
+ * the place's own guide says the prompt again when tapped.
  *
  * The region an activity belongs to comes from its skill (the same skill-to-region table the
  * world map and the session use), so the guide is always the one whose region the child entered.

@@ -42,7 +42,7 @@ Today Wonderlings teaches only K-2 math. The child has no name in the game. Rewa
 | Subject place (Jungle) | Guide | Why this guide |
 |---|---|---|
 | Math stations (4, existing) | Beaker, Rhythm, Atlas, Pixel | Unchanged |
-| **Reading: "Word Waterfall"** (Wave B) | **Echo the Parrot** | Echo repeats sounds and words, which is the read-along model. Echo already has narration lines. |
+| **Reading: "Word Waterfall"** (Wave B) | ~~Echo the Parrot~~ the waterfall's own natives | Echo repeats sounds and words, which is the read-along model. (Superseded 2026-12-10: Echo's one place is Parrot Perch in the Jungle.) |
 | **Science: "Discovery Grove"** (Wave C) | ~~Journey the Butterfly~~ the grove's own natives | Living things and growth. (Superseded 2026-12-10: Journey's one place is Butterfly Meadow in the Jungle.) |
 | Host on every screen | Newton the Elephant | Unchanged |
 
@@ -323,7 +323,7 @@ NGSS assessment boundaries are built into the graders. For example, warmer and c
 - `core/types.ts`: 6 variants.
 - `content/` schema: variants plus the decodability invariant.
 - `mastery/dag.ts`: about 9 reading nodes (PA.rhyme, PA.syllable, PA.initial, PA.final, PA.medial, PA.segment, PRINT.letters, PHON.letter_sound, PHON.cvc_build).
-- `story/skills.ts`, `story/lands.ts`: Word Waterfall, guided by Echo.
+- `story/skills.ts`, `story/lands.ts`: Word Waterfall, guided by its own natives (Echo guides Parrot Perch only, 2026-12-10).
 - `worldmap/WorldMapView.tsx`: a `STATION_LOOK` entry.
 - `player/diagnose.ts` and corrections: reading tags.
 - `player/hints.ts`: reading strategies.
@@ -460,7 +460,7 @@ Split into four slices. Each ships on its own.
 | 6 | High-frequency word list | Dolch, believed public domain (licence unconfirmed; check before Wave D1) |
 | 7 | Phonics teaching order | Start with sounds you can stretch (s, m, f, a), then stop sounds. Cite the chosen order in `docs/curriculum/`. |
 | 8 | Microphone and voice reading | None in Waves A to C; on-device only and off by default in D4 |
-| 9 | Subject guides | Echo the Parrot for reading; ~~Journey the Butterfly for science~~ (superseded 2026-12-10: no subject-wide guides; Journey guides Butterfly Meadow only) |
+| 9 | Subject guides | ~~Echo the Parrot for reading~~; ~~Journey the Butterfly for science~~ (superseded 2026-12-10: no subject-wide guides; Journey guides Butterfly Meadow only) |
 | 10 | Natural-disaster items (volcano, earthquake) | Include as gentle cartoons, with a grown-up setting to hide them |
 | 11 | Science kinds that need sound | Ship with captions and visible shaking; sound plays when audio is on |
 | 12 | Which reward kinds get new art first | Stickers and backgrounds. Characters reuse the 8 Wonderlings; themes are colour tokens. |

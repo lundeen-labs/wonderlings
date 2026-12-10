@@ -21,7 +21,7 @@ export const STINGS: Readonly<Record<string, Sting>> = {
   pixel: { land: "jungle", word: "Blink, blink!", timbre: "marimba", sweep: false, gainDb: -19.66, notes: [{ midi: 81, at: 0, dur: 0.12 }, { midi: 86, at: 0.12, dur: 0.12 }] },
   palette: { land: "jungle", word: "Kraa!", timbre: "flute", sweep: false, gainDb: -22.38, notes: [{ midi: 81, at: 0, dur: 0.22, glideTo: 84 }] },
   zen: { land: "jungle", word: "Mmm, slowly.", timbre: "marimba", sweep: false, gainDb: -20.92, notes: [{ midi: 81, at: 0, dur: 0.22 }, { midi: 84, at: 0.22, dur: 0.12 }, { midi: 77, at: 0.34, dur: 0.12 }] },
-  echo: { land: "jungle", word: "Awk, awk!", timbre: "flute", sweep: false, gainDb: -23.58, notes: [{ midi: 81, at: 0, dur: 0.12 }, { midi: 86, at: 0.12, dur: 0.12 }] },
+  echo: { land: "jungle", word: "Squawk! Squawk!", timbre: "marimba", sweep: false, gainDb: -19.66, notes: [{ midi: 81, at: 0, dur: 0.12 }, { midi: 86, at: 0.12, dur: 0.12 }] },
   sage: { land: "jungle", word: "Mrrr.", timbre: "marimba", sweep: false, gainDb: -16.27, notes: [{ midi: 77, at: 0, dur: 0.22 }] },
   journey: { land: "jungle", word: "Flutter, flutter!", timbre: "marimba", sweep: false, gainDb: -22.27, notes: [{ midi: 81, at: 0, dur: 0.12 }, { midi: 84, at: 0.12, dur: 0.12 }, { midi: 81, at: 0.24, dur: 0.12 }, { midi: 89, at: 0.36, dur: 0.12 }] },
   shelly: { land: "reef", word: "Click, clack!", timbre: "wood", sweep: false, gainDb: -13.7, notes: [{ midi: 78, at: 0, dur: 0.12 }, { midi: 86, at: 0.12, dur: 0.12 }] },

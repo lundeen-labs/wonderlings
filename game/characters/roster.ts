@@ -1,8 +1,9 @@
 /**
  * The ten drawn BrainBuddies animals, copied from Tyler's BrainBuddies spec: the subject and personality
  * columns of the animal tables, the voice profile, the character description, and the "Core
- * Animation Theme" as each animal's signature movement. Each guides its own place; Newton's place is
- * Clean-Up Creek in Rainy Wetlands (no animal is a companion, 2026-12-10).
+ * Animation Theme" as each animal's signature movement. Each guides exactly one place and its role names
+ * it; Newton's place is Clean-Up Creek in Rainy Wetlands, Echo's is Parrot Perch (no animal is a companion,
+ * 2026-12-10).
  */
 
 import type { CastId, JungleId, NativeId } from "./types"; // the drawn jungle animals, every animal, and the natives
@@ -26,7 +27,7 @@ export const ANIMALS: Record<JungleId, AnimalInfo> = {
     name: "Newton",
     species: "Elephant",
     fullName: "Newton the Elephant",
-    role: "Science: caring earth keeper who tidies Clean-Up Creek in Rainy Wetlands",
+    role: "Science: caring earth keeper who guides Clean-Up Creek in Rainy Wetlands (taking care of the Earth), and nowhere else",
     personality: "Patient, caring helper",
     voice: "Deep, calm, methodical tone",
     signature: "Slow, thoughtful movements, trunk gestures",
@@ -36,7 +37,7 @@ export const ANIMALS: Record<JungleId, AnimalInfo> = {
     name: "Beaker",
     species: "Monkey",
     fullName: "Beaker the Monkey",
-    role: "Science: energetic scientist with goggles and lab coat",
+    role: "Math: energetic explorer with goggles who guides Banana Grove (counting), and nowhere else",
     personality: "Energetic explorer",
     voice: "High-pitched, excited, rapid speech",
     signature: "Bouncing, swinging, discovery gestures",
@@ -46,7 +47,7 @@ export const ANIMALS: Record<JungleId, AnimalInfo> = {
     name: "Rhythm",
     species: "Frog",
     fullName: "Rhythm the Frog",
-    role: "Music and cross-curricular: cheerful pond musician creating jungle beats",
+    role: "Math: cheerful pond musician who guides Lily Pond (adding to 20), and nowhere else",
     personality: "Rhythmic guide",
     voice: "Cheerful, rhythmic, musical quality",
     signature: "Hopping, dancing, musical movements",
@@ -56,7 +57,7 @@ export const ANIMALS: Record<JungleId, AnimalInfo> = {
     name: "Atlas",
     species: "Gorilla",
     fullName: "Atlas the Gorilla",
-    role: "Physical learning: gentle giant demonstrating strength activities",
+    role: "Math: gentle giant who stacks bamboo tens at Tower Cliffs (tens and ones), and nowhere else",
     personality: "Gentle giant",
     voice: "Deep, supportive, protective tone",
     signature: "Powerful but careful movements",
@@ -66,7 +67,7 @@ export const ANIMALS: Record<JungleId, AnimalInfo> = {
     name: "Pixel",
     species: "Chameleon",
     fullName: "Pixel the Chameleon",
-    role: "Problem solving: adaptive puzzle master changing colors with environment",
+    role: "Math: adaptive puzzle master who guides Seesaw River (equal sides), and nowhere else",
     personality: "Adaptive helper",
     voice: "Clever, adaptable, helpful tone",
     signature: "Color-changing, shape-shifting",
@@ -76,7 +77,7 @@ export const ANIMALS: Record<JungleId, AnimalInfo> = {
     name: "Palette",
     species: "Toucan",
     fullName: "Palette the Toucan",
-    role: "Art: colorful artist with paint-splattered beak",
+    role: "Math: colorful artist with a paint-splattered beak who guides Toucan Treetops (patterns and sorting), and nowhere else",
     personality: "Artistic inspiration",
     voice: "Musical, varied pitch, artistic flair",
     signature: "Fluid, graceful motions, paint flourishes",
@@ -86,7 +87,7 @@ export const ANIMALS: Record<JungleId, AnimalInfo> = {
     name: "Zen",
     species: "Sloth",
     fullName: "Zen the Sloth",
-    role: "Mindfulness and focus: calm, slow guide of Hammock Hollow (adding and taking away), and nowhere else",
+    role: "Math: calm, slow guide of Hammock Hollow (adding and taking away), and nowhere else",
     personality: "Calm presence",
     voice: "Soft, soothing, zen-like tone",
     signature: "Slow, meditative movements",
@@ -96,7 +97,7 @@ export const ANIMALS: Record<JungleId, AnimalInfo> = {
     name: "Echo",
     species: "Parrot",
     fullName: "Echo the Parrot",
-    role: "Language: social communicator flying between tree levels",
+    role: "Math: chatty parrot who says each position word twice at Parrot Perch (above and below), and nowhere else",
     personality: "Social communicator",
     voice: "Talkative, social, encouraging",
     signature: "Wing gestures, mimicking actions",
@@ -106,7 +107,7 @@ export const ANIMALS: Record<JungleId, AnimalInfo> = {
     name: "Sage",
     species: "Jaguar",
     fullName: "Sage the Jaguar",
-    role: "Reading: mysterious storyteller with reading glasses",
+    role: "Math: mysterious jaguar with reading glasses who guides Jaguar Rocks (quick looks), and nowhere else",
     personality: "Mysterious storyteller",
     voice: "Whispered, dramatic storytelling tone",
     signature: "Prowling, dramatic poses, book interactions",
@@ -116,7 +117,7 @@ export const ANIMALS: Record<JungleId, AnimalInfo> = {
     name: "Journey",
     species: "Butterfly",
     fullName: "Journey the Butterfly",
-    role: "Growth and transformation: gentle guide of Butterfly Meadow (heavier and lighter), and nowhere else",
+    role: "Math: gentle guide of Butterfly Meadow (heavier and lighter), and nowhere else",
     personality: "Inspirational guide",
     voice: "Light, inspiring, transformative tone",
     signature: "Floating, transformative motions",
@@ -193,10 +194,10 @@ export const NATIVES: Record<NativeId, NativeInfo> = {
   inchy: native("inchy", "orchard", "Inchy", "Inchworm", "Word chains on the Word Ladder", "Careful stepper", "Slow, careful, thoughtful", "Bunching up, then stretching out"),
   hazel: native("hazel", "orchard", "Hazel", "Hedgehog", "Long and short vowels at the Vowel Switch", "Shy sweetheart", "Shy, sweet, soft", "Curling into a ball and uncurling"),
   dabble: native("dabble", "orchard", "Dabble", "Duck", "Letter pairs at the Digraph Docks", "Silly splasher", "Silly, cheerful, quacky", "Tipping tail-up to dabble"),
-  penny: native("penny", "town", "Penny", "Pigeon", "Sight words on the Word Stones", "Friendly neighbour", "Friendly, cooing, homey", "Bobbing her head as she walks"), // Storybook Town
+  penny: native("penny", "town", "Penny", "Pigeon", "Sight words on the Sight Word Stones", "Friendly neighbour", "Friendly, cooing, homey", "Bobbing her head as she walks"), // Storybook Town
   roxie: native("roxie", "town", "Roxie", "Raccoon", "Reading words at the Picture Match Market", "Clever finder", "Sly, clever, playful", "Feeling things with her front paws"),
   millie: native("millie", "town", "Millie", "Dormouse", "Big words at the Syllable Mill", "Tiny hard worker", "Tiny, squeaky, quick", "Twitching her whiskers"),
-  ollie: native("ollie", "town", "Ollie", "Opossum", "Acting it out on the town stage", "Dramatic actor", "Dramatic, theatrical, warm", "Taking a big bow, then playing asleep"),
+  ollie: native("ollie", "town", "Ollie", "Opossum", "Acting it out on the Act-It-Out Stage", "Dramatic actor", "Dramatic, theatrical, warm", "Taking a big bow, then playing asleep"),
   mimi: native("mimi", "town", "Mimi", "Mockingbird", "Reading again in the Echo Library", "Showy copycat", "Showy, sing-song, bright", "Puffing up and singing many songs"),
   dottie: native("dottie", "grove", "Dottie", "Ladybug", "What living things need in the Needs Garden", "Cheerful gardener", "Cheerful, gentle, warm", "Opening her spotted shell to fly"), // Discovery Grove
   clover: native("clover", "grove", "Clover", "Rabbit", "Habitats on Habitat Hills", "Quick home finder", "Soft, quick, friendly", "Thumping a back foot, ears up"),

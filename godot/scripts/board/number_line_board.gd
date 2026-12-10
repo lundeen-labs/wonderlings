@@ -1,42 +1,43 @@
 class_name NumberLineBoard
 extends Board
-## Number line: lily pads numbered 0..max on a floating log; Rhythm the Frog sits
-## on the start pad. Drag the frog along the log (it stays on the log and clicks
-## onto the nearest pad), tap a pad to hop there, or use the arrow keys one pad at a
-## time — counting on, one hop per number.
+## Number line: Banana Grove's vines numbered 0..max (Beaker swings vine to vine, as in
+## the web build's "vines" theme); a plain marker sits on the start vine. Drag the
+## marker along the line (it stays on the line and clicks onto the nearest vine), tap a
+## vine to swing there, or use the arrow keys one vine at a time: counting on, one swing
+## per number. No frog here: Rhythm lives at Lily Pond only.
 
 const PITCH := 70.0
 const PAD_SIZE := Vector2(54, 24)
-const FROG := 60.0
+const MARKER := 60.0
 const LINE_Y := 120.0
 const MARGIN := 46.0
 
 var max_value := 10
-var frog: Piece
+var marker: Piece
 
 
 func build() -> void:
 	max_value = 10 if maxi(activity.start, activity.target) <= 10 else 20
 	for n in range(0, max_value + 1):
-		var s := _make_slot(Slot.Style.PAD, PAD_SIZE, 1, ["marker"], "lily pad %d" % n)
+		var s := _make_slot(Slot.Style.PAD, PAD_SIZE, 1, ["marker"], "vine %d" % n)
 		s.caption = str(n)
 		s.capture = PITCH / 2.0
 		add_slot(s, Vector2(MARGIN + n * PITCH - PAD_SIZE.x / 2.0, LINE_Y - PAD_SIZE.y / 2.0))
 	design_size = Vector2(MARGIN * 2 + max_value * PITCH, LINE_Y + 70)
-	frog = _make_piece("marker", "frog", Vector2(FROG, FROG), "frog")
-	frog.slides = true
+	marker = _make_piece("marker", "marker", Vector2(MARKER, MARKER), "marker")
+	marker.slides = true
 	var start_slot: Slot = slots[int(activity.start)]
-	add_piece(frog, _seat(start_slot))
-	frog.slot = start_slot
-	start_slot.occupants.append(frog)
-	frog.refresh()
+	add_piece(marker, _seat(start_slot))
+	marker.slot = start_slot
+	start_slot.occupants.append(marker)
+	marker.refresh()
 	start_slot.refresh()
 	announce("")
 
 
-## The frog sits on top of its pad, not centred in it.
+## The marker sits on top of its vine, not centred in it.
 func _seat(s: Slot) -> Vector2:
-	return s.center() + Vector2(0, -FROG * 0.42)
+	return s.center() + Vector2(0, -MARKER * 0.42)
 
 
 func _arrange(s: Slot, landed_piece: Piece, land: bool) -> void:
@@ -78,7 +79,7 @@ func step(p: Piece, dir: int) -> void:
 
 func hop_to(n: int) -> void:
 	if interactive and n >= 0 and n <= max_value:
-		place(frog, slots[n])
+		place(marker, slots[n])
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -91,7 +92,7 @@ func _gui_input(event: InputEvent) -> void:
 
 
 func answer():
-	return slots.find(frog.slot)
+	return slots.find(marker.slot)
 
 
 func _draw() -> void:

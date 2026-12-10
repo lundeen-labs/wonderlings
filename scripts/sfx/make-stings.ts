@@ -34,7 +34,7 @@ const RATE = 48000;
 const measure = (recipe: Recipe): number => momentaryMaxLufs(renderRecipe(recipe, RATE), RATE);
 const round2 = (x: number): number => Math.round(x * 100) / 100;
 
-/** Every guide's sound word and land: the places' guides, then the three companions with none. */
+/** Every guide's sound word and land: the places' guides, then any animal with no place yet (audio/sfx/soundWords.ts). */
 function soundWords(): Map<string, { land: SoundLandId; word: string }> {
   const out = new Map<string, { land: SoundLandId; word: string }>();
   for (const land of LANDS) for (const place of land.places) out.set(place.guide.cast, { land: land.id as SoundLandId, word: place.guide.sound });

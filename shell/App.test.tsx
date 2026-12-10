@@ -311,6 +311,8 @@ describe("App shell", () => {
 
     expect(await screen.findByTestId("parent-hub")).toBeInTheDocument();
     expect(screen.getByRole("region", { name: "Play together" })).toBeInTheDocument();
+    expect(screen.getByTestId("parent-host")).not.toHaveAttribute("data-animal"); // a gear, no Sage: the hub is no animal's place
+    expect(screen.getByTestId("parent-host")).not.toHaveTextContent(/Sage/);
 
     await user.click(screen.getByTestId("parent-open-settings"));
     expect(await screen.findByTestId("settings")).toBeInTheDocument();

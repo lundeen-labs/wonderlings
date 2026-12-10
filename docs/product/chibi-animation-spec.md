@@ -231,7 +231,7 @@ Chibi storybook jungle where everything is round and squashy: gumdrop-shaped tre
 
 ### Echo the Parrot
 
-**Home:** The Jungle's wooden signposts along the sandy path between the places, where the land's birdsong carries (lands.ts gives Echo no area of her own)
+**Home:** Parrot Perch (parrot_perch): a tall jungle tree with branches high and low and a hollow log at its roots, where things go above, below, beside, in front of or behind (Above & Below)
 
 **Chibi look:** Round scarlet macaw with a giant head, blue-and-yellow wings like little mittens, a curved cream beak, cheeky big eyes in white face patches and a short perky crest.
 
@@ -239,25 +239,25 @@ Chibi storybook jungle where everything is round and squashy: gumdrop-shaped tre
 
 **Gestures:**
 - Cups a wing to her ear
-- Points along the path with a wing
+- Points up and down with a wing: above, below
 - Bobs her head up and down
 - Flaps both wings in applause
 
 **Idle routine** (3 s, every 11-17 s):
-1. Shuffles along the top of a signpost
+1. Shuffles along her branch above the hollow log
 2. Tilts her head, listening to the birdsong
 3. Bobs her head to it twice
 4. Preens one wing feather and settles
 
 *Echo idle: preview pending (`previews/echo/idle.webp`)*
 
-**Signature action: Signpost echo** (4 s, uses A wooden signpost on the sandy path):
-1. Lands on a signpost and reads the arrow aloud, beak moving
-2. Cups a wing to her ear
-3. Three little speech bubbles bounce back from the trees, each one smaller, like an echo
-4. She claps her wings and the signpost arrow gives a little spin to point the way
+**Signature action: Above, below echo** (4 s, uses The hollow log and her nest in Parrot Perch):
+1. Hops onto the hollow log and says 'Above! Above!', beak moving
+2. Flutters up and sets a feather on the branch above the log
+3. Says 'Below! Below!' and tucks a berry in the hollow under the log, her words bouncing back smaller from the trees
+4. Claps her wings as the feather and the berry give a little sparkle in their places
 
-*Echo Signpost echo: preview pending (`previews/echo/signature.webp`)*
+*Echo Above, below echo: preview pending (`previews/echo/signature.webp`)*
 
 ### Sage the Jaguar
 

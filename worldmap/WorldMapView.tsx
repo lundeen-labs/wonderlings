@@ -17,7 +17,7 @@ import { Character } from "../game/characters";
 import { usePoseOnly } from "../game/characters/motionGate";
 import { JUNGLE_IDS, type JungleId } from "../game/characters/types"; // a place's guide is a jungle companion
 import type { DisturbanceSource } from "../game/environment/habitat";
-import { HeartIcon, jungleButton, LockIcon } from "../game/environment/ui";
+import { BlocksIcon, BookIcon, GearIcon, HeartIcon, jungleButton, LockIcon } from "../game/environment/ui";
 import { type HabitatResident, useHabitatInteraction } from "../game/environment/useHabitatInteraction";
 import { PALETTE } from "../game/palette";
 import { useMediaQuery, useShortScreen } from "../game/viewport";
@@ -344,8 +344,8 @@ export default function WorldMapView({
         </button>
         {onOpenSandbox && (
           <button type="button" data-testid="open-sandbox" data-wiggle="" onClick={onOpenSandbox} className={navButton}>
-            <span aria-hidden="true" className="-my-2 block">
-              <Character animal="palette" state="idle" size={navIcon} calm={calmMode} reducedMotion />
+            <span aria-hidden="true" data-testid="sandbox-icon" className="block">
+              <BlocksIcon size={Math.round(navIcon * 0.6)} /> {/* toy blocks, no animal: Palette lives in Toucan Treetops only */}
             </span>
             Free play
           </button>
@@ -372,8 +372,8 @@ export default function WorldMapView({
             className={navButton}
             style={{ background: PALETTE.mint }}
           >
-            <span aria-hidden="true" className="-my-2 block">
-              <Character animal="echo" state="idle" size={navIcon} calm={calmMode} reducedMotion />
+            <span aria-hidden="true" data-testid="journal-icon" className="block">
+              <BookIcon size={Math.round(navIcon * 0.6)} /> {/* a book, no animal: Echo lives in Parrot Perch only */}
             </span>
             My Journal
           </button>
@@ -387,8 +387,8 @@ export default function WorldMapView({
           className={navButton}
           style={{ background: PALETTE.lavender }}
         >
-          <span aria-hidden="true" className="-my-2 block">
-            <Character animal="sage" state="idle" size={navIcon} calm={calmMode} reducedMotion />
+          <span aria-hidden="true" data-testid="grown-ups-icon" className="block">
+            <GearIcon size={Math.round(navIcon * 0.6)} /> {/* a gear, no animal: Sage lives in Jaguar Rocks only */}
           </span>
           Grown-ups
         </button>

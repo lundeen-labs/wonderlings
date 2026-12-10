@@ -164,6 +164,16 @@ describe("WorldMapView", () => {
     expect(onOpenSandbox).toHaveBeenCalledTimes(1);
   });
 
+  it("the button bar shows plain icons, no animal: Palette, Echo and Sage live in their own places only", () => {
+    renderMap({}, { onOpenSandbox: vi.fn(), onOpenJournal: vi.fn() });
+    for (const id of ["open-sandbox", "open-collection", "open-journal", "open-settings"]) expect(screen.getByTestId(id).querySelector("[data-animal]"), id).toBeNull();
+    expect(screen.getByTestId("sandbox-icon").querySelector('[data-icon="blocks"]')).not.toBeNull(); // toy blocks
+    expect(screen.getByTestId("journal-icon").querySelector('[data-icon="book"]')).not.toBeNull(); // a book
+    expect(screen.getByTestId("grown-ups-icon").querySelector('[data-icon="gear"]')).not.toBeNull(); // a gear
+    expect(screen.getByRole("button", { name: "Grown-ups" })).toBeInTheDocument(); // accessible names unchanged
+    expect(screen.getByRole("button", { name: "My Journal" })).toBeInTheDocument();
+  });
+
   it("every station shows its jungle guide from the cast", () => {
     renderMap({});
     const guides: Record<string, string> = { number_meadow: "beaker", fact_forest: "rhythm", place_valley: "atlas", balance_bay: "pixel" };

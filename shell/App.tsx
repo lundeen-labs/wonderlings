@@ -38,7 +38,7 @@ import { playSfx, previewSound, setAudioView, setSoundPrefs, soundscapeOn } from
 import WorldMapView from "../worldmap/WorldMapView";
 import { FriendshipMoment } from "../rewards/FriendshipMoment";
 import { JungleBackdrop, type JungleVariant, REGION_VARIANT } from "../game/environment";
-import { HostSpeech, jungleButton, useTapWiggle } from "../game/environment/ui";
+import { GearIcon, HostSpeech, jungleButton, useTapWiggle } from "../game/environment/ui";
 import { needsPlacement, seedPlacement } from "../placement/placement";
 import type { MasteryState } from "../mastery/select";
 import { isDueForReview } from "../mastery/retention";
@@ -709,9 +709,9 @@ export default function App() {
       <Screen view="parent" variant="cliffs" calm={calm} reducedMotion={reducedMotion} grownUp>
         <section data-testid="parent-hub" className="mx-auto flex max-w-3xl flex-col items-stretch gap-6">
           <h1 className="jg-plaque m-0 self-center px-8 py-2 text-3xl font-black">Grown-ups</h1>
-          <HostSpeech animal="sage" state="welcome" size={120} reducedMotion={reducedMotion} calm={calm} testid="parent-host">
+          <HostSpeech icon={<GearIcon size={84} />} state="welcome" size={120} reducedMotion={reducedMotion} calm={calm} testid="parent-host">
             <p className="m-0 text-xl font-bold leading-snug">
-              Hello! I&apos;m Sage. Here are little maths games to play together at home, your settings, and a way to
+              Hello! Here are little maths games to play together at home, your settings, and a way to
               back up progress.
             </p>
           </HostSpeech>

@@ -1,6 +1,6 @@
 /**
- * The grown-up hub's "Play together" section, hosted by Sage the Jaguar: one card per
- * journey-map station, in map order, each headed by the station's guide and holding a short
+ * The grown-up hub's "Play together" section: one card per
+ * journey-map station, in map order, each headed by that station's own guide (the animal of its one place) and holding a short
  * everyday maths conversation (see `coplay.ts`). Each card
  * is an `<article>` headed by the region and the activity, with its parts under
  * visible labels, so a screen reader can move card by card and part by part.

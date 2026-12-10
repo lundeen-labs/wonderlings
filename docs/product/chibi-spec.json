@@ -307,7 +307,7 @@
     "id": "echo",
     "name": "Echo",
     "species": "Parrot",
-    "home": "The Jungle's wooden signposts along the sandy path between the places, where the land's birdsong carries (lands.ts gives Echo no area of her own)",
+    "home": "Parrot Perch (parrot_perch): a tall jungle tree with branches high and low and a hollow log at its roots, where things go above, below, beside, in front of or behind (Above & Below)",
     "chibi_look": "Round scarlet macaw with a giant head, blue-and-yellow wings like little mittens, a curved cream beak, cheeky big eyes in white face patches and a short perky crest.",
     "expressions": [
      "chatty open-beak grin",
@@ -319,13 +319,13 @@
     ],
     "gestures": [
      "Cups a wing to her ear",
-     "Points along the path with a wing",
+     "Points up and down with a wing: above, below",
      "Bobs her head up and down",
      "Flaps both wings in applause"
     ],
     "idle_routine": {
      "beats": [
-      "Shuffles along the top of a signpost",
+      "Shuffles along her branch above the hollow log",
       "Tilts her head, listening to the birdsong",
       "Bobs her head to it twice",
       "Preens one wing feather and settles"
@@ -334,13 +334,13 @@
      "every_s": "11-17"
     },
     "signature_action": {
-     "name": "Signpost echo",
-     "home_prop": "A wooden signpost on the sandy path",
+     "name": "Above, below echo",
+     "home_prop": "The hollow log and her nest in Parrot Perch",
      "beats": [
-      "Lands on a signpost and reads the arrow aloud, beak moving",
-      "Cups a wing to her ear",
-      "Three little speech bubbles bounce back from the trees, each one smaller, like an echo",
-      "She claps her wings and the signpost arrow gives a little spin to point the way"
+      "Hops onto the hollow log and says 'Above! Above!', beak moving",
+      "Flutters up and sets a feather on the branch above the log",
+      "Says 'Below! Below!' and tucks a berry in the hollow under the log, her words bouncing back smaller from the trees",
+      "Claps her wings as the feather and the berry give a little sparkle in their places"
      ],
      "length_s": 4
     }

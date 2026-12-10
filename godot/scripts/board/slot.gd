@@ -1,6 +1,6 @@
 class_name Slot
 extends Control
-## A place pieces go: a ten-frame cell, a lily pad, the tens/ones zones, a pan.
+## A place pieces go: a ten-frame cell, a number-line vine, the tens/ones zones, a pan.
 ## Capacity-1 slots centre their piece; multi-slot zones lay pieces out in rows
 ## from the BOTTOM up (things rest on the floor), compressing a tall pile so it
 ## never spills out of the zone. Drawn in code; its text state ("empty" /

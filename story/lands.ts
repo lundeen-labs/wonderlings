@@ -7,13 +7,12 @@
  * The Jungle is open: its four regions are the world map's first live places, with the same ids and skills
  * (`rewards/catalog.ts`); its three newer areas, Jaguar Rocks (quick looks), Toucan Treetops (patterns and
  * sorting) and Hammock Hollow (number bonds), play beside them as stations of their own (their items carry
- * `place`); Butterfly Meadow, Journey's one place (2026-12-10), is charted. An area marked `charted: true` is designed, shown as being painted, and counted toward nothing
- * until it ships (`livePlaces` below is how every reader skips it). The other thirteen lands are charted: each has
- * its places, guides, stages, props, vehicle and souvenir decided, and its skills in `skills.ts`; it
- * opens when its skills have activities and its paintings are drawn.
+ * `place`); Butterfly Meadow (Journey) and Parrot Perch (Echo), one place each (2026-12-10), are charted. An area marked
+ * `charted: true` is designed, shown as being painted, and counted toward nothing until it ships (`livePlaces` below is
+ * how every reader skips it). The other thirteen lands are charted: each has its places, guides, stages, props, vehicle,
+ * souvenir and skills (`skills.ts`) decided; it opens when its skills have activities and its paintings are drawn.
  *
- * Every guide's fact is a true, child-simple fact about the real animal, with the zoo, aquarium,
- * museum or National Geographic page that says it.
+ * Every guide's fact is a true, child-simple fact about the real animal, with the zoo, aquarium, museum or National Geographic page that says it.
  *
  * Order (Tyler, 2026-10-17: aquatic, flying, desert, mountains): the Coral Reef follows the Jungle
  * because subtraction is the next Grade 1 core; the Sky Isles and the Desert teach the measurement
@@ -142,7 +141,7 @@ export const LANDS: readonly Land[] = [
         need: "The seesaw tips! Pixel needs both sides the same.",
         thanks: "The seesaw is balanced! You made both sides equal.",
       }),
-      // The Jungle's newer areas (world-design §3 table 1): Jaguar Rocks, Toucan Treetops and Hammock Hollow play; Butterfly Meadow (2026-12-10) is charted.
+      // The Jungle's newer areas (world-design §3 table 1): Jaguar Rocks, Toucan Treetops and Hammock Hollow play; Butterfly Meadow and Parrot Perch (2026-12-10) are charted.
       {
         id: "jaguar_rocks", name: "Jaguar Rocks", topic: "Quick Looks", // stable id (docs/curriculum/architecture.md); the topic card: MATH · Quick Looks
         guide: guide(cast(SAGE_SPOTS, "One quick look!")), // Sage, whose spots are the quick looks
@@ -173,6 +172,10 @@ export const LANDS: readonly Land[] = [
       {
         id: "butterfly_meadow", name: "Butterfly Meadow", topic: "Heavier & Lighter", charted: true, skills: ["measurement.compare_weight"], // Journey's one place (land-alignment.md, Fixed 2026-12-10): K.MD.A.1-2, weight only; length is Kite Ridge's
         guide: guide(cast({ cast: "journey", animal: "Butterfly", sound: "Flutter, flutter!", fact: "A butterfly tastes with its feet.", factSource: "https://animals.sandiegozoo.org/animals/butterfly" }, "Which one is heavier?")), stage: "A big daisy in a sunny meadow of flowers.", props: "A flower scale with two petal pans: pebbles, seeds and berries to hold and compare.", need: "Journey's flower scale tips! Which one is heavier?", thanks: "You found the heavier one and the lighter one, every time!", // San Diego Zoo: butterflies taste with their feet
+      },
+      {
+        id: "parrot_perch", name: "Parrot Perch", topic: "Above & Below", charted: true, skills: ["geometry.position"], // Echo's one place (land-alignment.md, Fixed 2026-12-10): K.G.A.1, position words only; shapes are the Oasis's
+        guide: guide(cast({ cast: "echo", animal: "Parrot", sound: "Squawk! Squawk!", fact: "A parrot climbs with its beak. It holds on like a third foot.", factSource: "https://www.lincolnzoo.org/animals/birds/macaw.html" }, "Where does it go? Where does it go?")), stage: "A tall jungle tree with branches high and low, and a hollow log at its roots.", props: "A hollow log, a nest and Echo's feathers and fruit to put above, below, beside, in front of or behind.", need: "Echo says where things go. Can you put them there?", thanks: "Above, below, beside, in front, behind: you put each one in its place!", // Lincoln Children's Zoo, scarlet macaw: "Use beak as a third foot when climbing" (UNVERIFIED: seen only in a search snippet; confirm before Parrot Perch opens)
       },
     ],
   },

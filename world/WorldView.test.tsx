@@ -37,7 +37,7 @@ describe("WorldView", () => {
     renderWorld();
     expect(screen.getByTestId("land-reef")).toHaveAccessibleName("Coral Reef. Math. Four places, none helped. Host: Shelly the Hermit Crab."); // world-design §4: the reef is open
     expect(screen.getByTestId("land-sky")).toHaveAccessibleName("Sky Isles. Math. Four places, none helped. Host: Bluebell the Bluebird. Being painted."); // a land still being painted
-    expect(screen.getByTestId("land-jungle")).toHaveAccessibleName("Wonderlings Jungle. Math. Eight places, none helped. Host: Beaker the Monkey. You are here."); // the current land
+    expect(screen.getByTestId("land-jungle")).toHaveAccessibleName("Wonderlings Jungle. Math. Nine places, none helped. Host: Beaker the Monkey. You are here."); // the current land
   });
 
   it("rings the current land only, and shows no companion: Newton is on no World tile", () => {

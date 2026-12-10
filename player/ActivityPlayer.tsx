@@ -170,7 +170,7 @@ function FitToBox({ enabled, children }: { enabled: boolean; children: ReactNode
  * `useActivityMachine` (grading, sound effects, the celebration timer and the single `onComplete` call).
  *
  * This component owns the jungle around the board: the region's guide asking for the favour in a
- * speech bubble, Echo's read-again control, and the place's own animal giving the hints, the slow breath
+ * speech bubble, the guide's own say-it-again control (no Echo: Echo lives in Parrot Perch only), and the place's own animal giving the hints, the slow breath
  * after a third miss and the mastery cheer (one animal, in the corner); the region's scenery, and the character director that turns the lifecycle into the
  * spec's animation states:
  *

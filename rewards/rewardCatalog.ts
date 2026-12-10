@@ -322,7 +322,7 @@ const DECORATIVE_THEMES: readonly { id: string; name: string; art: ArtRef }[] = 
 export const THEMES: readonly RewardItem[] = [
   item({ id: "theme.default", kind: "theme", name: "Jungle", rule: { type: "alwaysOwned" }, art: sceneArt("journey", 1) }), // the app's own colours, always yours
   item({ id: "theme.calm", kind: "theme", name: "Calm", rule: { type: "alwaysOwned" }, art: sceneArt("journey", 4) }), // calm colours, pictured by the jungle path painting, no animal (Zen lives in Hammock Hollow only), always yours
-  item({ id: "theme.high_contrast", kind: "theme", name: "High contrast", rule: { type: "alwaysOwned" }, art: spriteArt("newton", "idle", 1) }), // strong contrast, pictured by Newton, always yours
+  item({ id: "theme.high_contrast", kind: "theme", name: "High contrast", rule: { type: "alwaysOwned" }, art: sceneArt("journey", 2) }), // strong contrast, pictured by the jungle path painting, no animal (Newton lives in Clean-Up Creek only), always yours
   ...DECORATIVE_THEMES.map((t, i) =>
     item({
       id: t.id, // e.g. "theme.autumn"

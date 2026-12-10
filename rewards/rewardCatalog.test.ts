@@ -13,6 +13,7 @@ import { frameUrl } from "../game/characters/sprites"; // the app's own sprite U
 import { sceneUrl } from "../game/environment/JungleBackdrop"; // the app's own scene URL builder
 import { WONDERLINGS } from "./catalog"; // the 10 Wonderlings the characters must mirror
 import {
+  ALWAYS_OWNED_THEME_IDS, // the free themes
   BACKGROUNDS, // scenery items
   CHARACTERS, // Wonderling companions
   REWARD_CATALOGUE, // every item
@@ -101,6 +102,10 @@ describe("rewards/rewardCatalog", () => {
     expect(STICKER_SECTIONS.map((s) => s.id)).toEqual([...openLands().filter((l) => livePlaces(l).length > 0).map((l) => l.id), "milestones"]); // story order, milestones last
     expect(STICKER_SECTIONS.flatMap((s) => s.stickers.map((r) => r.id))).toEqual(STICKERS.map((r) => r.id)); // every sticker, once, in book order
     for (const s of STICKER_SECTIONS) expect(existsSync(resolve(PUBLIC_DIR, s.art.file)), s.id).toBe(true); // each section's picture ships
+  });
+
+  it("pictures the always-owned themes with paintings, not animals (Zen and Newton live in their own places)", () => {
+    for (const id of ALWAYS_OWNED_THEME_IDS) expect(rewardById(id)?.art.source, id).toBe("jungle-scene");
   });
 
   it("names only skills that exist in the mastery DAG", () => {

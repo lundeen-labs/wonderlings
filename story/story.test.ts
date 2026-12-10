@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { ANIMALS, castInfo } from "../game/characters/roster"; // every animal's card and role
+import { JUNGLE_IDS } from "../game/characters/types"; // the ten drawn spec animals
 import { SKILL_DAG } from "../mastery/dag";
 import { REGIONS } from "../rewards/catalog";
 import { WORLD_LANDS } from "../world/graph"; // the World map's 14 lands, to match against the story's
@@ -36,19 +38,19 @@ function childLines(): string[] {
 }
 
 describe("the saga's lands", () => {
-  it("are fourteen lands in story order, one to seven places each, one to five skills a place", () => {
+  it("are fourteen lands in story order, one to nine places each, one to five skills a place", () => {
     expect(LANDS.map((l) => l.order)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]); // world-design §1: 14 lands
     for (const land of LANDS) {
       expect(land.places.length, land.name).toBeGreaterThanOrEqual(1); // every land has an area
-      expect(land.places.length, land.name).toBeLessThanOrEqual(8); // and at most eight (the Jungle, with Butterfly Meadow)
+      expect(land.places.length, land.name).toBeLessThanOrEqual(9); // and at most nine (the Jungle, with Butterfly Meadow and Parrot Perch)
       for (const p of land.places) expect(p.skills.length, p.id).toBeGreaterThanOrEqual(1), expect(p.skills.length, p.id).toBeLessThanOrEqual(5); // Toucan Treetops carries five
     }
   });
 
   it("gives each land the number of areas in world-design §3", () => {
-    const want: Record<string, number> = { jungle: 8, reef: 4, sky: 4, desert: 4, mountains: 4, savanna: 4, polar: 4, space: 4, waterfall: 6, orchard: 5, town: 5, grove: 4, canyon: 5, wetlands: 5 }; // world-design §3 headings
+    const want: Record<string, number> = { jungle: 9, reef: 4, sky: 4, desert: 4, mountains: 4, savanna: 4, polar: 4, space: 4, waterfall: 6, orchard: 5, town: 5, grove: 4, canyon: 5, wetlands: 5 }; // world-design §3 headings
     expect(Object.fromEntries(LANDS.map((l) => [l.id, l.places.length]))).toEqual(want); // per-land area count
-    expect(LANDS.reduce((n, l) => n + l.places.length, 0)).toBe(66); // world-design §1: 66 areas (Clean-Up Creek joined Rainy Wetlands and Butterfly Meadow the Jungle, 2026-12-10)
+    expect(LANDS.reduce((n, l) => n + l.places.length, 0)).toBe(67); // world-design §1: 67 areas (Clean-Up Creek joined Rainy Wetlands, Butterfly Meadow and Parrot Perch the Jungle, 2026-12-10)
   });
 
   it("puts every story land on the World map and every World land in the story", () => {
@@ -72,8 +74,8 @@ describe("the saga's lands", () => {
   });
 
   it("lists the Jungle's newer areas after its four regions, charting those not open yet, and nowhere else", () => {
-    expect(LANDS[0].places.map((p) => p.charted === true)).toEqual([false, false, false, false, false, false, false, true]); // the regions, then Jaguar Rocks, Toucan Treetops and Hammock Hollow, all open, then Butterfly Meadow (charted)
-    expect(LANDS[0].places.slice(4).map((p) => p.id)).toEqual(["jaguar_rocks", "toucan_treetops", "hammock_hollow", "butterfly_meadow"]); // world-design §3 table 1, then Butterfly Meadow (2026-12-10)
+    expect(LANDS[0].places.map((p) => p.charted === true)).toEqual([false, false, false, false, false, false, false, true, true]); // the regions, then Jaguar Rocks, Toucan Treetops and Hammock Hollow, all open, then Butterfly Meadow and Parrot Perch (charted)
+    expect(LANDS[0].places.slice(4).map((p) => p.id)).toEqual(["jaguar_rocks", "toucan_treetops", "hammock_hollow", "butterfly_meadow", "parrot_perch"]); // world-design §3 table 1, then Butterfly Meadow and Parrot Perch (2026-12-10)
     for (const land of LANDS.filter((l) => l.status !== "open")) for (const p of land.places) expect(p.charted, p.id).toBeUndefined(); // the flag only marks areas of an open land
     for (const p of LANDS[0].places.filter((x) => x.charted)) for (const s of p.skills) expect(SKILL_DAG[s], s).toBeUndefined(); // a charted area has no playable skill
   });
@@ -98,6 +100,36 @@ describe("the saga's lands", () => {
       expect(p.topic ?? "", p.id).not.toMatch(/heav|weigh|lighter/i);
     }
     expect(places.find((x) => x.p.id === "kite_ridge")?.p.skills.some((id) => id.startsWith("measurement.compare_length"))).toBe(true); // Kite Ridge keeps length
+  });
+
+  it("gives Echo exactly one place: Parrot Perch, charted, the only home of position words", () => {
+    const places = LANDS.flatMap((l) => l.places.map((p) => ({ land: l.id, p })));
+    const perch = places.find((x) => x.p.id === "parrot_perch");
+    expect(perch?.land).toBe("jungle");
+    expect(perch?.p).toMatchObject({ name: "Parrot Perch", topic: "Above & Below", charted: true, skills: ["geometry.position"] });
+    expect(perch?.p.guide.cast).toBe("echo");
+    expect(perch?.p.guide.name).toBe("Echo the Parrot");
+    for (const key of ["stage", "props", "need", "thanks"] as const) expect(perch?.p[key].length, key).toBeGreaterThan(10);
+    expect(perch?.p.guide.factSource).toMatch(/^https:\/\//); // a sourced fact, like every sibling's
+    expect(places.filter((x) => x.p.guide.cast === "echo").map((x) => x.p.id)).toEqual(["parrot_perch"]); // one place each
+    const position = CHARTED_SKILLS.filter((s) => s.id === "geometry.position");
+    expect(position).toHaveLength(1); // charted once
+    expect(position[0]).toMatchObject({ grade: "K" }); // K.G.A.1
+    expect(SKILL_DAG["geometry.position"]).toBeUndefined(); // not live until the place opens
+    // No other place teaches position words: no other skill id or topic speaks of position, above or below.
+    for (const { p } of places.filter((x) => x.p.id !== "parrot_perch")) {
+      expect(p.skills.filter((id) => /position(?!al)/.test(id) && id !== "equality.unknown_position"), p.id).toEqual([]);
+      expect(p.topic ?? "", p.id).not.toMatch(/above|below|position|where/i);
+    }
+    expect(places.find((x) => x.p.id === "oasis")?.p.skills).toEqual(["geometry.shapes_2d", "geometry.shapes_3d"]); // the Oasis keeps shapes only
+  });
+
+  it("lets every animal guide at most one place, and every Jungle animal exactly one, named in its role", () => {
+    const guides = LANDS.flatMap((l) => l.places.map((p) => p.guide.cast));
+    expect(new Set(guides).size).toBe(guides.length); // no animal guides two places
+    for (const id of JUNGLE_IDS) expect(guides.filter((g) => g === id), id).toHaveLength(1); // all ten drawn spec animals have a home
+    for (const land of LANDS) for (const p of land.places) expect(castInfo(p.guide.cast).role, p.guide.cast).toContain(p.name); // the role names its own place
+    for (const id of JUNGLE_IDS) expect(ANIMALS[id].role, id).toMatch(/and nowhere else$/); // no cross-land or game-wide role
   });
 
   it("gives every skill exactly one home, and every home skill exists", () => {
