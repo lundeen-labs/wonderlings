@@ -99,7 +99,7 @@ for (const vp of VIEWPORTS) {
     }
     await openMap(page); // back to the map
   }
-  for (const [testid, label] of [["sandbox", "free play"], ["collection", "jungle friends"], ["journal", "my journal"], ["parent", "grown-ups"]]) { // other screens
+  for (const [, label] of [["sandbox", "free play"], ["collection", "jungle friends"], ["journal", "my journal"], ["parent", "grown-ups"]]) { // other screens
     const opener = page.getByRole("button", { name: new RegExp(label, "i") }).first();
     if (!(await opener.count())) continue;
     await opener.press("Enter"); await page.waitForTimeout(1200); // open it and let the cards finish sliding in

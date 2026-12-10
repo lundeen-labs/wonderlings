@@ -37,7 +37,10 @@
         "noGlobalObjectCalls": "error",
         "noUnreachableSuper": "error",
         "noUnsafeFinally": "error",
-        "noUnsafeOptionalChaining": "error"
+        "noUnsafeOptionalChaining": "error",
+        "useHookAtTopLevel": "error",
+        "noVoidTypeReturn": "error",
+        "noUnusedVariables": "error"
       },
       "suspicious": {
         "noDebugger": "error",
@@ -67,7 +70,8 @@
       "linter": {
         "rules": {
           "suspicious": {
-            "noExplicitAny": "off"
+            "noExplicitAny": "off",
+            "noFocusedTests": "error"
           }
         }
       }

@@ -230,6 +230,17 @@ describe("ActivityPlayer", () => {
     expect(screen.getByTestId("renderer-missing")).toBeInTheDocument();
   });
 
+  it("falls back without crashing when a mounted player's activity loses its renderer", () => {
+    // Rules of Hooks: the fallback return must not skip hooks the full render called,
+    // or React throws "Rendered fewer hooks than expected" instead of showing the fallback.
+    const props = { reducedMotion: true, audioEnabled: false, calmMode: false, onComplete: vi.fn() };
+    const { rerender } = render(<ActivityPlayer activity={item} {...props} />);
+    expect(screen.queryByTestId("renderer-missing")).not.toBeInTheDocument();
+    const unregistered = { ...item, id: `${item.id}-x`, type: "number_line_jump" } as unknown as Activity;
+    rerender(<ActivityPlayer activity={unregistered} {...props} />);
+    expect(screen.getByTestId("renderer-missing")).toBeInTheDocument();
+  });
+
   it("with audio on, the prompt is narrated on mount and the say-again button says it again", () => {
     render(
       <ActivityPlayer

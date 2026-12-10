@@ -128,8 +128,7 @@ function drawEntity(g: PixiGraphics, e: Entity): void {
       break;
     }
     default: {
-      const _exhaustive: never = e.kind;
-      return _exhaustive;
+      e.kind satisfies never; // compile error here if a new entity kind is added
     }
   }
 }

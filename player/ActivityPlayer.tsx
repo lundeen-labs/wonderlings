@@ -344,6 +344,16 @@ export function ActivityPlayer({
     if (audioEnabled) void speakText(TAP_ME_LINE, guide);
   }, [audioEnabled, guide]);
 
+  // Hooks stay above the missing-renderer return below (Rules of Hooks): a mounted player whose
+  // activity loses its renderer must render the fallback, not throw "fewer hooks than expected".
+  const tagSeen = useRef<{ miss: number; tag: string | undefined; before: string | undefined }>({ miss: 0, tag: undefined, before: undefined });
+  // Counts every hint that begins (a miss, or Done on an untouched board, which hints without a miss),
+  // so the hint bubble opens for each one.
+  const [hintSerial, setHintSerial] = useState(0);
+  useEffect(() => {
+    if (phase.name === "hinting") setHintSerial((n) => n + 1); // a new hinting phase object = a new hint
+  }, [phase]);
+
   if (!Renderer) {
     // Safe fallback for an unregistered activity type (spec §17).
     return (
@@ -377,19 +387,12 @@ export function ActivityPlayer({
   // instead of the identical "So close" line a second time.
   const tagNow = phase.name === "hinting" ? phase.misconceptionTag : undefined;
   const missNow = phase.name === "hinting" ? phase.missCount : 0;
-  const tagSeen = useRef<{ miss: number; tag: string | undefined; before: string | undefined }>({ miss: 0, tag: undefined, before: undefined });
   if (missNow > tagSeen.current.miss) tagSeen.current = { miss: missNow, tag: tagNow, before: tagSeen.current.tag };
   const repeated = tagNow !== undefined && tagSeen.current.before === tagNow;
   const correction = phase.name === "hinting" && !onPad && !repeated ? correctionFor(phase.misconceptionTag) : undefined;
   // The place's own animal gives every hint and correction, in its voice.
   const speak = audioEnabled ? (text: string) => speakText(text, hintVoiceFor(activity)) : undefined;
   const hintMisses = phase.name === "hinting" ? phase.missCount : 0;
-  // Counts every hint that begins (a miss, or Done on an untouched board, which hints without a miss),
-  // so the hint bubble opens for each one.
-  const [hintSerial, setHintSerial] = useState(0);
-  useEffect(() => {
-    if (phase.name === "hinting") setHintSerial((n) => n + 1); // a new hinting phase object = a new hint
-  }, [phase]);
   const concreteProp = storyFor(activity).prop;
 
   // The hint bubble after a miss: the correction and/or the hint, the guide's breath after a third miss, and the
