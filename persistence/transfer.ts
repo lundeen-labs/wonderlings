@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod/mini";
 import type { IDBPDatabase } from "idb";
 import type { FactState } from "../mastery/facts";
 import { DSR_DEFAULTS } from "../core/constants";
@@ -39,7 +39,7 @@ export interface ExportOptions {
 const masteryRowSchema = z.object({
   skill: z.string(), // the skill id
   pKnown: z.number(), // BKT probability known
-  lastSeenAt: z.number().optional(), // last practice time, when recorded
+  lastSeenAt: z.optional(z.number()), // last practice time, when recorded
 });
 
 // v2+ facts: the DSR (Difficulty/Stability/Retrievability) scheduler shape.
@@ -80,7 +80,7 @@ const keyValueSchema = z.object({
 });
 
 const profileSchema = z.object({
-  name: z.string().min(1).max(20), // the child's name, already validated when it was set
+  name: z.string().check(z.minLength(1), z.maxLength(20)), // the child's name, already validated when it was set
   updatedAt: z.number(), // epoch ms of the last change
 });
 
@@ -102,7 +102,7 @@ const v1SnapshotSchema = z.object({
   mastery: z.array(masteryRowSchema), // mastery rows
   facts: z.array(sm2FactSchema), // SM-2 facts
   collection: z.array(collectionRowSchema), // Wonderlings
-  settings: z.array(keyValueSchema).optional(), // settings, when present
+  settings: z.optional(z.array(keyValueSchema)), // settings, when present
 });
 
 const v2SnapshotSchema = z.object({
@@ -110,14 +110,14 @@ const v2SnapshotSchema = z.object({
   mastery: z.array(masteryRowSchema), // mastery rows
   facts: z.array(dsrFactSchema), // DSR facts
   collection: z.array(collectionRowSchema), // Wonderlings
-  attempts: z.array(attemptSchema).optional(), // response log
-  settings: z.array(keyValueSchema).optional(), // settings
+  attempts: z.optional(z.array(attemptSchema)), // response log
+  settings: z.optional(z.array(keyValueSchema)), // settings
 });
 
-const v3SnapshotSchema = v2SnapshotSchema.extend({
+const v3SnapshotSchema = z.extend(v2SnapshotSchema, {
   version: z.literal(3), // the profile-and-rewards format
-  profile: profileSchema.optional(), // the name, unless left out
-  nameAudio: nameAudioSchema.optional(), // the recording, only when opted in
+  profile: z.optional(profileSchema), // the name, unless left out
+  nameAudio: z.optional(nameAudioSchema), // the recording, only when opted in
   rewardsOwned: z.array(ownedRewardSchema), // owned rewards
   choices: z.array(keyValueSchema), // the child's picks
 });

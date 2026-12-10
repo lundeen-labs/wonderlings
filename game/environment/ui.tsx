@@ -130,17 +130,6 @@ export function BookIcon({ size = 22 }: { size?: number }) {
   );
 }
 
-/** A light bulb: the hint button's mark (the shape, not the colour, says "a hint"). */
-export function HintIcon({ size = 22 }: { size?: number }) {
-  return (
-    <svg aria-hidden="true" focusable="false" width={size} height={size} viewBox="0 0 24 24" data-icon="hint">
-      <path d="M 12,2.8 A 6.6,6.6 0 0 1 16,14.6 V 16.6 H 8 V 14.6 A 6.6,6.6 0 0 1 12,2.8 Z" fill={PALETTE.golden} stroke={PALETTE.ink} strokeWidth={2} strokeLinejoin="round" />
-      <path d="M 8.6,19 H 15.4 M 9.8,21.4 H 14.2" stroke={PALETTE.ink} strokeWidth={2} strokeLinecap="round" />
-      <path d="M 10,7.6 Q 10.8,6.2 12.4,6.2" fill="none" stroke="#FFFFFF" strokeWidth={1.6} strokeLinecap="round" />
-    </svg>
-  );
-}
-
 /** Three stacked toy blocks: the Free play button's mark (no animal: free play is no animal's place). */
 export function BlocksIcon({ size = 22 }: { size?: number }) {
   return (

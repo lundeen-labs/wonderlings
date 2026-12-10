@@ -12,14 +12,14 @@
  * requests, which a Blob URL gets from the browser for free.
  */
 
-import { z } from "zod";
+import { z } from "zod/mini";
 import type { Howl as HowlInstance } from "howler";
 import { type MouthCue, parseCues } from "./mouth";
 import { masterVolume, onMasterVolume } from "./volume";
 
 const SPRITE_BASENAME = "audio/narration";
 
-const manifestSchema = z.record(z.tuple([z.number().int().nonnegative(), z.number().int().positive()]));
+const manifestSchema = z.record(z.string(), z.tuple([z.int().check(z.nonnegative()), z.int().check(z.positive())]));
 
 /** `id -> [startMs, durationMs]`, the shape Howler's `sprite` option takes. */
 type SpriteManifest = z.infer<typeof manifestSchema>;
