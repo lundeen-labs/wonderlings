@@ -44,7 +44,7 @@ describe("world state", () => {
     expect(landLabel("reef", ["star", "ring", "half", "ring"])).toBe("Coral Reef. Math. Four places, one helped. Host: Shelly the Hermit Crab."); // world-design §4 example: the reef is open
     expect(landLabel("sky", ["ring", "ring", "ring", "ring"])).toBe("Sky Isles. Math. Four places, none helped. Host: Bluebell the Bluebird. Being painted."); // a land not built yet says so
     expect(reef.places).toHaveLength(4); // the label's "Four" comes from the data
-    expect(landLabel("jungle", landDots("jungle", story, {}))).toBe("Wonderlings Jungle. Math. Seven places, none helped. Host: Beaker the Monkey."); // a built land has no painted note; its host is its first place's animal
+    expect(landLabel("jungle", landDots("jungle", story, {}))).toBe("Wonderlings Jungle. Math. Eight places, none helped. Host: Beaker the Monkey."); // a built land has no painted note; its host is its first place's animal
   });
 
   it("labels a signpost with direction, land, subject and area count", () => {
@@ -77,13 +77,13 @@ describe("world state", () => {
     expect(worldLines().filter((l) => l.speaker === "newton").map((l) => l.text)).toEqual([guideHello(storyLand("wetlands").places[4])]); // Newton speaks only at Clean-Up Creek
   });
 
-  it("counts the World key from the data: 3 subjects, 14 lands, 65 areas", () => {
+  it("counts the World key from the data: 3 subjects, 14 lands, 66 areas", () => {
     const rows = worldKey(new Set()); // nothing mastered
     const total = rows[rows.length - 1]; // the whole World
-    expect(total).toMatchObject({ kind: "total", subjects: 3, lands: 14, areas: 65, mastered: 0 }); // world-design §1 table
+    expect(total).toMatchObject({ kind: "total", subjects: 3, lands: 14, areas: 66, mastered: 0 }); // world-design §1 table
     expect(total.playable).toBe(LANDS.filter((l) => l.status === "open").flatMap(livePlaces).length); // every live place of an open land: the Jungle's five (its regions and Toucan Treetops) and the reef's four
     const subjects = rows.filter((r) => r.kind === "subject"); // one row per subject
-    expect(subjects.map((r) => [r.name, r.lands, r.areas])).toEqual([["Math", 8, 35], ["Reading", 3, 16], ["Science", 3, 14]]); // world-design §1 table
+    expect(subjects.map((r) => [r.name, r.lands, r.areas])).toEqual([["Math", 8, 36], ["Reading", 3, 16], ["Science", 3, 14]]); // world-design §1 table
     const grove = storyLand("jungle").places[0]; // Banana Grove's skills
     const some = worldKey(new Set(grove.skills)).find((r) => r.name === "Wonderlings Jungle"); // the Jungle's row with Banana Grove mastered
     expect(some && some.mastered).toBe(grove.skills.length); // its skills count as mastered

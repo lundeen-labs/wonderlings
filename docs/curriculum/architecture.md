@@ -2,6 +2,8 @@
 
 **Status:** design, 2026-10-31. **Repo grounding:** `mastery/dag.ts` (8 live skills), `story/skills.ts` (59 charted skills), `story/lands.ts` (8 lands), `core/types.ts` (7 activity kinds), `content/generators.ts`, `player/diagnose.ts` (`PRODUCIBLE_TAGS`), `worldmap/WorldMapView.tsx` (`regionUnlocked`, `regionProgress`, `STATION_LOOK`), `placement/placement.ts`.
 
+**Fixed 2026-12-10:** weight comparison (#67 "Which Is Heavier?", the weight half of K.MD.A.1-2, ELOF P-MATH 8) has one home, Butterfly Meadow (`butterfly_meadow`, Journey the Butterfly, charted skill `measurement.compare_weight`). Kite Ridge keeps direct length comparison only, Seesaw River keeps equality only, and `measurement.attributes` is no longer planned. See docs/curriculum/land-alignment.md.
+
 **Where Wonderlings is today (measured from the generator loops):**
 - 7 activity kinds, plus 2 layout variants: Barrel of Monkeys (`layout: "chain"`) and Leap Frog.
 - About 598 items: fact_recall 297, base_ten_compose 89, number_line_jump 59, Leap Frog 24, balance_equation 50, compare_quantity 42, ten_frame_build 28, make_ten 9.
@@ -66,9 +68,8 @@ Legend: **live** = in `SKILL_DAG` today; **charted** = in `story/skills.ts`; **N
 | PK1 Match and count | `number_sense.match` | NEW | P-MATH 3; K.CC.4a | none |
 | | `number_sense.count` | live | P-MATH 1, 4; K.CC.4, K.CC.5 (to 5) | none |
 | PK2 Quick looks | `number_sense.subitize` | NEW | P-MATH 2 (to 5, then structured to 10) | none |
-| PK3 Patterns | `patterns.repeat` | NEW | P-MATH 8 | none |
+| PK3 Patterns | `patterns.repeat` | NEW | P-MATH 7 (fixed 2026-12-10; was P-MATH 8) | none |
 | PK4 Sort and describe | `data.sort_classify` | NEW | P-MATH 9; K.MD.3 | `number_sense.count` |
-| | `measurement.attributes` | NEW | P-MATH 9; K.MD.1, K.MD.2 | none |
 | PK5 Where things are | `geometry.position` | NEW | P-MATH 11; K.G.1 | none |
 
 #### Kindergarten
@@ -91,6 +92,7 @@ Legend: **live** = in `SKILL_DAG` today; **charted** = in `story/skills.ts`; **N
 | K6 Shapes | `geometry.shapes_2d` | charted | K.G.2, K.G.4 | `count` |
 | | `geometry.shapes_3d` | charted | K.G.3 | `shapes_2d` |
 | | `geometry.compose` | charted (grade label K/1) | K.G.5, K.G.6, 1.G.2 | `attributes` (change to `shapes_2d` for K entry) |
+| K7 Heavier and lighter | `measurement.compare_weight` | charted (2026-12-10) | K.MD.A.1-2, weight half (ELOF P-MATH 8 for the PreK on-ramp) | `number_sense.compare` |
 
 #### Grade 1
 
@@ -115,7 +117,7 @@ Legend: **live** = in `SKILL_DAG` today; **charted** = in `story/skills.ts`; **N
 | | `place_value.ten_more_less` | charted | 1.NBT.5 | `two_digit` |
 | | `base_ten.add_100` | charted | 1.NBT.4 | `two_digit`, `add_within_20` |
 | | `base_ten.subtract_tens` | NEW | 1.NBT.6 | `ten_more_less` |
-| 1-5 Length, time, data | `measurement.compare_length` | charted | 1.MD.1 | `compare` (+ `attributes`) |
+| 1-5 Length, time, data | `measurement.compare_length` | charted | 1.MD.1 (and K.MD.A.2 length, #68) | `compare` |
 | | `measurement.length_units` | charted | 1.MD.2 | `compare_length` |
 | | `time.hour_half` | charted | 1.MD.3 | `count` |
 | | `data.picture_graph` | charted | 1.MD.4 | `compare` (+ `sort_classify`) |
@@ -173,7 +175,7 @@ Legend: **live** = in `SKILL_DAG` today; **charted** = in `story/skills.ts`; **N
    - `subtraction.take_away_10` gains `operations.join_separate_10`.
    - `geometry.compose` K entry: `shapes_2d`.
    - `data.picture_graph` gains `data.sort_classify`.
-   - `measurement.compare_length` gains `measurement.attributes`.
+   - ~~`measurement.compare_length` gains `measurement.attributes`.~~ Fixed 2026-12-10: `measurement.attributes` is not charted; weight is `measurement.compare_weight` at Butterfly Meadow and length stays `compare_length` at Kite Ridge.
 5. **Wonderlings catalogue:** one Wonderling per skill, so 60 new creatures across the 68 skills. Their art is a separate stream (see 6). A skill mastered before its creature is drawn earns a placeholder card **with the creature's name only**, never invented art.
 
 ---
@@ -182,9 +184,9 @@ Legend: **live** = in `SKILL_DAG` today; **charted** = in `story/skills.ts`; **N
 
 ### 3.1 Areas and their labels
 
-Every area's label is **"Math · Topic"**, shown above the guide's head. The `subject` field is generic: if a later subject ships, it becomes "Reading · Letters" and so on. Every v1 area is honestly Math. Patterns and sorting are math (ELOF P-MATH 8 and 9), so they are not given a separate "Logic" subject.
+Every area's label is **"Math · Topic"**, shown above the guide's head. The `subject` field is generic: if a later subject ships, it becomes "Reading · Letters" and so on. Every v1 area is honestly Math. Patterns and sorting are math (ELOF P-MATH 7 and 9), so they are not given a separate "Logic" subject.
 
-**Wonderlings Jungle (PreK-1 number core): 7 places, 3 of them new**
+**Wonderlings Jungle (PreK-1 number core): 8 places, 4 of them new** (Butterfly Meadow added 2026-12-10)
 
 | Place (id) | Guide | Label above the guide | Skills, in teaching order | Band |
 |---|---|---|---|---|
@@ -194,7 +196,8 @@ Every area's label is **"Math · Topic"**, shown above the guide's head. The `su
 | **Hammock Hollow** (`hammock_hollow`, NEW) | Zen the Sloth (cast; drops and gathers coconuts slowly) | Math · Adding & Taking Away | `join_separate_10`, `number_bonds_10`, `story_problems_10`, `fluency.within_5` | K |
 | Lily Pond (`fact_forest`) | Rhythm the Frog | Math · Adding to 20 | `make_ten`, `count_on`, `doubles_near`, `add_within_20` | K-1 |
 | Tower Cliffs (`place_valley`) | Atlas the Gorilla | Math · Tens & Ones | `teen`, `two_digit`, `compare_two_digit` | K-1 |
-| Seesaw River (`balance_bay`) | Pixel the Chameleon | Math · Equal Sides | `measurement.attributes` (heavier and lighter), `equality.relation`, `equality.unknown_position` | PK-1 |
+| Seesaw River (`balance_bay`) | Pixel the Chameleon | Math · Equal Sides | `equality.relation`, `equality.unknown_position` (equality only; weight moved to Butterfly Meadow, Fixed 2026-12-10) | 1 |
+| **Butterfly Meadow** (`butterfly_meadow`, NEW 2026-12-10) | Journey the Butterfly (cast; so light she rests on a flower) | Math · Heavier & Lighter | `measurement.compare_weight` | K |
 
 **Coral Reef (Grade 1 subtraction and story problems)**
 
@@ -210,7 +213,7 @@ Every area's label is **"Math · Topic"**, shown above the guide's head. The `su
 | Place | Guide | Label | Skills |
 |---|---|---|---|
 | Cloud Meadow | Bluebell the Bluebird | Math · Graphs | `picture_graph`, `bar_graph`, `data.line_plot_whole` |
-| Kite Ridge | Albert the Albatross | Math · Measuring Length | `compare_length`, `length_units`, `ruler`, `two_units`, `estimate` |
+| Kite Ridge | Albert the Albatross | Math · Measuring Length | `compare_length`, `length_units`, `ruler`, `two_units`, `estimate` (length only; weight is Butterfly Meadow's, Fixed 2026-12-10) |
 | Balloon Port | Hummy the Hummingbird | Math · Skip Counting | `length_problems`, `fives_tens`, `skip_count.hundreds` |
 | Sundial Peak | Gus the Goose | Math · Telling Time | `hour_half`, `five_minutes` |
 
@@ -364,7 +367,7 @@ Every area's label is **"Math · Topic"**, shown above the guide's head. The `su
 
 | # | Id | Name | Mechanic | Skills | C / P / A | Diagnoses | Renderer | W1 |
 |---|---|---|---|---|---|---|---|---|
-| 67 | `balance_equation:heavier` | Which Is Heavier? | Put two jungle objects on the seesaw; it tips; choose heavier, lighter or same | `measurement.attributes` (K.MD.2) | objects / silhouettes / — | `measure.bigger-is-heavier` (size taken for weight) | BalanceScale, object skin | ★ |
+| 67 | `balance_equation:heavier` | Which Is Heavier? | Butterfly Meadow (Fixed 2026-12-10): put two meadow objects on Journey's flower scale; it tips; choose heavier, lighter or same | `measurement.compare_weight` (K.MD.A.1-2, weight) | objects / silhouettes / — | `measure.bigger-is-heavier` (size taken for weight) | BalanceScale, object skin | ★ |
 | 68 | `measure:compare` | Snake Line-Up | Drag two snakes so their ends line up, then pick the longer | `compare_length` (K.MD.2, 1.MD.1) | snakes / bars / — | `measure.unaligned-ends` | **Measure** (new) | |
 | 69 | `measure:order_three` | Tallest Trees | Order three by length; then compare two using the third as a go-between | `compare_length` (1.MD.1, transitivity) | trees / bars / — | `measure.no-transitivity` | Measure | |
 | 70 | `measure:iterate` | Leaf Lengths | Lay leaves end to end along a snake with no gaps or overlaps; count them | `length_units` (1.MD.2) | leaves / units / numeral | `measure.gaps-overlaps`, `count.off-by-one` | Measure | |
@@ -497,7 +500,7 @@ The Godot build (`godot/`) stays at its current 7 activities. Matching all 91 ki
 | **Build size and grading quality** | 15 renderer families is a lot of surface. DreamBox's most common complaint is wrong grading. | Invariant 3 (equivalence property tests). One shared scene runtime. Families shipped in waves. | Any grading defect found in playtest that the property tests missed means the canonicaliser model is too narrow. Widen the tests before adding kinds. |
 | **The "better than the leaders" claim rests on design, not efficacy** | Most competitor evidence is vendor-produced. ST Math's only randomized trial was null. DreamBox's K-1 effect is small (+0.11). | Wave 5's local pre and post probes. The claim is stated only as "covers the full CCSS K-2 scope with every strand manipulable, transparent and adaptive", not as proven better outcomes. | Probes show no per-strand gain over 4 weeks of normal use. |
 | **Peek (quick looks) slipping toward a timer** | Subitizing research uses brief exposure; Wonderlings bans timers. | Child-controlled peek with unlimited repeats, a strategy tag rather than a time score, and no penalty. | If peek-and-count makes the subitizing item meaningless (children count during long peeks), keep it as concrete-only practice and assess subitizing through #6 Jaguar Spots instead. |
-| **Zen's two roles** | Zen hosts Hammock Hollow and also offers the slow breath on a third miss. | Keep both: the breath line is Zen's character at every place. | Children treat Zen's breath as "go to Hammock Hollow". Then the place moves to Rhythm's far bank. |
+| ~~**Zen's two roles**~~ (resolved 2026-12-10) | Zen hosted Hammock Hollow and also offered the slow breath on a third miss everywhere. | Resolved: Zen guides Hammock Hollow only. The third-miss breath comes from the guide of the place being played, in its corner, with the breathing circle in its speech bubble (`player/feedback/CalmBreath.tsx`). | None left. |
 | **Patterns and position have no CCSS K-2 code** | The standards metadata check (invariant 7) needs a code. | Use ELOF P-MATH codes. | ELOF numbering differs from what is cited here; check before external use. |
 | **Labels to pre-readers** | "Math · Counting" is text, and most PreK children cannot read it. | Every chip has an icon and is spoken on focus or tap. Grown-ups are the main readers. | Playtests show children ignore or are distracted by the chips. Then calm mode's hide-until-focus behaviour becomes the default for the child profile. |
 | **60 new Wonderlings need art** | The rewards rely on creatures, and the art must follow the BrainBuddies jungle spec and the Lucas and Friends style. | Name-only cards until drawn. Art is a separate stream. | The children's motivation drops when cards are blank. |

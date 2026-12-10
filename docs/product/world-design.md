@@ -13,18 +13,18 @@ The jungle becomes **one land in a world of 14 lands**. Here is how it fits toge
 
 - **Land.** A land is a biome, such as a reef, a desert, a waterfall canyon or a town. Each land is home to one subject and one part of it. For example, Word Waterfall is *Reading: the sounds you hear*.
 - **Host.** Each land has one **host** animal, who stands at its signposts.
-- **Areas.** Each land holds between 1 and 7 **areas**. An area is one skill cluster with its own guide.
+- **Areas.** Each land holds between 1 and 8 **areas**. An area is one skill cluster with its own guide.
 - **World map.** The **World map** shows every land, its subject, and how many areas it has. It also shows how far the child has got in each land.
 - **Signpost arrows.** At the edges of each land, **signpost arrows** lead to the lands next door.
 
 | | Lands | Areas | Areas in the K-2 release (v1) | Areas waiting for Grade 3 |
 |---|---|---|---|---|
-| **Math** | 8 | 35 | 24 (6 lands) | 11 (Savanna 3, Polar Ice 4, Starlit Space 4) |
+| **Math** | 8 | 36 | 25 (6 lands) | 11 (Savanna 3, Polar Ice 4, Starlit Space 4) |
 | **Reading** | 3 | 16 | 16 | 0 |
 | **Science** | 3 | 14 | 14 | 0 |
-| **World** | **14** | **65** | **54 in 12 lands (83% of areas)** | **11** |
+| **World** | **14** | **66** | **55 in 12 lands (83% of areas)** | **11** |
 
-Split of the 54 K-2 areas by subject: math 44%, reading 30%, science 26%. (Clean-Up Creek, Rainy Wetlands' fifth area, was added on 2026-12-10.)
+Split of the 55 K-2 areas by subject: math 45%, reading 29%, science 25%. (Clean-Up Creek, Rainy Wetlands' fifth area, and Butterfly Meadow, the Jungle's eighth, were added on 2026-12-10.)
 
 **Words.** The code keeps its names, so saved progress and the Godot build still work.
 
@@ -102,17 +102,18 @@ Each area shows a topic card over its guide's head, such as "MATH · Counting". 
 
 ### Math (8 lands, 35 areas)
 
-**1. Wonderlings Jungle.** Host: **Beaker the Monkey**. Math: numbers to 20, adding and taking away, patterns. Trip: on foot. 7 areas.
+**1. Wonderlings Jungle.** Host: **Beaker the Monkey**. Math: numbers to 20, adding and taking away, patterns. Trip: on foot. 8 areas.
 
 | Area | Guide | Topic card | Skills | Wave |
 |---|---|---|---|---|
 | Banana Grove (`number_meadow`) | Beaker the Monkey | MATH · Counting | count, cardinality, compare, count_sequence, numerals_20, one_more_less, compare_numerals | live |
 | Lily Pond (`fact_forest`) | Rhythm the Frog | MATH · Adding to 20 | make_ten, add_within_20, count_on, doubles_near, within_10 | live |
 | Tower Cliffs (`place_valley`) | Atlas the Gorilla | MATH · Tens & Ones | teen, two_digit, compare_two_digit | live |
-| Seesaw River (`balance_bay`) | Pixel the Chameleon | MATH · Equal Sides | equality.relation, unknown_position, measurement.attributes | live |
+| Seesaw River (`balance_bay`) | Pixel the Chameleon | MATH · Equal Sides | equality.relation, unknown_position | live |
 | Jaguar Rocks | Sage the Jaguar | MATH · Quick Looks | number_sense.subitize | 1 |
 | Toucan Treetops | Palette the Toucan | MATH · Patterns & Sorting | match, patterns.repeat, extend_create, growing, data.sort_classify | 1 |
 | Hammock Hollow | Zen the Sloth | MATH · Adding & Taking Away | join_separate_10, story_problems_10, number_bonds_10, within_5 | 1b |
+| Butterfly Meadow (`butterfly_meadow`, 2026-12-10) | Journey the Butterfly | MATH · Heavier & Lighter | measurement.compare_weight (K.MD.A.1-2, weight) | charted |
 
 **2. Coral Reef.** Host: **Shelly the Hermit Crab**. Math: taking away, story problems, counting to 120. Trip: a little bubble boat. 4 areas.
 
@@ -249,7 +250,7 @@ The World map is the top screen, one tap from anywhere.
 - **Living scenery.** As areas are helped, a land's painting blooms on the World map, so progress shows at world scale too.
 - **You are here.** The land the child is in wears a thick orange ring. No animal moves with the child (2026-12-10).
 - **Suggested next.** The land holding the suggested area has a soft glow. With reduced motion it is a still ring. The narrator says "Let's visit Word Waterfall!"
-- **World key (for grown-ups).** A button behind the parental gate opens a table with the numbers: 3 subjects, 14 lands, 65 areas, and how many are open now. It shows each subject and each land with the share of skills mastered as a percentage. This is where "how many areas there are" appears as a number.
+- **World key (for grown-ups).** A button behind the parental gate opens a table with the numbers: 3 subjects, 14 lands, 66 areas, and how many are open now. It shows each subject and each land with the share of skills mastered as a percentage. This is where "how many areas there are" appears as a number.
 - **Starlit Space** is the starry band above the map. The Star Rocket flies there from Sky Isles. Souvenirs from the lands decorate the rocket, but they never gate the trip, because the world stays open.
 
 ### A land's own map
@@ -290,7 +291,7 @@ From anywhere, any area is at most three taps away: the globe, then the land, th
 
 ## 5. Hosts and characters
 
-**The rule (Tyler, 2026-11-02).** *"Each environment should have its own animals that are for that environment. Every individual animal will also have its own voice and tone."* The spec animals live in the Jungle, except Newton the Elephant, who has guided Clean-Up Creek in Rainy Wetlands since 2026-12-10. Every other land is guided only by animals that live there: 57 natives, four to six per land, each guiding one area (`NATIVES` in `game/characters/roster.ts`, cast ids in `game/characters/types.ts`). A land's host is the guide of its first area. There is no world guide (2026-12-10): the narrator speaks the World-map and story lines, and each place's own animal gives that place's hints. Newton the Elephant guides one place, Clean-Up Creek in Rainy Wetlands.
+**The rule (Tyler, 2026-11-02).** *"Each environment should have its own animals that are for that environment. Every individual animal will also have its own voice and tone."* The spec animals live in the Jungle, except Newton the Elephant, who has guided Clean-Up Creek in Rainy Wetlands since 2026-12-10. Every other land is guided only by animals that live there: 57 natives, four to six per land, each guiding one area (`NATIVES` in `game/characters/roster.ts`, cast ids in `game/characters/types.ts`). A land's host is the guide of its first area. There is no world guide (2026-12-10): the narrator speaks the World-map and story lines, and each place's own animal gives that place's hints. Newton the Elephant guides one place, Clean-Up Creek in Rainy Wetlands. Zen and Journey have one place each too (2026-12-10): Zen guides Hammock Hollow and Journey guides Butterfly Meadow; neither calms or celebrates in other places (the animal of the place being played does).
 
 | Land | Host | Its animals |
 |---|---|---|
@@ -325,7 +326,7 @@ From anywhere, any area is at most three taps away: the globe, then the land, th
 | `balance_bay` | Seesaw River | Pixel | Wonderlings Jungle, area 4 (MATH · Equal Sides) |
 
 - **The ids do not change**, so saved progress, `attempts` and the Godot build all still match.
-- The Jungle grows from 4 areas to 7: Jaguar Rocks, Toucan Treetops and Hammock Hollow join, each needing a stage and a trail stop on the jungle painting.
+- The Jungle grows from 4 areas to 8: Jaguar Rocks, Toucan Treetops, Hammock Hollow and Butterfly Meadow (2026-12-10) join, each needing a stage and a trail stop on the jungle painting.
 - `REGIONS` becomes a view derived from `story/lands.ts`.
 - `JUNGLE_REGIONS`, `regionOf` and `guideFor` in `game/guides.ts` change in the same way. They will look up the area for any skill in any land, not only the four Jungle ids.
 - `STATION_LOOK` moves into `Place`, as Wave 0 plans.

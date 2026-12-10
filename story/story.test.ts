@@ -40,15 +40,15 @@ describe("the saga's lands", () => {
     expect(LANDS.map((l) => l.order)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]); // world-design §1: 14 lands
     for (const land of LANDS) {
       expect(land.places.length, land.name).toBeGreaterThanOrEqual(1); // every land has an area
-      expect(land.places.length, land.name).toBeLessThanOrEqual(7); // and at most seven (the Jungle)
+      expect(land.places.length, land.name).toBeLessThanOrEqual(8); // and at most eight (the Jungle, with Butterfly Meadow)
       for (const p of land.places) expect(p.skills.length, p.id).toBeGreaterThanOrEqual(1), expect(p.skills.length, p.id).toBeLessThanOrEqual(5); // Toucan Treetops carries five
     }
   });
 
   it("gives each land the number of areas in world-design §3", () => {
-    const want: Record<string, number> = { jungle: 7, reef: 4, sky: 4, desert: 4, mountains: 4, savanna: 4, polar: 4, space: 4, waterfall: 6, orchard: 5, town: 5, grove: 4, canyon: 5, wetlands: 5 }; // world-design §3 headings
+    const want: Record<string, number> = { jungle: 8, reef: 4, sky: 4, desert: 4, mountains: 4, savanna: 4, polar: 4, space: 4, waterfall: 6, orchard: 5, town: 5, grove: 4, canyon: 5, wetlands: 5 }; // world-design §3 headings
     expect(Object.fromEntries(LANDS.map((l) => [l.id, l.places.length]))).toEqual(want); // per-land area count
-    expect(LANDS.reduce((n, l) => n + l.places.length, 0)).toBe(65); // world-design §1: 65 areas (Clean-Up Creek joined Rainy Wetlands, 2026-12-10)
+    expect(LANDS.reduce((n, l) => n + l.places.length, 0)).toBe(66); // world-design §1: 66 areas (Clean-Up Creek joined Rainy Wetlands and Butterfly Meadow the Jungle, 2026-12-10)
   });
 
   it("puts every story land on the World map and every World land in the story", () => {
@@ -71,11 +71,33 @@ describe("the saga's lands", () => {
     for (const p of livePlaces(jungle)) for (const s of p.skills) expect(SKILL_DAG[s], s).toBeDefined(); // every live place's skills are taught
   });
 
-  it("lists the Jungle's three new areas after its four regions, charting those not open yet, and nowhere else", () => {
-    expect(LANDS[0].places.map((p) => p.charted === true)).toEqual([false, false, false, false, false, false, false]); // the regions, then Jaguar Rocks, Toucan Treetops and Hammock Hollow, all open
-    expect(LANDS[0].places.slice(4).map((p) => p.id)).toEqual(["jaguar_rocks", "toucan_treetops", "hammock_hollow"]); // world-design §3 table 1
+  it("lists the Jungle's newer areas after its four regions, charting those not open yet, and nowhere else", () => {
+    expect(LANDS[0].places.map((p) => p.charted === true)).toEqual([false, false, false, false, false, false, false, true]); // the regions, then Jaguar Rocks, Toucan Treetops and Hammock Hollow, all open, then Butterfly Meadow (charted)
+    expect(LANDS[0].places.slice(4).map((p) => p.id)).toEqual(["jaguar_rocks", "toucan_treetops", "hammock_hollow", "butterfly_meadow"]); // world-design §3 table 1, then Butterfly Meadow (2026-12-10)
     for (const land of LANDS.filter((l) => l.status !== "open")) for (const p of land.places) expect(p.charted, p.id).toBeUndefined(); // the flag only marks areas of an open land
     for (const p of LANDS[0].places.filter((x) => x.charted)) for (const s of p.skills) expect(SKILL_DAG[s], s).toBeUndefined(); // a charted area has no playable skill
+  });
+
+  it("gives Journey one place of her own: Butterfly Meadow, charted, the only home of weight comparison", () => {
+    const places = LANDS.flatMap((l) => l.places.map((p) => ({ land: l.id, p })));
+    const meadow = places.find((x) => x.p.id === "butterfly_meadow");
+    expect(meadow?.land).toBe("jungle");
+    expect(meadow?.p).toMatchObject({ name: "Butterfly Meadow", topic: "Heavier & Lighter", charted: true, skills: ["measurement.compare_weight"] });
+    expect(meadow?.p.guide.cast).toBe("journey");
+    expect(meadow?.p.guide.name).toBe("Journey the Butterfly");
+    for (const key of ["stage", "props", "need", "thanks"] as const) expect(meadow?.p[key].length, key).toBeGreaterThan(10);
+    expect(places.filter((x) => x.p.guide.cast === "journey")).toHaveLength(1); // one place each
+    expect(places.filter((x) => x.p.guide.cast === "zen").map((x) => x.p.id)).toEqual(["hammock_hollow"]);
+    const weight = CHARTED_SKILLS.find((s) => s.id === "measurement.compare_weight");
+    expect(weight).toMatchObject({ grade: "K" }); // charted, Kindergarten (K.MD.A.1-2)
+    expect(SKILL_DAG["measurement.compare_weight"]).toBeUndefined(); // not in the live mastery graph until it opens
+    // No other place teaches weight: no other skill id or topic speaks of weight, heavier or lighter.
+    const others = places.filter((x) => x.p.id !== "butterfly_meadow");
+    for (const { p } of others) {
+      expect(p.skills.filter((id) => /weight|heav/.test(id)), p.id).toEqual([]);
+      expect(p.topic ?? "", p.id).not.toMatch(/heav|weigh|lighter/i);
+    }
+    expect(places.find((x) => x.p.id === "kite_ridge")?.p.skills.some((id) => id.startsWith("measurement.compare_length"))).toBe(true); // Kite Ridge keeps length
   });
 
   it("gives every skill exactly one home, and every home skill exists", () => {

@@ -124,14 +124,14 @@ const BACKGROUND_PREFIX = "background."; // ids look like "background.fact_fores
  * the chosen background id, the motion flags. Returns the jungle painting for the starting path or a
  * place, or the whole-jungle map painting.
  */
-function ChosenBackdrop({ backgroundId, calm, calmGuide, reducedMotion }: { backgroundId: string | undefined; calm: boolean; calmGuide: boolean; reducedMotion: boolean }) {
+function ChosenBackdrop({ backgroundId, calm, reducedMotion }: { backgroundId: string | undefined; calm: boolean; reducedMotion: boolean }) {
   const item = backgroundId ? rewardById(backgroundId) : undefined; // the chosen background, if it is a known one
   if (item && item.art.source === "jungle-scene" && backgroundId === `${BACKGROUND_PREFIX}jungle_map`) {
     // The whole jungle as one wide picture, covering the screen behind the content.
     return <div aria-hidden="true" data-testid="chosen-backdrop" data-background={backgroundId} className="absolute inset-0" style={{ backgroundImage: `url(${rewardArtUrl(item)})`, backgroundSize: "cover", backgroundPosition: "center" }} />;
   }
   const region = backgroundId?.startsWith(BACKGROUND_PREFIX) ? backgroundId.slice(BACKGROUND_PREFIX.length) : ""; // "fact_forest" from "background.fact_forest"
-  return <JungleBackdrop variant={REGION_VARIANT[region] ?? "journey"} calm={calm} calmGuide={calmGuide} reducedMotion={reducedMotion} />; // a place's painting, or the jungle path
+  return <JungleBackdrop variant={REGION_VARIANT[region] ?? "journey"} calm={calm} reducedMotion={reducedMotion} />; // a place's painting, or the jungle path
 }
 
 /** The field journal is opened from the map, so it loads on the first visit instead of with the app. */
@@ -203,12 +203,11 @@ function Screen({
   backdrop?: ReactNode;
   children: ReactNode;
 }) {
-  const calmGuide = !view.startsWith("activity") || SHOW_PLAY_GUIDES; // no calm-mode Zen behind play while no guide is drawn
   return (
     // Exactly one screen tall and never scrolls (Tyler, 2026-11-01: "I don't want the kids to have to scroll at all"):
     // each view lays itself out inside this frame.
     <main className="relative flex h-[100dvh] flex-col overflow-hidden px-3 py-2 sm:px-8 sm:py-4">
-      {backdrop ?? (variant ? <JungleBackdrop variant={variant} calm={calm} calmGuide={calmGuide} reducedMotion={reducedMotion} /> : <ChosenBackdrop backgroundId={background} calm={calm} calmGuide={calmGuide} reducedMotion={reducedMotion} />)} {/* the given painting, else this screen's scene, else the child's chosen background */}
+      {backdrop ?? (variant ? <JungleBackdrop variant={variant} calm={calm} reducedMotion={reducedMotion} /> : <ChosenBackdrop backgroundId={background} calm={calm} reducedMotion={reducedMotion} />)} {/* the given painting, else this screen's scene, else the child's chosen background */}
       <div key={view} data-testid="screen" data-view={view} className={`jg-view-in relative z-10 flex min-h-0 flex-1 flex-col ${grownUp ? "overflow-y-auto" : ""}`}>
         <Suspense fallback={null}>{children}</Suspense> {/* a lazy screen shows nothing for the moment its chunk loads (from the offline cache) */}
       </div>
@@ -700,7 +699,6 @@ export default function App() {
           soundscapeAvailable={soundscapeOn()} // the Music and Sound effects rows, once the soundscape is on
           onPreview={previewSound} // hear a new level
           deviceReducesMotion={osReducedMotion}
-          reducedMotion={reducedMotion}
         />
       </Screen>
     );

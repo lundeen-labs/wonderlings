@@ -15,8 +15,12 @@
  * of each station, where each picture starts; Sage the Jaguar with the last skill of each station,
  * where each story ends (Seesaw River's two last skills, Equa and Boxy: Equa was its last before Boxy
  * came, and a save must never lose a heart it earned); Zen the Sloth with the skills that take patient, careful building (make
- * ten, teen numbers, tens and ones); and Journey the Butterfly, who celebrates growth, with every
- * skill.
+ * ten, teen numbers, tens and ones); and Journey the Butterfly with every skill.
+ *
+ * Zen and Journey each live in one place of their own (Hammock Hollow and Butterfly Meadow, both charted, not
+ * open yet, 2026-12-10) and no longer calm or celebrate in every activity. Their friendships keep exactly the
+ * Wonderling ids they had, because hearts are a count of those ids and a save must never lose one: Journey's
+ * friendship is the slow one that grows with all your progress while her meadow is being painted.
  */
 
 import type { JungleId } from "../game/characters/types"; // a drawn jungle animal (the region guides and friends are all from the Jungle)
@@ -41,7 +45,7 @@ export const FRIENDS: readonly Friend[] = [
   // Equa stays (it was Seesaw River's last skill before Boxy), so a save never loses a heart it earned.
   { animal: "sage", wonderlingIds: ["moreless", "sumo", "rodney", "equa", "boxy"], grows: "Sage grows closer with the last skills of each place, where its story ends." },
   { animal: "zen", wonderlingIds: ["tenny", "teenie", "rodney"], grows: "Zen grows closer with the skills that take careful building." },
-  { animal: "journey", wonderlingIds: WONDERLINGS.map((m) => m.id), grows: "Journey grows closer with every skill you master." },
+  { animal: "journey", wonderlingIds: WONDERLINGS.map((m) => m.id), grows: "Journey grows closer with every skill you master, while she waits in Butterfly Meadow." }, // every id kept: hearts never drop
 ];
 
 /** Hearts earned with this friend: how many of its skills are mastered. Whole numbers only. */

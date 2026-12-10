@@ -101,7 +101,7 @@ flowchart LR
 | 5 | Snowy Mountains | charted | 1-2 | Switchback Trail (Gracie, mountain goat), Pine Hollow (Marty, marmot), Snow Lodge (Luna, snow leopard), Summit Market (Yuki, yak) | mountain train | brass bell |
 | 6 | Sunny Savanna | charted | 2-3 | Acacia Shade (Mo, meerkat), Waterhole (Gigi, giraffe), Termite Towers (Ziggy, zebra), Baobab Bridge (Leo, lion cub) | safari jeep | jeep wheels |
 | 7 | Polar Ice | charted | 3 | Igloo Village (Frost, arctic fox), Puffin Cliffs (Poppy, puffin), Aurora Pond (Bo, polar bear), Whale Bay (Bella, beluga) | icebreaker | rocket fins |
-| 8 | Starlit Space | charted | 3 | Moon Garden (Journey), Planet Parade (Sage), Comet Slide (Echo), Star Bridge (Twinkle) | Star Rocket | the Star Map |
+| 8 | Starlit Space | charted | 3 | Moon Garden (Lumi), Planet Parade, Comet Slide, Star Bridge (Twinkle); its own natives guide it (Journey's one place is Butterfly Meadow in the Jungle, 2026-12-10) | Star Rocket | the Star Map |
 
 Each place in `lands.ts` carries its stage (the painted spot the guide stands on), the props that
 embody its math (shells in tide-pool ten-frames, kite tails measured end to end, igloo floors tiled

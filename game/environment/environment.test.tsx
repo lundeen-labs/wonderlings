@@ -99,10 +99,11 @@ describe("JungleBackdrop", () => {
     expect(screen.getByTestId("jungle-backdrop")).toHaveAttribute("data-still", "true");
   });
 
-  it("calm mode holds still and shows Zen", () => {
+  it("calm mode holds still and lays no animal over the scene (Zen lives in Hammock Hollow only)", () => {
     renderAt(<JungleBackdrop calm />);
     expect(screen.getByTestId("jungle-backdrop")).toHaveAttribute("data-still", "true");
-    expect(screen.getByTestId("calm-zen").querySelector('[data-animal="zen"]')).not.toBeNull();
+    expect(screen.queryByTestId("calm-zen")).toBeNull();
+    expect(screen.getByTestId("jungle-backdrop").querySelector("[data-animal]")).toBeNull();
   });
 
   it("moves the camera by sliding each layer box", () => {

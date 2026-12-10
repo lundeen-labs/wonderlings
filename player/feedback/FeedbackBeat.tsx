@@ -23,7 +23,7 @@ export interface FeedbackBeatProps {
 
 /**
  * The celebration card, in the play screen's words row beside the board while the board celebrates (confetti,
- * the placed pieces jumping, the guide's celebration, Journey the Butterfly for a mastered skill).
+ * the placed pieces jumping, the guide's celebration, its biggest cheer for a mastered skill).
  * The machine holds the `celebrating` phase for the guide's celebration length; tap-to-continue can
  * cut it short (never a forced wait).
  *

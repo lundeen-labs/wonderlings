@@ -7,7 +7,7 @@
  * The Jungle is open: its four regions are the world map's first live places, with the same ids and skills
  * (`rewards/catalog.ts`); its three newer areas, Jaguar Rocks (quick looks), Toucan Treetops (patterns and
  * sorting) and Hammock Hollow (number bonds), play beside them as stations of their own (their items carry
- * `place`). An area marked `charted: true` is designed, shown as being painted, and counted toward nothing
+ * `place`); Butterfly Meadow, Journey's one place (2026-12-10), is charted. An area marked `charted: true` is designed, shown as being painted, and counted toward nothing
  * until it ships (`livePlaces` below is how every reader skips it). The other thirteen lands are charted: each has
  * its places, guides, stages, props, vehicle and souvenir decided, and its skills in `skills.ts`; it
  * opens when its skills have activities and its paintings are drawn.
@@ -142,12 +142,9 @@ export const LANDS: readonly Land[] = [
         need: "The seesaw tips! Pixel needs both sides the same.",
         thanks: "The seesaw is balanced! You made both sides equal.",
       }),
-      // The Jungle's three new areas (world-design §3 table 1), all playing: Jaguar Rocks (quick looks), Toucan
-      // Treetops (patterns and sorting) and Hammock Hollow (number bonds).
+      // The Jungle's newer areas (world-design §3 table 1): Jaguar Rocks, Toucan Treetops and Hammock Hollow play; Butterfly Meadow (2026-12-10) is charted.
       {
-        id: "jaguar_rocks", // stable id (docs/curriculum/architecture.md)
-        name: "Jaguar Rocks", // the area's name
-        topic: "Quick Looks", // the topic card: MATH · Quick Looks
+        id: "jaguar_rocks", name: "Jaguar Rocks", topic: "Quick Looks", // stable id (docs/curriculum/architecture.md); the topic card: MATH · Quick Looks
         guide: guide(cast(SAGE_SPOTS, "One quick look!")), // Sage, whose spots are the quick looks
         stage: "A flat, sunny rock on the jaguar's rocky hill.", // where Sage stands
         props: "Spots on rock dice, paw prints, fireflies and fingers, shown in groups to see at a glance; stone number cards.", // never flashed or hidden: the groups stay in view
@@ -156,9 +153,7 @@ export const LANDS: readonly Land[] = [
         thanks: "You saw how many in one quick look!", // said when the area is helped
       },
       {
-        id: "toucan_treetops", // stable id (docs/curriculum/architecture.md)
-        name: "Toucan Treetops", // the area's name
-        topic: "Patterns & Sorting", // the topic card: MATH · Patterns & Sorting (open: pattern strips and sort bins)
+        id: "toucan_treetops", name: "Toucan Treetops", topic: "Patterns & Sorting", // stable id (docs/curriculum/architecture.md); the topic card: MATH · Patterns & Sorting (open: pattern strips and sort bins)
         guide: guide(cast(PALETTE_BEAK, "What comes next?")), // Palette, the artist of colours and patterns
         stage: "A painted perch high in the treetops.", // where Palette stands
         props: "Feather patterns to copy, extend and grow; fruit to match and sort into baskets.", // what the favours are made of
@@ -167,15 +162,17 @@ export const LANDS: readonly Land[] = [
         thanks: "You found the part that repeats, every time!", // said when the area is helped
       },
       {
-        id: "hammock_hollow", // stable id (docs/curriculum/architecture.md)
-        name: "Hammock Hollow", // the area's name
-        topic: "Adding & Taking Away", // the topic card: MATH · Adding & Taking Away
+        id: "hammock_hollow", name: "Hammock Hollow", topic: "Adding & Taking Away", // stable id (docs/curriculum/architecture.md); the topic card: MATH · Adding & Taking Away
         guide: guide(cast(ZEN_HANG, "Slowly, one at a time.")), // Zen, who drops and gathers coconuts slowly
         stage: "A hammock between two trees in a quiet hollow.", // where Zen hangs
         props: "Coconuts that drop into the hammock and roll out; frogs that hop on and off a log.", // what the favours are made of
         skills: ["operations.join_separate_10", "operations.story_problems_10", "operations.number_bonds_10", "fluency.within_5"], // world-design §3
         need: "Coconuts drop in and roll out. How many does Zen have now?", // what the place needs
         thanks: "You counted what came in and what rolled out!", // said when the area is helped
+      },
+      {
+        id: "butterfly_meadow", name: "Butterfly Meadow", topic: "Heavier & Lighter", charted: true, skills: ["measurement.compare_weight"], // Journey's one place (land-alignment.md, Fixed 2026-12-10): K.MD.A.1-2, weight only; length is Kite Ridge's
+        guide: guide(cast({ cast: "journey", animal: "Butterfly", sound: "Flutter, flutter!", fact: "A butterfly tastes with its feet.", factSource: "https://animals.sandiegozoo.org/animals/butterfly" }, "Which one is heavier?")), stage: "A big daisy in a sunny meadow of flowers.", props: "A flower scale with two petal pans: pebbles, seeds and berries to hold and compare.", need: "Journey's flower scale tips! Which one is heavier?", thanks: "You found the heavier one and the lighter one, every time!", // San Diego Zoo: butterflies taste with their feet
       },
     ],
   },

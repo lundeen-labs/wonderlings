@@ -10,12 +10,11 @@
  * painting now.
  *
  * The scene slides a little when the camera moves (parallax). Reduced motion or calm mode holds the
- * light still; calm mode also softens the scene and shows Zen the Sloth hanging from the canopy.
+ * light still; calm mode also softens the scene (no animal is laid over it: Zen lives in Hammock Hollow only).
  * Purely decorative (`aria-hidden`).
  */
 
 import { type CSSProperties, type ReactNode, useRef } from "react";
-import { Character } from "../characters";
 import { usePoseOnly } from "../characters/motionGate";
 import { PALETTE } from "../palette";
 import { LivingPainting } from "./LivingPainting";
@@ -45,10 +44,8 @@ export function sceneUrl(variant: JungleVariant, n: number): string {
 
 export interface JungleBackdropProps {
   variant?: JungleVariant;
-  /** Calm mode: fewer things on screen, everything still, and Zen the Sloth hangs from the canopy. */
+  /** Calm mode: fewer things on screen, everything still and softened. */
   calm?: boolean;
-  /** false: no Zen in calm mode (the play screen while SHOW_PLAY_GUIDES is off: no guide while a child plays). */
-  calmGuide?: boolean;
   reducedMotion?: boolean;
   /** Where the camera looks, each coordinate in [0, 1] across the screen. Without it, the pointer leads. */
   focus?: { x: number; y: number } | null;
@@ -92,7 +89,7 @@ const LAYER_CSS =
   ".jg-layer { transition: transform 900ms cubic-bezier(.22,.9,.3,1); will-change: transform; }" +
   ' [data-still="true"] .jg-layer { transition: none; }';
 
-export function JungleBackdrop({ variant = "journey", calm = false, calmGuide = true, reducedMotion = false, focus = null, mode = "fixed" }: JungleBackdropProps) {
+export function JungleBackdrop({ variant = "journey", calm = false, reducedMotion = false, focus = null, mode = "fixed" }: JungleBackdropProps) {
   const still = usePoseOnly(reducedMotion, calm);
   const ref = useRef<HTMLDivElement | null>(null);
   useParallaxCamera(ref, still, focus);
@@ -126,11 +123,6 @@ export function JungleBackdrop({ variant = "journey", calm = false, calmGuide = 
         />
       </Layer>
       {calm && <div style={{ ...FILL, background: "rgba(255, 255, 255, 0.22)" }} />}
-      {calm && calmGuide && (
-        <div data-testid="calm-zen" style={{ position: "absolute", top: 0, right: "7%" }}>
-          <Character animal="zen" state="idle" size={132} calm />
-        </div>
-      )}
     </div>
   );
 }

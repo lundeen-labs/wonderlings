@@ -10,8 +10,8 @@
  * `story.test.ts` keeps the two graphs together and free of cycles.
  *
  * The World (docs/product/world-design.md §3) adds three kinds of charted skill here:
- *   - the Jungle's three new areas (Jaguar Rocks, Toucan Treetops, Hammock Hollow), with the ids and
- *     prerequisites of docs/curriculum/architecture.md (PreK and K strands);
+ *   - the Jungle's four new areas (Jaguar Rocks, Toucan Treetops, Hammock Hollow, Butterfly Meadow), with
+ *     the ids and prerequisites of docs/curriculum/architecture.md (PreK and K strands);
  *   - reading, in the order of the Common Core Foundational Skills (RF): phonological awareness
  *     (RF.K.2 a to e) in Word Waterfall, print and phonics (RF.K.1, RF.K.3, RF.1.2, RF.1.3) in Alphabet
  *     Orchard, then words, sentences and fluency (RF.K.3.c, RF.1.3, RF.K.4, RF.1.4) in Storybook Town.
@@ -35,6 +35,9 @@ export const CHARTED_SKILLS: readonly ChartedSkill[] = [
   // Wonderlings Jungle: the three new areas are open. Jaguar Rocks' quick looks, Toucan Treetops' five skills
   // (matching, patterns, sorting) and Hammock Hollow's four (adding to and taking from, story problems, number
   // bonds, facts within 5) live in `SKILL_DAG` (mastery/dag.ts).
+  // Butterfly Meadow (2026-12-10): the weight half of K.MD.A.1-2 (Head Start ELOF P-MATH 8), direct comparison of two
+  // objects, heavier or lighter. Its own skill, so no other place teaches weight; Kite Ridge keeps length only.
+  s("measurement.compare_weight", "Which is heavier, which is lighter", "K", ["number_sense.compare"], "balance scale"), // Butterfly Meadow: K.MD.A.1-2
 
   // Coral Reef: every place is open. Shell Beach and Kelp Forest's four subtraction skills, Octopus Cave's two
   // (counting to 120, ten more and ten less) and Coral Garden's three (story problems, adding three, turn-around

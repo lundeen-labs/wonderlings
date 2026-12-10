@@ -13,15 +13,15 @@ export const FIXTURE_RATE = 48000;
  * Places added to story/lands.ts after MUSIC's last render (public/audio/music/manifest.json): their area motif
  * needs a line in their land's sheet (scripts/music/sheets) and the next `npm run music:build`. Until then the
  * land's bed and motif play there with no area motif (audio/musicLoader.ts treats a missing area loop as none).
- * Clean-Up Creek: Newton's place in Rainy Wetlands (2026-12-10).
+ * Clean-Up Creek: Newton's place in Rainy Wetlands; Butterfly Meadow: Journey's place in the Jungle (2026-12-10).
  */
-export const AREAS_AWAITING_MUSIC: ReadonlySet<string> = new Set(["cleanup_creek"]);
+export const AREAS_AWAITING_MUSIC: ReadonlySet<string> = new Set(["cleanup_creek", "butterfly_meadow"]);
 const MARGIN = 24000;
 
 /** Loop seconds, area-loop seconds and the land's places (story/lands.ts), per land. */
 const TABLE: Record<SoundLandId, { loop: number; area: number; areas: string[]; profile?: "quiet" }> = {
   world: { loop: 30, area: 30, areas: [] },
-  jungle: { loop: 24, area: 12, areas: ["number_meadow", "fact_forest", "place_valley", "balance_bay", "jaguar_rocks", "toucan_treetops", "hammock_hollow"] },
+  jungle: { loop: 24, area: 12, areas: ["number_meadow", "fact_forest", "place_valley", "balance_bay", "jaguar_rocks", "toucan_treetops", "hammock_hollow", "butterfly_meadow"] },
   reef: { loop: 24, area: 12, areas: ["shell_beach", "kelp_forest", "coral_garden", "octopus_cave"] },
   sky: { loop: 27, area: 9, areas: ["cloud_meadow", "kite_ridge", "balloon_port", "sundial_peak"] },
   desert: { loop: 30, area: 15, areas: ["oasis", "cactus_garden", "dune_ridge", "sunset_tent"] },

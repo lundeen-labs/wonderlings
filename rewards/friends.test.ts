@@ -54,7 +54,32 @@ describe("Jungle Friends", () => {
     }
   });
 
-  it("has no game-wide mentor friend, and Journey grows with every skill", () => {
+  it("no friend loses a heart any save earned: all 1024 sets of the ten Wonderlings, against the friendships of 2026-12-10", () => {
+    // The friendships as they stood when Zen and Journey each got one place of their own (2026-12-10).
+    const ALL_IDS = WONDERLINGS.map((m) => m.id);
+    const before: Record<string, string[]> = {
+      beaker: ["tally", "nextdoor", "howmany", "moreless"],
+      rhythm: ["tenny", "sumo"],
+      atlas: ["teenie", "rodney"],
+      pixel: ["equa", "boxy"],
+      echo: ["howmany", "moreless", "equa"],
+      palette: ["tally", "tenny", "teenie", "equa"],
+      sage: ["moreless", "sumo", "rodney", "equa", "boxy"],
+      zen: ["tenny", "teenie", "rodney"],
+      journey: ALL_IDS,
+    };
+    expect(ALL_IDS).toHaveLength(10);
+    expect(Object.keys(before).sort()).toEqual(FRIENDS.map((f) => f.animal).sort()); // no friend dropped
+    for (let mask = 0; mask < 1 << ALL_IDS.length; mask++) {
+      const owned = new Set(ALL_IDS.filter((_, i) => mask & (1 << i)));
+      for (const f of FRIENDS) {
+        const was = before[f.animal].filter((id) => owned.has(id)).length;
+        expect(friendshipHearts(f, owned), `${f.animal} ${[...owned]}`).toBeGreaterThanOrEqual(was);
+      }
+    }
+  });
+
+  it("has no game-wide mentor friend; Journey keeps every skill's heart (saves never lose one), as a friendship, not a role", () => {
     expect(FRIENDS.some((f) => f.animal === "newton")).toBe(false); // Newton is no companion or math mentor
     const journey = FRIENDS.find((f) => f.animal === "journey");
     expect(journey?.wonderlingIds.length).toBe(WONDERLINGS.length);

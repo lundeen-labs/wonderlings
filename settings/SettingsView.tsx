@@ -1,5 +1,4 @@
 import { ALL_AREAS_OPEN } from "../core/constants";
-import { Character } from "../game/characters";
 import { jungleButton } from "../game/environment/ui";
 import type { Settings } from "./settings";
 
@@ -18,7 +17,6 @@ export interface SettingsViewProps {
   onPreview?: (kind: "music" | "effects", level: number) => void;
   /** The device's system asks for less motion; offers the "Play animations" switch. */
   deviceReducesMotion?: boolean;
-  reducedMotion?: boolean;
 }
 
 interface ToggleRowProps {
@@ -27,14 +25,11 @@ interface ToggleRowProps {
   description: string;
   on: boolean;
   onToggle: () => void;
-  /** A friend beside the row (Zen the Sloth for calm mode). */
-  friend?: React.ReactNode;
 }
 
-function ToggleRow({ testid, label, description, on, onToggle, friend }: ToggleRowProps) {
+function ToggleRow({ testid, label, description, on, onToggle }: ToggleRowProps) {
   return (
     <div className="jg-plaque flex items-center justify-between gap-4 px-4 py-3">
-      {friend}
       <div className="min-w-0 flex-1 text-left">
         <div className="text-[22px] font-black">{label}</div>
         <div className="text-[15px] font-bold">{description}</div>
@@ -153,7 +148,7 @@ function LevelRow({ id, label, description, on, level, blocked, onChange }: Leve
 /**
  * Presentational settings panel. Owns no state and no persistence: every toggle
  * calls `onChange` with the full next `Settings` object, and the parent (shell)
- * persists + re-renders. Switches for calm mode (Zen the Sloth sits beside it),
+ * persists + re-renders. Switches for calm mode (no animal sits beside it: Zen lives in Hammock Hollow only),
  * reduce motion, sound and unlocking every station, plus a Done control. Under Sound, while the soundscape is
  * available: Music and nature sounds, and Sound effects, each a switch and a five-step level that plays a short
  * preview when it changes; both rest while the master Sound is off. On a device whose system
@@ -167,7 +162,6 @@ export default function SettingsView({
   soundscapeAvailable = false,
   onPreview,
   deviceReducesMotion = false,
-  reducedMotion,
 }: SettingsViewProps) {
   return (
     <section data-testid="settings" aria-label="Settings" className="mx-auto flex max-w-xl flex-col gap-4 text-jg-ink">
@@ -176,14 +170,9 @@ export default function SettingsView({
       <ToggleRow
         testid="toggle-calm"
         label="Calm mode"
-        description="Softer colours, fewer things on screen, and Zen the Sloth keeps you company."
+        description="Softer colours, fewer things on screen, and everything moves gently."
         on={settings.calmMode}
         onToggle={() => onChange({ ...settings, calmMode: !settings.calmMode })}
-        friend={
-          <span aria-hidden="true" className="-my-2 block shrink-0">
-            <Character animal="zen" state="idle" size={72} calm reducedMotion={reducedMotion} />
-          </span>
-        }
       />
 
       <ToggleRow

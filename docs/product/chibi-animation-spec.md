@@ -169,6 +169,156 @@ Chibi storybook jungle where everything is round and squashy: gumdrop-shaped tre
 
 *Pixel Fly catch: preview pending (`previews/pixel/signature.webp`)*
 
+### Palette the Toucan
+
+**Home:** Toucan Treetops (toucan_treetops): a painted perch high in the treetops, with feather patterns and fruit
+
+**Chibi look:** Round black ball of a toucan with a white bib, a huge bright beak (orange, yellow and green) speckled with dots of paint, big sparkly eyes ringed in blue and tiny stubby wings.
+
+**Expressions:** artsy delighted grin · eyes closed, admiring her work · curious head cock ('What comes next?') · surprised beak open ('Kraa!') · pleased blush with a paint smudge · dreamy, gazing up
+
+**Gestures:**
+- Flourishes a wing like a paintbrush
+- Taps her beak to her chin, thinking
+- Fluffs her feathers into a ball
+- Hops sideways along the perch
+
+**Idle routine** (3 s, every 12-18 s):
+1. Hops sideways along the painted perch
+2. Spots a paint drip on her beak and wipes it with a wing
+3. Fluffs up into a perfectly round ball
+4. Shakes out with a happy flutter
+
+*Palette idle: preview pending (`previews/palette/idle.webp`)*
+
+**Signature action: Feather-pattern painting** (4.5 s, uses The painted perch and its feather patterns):
+1. Dips her beak tip in a squashed berry
+2. Dabs feather prints along the perch: red, blue, red, blue
+3. Stops, tilts her head: what comes next?
+4. Dabs the next red feather, then bows with a wing flourish as little colour sparkles pop off the perch
+
+*Palette Feather-pattern painting: preview pending (`previews/palette/signature.webp`)*
+
+### Zen the Sloth
+
+**Home:** Hammock Hollow (hammock_hollow): a hammock between two trees in a quiet hollow, with coconuts
+
+**Chibi look:** Fluffy tan sloth with a big round head, a cream face, dark eye patches that make a permanent gentle smile, tiny sleepy eyes and long soft curved claws; a little leaf tucked behind one ear.
+
+**Expressions:** peaceful closed-eye smile · slow happy blink · sleepy yawn · calm nod ('Mmm, slowly') · quiet surprise (eyes open very slowly) · content sigh
+
+**Gestures:**
+- Hangs upside down by her arms
+- Slow-motion wave
+- Deep breath in and out, belly rising
+- Stretches her long arms overhead
+
+**Idle routine** (4 s, every 18-26 s):
+1. Rocks very slowly in the hammock
+2. Takes a long breath in; her belly puffs up
+3. Breathes out with a sigh, eyes closing
+4. Gives a tiny slow wave without opening her eyes
+
+*Zen idle: preview pending (`previews/zen/idle.webp`)*
+
+**Signature action: Slow coconut catch** (5 s, uses The hammock and a coconut in Hammock Hollow):
+1. A coconut drops softly from the tree
+2. Zen reaches out very, very slowly
+3. The coconut lands gently in her hammock and rocks it
+4. She hugs it, rolls slowly to hang upside down holding it, and smiles
+
+*Zen Slow coconut catch: preview pending (`previews/zen/signature.webp`)*
+
+### Echo the Parrot
+
+**Home:** The Jungle's wooden signposts along the sandy path between the places, where the land's birdsong carries (lands.ts gives Echo no area of her own)
+
+**Chibi look:** Round scarlet macaw with a giant head, blue-and-yellow wings like little mittens, a curved cream beak, cheeky big eyes in white face patches and a short perky crest.
+
+**Expressions:** chatty open-beak grin · listening, head tilted · excited, crest up · giggling, eyes squeezed · surprised, feathers poofed · encouraging smile
+
+**Gestures:**
+- Cups a wing to her ear
+- Points along the path with a wing
+- Bobs her head up and down
+- Flaps both wings in applause
+
+**Idle routine** (3 s, every 11-17 s):
+1. Shuffles along the top of a signpost
+2. Tilts her head, listening to the birdsong
+3. Bobs her head to it twice
+4. Preens one wing feather and settles
+
+*Echo idle: preview pending (`previews/echo/idle.webp`)*
+
+**Signature action: Signpost echo** (4 s, uses A wooden signpost on the sandy path):
+1. Lands on a signpost and reads the arrow aloud, beak moving
+2. Cups a wing to her ear
+3. Three little speech bubbles bounce back from the trees, each one smaller, like an echo
+4. She claps her wings and the signpost arrow gives a little spin to point the way
+
+*Echo Signpost echo: preview pending (`previews/echo/signature.webp`)*
+
+### Sage the Jaguar
+
+**Home:** Jaguar Rocks (jaguar_rocks): a flat, sunny rock on the jaguar's rocky hill, with spot cards and dice dots
+
+**Chibi look:** Golden jaguar cub with a big round head, round ears, soft rosette spots, round reading glasses on his nose, a fluffy cream muzzle and a long tail with a dark curled tip.
+
+**Expressions:** mysterious half smile · wide-eyed storyteller gasp · knowing wink over his glasses · thinking, glasses pushed up · proud purring smile · sleepy sunbathing blink
+
+**Gestures:**
+- Pushes his glasses up with one paw
+- Raises a paw dramatically mid-story
+- Curls his tail into a question mark
+- Stretches long like a cat
+
+**Idle routine** (3.5 s, every 14-20 s):
+1. Stretches out on the warm rock, front paws forward
+2. Kneads the rock twice
+3. His tail tip flicks up and down
+4. Pushes his glasses up and settles with a purr
+
+*Sage idle: preview pending (`previews/sage/idle.webp`)*
+
+**Signature action: Spot flash** (4 s, uses A spot card on his flat sunny rock):
+1. Sits up on the sunny rock with a paw raised dramatically
+2. Flips a spot card: its dots glow for a moment, matching a patch of his own spots
+3. The glow fades and he covers the card with his paw
+4. Peeks over his glasses with a wink: 'One quick look!'
+
+*Sage Spot flash: preview pending (`previews/sage/signature.webp`)*
+
+### Journey the Butterfly
+
+**Home:** Butterfly Meadow (butterfly_meadow): a big daisy in a sunny meadow of flowers, with a flower scale of two petal pans (Heavier & Lighter)
+
+**Chibi look:** Tiny round butterfly with a big round smiling face and body, curly antennae with star tips, and oversized rounded wings in a sunrise gradient (pink, gold, sky blue) with heart-shaped spots.
+
+**Expressions:** glowing smile · dreamy, eyes closed · delighted gasp · proud sparkle eyes · gentle encouraging smile · giggle with bouncing antennae
+
+**Gestures:**
+- Slow, wide wing flap
+- Twirls in place
+- Wiggles her antennae
+- Blows a kiss of sparkles
+
+**Idle routine** (3.5 s, every 13-20 s):
+1. Rests on the big daisy, wings folded
+2. Opens her wings slowly to catch the sun
+3. Her antennae wiggle as a petal drifts past
+4. Folds her wings again, smiling
+
+*Journey idle: preview pending (`previews/journey/idle.webp`)*
+
+**Signature action: Flower-scale flutter** (4.5 s, uses The flower scale with two petal pans in Butterfly Meadow):
+1. A pebble drops onto one petal pan and a berry onto the other
+2. The scale tips down on the pebble's side; Journey flutters up and points at it: heavier!
+3. She lands softly on the berry's pan, so light the scale does not move
+4. She opens her wings proudly as a little ring of flowers pops open around the scale
+
+*Journey Flower-scale flutter: preview pending (`previews/journey/signature.webp`)*
+
 <a id="reef"></a>
 ## Coral Reef
 

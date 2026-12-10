@@ -7,6 +7,7 @@ Presentational feedback overlays rendered by `ActivityPlayer` for celebration pa
 - `FeedbackBeat.tsx` — Short celebration beat indicator positioned smoothly near the primary control without blocking board pieces.
 - `CorrectionPanel.tsx`, `CorrectionPanel.test.tsx` — Displays diagnostic misconception feedback (`Correction`) paired with non-color cues.
 - `HintPanel.tsx`, `HintPanel.test.tsx` — Renders graduated hint prompts (`ResolvedHint`) without auto-solving on first miss.
+- `CalmBreath.tsx`, `CalmBreath.test.tsx` — The slow breath after a third miss, offered by name by the place's own guide (no animal is drawn on the card).
 
 ## Progress Log
 

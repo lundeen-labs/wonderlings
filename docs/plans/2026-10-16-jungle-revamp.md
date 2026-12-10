@@ -35,10 +35,10 @@ game that matches their personality in the spec.
 | **Atlas the Gorilla** | Gentle giant, careful strength | Guide of **Tower Cliffs** (was Place Valley): stacks bamboo bundles of ten | Powerful but careful lifting and stacking |
 | **Pixel the Chameleon** | Problem solver, changes colour | Guide of **Seesaw River** (was Balance Bay): equality. Turns one colour on both sides when they balance | Colour change, head tilt, curling tail |
 | **Palette the Toucan** | Artist, paint-splattered beak | Host of **Free play** | Graceful flight, paint flourishes |
-| **Zen the Sloth** | Calm meditation guide | Appears in calm mode and offers a slow breath after a third miss | Slow, meditative hang and breath |
+| **Zen the Sloth** | Calm meditation guide | Appears in calm mode and offers a slow breath after a third miss (superseded 2026-12-10: Zen guides Hammock Hollow only; the place's own animal offers the breath) | Slow, meditative hang and breath |
 | **Echo the Parrot** | Social communicator, repeats words | Reads the prompt again ("Say it again"); shows the words in a bubble while audio is off | Wing gestures, head bob |
 | **Sage the Jaguar** | Storyteller with reading glasses | Tells each region's opening story; hosts the grown-ups' play-together cards | Prowl, dramatic storyteller poses |
-| **Journey the Butterfly** | Celebrates milestones as growth | Flies in for the biggest celebration, when a skill is mastered | Floating, wing flap cycle |
+| **Journey the Butterfly** | Celebrates milestones as growth | Flies in for the biggest celebration, when a skill is mastered (superseded 2026-12-10: Journey guides Butterfly Meadow only; the place's own animal celebrates) | Floating, wing flap cycle |
 
 The collection becomes **Jungle Friends**: all 10 animals, each with a friendship level earned only by
 mastering skills (deterministic, never random). The earned ids already stored on devices keep working.
@@ -53,10 +53,10 @@ stateDiagram-v2
   Demonstrate --> Idle
   Idle --> Celebrate1: correct after a hint (1.5 s)
   Idle --> Celebrate2: correct first try (2.5 s)
-  Idle --> Celebrate3: skill mastered, confetti and Journey (3.5 s)
+  Idle --> Celebrate3: skill mastered, confetti and the place's animal (3.5 s)
   Idle --> Encourage: first miss (2 s)
   Idle --> HintGesture: second miss (3 s)
-  Idle --> Support: third miss, Zen offers a breath (4 s)
+  Idle --> Support: third miss, the place's animal offers a breath (4 s)
   Idle --> Attention: no touch for 30 s (2 s)
   Celebrate1 --> Idle
   Celebrate2 --> Idle

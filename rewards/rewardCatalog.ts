@@ -224,7 +224,7 @@ function landStickers(land: Land): RewardItem[] {
   return [...places.flatMap((p) => skillStickers(land, p)), ...places.map((p) => placeSticker(land, p)), landSticker(land)]; // skills, thank-yous, the land
 }
 
-/** Journey the Butterfly's frames for the milestone stickers, in milestone order (Journey celebrates every skill). */
+/** Journey the Butterfly's frames for the milestone stickers, in milestone order (collectible art: she celebrates only in Butterfly Meadow). */
 const MILESTONE_ART: readonly ArtRef[] = [
   spriteArt("journey", "celebrate1", 4), // 1 skill
   spriteArt("journey", "celebrate2", 6), // 3 skills
@@ -321,7 +321,7 @@ const DECORATIVE_THEMES: readonly { id: string; name: string; art: ArtRef }[] = 
 /** Colour and particle sets for the whole app. */
 export const THEMES: readonly RewardItem[] = [
   item({ id: "theme.default", kind: "theme", name: "Jungle", rule: { type: "alwaysOwned" }, art: sceneArt("journey", 1) }), // the app's own colours, always yours
-  item({ id: "theme.calm", kind: "theme", name: "Calm", rule: { type: "alwaysOwned" }, art: spriteArt("zen", "idle", 1) }), // calm colours, pictured by Zen the calm friend, always yours
+  item({ id: "theme.calm", kind: "theme", name: "Calm", rule: { type: "alwaysOwned" }, art: sceneArt("journey", 4) }), // calm colours, pictured by the jungle path painting, no animal (Zen lives in Hammock Hollow only), always yours
   item({ id: "theme.high_contrast", kind: "theme", name: "High contrast", rule: { type: "alwaysOwned" }, art: spriteArt("newton", "idle", 1) }), // strong contrast, pictured by Newton, always yours
   ...DECORATIVE_THEMES.map((t, i) =>
     item({

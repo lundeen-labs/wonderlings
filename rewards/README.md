@@ -35,10 +35,10 @@ lands' skills earn stickers and souvenirs, not Wonderlings.
 
 The child sees the collection as **Jungle Friends** (`CollectionView.tsx`): the nine jungle animals (Newton guides Clean-Up Creek in Rainy Wetlands),
 each with friendship hearts. `friends.ts` says which mastered skills grow which friendship (station
-guides with their station's skills, Journey with every skill,
+guides with their station's skills, Journey with every skill (kept so no save loses a heart; she guides only Butterfly Meadow),
 and so on), read straight from the stored Wonderling ids, so progress saved before the jungle revamp keeps
 its friendships. `FriendshipMoment.tsx` is the banner shown when a skill is mastered: the station's guide
-plays its level-3 celebration with Journey the Butterfly, and the words praise the practising.
+plays its level-3 celebration on its own (no animal flies in from another place), and the words praise the practising.
 
 ## Persistence
 
@@ -53,7 +53,7 @@ after each mastery update and persists any new ids via `putCollected`.
 
 ## Complete Module & Test Inventory
 
-- `index.ts`, `catalog.ts`, `catalog.test.ts`, `award.ts`, `award.test.ts`, `earn.ts`, `earn.test.ts`, `rewardTypes.ts`, `rewardCatalog.ts`, `rewardCatalog.test.ts`, `applyTheme.ts`, `applyTheme.test.ts`, `friends.ts`, `friends.test.ts`, `noVariableRatio.test.ts`, `CollectionView.tsx`, `CollectionView.test.tsx`, `ChooserView.tsx`, `ChooserView.test.tsx`, `MyJungleView.tsx`, `MyJungleView.test.tsx`, `StickerBookView.tsx`, `StickerBookView.test.tsx`, `FriendshipMoment.tsx`, `rewardArt.tsx`.
+- `index.ts`, `catalog.ts`, `catalog.test.ts`, `award.ts`, `award.test.ts`, `earn.ts`, `earn.test.ts`, `rewardTypes.ts`, `rewardCatalog.ts`, `rewardCatalog.test.ts`, `applyTheme.ts`, `applyTheme.test.ts`, `friends.ts`, `friends.test.ts`, `noVariableRatio.test.ts`, `CollectionView.tsx`, `CollectionView.test.tsx`, `ChooserView.tsx`, `ChooserView.test.tsx`, `MyJungleView.tsx`, `MyJungleView.test.tsx`, `StickerBookView.tsx`, `StickerBookView.test.tsx`, `FriendshipMoment.tsx`, `FriendshipMoment.test.tsx`, `rewardArt.tsx`.
 
 ## Progress Log
 

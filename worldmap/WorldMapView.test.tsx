@@ -194,9 +194,11 @@ describe("WorldMapView", () => {
     expect(host.closest("h1")).toHaveTextContent("Wonderlings Jungle"); // in the Jungle's title, like every land page's host
   });
 
-  it("calm mode shows Zen the Sloth and holds the jungle still", () => {
+  it("calm mode holds the jungle still, with no Zen hanging over the map and no Journey on the nav (one place each)", () => {
     renderMap({}, { calmMode: true });
-    expect(screen.getByTestId("calm-zen").querySelector('[data-animal="zen"]')).not.toBeNull();
+    expect(screen.queryByTestId("calm-zen")).toBeNull();
+    expect(screen.getByTestId("world-map").querySelector('[data-animal="zen"]')).toBeNull(); // Zen lives in Hammock Hollow
+    expect(screen.getByTestId("world-map").querySelector('[data-animal="journey"]')).toBeNull(); // Journey lives in Butterfly Meadow
     expect(screen.getByTestId("jungle-backdrop")).toHaveAttribute("data-still", "true");
     expect(screen.getByTestId("jungle-foreground")).toHaveAttribute("data-still", "true");
   });

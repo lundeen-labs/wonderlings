@@ -7,15 +7,15 @@ import { useActivityMachine } from "./useActivityMachine";
 import { FeedbackBeat } from "./feedback/FeedbackBeat";
 import { HintPanel } from "./feedback/HintPanel";
 import { CorrectionPanel } from "./feedback/CorrectionPanel";
+import { CalmBreath } from "./feedback/CalmBreath"; // the third-miss breath, offered by the place's guide
 import { selectHint } from "./hints";
 import { effectiveLevel } from "./cpa";
 import { correctionFor } from "../content/misconceptions";
 import { narrationDurationMs, speakPrompt, speakText, stopSpeaking } from "../audio/narration";
 import { PropIcon } from "../game/art";
-import { Character, STATE_DURATION_MS, useCharacterDirector } from "../game/characters";
+import { STATE_DURATION_MS, useCharacterDirector } from "../game/characters";
 import { usePoseOnly } from "../game/characters/motionGate";
-import { CALMER, guideFor, hintVoiceFor, MILESTONE, regionOf } from "../game/guides";
-import { PALETTE } from "../game/palette";
+import { guideFor, hintVoiceFor, regionOf } from "../game/guides";
 import { type PieceSkin, praiseFor, storyFor } from "../game/story";
 import { useMediaQuery, useShortScreen } from "../game/viewport";
 import { BoardFitContext } from "../game/boardFit"; // the box the board must fit (no scrolling)
@@ -64,7 +64,7 @@ export interface ActivityPlayerProps {
   firstOfSession?: boolean;
   /**
    * Whether a correct answer now would master a skill (given whether it was a first try). A
-   * mastered skill gets the big celebration: confetti and Journey the Butterfly. Read-only: the
+   * mastered skill gets the big celebration: confetti and the place's guide's biggest cheer. Read-only: the
    * mastery model itself is updated by the session after the beat, exactly as before.
    */
   masteredBy?: (firstTry: boolean) => boolean;
@@ -87,32 +87,6 @@ export interface ActivityPlayerProps {
 export function celebrationState(firstTry: boolean, mastered: boolean): Celebration {
   if (firstTry && mastered) return "celebrate3";
   return firstTry ? "celebrate2" : "celebrate1";
-}
-
-/** Zen the Sloth's offer after a third miss: one slow breath together (the spec's 4 s extended support). */
-function ZenBreath({ misses, motion, reducedMotion, calm }: { misses: number; motion: boolean; reducedMotion: boolean; calm: boolean }) {
-  return (
-    <div
-      data-testid="zen-support"
-      data-animal={SHOW_PLAY_GUIDES ? CALMER : undefined}
-      className={`${motion ? "slide-in " : ""}flex items-center gap-4 rounded-[24px] border-[3px] border-jg-ink bg-[#EEF9F4] px-4 py-2 text-jg-ink`}
-    >
-      <div aria-hidden="true" className="relative shrink-0" style={{ width: SHOW_PLAY_GUIDES ? 76 : 40, height: SHOW_PLAY_GUIDES ? 76 : 40 }}>
-        {/* a breathing circle; with the guides drawn, Zen sits in it */}
-        <svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 92 92" style={{ position: "absolute", inset: 0 }}>
-          <circle className={motion ? "zen-breath" : undefined} cx={46} cy={50} r={42} fill={PALETTE.mint} />
-        </svg>
-        {SHOW_PLAY_GUIDES && (
-          <div style={{ position: "relative" }}>
-            <Character animal={CALMER} state="support" pulse={misses} size={76} reducedMotion={reducedMotion} calm={calm} />
-          </div>
-        )}
-      </div>
-      <p className="m-0 text-lg font-bold">
-        Zen says: let&apos;s take a slow breath together. Breathe in… and out. Then we&apos;ll try again.
-      </p>
-    </div>
-  );
 }
 
 /**
@@ -196,14 +170,14 @@ function FitToBox({ enabled, children }: { enabled: boolean; children: ReactNode
  * `useActivityMachine` (grading, sound effects, the celebration timer and the single `onComplete` call).
  *
  * This component owns the jungle around the board: the region's guide asking for the favour in a
- * speech bubble, Echo's read-again control, the place animal's hints, Zen's breath, Journey's milestone
- * flight, the region's scenery, and the character director that turns the lifecycle into the
+ * speech bubble, Echo's read-again control, and the place's own animal giving the hints, the slow breath
+ * after a third miss and the mastery cheer (one animal, in the corner); the region's scenery, and the character director that turns the lifecycle into the
  * spec's animation states:
  *
  *   open -> welcome (2 s); first item of a session -> demonstrate (3 s) after the welcome;
  *   correct after a hint -> celebrate1 (1.5 s); first try -> celebrate2 (2.5 s);
- *   a mastered skill -> celebrate3 (3.5 s, confetti, Journey); miss 1 -> encourage (2 s);
- *   miss 2 -> hint (3 s); miss 3 and on -> support (4 s, Zen); 30 s with no touch -> attention (2 s).
+ *   a mastered skill -> celebrate3 (3.5 s, confetti, the guide's biggest cheer); miss 1 -> encourage (2 s);
+ *   miss 2 -> hint (3 s); miss 3 and on -> support (4 s, the guide breathes with the child); 30 s with no touch -> attention (2 s).
  *
  * The celebration beat holds for exactly the celebration state's length before advancing.
  * Feedback is colour **and** icon and words, never a buzzer (spec §11); a miss never auto-solves
@@ -413,14 +387,14 @@ export function ActivityPlayer({
   }, [phase]);
   const concreteProp = storyFor(activity).prop;
 
-  // The hint bubble after a miss: the correction and/or the hint, Zen's breath after a third miss, and the
+  // The hint bubble after a miss: the correction and/or the hint, the guide's breath after a third miss, and the
   // "show me with ..." offer. The panels speak as they open (so re-opening the bubble says it again).
   const hintNode =
     phase.name === "hinting" ? (
       <>
         {correction && <CorrectionPanel correction={correction} audioEnabled={audioEnabled} onSpeak={speak} />}
         {hint && <HintPanel key={hintSerial} hint={hint} audioEnabled={audioEnabled} onSpeak={correction ? undefined : speak} onReplay={speak ? () => speak(correction ? `${correction.speech} ${hint.speech}` : hint.speech) : undefined} />}
-        {hintMisses >= 3 && <ZenBreath misses={hintMisses} motion={motion} reducedMotion={reducedMotion} calm={calmMode} />}
+        {hintMisses >= 3 && <CalmBreath speaker={guide} motion={motion} />}
         {cpaLevel !== "concrete" && (isSpatialActivity(activity) || activity.type === "fact_recall") && (
           <button
             type="button"
@@ -524,14 +498,6 @@ export function ActivityPlayer({
           </div>
         </BoardFitContext.Provider>
 
-        {/* A mastered skill: Journey the Butterfly flies in to celebrate the growth (only with the guides drawn). */}
-        {SHOW_PLAY_GUIDES && phase.name === "celebrating" && won === "celebrate3" && (
-          <div aria-hidden="true" data-testid="journey" data-animal={MILESTONE} className="pointer-events-none absolute right-[4%] top-0 z-30">
-            <div className={motion ? "journey-flight" : undefined}>
-              <Character animal={MILESTONE} state="celebrate3" size={120} reducedMotion={reducedMotion} calm={calmMode} />
-            </div>
-          </div>
-        )}
       </div>
     </section>
   );

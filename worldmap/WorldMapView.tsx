@@ -17,7 +17,7 @@ import { Character } from "../game/characters";
 import { usePoseOnly } from "../game/characters/motionGate";
 import { JUNGLE_IDS, type JungleId } from "../game/characters/types"; // a place's guide is a jungle companion
 import type { DisturbanceSource } from "../game/environment/habitat";
-import { jungleButton, LockIcon } from "../game/environment/ui";
+import { HeartIcon, jungleButton, LockIcon } from "../game/environment/ui";
 import { type HabitatResident, useHabitatInteraction } from "../game/environment/useHabitatInteraction";
 import { PALETTE } from "../game/palette";
 import { useMediaQuery, useShortScreen } from "../game/viewport";
@@ -358,8 +358,8 @@ export default function WorldMapView({
           className={navButton}
           style={{ background: PALETTE.peach }}
         >
-          <span aria-hidden="true" className="-my-2 block">
-            <Character animal="journey" state="idle" size={navIcon} calm={calmMode} reducedMotion />
+          <span aria-hidden="true" data-testid="friends-icon" className="block">
+            <HeartIcon filled size={Math.round(navIcon * 0.6)} /> {/* a heart, no animal: Journey lives in Butterfly Meadow only */}
           </span>
           Jungle Friends
         </button>

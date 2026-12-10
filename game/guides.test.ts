@@ -2,7 +2,10 @@ import { describe, expect, it } from "vitest";
 import { CONTENT, isLiveItem, WAITING_CONTENT } from "../content";
 import type { Activity } from "../core/types";
 import { REGIONS } from "../rewards/catalog";
-import { boardThemeFor, guideFor, JUNGLE_REGIONS, placeOf, regionByType, regionOf } from "./guides";
+import * as guides from "./guides";
+import { boardThemeFor, guideFor, hintVoiceFor, JUNGLE_REGIONS, placeOf, regionByType, regionOf } from "./guides";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 
 const base = { id: "x", cpa: "concrete" as const, promptAudio: "a" };
 
@@ -71,5 +74,22 @@ describe("the jungle guides", () => {
     expect(at({ type: "number_line_jump", start: 7, target: 13, step: 6 })).toBe("pond");
     expect(at({ type: "base_ten_compose", value: 34 })).toBe("cliff");
     expect(at({ type: "balance_equation", left: 2, right: 2, missing: "left" })).toBe("river");
+  });
+
+  it("has no game-wide calmer or celebrator: the place's own guide breathes and celebrates", () => {
+    expect("CALMER" in guides).toBe(false);
+    expect("MILESTONE" in guides).toBe(false);
+    for (const activity of CONTENT) {
+      expect(hintVoiceFor(activity), activity.id).toBe(guideFor(activity)); // one animal per place
+      if (guideFor(activity) === "zen") expect(activity.place, activity.id).toBe("hammock_hollow"); // Zen guides Hammock Hollow only
+      expect(guideFor(activity), activity.id).not.toBe("journey"); // Butterfly Meadow is not open yet
+    }
+  });
+
+  it("no source file brings back CALMER or MILESTONE", () => {
+    for (const file of ["game/guides.ts", "player/ActivityPlayer.tsx", "rewards/FriendshipMoment.tsx"]) {
+      const text = readFileSync(resolve(process.cwd(), file), "utf8"); // vitest runs from the repo root
+      expect(text, file).not.toMatch(/\bCALMER\b|\bMILESTONE\b/);
+    }
   });
 });

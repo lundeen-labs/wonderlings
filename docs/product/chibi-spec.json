@@ -218,6 +218,216 @@
      ],
      "length_s": 4
     }
+   },
+   {
+    "id": "palette",
+    "name": "Palette",
+    "species": "Toucan",
+    "home": "Toucan Treetops (toucan_treetops): a painted perch high in the treetops, with feather patterns and fruit",
+    "chibi_look": "Round black ball of a toucan with a white bib, a huge bright beak (orange, yellow and green) speckled with dots of paint, big sparkly eyes ringed in blue and tiny stubby wings.",
+    "expressions": [
+     "artsy delighted grin",
+     "eyes closed, admiring her work",
+     "curious head cock ('What comes next?')",
+     "surprised beak open ('Kraa!')",
+     "pleased blush with a paint smudge",
+     "dreamy, gazing up"
+    ],
+    "gestures": [
+     "Flourishes a wing like a paintbrush",
+     "Taps her beak to her chin, thinking",
+     "Fluffs her feathers into a ball",
+     "Hops sideways along the perch"
+    ],
+    "idle_routine": {
+     "beats": [
+      "Hops sideways along the painted perch",
+      "Spots a paint drip on her beak and wipes it with a wing",
+      "Fluffs up into a perfectly round ball",
+      "Shakes out with a happy flutter"
+     ],
+     "length_s": 3,
+     "every_s": "12-18"
+    },
+    "signature_action": {
+     "name": "Feather-pattern painting",
+     "home_prop": "The painted perch and its feather patterns",
+     "beats": [
+      "Dips her beak tip in a squashed berry",
+      "Dabs feather prints along the perch: red, blue, red, blue",
+      "Stops, tilts her head: what comes next?",
+      "Dabs the next red feather, then bows with a wing flourish as little colour sparkles pop off the perch"
+     ],
+     "length_s": 4.5
+    }
+   },
+   {
+    "id": "zen",
+    "name": "Zen",
+    "species": "Sloth",
+    "home": "Hammock Hollow (hammock_hollow): a hammock between two trees in a quiet hollow, with coconuts",
+    "chibi_look": "Fluffy tan sloth with a big round head, a cream face, dark eye patches that make a permanent gentle smile, tiny sleepy eyes and long soft curved claws; a little leaf tucked behind one ear.",
+    "expressions": [
+     "peaceful closed-eye smile",
+     "slow happy blink",
+     "sleepy yawn",
+     "calm nod ('Mmm, slowly')",
+     "quiet surprise (eyes open very slowly)",
+     "content sigh"
+    ],
+    "gestures": [
+     "Hangs upside down by her arms",
+     "Slow-motion wave",
+     "Deep breath in and out, belly rising",
+     "Stretches her long arms overhead"
+    ],
+    "idle_routine": {
+     "beats": [
+      "Rocks very slowly in the hammock",
+      "Takes a long breath in; her belly puffs up",
+      "Breathes out with a sigh, eyes closing",
+      "Gives a tiny slow wave without opening her eyes"
+     ],
+     "length_s": 4,
+     "every_s": "18-26"
+    },
+    "signature_action": {
+     "name": "Slow coconut catch",
+     "home_prop": "The hammock and a coconut in Hammock Hollow",
+     "beats": [
+      "A coconut drops softly from the tree",
+      "Zen reaches out very, very slowly",
+      "The coconut lands gently in her hammock and rocks it",
+      "She hugs it, rolls slowly to hang upside down holding it, and smiles"
+     ],
+     "length_s": 5
+    }
+   },
+   {
+    "id": "echo",
+    "name": "Echo",
+    "species": "Parrot",
+    "home": "The Jungle's wooden signposts along the sandy path between the places, where the land's birdsong carries (lands.ts gives Echo no area of her own)",
+    "chibi_look": "Round scarlet macaw with a giant head, blue-and-yellow wings like little mittens, a curved cream beak, cheeky big eyes in white face patches and a short perky crest.",
+    "expressions": [
+     "chatty open-beak grin",
+     "listening, head tilted",
+     "excited, crest up",
+     "giggling, eyes squeezed",
+     "surprised, feathers poofed",
+     "encouraging smile"
+    ],
+    "gestures": [
+     "Cups a wing to her ear",
+     "Points along the path with a wing",
+     "Bobs her head up and down",
+     "Flaps both wings in applause"
+    ],
+    "idle_routine": {
+     "beats": [
+      "Shuffles along the top of a signpost",
+      "Tilts her head, listening to the birdsong",
+      "Bobs her head to it twice",
+      "Preens one wing feather and settles"
+     ],
+     "length_s": 3,
+     "every_s": "11-17"
+    },
+    "signature_action": {
+     "name": "Signpost echo",
+     "home_prop": "A wooden signpost on the sandy path",
+     "beats": [
+      "Lands on a signpost and reads the arrow aloud, beak moving",
+      "Cups a wing to her ear",
+      "Three little speech bubbles bounce back from the trees, each one smaller, like an echo",
+      "She claps her wings and the signpost arrow gives a little spin to point the way"
+     ],
+     "length_s": 4
+    }
+   },
+   {
+    "id": "sage",
+    "name": "Sage",
+    "species": "Jaguar",
+    "home": "Jaguar Rocks (jaguar_rocks): a flat, sunny rock on the jaguar's rocky hill, with spot cards and dice dots",
+    "chibi_look": "Golden jaguar cub with a big round head, round ears, soft rosette spots, round reading glasses on his nose, a fluffy cream muzzle and a long tail with a dark curled tip.",
+    "expressions": [
+     "mysterious half smile",
+     "wide-eyed storyteller gasp",
+     "knowing wink over his glasses",
+     "thinking, glasses pushed up",
+     "proud purring smile",
+     "sleepy sunbathing blink"
+    ],
+    "gestures": [
+     "Pushes his glasses up with one paw",
+     "Raises a paw dramatically mid-story",
+     "Curls his tail into a question mark",
+     "Stretches long like a cat"
+    ],
+    "idle_routine": {
+     "beats": [
+      "Stretches out on the warm rock, front paws forward",
+      "Kneads the rock twice",
+      "His tail tip flicks up and down",
+      "Pushes his glasses up and settles with a purr"
+     ],
+     "length_s": 3.5,
+     "every_s": "14-20"
+    },
+    "signature_action": {
+     "name": "Spot flash",
+     "home_prop": "A spot card on his flat sunny rock",
+     "beats": [
+      "Sits up on the sunny rock with a paw raised dramatically",
+      "Flips a spot card: its dots glow for a moment, matching a patch of his own spots",
+      "The glow fades and he covers the card with his paw",
+      "Peeks over his glasses with a wink: 'One quick look!'"
+     ],
+     "length_s": 4
+    }
+   },
+   {
+    "id": "journey",
+    "name": "Journey",
+    "species": "Butterfly",
+    "home": "Butterfly Meadow (butterfly_meadow): a big daisy in a sunny meadow of flowers, with a flower scale of two petal pans (Heavier & Lighter)",
+    "chibi_look": "Tiny round butterfly with a big round smiling face and body, curly antennae with star tips, and oversized rounded wings in a sunrise gradient (pink, gold, sky blue) with heart-shaped spots.",
+    "expressions": [
+     "glowing smile",
+     "dreamy, eyes closed",
+     "delighted gasp",
+     "proud sparkle eyes",
+     "gentle encouraging smile",
+     "giggle with bouncing antennae"
+    ],
+    "gestures": [
+     "Slow, wide wing flap",
+     "Twirls in place",
+     "Wiggles her antennae",
+     "Blows a kiss of sparkles"
+    ],
+    "idle_routine": {
+     "beats": [
+      "Rests on the big daisy, wings folded",
+      "Opens her wings slowly to catch the sun",
+      "Her antennae wiggle as a petal drifts past",
+      "Folds her wings again, smiling"
+     ],
+     "length_s": 3.5,
+     "every_s": "13-20"
+    },
+    "signature_action": {
+     "name": "Flower-scale flutter",
+     "home_prop": "The flower scale with two petal pans in Butterfly Meadow",
+     "beats": [
+      "A pebble drops onto one petal pan and a berry onto the other",
+      "The scale tips down on the pebble's side; Journey flutters up and points at it: heavier!",
+      "She lands softly on the berry's pan, so light the scale does not move",
+      "She opens her wings proudly as a little ring of flowers pops open around the scale"
+     ],
+     "length_s": 4.5
+    }
    }
   ]
  },
