@@ -113,7 +113,7 @@ no two manipulatives share mutable geometry.
 
 ## Complete Component & Test Inventory
 
-- **Boards**: `TenFrame.tsx`, `TenFrame.test.tsx`, `NumberLine.tsx`, `NumberLine.test.tsx`, `BaseTenBlocks.tsx`, `BaseTenBlocks.test.tsx`, `BalanceScale.tsx`, `BalanceScale.test.tsx`, `Counters.tsx`, `Counters.test.tsx`, `MakeTen.tsx`, `MakeTen.test.tsx`, `FactRecall.tsx`, `FactRecall.test.tsx`, `FactRecall.theme.test.tsx`, `NumberPath.tsx`, `NumberPath.test.tsx`, `numberPathLayout.ts`, `PatternStrip.tsx`, `PatternStrip.test.tsx`, `SortBins.tsx`, `SortBins.test.tsx`, `BarModel.tsx`, `BarModel.test.tsx`, `AddThree.tsx`, `NumberBond.tsx`, `NumberBond.test.tsx`, `QuickLook.tsx`, `QuickLook.test.tsx`, `AbstractPad.tsx`, `AbstractPad.test.tsx`, `abstractSentence.ts`, `abstractSentence.test.ts`.
+- **Boards**: `TenFrame.tsx`, `TenFrame.test.tsx`, `NumberLine.tsx`, `NumberLine.test.tsx`, `BaseTenBlocks.tsx`, `BaseTenBlocks.test.tsx`, `BalanceScale.tsx`, `BalanceScale.test.tsx`, `JudgeBoard.tsx` (the true/false seesaw), `Counters.tsx`, `Counters.test.tsx`, `MakeTen.tsx`, `MakeTen.test.tsx`, `FactRecall.tsx`, `FactRecall.test.tsx`, `FactRecall.theme.test.tsx`, `NumberPath.tsx`, `NumberPath.test.tsx`, `numberPathLayout.ts`, `PatternStrip.tsx`, `PatternStrip.test.tsx`, `SortBins.tsx`, `SortBins.test.tsx`, `BarModel.tsx`, `BarModel.test.tsx`, `AddThree.tsx`, `NumberBond.tsx`, `NumberBond.test.tsx`, `QuickLook.tsx`, `QuickLook.test.tsx`, `AbstractPad.tsx`, `AbstractPad.test.tsx`, `abstractSentence.ts`, `abstractSentence.test.ts`.
 
 ## Progress Log
 

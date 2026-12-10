@@ -22,7 +22,7 @@ import type { Activity } from "../core/types";
 import type { AnimalId } from "./characters";
 import { NARRATOR, type Speaker } from "./characters/types"; // the storyteller, when no place is known
 import { REGIONS } from "../rewards/catalog";
-import { openPlaceById } from "../story/lands"; // a place outside the Jungle, by an item's `place`
+import { LANDS, openPlaceById } from "../story/lands"; // every land's places; a place outside the Jungle, by an item's `place`
 import type { Guide } from "../story/types";
 
 export type JungleRegionId = "number_meadow" | "fact_forest" | "place_valley" | "balance_bay";
@@ -90,6 +90,30 @@ export function regionByType(activity: Activity): JungleRegionId {
   }
 }
 
+/** Where an activity is taught: a land and one of its places. */
+export interface PlaceHome {
+  land: string;
+  place: string;
+}
+
+/**
+ * The place an activity belongs to, in any land: its own `place` when it has one, else the place whose
+ * skills include the activity's first skill that any place teaches (`story/lands.ts`, open or charted),
+ * else the Jungle's content table by type. A skill routes to its own land's place, so Kelp Forest's
+ * subtraction facts are the Coral Reef's, never Lily Pond's.
+ */
+export function placeOf(activity: Activity): PlaceHome {
+  const lands = activity.place === undefined ? [] : LANDS.filter((l) => l.places.some((p) => p.id === activity.place));
+  if (activity.place !== undefined && lands.length > 0) return { land: lands[0].id, place: activity.place };
+  for (const skill of activity.skills) {
+    for (const land of LANDS) {
+      const place = land.places.find((p) => p.skills.includes(skill));
+      if (place !== undefined) return { land: land.id, place: place.id };
+    }
+  }
+  return { land: "jungle", place: regionByType(activity) };
+}
+
 /** The region an activity belongs to: its first skill's region, else the content table by type. */
 export function regionOf(activity: Activity): JungleRegionId {
   for (const skill of activity.skills) {
@@ -138,7 +162,15 @@ export function numberLineTheme(activity: Activity): NumberLineTheme {
   const reef = placeGuide(activity)?.sprite; // the Coral Reef: the place's guide hops along the sandbar
   if (reef !== undefined) return reef === "otto" ? "kelp" : "tide";
   if (regionOf(activity) === "fact_forest") return "pond";
+  // One more and one less are counting (K.CC.B.4c), on Beaker's vines both ways: the monkeys falling off
+  // the bed are taking from, which is Hammock Hollow's idea.
+  if (isOneMoreLess(activity)) return "vines";
   return (activity.step ?? activity.target - activity.start) < 0 ? "bed" : "vines";
+}
+
+/** A Banana Grove hop of exactly one, on or back: "one more, one less", told in counting words. */
+export function isOneMoreLess(activity: Activity): boolean {
+  return activity.type === "number_line_jump" && activity.skills.includes("number_sense.one_more_less");
 }
 
 /**

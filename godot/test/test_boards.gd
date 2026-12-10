@@ -145,6 +145,20 @@ func test_balance_state_and_tilt() -> void:
 	assert_gt(b.beam_angle, 0.0)
 
 
+func test_balance_given_stones_and_true_false() -> void:
+	var a := {"id": "box", "type": "balance_equation", "left": {"a": 2, "op": "+", "b": 3}, "right": 5, "missing": "left", "unknown": "left", "skills": ["equality.unknown_position"]}
+	var b := _board(a) as BalanceBoard
+	assert_eq(b.given(), 3, "three stones already on the child's pan")
+	for p in b.pieces.slice(0, 2):
+		b.tap(p)
+	assert_eq(b.state(), "balanced", "2 more beside the 3 make 5")
+	var tf := {"id": "tf", "type": "balance_equation", "left": 4, "right": {"a": 3, "op": "+", "b": 3}, "missing": "neither", "skills": ["equality.relation"]}
+	var j := _board(tf) as BalanceBoard
+	assert_eq(j.answer(), null, "no verdict yet")
+	j.choose(false)
+	assert_true(Story.grade(tf, j.answer()), "4 = 3 + 3 is false")
+
+
 func test_compare_and_fact_boards() -> void:
 	var c := _board({"id": "c", "type": "compare_quantity", "a": 3, "b": 5, "skills": ["number_sense.compare"]}) as CompareBoard
 	c.select("b")

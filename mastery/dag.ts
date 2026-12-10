@@ -9,6 +9,7 @@ export interface SkillNode {
 
 export const SKILL_DAG: Record<SkillId, SkillNode> = {
   "number_sense.count": { id: "number_sense.count", label: "Counting & cardinality", prerequisites: [], gateway: true },
+  "number_sense.one_more_less": { id: "number_sense.one_more_less", label: "One more, one less", prerequisites: ["number_sense.count"] },
   "number_sense.cardinality": { id: "number_sense.cardinality", label: "Cardinality", prerequisites: ["number_sense.count"] },
   "number_sense.compare": { id: "number_sense.compare", label: "Compare quantities", prerequisites: ["number_sense.cardinality"] },
   "fluency.make_ten": { id: "fluency.make_ten", label: "Make ten", prerequisites: ["number_sense.cardinality"] },
@@ -44,6 +45,7 @@ export const SKILL_DAG: Record<SkillId, SkillNode> = {
   "patterns.extend_create": { id: "patterns.extend_create", label: "Extend and make patterns", prerequisites: ["patterns.repeat"] },
   "patterns.growing": { id: "patterns.growing", label: "Growing patterns", prerequisites: ["patterns.extend_create", "number_sense.count"] }, // readiness for 2.NBT.2
   "data.sort_classify": { id: "data.sort_classify", label: "Sort and describe", prerequisites: ["number_sense.count"] }, // K.MD.3
+  "equality.unknown_position": { id: "equality.unknown_position", label: "The unknown in any place", prerequisites: ["equality.relation"] },
 };
 
 export function prerequisitesOf(id: SkillId): SkillId[] {

@@ -75,7 +75,7 @@ describe("advancePlacement — the adaptive rule", () => {
       "ten_frame_build:5",
       "fact:5+3",
       "base_ten:23",
-      "balance:3+4:r",
+      "balance:tf:8=5+3",
     ]);
     expect(state.done).toBe(true);
     expect(state.passed).toEqual(gatewayOrder());

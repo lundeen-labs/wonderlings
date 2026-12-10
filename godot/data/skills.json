@@ -8,6 +8,15 @@
       "region_id": "number_meadow"
     },
     {
+      "skill_id": "number_sense.one_more_less",
+      "label": "One more, one less",
+      "prerequisite_skill_ids": [
+        "number_sense.count"
+      ],
+      "is_gateway": false,
+      "region_id": "number_meadow"
+    },
+    {
       "skill_id": "number_sense.cardinality",
       "label": "Cardinality",
       "prerequisite_skill_ids": [
@@ -69,6 +78,15 @@
       ],
       "is_gateway": true,
       "region_id": "balance_bay"
+    },
+    {
+      "skill_id": "equality.unknown_position",
+      "label": "The unknown in any place",
+      "prerequisite_skill_ids": [
+        "equality.relation"
+      ],
+      "is_gateway": false,
+      "region_id": "balance_bay"
     }
   ],
   "regions": [
@@ -77,6 +95,7 @@
       "region_name": "Banana Grove",
       "skill_ids": [
         "number_sense.count",
+        "number_sense.one_more_less",
         "number_sense.cardinality",
         "number_sense.compare"
       ]
@@ -101,7 +120,8 @@
       "region_id": "balance_bay",
       "region_name": "Seesaw River",
       "skill_ids": [
-        "equality.relation"
+        "equality.relation",
+        "equality.unknown_position"
       ]
     }
   ]

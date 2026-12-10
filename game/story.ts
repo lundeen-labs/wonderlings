@@ -26,6 +26,8 @@
  * praises with the finished sentence ("6 + 4 = 10").
  */
 
+import { exprValue, shownSide } from "../content/balance";
+import { balanceAsk, balanceWork, oneMoreLessAsk, oneMoreLessWords } from "../content/balanceWords"; // Seesaw River's and Banana Grove's newer words
 import type { Activity, CpaLevel } from "../core/types";
 import type { SceneTier } from "../scenes/tier";
 import {
@@ -35,7 +37,7 @@ import {
   isSpatialActivity,
   type SpatialActivity,
 } from "../manipulatives/abstractSentence";
-import { type JungleRegionId, numberLineTheme, placeGuide, regionByType } from "./guides";
+import { type JungleRegionId, isOneMoreLess, numberLineTheme, placeGuide, regionByType } from "./guides";
 import { pearlPathPraise, pearlPathStory } from "./octopusCave"; // Octopus Cave's pearl path, in Inky's words
 import { gardenPraise, gardenStory } from "./gardenStory"; // Coral Garden's story problems and three schools
 import { isTreetopActivity, isTreetopSkin, treetopNoun, treetopPraise, treetopSkin, treetopStory, type TreetopSkin } from "./treetopsStory"; // Toucan Treetops' words and skins
@@ -159,6 +161,7 @@ function tierStory(activity: SpatialActivity, level: Exclude<CpaLevel, "concrete
         pieces: "dots",
       };
     case "number_line_jump":
+      if (isOneMoreLess(activity)) return { ask: oneMoreLessAsk(activity.start, activity.target), icon: "✏️", prop: "pin", pieces: "hops" };
       return {
         ask: `Hop to ${activity.target}! Move the marker along the number line.`,
         icon: "✏️",
@@ -174,7 +177,7 @@ function tierStory(activity: SpatialActivity, level: Exclude<CpaLevel, "concrete
       };
     case "balance_equation":
       return {
-        ask: "Make both sides even! Put dots on the empty side.",
+        ask: balanceAsk(activity, "pictorial"),
         icon: "⚖️",
         prop: "dot",
         pieces: "dots",
@@ -260,7 +263,7 @@ export function storyFor(activity: Activity, level: CpaLevel = "concrete"): Stor
             ask:
               start === 0
                 ? `Wheee! Swing me to ${target}! Drag me along the vines.`
-                : `Ooh! I'm on vine ${start}. Swing ${step} more! Where do I land?`,
+                : `Ooh! I'm on vine ${start}. ${isOneMoreLess(activity) ? `Swing me to one ${step > 0 ? "more" : "less"}!` : `Swing ${step} more! Where do I land?`}`,
             icon: "🐒",
             prop: "beaker",
             pieces: "swings",
@@ -286,7 +289,7 @@ export function storyFor(activity: Activity, level: CpaLevel = "concrete"): Stor
       };
     case "balance_equation":
       return {
-        ask: "A puzzle for us! Put stones on the empty side until the seesaw is level.",
+        ask: balanceAsk(activity, "concrete"),
         icon: "⚖️",
         prop: "stone",
         pieces: "stones",
@@ -404,11 +407,6 @@ export function pieceLabel(label: string, kind: string, skin: PieceSkin): string
   return named;
 }
 
-function balanceValue(activity: Extract<Activity, { type: "balance_equation" }>): number {
-  const side = activity.missing === "right" ? activity.left : activity.right;
-  return typeof side === "number" ? side : side.op === "+" ? side.left + side.right : side.left - side.right;
-}
-
 /**
  * Process praise for a correct answer. A first try opens with the guide's cheer, which names the
  * work ("Steady work!"); `firstTry === false` leads with the persistence ("You kept trying!"),
@@ -425,6 +423,7 @@ export function praiseFor(activity: Activity, firstTry: boolean, level: CpaLevel
   if (level === "pictorial" && activity.type === "ten_frame_build") {
     return `${lead}You put in ${activity.target} ${plural(activity.target, "dot", "dots")}, one at a time!`;
   }
+  if (level !== "abstract" && isOneMoreLess(activity) && activity.type === "number_line_jump") return `${lead}${oneMoreLessWords(activity.start, activity.target)}`;
   if (level === "pictorial" && activity.type === "number_line_jump") {
     return `${lead}You hopped the marker to ${activity.target}!`;
   }
@@ -458,8 +457,8 @@ export function praiseFor(activity: Activity, firstTry: boolean, level: CpaLevel
       return `${lead}${tens} ${plural(tens, "ten", "tens")} and ${ones} ${plural(ones, "one", "ones")} make ${activity.value}!`;
     }
     case "balance_equation":
-      if (placeGuide(activity)) return `${lead}Both sides are ${balanceValue(activity)}. The clam is level!`; // Shell Beach's clam seesaw
-      return `${lead}Both sides are ${balanceValue(activity)}. The seesaw is level!`;
+      if (placeGuide(activity)) return `${lead}Both sides are ${exprValue(activity[shownSide(activity)])}. The clam is level!`; // Shell Beach's clam seesaw
+      return `${lead}${balanceWork(activity)}`;
     case "compare_quantity":
       return `${lead}You looked carefully at ${activity.a} and ${activity.b}!`;
     case "fact_recall": {

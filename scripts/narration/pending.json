@@ -1,0 +1,1057 @@
+{
+  "note": "Lines new on 2026-12-10, waiting for the next GPU render (npm run narration:build); they play in the device voice until then. Remove each line once the sprite holds it (audio/lines.test.ts checks).",
+  "lines": [
+    {
+      "id": "n1a394acd606533",
+      "text": "A puzzle for us! Add stones beside the ones already there until the seesaw is level."
+    },
+    {
+      "id": "n171a80b8aef408",
+      "text": "A puzzle for us! I'm holding the seesaw still. Is it true? Will it stay level, or tip?"
+    },
+    {
+      "id": "n16466a2265f9fe",
+      "text": "Make both sides even! Add dots beside the ones already there."
+    },
+    {
+      "id": "n0880429e541758",
+      "text": "Nice thinking! 1 and 1 make 2, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n03713c73cdea8e",
+      "text": "Nice thinking! 1 and 2 make 3, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n08fc1201b9166f",
+      "text": "Nice thinking! 1 and 3 make 4, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n11796d0137d820",
+      "text": "Nice thinking! 1 and 4 make 5, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n1647e38fd4361f",
+      "text": "Nice thinking! 1 and 5 make 6, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n1ea445d69531a1",
+      "text": "Nice thinking! 2 and 1 make 3, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n1ef8ca1b990c00",
+      "text": "Nice thinking! 2 and 2 make 4, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n09781436c177cb",
+      "text": "Nice thinking! 2 and 3 make 5, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n014f66158b1ef9",
+      "text": "Nice thinking! 2 and 4 make 6, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n021e0a991ed314",
+      "text": "Nice thinking! 2 and 5 make 7, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n1d6aa730163194",
+      "text": "Nice thinking! 2 and 6 make 8, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n1ae0d53f3281af",
+      "text": "Nice thinking! 3 and 1 make 4, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n1a3794b86f8949",
+      "text": "Nice thinking! 3 and 2 make 5, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n12e9da4f78f7d4",
+      "text": "Nice thinking! 3 and 3 make 6, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n15fcacfc1fbce7",
+      "text": "Nice thinking! 3 and 4 make 7, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n147d0d50d9b47c",
+      "text": "Nice thinking! 3 and 5 make 8, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n02974557309e67",
+      "text": "Nice thinking! 3 and 6 make 9, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n085f7f58755269",
+      "text": "Nice thinking! 3 and 7 make 10, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n0894f07947e9bf",
+      "text": "Nice thinking! 4 and 1 make 5, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n1ec55ef576118a",
+      "text": "Nice thinking! 4 and 2 make 6, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n1521412cc2efd5",
+      "text": "Nice thinking! 4 and 3 make 7, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n0abc8b1342fdeb",
+      "text": "Nice thinking! 4 and 4 make 8, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n1359fe45426162",
+      "text": "Nice thinking! 4 and 5 make 9, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n0ad643ede3f288",
+      "text": "Nice thinking! 5 and 1 make 6, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n02b797295b8680",
+      "text": "Nice thinking! 5 and 2 make 7, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n1cf72f9944d04b",
+      "text": "Nice thinking! 5 and 3 make 8, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n11049c2a322505",
+      "text": "Nice thinking! 5 and 4 make 9, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n0a85aacc9b045b",
+      "text": "Nice thinking! 5 and 5 make 10, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n08be6a26ddf6ce",
+      "text": "Nice thinking! 6 and 2 make 8, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n146f7927b540c7",
+      "text": "Nice thinking! You checked both sides: 3 and 3 are the same, so it is true!"
+    },
+    {
+      "id": "n134d324a5183e9",
+      "text": "Nice thinking! You checked both sides: 4 and 4 are the same, so it is true!"
+    },
+    {
+      "id": "n0ab60276127ea8",
+      "text": "Nice thinking! You checked both sides: 4 and 5 are not the same, so it is false!"
+    },
+    {
+      "id": "n05c2cded339a86",
+      "text": "Nice thinking! You checked both sides: 5 and 4 are not the same, so it is false!"
+    },
+    {
+      "id": "n02bc399a2f27d2",
+      "text": "Nice thinking! You checked both sides: 5 and 5 are the same, so it is true!"
+    },
+    {
+      "id": "n10e81318bda9ae",
+      "text": "Nice thinking! You checked both sides: 5 and 6 are not the same, so it is false!"
+    },
+    {
+      "id": "n03e717276451d9",
+      "text": "Nice thinking! You checked both sides: 6 and 5 are not the same, so it is false!"
+    },
+    {
+      "id": "n03137da5478164",
+      "text": "Nice thinking! You checked both sides: 6 and 6 are the same, so it is true!"
+    },
+    {
+      "id": "n13ba3341582293",
+      "text": "Nice thinking! You checked both sides: 7 and 6 are not the same, so it is false!"
+    },
+    {
+      "id": "n0cbf4eb3bb2aa5",
+      "text": "Nice thinking! You checked both sides: 7 and 7 are the same, so it is true!"
+    },
+    {
+      "id": "n0020713ca3dc9a",
+      "text": "Nice thinking! You checked both sides: 7 and 8 are not the same, so it is false!"
+    },
+    {
+      "id": "n1cb5ac6f16b0cf",
+      "text": "Nice thinking! You checked both sides: 8 and 7 are not the same, so it is false!"
+    },
+    {
+      "id": "n1d44ddf327212b",
+      "text": "Nice thinking! You checked both sides: 8 and 8 are the same, so it is true!"
+    },
+    {
+      "id": "n091af4e8db55a6",
+      "text": "Nice thinking! You checked both sides: 9 and 9 are the same, so it is true!"
+    },
+    {
+      "id": "n19263262fd6a9b",
+      "text": "Nice thinking! You found the missing number: 1 + 4 = 3 + 2!"
+    },
+    {
+      "id": "n1d0ca719bb96fb",
+      "text": "Nice thinking! You found the missing number: 10 = 5 + 5!"
+    },
+    {
+      "id": "n1e6679b884d9b3",
+      "text": "Nice thinking! You found the missing number: 2 + 2 = 1 + 3!"
+    },
+    {
+      "id": "n0b5a4fc81ad19b",
+      "text": "Nice thinking! You found the missing number: 2 + 4 = 3 + 3!"
+    },
+    {
+      "id": "n1611eaffa8119d",
+      "text": "Nice thinking! You found the missing number: 2 + 5 = 4 + 3!"
+    },
+    {
+      "id": "n08c0f9db36b4a5",
+      "text": "Nice thinking! You found the missing number: 2 + 6 = 3 + 5!"
+    },
+    {
+      "id": "n18b33aa127f2e0",
+      "text": "Nice thinking! You found the missing number: 2 = 1 + 1!"
+    },
+    {
+      "id": "n17795efbc89fbc",
+      "text": "Nice thinking! You found the missing number: 3 + 3 = 5 + 1!"
+    },
+    {
+      "id": "n0724f7ea2f038c",
+      "text": "Nice thinking! You found the missing number: 3 + 4 = 5 + 2!"
+    },
+    {
+      "id": "n1cf715ff807021",
+      "text": "Nice thinking! You found the missing number: 3 = 1 + 2!"
+    },
+    {
+      "id": "n0a1b09f4bbde28",
+      "text": "Nice thinking! You found the missing number: 3 = 2 + 1!"
+    },
+    {
+      "id": "n152a3b51753c1a",
+      "text": "Nice thinking! You found the missing number: 4 + 1 = 2 + 3!"
+    },
+    {
+      "id": "n193ba5fb782615",
+      "text": "Nice thinking! You found the missing number: 4 + 2 = 3 + 3!"
+    },
+    {
+      "id": "n166f52f182dead",
+      "text": "Nice thinking! You found the missing number: 4 + 3 = 2 + 5!"
+    },
+    {
+      "id": "n184552ff8b5ea6",
+      "text": "Nice thinking! You found the missing number: 4 + 5 = 3 + 6!"
+    },
+    {
+      "id": "n13e8ecdcc2049e",
+      "text": "Nice thinking! You found the missing number: 4 = 1 + 3!"
+    },
+    {
+      "id": "n0b88421f9a3b0a",
+      "text": "Nice thinking! You found the missing number: 4 = 2 + 2!"
+    },
+    {
+      "id": "n1ce96c5c9bb7ed",
+      "text": "Nice thinking! You found the missing number: 4 = 3 + 1!"
+    },
+    {
+      "id": "n1aaa94792df9ac",
+      "text": "Nice thinking! You found the missing number: 5 + 2 = 4 + 3!"
+    },
+    {
+      "id": "n1fc8ee2769d61f",
+      "text": "Nice thinking! You found the missing number: 5 + 3 = 4 + 4!"
+    },
+    {
+      "id": "n13bf7c64ae9fc9",
+      "text": "Nice thinking! You found the missing number: 5 + 4 = 3 + 6!"
+    },
+    {
+      "id": "n051be8da3ce4c8",
+      "text": "Nice thinking! You found the missing number: 5 + 5 = 7 + 3!"
+    },
+    {
+      "id": "n198b7637565185",
+      "text": "Nice thinking! You found the missing number: 5 = 1 + 4!"
+    },
+    {
+      "id": "n06c1737e661531",
+      "text": "Nice thinking! You found the missing number: 5 = 2 + 3!"
+    },
+    {
+      "id": "n052ce868c6d34f",
+      "text": "Nice thinking! You found the missing number: 5 = 3 + 2!"
+    },
+    {
+      "id": "n02d278d61bb3c2",
+      "text": "Nice thinking! You found the missing number: 5 = 4 + 1!"
+    },
+    {
+      "id": "n0e925c3e5a14aa",
+      "text": "Nice thinking! You found the missing number: 6 + 2 = 5 + 3!"
+    },
+    {
+      "id": "n0217182808d181",
+      "text": "Nice thinking! You found the missing number: 6 = 1 + 5!"
+    },
+    {
+      "id": "n0588b4c1f1331a",
+      "text": "Nice thinking! You found the missing number: 6 = 2 + 4!"
+    },
+    {
+      "id": "n160bfe0d0b8719",
+      "text": "Nice thinking! You found the missing number: 6 = 3 + 3!"
+    },
+    {
+      "id": "n152b2b1e6ed5df",
+      "text": "Nice thinking! You found the missing number: 6 = 4 + 2!"
+    },
+    {
+      "id": "n0e4f28e1870e57",
+      "text": "Nice thinking! You found the missing number: 6 = 5 + 1!"
+    },
+    {
+      "id": "n063f8823192345",
+      "text": "Nice thinking! You found the missing number: 7 = 2 + 5!"
+    },
+    {
+      "id": "n18fd17fb8d1c0b",
+      "text": "Nice thinking! You found the missing number: 7 = 3 + 4!"
+    },
+    {
+      "id": "n069115d0b03b79",
+      "text": "Nice thinking! You found the missing number: 7 = 4 + 3!"
+    },
+    {
+      "id": "n133217d063e6c1",
+      "text": "Nice thinking! You found the missing number: 7 = 5 + 2!"
+    },
+    {
+      "id": "n0ff0d1a1e8f8a4",
+      "text": "Nice thinking! You found the missing number: 8 = 3 + 5!"
+    },
+    {
+      "id": "n1406474bdf9901",
+      "text": "Nice thinking! You found the missing number: 8 = 4 + 4!"
+    },
+    {
+      "id": "n103b691325ee26",
+      "text": "Nice thinking! You found the missing number: 8 = 5 + 3!"
+    },
+    {
+      "id": "n0f8a9387f693a1",
+      "text": "Nice thinking! You found the missing number: 9 = 4 + 5!"
+    },
+    {
+      "id": "n0e2ee902ff6a47",
+      "text": "Nice thinking! You found the missing number: 9 = 5 + 4!"
+    },
+    {
+      "id": "n06fb2fee87dbe4",
+      "text": "Ooh! I'm on vine 1. Swing me to one less!"
+    },
+    {
+      "id": "n0d43168b005bed",
+      "text": "Ooh! I'm on vine 1. Swing me to one more!"
+    },
+    {
+      "id": "n03650743a05e7d",
+      "text": "Ooh! I'm on vine 10. Swing me to one less!"
+    },
+    {
+      "id": "n030d685926558c",
+      "text": "Ooh! I'm on vine 2. Swing me to one less!"
+    },
+    {
+      "id": "n19b8b5c69dc025",
+      "text": "Ooh! I'm on vine 2. Swing me to one more!"
+    },
+    {
+      "id": "n1239a9bf2f3bab",
+      "text": "Ooh! I'm on vine 3. Swing me to one less!"
+    },
+    {
+      "id": "n04e0ccf3bb35fc",
+      "text": "Ooh! I'm on vine 3. Swing me to one more!"
+    },
+    {
+      "id": "n04321a89c3842e",
+      "text": "Ooh! I'm on vine 4. Swing me to one less!"
+    },
+    {
+      "id": "n1eb5b03680b80a",
+      "text": "Ooh! I'm on vine 4. Swing me to one more!"
+    },
+    {
+      "id": "n1deaf4276d7589",
+      "text": "Ooh! I'm on vine 5. Swing me to one less!"
+    },
+    {
+      "id": "n00333c73d85355",
+      "text": "Ooh! I'm on vine 5. Swing me to one more!"
+    },
+    {
+      "id": "n19fb65d9c4dc68",
+      "text": "Ooh! I'm on vine 6. Swing me to one less!"
+    },
+    {
+      "id": "n08cd1c8adfc619",
+      "text": "Ooh! I'm on vine 6. Swing me to one more!"
+    },
+    {
+      "id": "n114493beaa38ad",
+      "text": "Ooh! I'm on vine 7. Swing me to one less!"
+    },
+    {
+      "id": "n15841b06650a11",
+      "text": "Ooh! I'm on vine 7. Swing me to one more!"
+    },
+    {
+      "id": "n0c3ca8db1288ad",
+      "text": "Ooh! I'm on vine 8. Swing me to one less!"
+    },
+    {
+      "id": "n18ed7b991f7d73",
+      "text": "Ooh! I'm on vine 8. Swing me to one more!"
+    },
+    {
+      "id": "n0478f62f5ece7b",
+      "text": "Ooh! I'm on vine 9. Swing me to one less!"
+    },
+    {
+      "id": "n001997f7d5c15a",
+      "text": "Ooh! I'm on vine 9. Swing me to one more!"
+    },
+    {
+      "id": "n09302495ca06cc",
+      "text": "Start at 1. Move the marker to one less!"
+    },
+    {
+      "id": "n0ec61f022bd872",
+      "text": "Start at 1. Move the marker to one more!"
+    },
+    {
+      "id": "n17fb5fe9c9226f",
+      "text": "Start at 10. Move the marker to one less!"
+    },
+    {
+      "id": "n03036780881975",
+      "text": "Start at 2. Move the marker to one less!"
+    },
+    {
+      "id": "n1f3ca8481822fb",
+      "text": "Start at 2. Move the marker to one more!"
+    },
+    {
+      "id": "n09b76f21ea7fdd",
+      "text": "Start at 3. Move the marker to one less!"
+    },
+    {
+      "id": "n0e0da5b8ddac14",
+      "text": "Start at 3. Move the marker to one more!"
+    },
+    {
+      "id": "n06036825341cf0",
+      "text": "Start at 4. Move the marker to one less!"
+    },
+    {
+      "id": "n1f7427e18c4857",
+      "text": "Start at 4. Move the marker to one more!"
+    },
+    {
+      "id": "n0e63282c9485c8",
+      "text": "Start at 5. Move the marker to one less!"
+    },
+    {
+      "id": "n1173e64d378f7f",
+      "text": "Start at 5. Move the marker to one more!"
+    },
+    {
+      "id": "n0a65618e477e59",
+      "text": "Start at 6. Move the marker to one less!"
+    },
+    {
+      "id": "n02ef43dcee16f6",
+      "text": "Start at 6. Move the marker to one more!"
+    },
+    {
+      "id": "n0e19430f971967",
+      "text": "Start at 7. Move the marker to one less!"
+    },
+    {
+      "id": "n04aeb030c7861d",
+      "text": "Start at 7. Move the marker to one more!"
+    },
+    {
+      "id": "n16e9a934d91b29",
+      "text": "Start at 8. Move the marker to one less!"
+    },
+    {
+      "id": "n1b9f65bc8dec78",
+      "text": "Start at 8. Move the marker to one more!"
+    },
+    {
+      "id": "n174ea924c0870d",
+      "text": "Start at 9. Move the marker to one less!"
+    },
+    {
+      "id": "n07fea9b3d3cd5d",
+      "text": "Start at 9. Move the marker to one more!"
+    },
+    {
+      "id": "n0a575fa6b85021",
+      "text": "Wow! One less than 1 is 0!"
+    },
+    {
+      "id": "n12cd10e1a422d7",
+      "text": "Wow! One less than 10 is 9!"
+    },
+    {
+      "id": "n1b3b9c18b3fe41",
+      "text": "Wow! One less than 2 is 1!"
+    },
+    {
+      "id": "n09eb285a3fcca4",
+      "text": "Wow! One less than 3 is 2!"
+    },
+    {
+      "id": "n109c18ef2f4a3f",
+      "text": "Wow! One less than 4 is 3!"
+    },
+    {
+      "id": "n011b21c428c828",
+      "text": "Wow! One less than 5 is 4!"
+    },
+    {
+      "id": "n11d54be69ca74e",
+      "text": "Wow! One less than 6 is 5!"
+    },
+    {
+      "id": "n1b288dbb3d9807",
+      "text": "Wow! One less than 7 is 6!"
+    },
+    {
+      "id": "n02746cfd375da4",
+      "text": "Wow! One less than 8 is 7!"
+    },
+    {
+      "id": "n0a51f59cb13309",
+      "text": "Wow! One less than 9 is 8!"
+    },
+    {
+      "id": "n1b2e7d38b86715",
+      "text": "Wow! One more than 1 is 2!"
+    },
+    {
+      "id": "n073d033cc4b5f8",
+      "text": "Wow! One more than 2 is 3!"
+    },
+    {
+      "id": "n12f5dee6e50262",
+      "text": "Wow! One more than 3 is 4!"
+    },
+    {
+      "id": "n12b263ae7217dc",
+      "text": "Wow! One more than 4 is 5!"
+    },
+    {
+      "id": "n04ceae3a5db020",
+      "text": "Wow! One more than 5 is 6!"
+    },
+    {
+      "id": "n097c45a3005190",
+      "text": "Wow! One more than 6 is 7!"
+    },
+    {
+      "id": "n12862267258451",
+      "text": "Wow! One more than 7 is 8!"
+    },
+    {
+      "id": "n05539d3cb5abb1",
+      "text": "Wow! One more than 8 is 9!"
+    },
+    {
+      "id": "n0f839df6a29fa5",
+      "text": "Wow! One more than 9 is 10!"
+    },
+    {
+      "id": "n1b555671054282",
+      "text": "Wow! You found the missing number: 1 − 1 = 0!"
+    },
+    {
+      "id": "n14e5c8ddc77dc9",
+      "text": "Wow! You found the missing number: 2 − 1 = 1!"
+    },
+    {
+      "id": "n0dc2854268bbe9",
+      "text": "Wow! You found the missing number: 3 − 1 = 2!"
+    },
+    {
+      "id": "n1163003dd31213",
+      "text": "Wow! You found the missing number: 4 − 1 = 3!"
+    },
+    {
+      "id": "n0a4248287f1143",
+      "text": "Wow! You found the missing number: 6 + 1 = 7!"
+    },
+    {
+      "id": "n12cf275d656e0d",
+      "text": "Wow! You found the missing number: 7 + 1 = 8!"
+    },
+    {
+      "id": "n01f80585ed8ce3",
+      "text": "Wow! You found the missing number: 8 + 1 = 9!"
+    },
+    {
+      "id": "n035669cc57c588",
+      "text": "Wow! You found the missing number: 9 + 1 = 10!"
+    },
+    {
+      "id": "n1113f4dd2091f1",
+      "text": "You kept trying! 1 and 1 make 2, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n0930035db18c3e",
+      "text": "You kept trying! 1 and 2 make 3, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n19f69f0b2e05b9",
+      "text": "You kept trying! 1 and 3 make 4, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n025fe65e8b4a95",
+      "text": "You kept trying! 1 and 4 make 5, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n1690e605de3540",
+      "text": "You kept trying! 1 and 5 make 6, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n157d431035c20e",
+      "text": "You kept trying! 2 and 1 make 3, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n0689ab2e7874e6",
+      "text": "You kept trying! 2 and 2 make 4, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n02697bbffa97aa",
+      "text": "You kept trying! 2 and 3 make 5, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n0dfe7b32a3cd73",
+      "text": "You kept trying! 2 and 4 make 6, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n00be3ea40206b0",
+      "text": "You kept trying! 2 and 5 make 7, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n17029ae9c7dada",
+      "text": "You kept trying! 2 and 6 make 8, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n0598a06abbddd8",
+      "text": "You kept trying! 3 and 1 make 4, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n10a448c7eb2752",
+      "text": "You kept trying! 3 and 2 make 5, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n02c33f663d78cc",
+      "text": "You kept trying! 3 and 3 make 6, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n1098caf5148723",
+      "text": "You kept trying! 3 and 4 make 7, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n0e881cc71c2ba0",
+      "text": "You kept trying! 3 and 5 make 8, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n12d46b0ff2c4c8",
+      "text": "You kept trying! 3 and 6 make 9, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n02cfa4feea7cd1",
+      "text": "You kept trying! 3 and 7 make 10, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n010f332612a579",
+      "text": "You kept trying! 4 and 1 make 5, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n02e4ad0eeb3603",
+      "text": "You kept trying! 4 and 2 make 6, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n16dbc4bd024a64",
+      "text": "You kept trying! 4 and 3 make 7, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n092c0370d72b79",
+      "text": "You kept trying! 4 and 4 make 8, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n1ae174d2153503",
+      "text": "You kept trying! 4 and 5 make 9, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n15de1109225eff",
+      "text": "You kept trying! 5 and 1 make 6, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n0822ec57938a25",
+      "text": "You kept trying! 5 and 2 make 7, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n010ce79679379f",
+      "text": "You kept trying! 5 and 3 make 8, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n13ab64152929cc",
+      "text": "You kept trying! 5 and 4 make 9, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n013c445b491a3c",
+      "text": "You kept trying! 5 and 5 make 10, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n11979a32efc457",
+      "text": "You kept trying! 6 and 2 make 8, just like the other side. The seesaw is level!"
+    },
+    {
+      "id": "n17ab8743226203",
+      "text": "You kept trying! One less than 1 is 0!"
+    },
+    {
+      "id": "n19fa50aa0955a6",
+      "text": "You kept trying! One less than 10 is 9!"
+    },
+    {
+      "id": "n0adec8d674e866",
+      "text": "You kept trying! One less than 2 is 1!"
+    },
+    {
+      "id": "n0d3c4fd810e43c",
+      "text": "You kept trying! One less than 3 is 2!"
+    },
+    {
+      "id": "n18deb537eee415",
+      "text": "You kept trying! One less than 4 is 3!"
+    },
+    {
+      "id": "n09d458acd83417",
+      "text": "You kept trying! One less than 5 is 4!"
+    },
+    {
+      "id": "n15970da19dfc85",
+      "text": "You kept trying! One less than 6 is 5!"
+    },
+    {
+      "id": "n1bf0069c01fe16",
+      "text": "You kept trying! One less than 7 is 6!"
+    },
+    {
+      "id": "n14714cf8d21e64",
+      "text": "You kept trying! One less than 8 is 7!"
+    },
+    {
+      "id": "n00b8aa33483f96",
+      "text": "You kept trying! One less than 9 is 8!"
+    },
+    {
+      "id": "n010281b05aecce",
+      "text": "You kept trying! One more than 1 is 2!"
+    },
+    {
+      "id": "n0b114e435172cc",
+      "text": "You kept trying! One more than 2 is 3!"
+    },
+    {
+      "id": "n0fed4d5ba82dc1",
+      "text": "You kept trying! One more than 3 is 4!"
+    },
+    {
+      "id": "n184ece196fcb66",
+      "text": "You kept trying! One more than 4 is 5!"
+    },
+    {
+      "id": "n18511fa0cc0b4c",
+      "text": "You kept trying! One more than 5 is 6!"
+    },
+    {
+      "id": "n1fce48546a2754",
+      "text": "You kept trying! One more than 6 is 7!"
+    },
+    {
+      "id": "n1754d760ace470",
+      "text": "You kept trying! One more than 7 is 8!"
+    },
+    {
+      "id": "n10d8fd3088dae9",
+      "text": "You kept trying! One more than 8 is 9!"
+    },
+    {
+      "id": "n10e28eda76332c",
+      "text": "You kept trying! One more than 9 is 10!"
+    },
+    {
+      "id": "n0ae806c4596c2b",
+      "text": "You kept trying! You checked both sides: 3 and 3 are the same, so it is true!"
+    },
+    {
+      "id": "n1c0ff4af4cda52",
+      "text": "You kept trying! You checked both sides: 4 and 4 are the same, so it is true!"
+    },
+    {
+      "id": "n164168cca6f9c5",
+      "text": "You kept trying! You checked both sides: 4 and 5 are not the same, so it is false!"
+    },
+    {
+      "id": "n1894fc4cd61475",
+      "text": "You kept trying! You checked both sides: 5 and 4 are not the same, so it is false!"
+    },
+    {
+      "id": "n074c590bd900ad",
+      "text": "You kept trying! You checked both sides: 5 and 5 are the same, so it is true!"
+    },
+    {
+      "id": "n0a0a81a36ebc4f",
+      "text": "You kept trying! You checked both sides: 5 and 6 are not the same, so it is false!"
+    },
+    {
+      "id": "n1b0c76993e587c",
+      "text": "You kept trying! You checked both sides: 6 and 5 are not the same, so it is false!"
+    },
+    {
+      "id": "n1dfd4818e08823",
+      "text": "You kept trying! You checked both sides: 6 and 6 are the same, so it is true!"
+    },
+    {
+      "id": "n0f4156cd4222e7",
+      "text": "You kept trying! You checked both sides: 7 and 6 are not the same, so it is false!"
+    },
+    {
+      "id": "n15a898a9209c47",
+      "text": "You kept trying! You checked both sides: 7 and 7 are the same, so it is true!"
+    },
+    {
+      "id": "n159391e86b90f6",
+      "text": "You kept trying! You checked both sides: 7 and 8 are not the same, so it is false!"
+    },
+    {
+      "id": "n042a007152d2d0",
+      "text": "You kept trying! You checked both sides: 8 and 7 are not the same, so it is false!"
+    },
+    {
+      "id": "n0921ba68ece211",
+      "text": "You kept trying! You checked both sides: 8 and 8 are the same, so it is true!"
+    },
+    {
+      "id": "n0011ee2fe92968",
+      "text": "You kept trying! You checked both sides: 9 and 9 are the same, so it is true!"
+    },
+    {
+      "id": "n17e923574a711a",
+      "text": "You kept trying! You found the missing number: 1 + 4 = 3 + 2!"
+    },
+    {
+      "id": "n1a4b638f01e175",
+      "text": "You kept trying! You found the missing number: 1 − 1 = 0!"
+    },
+    {
+      "id": "n01dacafb49e75b",
+      "text": "You kept trying! You found the missing number: 10 = 5 + 5!"
+    },
+    {
+      "id": "n0633f106b45806",
+      "text": "You kept trying! You found the missing number: 2 + 2 = 1 + 3!"
+    },
+    {
+      "id": "n1fca8de291ea06",
+      "text": "You kept trying! You found the missing number: 2 + 4 = 3 + 3!"
+    },
+    {
+      "id": "n092468b1dded06",
+      "text": "You kept trying! You found the missing number: 2 + 5 = 4 + 3!"
+    },
+    {
+      "id": "n171d3f0701f17e",
+      "text": "You kept trying! You found the missing number: 2 + 6 = 3 + 5!"
+    },
+    {
+      "id": "n12ba975c8e83e3",
+      "text": "You kept trying! You found the missing number: 2 = 1 + 1!"
+    },
+    {
+      "id": "n0f0a2e91788b55",
+      "text": "You kept trying! You found the missing number: 2 − 1 = 1!"
+    },
+    {
+      "id": "n13dea4f303b941",
+      "text": "You kept trying! You found the missing number: 3 + 3 = 5 + 1!"
+    },
+    {
+      "id": "n0e6fa4645dc5ee",
+      "text": "You kept trying! You found the missing number: 3 + 4 = 5 + 2!"
+    },
+    {
+      "id": "n1d987c4b7e87a9",
+      "text": "You kept trying! You found the missing number: 3 = 1 + 2!"
+    },
+    {
+      "id": "n1a7c816322d858",
+      "text": "You kept trying! You found the missing number: 3 = 2 + 1!"
+    },
+    {
+      "id": "n02eba93f915542",
+      "text": "You kept trying! You found the missing number: 3 − 1 = 2!"
+    },
+    {
+      "id": "n01746d295a083f",
+      "text": "You kept trying! You found the missing number: 4 + 1 = 2 + 3!"
+    },
+    {
+      "id": "n06e674bfd63259",
+      "text": "You kept trying! You found the missing number: 4 + 2 = 3 + 3!"
+    },
+    {
+      "id": "n087a02eff2b617",
+      "text": "You kept trying! You found the missing number: 4 + 3 = 2 + 5!"
+    },
+    {
+      "id": "n123c13a11ce058",
+      "text": "You kept trying! You found the missing number: 4 + 5 = 3 + 6!"
+    },
+    {
+      "id": "n0e450d350f00e9",
+      "text": "You kept trying! You found the missing number: 4 = 1 + 3!"
+    },
+    {
+      "id": "n0f244dfbe20a88",
+      "text": "You kept trying! You found the missing number: 4 = 2 + 2!"
+    },
+    {
+      "id": "n0a1d33fdd1dfd3",
+      "text": "You kept trying! You found the missing number: 4 = 3 + 1!"
+    },
+    {
+      "id": "n0e315b63bc7402",
+      "text": "You kept trying! You found the missing number: 4 − 1 = 3!"
+    },
+    {
+      "id": "n16831a852940ef",
+      "text": "You kept trying! You found the missing number: 5 + 2 = 4 + 3!"
+    },
+    {
+      "id": "n09d6e7f9707a9a",
+      "text": "You kept trying! You found the missing number: 5 + 3 = 4 + 4!"
+    },
+    {
+      "id": "n1087d152d44faf",
+      "text": "You kept trying! You found the missing number: 5 + 4 = 3 + 6!"
+    },
+    {
+      "id": "n1dcf750f441f05",
+      "text": "You kept trying! You found the missing number: 5 + 5 = 7 + 3!"
+    },
+    {
+      "id": "n093aeda1f28edd",
+      "text": "You kept trying! You found the missing number: 5 = 1 + 4!"
+    },
+    {
+      "id": "n0ec574b9399690",
+      "text": "You kept trying! You found the missing number: 5 = 2 + 3!"
+    },
+    {
+      "id": "n1507d7a7705608",
+      "text": "You kept trying! You found the missing number: 5 = 3 + 2!"
+    },
+    {
+      "id": "n0d28137a294c8a",
+      "text": "You kept trying! You found the missing number: 5 = 4 + 1!"
+    },
+    {
+      "id": "n1d41e2b447d22b",
+      "text": "You kept trying! You found the missing number: 6 + 1 = 7!"
+    },
+    {
+      "id": "n121f33143ecd78",
+      "text": "You kept trying! You found the missing number: 6 + 2 = 5 + 3!"
+    },
+    {
+      "id": "n1a7b2e60169458",
+      "text": "You kept trying! You found the missing number: 6 = 1 + 5!"
+    },
+    {
+      "id": "n02a576b2e1969b",
+      "text": "You kept trying! You found the missing number: 6 = 2 + 4!"
+    },
+    {
+      "id": "n0b89ac22b2054d",
+      "text": "You kept trying! You found the missing number: 6 = 3 + 3!"
+    },
+    {
+      "id": "n0512ed79103f87",
+      "text": "You kept trying! You found the missing number: 6 = 4 + 2!"
+    },
+    {
+      "id": "n04ff34003d462a",
+      "text": "You kept trying! You found the missing number: 6 = 5 + 1!"
+    },
+    {
+      "id": "n05fa7906c14114",
+      "text": "You kept trying! You found the missing number: 7 + 1 = 8!"
+    },
+    {
+      "id": "n138315652041aa",
+      "text": "You kept trying! You found the missing number: 7 = 2 + 5!"
+    },
+    {
+      "id": "n1c0f2bb7f48a9a",
+      "text": "You kept trying! You found the missing number: 7 = 3 + 4!"
+    },
+    {
+      "id": "n0432c656a2c12a",
+      "text": "You kept trying! You found the missing number: 7 = 4 + 3!"
+    },
+    {
+      "id": "n1a268dfcbc9aef",
+      "text": "You kept trying! You found the missing number: 7 = 5 + 2!"
+    },
+    {
+      "id": "n0dada065174d1a",
+      "text": "You kept trying! You found the missing number: 8 + 1 = 9!"
+    },
+    {
+      "id": "n1c52d2a89b9e1a",
+      "text": "You kept trying! You found the missing number: 8 = 3 + 5!"
+    },
+    {
+      "id": "n1cb000c0290aa2",
+      "text": "You kept trying! You found the missing number: 8 = 4 + 4!"
+    },
+    {
+      "id": "n08c170ef16916e",
+      "text": "You kept trying! You found the missing number: 8 = 5 + 3!"
+    },
+    {
+      "id": "n09d7a5fe870762",
+      "text": "You kept trying! You found the missing number: 9 + 1 = 10!"
+    },
+    {
+      "id": "n12a0d5eb785b84",
+      "text": "You kept trying! You found the missing number: 9 = 4 + 5!"
+    },
+    {
+      "id": "n09b6d28de411f7",
+      "text": "You kept trying! You found the missing number: 9 = 5 + 4!"
+    }
+  ]
+}

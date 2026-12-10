@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { CONTENT } from "../content";
+import { CONTENT, isLiveItem, WAITING_CONTENT } from "../content";
 import type { Activity } from "../core/types";
 import { REGIONS } from "../rewards/catalog";
-import { boardThemeFor, guideFor, JUNGLE_REGIONS, regionByType, regionOf } from "./guides";
+import { boardThemeFor, guideFor, JUNGLE_REGIONS, placeOf, regionByType, regionOf } from "./guides";
 
 const base = { id: "x", cpa: "concrete" as const, promptAudio: "a" };
 
@@ -35,6 +35,24 @@ describe("the jungle guides", () => {
 
   it("the type rule the story copy uses agrees with the skill tags for every item the session serves", () => {
     for (const activity of CONTENT) expect(regionByType(activity), activity.id).toBe(regionOf(activity));
+  });
+
+  it("routes a skill to its own land's place, never to the Jungle place that plays the same board", () => {
+    const minus: Activity = { ...base, type: "fact_recall", fact: [5, "-", 3], skills: ["subtraction.within_20"] };
+    expect(placeOf(minus)).toEqual({ land: "reef", place: "kelp_forest" }); // the Coral Reef's, not Lily Pond's
+    expect(isLiveItem(minus)).toBe(false); // no place of its own: Kelp Forest serves its own items
+    const bigHop: Activity = { ...base, type: "number_line_jump", start: 2, target: 5, step: 3, skills: ["operations.join_separate_10"] };
+    expect(placeOf(bigHop)).toEqual({ land: "jungle", place: "hammock_hollow" }); // Zen's, not Beaker's
+    expect(isLiveItem(bigHop)).toBe(false); // Hammock Hollow serves its own items
+    const oneMore: Activity = { ...base, type: "number_line_jump", start: 2, target: 3, step: 1, skills: ["number_sense.one_more_less"] };
+    expect(regionOf(oneMore)).toBe("number_meadow");
+    const box: Activity = { ...base, type: "balance_equation", left: { left: 2, op: "+", right: 3 }, right: 5, missing: "left", unknown: "left", skills: ["equality.unknown_position"] };
+    expect(regionOf(box)).toBe("balance_bay");
+  });
+
+  it("every waiting item belongs to a place other than the four Jungle regions", () => {
+    expect(WAITING_CONTENT.length).toBeGreaterThan(0);
+    for (const item of WAITING_CONTENT) expect(Object.keys(JUNGLE_REGIONS), item.id).not.toContain(placeOf(item).place);
   });
 
   it("an activity with no skill tag falls back to the type rule", () => {

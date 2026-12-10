@@ -25,7 +25,7 @@ export const activitySchema = z.discriminatedUnion("type", [
   z.object({ ...base, type: z.literal("number_line_jump"), start: z.number().int(), target: z.number().int(), step: z.number().int().optional() }).strict(),
   z.object({ ...base, type: z.literal("make_ten"), addend: z.number().int().min(1).max(9) }).strict(),
   z.object({ ...base, type: z.literal("base_ten_compose"), value: z.number().int().min(0).max(100) }).strict(),
-  z.object({ ...base, type: z.literal("balance_equation"), left: exprSchema, right: exprSchema, missing: z.enum(["left", "right"]) }).strict(),
+  z.object({ ...base, type: z.literal("balance_equation"), left: exprSchema, right: exprSchema, missing: z.enum(["left", "right", "neither"]), unknown: z.enum(["left", "right"]).optional() }).strict(),
   z.object({ ...base, type: z.literal("compare_quantity"), a: z.number().int(), b: z.number().int() }).strict(),
   z.object({ ...base, type: z.literal("fact_recall"), fact: z.tuple([z.number().int(), op, z.number().int()]) }).strict(),
   z.object({ ...base, type: z.literal("number_path"), start: z.number().int().min(1).max(120), target: z.number().int().min(1).max(120), step: z.union([z.literal(1), z.literal(10)]) }).strict(),

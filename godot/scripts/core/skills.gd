@@ -6,6 +6,7 @@ extends RefCounted
 
 const DAG := {
 	"number_sense.count": [],
+	"number_sense.one_more_less": ["number_sense.count"],
 	"number_sense.cardinality": ["number_sense.count"],
 	"number_sense.compare": ["number_sense.cardinality"],
 	"fluency.make_ten": ["number_sense.cardinality"],
@@ -13,6 +14,7 @@ const DAG := {
 	"place_value.teen": ["number_sense.cardinality"],
 	"place_value.two_digit": ["place_value.teen"],
 	"equality.relation": ["fluency.add_within_20"],
+	"equality.unknown_position": ["equality.relation"],
 }
 
 ## Gateway skills: the hard checkpoints the web build marks in its DAG (SkillNode.gateway).
@@ -25,14 +27,15 @@ const GATEWAYS := [
 
 const REGIONS := [
 	{"id": "number_meadow", "name": "Banana Grove", "icon": "🌸",
-		"skills": ["number_sense.count", "number_sense.cardinality", "number_sense.compare"],
+		"skills": ["number_sense.count", "number_sense.one_more_less", "number_sense.cardinality",
+			"number_sense.compare"],
 		"color": Color("#E69F00")},
 	{"id": "fact_forest", "name": "Lily Pond", "icon": "🌲",
 		"skills": ["fluency.make_ten", "fluency.add_within_20"], "color": Color("#009E73")},
 	{"id": "place_valley", "name": "Tower Cliffs", "icon": "⛰️",
 		"skills": ["place_value.teen", "place_value.two_digit"], "color": Color("#CC79A7")},
 	{"id": "balance_bay", "name": "Seesaw River", "icon": "⚖️",
-		"skills": ["equality.relation"], "color": Color("#0072B2")},
+		"skills": ["equality.relation", "equality.unknown_position"], "color": Color("#0072B2")},
 ]
 
 ## P(known) at or above this counts as mastered (web: MASTERY_THRESHOLD).

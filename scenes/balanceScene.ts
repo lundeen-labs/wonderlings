@@ -14,7 +14,7 @@
  * with capacity high enough for any K-2 key; dropping inside its magnetic radius snaps
  * the weight to the pan and marks it occupied. The committed answer is the number of
  * weights currently on the pan — identical to what the old renderer produced, so
- * `gradeAnswer` (value === evalExpr(activity[activity.missing])) is unchanged.
+ * `gradeAnswer` (value === the number in the box, `balanceKey`) is unchanged.
  *
  * The KNOWN side (the fixed weights, e.g. `3 + 4`) is described to the adapter via
  * {@link asBalance} (`shownValue` + `shownLabel`) and rendered as static/labelled text;
@@ -24,7 +24,7 @@
 
 import type { Activity, CpaLevel } from "../core/types";
 import type { Answer } from "../player/kernel";
-import { type Scene, type Entity, type SnapTarget, createScene } from "../interaction/scene";
+import { type Scene, type Entity, type SnapTarget, arrangeOccupants, createScene } from "../interaction/scene";
 import {
   asBalance,
   type BalanceSpec,
@@ -134,6 +134,30 @@ function buildTray(supply: number, panX: number, tier: SceneTier): Entity[] {
 }
 
 /**
+ * The stones already fixed on the child's pan when part of that side is known ("? + 6" has six):
+ * locked weights (`data.locked`) that sit on the pan from the start, count toward its weight, and
+ * never move. The child's answer counts only the stones they add.
+ */
+function buildGiven(given: number, tier: SceneTier): Entity[] {
+  const r = tier === "pictorial" ? DOT_R : WEIGHT_R;
+  const stones: Entity[] = [];
+  for (let i = 0; i < given; i++) {
+    stones.push({
+      id: `given-${i}`,
+      kind: "weight",
+      pos: { x: 0, y: 0 }, // placed on the pan by arrangeOccupants below
+      shape: { type: "circle", r },
+      draggable: false,
+      occupies: PAN_SNAP_ID,
+      a11yLabel: `stone already on the pan ${i + 1}`,
+      tabIndexOrder: 1000 + i, // after the tray, which is what the child moves
+      data: { locked: 1 },
+    });
+  }
+  return stones;
+}
+
+/**
  * Compose the balance scene for an activity at a CPA level.
  *
  * Tiers: `concrete` is a wooden seesaw with stones; `pictorial` keeps the same pan,
@@ -148,22 +172,28 @@ export function buildBalanceScene(activity: Activity, cpaLevel: CpaLevel): Scene
   const tier = sceneTier(cpaLevel);
 
   const pan = buildPan(spec.missing);
-  // Supply enough to reach the key with headroom (the key is `shownValue`).
-  const supply = Math.min(PAN_CAPACITY, Math.max(spec.shownValue + 4, 12));
+  // Supply enough to reach the key with headroom, without overfilling the pan past its capacity.
+  const supply = Math.min(PAN_CAPACITY - spec.given, Math.max(spec.key + 4, 12));
   const weights = buildTray(supply, pan.pos.x, tier);
+  const given = buildGiven(spec.given, tier);
 
   const entities = new Map<string, Entity>();
   for (const w of weights) entities.set(w.id, w);
+  for (const g of given) entities.set(g.id, g);
+  pan.occupants.push(...given.map((g) => g.id));
 
   /**
-   * The answer = number of weights currently on the missing pan. We count the pan
-   * snap's occupants, which is exactly the placed-weight count, and matches
-   * `gradeAnswer`'s `value === evalExpr(activity[activity.missing])` check.
+   * The answer = number of weights the CHILD put on the missing pan: the pan's occupants minus the
+   * locked stones that were there from the start. That is the number in the box, which is what
+   * `gradeAnswer` checks (`balanceKey`).
    */
   const deriveAnswer = (s: Scene): Answer => {
     const p = s.snaps.find((sn) => sn.id === PAN_SNAP_ID);
-    return { kind: "count", value: p ? p.occupants.length : 0 };
+    const added = p ? p.occupants.filter((id) => !s.entities.get(id)?.data?.locked).length : 0;
+    return { kind: "count", value: added };
   };
 
-  return createScene({ entities, snaps: [pan], allowPan: false, deriveAnswer });
+  const scene = createScene({ entities, snaps: [pan], allowPan: false, deriveAnswer });
+  arrangeOccupants(scene, pan); // the given stones rest on the plate
+  return scene;
 }

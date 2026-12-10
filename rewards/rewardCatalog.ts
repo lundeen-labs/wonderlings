@@ -9,7 +9,7 @@
  *   "Jungle helper"; every other land's souvenir, such as the Coral Reef's shell porthole), plus
  *   four milestones for skills mastered in total (1, 3, 5, 7). A place that opens gets its stickers
  *   with no edit here.
- * - Characters: the 8 Wonderlings from `catalog.ts` (Jungle only: they have no art of their own yet), read from `WONDERLINGS` (same ids, so saves that
+ * - Characters: the 10 Wonderlings from `catalog.ts` (Jungle only: they have no art of their own yet), read from `WONDERLINGS` (same ids, so saves that
  *   copied the old `collection` into `rewardsOwned` keep them), each earned by mastering its skill.
  * - Backgrounds: the jungle path (always yours, the starting scenery), one per Jungle place earned
  *   by helping it, and the whole jungle map earned by helping the Jungle.
@@ -27,7 +27,7 @@ import { LANDS, livePlaces } from "../story/lands"; // open lands build their st
 import type { Land, Place } from "../story/types"; // the land and place shapes
 import { REGION_VARIANT } from "../game/environment/JungleBackdrop"; // which painted scene each Jungle place plays in
 import type { AnimalId } from "../game/characters/types"; // the ten cast animals that have sprite frames
-import { WONDERLINGS, REGIONS, wonderlingForSkill } from "./catalog"; // the 8 Wonderlings and the 4 Jungle regions
+import { WONDERLINGS, REGIONS, wonderlingForSkill } from "./catalog"; // the 10 Wonderlings and the 4 Jungle regions
 import { PRACTICE } from "./friends"; // each Wonderling's skill as the thing a child practises ("making ten")
 import type { ArtRef, EarnRule, RewardItem } from "./rewardTypes"; // the catalogue's shapes
 
@@ -269,7 +269,7 @@ export const STICKER_SECTIONS: readonly StickerSection[] = [
 /** Every sticker, section by section: each open land's skills, places and land sticker, then the milestones. */
 export const STICKERS: readonly RewardItem[] = STICKER_SECTIONS.flatMap((s) => s.stickers); // today: Jungle 13 + Coral Reef 7 + milestones 4 = 24
 
-/** The 8 Wonderlings as corner buddies, read from `WONDERLINGS` (same ids, so old saves keep them). */
+/** The 10 Wonderlings as corner buddies, read from `WONDERLINGS` (same ids, so old saves keep them). */
 export const CHARACTERS: readonly RewardItem[] = WONDERLINGS.map((m) =>
   item({
     id: m.id, // the Wonderling's own id ("tally"), as stored by the old `collection` store

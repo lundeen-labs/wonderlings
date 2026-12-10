@@ -176,10 +176,35 @@ describe("narration pipeline outputs", () => {
     line.kinds.every((k) => k === "hint" || k === "correction") ||
     (worldOnly(line) && revoicedWorld(line));
   const revoiceRendered = lines.some((line) => line.speaker === "narrator" && manifestIds.has(line.id)); // has the re-voice batch been rendered
+  // Lines new on 2026-12-10 and waiting for the next GPU render (npm run narration:build): Seesaw River's asks and
+  // praise (true-or-false equations, a box on either side, stones already on the pan) and Banana Grove's one more,
+  // one less. Until it runs they play in the device voice, a known gap (docs/curriculum/land-alignment.md). They are
+  // listed one by one in scripts/narration/pending.json, so a partial render cannot hide a line it skipped: a listed
+  // line that the sprite now holds must leave the list, and a line not listed must be in the sprite.
+  const pending = readJson<{ lines: { id: string; text: string }[] }>("scripts/narration/pending.json").lines;
+  const pendingIds = new Set(pending.map((line) => line.id));
   const sprited = lines.filter(
     (line) =>
-      (worldRendered || !worldOnly(line)) && (reefRendered || !reefBatch(line)) && (renameRendered || !renameBatch(line)) && (revoiceRendered || !revoiced(line)),
+      (worldRendered || !worldOnly(line)) &&
+      (reefRendered || !reefBatch(line)) &&
+      (renameRendered || !renameBatch(line)) &&
+      (revoiceRendered || !revoiced(line)) &&
+      !pendingIds.has(line.id),
   ); // the lines the sprite must hold now
+
+  it("scripts/narration/pending.json lists only current Seesaw River and Banana Grove asks and praise the sprite lacks", () => {
+    const byId = new Map(lines.map((line) => [line.id, line]));
+    for (const entry of pending) {
+      const line = byId.get(entry.id);
+      expect(line, `${entry.text}: no longer said; remove it from pending.json`).toBeDefined();
+      if (!line) continue;
+      expect(line.text, entry.id).toBe(entry.text);
+      expect(manifestIds.has(entry.id), `${entry.text}: rendered now; remove it from pending.json`).toBe(false);
+      expect(line.kinds.every((k) => k === "ask" || k === "praise"), entry.text).toBe(true);
+      expect(["pixel", "beaker"], entry.text).toContain(line.speaker); // Seesaw River's Pixel, Banana Grove's Beaker
+    }
+    expect(new Set(pending.map((line) => line.id)).size).toBe(pending.length);
+  });
 
   it("scripts/narration/lines.json is the current line list", () => {
     const written = readJson<{ lines: unknown }>("scripts/narration/lines.json");

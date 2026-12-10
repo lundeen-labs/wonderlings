@@ -30,8 +30,8 @@ describe("the Coral Reef's items", () => {
   it("are hosted by the place's own guide, never a Jungle animal", () => {
     const host: Record<string, string> = { shell_beach: "shelly", kelp_forest: "otto", coral_garden: "clementine", octopus_cave: "inky" };
     for (const item of reef) expect(guideFor(item)).toBe(host[item.place ?? ""]);
-    expect(placeGuide(find("fact:7-3"))).toBeUndefined(); // a Jungle item has no place guide
-    expect(guideFor(find("fact:7-3"))).toBe("rhythm"); // and keeps its Jungle host
+    expect(placeGuide(find("fact:7+3"))).toBeUndefined(); // a Jungle item has no place guide
+    expect(guideFor(find("fact:7+3"))).toBe("rhythm"); // and keeps its Jungle host
   });
 
   it("play on the reef's boards with the reef's pieces", () => {
@@ -61,7 +61,7 @@ describe("each place's numbers belong to it", () => {
     expect(numberLookFor(find("reef:shell_beach:fact:7-2"))).toBe("clam");
     expect(numberLookFor(find("reef:kelp_forest:fact:13-10"))).toBe("bubble");
     expect(numberLookFor(find("fact:3+4"))).toBe("lily"); // Rhythm's facts at Lily Pond
-    expect(numberLookFor(find("balance:2+3:r"))).toBe("plain"); // a Jungle board keeps its own pieces
+    expect(numberLookFor(find("balance:?+3=5"))).toBe("plain"); // a Jungle board keeps its own pieces
     expect(numberLineTheme(find("reef:shell_beach:hop:8-3"))).toBe("tide"); // clams on the sandbar
     expect(numberLineTheme(find("reef:kelp_forest:hop:15-4"))).toBe("kelp"); // bubbles along the kelp
     expect(boardThemeFor(find("reef:kelp_forest:hop:15-4"))).toBe("kelp");

@@ -51,7 +51,7 @@ const GATE_ITEMS: Record<SkillId, string[]> = {
   "number_sense.count": ["ten_frame_build:3", "number_line_jump:0-4", "ten_frame_build:5"],
   "fluency.add_within_20": ["fact:5+3"],
   "place_value.two_digit": ["base_ten:23"],
-  "equality.relation": ["balance:3+4:r"],
+  "equality.relation": ["balance:tf:8=5+3"],
 };
 
 export interface PlacementGate {

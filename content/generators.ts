@@ -1,4 +1,4 @@
-import type { Activity } from "../core/types";
+import type { Activity, CpaLevel, SkillId } from "../core/types";
 import { PRODUCIBLE_TAGS } from "../player/diagnose";
 
 export function makeTenItems(): Activity[] {
@@ -72,7 +72,9 @@ export function factRecallItems(): Activity[] {
       misconceptionTags: PRODUCIBLE_TAGS.fact_recall,
     });
   }
-  // 2. Subtraction facts within 20
+  // 2. Subtraction facts within 20. They are Kelp Forest's (Coral Reef, `subtraction.within_20`), not Lily
+  // Pond's, which keeps addition facts only (docs/curriculum/land-alignment.md). Their skill is charted, not
+  // live, so `content/index.ts` holds them out of the served pool until the Reef opens.
   for (let a = 0; a <= 20; a++) {
     for (let b = 0; b <= 10; b++) {
       if (a - b < 0) continue;
@@ -80,7 +82,7 @@ export function factRecallItems(): Activity[] {
         id: `fact:${a}-${b}`,
         type: "fact_recall",
         fact: [a, "-", b],
-        skills: ["fluency.add_within_20"],
+        skills: ["subtraction.within_20"],
         cpa: "abstract",
         promptAudio: `fact.${a}.sub.${b}`,
         misconceptionTags: PRODUCIBLE_TAGS.fact_recall,
@@ -106,55 +108,40 @@ export function baseTenItems(): Activity[] {
   return items;
 }
 
+/**
+ * Banana Grove's number line. Counting hops from 0 to n are counting (`number_sense.count`); a hop of
+ * exactly one, on or back, from every start in 0-10 is "one more, one less" (`number_sense.one_more_less`,
+ * K.CC.B.4c), told in counting words on Beaker's vines. Hops of 2 or more within 10 are adding to and
+ * taking from (K.OA.A.1), Hammock Hollow's `operations.join_separate_10`: they keep their ids and copy but
+ * are held out of the served pool (`content/index.ts`) until Hammock Hollow opens. (0 to 1 is the first
+ * counting hop, so one more starts at 1.)
+ */
 export function numberLineJumpItems(): Activity[] {
   const items: Activity[] = [];
-  // 1. Addition from 0
-  for (let target = 1; target <= 10; target++) {
-    items.push({
-      id: `number_line_jump:0-${target}`,
-      type: "number_line_jump",
-      start: 0,
-      target,
-      step: target,
-      skills: ["number_sense.count"],
-      // CPA starts concrete: the first, shortest hops are with the frog on its log.
-      cpa: target <= 5 ? "concrete" : "pictorial",
-      promptAudio: `jump.0.${target}`,
-      misconceptionTags: PRODUCIBLE_TAGS.number_line_jump,
-    });
-  }
-  // 2. Addition from non-zero starts (counting on)
+  const hop = (start: number, target: number, skill: SkillId, cpa: CpaLevel): Activity => ({
+    id: `number_line_jump:${start}-${target}`,
+    type: "number_line_jump",
+    start,
+    target,
+    step: target - start,
+    skills: [skill],
+    cpa,
+    promptAudio: `jump.${start}.${target}`,
+    misconceptionTags: PRODUCIBLE_TAGS.number_line_jump,
+  });
+  // 1. Counting hops from 0. CPA starts concrete: the first, shortest hops are with Beaker on the vines.
+  for (let target = 1; target <= 10; target++) items.push(hop(0, target, "number_sense.count", target <= 5 ? "concrete" : "pictorial"));
+  // 2. One more, from every start 1-9 (ids kept from the old hops of one).
+  for (let start = 1; start <= 9; start++) items.push(hop(start, start + 1, "number_sense.one_more_less", "pictorial"));
+  // 3. One less, from every start 10 down to 1.
+  for (let start = 10; start >= 1; start--) items.push(hop(start, start - 1, "number_sense.one_more_less", "pictorial"));
+  // 4. Adding to: hops of 2-5 on from 1-5 (Hammock Hollow, waiting).
   for (let start = 1; start <= 5; start++) {
-    for (let jump = 1; jump <= 5; jump++) {
-      items.push({
-        id: `number_line_jump:${start}-${start + jump}`,
-        type: "number_line_jump",
-        start,
-        target: start + jump,
-        step: jump,
-        skills: ["number_sense.count"],
-        cpa: "pictorial",
-        promptAudio: `jump.${start}.${start + jump}`,
-        misconceptionTags: PRODUCIBLE_TAGS.number_line_jump,
-      });
-    }
+    for (let jump = 2; jump <= 5; jump++) items.push(hop(start, start + jump, "operations.join_separate_10", "pictorial"));
   }
-  // 3. Subtraction jumps (backwards)
+  // 5. Taking from: hops of 2-4 back from 5-10 (Hammock Hollow, waiting).
   for (let start = 5; start <= 10; start++) {
-    for (let jump = 1; jump <= 4; jump++) {
-      if (start - jump < 0) continue;
-      items.push({
-        id: `number_line_jump:${start}-${start - jump}`,
-        type: "number_line_jump",
-        start,
-        target: start - jump,
-        step: -jump,
-        skills: ["number_sense.count"],
-        cpa: "pictorial",
-        promptAudio: `jump.${start}.${start - jump}`,
-        misconceptionTags: PRODUCIBLE_TAGS.number_line_jump,
-      });
-    }
+    for (let jump = 2; jump <= 4; jump++) items.push(hop(start, start - jump, "operations.join_separate_10", "pictorial"));
   }
   return items;
 }
@@ -213,38 +200,7 @@ export function compareQuantityItems(): Activity[] {
   return items;
 }
 
-export function balanceEquationItems(): Activity[] {
-  const items: Activity[] = [];
-  for (let a = 1; a <= 5; a++) {
-    for (let b = 1; b <= 5; b++) {
-      // Missing right hand (e.g. 2 + 3 = ?)
-      items.push({
-        id: `balance:${a}+${b}:r`,
-        type: "balance_equation",
-        left: { left: a, op: "+", right: b },
-        right: a + b,
-        missing: "right",
-        skills: ["equality.relation"],
-        cpa: a + b <= 5 ? "concrete" : "pictorial",
-        promptAudio: `balance.${a}.${b}.r`,
-        misconceptionTags: PRODUCIBLE_TAGS.balance_equation,
-      });
-      // Missing left hand (e.g. ? + 3 = 5)
-      items.push({
-        id: `balance:${a}+${b}:l`,
-        type: "balance_equation",
-        left: { left: a, op: "+", right: b },
-        right: a + b,
-        missing: "left",
-        skills: ["equality.relation"],
-        cpa: a + b <= 5 ? "concrete" : "pictorial",
-        promptAudio: `balance.${a}.${b}.l`,
-        misconceptionTags: PRODUCIBLE_TAGS.balance_equation,
-      });
-    }
-  }
-  return items;
-}
+export { balanceEquationItems, savedBalanceItems } from "./balanceItems"; // Seesaw River's items
 
 /**
  * The Coral Reef's two open places (`story/lands.ts`), played on the boards the engine already has,

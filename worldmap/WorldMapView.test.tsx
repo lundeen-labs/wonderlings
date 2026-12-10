@@ -178,6 +178,7 @@ describe("WorldMapView", () => {
     expect(
       startStation({
         "number_sense.count": known,
+        "number_sense.one_more_less": known,
         "number_sense.cardinality": known,
         "number_sense.compare": known,
       }),

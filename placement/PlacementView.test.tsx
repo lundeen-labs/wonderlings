@@ -7,6 +7,7 @@ import { clearRenderers, registerRenderer } from "../player/registry";
 import type { Activity, ActivityType } from "../core/types";
 import type { Answer, RendererProps } from "../player/kernel";
 import TenFrame from "../manipulatives/TenFrame";
+import { balanceHolds, balanceKey } from "../content/balance";
 
 /** The answer that grades correct for each probe item, and one that grades wrong. */
 function answerFor(a: Activity, right: boolean): Answer {
@@ -20,10 +21,9 @@ function answerFor(a: Activity, right: boolean): Answer {
       return { kind: "count", value: (a.fact[1] === "+" ? a.fact[0] + a.fact[2] : a.fact[0] - a.fact[2]) + off };
     case "base_ten_compose":
       return { kind: "compose", tens: Math.floor(a.value / 10), ones: (a.value % 10) + off };
-    case "balance_equation": {
-      const e = a.left;
-      return { kind: "count", value: (typeof e === "number" ? e : e.left + e.right) + off };
-    }
+    case "balance_equation":
+      if (a.missing === "neither") return { kind: "truth", value: right === balanceHolds(a) }; // a true-or-false seesaw
+      return { kind: "count", value: balanceKey(a) + off }; // the number in the box
     default:
       return { kind: "count", value: -1 };
   }
@@ -112,7 +112,7 @@ describe("PlacementView — the silent warm-up", () => {
       "ten_frame_build:5",
       "fact:5+3",
       "base_ten:23",
-      "balance:3+4:r",
+      "balance:tf:8=5+3",
     ]);
     expect(screen.getByTestId("placement-end")).toBeInTheDocument();
     await user.click(screen.getByTestId("placement-finish"));

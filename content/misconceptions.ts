@@ -176,6 +176,20 @@ export const CORRECTIONS: Record<string, Correction> = {
     icon: "⚖️",
     cpaHint: "drop-to-concrete",
   },
+  "equality.added-all": {
+    tag: "equality.added-all",
+    speech: "That adds up every number. The box and the stones beside it make one side. Make that side the same as the other side.",
+    caption: "Box + its stones = the other side. Don't add every number.",
+    icon: "⚖️",
+    cpaHint: "drop-to-concrete",
+  },
+  "equality.missed-unequal": {
+    tag: "equality.missed-unequal",
+    speech: "Count each side again. If the two sides are not the same amount, the seesaw tips, so it is not true.",
+    caption: "Count each side. Not the same? Then it tips: false.",
+    icon: "🔢",
+    cpaHint: "stay",
+  },
   "equality.off-by-one": {
     tag: "equality.off-by-one",
     speech: "Almost balanced! Add or take one to make both sides the same.",

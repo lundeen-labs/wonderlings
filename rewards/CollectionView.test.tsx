@@ -18,9 +18,9 @@ describe("CollectionView (Jungle Friends)", () => {
     const beaker = screen.getByTestId("friend-beaker");
     expect(beaker).toHaveAttribute("data-met", "true");
     expect(beaker).toHaveTextContent("Beaker the Monkey");
-    expect(beaker).toHaveTextContent("1 of 3 friendship hearts");
+    expect(beaker).toHaveTextContent("1 of 4 friendship hearts");
     expect(beaker.querySelectorAll('svg[data-filled="true"]')).toHaveLength(1);
-    expect(beaker.querySelectorAll('svg[data-filled="false"]')).toHaveLength(2);
+    expect(beaker.querySelectorAll('svg[data-filled="false"]')).toHaveLength(3);
     // Counting is a first skill (Palette) and a skill (Journey).
     expect(screen.getByTestId("friend-palette")).toHaveTextContent("1 of 4 friendship hearts");
     expect(screen.getByTestId("friend-rhythm")).toHaveTextContent("Not met yet");

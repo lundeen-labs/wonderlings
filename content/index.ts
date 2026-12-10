@@ -1,4 +1,7 @@
-import type { Activity, Expr, HintStep } from "../core/types";
+import type { Activity, HintStep } from "../core/types";
+import { exprValue } from "./balance";
+import { SKILL_DAG } from "../mastery/dag";
+import { REGIONS } from "../rewards/catalog"; // the Jungle regions an item with no place plays in
 import { activitySchema } from "./schema";
 import {
   tenFrameBuildItems,
@@ -8,6 +11,7 @@ import {
   balanceEquationItems,
   numberLineJumpItems,
   leapFrogItems,
+  savedBalanceItems,
   compareQuantityItems,
   reefItems,
   octopusCaveItems,
@@ -43,12 +47,31 @@ export function assertHintCoverage(
   }
 }
 
-/** Evaluate an Expr to its numeric value. The unknown side of a balance
- *  equation is encoded in the content data as its intended answer, so both
- *  sides are fully evaluable here. */
-function evalExpr(e: Expr): number {
-  if (typeof e === "number") return e;
-  return e.op === "+" ? e.left + e.right : e.left - e.right;
+
+/**
+ * A balance item's own rules. The box is encoded in the content data as its intended answer, so both
+ * sides are fully evaluable: a pan the child loads must balance the other side. A true/false item
+ * (`missing: "neither"`) may be false, which is the point of it, and has no box. A box inside a side
+ * (`unknown`) needs that side to be a sum, with at least one stone in the box and one beside it.
+ */
+function checkBalance(item: Extract<Activity, { type: "balance_equation" }>): void {
+  const lhs = exprValue(item.left);
+  const rhs = exprValue(item.right);
+  if (item.missing === "neither") {
+    if (item.unknown !== undefined) throw new Error(`True/false balance_equation ${item.id} cannot have a box`);
+    return;
+  }
+  if (lhs !== rhs) {
+    throw new Error(`Unbalanced balance_equation ${item.id}: left=${lhs} != right=${rhs}`);
+  }
+  if (item.unknown === undefined) return;
+  const side = item[item.missing];
+  if (typeof side === "number" || side.op !== "+") {
+    throw new Error(`balance_equation ${item.id}: a box inside a side needs that side to be a sum`);
+  }
+  if (side.left < 1 || side.right < 1) {
+    throw new Error(`balance_equation ${item.id}: the box and the stones beside it must each be at least 1`);
+  }
 }
 
 /**
@@ -83,15 +106,7 @@ export function validateContent(items: Activity[]): void {
     activitySchema.parse(item);
     if (ids.has(item.id)) throw new Error(`Duplicate activity id: ${item.id}`);
     ids.add(item.id);
-    if (item.type === "balance_equation") {
-      const lhs = evalExpr(item.left);
-      const rhs = evalExpr(item.right);
-      if (lhs !== rhs) {
-        throw new Error(
-          `Unbalanced balance_equation ${item.id}: left=${lhs} != right=${rhs}`,
-        );
-      }
-    }
+    if (item.type === "balance_equation") checkBalance(item);
 
     if (item.type === "pattern_strip") assertPatternRule(item);
     if (item.type === "sort_bins") assertSortable(item);
@@ -128,6 +143,7 @@ export function validateContent(items: Activity[]): void {
   }
 }
 
+/** Every item written so far, live or not. */
 function assembleContent(): Activity[] {
   const items: Activity[] = [
     ...tenFrameBuildItems(),
@@ -149,5 +165,36 @@ function assembleContent(): Activity[] {
   return items;
 }
 
+/**
+ * Whether an item can be served now: every skill it exercises is in the live graph (`SKILL_DAG`). An
+ * item tagged with a skill that is only charted (`story/skills.ts`), because its place or land has not
+ * opened, is not: the session must never serve a skill whose place the child cannot visit.
+ */
+export function isLiveItem(item: Activity): boolean {
+  if (!item.skills.every((skill) => Object.hasOwn(SKILL_DAG, skill))) return false;
+  // An item with no `place` plays in a Jungle region (its guide, story and board). One whose skill is
+  // another place's (Kelp Forest's subtraction, Hammock Hollow's adding to and taking from) waits: that
+  // place serves its own items, so these never play under the wrong guide.
+  return item.place !== undefined || item.skills.every((skill) => REGIONS.some((r) => r.skills.includes(skill)));
+}
+
 // Validated at module load — importing this module throws on invalid content.
-export const CONTENT: Activity[] = assembleContent();
+const ALL_CONTENT: Activity[] = assembleContent();
+
+/** The served pool: every live item (the session, the warm-up, the narration and the Godot export read it). */
+export const CONTENT: Activity[] = ALL_CONTENT.filter(isLiveItem);
+
+/**
+ * Items held out of `CONTENT`: those whose skill is only charted, and the older Jungle items whose skill is
+ * now another place's: Kelp Forest's subtraction facts (`subtraction.within_20`) and Hammock Hollow's hops
+ * of 2 or more (`operations.join_separate_10`). Those two places serve their own items; the old ids stay
+ * defined, so no save loses one. docs/curriculum/land-alignment.md gives each its one home.
+ */
+export const WAITING_CONTENT: Activity[] = ALL_CONTENT.filter((item) => !isLiveItem(item));
+
+/**
+ * Items no longer served by any place, kept with their ids so a save that names one still finds it:
+ * Seesaw River's 50 old plain-sum balance items (`savedBalanceItems`). Validated like every other item.
+ */
+export const RETIRED_CONTENT: Activity[] = savedBalanceItems();
+validateContent(RETIRED_CONTENT);

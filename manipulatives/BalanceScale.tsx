@@ -19,6 +19,15 @@
  *
  * Hint highlight: the hint copy names the missing side ("balance-right"); here that
  * is the one missing pan, so it is aliased to the pan snap for the ring.
+ *
+ * Two more shapes of item (`content/balance.ts`):
+ *   - part of the child's side is known ("? + 3 = 5", "3 + 5 = ? + 6"): its stones already sit on
+ *     the child's pan, locked, and the pan is labelled with its box ("? + 6"); the child adds the
+ *     box's stones, and the answer is how many they added;
+ *   - a true/false equation ("7 = 8 − 1"): both pans are loaded and Pixel holds the log still; the
+ *     child says true (it stays level) or false (it tips). When the answer is right the log is let
+ *     go and shows it. The sentence ("7 = 8 − 1") is written above it at every tier; at the abstract
+ *     tier only the sentence is shown, with the same two choices.
  */
 
 import { useId, useMemo } from "react";
@@ -29,6 +38,7 @@ import { buildBalanceScene, PAN_SNAP_ID } from "../scenes/balanceScene";
 import type { SceneTier } from "../scenes/tier";
 import {
   asBalance,
+  isJudge,
   BEAM_HALF,
   BEAM_H,
   PAN_DROP,
@@ -46,6 +56,7 @@ import {
 import Stage from "../game/Stage";
 import DoneButton from "../game/DoneButton";
 import AbstractPad from "./AbstractPad";
+import JudgeBoard from "./JudgeBoard"; // the true/false seesaw
 import { Boulder, ClamPan, LogBeam, PixelOnLog, RiverBed, SeaFloor, WovenPan } from "../game/boards";
 import { boardThemeFor } from "../game/guides";
 import { PALETTE } from "../game/palette";
@@ -73,6 +84,13 @@ export interface BalanceScaleProps extends RendererProps {
 
 export default function BalanceScale(props: BalanceScaleProps) {
   const level = props.cpaLevel ?? props.activity.cpa;
+  if (isJudge(props.activity)) {
+    return (
+      <div data-testid="balance" data-tier={level} data-judge="true">
+        <JudgeBoard key={level} {...props} level={level} />
+      </div>
+    );
+  }
   return (
     <div data-testid="balance" data-tier={level}>
       {level === "abstract" ? <AbstractPad {...props} /> : <BalanceBoard key={level} {...props} tier={level} />}
@@ -105,8 +123,8 @@ function BalanceBoard({
   const { scene } = interaction;
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const pan = scene.snaps.find((s) => s.id === PAN_SNAP_ID);
-  const placed = pan ? pan.occupants.length : 0;
-  const state = balanceState(placed, spec.shownValue);
+  const placed = pan ? pan.occupants.length - spec.given : 0; // the stones the child added: the fixed ones are not theirs
+  const state = balanceState(placed, spec.key);
   const clam = boardThemeFor(activity) === "clam"; // Shell Beach: shells on a clam seesaw, no river and no chameleon
 
   // The known side's weight is drawn (not pieces); the missing side's weight is the stones on its pan.
@@ -121,6 +139,7 @@ function BalanceBoard({
   );
 
   const knownX = spec.shownSide === "left" ? PIVOT_X - BEAM_HALF : PIVOT_X + BEAM_HALF;
+  const missingX = spec.missing === "left" ? PIVOT_X - BEAM_HALF : PIVOT_X + BEAM_HALF;
   const panY = PIVOT_Y + PAN_DROP;
   const knownStones = discPositions(spec.shownValue);
 
@@ -201,6 +220,11 @@ function BalanceBoard({
       <text x={knownX} y={PIVOT_Y - 50} textAnchor="middle" fontSize={22} fontWeight={900} fill={INK}>
         {spec.shownLabel}
       </text>
+      {spec.given > 0 && (
+        <text data-testid="balance-box-label" x={missingX} y={PIVOT_Y - 50} textAnchor="middle" fontSize={22} fontWeight={900} fill={INK}>
+          {spec.missingLabel}
+        </text>
+      )}
     </g>
   ) : (
     <g>
@@ -247,13 +271,24 @@ function BalanceBoard({
       <text x={knownX} y={PIVOT_Y - 56} textAnchor="middle" fontSize={22} fontWeight={900} fill={INK} stroke="#FFFFFF" strokeWidth={4} paintOrder="stroke">
         {spec.shownLabel}
       </text>
+      {spec.given > 0 && (
+        <text data-testid="balance-box-label" x={missingX} y={PIVOT_Y - 56} textAnchor="middle" fontSize={22} fontWeight={900} fill={INK} stroke="#FFFFFF" strokeWidth={4} paintOrder="stroke">
+          {spec.missingLabel}
+        </text>
+      )}
     </g>
   );
+
+  const childPan =
+    spec.given > 0
+      ? `a pan on the ${spec.missing} side, ${spec.missingLabel}, with ${spec.given} ${spec.given === 1 ? "stone" : "stones"} already on it`
+      : `an empty pan on the ${spec.missing} side`;
 
   return (
     <>
       <p data-testid="balance-known" className="sr-only">
         <span>{spec.shownLabel}</span> <span aria-hidden="true">({spec.shownValue})</span>
+        {spec.given > 0 && <span> = {spec.missingLabel}</span>}
       </p>
       <Stage
         interaction={interaction}
@@ -268,10 +303,10 @@ function BalanceBoard({
         snapAliases={snapAliases}
         label={
           pictorial
-            ? `Balance drawing: ${spec.shownLabel} on the ${spec.shownSide} side, an empty pan on the ${spec.missing} side, and dots to put on it`
+            ? `Balance drawing: ${spec.shownLabel} on the ${spec.shownSide} side, ${childPan}, and dots to put on it`
             : clam
-              ? `Clam seesaw: ${spec.shownLabel} on the ${spec.shownSide} side, an empty pan on the ${spec.missing} side, and shells to put on it`
-              : `Log seesaw: ${spec.shownLabel} on the ${spec.shownSide} side, an empty pan on the ${spec.missing} side, and river stones to put on it`
+              ? `Clam seesaw: ${spec.shownLabel} on the ${spec.shownSide} side, ${childPan}, and shells to put on it`
+              : `Log seesaw: ${spec.shownLabel} on the ${spec.shownSide} side, ${childPan}, and river stones to put on it`
         }
         decor={decor}
         lever={lever}
