@@ -437,7 +437,7 @@ export default function App() {
         console.error("Failed to recover session activity:", nestedErr);
       }
     }
-  }, []);
+  }, [handleAnswered]);
 
   const persistSettings = useCallback((next: Settings) => {
     setSettings(next);

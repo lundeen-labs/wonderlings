@@ -38,6 +38,7 @@ export function useAutoCommit(answer: Answer | null, changeKey: unknown, enabled
   commitRef.current = commit; // keep it current on every render
   const fired = useRef(false); // whether this board has already answered by itself
   const correct = enabled && check !== null && answer !== null && check(answer); // right now, would this answer be right?
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `changeKey` is the trigger: any board change restarts the settle wait
   useEffect(() => {
     if (!correct || fired.current) return; // not right yet, or already answered: no timer
     const id = setTimeout(() => { // wait for the board to hold still

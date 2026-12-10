@@ -37,6 +37,7 @@ export function StoryMoment({ beat, onDone, reducedMotion = false, calmMode = fa
     onDone(beat, go);
   };
   // Focus the answer; give focus back to where it was (the station the child came back to) on close.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a new `beat.key` resets and refocuses
   useEffect(() => {
     done.current = false;
     const before = document.activeElement instanceof HTMLElement ? document.activeElement : null;

@@ -21,8 +21,9 @@ function readOverride(): boolean {
   return typeof document !== "undefined" && document.documentElement.getAttribute("data-motion") === "full";
 }
 
+const read = () => ({ still: readHtmlFlags(), override: readOverride() });
+
 function useHtmlFlags(): { still: boolean; override: boolean } {
-  const read = () => ({ still: readHtmlFlags(), override: readOverride() });
   const [flags, setFlags] = useState(read);
   useEffect(() => {
     if (typeof MutationObserver === "undefined") return;

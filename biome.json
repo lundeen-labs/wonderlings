@@ -40,7 +40,8 @@
         "noUnsafeOptionalChaining": "error",
         "useHookAtTopLevel": "error",
         "noVoidTypeReturn": "error",
-        "noUnusedVariables": "error"
+        "noUnusedVariables": "error",
+        "useExhaustiveDependencies": "error"
       },
       "suspicious": {
         "noDebugger": "error",

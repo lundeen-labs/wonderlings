@@ -136,6 +136,7 @@ function SpriteView({ animal, state, size, pulse = 0, reducedMotion, calm, tint,
   }, [animal, lively]);
 
   // Start the state (again, when `pulse` changes) before the browser paints.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `pulse` replays the same state
   useLayoutEffect(() => {
     current.current = state;
     since.current = clock.now();
@@ -143,6 +144,7 @@ function SpriteView({ animal, state, size, pulse = 0, reducedMotion, calm, tint,
   }, [state, pulse, clock, apply]);
 
   // A switch of reduced motion or calm mode re-poses at once.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `still` is the trigger (apply reads it through a ref)
   useLayoutEffect(() => {
     apply(clock.now());
   }, [still, clock, apply]);

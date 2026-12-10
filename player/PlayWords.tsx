@@ -69,12 +69,14 @@ export function PlayWords(props: PlayWordsProps) {
   const [nudges, setNudges] = useState(0); // offers made since the child last touched anything
 
   // Any touch means the child is working: the quiet clock restarts from the first offer.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `quietKey` is the trigger: any touch restarts the quiet clock
   useEffect(() => {
     setNudges(0);
     setNudging(false);
   }, [quietKey]);
 
   // Quiet for a while: offer to say it again, then again after more quiet time.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `quietKey` re-arms the wait after a touch
   useEffect(() => {
     if (!awaiting || nudging) return;
     const wait = nudges === 0 ? NUDGE_FIRST_MS : NUDGE_REPEAT_MS;

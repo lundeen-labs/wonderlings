@@ -272,10 +272,9 @@ export default function Stage({
   const [demoDismissed, setDemoDismissed] = useState(false);
 
   // ---- fitted scale -------------------------------------------------------
+  // biome-ignore lint/correctness/useExhaustiveDependencies: measured from the initial layout only; pieces move inside these bounds
   const bounds = useMemo(
     () => sceneBounds(scene.entities.values(), scene.snaps, decorBounds),
-    // initial layout only — pieces move inside these bounds
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [scene],
   );
   const outerRef = useRef<HTMLDivElement>(null);

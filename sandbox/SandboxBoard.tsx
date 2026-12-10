@@ -176,6 +176,7 @@ export default function SandboxBoard({ kind, reducedMotion, calmMode }: SandboxB
     [scene],
   );
   const [, setRegroupTick] = useState(0);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `version` (a scene change) is the trigger
   useEffect(() => {
     if (kind !== "base_ten") return;
     const broke = settleBreakZone(scene, "concrete") !== null;

@@ -371,7 +371,7 @@ export function usePhysics(opts: UsePhysicsOpts): PhysicsBinding {
         if (e.constraint?.type === "axis") command(() => hopAlong(world, e.id, hopPath(e), { carrier, swing: opts.axisTravel === "swing" }));
         else command(() => drop(world, e.id, e.pos, { carrier }));
       }),
-    [scene, world, command, hopPath, leverPans],
+    [scene, world, command, hopPath, leverPans, opts.axisTravel],
   );
 
   // ---- render-time reconcile ------------------------------------------------
@@ -429,7 +429,7 @@ export function usePhysics(opts: UsePhysicsOpts): PhysicsBinding {
       finishAll(world);
       world.landings.length = 0;
     }
-  }, [scene, world, st, hopPath, leverPans]);
+  }, [scene, world, st, hopPath, leverPans, opts.axisTravel]);
 
   // After each render: write the current poses and run the loop if anything moves.
   useLayoutEffect(() => {

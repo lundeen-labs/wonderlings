@@ -8,7 +8,7 @@
  * in IndexedDB. When the microphone is refused or missing, the status line says the device voice will
  * say the name instead, and nothing else changes.
  */
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { playNameClip, prepareNameClip, stopNameClip } from "../audio/nameClip";
 import { jungleButton } from "../game/environment/ui";
 import type { NameAudioRow } from "../persistence/db";
@@ -62,12 +62,12 @@ export default function NameRecorder({ value, onChange }: NameRecorderProps) {
   const aliveRef = useRef(true); // false once the control is gone, so late events change nothing
 
   /** Close the microphone and clear the auto-stop. Returns nothing. */
-  function releaseMic(): void {
+  const releaseMic = useCallback((): void => {
     if (timerRef.current) clearTimeout(timerRef.current); // no auto-stop after this
     timerRef.current = null; // forget it
     for (const track of streamRef.current?.getTracks() ?? []) track.stop(); // turn the microphone off (its light goes out)
     streamRef.current = null; // forget the stream
-  }
+  }, []); // refs only: stable, so the unmount cleanup below never re-runs
 
   useEffect(() => {
     aliveRef.current = true; // mounted (again, under StrictMode)
@@ -79,7 +79,7 @@ export default function NameRecorder({ value, onChange }: NameRecorderProps) {
       releaseMic(); // and close the microphone
       stopNameClip(); // and silence any playback
     };
-  }, []);
+  }, [releaseMic]);
 
   /**
    * Ask for the microphone and start a recording that stops itself after two seconds.

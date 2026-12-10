@@ -85,6 +85,7 @@ function BaseTenBoard({
     [scene],
   );
   const [, setRegroupTick] = useState(0);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `version` (a scene change) is the trigger
   useEffect(() => {
     const broke = settleBreakZone(scene, tier) !== null;
     const regrouped = oneDropped.current && regroupOnesZone(scene);

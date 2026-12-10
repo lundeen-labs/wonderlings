@@ -83,6 +83,7 @@ export function useActivityMachine(args: {
   // Auto-advance presenting -> awaitingAttempt on mount. The renderer stays
   // interactive throughout; this just clears the prompt-setup state so the child
   // can commit immediately (prompt narration is owned by ActivityPlayer, A3).
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a new `activity` is the trigger
   useEffect(() => {
     dispatch({ type: "PROMPT_DONE" });
   }, [activity]);
@@ -92,6 +93,7 @@ export function useActivityMachine(args: {
   // clears the timer on unmount or any phase change, so it can neither leak nor
   // double-fire (skipBeat dispatches BEAT_DONE itself, which changes the phase
   // away from `celebrating` and tears this timer down).
+  // biome-ignore lint/correctness/useExhaustiveDependencies: grade/firstTry are fixed while celebrating; keying on them could re-arm the beat
   useEffect(() => {
     if (phase.name !== "celebrating") return;
     // The win's sound, as the beat opens (before the praise asks to speak, so the praise waits for its first notes).
@@ -111,12 +113,12 @@ export function useActivityMachine(args: {
   // The ONE place onComplete is called: on entering `advancing`. Keyed on the
   // phase name so a re-render in `advancing` (e.g. a parent re-render) cannot
   // call it twice. `grade`/`firstTry` come straight off the reducer's phase.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: keyed on the phase name so onComplete fires exactly once per advance
   useEffect(() => {
     if (phase.name !== "advancing") return;
     onCompleteRef.current(phase.grade, phase.firstTry);
     // Intentionally keyed only on the phase name — `phase.grade`/`firstTry` are
     // stable for the lifetime of this `advancing` phase.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase.name]);
 
   const commit = useCallback(

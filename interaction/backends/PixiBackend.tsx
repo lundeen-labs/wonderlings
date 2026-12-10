@@ -237,16 +237,17 @@ interface SceneStageProps {
  * (the keys/positions come straight from the live scene). `useTick` keeps the
  * canvas pumping so positions changed between React re-renders are reflected.
  */
+/** Pixi's global coordinates are already scene space, so the canvas origin is (0, 0). Module-level so it is stable. */
+const ORIGIN_RECT: Rect = { x: 0, y: 0, w: 0, h: 0 };
+
 function SceneStage({ scene, version, pointerHandlers }: SceneStageProps) {
   // Subscribe to the Pixi ticker purely to keep the canvas live; the draw callbacks
   // below read the current entity `pos` each frame.
   useTick(() => {});
 
-  const rect: Rect = { x: 0, y: 0, w: 0, h: 0 };
-
   const handle = useCallback(
     (ev: FederatedPointerEvent) => {
-      const s = toPointerSample(ev as unknown as FederatedLike, rect);
+      const s = toPointerSample(ev as unknown as FederatedLike, ORIGIN_RECT);
       switch (s.phase) {
         case "down":
           pointerHandlers.onPointerDown(s);
@@ -262,8 +263,8 @@ function SceneStage({ scene, version, pointerHandlers }: SceneStageProps) {
           break;
       }
     },
-    // rect is a stable literal; pointerHandlers is memoized by the hook.
-    [pointerHandlers, rect],
+    // pointerHandlers is memoized by the hook, so this callback is stable across renders.
+    [pointerHandlers],
   );
 
   const entities = [...scene.entities.values()];

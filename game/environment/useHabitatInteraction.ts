@@ -136,7 +136,7 @@ export function useHabitatInteraction(biomeId: string, residents: readonly Habit
       }
     }, 160);
     return () => window.clearInterval(timer);
-  }, [biomeId, emitDisturbance, still]);
+  }, [biomeId, still]);
 
   return { ripplesRef, gustRef, gust, phase, reactions, emitDisturbance };
 }

@@ -33,6 +33,7 @@ function SoundSortBoard({ item, onAnswer, reducedMotion, calmMode = false, celeb
   const [focusWord, setFocusWord] = useState<string | null>(null); // the card to give focus to after a move
   const buttons = useRef(new Map<string, HTMLButtonElement>()); // each card's current button, by word
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `basket` is the trigger: refocus after each move renders
   useEffect(() => { // after a move, put focus where it belongs
     if (focusWord !== null) buttons.current.get(focusWord)?.focus(); // keep focus on the card that moved
   }, [focusWord, basket]); // runs after each move has rendered

@@ -121,6 +121,7 @@ export function LivingPainting({
   state.current = { rect, pad, aspect, still, calm, biome, ripplesRef, gustRef, habitats };
   const redraw = useRef<() => void>(() => {});
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: keyed on the loop's file names, not the object, so a re-created `loop` prop does not restart the GL setup
   useEffect(() => {
     const canvas = canvasRef.current;
     const box = boxRef.current;
@@ -321,6 +322,7 @@ export function LivingPainting({
   }, [src, maskSrc, loop?.webm, loop?.mp4, still]);
 
   // A new placement, biome, or motion change redraws at once (and restarts the loop).
+  // biome-ignore lint/correctness/useExhaustiveDependencies: these are the triggers; redraw reads them through a ref
   useLayoutEffect(() => {
     redraw.current();
   }, [rect?.left, rect?.top, rect?.width, rect?.height, still, calm, biome]);
