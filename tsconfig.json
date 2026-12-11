@@ -18,5 +18,6 @@
     "exactOptionalPropertyTypes": false
   },
   "include": ["**/*.ts", "**/*.tsx"],
-  "exclude": ["node_modules", "dist"]
+  // skip dependencies, build output and the nested worktrees of other branches (Mathlings-*/)
+  "exclude": ["node_modules", "dist", "Mathlings-*"]
 }

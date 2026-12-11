@@ -115,6 +115,6 @@ export default defineConfig({
     globals: true,
     setupFiles: ["./vitest.setup.ts"],
     include: ["**/*.test.{ts,tsx}"],
-    exclude: ["node_modules/**", "dist/**", "e2e/**"],
+    exclude: ["node_modules/**", "dist/**", "e2e/**", "Mathlings-*/**"], // skip deps, build, Playwright specs and other branches' nested worktrees
   },
 });

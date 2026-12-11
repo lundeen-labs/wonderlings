@@ -1,3 +1,8 @@
+# Nested git worktrees of other branches (git worktree add ./Mathlings-<topic>): another branch's files, never this one's
+/Mathlings-*/
+# Scratch files the remember tool writes into the working folder, never project code
+.remember/
+
 # Dependencies
 node_modules/
 .pnp/
