@@ -1,0 +1,2948 @@
+{
+  "shared_sprites": [
+    {
+      "file": "shared/cloud_puffy.webp",
+      "prompt": "a fat puffy white cloud made of three stacked round puffs with a soft pale-blue underside, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+    },
+    {
+      "file": "shared/cloud_heart_puffy.webp",
+      "prompt": "a fat puffy white cloud shaped like a plump heart, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+    },
+    {
+      "file": "shared/cloud_shadow_oval.webp",
+      "prompt": "a soft round translucent grey-lavender oval cloud shadow with feathered edges, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+    },
+    {
+      "file": "shared/bird_round_wings_up.webp",
+      "prompt": "a tiny round chubby chibi bird seen from the side with both wings raised up, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+    },
+    {
+      "file": "shared/bird_round_wings_down.webp",
+      "prompt": "a tiny round chubby chibi bird seen from the side with both wings lowered down, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+    },
+    {
+      "file": "shared/bubble_round.webp",
+      "prompt": "a single glossy round soap bubble with a small white highlight and a thin pale outline, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+    },
+    {
+      "file": "shared/sparkle_four_point.webp",
+      "prompt": "a small soft four-point cream-white sparkle star with a rounded glow, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+    },
+    {
+      "file": "shared/dust_mote_gold.webp",
+      "prompt": "a tiny round glowing golden dust mote with a soft halo, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+    },
+    {
+      "file": "shared/snowflake_round.webp",
+      "prompt": "a big chubby round six-arm snowflake with rounded arm tips, white with a pale blue outline, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+    },
+    {
+      "file": "shared/petal_round_white.webp",
+      "prompt": "a plump rounded blossom petal in near-white so it can be tinted pink or lemon in the engine, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+    },
+    {
+      "file": "shared/butterfly_round.webp",
+      "prompt": "a chubby chibi butterfly with wings open, near-white wings so they can be tinted any colour in the engine, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+    },
+    {
+      "file": "shared/fish_round.webp",
+      "prompt": "a tiny plump round chibi fish with a big friendly eye and a little tail, mid-blue, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+    },
+    {
+      "file": "shared/tumbleweed_round.webp",
+      "prompt": "a round puffy tumbleweed ball of soft tan curly twigs, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+    },
+    {
+      "file": "shared/steam_puff.webp",
+      "prompt": "a round cotton-ball puff of white steam or mist with a soft lavender underside, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+    },
+    {
+      "file": "shared/snail_round.webp",
+      "prompt": "a tiny round friendly chibi snail with a spiral shell and two eye stalks, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+    },
+    {
+      "file": "shared/star_round.webp",
+      "prompt": "a chubby five-armed rounded lemon-yellow star with a happy glow, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+    },
+    {
+      "file": "shared/shooting_star_round.webp",
+      "prompt": "a plump round lemon star with a long soft tapering sparkle tail, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+    },
+    {
+      "file": "shared/ripple_ring.webp",
+      "prompt": "a single thin round water ripple ring, white with a pale blue edge, drawn as a flat ellipse seen from above at an angle, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+    },
+    {
+      "file": "shared/dragonfly_round.webp",
+      "prompt": "a chubby chibi teal dragonfly with big round eyes and four rounded wings, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+    },
+    {
+      "file": "shared/leaf_round_green.webp",
+      "prompt": "a single plump rounded green leaf with a center vein, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+    },
+    {
+      "file": "shared/water_drop_round.webp",
+      "prompt": "a plump glossy blue teardrop water drop with a white highlight, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+    },
+    {
+      "file": "shared/bee_round.webp",
+      "prompt": "a fuzzy round chibi bumblebee with yellow and brown stripes, tiny wings and a happy face, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+    },
+    {
+      "file": "shared/fluff_tuft_round.webp",
+      "prompt": "a soft round white fluffy seed tuft with a tiny stem, like a dandelion or cattail fluff, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+    },
+    {
+      "file": "shared/flower_pink_closed.webp",
+      "prompt": "a plump pink flower bud with petals closed in a round gumdrop, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+    },
+    {
+      "file": "shared/flower_pink_open.webp",
+      "prompt": "a plump pink five-petal flower fully open with a yellow center, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+    },
+    {
+      "file": "shared/rainbow_arc.webp",
+      "prompt": "a soft pastel seven-band rainbow arch with rounded ends and feathered transparent edges, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+    }
+  ],
+  "lands": [
+    {
+      "land": "jungle",
+      "land_name": "Mathlings Jungle",
+      "layers": [
+        {
+          "layer": "sky",
+          "source": "public/sprites/jungle/map_landscape_wide.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the warm golden haze and soft light glow in the top-right and the bright canopy gaps; remove every tree, leaf, rock, pond, river and path and continue a soft bright green-gold forest-light backdrop with the same glow behind where they were. Keep the same painted style, palette and lighting, add no new objects, and fill the sky into every area where the land used to be."
+        },
+        {
+          "layer": "far",
+          "source": "public/sprites/jungle/map_landscape_wide.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the distant gumdrop-shaped trees and the dark back row of foliage at the top of the picture behind the pond and the sandstone cliffs, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "mid",
+          "source": "public/sprites/jungle/map_landscape_wide.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the lily pond with its lily pads, the stacked sandstone cliffs with the grass top and the bamboo, the dirt path, the round wooden stage, and the river with the wooden seesaw and stepping stones, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "near",
+          "source": "public/sprites/jungle/map_landscape_wide.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the banana plants with their banana bunches, the palm trees, the ferns and the flower clumps in the middle ground on both sides of the path, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "front",
+          "source": "public/sprites/jungle/map_landscape_wide.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the big foreground leaves along the bottom edge and corners and the hanging vines with their leaf tips at the top, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        }
+      ],
+      "loops": [
+        {
+          "name": "Lily pond ripples",
+          "layer": "mid",
+          "loop_s": 4,
+          "technique": "particles",
+          "godot": "CPUParticles2D (texture shared/ripple_ring.webp) lifetime 4 s, emission_shape rectangle over the area, one ring per lily pad spawned at random pad positions, scale 0.2 to 1.4 and alpha 1 to 0 over the lifetime; scale_amount_curve fades in and out so nothing pops; a second CPUParticles2D with shared/sparkle_four_point.webp slides 3 glints across the pond surface",
+          "sprites": [
+            {
+              "file": "shared/ripple_ring.webp",
+              "shared": true
+            },
+            {
+              "file": "shared/sparkle_four_point.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "name": "River under the seesaw",
+          "layer": "mid",
+          "loop_s": 6,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the water region of the mid layer (water mask = blue pixels of the layer), mixed 35% over the painted water using a NoiseTexture2D stretched along x: UV.x = abs(fract(UV.x*0.5 + TIME/6*0.5)*2.0-1.0) (mirrored scroll, seamless without a tile), masked by the layer's alpha; one full cycle every 6 s",
+          "sprites": []
+        },
+        {
+          "name": "Swaying banana leaves",
+          "layer": "near",
+          "loop_s": 5,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the near layer Sprite2D: VERTEX.x += sin(TIME*TAU/5 + UV.x*7.0)*5.0*(1.0-UV.y); the UV.x term offsets every clump's phase so the sway rolls across the picture; loop period 5 s",
+          "sprites": []
+        },
+        {
+          "name": "Sun rays and pollen",
+          "layer": "sky",
+          "loop_s": 8,
+          "technique": "particles",
+          "godot": "CPUParticles2D (texture shared/dust_mote_gold.webp) lifetime 8 s, emission_shape rectangle over the area, direction (0.4,-1), speed 14 px/s, gentle spread; scale_amount_curve fades in and out so nothing pops; the diagonal god-rays are kept in the sky layer and their alpha is multiplied by 0.6+0.4*sin(TIME*TAU/8) in a CanvasItem shader",
+          "sprites": [
+            {
+              "file": "shared/dust_mote_gold.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "name": "Hanging vines",
+          "layer": "front",
+          "loop_s": 7,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the front layer: pendulum bend, VERTEX.x += sin(TIME*TAU/7 + UV.x*5.0)*4.0*(1.0-UV.y)*(1.0-UV.y) so vine tops stay fixed and tips swing a few degrees; tip flutter adds sin(TIME*3.0+UV.x*20.0)*1.5*UV.y",
+          "sprites": []
+        },
+        {
+          "name": "Drifting jungle bugs",
+          "layer": "far",
+          "loop_s": 10,
+          "technique": "sprite",
+          "godot": "Two ladybirds and two damselflies follow a Path2D with PathFollow2D, progress tween 0 to 1 looping every 10 s (TRANS_SINE), each offset by a different start delay on a figure-eight Curve2D between the far trees; wing flutter by flipping the dragonfly sprite scale.y with a 0.12 s tween",
+          "sprites": [
+            {
+              "file": "lands/jungle/ladybird_round.webp",
+              "prompt": "a tiny round red chibi ladybird with black dots and a smiling face, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            },
+            {
+              "file": "shared/dragonfly_round.webp",
+              "shared": true
+            }
+          ]
+        }
+      ],
+      "background": [
+        {
+          "text": "A little round fish pops out of the lily pond in a tiny arc and plops back with a ring of ripples (every 20-30 s)",
+          "every_s": [
+            20,
+            30
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the fish follows a parabolic arc over 1.2 s then a ripple_ring is spawned at the landing point",
+          "sprites": [
+            {
+              "file": "shared/fish_round.webp",
+              "shared": true
+            },
+            {
+              "file": "shared/ripple_ring.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "A puffy cloud drifts across the sky above the canopy (one crossing every 45-60 s)",
+          "every_s": [
+            45,
+            60
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D crossing from x=-200 to x=screen width+200 over the every_s window, y fixed above the canopy, TRANS_LINEAR",
+          "sprites": [
+            {
+              "file": "shared/cloud_puffy.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "A banana leaf bounces as if something small just hopped off it, and one leaf twirls down (every 15-25 s)",
+          "every_s": [
+            15,
+            25
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; a leaf cut-out twirls down with rotation 0 to 540 degrees and a sine x drift while the near layer shader gives one extra bounce",
+          "sprites": [
+            {
+              "file": "shared/leaf_round_green.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "Three tiny round birds flap across the far treeline (every 30-40 s)",
+          "every_s": [
+            30,
+            40
+          ],
+          "technique": "tween",
+          "godot": "Three Sprite2D birds cross the far treeline left to right in a wobbly line; wing frames swap every 0.15 s",
+          "sprites": [
+            {
+              "file": "shared/bird_round_wings_up.webp",
+              "shared": true
+            },
+            {
+              "file": "shared/bird_round_wings_down.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "A coconut wobbles on its palm in Hammock Hollow, then settles without falling (every 25-35 s)",
+          "every_s": [
+            25,
+            35
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; rotation +/-8 degrees twice then rests, pivot at the stem",
+          "sprites": [
+            {
+              "file": "lands/jungle/coconut_round.webp",
+              "prompt": "a plump brown coconut with three small dark eye dots and a short stem, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            }
+          ]
+        },
+        {
+          "text": "A pink flower on the sandstone cliff opens and closes its petals (every 12-18 s)",
+          "every_s": [
+            12,
+            18
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; swap closed bud to open flower via a scale pop tween, hold 2 s, swap back",
+          "sprites": [
+            {
+              "file": "shared/flower_pink_closed.webp",
+              "shared": true
+            },
+            {
+              "file": "shared/flower_pink_open.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "Bubbles rise from the river beside the seesaw and pop in a little sparkle (every 10-15 s)",
+          "every_s": [
+            10,
+            15
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; 3 bubbles rise 80 px with sine wobble then pop into a sparkle",
+          "sprites": [
+            {
+              "file": "shared/bubble_round.webp",
+              "shared": true
+            },
+            {
+              "file": "shared/sparkle_four_point.webp",
+              "shared": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "land": "reef",
+      "land_name": "Coral Reef",
+      "layers": [
+        {
+          "layer": "sky",
+          "source": "public/sprites/lands/reef/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the lit water surface and the bright sun shafts at the top; remove all coral, kelp, rocks, sand, shell and cave and continue a smooth turquoise-to-deep-teal water gradient with faint sun rays downward. Keep the same painted style, palette and lighting, add no new objects, and fill the sky into every area where the land used to be."
+        },
+        {
+          "layer": "far",
+          "source": "public/sprites/lands/reef/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the tall green ribbon kelp stalks and the dim distant rocks and coral at the back, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "mid",
+          "source": "public/sprites/lands/reef/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the stone-ringed pool island, the pink brain-coral mound, the sandy path bridge over the water, the giant open clam shell and the rock cave with the glowing pearls, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "near",
+          "source": "public/sprites/lands/reef/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the colourful branching coral clumps, tube sponges and the pink anemone and jellyfish in the foreground on both sides, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "front",
+          "source": "public/sprites/lands/reef/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the front-most coral and kelp blades along the bottom edge and corners, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        }
+      ],
+      "loops": [
+        {
+          "name": "Caustic light ripple",
+          "layer": "front",
+          "loop_s": 6,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the front layer drawn with additive blend: a seamless NoiseTexture2D (cellular, \"caustic net\") scrolled diagonally UV += vec2(0.5,0.3)*TIME/6, alpha 0.18, pale lemon tint",
+          "sprites": []
+        },
+        {
+          "name": "Rising bubble streams",
+          "layer": "mid",
+          "loop_s": 4,
+          "technique": "particles",
+          "godot": "CPUParticles2D (texture shared/bubble_round.webp) lifetime 4 s, emission_shape rectangle over the area, three emitters at the sand columns, direction up, x wobble sin 6 px, ends with a one-frame shared/sparkle_four_point.webp pop; scale_amount_curve fades in and out so nothing pops",
+          "sprites": [
+            {
+              "file": "shared/bubble_round.webp",
+              "shared": true
+            },
+            {
+              "file": "shared/sparkle_four_point.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "name": "Swaying kelp",
+          "layer": "far",
+          "loop_s": 5,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the far (kelp) layer Sprite2D: VERTEX.x += sin(TIME*TAU/5 + UV.x*7.0)*5.0*(1.0-UV.y); the UV.x term offsets every clump's phase so the sway rolls across the picture; loop period 5 s",
+          "sprites": []
+        },
+        {
+          "name": "Drifting plankton motes",
+          "layer": "near",
+          "loop_s": 10,
+          "technique": "particles",
+          "godot": "CPUParticles2D (texture shared/sparkle_four_point.webp) lifetime 10 s, emission_shape rectangle over the area, tinted mint or pearl, drifts up and sideways at 8 px/s, fades in and out; scale_amount_curve fades in and out so nothing pops",
+          "sprites": [
+            {
+              "file": "shared/sparkle_four_point.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "name": "Surface shimmer",
+          "layer": "sky",
+          "loop_s": 8,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the sky layer (water surface band at the top): UV.x = abs(fract(UV.x*0.5 + TIME/8*0.5)*2.0-1.0) (mirrored scroll, seamless without a tile), masked by the layer's alpha; one full cycle every 8 s; sun shaft alpha *= 0.7+0.3*sin(TIME*TAU/8)",
+          "sprites": []
+        },
+        {
+          "name": "Anemone sway",
+          "layer": "near",
+          "loop_s": 3,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the near layer: VERTEX.x += sin(TIME*TAU/3 + UV.x*30.0)*3.0*(1.0-UV.y) restricted by a pink-anemone colour mask so the tentacles wave like little fingers",
+          "sprites": []
+        }
+      ],
+      "background": [
+        {
+          "text": "A little school of five round chibi fish swims across the far layer in a wavy line, then turns back (every 20-30 s)",
+          "every_s": [
+            20,
+            30
+          ],
+          "technique": "tween",
+          "godot": "Five Sprite2D fish in a wavy line, PathFollow2D across the far layer, turn back at the edge (flip_h), every fish offset 0.2 s behind the one before",
+          "sprites": [
+            {
+              "file": "shared/fish_round.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "A smiling chibi sea turtle in soft green paddles slowly across near the surface, waving a flipper (every 45-60 s)",
+          "every_s": [
+            45,
+            60
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the turtle paddles along a gentle arc near the surface and the flipper bobs by 15 degrees",
+          "sprites": [
+            {
+              "file": "lands/reef/sea_turtle_round.webp",
+              "prompt": "a smiling chubby soft-green chibi sea turtle swimming, one front flipper raised to wave, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            }
+          ]
+        },
+        {
+          "text": "A big wobbly bubble rises from a clam on the sand and pops into three small ones (every 12-18 s)",
+          "every_s": [
+            12,
+            18
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; one big bubble rises 120 px, wobbles, then is replaced by 3 small bubbles that drift apart",
+          "sprites": [
+            {
+              "file": "shared/bubble_round.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "A starfish on a rock slowly waves one arm, then goes still (every 25-35 s)",
+          "every_s": [
+            25,
+            35
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; swap the two frames with a 0.4 s ease so one arm waves up and down, then hold",
+          "sprites": [
+            {
+              "file": "lands/reef/starfish_arm_down.webp",
+              "prompt": "a plump orange chibi starfish sitting still with all five arms resting down, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            },
+            {
+              "file": "lands/reef/starfish_arm_up.webp",
+              "prompt": "a plump orange chibi starfish with one arm raised up in a wave, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            }
+          ]
+        },
+        {
+          "text": "A wave rolls across the surface and the sun shafts flicker brighter for a moment (every 15-20 s)",
+          "every_s": [
+            15,
+            20
+          ],
+          "technique": "shader",
+          "godot": "CanvasItem shader on the sky layer: a rolling sine wave added to UV.y that travels left to right over 2 s while the sun shaft alpha is multiplied by 1.6 then eased back",
+          "sprites": []
+        },
+        {
+          "text": "A tiny seahorse bobs up from the kelp, spins once and sinks back down (every 30-40 s)",
+          "every_s": [
+            30,
+            40
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the seahorse rises 60 px from behind the kelp, spins (scale.x -1 to 1) once and sinks back",
+          "sprites": [
+            {
+              "file": "lands/reef/seahorse_round.webp",
+              "prompt": "a tiny plump round chibi seahorse with a curled tail and a big friendly eye, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            }
+          ]
+        },
+        {
+          "text": "One glowing pearl at Octopus Cave twinkles brighter, then the next pearl along the path twinkles, like a chain of lights (every 10-15 s)",
+          "every_s": [
+            10,
+            15
+          ],
+          "technique": "tween",
+          "godot": "Four pearl_glow Sprite2D (additive blend) placed over the painted pearls, each tweened modulate 1 to 2 to 1 over 0.6 s, started 0.3 s after the previous so the glow runs along the path",
+          "sprites": [
+            {
+              "file": "lands/reef/pearl_glow_round.webp",
+              "prompt": "a soft round pearl-white glow halo with a bright center and feathered edges, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "land": "sky",
+      "land_name": "Sky Isles",
+      "layers": [
+        {
+          "layer": "sky",
+          "source": "public/sprites/lands/sky/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the open blue-to-lavender sky with the sun glow; remove every island, cloud, kite, balloon and flag and continue the sky gradient evenly behind them. Keep the same painted style, palette and lighting, add no new objects, and fill the sky into every area where the land used to be."
+        },
+        {
+          "layer": "far",
+          "source": "public/sprites/lands/sky/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the wide band of round clouds in the sea below the islands and the faintest far-away islands at the horizon, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "mid",
+          "source": "public/sprites/lands/sky/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the floating islands with Cloud Meadow, Kite Ridge, Sundial Peak and Balloon Port, including the striped balloons over the basket deck and the grass tufts, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "near",
+          "source": "public/sprites/lands/sky/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the kite post with its pennants and the bow-tie kite with its tail, plus the closest rounded rocks and ropes on the front islands, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "front",
+          "source": "public/sprites/lands/sky/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the fat marshmallow clouds in the very front corners and the foreground puffs at the bottom edge, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        }
+      ],
+      "loops": [
+        {
+          "name": "Cloud sea drift",
+          "layer": "far",
+          "loop_s": 40,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the far layer, two copies of the layer scrolled at 1.0x and 1.6x speed for parallax: UV.x = abs(fract(UV.x*0.5 + TIME/40*0.5)*2.0-1.0) (mirrored scroll, seamless without a tile), masked by the layer's alpha; one full cycle every 40 s",
+          "sprites": []
+        },
+        {
+          "name": "Island bob",
+          "layer": "mid",
+          "loop_s": 6,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the mid layer: VERTEX.y += sin(TIME*TAU/6 + UV.x*4.7)*4.0 so each island is on a different phase; the shader multiplies the amplitude by 0.0 when reduce-motion is set",
+          "sprites": []
+        },
+        {
+          "name": "Fluttering flags and kite tails",
+          "layer": "near",
+          "loop_s": 2.4,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the near layer: S-wave VERTEX.y += sin(TIME*TAU/2.4 - UV.x*40.0)*3.0*smoothstep(0.0,1.0,UV.x - kite_root_x) restricted to the pennant and kite-tail pixels by a colour mask",
+          "sprites": []
+        },
+        {
+          "name": "Bobbing balloons at Balloon Port",
+          "layer": "mid",
+          "loop_s": 5,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the mid layer restricted by a rectangle uniform around the balloon bunches: VERTEX.x += sin(TIME*TAU/5 + UV.y*9.0)*3.0*(1.0-UV.y); the neighbouring bunch uses a phase offset of 1.9 so they bump then part",
+          "sprites": []
+        },
+        {
+          "name": "Swaying meadow grass and puff-flowers",
+          "layer": "mid",
+          "loop_s": 4,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the mid (meadow grass region, via a rectangle uniform) layer Sprite2D: VERTEX.x += sin(TIME*TAU/4 + UV.x*7.0)*5.0*(1.0-UV.y); the UV.x term offsets every clump's phase so the sway rolls across the picture; loop period 4 s",
+          "sprites": []
+        },
+        {
+          "name": "Floating petals",
+          "layer": "front",
+          "loop_s": 9,
+          "technique": "particles",
+          "godot": "CPUParticles2D (texture shared/petal_round_white.webp) lifetime 9 s, emission_shape rectangle over the area, tinted lemon and lilac, direction (1,1), angular velocity 40 deg/s, 5 alive at once, fade at the screen edge and respawn upwind; scale_amount_curve fades in and out so nothing pops",
+          "sprites": [
+            {
+              "file": "shared/petal_round_white.webp",
+              "shared": true
+            }
+          ]
+        }
+      ],
+      "background": [
+        {
+          "text": "A small round cloud puffs into a heart shape, then back into a blob (about every 25-35 s)",
+          "every_s": [
+            25,
+            35
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; cloud_puffy modulate 1 to 0 while cloud_heart_puffy goes 0 to 1 over 1.2 s, hold 1.5 s, reverse",
+          "sprites": [
+            {
+              "file": "shared/cloud_puffy.webp",
+              "shared": true
+            },
+            {
+              "file": "shared/cloud_heart_puffy.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "A far-away striped hot-air balloon drifts slowly across the horizon and out of sight (about every 60-90 s)",
+          "every_s": [
+            60,
+            90
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D crossing the horizon slowly at 8 px/s from the right edge to beyond the left edge, scale 0.4 for distance",
+          "sprites": [
+            {
+              "file": "lands/sky/hot_air_balloon_far.webp",
+              "prompt": "a plump round striped hot-air balloon with a tiny basket, soft pastel stripes, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            }
+          ]
+        },
+        {
+          "text": "A tiny V of far-away geese glides behind the clouds (about every 45-60 s)",
+          "every_s": [
+            45,
+            60
+          ],
+          "technique": "tween",
+          "godot": "Seven tiny shared birds in a V formation, positions tweened across behind the far clouds (z_index below clouds) at 30 px/s, wing frames swapped every 0.25 s",
+          "sprites": [
+            {
+              "file": "shared/bird_round_wings_up.webp",
+              "shared": true
+            },
+            {
+              "file": "shared/bird_round_wings_down.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "A wind chime on the kite post swings and its notes twinkle as little stars (about every 20-30 s)",
+          "every_s": [
+            20,
+            30
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the chime swings +/-12 degrees from its top pivot while three star_round sprites spawn and fade",
+          "sprites": [
+            {
+              "file": "lands/sky/wind_chime_round.webp",
+              "prompt": "a small round wind chime with a ring top and three hanging rounded bell tubes, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            },
+            {
+              "file": "shared/star_round.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "A kite on its string dips behind a cloud and peeks back out (about every 40-50 s)",
+          "every_s": [
+            40,
+            50
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the kite descends 40 px behind a front cloud (z_index below the front layer) and rises back, string drawn by a Line2D",
+          "sprites": [
+            {
+              "file": "lands/sky/kite_diamond.webp",
+              "prompt": "a rounded diamond kite with a plump bow-tie tail and a happy cross pattern, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            }
+          ]
+        },
+        {
+          "text": "A sunbeam sweeps gently across the islands and leaves a soft gleam (about every 30-40 s)",
+          "every_s": [
+            30,
+            40
+          ],
+          "technique": "shader",
+          "godot": "CanvasItem shader on the mid layer: a diagonal soft-light band added to COLOR.rgb, band position = fract(TIME/period) across the picture, strength 0.25, one pass per every_s window",
+          "sprites": []
+        },
+        {
+          "text": "A faint rainbow fades in over Sundial Peak, then fades out (about every 90-120 s)",
+          "every_s": [
+            90,
+            120
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D rainbow arc placed over Sundial Peak, modulate.a 0 to 0.7 over 3 s, hold 5 s, back to 0",
+          "sprites": [
+            {
+              "file": "shared/rainbow_arc.webp",
+              "shared": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "land": "desert",
+      "land_name": "Sunny Desert",
+      "layers": [
+        {
+          "layer": "sky",
+          "source": "public/sprites/lands/desert/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the plain lavender-to-warm sky with the round smiling sun and the sunbeams; remove all dunes, palms, saguaros, tent and oasis and continue the sky evenly. Keep the same painted style, palette and lighting, add no new objects, and fill the sky into every area where the land used to be."
+        },
+        {
+          "layer": "far",
+          "source": "public/sprites/lands/desert/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the distant pillow dunes and the horizon hills, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "mid",
+          "source": "public/sprites/lands/desert/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the striped tent with its rug and tassels, the near dunes, the rocks and the saguaros, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "near",
+          "source": "public/sprites/lands/desert/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the oasis pool with the palm-root island, the chubby palm trees with their fronds and the oasis rock, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "front",
+          "source": "public/sprites/lands/desert/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the foreground sand ridge, small plants and pebbles along the bottom edge, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        }
+      ],
+      "loops": [
+        {
+          "name": "Heat shimmer",
+          "layer": "far",
+          "loop_s": 6,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the far layer: UV.x += sin(UV.y*70.0 + TIME*TAU/6)*0.003 inside a horizontal band mask, giving a slow jelly wobble; period 6 s",
+          "sprites": []
+        },
+        {
+          "name": "Drifting sand ribbons",
+          "layer": "mid",
+          "loop_s": 8,
+          "technique": "particles",
+          "godot": "CPUParticles2D (texture lands/desert/sand_wisp_curl.webp) lifetime 8 s, emission_shape rectangle over the area, emitters on the dune crests, direction (-1,-0.1), curl via a sine on velocity, fade out before the next dune; scale_amount_curve fades in and out so nothing pops",
+          "sprites": [
+            {
+              "file": "lands/desert/sand_wisp_curl.webp",
+              "prompt": "a thin curling lemon-coloured wisp of blown sand, soft tapered ends, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            }
+          ]
+        },
+        {
+          "name": "Oasis pool ripples",
+          "layer": "near",
+          "loop_s": 5,
+          "technique": "particles",
+          "godot": "CPUParticles2D (texture shared/ripple_ring.webp) lifetime 5 s, emission_shape rectangle over the area, emitter at the palm-root island, scale 0.2 to 1.5, alpha 1 to 0; scale_amount_curve fades in and out so nothing pops; a cream sparkle line slides across the water via a CanvasItem shader scroll with period 5 s",
+          "sprites": [
+            {
+              "file": "shared/ripple_ring.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "name": "Swaying palm fronds",
+          "layer": "near",
+          "loop_s": 4,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the near (palm fronds, frond phase offset by UV.y) layer Sprite2D: VERTEX.x += sin(TIME*TAU/4 + UV.x*7.0)*5.0*(1.0-UV.y); the UV.x term offsets every clump's phase so the sway rolls across the picture; loop period 4 s",
+          "sprites": []
+        },
+        {
+          "name": "Striped tent flap and rug tassels",
+          "layer": "mid",
+          "loop_s": 5,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the mid layer: flap region by rectangle uniform around the tent scallops, VERTEX.y += sin(TIME*TAU/5)*4.0*(1.0-UV.y); rug tassels use the same sine delayed 0.3 s",
+          "sprites": []
+        },
+        {
+          "name": "Slow sun glint and floating dust sparkles",
+          "layer": "sky",
+          "loop_s": 7,
+          "technique": "particles",
+          "godot": "CPUParticles2D (texture shared/dust_mote_gold.webp) lifetime 7 s, emission_shape rectangle over the area, falls slowly through the sunbeams, twinkle by alpha flicker; scale_amount_curve fades in and out so nothing pops; the sun pulse is a CanvasItem shader on the sky layer, COLOR.rgb *= 1.0+0.12*sin(TIME*TAU/7) on the sun pixels",
+          "sprites": [
+            {
+              "file": "shared/dust_mote_gold.webp",
+              "shared": true
+            }
+          ]
+        }
+      ],
+      "background": [
+        {
+          "text": "A small puffy cloud drifts across the sky and casts a soft shadow over the dunes (every 25-35 s)",
+          "every_s": [
+            25,
+            35
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the cloud drifts across and a cloud_shadow_oval (multiply blend) slides over the dunes below it",
+          "sprites": [
+            {
+              "file": "shared/cloud_puffy.webp",
+              "shared": true
+            },
+            {
+              "file": "shared/cloud_shadow_oval.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "A round tumbleweed bumps gently across the far dune, bounces twice and rolls out of view (every 30-45 s)",
+          "every_s": [
+            30,
+            45
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the tumbleweed rolls along the far dune with rotation +360 per 60 px, two bounces",
+          "sprites": [
+            {
+              "file": "shared/tumbleweed_round.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "A pink flower cap on the tallest saguaro opens, wiggles and closes again (every 20-30 s)",
+          "every_s": [
+            20,
+            30
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; bud scale pops to open flower, wiggles +/-6 degrees, then closes",
+          "sprites": [
+            {
+              "file": "shared/flower_pink_closed.webp",
+              "shared": true
+            },
+            {
+              "file": "shared/flower_pink_open.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "A tiny smiling lizard pokes its head out from behind a rock, blinks and pops back in (every 35-50 s)",
+          "every_s": [
+            35,
+            50
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the lizard slides out 24 px from behind a rock (z_index below the rock layer), blinks via a 0.1 s scale.y squash, slides back",
+          "sprites": [
+            {
+              "file": "lands/desert/lizard_round.webp",
+              "prompt": "a tiny smiling green chibi lizard head and front feet peeking over, round eyes, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            }
+          ]
+        },
+        {
+          "text": "A palm drops one round date that plops into the oasis and makes a small ring splash (every 30-40 s)",
+          "every_s": [
+            30,
+            40
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the date falls with gravity 600 px/s^2 and a ripple_ring spawns on the oasis surface at the landing point",
+          "sprites": [
+            {
+              "file": "lands/desert/date_round.webp",
+              "prompt": "a plump round brown date fruit with a tiny stem, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            },
+            {
+              "file": "shared/ripple_ring.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "A single star twinkles on in the lavender dusk sky over the Sunset Tent, then fades (every 40-60 s)",
+          "every_s": [
+            40,
+            60
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the star scales 0 to 1 and fades in over the dusk sky then fades out",
+          "sprites": [
+            {
+              "file": "shared/star_round.webp",
+              "shared": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "land": "mountains",
+      "land_name": "Snowy Mountains",
+      "layers": [
+        {
+          "layer": "sky",
+          "source": "public/sprites/lands/mountains/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the pale sky with the golden peak glow; remove all mountains, pines, cabin and snow and continue the sky gradient behind them. Keep the same painted style, palette and lighting, add no new objects, and fill the sky into every area where the land used to be."
+        },
+        {
+          "layer": "far",
+          "source": "public/sprites/lands/mountains/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the distant rounded snowy peaks and the lower peaks where mist sits, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "mid",
+          "source": "public/sprites/lands/mountains/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the pine trees on the slopes and the rounded boulders between them, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "near",
+          "source": "public/sprites/lands/mountains/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the snow banks, the Pine Hollow cabin with its chimney, the Summit Market with the cocoa pot and the fence, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "front",
+          "source": "public/sprites/lands/mountains/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the foreground snow drifts and the nearest pine boughs along the bottom edge, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        }
+      ],
+      "loops": [
+        {
+          "name": "Soft snowfall",
+          "layer": "front",
+          "loop_s": 8,
+          "technique": "particles",
+          "godot": "CPUParticles2D (texture shared/snowflake_round.webp) lifetime 8 s, emission_shape rectangle over the area, direction (0.1,1), x zig-zag sin 12 px, a few rotate once, 40 alive at once; calm mode halves amount; scale_amount_curve fades in and out so nothing pops",
+          "sprites": [
+            {
+              "file": "shared/snowflake_round.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "name": "Drifting mist",
+          "layer": "far",
+          "loop_s": 20,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the far layer mist bands (a low-alpha white NoiseTexture2D stretched along x, masked to the lower peaks): UV.x = abs(fract(UV.x*0.5 + TIME/20*0.5)*2.0-1.0) (mirrored scroll, seamless without a tile), masked by the layer's alpha; one full cycle every 20 s",
+          "sprites": []
+        },
+        {
+          "name": "Swaying pines",
+          "layer": "mid",
+          "loop_s": 5,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the mid (pines, tiers offset by UV.y*3.0 so the tips lag) layer Sprite2D: VERTEX.x += sin(TIME*TAU/5 + UV.x*7.0)*5.0*(1.0-UV.y); the UV.x term offsets every clump's phase so the sway rolls across the picture; loop period 5 s",
+          "sprites": []
+        },
+        {
+          "name": "Snow glitter",
+          "layer": "near",
+          "loop_s": 4,
+          "technique": "particles",
+          "godot": "CPUParticles2D (texture shared/sparkle_four_point.webp) lifetime 4 s, emission_shape rectangle over the area, emitter over the snow banks, random positions, scale 0 to 1 to 0, no motion, 12 alive; scale_amount_curve fades in and out so nothing pops",
+          "sprites": [
+            {
+              "file": "shared/sparkle_four_point.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "name": "Chimney steam",
+          "layer": "near",
+          "loop_s": 6,
+          "technique": "particles",
+          "godot": "CPUParticles2D (texture shared/steam_puff.webp) lifetime 6 s, emission_shape rectangle over the area, two emitters at the cabin chimney and the cocoa pot, direction up, scale 0.3 to 1.2, alpha 1 to 0; scale_amount_curve fades in and out so nothing pops",
+          "sprites": [
+            {
+              "file": "shared/steam_puff.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "name": "Peak glow",
+          "layer": "sky",
+          "loop_s": 16,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the sky layer (the golden peak-top glow): COLOR.rgb *= 1.0 + 0.18*sin(TIME*TAU/16) * smoothstep(0.6,1.0,luma(COLOR.rgb)) so only the bright parts pulse; period 16 s",
+          "sprites": []
+        }
+      ],
+      "background": [
+        {
+          "text": "The little red mountain train chugs along a far switchback, puffs a round steam cloud and toots, every 45-60 s",
+          "every_s": [
+            45,
+            60
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the red train follows a far switchback Path2D, spawns one steam_puff and plays a short toot",
+          "sprites": [
+            {
+              "file": "lands/mountains/mountain_train_red.webp",
+              "prompt": "a tiny round red chibi mountain train with two cars and a round funnel, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            },
+            {
+              "file": "shared/steam_puff.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "A puffy cloud drifts slowly across a peak and its soft shadow slides over the snow, every 25-35 s",
+          "every_s": [
+            25,
+            35
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the cloud drifts over a peak and a cloud_shadow_oval (multiply) slides over the snow",
+          "sprites": [
+            {
+              "file": "shared/cloud_puffy.webp",
+              "shared": true
+            },
+            {
+              "file": "shared/cloud_shadow_oval.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "A clump of snow slides off a pine branch with a soft poof and the branch bounces back, every 15-25 s",
+          "every_s": [
+            15,
+            25
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the clump falls 30 px with scale 1 to 0.5, a steam_puff poof at the end, and the branch region of the mid layer shader bounces once",
+          "sprites": [
+            {
+              "file": "lands/mountains/snow_clump_round.webp",
+              "prompt": "a plump round clump of white snow with a soft lavender underside, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            },
+            {
+              "file": "shared/steam_puff.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "A brass bell on a post by the summit sways and gives a soft far-off ding, every 30-40 s",
+          "every_s": [
+            30,
+            40
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the bell swings +/-10 degrees from its post pivot and one sparkle floats up to mark the ding",
+          "sprites": [
+            {
+              "file": "lands/mountains/brass_bell_round.webp",
+              "prompt": "a plump round brass bell hanging from a small wooden bracket, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            },
+            {
+              "file": "shared/sparkle_four_point.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "A tiny round chickadee hops along a fence rail, puffs up its feathers and flutters away, every 35-50 s",
+          "every_s": [
+            35,
+            50
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the chickadee hops three steps along the fence rail with a 6 px arc each, puffs scale 1 to 1.15 and flies off",
+          "sprites": [
+            {
+              "file": "lands/mountains/chickadee_round.webp",
+              "prompt": "a tiny round plump chibi chickadee with a black cap and white cheeks, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            }
+          ]
+        },
+        {
+          "text": "A cabin window glows a little brighter, as if someone lit a lamp, every 40-60 s",
+          "every_s": [
+            40,
+            60
+          ],
+          "technique": "shader",
+          "godot": "CanvasItem shader on the near layer: COLOR.rgb *= 1.0 + 0.5*glow(TIME) on the cabin window pixels (warm yellow mask), glow(t) = smoothstep over 0.8 s up and 1.5 s down",
+          "sprites": []
+        }
+      ]
+    },
+    {
+      "land": "savanna",
+      "land_name": "Sunny Savanna",
+      "layers": [
+        {
+          "layer": "sky",
+          "source": "public/sprites/lands/savanna/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the warm blue-to-cream sky with the sunbeams; remove all hills, trees, grass, baobab and waterhole and continue the sky evenly. Keep the same painted style, palette and lighting, add no new objects, and fill the sky into every area where the land used to be."
+        },
+        {
+          "layer": "far",
+          "source": "public/sprites/lands/savanna/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the distant hills and the horizon line, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "mid",
+          "source": "public/sprites/lands/savanna/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the flat-topped acacia trees with their hanging weaver nests, the baobab with its plank bridge, the termite mound and the waterhole, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "near",
+          "source": "public/sprites/lands/savanna/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the golden grass tufts and the jeep track in the middle ground, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "front",
+          "source": "public/sprites/lands/savanna/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the foreground tall grass and pebbles along the bottom edge, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        }
+      ],
+      "loops": [
+        {
+          "name": "Grass waves",
+          "layer": "near",
+          "loop_s": 6,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the near layer: VERTEX.x += sin(TIME*TAU/6 - UV.x*8.0)*6.0*(1.0-UV.y) so a wave rolls left to right across the meadow",
+          "sprites": []
+        },
+        {
+          "name": "Heat shimmer",
+          "layer": "far",
+          "loop_s": 4,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the far layer: UV.x += sin(UV.y*70.0 + TIME*TAU/4)*0.003 inside a horizontal band mask, giving a slow jelly wobble; period 4 s",
+          "sprites": []
+        },
+        {
+          "name": "Cloud shadows",
+          "layer": "mid",
+          "loop_s": 40,
+          "technique": "sprite",
+          "godot": "Two shared/cloud_shadow_oval.webp Sprite2D (multiply blend, alpha 0.35) drift left to right over the mid layer at width/40 px/s and wrap",
+          "sprites": [
+            {
+              "file": "shared/cloud_shadow_oval.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "name": "Sun dust",
+          "layer": "front",
+          "loop_s": 10,
+          "technique": "particles",
+          "godot": "CPUParticles2D (texture shared/dust_mote_gold.webp) lifetime 10 s, emission_shape rectangle over the area, direction (0.3,-1), speed 10 px/s, scale flicker 0.6 to 1; scale_amount_curve fades in and out so nothing pops",
+          "sprites": [
+            {
+              "file": "shared/dust_mote_gold.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "name": "Waterhole ripples",
+          "layer": "mid",
+          "loop_s": 5,
+          "technique": "particles",
+          "godot": "CPUParticles2D (texture shared/ripple_ring.webp) lifetime 5 s, emission_shape rectangle over the area, emitter in the middle of the waterhole, scale 0.2 to 1.6, alpha 1 to 0; scale_amount_curve fades in and out so nothing pops; sparkle_four_point blink on the surface",
+          "sprites": [
+            {
+              "file": "shared/ripple_ring.webp",
+              "shared": true
+            },
+            {
+              "file": "shared/sparkle_four_point.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "name": "Acacia crowns breathing",
+          "layer": "mid",
+          "loop_s": 7,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the mid layer: acacia crown region (rectangle uniforms) scale about its top centre by 1.0+0.03*sin(TIME*TAU/7); weaver nests below get VERTEX.x += sin(TIME*TAU/7+1.2)*2.0",
+          "sprites": []
+        }
+      ],
+      "background": [
+        {
+          "text": "A puffy cream cloud drifts across the sky and slowly turns into a rounder shape (every 30-45 s)",
+          "every_s": [
+            30,
+            45
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; as it drifts the sprite crossfades into a rounder scale 1.15 shape",
+          "sprites": [
+            {
+              "file": "shared/cloud_puffy.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "A weaver bird pops out of a hanging nest, peeps, and pops back in (every 20-30 s)",
+          "every_s": [
+            20,
+            30
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the weaver bird pops out of a nest hole (z_index below the mid layer front), peeps (scale squash) and pops back",
+          "sprites": [
+            {
+              "file": "lands/savanna/weaver_bird_round.webp",
+              "prompt": "a tiny plump yellow chibi weaver bird with a black face mask and a small beak, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            }
+          ]
+        },
+        {
+          "text": "A little group of three round zebras trots along the far horizon (every 60-90 s)",
+          "every_s": [
+            60,
+            90
+          ],
+          "technique": "tween",
+          "godot": "Zebra trio walks the far horizon left to right at 20 px/s with a 3 px hop each step",
+          "sprites": [
+            {
+              "file": "lands/savanna/zebra_trio_round.webp",
+              "prompt": "three tiny plump round chibi zebras in a row, soft black and white stripes, happy faces, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            }
+          ]
+        },
+        {
+          "text": "A butterfly zigzags across the grass and lands on a tuft for a moment (every 25-40 s)",
+          "every_s": [
+            25,
+            40
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the butterfly follows a zig-zag Path2D over the grass and lands (rests 1.5 s, flapping scale.x 1 to 0.4)",
+          "sprites": [
+            {
+              "file": "shared/butterfly_round.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "A small dust puff swirls up on the jeep track and fades (every 35-50 s)",
+          "every_s": [
+            35,
+            50
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; a steam_puff tinted sand-tan spawns on the jeep track, grows 0.3 to 1.0, fades",
+          "sprites": [
+            {
+              "file": "shared/steam_puff.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "A tortoise inches across the bottom edge and blinks at the child (every 90-120 s)",
+          "every_s": [
+            90,
+            120
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the tortoise inches 80 px along the bottom edge over 20 s with a blink (scale.y squash)",
+          "sprites": [
+            {
+              "file": "lands/savanna/tortoise_round.webp",
+              "prompt": "a tiny plump round chibi tortoise with a domed patterned shell and a friendly smile, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            }
+          ]
+        },
+        {
+          "text": "A warm gust makes the grass shiver a little harder for a moment (every 40-60 s)",
+          "every_s": [
+            40,
+            60
+          ],
+          "technique": "shader",
+          "godot": "CanvasItem shader on the near layer: the grass-wave amplitude multiplied by 1.8 for 2 s then eased back to 1.0",
+          "sprites": []
+        }
+      ]
+    },
+    {
+      "land": "polar",
+      "land_name": "Polar Ice",
+      "layers": [
+        {
+          "layer": "sky",
+          "source": "public/sprites/lands/polar/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the dark teal night sky with the aurora ribbons and stars; remove all ice, igloos, cliffs, water and snow and continue the night sky behind them. Keep the same painted style, palette and lighting, add no new objects, and fill the sky into every area where the land used to be."
+        },
+        {
+          "layer": "far",
+          "source": "public/sprites/lands/polar/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the far water of Whale Bay with the bobbing ice floes and the distant horizon, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "mid",
+          "source": "public/sprites/lands/polar/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the Puffin Cliffs ledges with grass tufts, and the open water edge of Whale Bay and Aurora Pond, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "near",
+          "source": "public/sprites/lands/polar/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the igloos, the pond ice and the snowdrifts in the middle ground, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "front",
+          "source": "public/sprites/lands/polar/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the foreground snow banks and ice chunks along the bottom edge, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        }
+      ],
+      "loops": [
+        {
+          "name": "Aurora ribbons",
+          "layer": "sky",
+          "loop_s": 14,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the sky layer: ribbon region UV.x += sin(UV.y*5.0 + TIME*TAU/14)*0.01 and a glow pulse 1.0+0.2*sin(TIME*TAU/14+1.0) on the teal and magenta pixels",
+          "sprites": []
+        },
+        {
+          "name": "Bobbing floes and lapping water",
+          "layer": "far",
+          "loop_s": 12,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the far layer: VERTEX.y += sin(TIME*TAU/12 + UV.x*6.0)*3.0, VERTEX.x += sin(TIME*TAU/12*0.5)*4.0; a shimmer line scrolls along the waterline",
+          "sprites": []
+        },
+        {
+          "name": "Ice glints",
+          "layer": "near",
+          "loop_s": 6,
+          "technique": "particles",
+          "godot": "CPUParticles2D (texture shared/sparkle_four_point.webp) lifetime 6 s, emission_shape rectangle over the area, emitters over igloo blocks, pond ice and cliff snow, only one alive at a time per area, scale 0 to 1 to 0; scale_amount_curve fades in and out so nothing pops",
+          "sprites": [
+            {
+              "file": "shared/sparkle_four_point.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "name": "Swaying cliff grass",
+          "layer": "mid",
+          "loop_s": 5,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the mid (grass tuft region by rectangle uniform) layer Sprite2D: VERTEX.x += sin(TIME*TAU/5 + UV.x*7.0)*5.0*(1.0-UV.y); the UV.x term offsets every clump's phase so the sway rolls across the picture; loop period 5 s",
+          "sprites": []
+        },
+        {
+          "name": "Breath puffs over the water",
+          "layer": "mid",
+          "loop_s": 8,
+          "technique": "particles",
+          "godot": "CPUParticles2D (texture shared/steam_puff.webp) lifetime 8 s, emission_shape rectangle over the area, emitters at Whale Bay and the edge of Aurora Pond, direction up, scale 0.3 to 0.9, alpha 0.7 to 0; scale_amount_curve fades in and out so nothing pops",
+          "sprites": [
+            {
+              "file": "shared/steam_puff.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "name": "Falling snow",
+          "layer": "front",
+          "loop_s": 10,
+          "technique": "particles",
+          "godot": "CPUParticles2D (texture shared/snowflake_round.webp) lifetime 10 s, emission_shape rectangle over the area, direction (0.05,1), sway sin 10 px, a few twirl; calm mode shows fewer, reduced motion shows them still; scale_amount_curve fades in and out so nothing pops",
+          "sprites": [
+            {
+              "file": "shared/snowflake_round.webp",
+              "shared": true
+            }
+          ]
+        }
+      ],
+      "background": [
+        {
+          "text": "A far-off beluga blows a soft puff beyond Whale Bay, and it floats away as a small heart-shaped cloud of mist (every 25-35 s)",
+          "every_s": [
+            25,
+            35
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the beluga rises at Whale Bay, a steam_puff spouts and morphs into a heart-shaped cloud that drifts off",
+          "sprites": [
+            {
+              "file": "lands/polar/beluga_far_round.webp",
+              "prompt": "a tiny plump round white chibi beluga whale head rising from the water, smiling, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            },
+            {
+              "file": "shared/steam_puff.webp",
+              "shared": true
+            },
+            {
+              "file": "shared/cloud_heart_puffy.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "Three tiny puffins flutter across the far cliffs in a wobbly line (every 30-45 s)",
+          "every_s": [
+            30,
+            45
+          ],
+          "technique": "tween",
+          "godot": "Three puffins fly across the far cliffs in a wobbly line, wing frames swapped every 0.15 s (tinted frames) with a sine y wobble",
+          "sprites": [
+            {
+              "file": "lands/polar/puffin_round.webp",
+              "prompt": "a tiny round chubby chibi puffin with an orange beak and orange feet, wings out, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            }
+          ]
+        },
+        {
+          "text": "A slow shooting star crosses the aurora sky and leaves a soft twinkle (every 40-60 s)",
+          "every_s": [
+            40,
+            60
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; a shooting_star_round travels along a slow diagonal arc across the aurora sky, spawning a sparkle at the end",
+          "sprites": [
+            {
+              "file": "shared/shooting_star_round.webp",
+              "shared": true
+            },
+            {
+              "file": "shared/sparkle_four_point.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "A small snowball rolls down an igloo dome, grows a little and stops with a soft poof (every 35-50 s)",
+          "every_s": [
+            35,
+            50
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the snowball rolls down the igloo dome curve (rotation proportional to distance), scale 0.5 to 0.8, ends with a steam_puff poof",
+          "sprites": [
+            {
+              "file": "lands/polar/snowball_round.webp",
+              "prompt": "a plump round white snowball with soft lavender shading, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            },
+            {
+              "file": "shared/steam_puff.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "A round puff of warm steam rises from the hole at the top of an igloo (every 20-30 s)",
+          "every_s": [
+            20,
+            30
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; a steam_puff rises from the igloo top hole, scale 0.3 to 1.0, alpha 1 to 0",
+          "sprites": [
+            {
+              "file": "shared/steam_puff.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "The little icebreaker ship glides along the horizon, gives a tiny toot and puffs one cloud from its funnel (every 45-70 s)",
+          "every_s": [
+            45,
+            70
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the icebreaker glides along the horizon at 15 px/s, bobs 2 px, toots (scale squash on funnel) and a steam_puff leaves the funnel",
+          "sprites": [
+            {
+              "file": "lands/polar/icebreaker_ship_round.webp",
+              "prompt": "a tiny plump round chibi red and white icebreaker ship with a round funnel, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            },
+            {
+              "file": "shared/steam_puff.webp",
+              "shared": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "land": "space",
+      "land_name": "Starlit Space",
+      "layers": [
+        {
+          "layer": "sky",
+          "source": "public/sprites/lands/space/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the deep indigo starfield with its stars; remove every planet, moon, comet, crater, bridge and flower and continue the starry indigo backdrop behind them. Keep the same painted style, palette and lighting, add no new objects, and fill the sky into every area where the land used to be."
+        },
+        {
+          "layer": "far",
+          "source": "public/sprites/lands/space/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the magenta and lavender nebula puffs and the faint distant planets, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "mid",
+          "source": "public/sprites/lands/space/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the big friendly ringed planet of Planet Parade, the Comet Slide comet with its tail and the Star Bridge with its star planks, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "near",
+          "source": "public/sprites/lands/space/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the crater rim with the pale glowing moon flowers, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "front",
+          "source": "public/sprites/lands/space/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the foreground crater rocks and the near edge of the moon surface along the bottom, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        }
+      ],
+      "loops": [
+        {
+          "name": "Star twinkle field",
+          "layer": "sky",
+          "loop_s": 6,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the sky layer: per-pixel hash(floor(UV*400.0)) gives each bright star pixel its own phase; COLOR.rgb *= 1.0+0.6*sin(TIME*TAU/6+phase) on pixels with luma above 0.7",
+          "sprites": []
+        },
+        {
+          "name": "Nebula drift",
+          "layer": "far",
+          "loop_s": 24,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the far layer (nebula puffs): UV.x = abs(fract(UV.x*0.5 + TIME/24*0.5)*2.0-1.0) (mirrored scroll, seamless without a tile), masked by the layer's alpha; one full cycle every 24 s",
+          "sprites": []
+        },
+        {
+          "name": "Planet bob and ring spin",
+          "layer": "mid",
+          "loop_s": 12,
+          "technique": "sprite",
+          "godot": "Tween (looping, TRANS_SINE, EASE_IN_OUT) on the planet region of the mid layer (CanvasItem shader VERTEX.y offset in a rectangle uniform): position.y +/-4 px, period 12 s, each node starting with a different delay; two shared moon sprites follow an elliptical Path2D around the planet, one drawn behind and one in front by switching z_index at the top of the ellipse; the ring scroll is a UV.x mirrored scroll on the ring band only",
+          "sprites": [
+            {
+              "file": "lands/space/moon_small_round.webp",
+              "prompt": "a small plump cream chibi moon with two shallow craters and a tiny smile, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            }
+          ]
+        },
+        {
+          "name": "Comet tail ripple",
+          "layer": "mid",
+          "loop_s": 4,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the mid layer: comet-tail rectangle uniform, VERTEX.y += sin(TIME*TAU/4 - UV.x*25.0)*5.0*smoothstep(0.0,1.0,tail_t) so the tail ripples like a ribbon",
+          "sprites": []
+        },
+        {
+          "name": "Moon flower breathing",
+          "layer": "near",
+          "loop_s": 5,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the near (moon flowers) layer Sprite2D: VERTEX.x += sin(TIME*TAU/5 + UV.x*7.0)*5.0*(1.0-UV.y); the UV.x term offsets every clump's phase so the sway rolls across the picture; loop period 5 s; petal pulse scale 1.0+0.04*sin(TIME*TAU/5)",
+          "sprites": []
+        },
+        {
+          "name": "Stardust motes",
+          "layer": "front",
+          "loop_s": 9,
+          "technique": "particles",
+          "godot": "CPUParticles2D (texture shared/dust_mote_gold.webp) lifetime 9 s, emission_shape rectangle over the area, tinted pale blue, direction (0.15,-1), zig-zag sin 10 px, fade out near the top; scale_amount_curve fades in and out so nothing pops",
+          "sprites": [
+            {
+              "file": "shared/dust_mote_gold.webp",
+              "shared": true
+            }
+          ]
+        }
+      ],
+      "background": [
+        {
+          "text": "A soft meteor streak crosses the sky in a slow arc and ends in a little puff of sparkles (every 15-25 s)",
+          "every_s": [
+            15,
+            25
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; shooting_star_round crosses in a slow arc, then a sparkle_four_point pops where it ends",
+          "sprites": [
+            {
+              "file": "shared/shooting_star_round.webp",
+              "shared": true
+            },
+            {
+              "file": "shared/sparkle_four_point.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "A far-off star does a big happy blink and a tiny shine-ring spreads from it (every 10-14 s)",
+          "every_s": [
+            10,
+            14
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; one star_round scales 1 to 2.2 and back, a ripple_ring (additive) expands from it",
+          "sprites": [
+            {
+              "file": "shared/star_round.webp",
+              "shared": true
+            },
+            {
+              "file": "shared/ripple_ring.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "A round puffy cloud shaped like a little rocket drifts past on the far layer, leaving a dotted trail (every 40-60 s)",
+          "every_s": [
+            40,
+            60
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the rocket-shaped cloud drifts across the far layer leaving dots via a CPUParticles2D trail",
+          "sprites": [
+            {
+              "file": "lands/space/cloud_rocket_puffy.webp",
+              "prompt": "a puffy white cloud shaped like a plump round rocket with fins and a round window, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            }
+          ]
+        },
+        {
+          "text": "One of the little moons round the big planet peeks out from behind it and ducks back (every 20-30 s)",
+          "every_s": [
+            20,
+            30
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; a moon sprite slides out from behind the planet region (z_index below the mid layer) by 30 px, holds 1 s and slides back",
+          "sprites": [
+            {
+              "file": "lands/space/moon_small_round.webp",
+              "reused_in_same_land": true
+            }
+          ]
+        },
+        {
+          "text": "The Star Bridge's star planks shimmer from one end to the other in a wave of light (every 18-24 s)",
+          "every_s": [
+            18,
+            24
+          ],
+          "technique": "shader",
+          "godot": "CanvasItem shader on the mid layer: brightness wave COLOR.rgb *= 1.0+0.5*exp(-pow((UV.x - clamp(t_since_start/2.0,0.0,1.0)*1.2),2.0)*400.0) restricted to the star-plank pixels (yellow mask), travelling one end to the other in 2 s",
+          "sprites": []
+        },
+        {
+          "text": "A tiny falling star settles softly on a moon flower, which glows brighter for a moment (every 30-45 s)",
+          "every_s": [
+            30,
+            45
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; shooting_star_round falls onto a moon flower, scale 1 to 0.3, then the near-layer shader glow on the flower is multiplied by 1.5 for 1.5 s",
+          "sprites": [
+            {
+              "file": "shared/shooting_star_round.webp",
+              "shared": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "land": "waterfall",
+      "land_name": "Word Waterfall",
+      "layers": [
+        {
+          "layer": "sky",
+          "source": "public/sprites/lands/waterfall/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the pale sky and the pastel rainbow in the spray; remove the waterfall, rocks, bridge, river and ferns and continue the sky and a soft misty teal haze behind them. Keep the same painted style, palette and lighting, add no new objects, and fill the sky into every area where the land used to be."
+        },
+        {
+          "layer": "far",
+          "source": "public/sprites/lands/waterfall/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the big waterfall itself with its ribbons of white and teal water and the foam at its base, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "mid",
+          "source": "public/sprites/lands/waterfall/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the river with the rope bridge and stepping rocks, the plunge pool and the bubbling spring, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "near",
+          "source": "public/sprites/lands/waterfall/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the curled fern fronds and mossy boulders on both banks, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "front",
+          "source": "public/sprites/lands/waterfall/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the foreground mist-wet leaves and rocks along the bottom edge, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        }
+      ],
+      "loops": [
+        {
+          "name": "Falling water ribbons",
+          "layer": "far",
+          "loop_s": 2.4,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the far layer (waterfall ribbons): UV.y = abs(fract(UV.y*0.5 + TIME/2.4*0.5)*2.0-1.0) (mirrored scroll, seamless without a tile), masked by the layer's alpha; one full cycle every 2.4 s; the foam region scale pulses 1.0+0.04*sin(TIME*TAU/2.4)",
+          "sprites": []
+        },
+        {
+          "name": "River current",
+          "layer": "mid",
+          "loop_s": 4,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the water region of the mid layer (teal pixels), a NoiseTexture2D of stripes mixed 35% over the painting: UV.x = abs(fract(UV.x*0.5 + TIME/4*0.5)*2.0-1.0) (mirrored scroll, seamless without a tile), masked by the layer's alpha; one full cycle every 4 s",
+          "sprites": []
+        },
+        {
+          "name": "Rainbow mist shimmer",
+          "layer": "sky",
+          "loop_s": 6,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the sky layer: rainbow pixels' alpha multiplied by 0.75+0.25*sin(TIME*TAU/6); shared/sparkle_four_point.webp sparkles placed along the arc blink in sequence",
+          "sprites": [
+            {
+              "file": "shared/sparkle_four_point.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "name": "Dripping ferns",
+          "layer": "near",
+          "loop_s": 5,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the near (fern fronds) layer Sprite2D: VERTEX.x += sin(TIME*TAU/5 + UV.x*7.0)*5.0*(1.0-UV.y); the UV.x term offsets every clump's phase so the sway rolls across the picture; loop period 5 s; every 5 s a shared/water_drop_round.webp sprite forms at a frond tip, falls 60 px and spawns a ripple_ring in the pool",
+          "sprites": [
+            {
+              "file": "shared/water_drop_round.webp",
+              "shared": true
+            },
+            {
+              "file": "shared/ripple_ring.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "name": "Spring bubbles",
+          "layer": "mid",
+          "loop_s": 3.2,
+          "technique": "particles",
+          "godot": "CPUParticles2D (texture shared/bubble_round.webp) lifetime 3.2 s, emission_shape rectangle over the area, emitter at the spring, direction up, x wobble sin 4 px, ends in a shared/sparkle_four_point.webp pop; scale_amount_curve fades in and out so nothing pops",
+          "sprites": [
+            {
+              "file": "shared/bubble_round.webp",
+              "shared": true
+            },
+            {
+              "file": "shared/sparkle_four_point.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "name": "Drifting mist and dragonflies",
+          "layer": "front",
+          "loop_s": 8,
+          "technique": "sprite",
+          "godot": "CPUParticles2D (texture shared/steam_puff.webp) lifetime 8 s, emission_shape rectangle over the area, tinted pale teal, alpha 0.35, drifts left to right across the front; scale_amount_curve fades in and out so nothing pops; two shared/dragonfly_round.webp sprites follow a figure-eight Path2D with PathFollow2D, loop 8 s",
+          "sprites": [
+            {
+              "file": "shared/steam_puff.webp",
+              "shared": true
+            },
+            {
+              "file": "shared/dragonfly_round.webp",
+              "shared": true
+            }
+          ]
+        }
+      ],
+      "background": [
+        {
+          "text": "A leaf raft (the one that brings the child from the Jungle) drifts slowly down the river and floats off screen (every 40-60 s)",
+          "every_s": [
+            40,
+            60
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the raft drifts down the river Path2D with a 2 px bob until off screen",
+          "sprites": [
+            {
+              "file": "lands/waterfall/leaf_raft_round.webp",
+              "prompt": "a plump round green leaf raft with a curled edge floating flat, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            }
+          ]
+        },
+        {
+          "text": "A tiny round minnow pops out of the plunge pool in a little arc and plops back with a ring of droplets (every 20-30 s)",
+          "every_s": [
+            20,
+            30
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the minnow follows a short arc out of the plunge pool, then a ripple_ring and two water drops spawn at the landing point",
+          "sprites": [
+            {
+              "file": "shared/fish_round.webp",
+              "shared": true
+            },
+            {
+              "file": "shared/ripple_ring.webp",
+              "shared": true
+            },
+            {
+              "file": "shared/water_drop_round.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "A puffy cloud drifts across the top of the falls (every 30-45 s)",
+          "every_s": [
+            30,
+            45
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D crossing the top of the falls left to right at slow speed, TRANS_LINEAR",
+          "sprites": [
+            {
+              "file": "shared/cloud_puffy.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "The rainbow flares brighter for a moment when the sun breaks through the mist (every 25-35 s)",
+          "every_s": [
+            25,
+            35
+          ],
+          "technique": "shader",
+          "godot": "CanvasItem shader on the sky layer: rainbow pixel alpha and saturation multiplied by 1.0 to 1.6 to 1.0 over 2.5 s, triggered by a Timer in the every_s range",
+          "sprites": []
+        },
+        {
+          "text": "A blue butterfly flutters across the ferns, rests on a mossy stone, then flies away (every 35-50 s)",
+          "every_s": [
+            35,
+            50
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the butterfly follows a Path2D over the ferns, rests 2 s on a mossy stone (wing scale.x flap 1 to 0.4), then leaves",
+          "sprites": [
+            {
+              "file": "shared/butterfly_round.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "A cluster of spray droplets catches the light and sparkles over the rocks (every 15-20 s)",
+          "every_s": [
+            15,
+            20
+          ],
+          "technique": "tween",
+          "godot": "Six sparkle_four_point sprites over the rocks pop in a 0.3 s stagger, scale 0 to 1 to 0",
+          "sprites": [
+            {
+              "file": "shared/sparkle_four_point.webp",
+              "shared": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "land": "orchard",
+      "land_name": "Alphabet Orchard",
+      "layers": [
+        {
+          "layer": "sky",
+          "source": "public/sprites/lands/orchard/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the pale blue sky with the cotton-ball clouds; remove all trees, barn, lane, pond and hills and continue the sky evenly behind them. Keep the same painted style, palette and lighting, add no new objects, and fill the sky into every area where the land used to be."
+        },
+        {
+          "layer": "far",
+          "source": "public/sprites/lands/orchard/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the distant rows of small apple tree tops and the far hills behind the lane, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "mid",
+          "source": "public/sprites/lands/orchard/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the apple trees with their letter fruit, the soft rolling lane with its grass tufts and the round apple barn, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "near",
+          "source": "public/sprites/lands/orchard/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the orchard pond with the dock posts and the little toy boats, and the flower beds beside it, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "front",
+          "source": "public/sprites/lands/orchard/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the foreground branches with blossoms and the grass along the bottom edge, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        }
+      ],
+      "loops": [
+        {
+          "name": "Falling blossoms",
+          "layer": "front",
+          "loop_s": 9,
+          "technique": "particles",
+          "godot": "CPUParticles2D (texture shared/petal_round_white.webp) lifetime 9 s, emission_shape rectangle over the area, tinted pink, direction (0.3,1) with S-curve sin 14 px, rotation 60 deg/s, 7 alive at once, fade before the ground; scale_amount_curve fades in and out so nothing pops",
+          "sprites": [
+            {
+              "file": "shared/petal_round_white.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "name": "Swaying letter fruit",
+          "layer": "mid",
+          "loop_s": 4,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the mid layer: letter fruit and leaf clusters rock VERTEX.x += sin(TIME*TAU/4 + UV.x*11.0 + UV.y*5.0)*3.0*(1.0-UV.y); per-clump phase from UV hash",
+          "sprites": []
+        },
+        {
+          "name": "Drifting background bees",
+          "layer": "far",
+          "loop_s": 12,
+          "technique": "sprite",
+          "godot": "Three shared/bee_round.webp sprites at scale 0.25 (tiny dots) follow a Path2D with PathFollow2D, progress tween 0 to 1 looping every 12 s (TRANS_SINE), each offset by a different start delay on figure-eight curves between the far tree tops; a 0.05 s wing blur by scale.y flicker",
+          "sprites": [
+            {
+              "file": "shared/bee_round.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "name": "Pond ripples and sparkle",
+          "layer": "near",
+          "loop_s": 5,
+          "technique": "particles",
+          "godot": "CPUParticles2D (texture shared/ripple_ring.webp) lifetime 5 s, emission_shape rectangle over the area, emitters at the dock posts, scale 0.2 to 1.3; scale_amount_curve fades in and out so nothing pops; shared/sparkle_four_point.webp glints twinkle on the pond; the boat region of the near layer bobs with a CanvasItem shader VERTEX.y += sin(TIME*TAU/5)*2.0",
+          "sprites": [
+            {
+              "file": "shared/ripple_ring.webp",
+              "shared": true
+            },
+            {
+              "file": "shared/sparkle_four_point.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "name": "Swishing lane grass",
+          "layer": "mid",
+          "loop_s": 6,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the mid layer lane-grass rectangle uniform: VERTEX.x += sin(TIME*TAU/6 - UV.x*10.0)*4.0*(1.0-UV.y) so a wave rolls along the lane",
+          "sprites": []
+        },
+        {
+          "name": "Rolling clouds",
+          "layer": "sky",
+          "loop_s": 60,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the sky layer (the cotton-ball clouds): UV.x = abs(fract(UV.x*0.5 + TIME/60*0.5)*2.0-1.0) (mirrored scroll, seamless without a tile), masked by the layer's alpha; one full cycle every 60 s",
+          "sprites": []
+        }
+      ],
+      "background": [
+        {
+          "text": "The little pony cart trots along the orchard lane with bouncy wheels and a nodding pony, then trots out of view (every 40-60 s)",
+          "every_s": [
+            40,
+            60
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the cart follows the lane Path2D, wheels bounce 2 px with each wheel step and the pony nods by rotating the sprite +/-3 degrees",
+          "sprites": [
+            {
+              "file": "lands/orchard/pony_cart_round.webp",
+              "prompt": "a plump round chibi pony pulling a small round-wheeled wooden toy cart, smiling, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            }
+          ]
+        },
+        {
+          "text": "A round apple plops off a far branch, bounces twice in the grass and settles with a tiny wobble (every 25-35 s)",
+          "every_s": [
+            25,
+            35
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the apple falls from a far branch, bounces twice (TRANS_BOUNCE) and wobbles once",
+          "sprites": [
+            {
+              "file": "lands/orchard/apple_round_red.webp",
+              "prompt": "a plump round glossy red apple with a small stem and one green leaf, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            }
+          ]
+        },
+        {
+          "text": "A white butterfly flutters across the mid layer and rests on a blossom for a moment (every 30-45 s)",
+          "every_s": [
+            30,
+            45
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the butterfly follows a Path2D across the mid layer and rests on a blossom for 1.5 s",
+          "sprites": [
+            {
+              "file": "shared/butterfly_round.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "A little fish bloops up in the orchard pond, makes a ring and a sparkle, and is gone (every 20-30 s)",
+          "every_s": [
+            20,
+            30
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the fish pops up in the pond, a ripple_ring spawns and a sparkle_four_point blinks, then it is gone",
+          "sprites": [
+            {
+              "file": "shared/fish_round.webp",
+              "shared": true
+            },
+            {
+              "file": "shared/ripple_ring.webp",
+              "shared": true
+            },
+            {
+              "file": "shared/sparkle_four_point.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "The round barn door creaks open a crack and swings softly shut in a puff of breeze (every 35-50 s)",
+          "every_s": [
+            35,
+            50
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the door sprite is placed over the barn door opening, rotation tween 0 to -25 degrees (skew with scale.x 1 to 0.6) then back, with a steam_puff-sized breath of dust",
+          "sprites": [
+            {
+              "file": "lands/orchard/barn_door_ajar_round.webp",
+              "prompt": "a round-topped wooden barn door swung slightly open showing a dark gap, with iron hinges, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            }
+          ]
+        },
+        {
+          "text": "A gust shakes loose a small swirl of blossoms that twirl across the screen (every 45-70 s)",
+          "every_s": [
+            45,
+            70
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; a swirl of 6 petal_round_white sprites spiral across the screen along a curved Path2D with rotation 180 deg/s",
+          "sprites": [
+            {
+              "file": "shared/petal_round_white.webp",
+              "shared": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "land": "town",
+      "land_name": "Storybook Town",
+      "layers": [
+        {
+          "layer": "sky",
+          "source": "public/sprites/lands/town/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the blue sky with its clouds and the faraway hills; remove every house, windmill, tree, flag, lamp and stage and continue the sky and hazy hills behind them. Keep the same painted style, palette and lighting, add no new objects, and fill the sky into every area where the land used to be."
+        },
+        {
+          "layer": "far",
+          "source": "public/sprites/lands/town/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the Syllable Mill windmill tower WITHOUT its four sails (sails removed and the wall behind filled in), and the cottages with their chimneys at the back, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "mid",
+          "source": "public/sprites/lands/town/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the market stalls, the library cart house with its round window, the theatre stage, the street lamps with their lanterns and the cobblestone square, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "near",
+          "source": "public/sprites/lands/town/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the strings of scalloped bunting and the flagpoles with their pennants in the middle of the square, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "front",
+          "source": "public/sprites/lands/town/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the foreground flowers, bushes and railing along the bottom edge, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        }
+      ],
+      "loops": [
+        {
+          "name": "lamp_glow_breathe",
+          "layer": "mid",
+          "loop_s": 4,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the mid layer: lamp halo pixels (warm yellow mask) COLOR.rgb *= 1.0+0.25*sin(TIME*TAU/4 + lamp_phase) with lamp_phase = hash(floor(UV.x*8.0))*TAU so each lamp is out of step",
+          "sprites": []
+        },
+        {
+          "name": "bunting_flutter",
+          "layer": "near",
+          "loop_s": 3,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the near layer: bunting S-wave VERTEX.y += sin(TIME*TAU/3 - UV.x*30.0)*3.0 restricted to the flag colour pixels; each flag lags the one before",
+          "sprites": []
+        },
+        {
+          "name": "page_drift",
+          "layer": "front",
+          "loop_s": 10,
+          "technique": "sprite",
+          "godot": "Three shared storybook_page sprites follow a Path2D with PathFollow2D, progress tween 0 to 1 looping every 10 s (TRANS_SINE), each offset by a different start delay cross the foreground on a gentle Curve2D, scale.x tween 1 to -1 to turn over, loop off screen and re-enter",
+          "sprites": [
+            {
+              "file": "lands/town/storybook_page_round.webp",
+              "prompt": "a loose rounded storybook page with soft curled corners and a few big rounded printed letters, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            }
+          ]
+        },
+        {
+          "name": "windmill_sails_turn",
+          "layer": "far",
+          "loop_s": 12,
+          "technique": "sprite",
+          "godot": "Sprite2D windmill_sails_round placed on the windmill hub (the far layer has the sails removed), rotation tween 0 to 360 degrees linear over 12 s, looped; with reduce-motion it stays at a 20 degree tilt",
+          "sprites": [
+            {
+              "file": "lands/town/windmill_sails_round.webp",
+              "prompt": "four rounded paddle windmill sails on a cross frame with a round hub, seen from the front, symmetrical, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            }
+          ]
+        },
+        {
+          "name": "chimney_puffs",
+          "layer": "far",
+          "loop_s": 6,
+          "technique": "particles",
+          "godot": "CPUParticles2D (texture shared/steam_puff.webp) lifetime 6 s, emission_shape rectangle over the area, emitters at each cottage chimney, direction (0.2,-1), three puffs per cycle via a burst, scale 0.3 to 1.0, alpha 1 to 0; scale_amount_curve fades in and out so nothing pops",
+          "sprites": [
+            {
+              "file": "shared/steam_puff.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "name": "library_window_pages",
+          "layer": "mid",
+          "loop_s": 5,
+          "technique": "sprite",
+          "godot": "Three storybook_page_round sprites (reused from the foreground) clipped to the round library window with a Control clip_contents, scale.x flips 1 to -1 one after another every 5/4 s, then restart; a warm light modulate on the window region",
+          "sprites": [
+            {
+              "file": "lands/town/storybook_page_round.webp",
+              "reused_in_same_land": true
+            }
+          ]
+        }
+      ],
+      "background": [
+        {
+          "text": "The little town tram glides along the far street, its bell gives a tiny sparkle ring, and it rolls away (every 40-60 s)",
+          "every_s": [
+            40,
+            60
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the tram follows the far street Path2D, its bell spawns a ripple_ring-style sparkle ring, then it rolls away",
+          "sprites": [
+            {
+              "file": "lands/town/town_tram_round.webp",
+              "prompt": "a tiny plump round chibi storybook tram with a round roof, round windows and a little bell, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            },
+            {
+              "file": "shared/sparkle_four_point.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "A puffy cloud shaped like an open book drifts across the sky (every 30-45 s)",
+          "every_s": [
+            30,
+            45
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D crossing the sky left to right at slow speed, TRANS_LINEAR",
+          "sprites": [
+            {
+              "file": "lands/town/cloud_open_book_puffy.webp",
+              "prompt": "a puffy white cloud shaped like a plump open book with two rounded pages, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            }
+          ]
+        },
+        {
+          "text": "A sky-blue shutter swings open, the window glows lamplight yellow, then the shutter gently closes (every 20-30 s)",
+          "every_s": [
+            20,
+            30
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the shutter swings open (scale.x 1 to 0.2 pivot at the hinge), the window region of the mid layer glows yellow (shader modulate 1 to 1.4), then it closes",
+          "sprites": [
+            {
+              "file": "lands/town/shutter_sky_blue.webp",
+              "prompt": "a plump sky-blue wooden window shutter with a round-topped panel and a small latch, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            }
+          ]
+        },
+        {
+          "text": "A butterfly flutters from the market fruit stall to a flower box and rests, wings opening and closing (every 25-35 s)",
+          "every_s": [
+            25,
+            35
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the butterfly flies from the fruit stall to a flower box on a Path2D and rests with a wing flap",
+          "sprites": [
+            {
+              "file": "shared/butterfly_round.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "A book on the library's outside cart slides itself straight with a happy little wobble (every 35-50 s)",
+          "every_s": [
+            35,
+            50
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the book slides 10 px, rotates to straight with a small overshoot wobble",
+          "sprites": [
+            {
+              "file": "lands/town/book_cart_round.webp",
+              "prompt": "a plump round closed storybook with a bright cover tilted at an angle, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            }
+          ]
+        },
+        {
+          "text": "The theatre's ink-purple curtain puffs out in the breeze and a paper flower peeks from the gap, then it settles (every 30-40 s)",
+          "every_s": [
+            30,
+            40
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the paper flower rises 12 px out of the curtain gap while the theatre curtain region of the mid layer shader bulges VERTEX.x +4 px, then both settle",
+          "sprites": [
+            {
+              "file": "lands/town/paper_flower_round.webp",
+              "prompt": "a plump round paper flower with a rolled-paper stem and soft layered petals, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            }
+          ]
+        },
+        {
+          "text": "A round friendly snail with a word on its shell inches a few pebbles along the path and looks around (every 45-70 s)",
+          "every_s": [
+            45,
+            70
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the snail moves 3 pebble-widths along the path with a squash step, then looks around via a head tilt",
+          "sprites": [
+            {
+              "file": "shared/snail_round.webp",
+              "shared": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "land": "grove",
+      "land_name": "Discovery Grove",
+      "layers": [
+        {
+          "layer": "sky",
+          "source": "public/sprites/lands/grove/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the bright spring sky with its puffy clouds; remove every hill, tree, flower and path and continue the blue sky behind them. Keep the same painted style, palette and lighting, add no new objects, and fill the sky into every area where the land used to be."
+        },
+        {
+          "layer": "far",
+          "source": "public/sprites/lands/grove/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the gumdrop hills and the distant lollipop trees at the back, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "mid",
+          "source": "public/sprites/lands/grove/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the lollipop trees with cloud-ball canopies, the grass tufts and the dew-covered leaves, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "near",
+          "source": "public/sprites/lands/grove/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the big marshmallow flowers along the stepping-stone path and the path stones, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "front",
+          "source": "public/sprites/lands/grove/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the foreground petals, clover and grass edge along the bottom, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        }
+      ],
+      "loops": [
+        {
+          "name": "Drifting petals",
+          "layer": "front",
+          "loop_s": 9,
+          "technique": "particles",
+          "godot": "CPUParticles2D (texture shared/petal_round_white.webp) lifetime 9 s, emission_shape rectangle over the area, tinted pink and cream, direction (0.4,1) with a sine curve, rotation 40 deg/s, 6 alive, fade near the ground; scale_amount_curve fades in and out so nothing pops",
+          "sprites": [
+            {
+              "file": "shared/petal_round_white.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "name": "Swaying lollipop trees and grass",
+          "layer": "mid",
+          "loop_s": 6,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the mid (tree canopies and grass tufts) layer Sprite2D: VERTEX.x += sin(TIME*TAU/6 + UV.x*7.0)*5.0*(1.0-UV.y); the UV.x term offsets every clump's phase so the sway rolls across the picture; loop period 6 s",
+          "sprites": []
+        },
+        {
+          "name": "Fluttering butterflies",
+          "layer": "near",
+          "loop_s": 12,
+          "technique": "sprite",
+          "godot": "Two shared/butterfly_round.webp sprites tinted yellow and sky blue follow a Path2D with PathFollow2D, progress tween 0 to 1 looping every 12 s (TRANS_SINE), each offset by a different start delay on a figure-eight Curve2D around the flowers, a two-frame squash (scale.x 1 to 0.4 every 0.1 s) for the wings, pausing 1 s on a petal",
+          "sprites": [
+            {
+              "file": "shared/butterfly_round.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "name": "Sparkling dew",
+          "layer": "mid",
+          "loop_s": 5,
+          "technique": "particles",
+          "godot": "CPUParticles2D (texture shared/sparkle_four_point.webp) lifetime 5 s, emission_shape rectangle over the area, emitters on dew bead positions, one at a time in sequence, scale 0 to 1 to 0 over 0.5 s; scale_amount_curve fades in and out so nothing pops",
+          "sprites": [
+            {
+              "file": "shared/sparkle_four_point.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "name": "Bobbing flower heads",
+          "layer": "near",
+          "loop_s": 4,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the near layer: VERTEX.y += sin(TIME*TAU/4 + UV.x*9.0)*3.0*(1.0-UV.y) so flower heads nod, petals breathe via scale 1.0+0.03*sin(TIME*TAU/4)",
+          "sprites": []
+        },
+        {
+          "name": "Puffy cloud drift",
+          "layer": "sky",
+          "loop_s": 40,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the sky layer (two clouds): UV.x = abs(fract(UV.x*0.5 + TIME/40*0.5)*2.0-1.0) (mirrored scroll, seamless without a tile), masked by the layer's alpha; one full cycle every 40 s",
+          "sprites": []
+        }
+      ],
+      "background": [
+        {
+          "text": "A fuzzy chibi bumblebee bumbles from one flower to the next and does a tiny happy loop, about every 20-30 s",
+          "every_s": [
+            20,
+            30
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the bumblebee follows a Path2D from flower to flower and does a small loop (circle Curve2D) at the end",
+          "sprites": [
+            {
+              "file": "shared/bee_round.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "A dandelion puff on the hill releases a few seed fluffs that float up and away, about every 25-35 s",
+          "every_s": [
+            25,
+            35
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; four fluff_tuft_round sprites lift off the dandelion head, drift up and away with sine x drift, fade out",
+          "sprites": [
+            {
+              "file": "shared/fluff_tuft_round.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "A little sprout pokes up out of the soil, wiggles its two leaves and settles, about every 30-40 s",
+          "every_s": [
+            30,
+            40
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the sprout rises 14 px from the soil, wiggles +/-8 degrees and settles back",
+          "sprites": [
+            {
+              "file": "lands/grove/sprout_two_leaf.webp",
+              "prompt": "a tiny plump green chibi sprout with two round leaves poking from a mound of soil, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            }
+          ]
+        },
+        {
+          "text": "A sunbeam sweeps slowly across the grove and everything glows a touch warmer, then fades, about every 45-60 s",
+          "every_s": [
+            45,
+            60
+          ],
+          "technique": "shader",
+          "godot": "CanvasItem shader on the mid and near layers: a diagonal warm-light band added to COLOR.rgb, band position fract(TIME/period) across the grove, strength 0.18, one sweep per every_s window",
+          "sprites": []
+        },
+        {
+          "text": "A tiny snail with a pink shell inches along the path edge and peeks out of its shell with a smile, about every 50-70 s",
+          "every_s": [
+            50,
+            70
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the snail inches 40 px along the path edge, then a 0.3 s squash as it peeks out and smiles",
+          "sprites": [
+            {
+              "file": "shared/snail_round.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "A dandelion glider (the land's vehicle) drifts across the far sky and away, about every 90-120 s",
+          "every_s": [
+            90,
+            120
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D crossing the far sky left to right at 8 px/s, a gentle bob of 3 px",
+          "sprites": [
+            {
+              "file": "lands/grove/dandelion_glider_round.webp",
+              "prompt": "a plump round dandelion-seed glider vehicle with a feathery white parachute top and a tiny basket, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "land": "canyon",
+      "land_name": "Tinker Canyon",
+      "layers": [
+        {
+          "layer": "sky",
+          "source": "public/sprites/lands/canyon/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the warm blue sky with its soft clouds; remove all mesas, cliffs, gears, track and market and continue the sky down to the horizon. Keep the same painted style, palette and lighting, add no new objects, and fill the sky into every area where the land used to be."
+        },
+        {
+          "layer": "far",
+          "source": "public/sprites/lands/canyon/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the layered red-rock canyon wall and distant mesas WITHOUT the three copper gears (gears removed and the rock behind them filled in), exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "mid",
+          "source": "public/sprites/lands/canyon/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the Push Park ground, the Warm Ledge, the mine cart track and the hollow log drum, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "near",
+          "source": "public/sprites/lands/canyon/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the Glow Cave mouth with its lantern, the market crate stall and the copper pipes, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "front",
+          "source": "public/sprites/lands/canyon/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the foreground sagebrush tufts, desert marigolds and market bunting flags, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        }
+      ],
+      "loops": [
+        {
+          "name": "Dust in sunbeams",
+          "layer": "mid",
+          "loop_s": 8,
+          "technique": "particles",
+          "godot": "CPUParticles2D (texture shared/dust_mote_gold.webp) lifetime 8 s, emission_shape rectangle over the area, two emitters under the slanted sunbeams, direction (0.3,-1), fade, respawn at the bottom; scale_amount_curve fades in and out so nothing pops",
+          "sprites": [
+            {
+              "file": "shared/dust_mote_gold.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "name": "Turning copper gears",
+          "layer": "far",
+          "loop_s": 6,
+          "technique": "sprite",
+          "godot": "Three gear Sprite2D placed over the empty rock sockets of the far layer: the big gear rotates 360 degrees per 6 s, the two small gears rotate -360 degrees per 6/2 s so they mesh; a CanvasItem shader adds one glint (COLOR.rgb *= 1.4) at each full turn",
+          "sprites": [
+            {
+              "file": "lands/canyon/gear_copper_large.webp",
+              "prompt": "a chunky toy-like copper gear with rounded teeth, a round hub and a soft glint, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            },
+            {
+              "file": "lands/canyon/gear_copper_small.webp",
+              "prompt": "a small chunky toy-like copper gear with rounded teeth and a round hub, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            }
+          ]
+        },
+        {
+          "name": "Glowing cave lantern",
+          "layer": "near",
+          "loop_s": 3,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the near layer (the lantern halo, rectangle uniform around the lantern): COLOR.rgb *= 1.0 + 0.18*sin(TIME*TAU/3) * smoothstep(0.6,1.0,luma(COLOR.rgb)) so only the bright parts pulse; period 3 s; flame wiggle VERTEX.x += sin(TIME*9.0)*1.5",
+          "sprites": []
+        },
+        {
+          "name": "Heat shimmer over the Warm Ledge",
+          "layer": "mid",
+          "loop_s": 4,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the mid layer Warm Ledge region (rectangle uniform), rising upward: UV.x += sin(UV.y*70.0 + TIME*TAU/4)*0.003 inside a horizontal band mask, giving a slow jelly wobble; period 4 s",
+          "sprites": []
+        },
+        {
+          "name": "Swaying sagebrush and bunting",
+          "layer": "front",
+          "loop_s": 5,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the front (sagebrush, marigolds and bunting) layer Sprite2D: VERTEX.x += sin(TIME*TAU/5 + UV.x*7.0)*5.0*(1.0-UV.y); the UV.x term offsets every clump's phase so the sway rolls across the picture; loop period 5 s",
+          "sprites": []
+        },
+        {
+          "name": "Drifting butterflies",
+          "layer": "near",
+          "loop_s": 10,
+          "technique": "sprite",
+          "godot": "Two shared/butterfly_round.webp sprites tinted orange follow a Path2D with PathFollow2D, progress tween 0 to 1 looping every 10 s (TRANS_SINE), each offset by a different start delay on figure-eight Curve2Ds between the Warm Ledge and the market crate stall",
+          "sprites": [
+            {
+              "file": "shared/butterfly_round.webp",
+              "shared": true
+            }
+          ]
+        }
+      ],
+      "background": [
+        {
+          "text": "A small empty mine cart rolls down the far track, bumps to a stop at the buffer and gives a little bounce (every 25-35 s)",
+          "every_s": [
+            25,
+            35
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the cart rolls down the far track Path2D, stops at the buffer with a 4 px squash bounce",
+          "sprites": [
+            {
+              "file": "lands/canyon/mine_cart_round.webp",
+              "prompt": "a small plump round-wheeled wooden mine cart, empty, with a copper rim, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            }
+          ]
+        },
+        {
+          "text": "A puffy cloud drifts across the sky and its soft shadow slides over the mesas (every 40-60 s)",
+          "every_s": [
+            40,
+            60
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the cloud drifts and a cloud_shadow_oval (multiply) slides over the mesas",
+          "sprites": [
+            {
+              "file": "shared/cloud_puffy.webp",
+              "shared": true
+            },
+            {
+              "file": "shared/cloud_shadow_oval.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "A round tumbleweed bounces gently across the canyon floor and rolls off screen (every 30-45 s)",
+          "every_s": [
+            30,
+            45
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the tumbleweed bounces across the canyon floor with rotation +360 per 60 px and exits right",
+          "sprites": [
+            {
+              "file": "shared/tumbleweed_round.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "A copper pipe in the wall puffs a small round steam cloud that rises and pops (every 15-20 s)",
+          "every_s": [
+            15,
+            20
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; a steam_puff spawns at the copper pipe mouth, grows 0.3 to 1.0, rises 40 px and pops into a sparkle",
+          "sprites": [
+            {
+              "file": "shared/steam_puff.webp",
+              "shared": true
+            },
+            {
+              "file": "shared/sparkle_four_point.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "Three little music notes bob up from a banjo leaning on the market stall and fade (every 45-70 s)",
+          "every_s": [
+            45,
+            70
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; three music_note sprites rise 40 px from the banjo with a sine wobble, scale 0.6 to 1, fade out in sequence",
+          "sprites": [
+            {
+              "file": "lands/canyon/music_note_round.webp",
+              "prompt": "a plump round chibi music note with a fat head and a short curly flag, warm gold, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            }
+          ]
+        },
+        {
+          "text": "A soft echo ring ripples out from the canyon wall after a tiny clink (every 20-30 s)",
+          "every_s": [
+            20,
+            30
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; a ripple_ring (additive, alpha 0.5) expands from the canyon wall 0.3 s after a tiny sparkle clink",
+          "sprites": [
+            {
+              "file": "shared/ripple_ring.webp",
+              "shared": true
+            },
+            {
+              "file": "shared/sparkle_four_point.webp",
+              "shared": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "land": "wetlands",
+      "land_name": "Rainy Wetlands",
+      "layers": [
+        {
+          "layer": "sky",
+          "source": "public/sprites/lands/wetlands/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the soft grey-blue rainy sky with its clouds; remove every pond, reed, tower, boardwalk and hill and continue the cloudy sky behind them. Keep the same painted style, palette and lighting, add no new objects, and fill the sky into every area where the land used to be."
+        },
+        {
+          "layer": "far",
+          "source": "public/sprites/lands/wetlands/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the river at Washaway Banks with its muddy bank and the distant hills, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "mid",
+          "source": "public/sprites/lands/wetlands/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the puffy bean-shaped ponds with their lily pads and pink lily flower, the Weather Tower and the boardwalk, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "near",
+          "source": "public/sprites/lands/wetlands/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the clumps of reeds and cattails along the banks, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        },
+        {
+          "layer": "front",
+          "source": "public/sprites/lands/wetlands/map.webp",
+          "edit_prompt": "Edit this painting with Qwen-Image-Edit: keep ONLY the foreground reeds, mud and grass along the bottom edge, exactly as painted in the same position, size, colours and outlines. Replace everything else (sky, ground and every other object) with plain white #FFFFFF so the layer can be cut out. Do not add, move, restyle or redraw anything."
+        }
+      ],
+      "loops": [
+        {
+          "name": "Rain ripples",
+          "layer": "mid",
+          "loop_s": 4,
+          "technique": "particles",
+          "godot": "CPUParticles2D (texture shared/water_drop_round.webp) lifetime 4 s, emission_shape rectangle over the area, sparse light patter, direction down, lands at random pond positions; scale_amount_curve fades in and out so nothing pops; each landing spawns two shared/ripple_ring.webp sprites 0.2 s apart (scale 0.2 to 1.3, alpha 1 to 0), at most 4 rings alive",
+          "sprites": [
+            {
+              "file": "shared/water_drop_round.webp",
+              "shared": true
+            },
+            {
+              "file": "shared/ripple_ring.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "name": "Swaying reeds and cattails",
+          "layer": "near",
+          "loop_s": 6,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the near (reeds) layer Sprite2D: VERTEX.x += sin(TIME*TAU/6 + UV.x*7.0)*5.0*(1.0-UV.y); the UV.x term offsets every clump's phase so the sway rolls across the picture; loop period 6 s; cattail tips lag by adding sin(TIME*TAU/6 - 0.8) on the top 20% of UV.y",
+          "sprites": []
+        },
+        {
+          "name": "Drifting puff clouds",
+          "layer": "sky",
+          "loop_s": 40,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the sky layer (the sleepy-faced marshmallow clouds): UV.x = abs(fract(UV.x*0.5 + TIME/40*0.5)*2.0-1.0) (mirrored scroll, seamless without a tile), masked by the layer's alpha; one full cycle every 40 s",
+          "sprites": []
+        },
+        {
+          "name": "Bobbing lily pads and skating water striders",
+          "layer": "mid",
+          "loop_s": 5,
+          "technique": "sprite",
+          "godot": "Tween (looping, TRANS_SINE, EASE_IN_OUT) on the lily pad region of the mid layer (CanvasItem shader VERTEX.y sine plus a 1 degree tilt): position.y +/-2 px, period 5 s, each node starting with a different delay; two water_strider sprites follow a looping Path2D skating in slow loops and spawn a tiny ripple_ring dimple every 1.5 s; the pink lily opens by a shader scale pulse",
+          "sprites": [
+            {
+              "file": "lands/wetlands/water_strider_round.webp",
+              "prompt": "a tiny round chubby chibi water strider with six thin rounded legs and two big eyes, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            }
+          ]
+        },
+        {
+          "name": "Drifting cattail fluff",
+          "layer": "front",
+          "loop_s": 8,
+          "technique": "particles",
+          "godot": "CPUParticles2D (texture shared/fluff_tuft_round.webp) lifetime 8 s, emission_shape rectangle over the area, emitters at the reed tops, direction (0.5,-1), curl via sine on velocity, catches a gold glint (modulate flicker), fade out; scale_amount_curve fades in and out so nothing pops",
+          "sprites": [
+            {
+              "file": "shared/fluff_tuft_round.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "name": "Flowing river at Washaway Banks",
+          "layer": "far",
+          "loop_s": 7,
+          "technique": "shader",
+          "godot": "CanvasItem shader on the water region of the far layer (river band): UV.x = abs(fract(UV.x*0.5 + TIME/7*0.5)*2.0-1.0) (mirrored scroll, seamless without a tile), masked by the layer's alpha; one full cycle every 7 s; three shared/leaf_round_green.webp sprites float downstream along the Path2D at the river speed",
+          "sprites": [
+            {
+              "file": "shared/leaf_round_green.webp",
+              "shared": true
+            }
+          ]
+        }
+      ],
+      "background": [
+        {
+          "text": "A frog's round eyes peek up from a lily pad, blink twice and sink back down (about every 25 s)",
+          "every_s": [
+            25,
+            25
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the frog eyes pop up 10 px from a lily pad, blink twice (scale.y squash 0.1 s) and sink back",
+          "sprites": [
+            {
+              "file": "lands/wetlands/frog_eyes_round.webp",
+              "prompt": "a pair of big round green chibi frog eyes with black pupils and a tiny bump of green head above the water, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            }
+          ]
+        },
+        {
+          "text": "A tiny fish hops out of the pond in a little arc and plops back with a ripple (about every 30 s)",
+          "every_s": [
+            30,
+            30
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the fish follows a short arc out of the pond and a ripple_ring spawns at the landing point",
+          "sprites": [
+            {
+              "file": "shared/fish_round.webp",
+              "shared": true
+            },
+            {
+              "file": "shared/ripple_ring.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "The weather vane on top of the Weather Tower turns slowly to point a new way (about every 35 s)",
+          "every_s": [
+            35,
+            35
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the weather vane rotates 0 to 120 degrees (TRANS_SINE) to point a new way and holds",
+          "sprites": [
+            {
+              "file": "lands/wetlands/weather_vane_round.webp",
+              "prompt": "a small round-edged weather vane arrow with a tiny rooster shape on a short post, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            }
+          ]
+        },
+        {
+          "text": "A snail inches along the boardwalk rail, then tucks into its shell (about every 45 s)",
+          "every_s": [
+            45,
+            45
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the snail moves 50 px along the boardwalk rail, then squashes into its shell (scale 1 to 0.8)",
+          "sprites": [
+            {
+              "file": "shared/snail_round.webp",
+              "shared": true
+            }
+          ]
+        },
+        {
+          "text": "A family of ducklings paddles across the far pond in a line and out of view (about every 60 s)",
+          "every_s": [
+            60,
+            60
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; five duckling sprites in a line follow the far pond Path2D with 0.3 s offsets and a gentle bob",
+          "sprites": [
+            {
+              "file": "lands/wetlands/duckling_line_round.webp",
+              "prompt": "a mother duck followed by four tiny plump yellow chibi ducklings in a single line, side view, single isolated element centered on a plain white background, same glossy chibi storybook style and thick clean outline as the land painting, no text, no ground shadow"
+            }
+          ]
+        },
+        {
+          "text": "The rain eases off, a sunbeam breaks through, and a soft rainbow fades in over the hill and then fades away (about every 90 s)",
+          "every_s": [
+            90,
+            90
+          ],
+          "technique": "tween",
+          "godot": "Sprite2D hidden between plays; a Timer with a random wait inside the every_s range starts a Tween (position/scale/modulate keyframes), then hides it again; the rain particle emitter is eased to 0 over 4 s while a warm sunbeam (CanvasItem shader band) and shared/rainbow_arc.webp fade in to alpha 0.7, hold 6 s and fade out",
+          "sprites": [
+            {
+              "file": "shared/rainbow_arc.webp",
+              "shared": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "layer_edits": 70,
+    "new_sprites": 73,
+    "shader_loops": 46,
+    "sprite_loops": 12,
+    "particle_loops": 26
+  }
+}

@@ -31,8 +31,10 @@ sys.path.insert(0, str(Path(__file__).parent))
 import cast  # noqa: E402
 
 HOST = "http://127.0.0.1:8188"
-COMFY_IN = Path(r"E:\ComfyUI\input")
-COMFY_OUT = Path(r"E:\ComfyUI\output")
+# The ComfyUI install the server on 8188 runs from (its input and output folders); COMFY_ROOT overrides it.
+COMFY_ROOT = Path(__import__("os").environ.get("COMFY_ROOT", r"C:\Users\tyler\AppData\Local\Programs\ComfyUI"))  # the live install
+COMFY_IN = COMFY_ROOT / "input"  # reference pictures for edits are written here, then named in LoadImage
+COMFY_OUT = COMFY_ROOT / "output"  # ComfyUI saves every rendered picture here
 RAW = Path(r"E:\tmp\sprites-raw")
 SIDE = int(__import__("os").environ.get("SPRITE_SIDE", "1024"))
 BG_EDIT = (1376, 768)  # the 1664x928 backgrounds' shape (179%), in multiples of 16
