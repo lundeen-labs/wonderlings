@@ -5,7 +5,8 @@
  * Discovery Grove, Tinker Canyon, Rainy Wetlands). Every id is also in `world/graph.ts` `WORLD_LANDS`.
  *
  * The Jungle is open: its four live places are the world map's regions, with the same ids and skills
- * (`rewards/catalog.ts`). Its three new areas (Jaguar Rocks, Toucan Treetops, Hammock Hollow) are
+ * (`rewards/catalog.ts`). Its five new areas (Jaguar Rocks, Toucan Treetops, Hammock Hollow, Butterfly
+ * Meadow, Journey's one place, and Parrot Perch, Echo's one place, both 2026-12-10) are
  * `charted: true`: designed, shown as being painted, and counted toward nothing until they ship
  * (`livePlaces` below is how every reader skips them). The other thirteen lands are charted: each has
  * its places, guides, stages, props, vehicle and souvenir decided, and its skills in `skills.ts`; it
@@ -61,7 +62,7 @@ type CastGuide = Omit<GuideInput, "catchphrase">;
  */
 const cast = (base: CastGuide, catchphrase: string): GuideInput => ({ ...base, catchphrase }); // the base with this place's catchphrase
 
-// The jungle cast guides of the Jungle's three new areas, each with a fact checked against the page in factSource.
+// The jungle cast guides of the Jungle's five new areas, each with a fact checked against the page in factSource.
 const ZEN_HANG: CastGuide = {
   cast: "zen", // Zen the Sloth
   animal: "Sloth", // the real animal
@@ -75,6 +76,20 @@ const PALETTE_BEAK: CastGuide = {
   sound: "Kraa!", // Palette's croaking call
   fact: "A toucan's big beak is light. It can sit on thin branches to reach fruit.", // San Diego Zoo: a light bill lets it perch on the thinnest branches
   factSource: "https://animals.sandiegozoo.org/animals/toucan", // the page that says it
+};
+const JOURNEY_WINGS: CastGuide = {
+  cast: "journey", // Journey the Butterfly
+  animal: "Butterfly", // the real animal
+  sound: "Flutter, flutter!", // Journey's soft wingbeat
+  fact: "A butterfly tastes with its feet.", // San Diego Zoo: butterflies have taste receptors on their feet
+  factSource: "https://animals.sandiegozoo.org/animals/butterfly", // the page that says it
+};
+const ECHO_SQUAWK: CastGuide = {
+  cast: "echo", // Echo the Parrot (a scarlet macaw)
+  animal: "Parrot", // the real animal
+  sound: "Squawk! Squawk!", // Echo's call, said twice like an echo
+  fact: "A parrot climbs with its beak. It holds on like a third foot.", // Lincoln Children's Zoo, scarlet macaw: "Use beak as a third foot when climbing" (UNVERIFIED: seen only in a search snippet, the page was not opened; confirm before Parrot Perch opens)
+  factSource: "https://www.lincolnzoo.org/animals/birds/macaw.html", // the page that is said to say it (not yet opened)
 };
 const SAGE_SPOTS: CastGuide = {
   cast: "sage", // Sage the Jaguar
@@ -91,13 +106,13 @@ export const LANDS: readonly Land[] = [
     name: "Mathlings Jungle",
     status: "open",
     teaches: "Counting, comparing, making ten, adding within 20, tens and ones, and what the equals sign means.",
-    vehicle: "On foot, along the sandy path, with Newton leading the way.",
-    souvenir: "Newton's compass",
+    vehicle: "On foot, along the sandy path.",
+    souvenir: "the jungle compass",
     palette: "Leaf green, banana yellow, pond blue, warm sand.",
     ambient: "Water ripples and glints, leaves sway, sun rays and pollen drift.",
     sound: "Birdsong, a soft marimba, frogs at the pond.",
     arrival: "Welcome to the jungle! The Mathlings are hiding here.",
-    farewell: "You helped every friend in the jungle! Newton's compass shows the way to the sea.",
+    farewell: "You helped every friend in the jungle! The jungle compass shows the way to the sea.",
     places: [
       jungle("number_meadow", {
         topic: "Counting", // the topic card over the guide: MATH · Counting
@@ -159,7 +174,7 @@ export const LANDS: readonly Land[] = [
         need: "The seesaw tips! Pixel needs both sides the same.",
         thanks: "The seesaw is balanced! You made both sides equal.",
       }),
-      // The Jungle's three new areas (world-design §3 table 1): designed, being painted, not playable yet.
+      // The Jungle's five new areas (world-design §3 table 1, then Butterfly Meadow and Parrot Perch, 2026-12-10): designed, being painted, not playable yet.
       {
         id: "jaguar_rocks", // stable id (docs/curriculum/architecture.md)
         name: "Jaguar Rocks", // the area's name
@@ -196,6 +211,30 @@ export const LANDS: readonly Land[] = [
         need: "Coconuts drop in and roll out. How many does Zen have now?", // what the place needs
         thanks: "You counted what came in and what rolled out!", // said when the area is helped
       },
+      {
+        id: "butterfly_meadow", // stable id (docs/curriculum/land-alignment.md, Fixed 2026-12-10)
+        name: "Butterfly Meadow", // the area's name
+        topic: "Heavier & Lighter", // the topic card: MATH · Heavier & Lighter
+        charted: true, // designed, not playable yet: counts toward nothing
+        guide: guide(cast(JOURNEY_WINGS, "Which one is heavier?")), // Journey, so light she rests on a flower
+        stage: "A big daisy in a sunny meadow of flowers.", // where Journey rests
+        props: "A flower scale with two petal pans: pebbles, seeds and berries to hold and compare.", // what the favours are made of
+        skills: ["measurement.compare_weight"], // K.MD.A.1-2, weight only; length is Kite Ridge's
+        need: "Journey's flower scale tips! Which one is heavier?", // what the place needs
+        thanks: "You found the heavier one and the lighter one, every time!", // said when the area is helped
+      },
+      {
+        id: "parrot_perch", // stable id (docs/curriculum/land-alignment.md, Fixed 2026-12-10)
+        name: "Parrot Perch", // the area's name
+        topic: "Above & Below", // the topic card: MATH · Above & Below
+        charted: true, // designed, not playable yet: counts toward nothing
+        guide: guide(cast(ECHO_SQUAWK, "Where does it go? Where does it go?")), // Echo, who says each position word twice, like an echo
+        stage: "A tall jungle tree with branches high and low, and a hollow log at its roots.", // where Echo perches
+        props: "A hollow log, a nest and Echo's feathers and fruit to put above, below, beside, in front of or behind.", // what the favours are made of
+        skills: ["geometry.position"], // K.G.A.1, position words only; shapes are the Oasis's
+        need: "Echo says where things go. Can you put them there?", // what the place needs
+        thanks: "Above, below, beside, in front, behind: you put each one in its place!", // said when the area is helped
+      },
     ],
   },
   {
@@ -204,7 +243,7 @@ export const LANDS: readonly Land[] = [
     name: "Coral Reef",
     status: "charted",
     teaches: "Taking away, parts and whole, subtracting within 20, story problems, adding three numbers, counting to 120.",
-    vehicle: "Newton's bubble boat, a little submarine that dives below the waves.",
+    vehicle: "A little bubble boat, a submarine that dives below the waves.",
     souvenir: "a shiny shell porthole",
     palette: "Sky blue and mint water, lemon sun shafts, coral pink.",
     ambient: "Caustic light on the sand, rising bubbles, swaying kelp, drifting plankton.",
@@ -1349,7 +1388,7 @@ export const LANDS: readonly Land[] = [
     order: 14, // third science land
     name: "Rainy Wetlands", // the land's name
     status: "charted", // designed, being painted
-    teaches: "Weather and getting ready for it, patterns of the sun, moon and seasons, maps of land and water, and how wind and water change the land.", // earth and space science, K-ESS2-1 to 2-ESS2-3
+    teaches: "Weather and getting ready for it, patterns of the sun, moon and seasons, maps of land and water, how wind and water change the land, and how we take care of the earth.", // earth and space science, K-ESS2-1 to 2-ESS2-3, and K-ESS3-3
     vehicle: "A lily-pad canoe that paddles through the reeds.", // the short trip there
     souvenir: "a weather vane", // the keepsake for helping every area
     palette: "Reed green, rain grey, pond blue, sunset gold.", // mood colours of the painting
@@ -1429,6 +1468,24 @@ export const LANDS: readonly Land[] = [
         skills: ["science.earth.erosion"], // 2-ESS2-1, 2-ESS1-1 and K-ESS2-2
         need: "The river washes the bank away. Benny needs it to stay.", // what the place needs
         thanks: "The bank holds! Your rocks and plants keep the land in place.", // said when the area is helped
+      },
+      {
+        id: "cleanup_creek", // stable id
+        name: "Clean-Up Creek", // the area's name
+        topic: "Taking Care of the Earth", // the topic card: SCIENCE · Taking Care of the Earth
+        guide: guide({
+          cast: "newton", // Newton the Elephant, who lives here (his one place: no animal travels with the child)
+          animal: "Asian elephant", // the real animal
+          sound: "Pfoo-woo!", // his trumpet
+          catchphrase: "Use it again!", // this place's catchphrase: reuse
+          fact: "An elephant sucks water into its trunk, then squirts it into its mouth.", // Smithsonian's National Zoo: an elephant drinks by sucking water into its trunk and squirting it into its mouth
+          factSource: "https://nationalzoo.si.edu/animals/asian-elephant", // the page that says it
+        }),
+        stage: "A wooden deck at the edge of the creek.", // where Newton stands (the empty deck on the wetlands painting)
+        props: "Litter to sort into trash, recycling and reuse bins; a dripping tap to turn off.", // reduce, reuse, recycle, save water
+        skills: ["science.earth.care"], // K-ESS3-3
+        need: "Trash floats in the creek. Help Newton sort it!", // what the place needs
+        thanks: "The creek is clean! You sorted and saved water.", // said when the area is helped
       },
     ],
   },

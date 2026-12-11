@@ -1,7 +1,8 @@
 /**
- * The first-launch warm-up — Newton the Elephant, the jungle's host and math mentor,
- * plays a few items with a new child before the
- * world map, silently. The board is the real registered renderer for each item
+ * The first-launch warm-up plays a few items with a new child before the world map,
+ * silently. No animal greets the child for the game (there is no companion, 2026-12-10):
+ * the hello and goodbye are the narrator's plain cards, and each game is asked by the
+ * animal of the place it belongs to, as it is everywhere else. The board is the real registered renderer for each item
  * (the same ten-frame, number line, number pad, blocks and seesaw the child will
  * meet later), but the chrome around it is deliberately NOT the ActivityPlayer's:
  * one answer per item, no hint ladder, no correction, no celebration, no stars.
@@ -13,14 +14,15 @@
  * big button on every screen and seeds nothing.
  */
 
-import { useMemo, useRef, useState } from "react";
+import { type ReactNode, useMemo, useRef, useState } from "react";
 import { BoardFitContext } from "../game/boardFit"; // the warm-up board scales into the room left on screen
 import { useShortScreen } from "../game/viewport"; // sideways-phone detection
 import type { Activity, SkillId } from "../core/types";
 import { getRenderer } from "../player/registry";
 import { gradeAnswer, type Answer } from "../player/kernel";
 import type { CharacterState } from "../game/characters";
-import { HostSpeech, jungleButton } from "../game/environment/ui";
+import { BookIcon, HostSpeech, jungleButton } from "../game/environment/ui"; // the narrator's card carries a storybook, not an animal
+import { guideFor } from "../game/guides"; // the animal of the place a warm-up game belongs to
 import { storyFor } from "../game/story";
 import {
   INITIAL_PLACEMENT,
@@ -44,7 +46,17 @@ type Stage = "intro" | "item" | "ack" | "end";
 
 const primaryButton = `${jungleButton.primary} min-w-44`;
 const secondaryButton = `${jungleButton.secondary} min-w-44`;
-const TITLE = "Warm-up with Newton";
+const TITLE = "Warm-up games";
+
+/** The narrator's card for the hello and goodbye: words beside a storybook, no animal. */
+function NarratorCard({ children, size }: { children: ReactNode; size: number }) {
+  return (
+    <div data-testid="warmup-speech" data-speaker="narrator" className="jg-plaque flex items-center gap-3 px-5 py-4">
+      <span className="shrink-0"><BookIcon size={Math.round(size * 0.6)} /></span>
+      <div className="min-w-0 flex-1">{children}</div>
+    </div>
+  );
+}
 
 export default function PlacementView({ reducedMotion, calmMode, onFinish, onSkip }: PlacementViewProps) {
   const plan = useMemo(() => placementPlan(), []);
@@ -73,8 +85,8 @@ export default function PlacementView({ reducedMotion, calmMode, onFinish, onSki
   };
 
   const short = useShortScreen(); // a sideways phone: smaller hosts so everything fits one screen
-  const hostBig = short ? 72 : 120; // Newton on the hello and goodbye screens
-  const hostSmall = short ? 56 : 88; // Newton beside the warm-up games
+  const hostBig = short ? 72 : 120; // the storybook on the hello and goodbye screens
+  const hostSmall = short ? 56 : 88; // the place's animal beside the warm-up games
   const boardRef = useRef<HTMLDivElement>(null); // the fit box the warm-up board scales into
 
   const skip = (
@@ -88,11 +100,11 @@ export default function PlacementView({ reducedMotion, calmMode, onFinish, onSki
     return (
       <section data-testid="placement" aria-label={TITLE} className="mx-auto flex h-full min-h-0 w-full max-w-3xl flex-col justify-center gap-3">
         <h1 className="jg-plaque m-0 max-w-full self-center px-4 py-1 text-center text-2xl font-black sm:text-3xl short:sr-only">{TITLE}</h1>
-        <HostSpeech animal="newton" state="welcome" size={hostBig} reducedMotion={reducedMotion} calm={calmMode} testid="companion">
+        <NarratorCard size={hostBig}>
           <p className="m-0 text-xl font-black leading-snug sm:text-2xl">
-            Hello, I&apos;m Newton! Let&apos;s play a few warm-up games together in the jungle. Show me how you do them.
+            Hello! Let&apos;s play a few warm-up games together. Show me how you do them.
           </p>
-        </HostSpeech>
+        </NarratorCard>
         <div className="flex flex-col items-center justify-center gap-2 sm:flex-row short:flex-row">
           <button type="button" data-testid="placement-start" data-wiggle="" onClick={() => setStage("item")} className={primaryButton}>
             <span aria-hidden="true">▶</span>
@@ -108,11 +120,11 @@ export default function PlacementView({ reducedMotion, calmMode, onFinish, onSki
     return (
       <section data-testid="placement" aria-label={TITLE} className="mx-auto flex h-full min-h-0 w-full max-w-3xl flex-col justify-center gap-3">
         <h1 className="jg-plaque m-0 max-w-full self-center px-4 py-1 text-center text-2xl font-black sm:text-3xl short:sr-only">{TITLE}</h1>
-        <HostSpeech animal="newton" state="celebrate2" pulse={shown} size={hostBig} reducedMotion={reducedMotion} calm={calmMode} testid="companion">
+        <NarratorCard size={hostBig}>
           <p data-testid="placement-end" className="m-0 text-xl font-black leading-snug sm:text-2xl">
-            Thanks for playing with me! Let&apos;s go and explore the jungle map.
+            Thanks for playing! Let&apos;s go and explore the jungle map.
           </p>
-        </HostSpeech>
+        </NarratorCard>
         <div className="flex justify-center">
           <button
             type="button"
@@ -142,7 +154,7 @@ export default function PlacementView({ reducedMotion, calmMode, onFinish, onSki
         {skip}
       </div>
 
-      <HostSpeech animal="newton" state={hostState} pulse={shown} size={hostSmall} reducedMotion={reducedMotion} calm={calmMode} testid="companion">
+      <HostSpeech animal={guideFor(item)} state={hostState} pulse={shown} size={hostSmall} reducedMotion={reducedMotion} calm={calmMode} testid="warmup-speech">
         {acknowledging ? (
           <output data-testid="placement-ack" aria-live="polite" className="m-0 block text-lg font-black leading-snug sm:text-2xl">
             {warmupAck(shown)}

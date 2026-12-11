@@ -23,7 +23,11 @@ describe("the cast", () => {
     for (const land of LANDS.filter((l) => l.id !== "jungle")) {
       for (const place of land.places) {
         const id = place.guide.cast; // who guides here
-        expect((JUNGLE_IDS as readonly string[]).includes(id), `${place.id} borrows the jungle's ${id}`).toBe(false); // no jungle animal outside the Jungle
+        if (id === "newton") {
+          expect([land.id, place.id]).toEqual(["wetlands", "cleanup_creek"]); // Newton's one place: Clean-Up Creek in Rainy Wetlands
+          continue; // he is a drawn BrainBuddies animal, not one of the natives
+        }
+        expect((JUNGLE_IDS as readonly string[]).includes(id), `${place.id} borrows the jungle's ${id}`).toBe(false); // no other jungle animal outside the Jungle
         expect(NATIVES[id as keyof typeof NATIVES].land, `${id} does not live in ${land.id}`).toBe(land.id); // it lives in this land
         expect(seen.has(id), `${id} guides both ${seen.get(id)} and ${place.id}`).toBe(false); // one place each
         seen.set(id, place.id); // remember it
@@ -31,6 +35,13 @@ describe("the cast", () => {
       }
     }
     expect([...seen.keys()].sort()).toEqual([...NATIVE_IDS].sort()); // every native guides somewhere
+  });
+
+  it("gives every animal at most one place in the whole World (no companion), and Newton exactly Clean-Up Creek", () => {
+    const places = LANDS.flatMap((l) => l.places.map((p) => [p.guide.cast, p.id] as const)); // every place and its guide
+    const guides = places.map(([id]) => id);
+    expect(new Set(guides).size).toBe(guides.length); // one animal, one place
+    expect(places.filter(([id]) => id === "newton").map(([, place]) => place)).toEqual(["cleanup_creek"]);
   });
 
   it("gives every animal its own voice: a profile, a pitch, and a reader no other animal has", () => {

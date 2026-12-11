@@ -4,9 +4,9 @@ import { describe, expect, it } from "vitest";
 import { SHOW_UNBUILT_LANDS } from "../core/constants";
 import { LANDS } from "../story/lands";
 import { storyState } from "../story/progress";
-import { HOME_LAND, WORLD_LANDS, signpostsOf } from "./graph";
+import { WORLD_LANDS, signpostsOf } from "./graph";
 import { PAINTED_LANDS } from "./pieces";
-import { areaDot, guideHello, hostLine, hostVoice, landDots, landIsBuilt, landLabel, mapLand, percent, shownLands, shownSignposts, signpostLabel, signpostLine, storyLand, worldKey, worldLines } from "./state";
+import { areaDot, guideHello, hostLine, hostVoice, landDots, landIsBuilt, landLabel, mapLand, percent, shownLands, shownSignposts, signpostLabel, signpostLine, storyLand, WORLD_HELLO, worldKey, worldLines } from "./state";
 
 const story = storyState({ pKnown: {} }); // a child with nothing mastered
 
@@ -41,7 +41,7 @@ describe("world state", () => {
     const reef = storyLand("reef"); // Coral Reef, four areas
     expect(landLabel("reef", ["star", "ring", "half", "ring"])).toBe("Coral Reef. Math. Four places, one helped. Host: Shelly the Hermit Crab. Being painted."); // world-design §4 example, plus the painted state
     expect(reef.places).toHaveLength(4); // the label's "Four" comes from the data
-    expect(landLabel("jungle", landDots("jungle", story, {}))).toBe("Mathlings Jungle. Math. Seven places, none helped. Host: Newton the Elephant."); // a built land has no painted note
+    expect(landLabel("jungle", landDots("jungle", story, {}))).toBe("Mathlings Jungle. Math. Nine places, none helped. Host: Beaker the Monkey."); // a built land has no painted note; its host is its first place's animal
   });
 
   it("labels a signpost with direction, land, subject and area count", () => {
@@ -51,13 +51,14 @@ describe("world state", () => {
   });
 
   it("has a being-painted line for every unbuilt land, said by the land's own host", () => {
-    expect(hostLine("reef")).toBe("Newton is still painting this land!"); // Shelly's line
-    expect(hostLine("space")).toBe("Newton is still painting this land!"); // Lumi hosts Starlit Space now
+    expect(hostLine("reef")).toBe("This land is still being painted!"); // Shelly's line
+    expect(hostLine("space")).toBe("This land is still being painted!"); // Lumi hosts Starlit Space now
+    for (const land of LANDS) expect(hostLine(land.id), land.id).not.toMatch(/Newton/); // no animal paints the World
     expect(hostVoice("space")).toBe("lumi"); // in Lumi's own voice
   });
 
   it("gives every land a host that lives there, and every guide a hello in its own voice", () => {
-    for (const land of LANDS.filter((l) => l.id !== HOME_LAND)) { // Newton hosts the Jungle, his home
+    for (const land of LANDS) { // the Jungle too: Beaker, its first place's animal
       const host = mapLand(land.id).host; // the land's host
       expect(land.places.some((p) => p.guide.cast === host.cast)).toBe(true); // the host is one of the land's own guides
     }
@@ -66,17 +67,19 @@ describe("world state", () => {
     expect(worldLines()).toContainEqual({ text: guideHello(shell), speaker: "shelly" }); // rendered in Shelly's voice
   });
 
-  it("lists 109 World lines: the hello, 13 land pages, 38 signposts and 57 guide hellos", () => {
-    expect(worldLines()).toHaveLength(1 + 13 + 38 + 57); // world-design §2: 38 arrows; 57 areas beyond the Jungle
+  it("lists 110 World lines: the hello, 13 land pages, 38 signposts and 58 guide hellos", () => {
+    expect(worldLines()).toHaveLength(1 + 13 + 38 + 58); // world-design §2: 38 arrows; 58 areas beyond the Jungle
+    expect(worldLines()[0]).toEqual({ text: WORLD_HELLO, speaker: "narrator" }); // the World map hello is the narrator's
+    expect(worldLines().filter((l) => l.speaker === "newton").map((l) => l.text)).toEqual([guideHello(storyLand("wetlands").places[4])]); // Newton speaks only at Clean-Up Creek
   });
 
-  it("counts the World key from the data: 3 subjects, 14 lands, 64 areas", () => {
+  it("counts the World key from the data: 3 subjects, 14 lands, 67 areas", () => {
     const rows = worldKey(new Set()); // nothing mastered
     const total = rows[rows.length - 1]; // the whole World
-    expect(total).toMatchObject({ kind: "total", subjects: 3, lands: 14, areas: 64, mastered: 0 }); // world-design §1 table
+    expect(total).toMatchObject({ kind: "total", subjects: 3, lands: 14, areas: 67, mastered: 0 }); // world-design §1 table
     expect(total.playable).toBe(4); // the Jungle's four live places
     const subjects = rows.filter((r) => r.kind === "subject"); // one row per subject
-    expect(subjects.map((r) => [r.name, r.lands, r.areas])).toEqual([["Math", 8, 35], ["Reading", 3, 16], ["Science", 3, 13]]); // world-design §1 table
+    expect(subjects.map((r) => [r.name, r.lands, r.areas])).toEqual([["Math", 8, 37], ["Reading", 3, 16], ["Science", 3, 14]]); // world-design §1 table
     const grove = storyLand("jungle").places[0]; // Banana Grove's skills
     const some = worldKey(new Set(grove.skills)).find((r) => r.name === "Mathlings Jungle"); // the Jungle's row with Banana Grove mastered
     expect(some && some.mastered).toBe(grove.skills.length); // its skills count as mastered

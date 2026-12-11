@@ -4,7 +4,7 @@
  * between three panels:
  * - "Friends": the existing Jungle Friends collection (`CollectionView`);
  * - "Stickers": the sticker book (`StickerBookView`);
- * - "Choose": the background, colour and companion chooser (`ChooserView`).
+ * - "Choose": the background, colour and buddy chooser (`ChooserView`).
  * The panels keep their own header with Back, so the screen never scrolls. Tabs follow the ARIA
  * tabs pattern: the arrow keys, Home and End move between them, and only the open tab is in the
  * Tab order. The shell owns all state and navigation; this component keeps only the open tab.
@@ -23,7 +23,7 @@ export type MyJungleTab = "friends" | "stickers" | "choose"; // collection, stic
 export interface MyJungleViewProps {
   /** Ids of the rewards the child owns (the `rewardsOwned` keys); Mathling ids here also grow friendships. */
   owned: ReadonlySet<string>;
-  /** The saved choices (the `choices` store): background, theme and companion. */
+  /** The saved choices (the `choices` store): background, theme and buddy (stored under the key "companion"). */
   choices: Choices;
   /** Called when the child picks an available item in the chooser: the choice key and the item id. */
   onChoose: (key: ChoiceKey, id: string) => void;

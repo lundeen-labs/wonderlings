@@ -6,13 +6,14 @@
  *
  * Each land is one button: its painting, its name, its subject's icon, its host's face, and one dot per
  * area (a ring, a half ring or a star), with no numerals anywhere; a screen reader hears the counts in
- * words. The land the child is in wears a thick orange ring ("You are here." for a screen reader). Newton lives
- * only in his own land, the Jungle, whose tile shows his face like every other host's (Tyler, 2026-11-03). A land with nothing to play yet is muted and carries a
+ * words. The land the child is in wears a thick orange ring ("You are here." for a screen reader). Every
+ * tile shows its land's host; there is no companion on the map (2026-12-10). A land with nothing to play yet is muted and carries a
  * paintbrush, and is still tappable.
  */
 
 import { type CSSProperties, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { speakText } from "../audio/narration";
+import { NARRATOR } from "../game/characters/types"; // the storyteller's voice
 import { useMediaQuery } from "../game/viewport";
 import type { StoryState } from "../story/progress";
 import { WORLD_PATHS, WORLD_TITLE, type WorldLand } from "./graph";
@@ -28,7 +29,7 @@ export interface WorldViewProps {
   currentLandId: string;
   /** Open a land's page (or, for the Jungle, its journey map). */
   onOpenLand: (landId: string) => void;
-  /** Speak Newton's hello when the map opens. */
+  /** Speak the narrator's hello when the map opens. */
   audioEnabled?: boolean;
   calmMode?: boolean;
 }
@@ -146,7 +147,7 @@ const HERE_RING: CSSProperties = { outline: "5px solid #E69F00", outlineOffset: 
 
 /**
  * The World map described at the top of this file. Inputs: see `WorldViewProps`. Returns the map,
- * which fills the screen frame it is placed in. Speaks Newton's hello once when audio is on.
+ * which fills the screen frame it is placed in. Speaks the narrator's hello once when audio is on.
  */
 export default function WorldView({ story, mastery, currentLandId, onOpenLand, audioEnabled = false, calmMode = false }: WorldViewProps) {
   const upright = useMediaQuery("(orientation: portrait)"); // an upright phone turns the grid
@@ -167,7 +168,7 @@ export default function WorldView({ story, mastery, currentLandId, onOpenLand, a
   }, []);
 
   useEffect(() => {
-    if (audioEnabled) void speakText(WORLD_HELLO, "newton"); // Newton says hello once
+    if (audioEnabled) void speakText(WORLD_HELLO, NARRATOR); // the narrator says hello once
   }, [audioEnabled]);
 
   const cell = { w: box.w / total(tracks.cols), h: box.h / total(tracks.rows) }; // the size of one weight unit of the grid, in CSS px

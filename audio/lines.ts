@@ -5,11 +5,12 @@
  * by the same id, so a line is spoken by the sprite only if it is listed here.
  *
  * Sources, mirroring exactly what `ActivityPlayer` and the feedback panels speak:
- *   ask      `storyFor(...).ask` (Pip's spoken favour, the instruction on screen)
+ *   ask      `storyFor(...).ask` (the guide's spoken favour, the instruction on screen)
  *   praise   `praiseFor(...)`, first-try and after-a-miss
- *   hint     `hintsFor(...)[rung].speech` for all four rungs of every item
- *   correction  `CORRECTIONS[tag].speech`
- *   world    `worldLines()` (world/state.ts): Newton's World map hello, each land page's host line and the
+ *   hint     `hintsFor(...)[rung].speech` for all four rungs of every item, in the voice of the place's own animal
+ *   correction  `CORRECTIONS[tag].speech`, in the voice of every place animal that gives hints
+ *   story    `allStoryBeats()`: the narrator's prologue and land moments, each guide's thanks and visits
+ *   world    `worldLines()` (world/state.ts): the narrator's World map hello, each land page's host line and the
  *            host's line at both ends of all 19 paths (38 signpost lines), in the host's voice
  *   name     `nameLinePieces()` (profile/nameLines.ts): the words before and after the child's name, and each
  *            name line said without a name; the name itself is never rendered (it stays on the device)
@@ -21,7 +22,7 @@ import type { Activity, CpaLevel } from "../core/types";
 import { CONTENT } from "../content/index";
 import { hintsFor } from "../content/hintLibrary";
 import { CORRECTIONS } from "../content/misconceptions";
-import { guideFor, HINT_GUIDE } from "../game/guides";
+import { guideFor, hintVoiceFor } from "../game/guides"; // the place's guide, who also gives its hints
 import { TAP_ME_LINE } from "../player/guideTalk"; // the guide's offer to explain again
 import { praiseFor, storyFor } from "../game/story";
 import { abstractHint, isSpatialActivity } from "../manipulatives/abstractSentence";
@@ -76,12 +77,14 @@ export function allNarrationLines(items: readonly Activity[] = CONTENT): Narrati
     }
     const hints = hintsFor(item);
     for (const rung of HINT_RUNGS) {
-      add(hints[rung].speech, HINT_GUIDE, "hint");
+      add(hints[rung].speech, hintVoiceFor(item), "hint"); // the place's own animal gives the hint
       // On the abstract pad the rung is re-said about the sentence.
-      if (isSpatialActivity(item)) add(abstractHint(item, hints[rung]).speech, HINT_GUIDE, "hint");
+      if (isSpatialActivity(item)) add(abstractHint(item, hints[rung]).speech, hintVoiceFor(item), "hint");
     }
   }
-  for (const tag of Object.keys(CORRECTIONS).sort()) add(CORRECTIONS[tag].speech, HINT_GUIDE, "correction");
+  // A correction names a mistake, not an item, so it is rendered in every voice that gives hints.
+  const hintVoices = [...new Set(items.map((item) => hintVoiceFor(item)))].sort();
+  for (const voice of hintVoices) for (const tag of Object.keys(CORRECTIONS).sort()) add(CORRECTIONS[tag].speech, voice, "correction");
   for (const beat of allStoryBeats()) add(beatSpeech(beat), beat.speaker, "story");
   for (const line of worldLines()) add(line.text, line.speaker, "world"); // the World's hello, host lines and signpost lines
   for (const piece of nameLinePieces()) add(piece.text, piece.speaker, "name"); // the words around the child's name, and each line without it

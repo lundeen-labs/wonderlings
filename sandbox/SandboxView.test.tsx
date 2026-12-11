@@ -34,6 +34,13 @@ describe("SandboxView — free play", () => {
     expect(onExit).toHaveBeenCalledTimes(1);
   });
 
+  it("says hello beside toy blocks, with no animal: free play is no animal's place", () => {
+    render(<SandboxView reducedMotion calmMode={false} onExit={vi.fn()} />);
+    expect(screen.getByTestId("sandbox-host")).not.toHaveAttribute("data-animal");
+    expect(screen.getByTestId("sandbox-picker").querySelector("[data-animal]")).toBeNull();
+    expect(screen.getByTestId("sandbox-host").querySelector('[data-icon="blocks"]')).not.toBeNull();
+  });
+
   it("a board has no Done button, no hints and no grading: just pieces, a live caption, Clear and Back", async () => {
     const { user } = setup();
     await user.click(screen.getByTestId("sandbox-pick-ten_frame"));
@@ -77,13 +84,14 @@ describe("SandboxView — free play", () => {
     expect(screen.getAllByTestId("entity-node").filter((n) => n.getAttribute("data-entity-id")?.startsWith("unit-free-"))).toHaveLength(10);
   });
 
-  it("frog's log: arrow keys hop the frog and the caption follows", async () => {
+  it("number log: arrow keys hop the marker (no animal in free play) and the caption follows", async () => {
     const { user } = setup();
     await user.click(screen.getByTestId("sandbox-pick-number_line"));
-    expect(screen.getByTestId("sandbox-caption")).toHaveTextContent("The frog is on 0");
+    expect(screen.getByTestId("sandbox-caption")).toHaveTextContent("The marker is on 0");
     piece("marker").focus();
     await user.keyboard("{Enter}{ArrowRight}{ArrowRight}{ArrowRight}{Enter}");
-    expect(screen.getByTestId("sandbox-caption")).toHaveTextContent("The frog is on 3");
+    expect(screen.getByTestId("sandbox-caption")).toHaveTextContent("The marker is on 3");
+    expect(screen.getByTestId("sandbox").querySelector("[data-animal], [data-guide-piece]")).toBeNull(); // a plain pin, not Rhythm the Frog
   });
 
   it("seesaw: a stone tapped on each side lands on its own pan; the beam levels and the caption says balanced", async () => {

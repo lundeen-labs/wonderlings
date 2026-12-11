@@ -8,7 +8,7 @@
  * alive, and each area's guide stands on the stage painted for it with its card overhead; upright, the painting is the
  * page's backdrop behind the cards. A land whose painting is not packed yet shows the cards on the plain page.
  *
- * A land being painted says so through its host ("Newton is still painting this land!"); its cards show
+ * A land being painted says so through its host ("This land is still being painted!"); its cards show
  * what is coming and are not buttons. A built land's playable areas are buttons that start the area.
  */
 
@@ -214,7 +214,7 @@ export default function LandView({ landId, story, mastery, onOpenWorld, onGo, on
           <div ref={hostRef} data-testid="land-host" className="relative z-20 flex shrink-0 items-center gap-2 self-center">
             <HostFace name={place.host.name} sprite={place.host.sprite} size={wide ? 34 : 44} calm={calmMode} reducedMotion={reducedMotion} /> {/* the land's host; smaller held sideways, where height is short */}
             <p className="jg-speech relative m-0 rounded-2xl border-[3px] border-jg-ink bg-white px-3 py-1 text-sm font-bold leading-snug text-jg-ink min-[420px]:text-base short:text-sm">
-              {line} {/* e.g. "Newton is still painting this land!" */}
+              {line} {/* e.g. "This land is still being painted!" */}
             </p>
           </div>
           {/* The land's areas: on its painting when it has one and is held sideways, otherwise as cards, paged so they always fit. */}

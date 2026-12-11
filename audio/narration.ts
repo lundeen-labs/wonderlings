@@ -111,7 +111,7 @@ export function getActivityPromptText(activity: Activity): string {
       return `What is ${a} ${opWord} ${b}?`;
     }
     case "balance_equation":
-      return `Make both sides of the scale equal.`;
+      return activity.missing === "neither" ? "Do both sides of the scale weigh the same?" : `Make both sides of the scale equal.`;
     default:
       return "";
   }

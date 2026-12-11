@@ -25,18 +25,26 @@ static func p_known(mastery: Dictionary, skill: String) -> float:
 	return float(mastery.get(skill, P_INIT))
 
 
-static func update(p: float, correct: bool) -> float:
+static func update(p: float, correct: bool, guess := P_GUESS) -> float:
 	var num: float
 	var den: float
 	if correct:
 		num = p * (1.0 - P_SLIP)
-		den = p * (1.0 - P_SLIP) + (1.0 - p) * P_GUESS
+		den = p * (1.0 - P_SLIP) + (1.0 - p) * guess
 	else:
 		num = p * P_SLIP
-		den = p * P_SLIP + (1.0 - p) * (1.0 - P_GUESS)
+		den = p * P_SLIP + (1.0 - p) * (1.0 - guess)
 	var posterior := p if den == 0.0 else num / den
 	var learn := P_TRANSIT if correct else 0.0
 	return clampf(posterior + (1.0 - posterior) * learn, 0.0, 1.0)
+
+
+## The chance of a lucky right answer: a true-or-false seesaw has two buttons, a coin flip
+## (web shell/session.ts bktParamsFor).
+static func guess_for(activity: Dictionary) -> float:
+	if activity.get("type", "") == "balance_equation" and activity.get("missing", "") == "neither":
+		return 0.5
+	return P_GUESS
 
 
 static func predict(p: float) -> float:
@@ -49,7 +57,7 @@ static func record(mastery: Dictionary, activity: Dictionary, first_try_correct:
 	var newly_mastered := []
 	for s in activity.skills:
 		var before := p_known(mastery, s)
-		var after := update(before, first_try_correct)
+		var after := update(before, first_try_correct, guess_for(activity))
 		mastery[s] = after
 		if before < Skills.MASTERY_THRESHOLD and after >= Skills.MASTERY_THRESHOLD:
 			newly_mastered.append(s)

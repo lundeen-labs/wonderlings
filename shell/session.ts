@@ -1,6 +1,6 @@
 import type { IDBPDatabase } from "idb";
 import type { Activity, SkillId } from "../core/types";
-import { CONTENT } from "../content/index";
+import { CONTENT, WAITING_CONTENT } from "../content/index";
 import { BKT_DEFAULTS } from "../core/constants";
 import { type BktParams, initBkt, isMastered, updateBkt } from "../mastery/bkt";
 import { gatedPKnown, rangeShown, recordSolved, rungCost, skillLadders, solvedFromAttempts } from "../mastery/evidence";
@@ -32,11 +32,13 @@ const REVIEW_CADENCE = 4;
 const RECENT_WINDOW = 3;
 
 /**
- * BKT's guess rate per kind of item: a three-way compare is a 1-in-3 guess, while a number pad or
- * a board the child builds has a large answer space, so a lucky right answer is rare.
+ * BKT's guess rate per item: a true-or-false seesaw (two buttons) is a coin flip and a three-way
+ * compare a 1-in-3 guess, while a number pad or a board the child builds has a large answer space, so
+ * a lucky right answer is rare.
  */
-export function bktParamsFor(type: Activity["type"]): BktParams {
-  if (type === "compare_quantity") return { ...BKT_DEFAULTS, pGuess: 1 / 3 };
+export function bktParamsFor(item: Activity): BktParams {
+  if (item.type === "balance_equation" && item.missing === "neither") return { ...BKT_DEFAULTS, pGuess: 0.5 };
+  if (item.type === "compare_quantity") return { ...BKT_DEFAULTS, pGuess: 1 / 3 };
   return { ...BKT_DEFAULTS, pGuess: 0.1 };
 }
 
@@ -95,8 +97,12 @@ export async function createSession(
   // on each submit so selection uses observed item difficulty within a session.
   const attempts = await getAllAttempts(database);
   let elo: EloModel = fromAttempts(attempts);
-  // Which items of each skill were answered right on the first try (the range behind mastery).
-  const solved = solvedFromAttempts(attempts);
+  // Which items of each skill were answered right on the first try (the range behind mastery). Each
+  // attempt counts under its item's skills as they are now, not as logged: an old save's subtraction
+  // facts were logged under fluency.add_within_20 and must not count toward it. An item that is gone
+  // keeps its logged skills, and `rangeShown`/`rungCost` then ignore it (it is on no current ladder).
+  const skillsNow = new Map([...CONTENT, ...WAITING_CONTENT].map((c) => [c.id, c.skills]));
+  const solved = solvedFromAttempts(attempts.map((a) => ({ ...a, skills: skillsNow.get(a.activityId) ?? a.skills })));
 
   const collectionRows = await database.getAll("collection");
   const owned = new Set<string>(collectionRows.map((c) => c.id));
@@ -119,7 +125,7 @@ export async function createSession(
   /** BKT's update for one skill, held under the threshold until its range is shown. */
   function nextState(skill: SkillId, item: Activity, correct: boolean, solvedNow: typeof solved) {
     const before = mastery[skill] ?? initBkt();
-    const after = updateBkt(before, correct, bktParamsFor(item.type));
+    const after = updateBkt(before, correct, bktParamsFor(item));
     return { pKnown: gatedPKnown(before.pKnown, after.pKnown, rangeShown(skill, solvedNow, ladders)) };
   }
 

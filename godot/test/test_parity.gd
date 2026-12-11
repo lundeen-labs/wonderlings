@@ -67,6 +67,8 @@ static func to_godot(record: Dictionary) -> Dictionary:
 			item["left"] = _expr(p.left)
 			item["right"] = _expr(p.right)
 			item["missing"] = str(p.missing)
+			if p.has("unknown"):
+				item["unknown"] = str(p.unknown)
 		"compare_quantity":
 			item["a"] = _int(p.a)
 			item["b"] = _int(p.b)

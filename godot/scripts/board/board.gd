@@ -152,7 +152,7 @@ func _constrain_slide(_p: Piece) -> void:
 	pass
 
 
-## Keyboard step for sliding pieces (the frog). Override.
+## Keyboard step for sliding pieces (the number-line marker). Override.
 func step(_p: Piece, _dir: int) -> void:
 	pass
 

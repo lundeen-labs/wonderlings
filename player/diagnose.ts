@@ -1,15 +1,6 @@
-import type { Activity, Expr } from "../core/types";
+import type { Activity } from "../core/types";
+import { balanceHolds, balanceKey, exprValue, givenOnPan, isJudgeItem, shownSide } from "../core/balance";
 import type { Answer } from "./kernel";
-
-/**
- * Inline Expr evaluator — kept local so `diagnose` stays pure and free of a
- * runtime dependency on `kernel`/`content` (they each carry their own copy of
- * this two-line helper for the same reason). An `Expr` is either a literal or a
- * single binary op.
- */
-function evalExpr(e: Expr): number {
-  return typeof e === "number" ? e : e.op === "+" ? e.left + e.right : e.left - e.right;
-}
 
 /**
  * Infer a misconception id from a WRONG answer by comparing the answer's shape
@@ -104,17 +95,26 @@ export function diagnose(activity: Activity, answer: Answer): string | undefined
     }
 
     case "balance_equation": {
+      if (isJudgeItem(activity)) {
+        if (answer.kind !== "truth") return undefined;
+        // Calling a true equation false ("7 = 8 − 1", "6 = 6"): the equals sign read as "the answer
+        // comes next", so a sentence not shaped "a + b = c" looks wrong.
+        if (balanceHolds(activity) && answer.value === false) return "equality.operator-on-equals";
+        // Calling a false equation true: the two sides were not each worked out and compared.
+        if (!balanceHolds(activity) && answer.value === true) return "equality.missed-unequal";
+        return undefined;
+      }
       if (answer.kind !== "count") return undefined;
       const { value } = answer;
-      const correct = evalExpr(activity[activity.missing]);
-      // The "full visible side" is whichever side is an Expr (the operator
-      // expression). Computing its arithmetic sum instead of supplying the
-      // relational term is the "= means the answer goes here" misconception.
-      const exprSide: Expr =
-        typeof activity.left === "number" ? activity.right : activity.left;
-      const fullSide = evalExpr(exprSide);
-      if (value === fullSide) return "equality.operator-on-equals";
-      if (Math.abs(value - correct) === 1) return "equality.off-by-one";
+      const key = balanceKey(activity);
+      const shown = exprValue(activity[shownSide(activity)]);
+      const given = givenOnPan(activity);
+      // Putting the other side's total in the box ("3 + 5 = ? + 6" answered 8) is the "= means the
+      // answer goes here" misconception; adding every number ("? + 3 = 5" answered 8, "3 + 5 = ? + 6"
+      // answered 14) is its companion.
+      if (value === shown && shown !== key) return "equality.operator-on-equals";
+      if (given > 0 && value === shown + given) return "equality.added-all";
+      if (Math.abs(value - key) === 1) return "equality.off-by-one";
       return undefined;
     }
 
@@ -158,5 +158,10 @@ export const PRODUCIBLE_TAGS: Record<Activity["type"], string[]> = {
     "fact.added-not-subtracted",
     "fact.off-by-one",
   ],
-  balance_equation: ["equality.operator-on-equals", "equality.off-by-one"],
+  balance_equation: [
+    "equality.operator-on-equals",
+    "equality.added-all",
+    "equality.off-by-one",
+    "equality.missed-unequal",
+  ],
 };

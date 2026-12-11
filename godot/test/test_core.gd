@@ -47,6 +47,16 @@ func test_content_is_complete_and_unique() -> void:
 	assert_eq(Content.ten_frame_items().size(), 20)
 	assert_eq(Content.make_ten_items().size(), 9)
 	assert_eq(Content.base_ten_items().size(), 89)
+	for it in items:
+		if it.type == "fact_recall":
+			assert_eq(it.op, "+", "Lily Pond serves addition facts only (%s)" % it.id)
+		if it.type == "number_line_jump" and it.start != 0:
+			assert_eq(absi(it.target - it.start), 1, "Banana Grove hops from 0 or by one (%s)" % it.id)
+		if it.type == "balance_equation" and it.missing == "right" and not it.has("unknown"):
+			assert_true(false, "Seesaw River serves no plain a + b = ? (%s)" % it.id)
+	for it in Content.waiting_items():
+		for s in it.skills:
+			assert_false(Skills.DAG.has(s), "%s waits for a land that is not open" % it.id)
 
 
 func test_selector_starts_in_the_meadow_and_never_repeats_recent() -> void:
@@ -85,6 +95,13 @@ func test_grading() -> void:
 	assert_eq(Story.balance_shown_label(bal), "2 + 3")
 	var bal_l := {"type": "balance_equation", "left": {"a": 2, "op": "+", "b": 3}, "right": 5, "missing": "left"}
 	assert_eq(Story.balance_shown_label(bal_l), "5")
+	var box := {"type": "balance_equation", "left": {"a": 2, "op": "+", "b": 3}, "right": 5, "missing": "left", "unknown": "left"}
+	assert_eq(Story.balance_given(box), 3, "the 3 already rests on the child's pan")
+	assert_true(Story.grade(box, 2), "the child adds the box: 2")
+	assert_eq(Story.balance_missing_label(box), "? + 3")
+	var tf := {"type": "balance_equation", "left": 7, "right": {"a": 8, "op": "-", "b": 1}, "missing": "neither"}
+	assert_true(Story.grade(tf, true), "7 = 8 - 1 is true")
+	assert_false(Story.grade(tf, false))
 	assert_true(Story.grade({"type": "compare_quantity", "a": 3, "b": 5}, "b"))
 	assert_true(Story.grade({"type": "compare_quantity", "a": 4, "b": 4}, "same"))
 

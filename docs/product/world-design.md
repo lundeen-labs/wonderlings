@@ -13,18 +13,18 @@ The jungle becomes **one land in a world of 14 lands**. Here is how it fits toge
 
 - **Land.** A land is a biome, such as a reef, a desert, a waterfall canyon or a town. Each land is home to one subject and one part of it. For example, Word Waterfall is *Reading: the sounds you hear*.
 - **Host.** Each land has one **host** animal, who stands at its signposts.
-- **Areas.** Each land holds between 1 and 7 **areas**. An area is one skill cluster with its own guide.
+- **Areas.** Each land holds between 1 and 9 **areas**. An area is one skill cluster with its own guide.
 - **World map.** The **World map** shows every land, its subject, and how many areas it has. It also shows how far the child has got in each land.
 - **Signpost arrows.** At the edges of each land, **signpost arrows** lead to the lands next door.
 
 | | Lands | Areas | Areas in the K-2 release (v1) | Areas waiting for Grade 3 |
 |---|---|---|---|---|
-| **Math** | 8 | 35 | 24 (6 lands) | 11 (Savanna 3, Polar Ice 4, Starlit Space 4) |
+| **Math** | 8 | 37 | 26 (6 lands) | 11 (Savanna 3, Polar Ice 4, Starlit Space 4) |
 | **Reading** | 3 | 16 | 16 | 0 |
-| **Science** | 3 | 13 | 13 | 0 |
-| **World** | **14** | **64** | **53 in 12 lands (83% of areas)** | **11** |
+| **Science** | 3 | 14 | 14 | 0 |
+| **World** | **14** | **67** | **56 in 12 lands (84% of areas)** | **11** |
 
-Split of the 53 K-2 areas by subject: math 45%, reading 30%, science 25%.
+Split of the 56 K-2 areas by subject: math 46%, reading 29%, science 25%. (Clean-Up Creek, Rainy Wetlands' fifth area, Butterfly Meadow, the Jungle's eighth, and Parrot Perch, the Jungle's ninth, were added on 2026-12-10.)
 
 **Words.** The code keeps its names, so saved progress and the Godot build still work.
 
@@ -39,7 +39,7 @@ Split of the 53 K-2 areas by subject: math 45%, reading 30%, science 25%.
 
 ## 2. Geography
 
-The world is one painted continent. **Math** fills the west and north, **Reading** the east and **Science** the south. The Mathlings Jungle sits in the middle, and it is still where Newton and the child start. Starlit Space floats above the map; the child reaches it by rocket from Sky Isles.
+The world is one painted continent. **Math** fills the west and north, **Reading** the east and **Science** the south. The Mathlings Jungle sits in the middle, and it is still where the child starts. Starlit Space floats above the map; the child reaches it by rocket from Sky Isles.
 
 ```
                                         ( Starlit Space )            <- up from Sky Isles
@@ -100,21 +100,23 @@ Every path works both ways. A path shows as an arrow at **both** ends, so the 19
 
 Each area shows a topic card over its guide's head, such as "MATH · Counting". The Wave 0 tasks move the subject and topic into `Place`.
 
-### Math (8 lands, 35 areas)
+### Math (8 lands, 37 areas)
 
-**1. Mathlings Jungle.** Host: **Newton the Elephant**. Math: numbers to 20, adding and taking away, patterns. Trip: on foot. 7 areas.
+**1. Mathlings Jungle.** Host: **Beaker the Monkey**. Math: numbers to 20, adding and taking away, patterns. Trip: on foot. 9 areas.
 
 | Area | Guide | Topic card | Skills | Wave |
 |---|---|---|---|---|
 | Banana Grove (`number_meadow`) | Beaker the Monkey | MATH · Counting | count, cardinality, compare, count_sequence, numerals_20, one_more_less, compare_numerals | live |
 | Lily Pond (`fact_forest`) | Rhythm the Frog | MATH · Adding to 20 | make_ten, add_within_20, count_on, doubles_near, within_10 | live |
 | Tower Cliffs (`place_valley`) | Atlas the Gorilla | MATH · Tens & Ones | teen, two_digit, compare_two_digit | live |
-| Seesaw River (`balance_bay`) | Pixel the Chameleon | MATH · Equal Sides | equality.relation, unknown_position, measurement.attributes | live |
+| Seesaw River (`balance_bay`) | Pixel the Chameleon | MATH · Equal Sides | equality.relation, unknown_position | live |
 | Jaguar Rocks | Sage the Jaguar | MATH · Quick Looks | number_sense.subitize | 1 |
 | Toucan Treetops | Palette the Toucan | MATH · Patterns & Sorting | match, patterns.repeat, extend_create, growing, data.sort_classify | 1 |
 | Hammock Hollow | Zen the Sloth | MATH · Adding & Taking Away | join_separate_10, story_problems_10, number_bonds_10, within_5 | 1b |
+| Butterfly Meadow (`butterfly_meadow`, 2026-12-10) | Journey the Butterfly | MATH · Heavier & Lighter | measurement.compare_weight (K.MD.A.1-2, weight) | charted |
+| Parrot Perch (`parrot_perch`, 2026-12-10) | Echo the Parrot | MATH · Above & Below | geometry.position (K.G.A.1; ELOF P-MATH 10) | charted |
 
-**2. Coral Reef.** Host: **Shelly the Hermit Crab**. Math: taking away, story problems, counting to 120. Trip: Newton's bubble boat. 4 areas.
+**2. Coral Reef.** Host: **Shelly the Hermit Crab**. Math: taking away, story problems, counting to 120. Trip: a little bubble boat. 4 areas.
 
 | Area | Guide | Topic card |
 |---|---|---|
@@ -198,7 +200,7 @@ The reading lands follow the order of the Common Core Foundational Skills. *Soun
 | Act-It-Out Stage | Ollie the Opossum | READING · Sentences | reading.text.sentences (new) | R15 act_it_out | RF.K.4, RF.1.4.a | D1 |
 | Echo Library | Mimi the Mockingbird | READING · Read It Again | reading.text.fluency (new) | R16 echo_read | RF.1.4.b-c, RF.2.4.b | D1 |
 
-### Science (3 lands, 13 areas)
+### Science (3 lands, 14 areas)
 
 **12. Discovery Grove.** Host: **Dottie the Ladybug**. A flowering grove. Science: living things. Trip: a dandelion glider. 4 areas.
 
@@ -219,7 +221,7 @@ The reading lands follow the order of the Common Core Foundational Skills. *Soun
 | Drum Hollow | Tucker the Woodpecker | SCIENCE · Sound & Signals | S4 sound_vibration, S7 signal_pattern | 1-PS4-1, 1-PS4-4 | D2 |
 | Materials Market | Patch the Pack Rat | SCIENCE · Materials | S8 material_sort, S9 material_test_pick, S10 rebuild_pieces | 2-PS1-1, 2-PS1-2, 2-PS1-3 | C / D2 |
 
-**14. Rainy Wetlands.** Host: **Hattie the Heron**. Reed beds, ponds and big skies. Science: weather, the sky, land and water. Trip: a lily-pad canoe. 4 areas.
+**14. Rainy Wetlands.** Host: **Hattie the Heron**. Reed beds, ponds and big skies. Science: weather, the sky, land and water, and taking care of the earth. Trip: a lily-pad canoe. 5 areas.
 
 | Area | Guide | Topic card | Kinds | Standards | Wave |
 |---|---|---|---|---|---|
@@ -227,8 +229,9 @@ The reading lands follow the order of the Common Core Foundational Skills. *Soun
 | Sun & Moon Hill | Moss the Turtle | SCIENCE · Sun, Moon & Seasons | S18 sky_cycle | 1-ESS1-1, 1-ESS1-2 | D2 |
 | Water Map Bay | Zip the Dragonfly | SCIENCE · Land & Water | S19 land_water_map | 2-ESS2-2, 2-ESS2-3 | D2 |
 | Washaway Banks | Benny the Beaver | SCIENCE · Wind & Water Change Land | S20 erosion_defense | 2-ESS2-1, 2-ESS1-1, K-ESS2-2 | D2 |
+| Clean-Up Creek (`cleanup_creek`) | Newton the Elephant | SCIENCE · Taking Care of the Earth | (new kind, e.g. litter sort / reuse-recycle, turn off the dripping tap) | K-ESS3-3 | D2 |
 
-Proposed science skill ids, one or more per area: `science.life.needs`, `.habitats`, `.diversity`, `.plant_growth`, `.seeds_pollen`, `.parents_young`; `science.phys.push_pull`, `.ramps`, `.sun_warmth`, `.light`, `.light_materials`, `.sound`, `.signals`; `science.matter.properties`, `.choose`, `.rebuild`, `.heat_change`; `science.earth.weather`, `.water_maps`, `.erosion`; `science.space.sky_patterns`. That is 21 ids, replacing the earlier "about 8".
+Proposed science skill ids, one or more per area: `science.life.needs`, `.habitats`, `.diversity`, `.plant_growth`, `.seeds_pollen`, `.parents_young`; `science.phys.push_pull`, `.ramps`, `.sun_warmth`, `.light`, `.light_materials`, `.sound`, `.signals`; `science.matter.properties`, `.choose`, `.rebuild`, `.heat_change`; `science.earth.weather`, `.water_maps`, `.erosion`, `.care`; `science.space.sky_patterns`. That is 22 ids, replacing the earlier "about 8".
 
 ---
 
@@ -246,9 +249,9 @@ The World map is the top screen, one tap from anywhere.
   - star: every skill in the area mastered
 - **Spoken counts.** The screen reader speaks the counts in words, for example "Coral Reef. Math. Four places, one helped. Host: Shelly the Hermit Crab."
 - **Living scenery.** As areas are helped, a land's painting blooms on the World map, so progress shows at world scale too.
-- **You are here.** The land the child is in wears a thick orange ring. Newton is not a marker that moves with the child: he lives in his own land, the Jungle, whose tile shows his face like every other host's (2026-11-03).
-- **Newton's pick.** The land holding Newton's suggested area has a soft glow. With reduced motion it is a still ring. Newton says "Let's visit Word Waterfall!"
-- **World key (for grown-ups).** A button behind the parental gate opens a table with the numbers: 3 subjects, 14 lands, 64 areas, and how many are open now. It shows each subject and each land with the share of skills mastered as a percentage. This is where "how many areas there are" appears as a number.
+- **You are here.** The land the child is in wears a thick orange ring. No animal moves with the child (2026-12-10).
+- **Suggested next.** The land holding the suggested area has a soft glow. With reduced motion it is a still ring. The narrator says "Let's visit Word Waterfall!"
+- **World key (for grown-ups).** A button behind the parental gate opens a table with the numbers: 3 subjects, 14 lands, 67 areas, and how many are open now. It shows each subject and each land with the share of skills mastered as a percentage. This is where "how many areas there are" appears as a number.
 - **Starlit Space** is the starry band above the map. The Star Rocket flies there from Sky Isles. Souvenirs from the lands decorate the rocket, but they never gate the trip, because the world stays open.
 
 ### A land's own map
@@ -262,19 +265,18 @@ A land's map works like today's jungle map. It has a painted scene, the trail, a
 (`docs/product/land-art-pipeline.md`), with every area's stage measured on it (`world/land-maps.json`). Held sideways,
 the land's page is that painting, moving like the Jungle's (water ripples, leaves sway, sun rays drift), with each
 area's guide on its stage and the topic card over its head; the whole place is the button. Held upright, the painting
-is the page's backdrop behind the area cards. The path between places is painted, not walked: the Jungle's walking
-Newton stays a Jungle feature.
+is the page's backdrop behind the area cards. The path between places is painted, not walked.
 
 ### How the child moves
 
-1. **Tap a land on the World map.** Newton rides that land's vehicle there. The trip lasts under 2 seconds and a tap skips it. With reduced motion or calm mode, it is a 300 ms crossfade. The child arrives on that land's map.
-2. **Tap an area.** The area's activities begin. (Newton walking the trail to the guide was removed on 2026-11-03, and he is no longer drawn on the Jungle map: he is its host, his face beside the title.)
-3. **Tap a signpost arrow.** The host names the neighbour and its subject ("This way to Word Waterfall, for reading!"). Then the trip plays, and the child arrives at the **opposite edge** of the neighbour, with Newton walking in from that side. Leaving the Jungle east means arriving at Word Waterfall's west edge.
+1. **Tap a land on the World map.** That land's vehicle carries the child there. The trip lasts under 2 seconds and a tap skips it. With reduced motion or calm mode, it is a 300 ms crossfade. The child arrives on that land's map.
+2. **Tap an area.** The area's activities begin. (No animal walks the trail; the Jungle's host is Beaker, whose face sits beside the title, and Newton lives at Clean-Up Creek in Rainy Wetlands.)
+3. **Tap a signpost arrow.** The host names the neighbour and its subject ("This way to Word Waterfall, for reading!"). Then the trip plays, and the child arrives at the **opposite edge** of the neighbour. Leaving the Jungle east means arriving at Word Waterfall's west edge.
 4. **Tap the globe.** The World map opens.
 
 From anywhere, any area is at most three taps away: the globe, then the land, then the area.
 
-**Newton's footprints.** When Newton's pick is in another land, the signpost that leads toward it shows Newton's footprints. The way to it is visible, but never forced.
+**Footprints.** When the suggested area is in another land, the signpost that leads toward it shows footprints. The way to it is visible, but never forced.
 
 **Hidden until shipped (the Wave 0 rule).**
 - A land appears only on the day its first area ships, and an area appears only when it ships.
@@ -290,11 +292,11 @@ From anywhere, any area is at most three taps away: the globe, then the land, th
 
 ## 5. Hosts and characters
 
-**The rule (Tyler, 2026-11-02).** *"Each environment should have its own animals that are for that environment. Every individual animal will also have its own voice and tone."* The 10 spec animals live in the Jungle. Every other land is guided only by animals that live there: 57 natives, four to six per land, each guiding one area (`NATIVES` in `game/characters/roster.ts`, cast ids in `game/characters/types.ts`). A land's host is the guide of its first area. Newton is still the world guide: he hosts the Jungle, gives hints everywhere and leads every trip.
+**The rule (Tyler, 2026-11-02).** *"Each environment should have its own animals that are for that environment. Every individual animal will also have its own voice and tone."* The spec animals live in the Jungle, except Newton the Elephant, who has guided Clean-Up Creek in Rainy Wetlands since 2026-12-10. Every other land is guided only by animals that live there: 57 natives, four to six per land, each guiding one area (`NATIVES` in `game/characters/roster.ts`, cast ids in `game/characters/types.ts`). A land's host is the guide of its first area. There is no world guide (2026-12-10): the narrator speaks the World-map and story lines, and each place's own animal gives that place's hints. Newton the Elephant guides one place, Clean-Up Creek in Rainy Wetlands. Zen and Journey have one place each too (2026-12-10): Zen guides Hammock Hollow, Journey guides Butterfly Meadow and Echo guides Parrot Perch (position words); none of them calms or celebrates in other places (the animal of the place being played does).
 
 | Land | Host | Its animals |
 |---|---|---|
-| Mathlings Jungle | **Newton the Elephant** | The 10 spec animals |
+| Mathlings Jungle | **Beaker the Monkey** | The 9 jungle spec animals, one place each (Newton now lives in Rainy Wetlands) |
 | Coral Reef | **Shelly the Hermit Crab** | Shelly the Hermit Crab, Otto the Sea Otter, Clementine the Clownfish, Inky the Octopus |
 | Sky Isles | **Bluebell the Bluebird** | Bluebell the Bluebird, Albert the Albatross, Hummy the Hummingbird, Gus the Goose |
 | Sunny Desert | **Cammie the Camel** | Cammie the Camel, Rosie the Roadrunner, Finn the Fennec Fox, Tilly the Tortoise |
@@ -307,7 +309,7 @@ From anywhere, any area is at most three taps away: the globe, then the land, th
 | Storybook Town | **Penny the Pigeon** | Penny the Pigeon, Roxie the Raccoon, Millie the Dormouse, Ollie the Opossum, Mimi the Mockingbird |
 | Discovery Grove | **Dottie the Ladybug** | Dottie the Ladybug, Clover the Rabbit, Chip the Chipmunk, Rory the Robin |
 | Tinker Canyon | **Bruno the Bighorn** | Bruno the Bighorn, Sunny the Lizard, Ringo the Ringtail, Tucker the Woodpecker, Patch the Pack Rat |
-| Rainy Wetlands | **Hattie the Heron** | Hattie the Heron, Moss the Turtle, Zip the Dragonfly, Benny the Beaver |
+| Rainy Wetlands | **Hattie the Heron** | Hattie the Heron, Moss the Turtle, Zip the Dragonfly, Benny the Beaver, Newton the Elephant |
 
 **Voices.** Every animal is cloned from its own LibriTTS-R reader (no two share one), nearest its target pitch, with its own energy and pace (`scripts/narration/voices.json`, `pick_voices.py`). Every guide says a hello on its land page (`guideHello` in `world/state.ts`), and every host speaks its land's lines.
 
@@ -325,7 +327,7 @@ From anywhere, any area is at most three taps away: the globe, then the land, th
 | `balance_bay` | Seesaw River | Pixel | Mathlings Jungle, area 4 (MATH · Equal Sides) |
 
 - **The ids do not change**, so saved progress, `attempts` and the Godot build all still match.
-- The Jungle grows from 4 areas to 7: Jaguar Rocks, Toucan Treetops and Hammock Hollow join, each needing a stage and a trail stop on the jungle painting.
+- The Jungle grows from 4 areas to 9: Jaguar Rocks, Toucan Treetops, Hammock Hollow, Butterfly Meadow and Parrot Perch (both 2026-12-10) join, each needing a stage and a trail stop on the jungle painting.
 - `REGIONS` becomes a view derived from `story/lands.ts`.
 - `JUNGLE_REGIONS`, `regionOf` and `guideFor` in `game/guides.ts` change in the same way. They will look up the area for any skill in any land, not only the four Jungle ids.
 - `STATION_LOOK` moves into `Place`, as Wave 0 plans.
@@ -357,7 +359,7 @@ From anywhere, any area is at most three taps away: the globe, then the land, th
 |---|---|---|---|
 | W1: world shell (graph, World map, arrows, trips, World key) | Wave B (the first land after the Jungle) | Jungle, Word Waterfall, Alphabet Orchard | 7 + 4 + 2 |
 | W2: science lands | Wave C | + Discovery Grove, Tinker Canyon | + 2 + 4 |
-| W3: the rest of reading and science | Waves D1 and D2 | + Storybook Town, Rainy Wetlands | fills to 16 reading and 13 science |
+| W3: the rest of reading and science | Waves D1 and D2 | + Storybook Town, Rainy Wetlands | fills to 16 reading and 14 science |
 | W4: math lands | Math waves 2 to 4 | + Coral Reef, Sky Isles, Snowy Mountains, Sunny Desert, Sunny Savanna | 24 math |
 | W5: Grade 3 | after v1 | + Polar Ice, Starlit Space | + 11 |
 

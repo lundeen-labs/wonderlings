@@ -2,7 +2,7 @@
  * Silent placement — the first-launch warm-up's pure logic (no React, one tiny
  * IndexedDB write). A brand-new learner starts every skill at the BKT prior, so a
  * child who can already count and add would otherwise grind through items they
- * know. Before the world map, Newton runs a short warm-up probing the DAG's gateway
+ * know. Before the world map, a short warm-up runs, probing the DAG's gateway
  * checkpoints in order; the first gate the child misses on a first try ends it.
  *
  * "Silent" is the point: the warm-up never says right or wrong, never shows a
@@ -50,7 +50,7 @@ const GATE_ITEMS: Record<SkillId, string[]> = {
   "number_sense.count": ["ten_frame_build:3", "number_line_jump:0-4", "ten_frame_build:5"],
   "fluency.add_within_20": ["fact:5+3"],
   "place_value.two_digit": ["base_ten:23"],
-  "equality.relation": ["balance:3+4:r"],
+  "equality.relation": ["balance:tf:8=5+3"],
 };
 
 export interface PlacementGate {

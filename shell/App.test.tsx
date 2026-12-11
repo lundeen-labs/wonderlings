@@ -85,7 +85,7 @@ async function passTwoGatesThenMiss(user: User) {
  * free play), the first-launch warm-up, and the parental-gate-guarded grown-up area.
  */
 describe("App shell", () => {
-  it("first launch asks a grown-up for the child's name, then opens Newton's warm-up before the world map", async () => {
+  it("first launch asks a grown-up for the child's name, then opens the warm-up before the world map", async () => {
     const user = userEvent.setup();
     render(<App />);
     expect(await screen.findByTestId("name-view")).toBeInTheDocument(); // the name comes first
@@ -245,7 +245,7 @@ describe("App shell", () => {
 
     await user.click(screen.getByTestId("open-collection"));
     expect(await screen.findByTestId("collection")).toBeInTheDocument();
-    expect(screen.getByTestId("collection-count").textContent).toMatch(/0 of 10 friends met/);
+    expect(screen.getByTestId("collection-count").textContent).toMatch(/0 of 9 friends met/);
 
     await user.click(screen.getByTestId("collection-back"));
     expect(await screen.findByTestId("world-map")).toBeInTheDocument();
@@ -258,7 +258,7 @@ describe("App shell", () => {
 
     await user.click(screen.getByRole("button", { name: "World map" })); // the globe on the Jungle map
     expect(await screen.findByTestId("world-view")).toBeInTheDocument(); // the World map
-    expect(screen.getByTestId("land-jungle")).toHaveAttribute("data-here", "true"); // Newton is in the Jungle
+    expect(screen.getByTestId("land-jungle")).toHaveAttribute("data-here", "true"); // the child is in the Jungle
 
     await user.click(screen.getByTestId("land-reef")); // Coral Reef
     expect(await screen.findByTestId("land-view")).toHaveAttribute("data-land", "reef"); // the Reef's page
@@ -269,7 +269,7 @@ describe("App shell", () => {
 
     await user.click(screen.getByRole("button", { name: "World map" })); // the globe again
     expect(await screen.findByTestId("world-view")).toBeInTheDocument(); // the World map
-    expect(screen.getByTestId("land-jungle")).toHaveAttribute("data-here", "true"); // Newton came home with the child
+    expect(screen.getByTestId("land-jungle")).toHaveAttribute("data-here", "true"); // the child is home again
   });
 
   it("guards the grown-up area behind the parental gate; cancel returns home", async () => {
@@ -301,6 +301,8 @@ describe("App shell", () => {
 
     expect(await screen.findByTestId("parent-hub")).toBeInTheDocument();
     expect(screen.getByRole("region", { name: "Play together" })).toBeInTheDocument();
+    expect(screen.getByTestId("parent-host")).not.toHaveAttribute("data-animal"); // a gear, no Sage: the hub is no animal's place
+    expect(screen.getByTestId("parent-host")).not.toHaveTextContent(/Sage/);
 
     await user.click(screen.getByTestId("parent-open-settings"));
     expect(await screen.findByTestId("settings")).toBeInTheDocument();

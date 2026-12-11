@@ -105,12 +105,22 @@ describe("generators", () => {
     assertAllValid(items);
     assertUniqueIds(items);
     assertMisconceptionTags(items);
-    expect(items.length).toBe(50); // 25 addition combinations * 2 (left/right missing)
+    // 31 true/false (equality.relation); 25 "? + b = c" + 25 "c = a + ?" + 16 with a box on both sides (unknown_position).
+    expect(items.length).toBe(97);
+    const relation = items.filter((i) => i.skills.includes("equality.relation"));
+    const unknown = items.filter((i) => i.skills.includes("equality.unknown_position"));
+    expect(relation).toHaveLength(31);
+    expect(unknown).toHaveLength(66);
+    for (const item of items) {
+      if (item.type !== "balance_equation") continue;
+      // No plain sum "a + b = ?": every item is a true/false sentence or has its box inside a side.
+      expect(item.missing === "neither" || item.unknown !== undefined, item.id).toBe(true);
+    }
   });
 
   it("numberLineJumpItems covers targets 1..10 with various start points", () => {
     const items = numberLineJumpItems();
-    expect(items).toHaveLength(59);
+    expect(items).toHaveLength(67);
     assertAllValid(items);
     assertUniqueIds(items);
     assertMisconceptionTags(items);
@@ -119,9 +129,21 @@ describe("generators", () => {
         expect(item.start).toBeGreaterThanOrEqual(0);
         expect(item.target).toBeGreaterThanOrEqual(0);
         expect(item.target).toBeLessThanOrEqual(10);
-        expect(item.skills).toContain("number_sense.count");
+        // Counting from 0 and hops of one stay at Banana Grove; bigger hops are Hammock Hollow's adding and taking.
+        const hop = Math.abs(item.target - item.start);
+        const want =
+          item.start === 0 ? "number_sense.count" : hop === 1 ? "number_sense.one_more_less" : "operations.join_separate_10";
+        expect(item.skills, item.id).toEqual([want]);
       }
     }
+    const bySkill = (id: string) => items.filter((i) => i.skills.includes(id)).length;
+    expect([bySkill("number_sense.count"), bySkill("number_sense.one_more_less"), bySkill("operations.join_separate_10")]).toEqual([10, 19, 38]);
+    // One more from every start 1-9 and one less from every start 10-1: the whole of 0-10 both ways.
+    const ones = items.filter((i) => i.type === "number_line_jump" && i.skills.includes("number_sense.one_more_less"));
+    const more = ones.filter((i) => i.type === "number_line_jump" && i.target > i.start).map((i) => (i.type === "number_line_jump" ? i.start : -1));
+    const less = ones.filter((i) => i.type === "number_line_jump" && i.target < i.start).map((i) => (i.type === "number_line_jump" ? i.start : -1));
+    expect(more).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    expect(less).toEqual([10, 9, 8, 7, 6, 5, 4, 3, 2, 1]);
   });
 
   it("compareQuantityItems cover more/less/equal pairs within 0..10", () => {

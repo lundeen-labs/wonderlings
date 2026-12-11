@@ -22,19 +22,19 @@ afterEach(() => { vi.useRealTimers(); }); // put the real clock back
 
 describe("speakTextWithName", () => {
   it("says the words before the name, then the name, and skips a lone '!'", async () => {
-    const done = speakTextWithName(WELCOME_BACK.template, "Mia", undefined, "newton"); // start the line
+    const done = speakTextWithName(WELCOME_BACK.template, "Mia", undefined, WELCOME_BACK.speaker); // start the line
     await vi.runAllTimersAsync(); // let the clip's length pass
     await done; // the whole line is over
     expect(calls).toEqual(["line:Welcome back,", "name:Mia"]); // "!" has no words, so it is not spoken
   });
 
   it("says the clean line, one clip, when there is no name", async () => {
-    await speakTextWithName(WELCOME_BACK.template, null, undefined, "newton"); // no name
+    await speakTextWithName(WELCOME_BACK.template, null, undefined, WELCOME_BACK.speaker); // no name
     expect(calls).toEqual(["line:Welcome back!"]); // the slot and its comma are gone
   });
 
   it("gives way when other speech starts before the name", async () => {
-    const done = speakTextWithName(WELCOME_BACK.template, "Mia", undefined, "newton"); // start the line
+    const done = speakTextWithName(WELCOME_BACK.template, "Mia", undefined, WELCOME_BACK.speaker); // start the line
     await Promise.resolve(); // the first words have started
     generation += 1; // something else starts speaking (a tap on a station)
     await vi.runAllTimersAsync(); // the wait ends
@@ -46,8 +46,8 @@ describe("speakTextWithName", () => {
 describe("nameLinePieces", () => {
   it("lists the words around the name and the line without it, never the name", () => {
     expect(nameLinePieces()).toEqual([
-      { text: "Welcome back,", speaker: "newton" }, // before the name
-      { text: "Welcome back!", speaker: "newton" }, // the line for a child with no name
+      { text: "Welcome back,", speaker: "narrator" }, // before the name, in the narrator's voice
+      { text: "Welcome back!", speaker: "narrator" }, // the line for a child with no name
     ]);
   });
 });

@@ -1,8 +1,12 @@
 import "fake-indexeddb/auto";
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { deleteDB } from "idb";
-import { createSession, type Session } from "./session";
-import { getOwnedRewards, openMathlingsDB } from "../persistence/db"; // read saved rewards back
+import { bktParamsFor, createSession, type Session } from "./session";
+import { updateBkt, initBkt, isMastered } from "../mastery/bkt";
+import { CONTENT } from "../content/index";
+import { getOwnedRewards, getMastery, openMathlingsDB } from "../persistence/db"; // read saved rewards back
+import { importSnapshot } from "../persistence/transfer"; // restore an old backup
+import type { Activity } from "../core/types";
 
 const open: Session[] = [];
 const track = (s: Session): Session => (open.push(s), s);
@@ -126,6 +130,18 @@ describe("session loop", () => {
     expect(s1.mastery()["number_sense.count"].pKnown).toBeLessThan(0.95);
   });
 
+  it("treats a true-or-false seesaw as a coin flip: two lucky right answers do not master its skill", () => {
+    const judge = CONTENT.find((c) => c.type === "balance_equation" && c.missing === "neither");
+    if (!judge) throw new Error("no true-or-false item");
+    expect(bktParamsFor(judge).pGuess).toBe(0.5);
+    const twice = updateBkt(updateBkt(initBkt(), true, bktParamsFor(judge)), true, bktParamsFor(judge));
+    expect(isMastered(twice)).toBe(false);
+    expect(twice.pKnown).toBeLessThan(0.7); // not even past the concrete-to-pictorial step
+    const box = CONTENT.find((c) => c.type === "balance_equation" && c.missing !== "neither");
+    if (!box) throw new Error("no box item");
+    expect(bktParamsFor(box).pGuess).toBe(0.1); // loading a pan is not a guess
+  });
+
   it("predicts mastery with the same rule it records", async () => {
     const s1 = track(await createSession(undefined, "number_meadow", undefined, true));
     for (let i = 0; i < 30 && s1.current(); i += 1) {
@@ -135,5 +151,118 @@ describe("session loop", () => {
       const after = Object.keys(s1.mastery()).filter((k) => s1.mastery()[k as never].pKnown >= 0.95 && !before.has(k));
       expect(predicted).toBe(after.length > 0);
     }
+  });
+});
+
+// Each idea lives in exactly one place (docs/curriculum/land-alignment.md, 2026-12-10): what a
+// region-scoped session actually serves, over many answers, right and wrong.
+describe("each place serves only its own idea", () => {
+  async function served(regionId: string, answers = 80): Promise<Activity[]> {
+    const s = track(await createSession(undefined, regionId, () => 1_000_000, true)); // grown-up bypass: every lock open
+    const out: Activity[] = [];
+    for (let i = 0; i < answers; i += 1) {
+      const item = s.current();
+      if (item === null) break;
+      out.push(item);
+      await s.submit({ correct: i % 3 !== 2 }); // mostly right, sometimes not
+    }
+    s.close();
+    await deleteDB("mathlings");
+    return out;
+  }
+
+  it("Lily Pond serves no subtraction facts", async () => {
+    const items = await served("fact_forest");
+    expect(items.length).toBeGreaterThan(0);
+    for (const item of items) {
+      expect(item.skills, item.id).not.toContain("subtraction.within_20");
+      if (item.type === "fact_recall") expect(item.fact[1], item.id).toBe("+");
+    }
+  });
+
+  it("Seesaw River serves no plain a + b = ? sums", async () => {
+    const items = await served("balance_bay");
+    expect(items.length).toBeGreaterThan(0);
+    for (const item of items) {
+      if (item.type !== "balance_equation") continue;
+      expect(item.missing === "neither" || item.unknown !== undefined, item.id).toBe(true);
+    }
+  });
+
+  it("Banana Grove serves only hops from 0 and hops of one", async () => {
+    const items = await served("number_meadow", 120);
+    for (const item of items) {
+      if (item.type !== "number_line_jump") continue;
+      expect(item.start === 0 || Math.abs(item.target - item.start) === 1, item.id).toBe(true);
+    }
+  });
+
+  it("no session serves an item whose skill belongs to an unopened land", async () => {
+    for (const region of ["number_meadow", "fact_forest", "place_valley", "balance_bay"]) {
+      for (const item of await served(region, 40)) {
+        for (const skill of item.skills) {
+          expect(["subtraction.within_20", "operations.join_separate_10"], `${region} ${item.id}`).not.toContain(skill);
+        }
+      }
+    }
+  });
+
+  it("loads a save made before the move: old skills, old item ids, old answers", async () => {
+    const db = await openMathlingsDB();
+    await importSnapshot(db, {
+      version: 2,
+      mastery: [
+        { skill: "fluency.add_within_20", pKnown: 0.7, lastSeenAt: 500 },
+        { skill: "equality.relation", pKnown: 0.4, lastSeenAt: 500 },
+        { skill: "number_sense.count", pKnown: 0.97, lastSeenAt: 500 },
+      ],
+      facts: [{ factId: "fact:7-3", stability: 3, difficulty: 5, lastReviewedAt: 100, dueAt: 200, reps: 2 }], // a subtraction fact, now waiting
+      collection: [{ id: "tally", unlockedAt: 9 }],
+      attempts: [
+        { activityId: "fact:7-3", skills: ["fluency.add_within_20"], correct: true, predicted: 0.6, ts: 100 }, // old tag
+        { activityId: "balance:2+3:r", skills: ["equality.relation"], correct: true, predicted: 0.5, ts: 200 }, // an item that is gone
+        { activityId: "balance:2+3:l", skills: ["equality.relation"], correct: false, predicted: 0.5, ts: 300 }, // gone too: "? + 3 = 5" has a new id
+        { activityId: "number_line_jump:2-5", skills: ["number_sense.count"], correct: true, predicted: 0.7, ts: 400 }, // a big hop, now waiting
+      ],
+    });
+    expect(await getMastery(db, "equality.relation")).toMatchObject({ pKnown: 0.4 }); // the old skill ids keep their progress
+    db.close();
+    for (const region of ["number_meadow", "fact_forest", "balance_bay"]) {
+      const s = track(await createSession(undefined, region, () => 1_000_000, true));
+      const item = s.current();
+      expect(item, region).not.toBeNull();
+      expect(s.mastery()["number_sense.one_more_less"], "a new skill starts at the prior").toBeUndefined();
+      expect(s.owned().has("tally")).toBe(true);
+      await s.submit({ correct: true });
+      s.close();
+    }
+  });
+  it("an old save's subtraction facts, logged under adding, are no evidence for adding's range", async () => {
+    const db = await openMathlingsDB();
+    await importSnapshot(db, {
+      version: 2,
+      mastery: [
+        { skill: "fluency.add_within_20", pKnown: 0.94, lastSeenAt: 500 },
+        { skill: "fluency.make_ten", pKnown: 0.99, lastSeenAt: 500 },
+      ],
+      facts: [],
+      collection: [],
+      attempts: [
+        // Four subtraction facts answered right while they were tagged fluency.add_within_20, and one hard adding fact.
+        ...["fact:7-3", "fact:12-5", "fact:18-9", "fact:20-10", "fact:10+9"].map((activityId, i) => ({
+          activityId,
+          skills: ["fluency.add_within_20"],
+          correct: true,
+          predicted: 0.6,
+          ts: 100 + i,
+        })),
+      ],
+    });
+    db.close();
+    const s = track(await createSession(undefined, "fact_forest", () => 1_000_000, true));
+    const item = s.current();
+    expect(item?.skills).toEqual(["fluency.add_within_20"]); // making ten is mastered, so adding is the fringe
+    // One more right adding fact would be two current items of adding, not the four the range needs.
+    expect(s.wouldMaster(true)).toBe(false);
   });
 });

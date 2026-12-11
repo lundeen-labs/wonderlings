@@ -1,7 +1,7 @@
 /**
  * The field journal: one page per land of the saga. Each page shows the land's places, a stamp for
  * every place the child has helped, the friend who lives there with one true thing about the real
- * animal (once the child has met them), the land's souvenir, and how Newton travels there. Lands
+ * animal (once the child has met them), the land's souvenir, and how we travel there. Lands
  * still being built show as "coming soon": something to look forward to, never something missing.
  *
  * Everything on it is derived from mastery (`storyState`); the journal stores nothing. State is
@@ -68,7 +68,7 @@ function LandPage({ land, story, reducedMotion, calm }: { land: Land; story: Sto
   return (
     <article data-testid={`journal-land-${land.id}`} className="jg-plaque flex min-h-0 flex-1 flex-col gap-1 px-3 py-2">
       <p className="sr-only">
-        {land.status === "charted" ? "Newton is still painting this land. Coming soon!" : `${stamps} of ${land.places.length} stamps`}. How we travel: {land.vehicle}
+        {land.status === "charted" ? "This land is still being painted. Coming soon!" : `${stamps} of ${land.places.length} stamps`}. How we travel: {land.vehicle}
       </p>
       <PagedGrid
         items={land.places}

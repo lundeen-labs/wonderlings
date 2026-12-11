@@ -20,7 +20,6 @@ export const TERMS: readonly Term[] = [
   { code: "adventure", child: "adventure", grownUp: "Adventure", meaning: "The story of helping one place: arrive, a need, favours, thanks." },
   { code: "favour", child: "help", grownUp: "Activity", meaning: "One activity, asked by the guide as a favour." },
   { code: "guide", child: "friend", grownUp: "Guide", meaning: "The animal who lives in a place and asks for help." },
-  { code: "companion", child: "Newton", grownUp: "Companion", meaning: "Newton the Elephant, who travels with the child to every land." },
   { code: "mathling", child: "Mathling", grownUp: "Mathling", meaning: "A small creature of starlight, one per skill, who comes home when the skill is mastered." },
   { code: "stamp", child: "stamp", grownUp: "Place stamp", meaning: "A mark in the field journal for a place whose skills are all mastered." },
   { code: "souvenir", child: "souvenir", grownUp: "Land souvenir", meaning: "A keepsake for helping every place in a land; each one becomes a part of the Star Rocket." },

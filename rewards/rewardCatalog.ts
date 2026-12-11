@@ -6,7 +6,7 @@
  * What is here and why:
  * - Stickers: one per Jungle skill, one per Jungle place ("thank-you" from its guide), one for
  *   helping the whole Jungle, and four milestones for skills mastered in total (1, 3, 5, 7).
- * - Characters: the 8 Mathlings from `catalog.ts`, read from `MATHLINGS` (same ids, so saves that
+ * - Characters: the Mathlings from `catalog.ts`, read from `MATHLINGS` (same ids, so saves that
  *   copied the old `collection` into `rewardsOwned` keep them), each earned by mastering its skill.
  * - Backgrounds: the jungle path (always yours, the starting scenery), one per Jungle place earned
  *   by helping it, and the whole jungle map earned by helping the Jungle.
@@ -23,7 +23,7 @@ import { SKILL_DAG } from "../mastery/dag"; // the skill graph: labels for skill
 import { LANDS } from "../story/lands"; // places and lands: their names for the plain-words rules
 import { REGION_VARIANT } from "../game/environment/JungleBackdrop"; // which painted scene each Jungle place plays in
 import type { AnimalId } from "../game/characters/types"; // the ten cast animals that have sprite frames
-import { MATHLINGS, REGIONS, mathlingForSkill } from "./catalog"; // the 8 Mathlings and the 4 Jungle regions
+import { MATHLINGS, REGIONS, mathlingForSkill } from "./catalog"; // the Mathlings (one per skill) and the 4 Jungle regions
 import { PRACTICE } from "./friends"; // each Mathling's skill as the thing a child practises ("making ten")
 import type { ArtRef, EarnRule, RewardItem } from "./rewardTypes"; // the catalogue's shapes
 
@@ -155,16 +155,16 @@ const PLACE_STICKERS: RewardItem[] = REGIONS.map((r) =>
   }),
 );
 
-/** The sticker for helping every live place in the Jungle, pictured by Newton, the host. */
+/** The sticker for helping every live place in the Jungle, pictured by Beaker, the Jungle's host. */
 const LAND_STICKER: RewardItem = item({
   id: "sticker.land.jungle", // the Jungle's land sticker
   kind: "sticker", // lives in the sticker book
   name: "Jungle helper", // process praise: what the child did, not what the child is
   rule: { type: "landHelped", land: LIVE_LAND_ID }, // earned by helping the whole Jungle
-  art: spriteArt("newton", "celebrate3", 8), // Newton's biggest celebration, last frame
+  art: spriteArt("beaker", "celebrate3", 8), // Beaker's biggest celebration, last frame
 });
 
-/** Journey the Butterfly's frames for the milestone stickers, in milestone order (Journey celebrates every skill). */
+/** Journey the Butterfly's frames for the milestone stickers, in milestone order (collectible art: she celebrates only in Butterfly Meadow). */
 const MILESTONE_ART: readonly ArtRef[] = [
   spriteArt("journey", "celebrate1", 4), // 1 skill
   spriteArt("journey", "celebrate2", 6), // 3 skills
@@ -187,13 +187,13 @@ const MILESTONE_STICKERS: RewardItem[] = STICKER_MILESTONES.map((count, i) =>
 );
 
 /** Every sticker: skills, places, the Jungle, milestones. */
-export const STICKERS: readonly RewardItem[] = [...SKILL_STICKERS, ...PLACE_STICKERS, LAND_STICKER, ...MILESTONE_STICKERS]; // 8 + 4 + 1 + 4 = 17
+export const STICKERS: readonly RewardItem[] = [...SKILL_STICKERS, ...PLACE_STICKERS, LAND_STICKER, ...MILESTONE_STICKERS]; // 10 + 4 + 1 + 4 = 19
 
-/** The 8 Mathlings as corner companions, read from `MATHLINGS` (same ids, so old saves keep them). */
+/** The Mathlings (one per skill) as corner buddies, read from `MATHLINGS` (same ids, so old saves keep them). */
 export const CHARACTERS: readonly RewardItem[] = MATHLINGS.map((m) =>
   item({
     id: m.id, // the Mathling's own id ("tally"), as stored by the old `collection` store
-    kind: "character", // a corner companion
+    kind: "character", // a corner buddy
     name: m.name, // "Tally"
     rule: { type: "skillMastered", skill: m.skill }, // earned by mastering its skill, as `award.ts` always did
     art: spriteArt(region(m.region).guide, "idle", 1), // its region's guide, until Mathling art ships
@@ -241,8 +241,8 @@ const DECORATIVE_THEMES: readonly { id: string; name: string; art: ArtRef }[] = 
 /** Colour and particle sets for the whole app. */
 export const THEMES: readonly RewardItem[] = [
   item({ id: "theme.default", kind: "theme", name: "Jungle", rule: { type: "alwaysOwned" }, art: sceneArt("journey", 1) }), // the app's own colours, always yours
-  item({ id: "theme.calm", kind: "theme", name: "Calm", rule: { type: "alwaysOwned" }, art: spriteArt("zen", "idle", 1) }), // calm colours, pictured by Zen the calm friend, always yours
-  item({ id: "theme.high_contrast", kind: "theme", name: "High contrast", rule: { type: "alwaysOwned" }, art: spriteArt("newton", "idle", 1) }), // strong contrast, pictured by Newton, always yours
+  item({ id: "theme.calm", kind: "theme", name: "Calm", rule: { type: "alwaysOwned" }, art: sceneArt("journey", 4) }), // calm colours, pictured by the jungle path painting, no animal (Zen lives in Hammock Hollow only), always yours
+  item({ id: "theme.high_contrast", kind: "theme", name: "High contrast", rule: { type: "alwaysOwned" }, art: sceneArt("journey", 2) }), // strong contrast, pictured by the jungle path painting, no animal (Newton lives in Clean-Up Creek only), always yours
   ...DECORATIVE_THEMES.map((t, i) =>
     item({
       id: t.id, // e.g. "theme.autumn"
@@ -255,12 +255,12 @@ export const THEMES: readonly RewardItem[] = [
 ];
 
 /** The whole catalogue, in tab order: stickers, characters, backgrounds, themes. */
-export const REWARD_CATALOGUE: readonly RewardItem[] = [...STICKERS, ...CHARACTERS, ...BACKGROUNDS, ...THEMES]; // 17 + 8 + 6 + 7 = 38
+export const REWARD_CATALOGUE: readonly RewardItem[] = [...STICKERS, ...CHARACTERS, ...BACKGROUNDS, ...THEMES]; // 19 + 10 + 6 + 7 = 42
 
 /**
  * Looks up one catalogue item. Input: an item id. Returns the item, or undefined for an unknown id.
  * Changes nothing.
  */
 export function rewardById(id: string): RewardItem | undefined {
-  return REWARD_CATALOGUE.find((r) => r.id === id); // linear scan over 38 items
+  return REWARD_CATALOGUE.find((r) => r.id === id); // linear scan over 42 items
 }

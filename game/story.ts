@@ -26,6 +26,7 @@
  * praises with the finished sentence ("6 + 4 = 10").
  */
 
+import { type BalanceActivity, balanceKey, exprValue, givenOnPan, isJudgeItem, shownSide } from "../core/balance";
 import type { Activity, CpaLevel } from "../core/types";
 import type { SceneTier } from "../scenes/tier";
 import {
@@ -35,7 +36,7 @@ import {
   isSpatialActivity,
   type SpatialActivity,
 } from "../manipulatives/abstractSentence";
-import { type JungleRegionId, numberLineTheme, regionByType } from "./guides";
+import { type JungleRegionId, isOneMoreLess, numberLineTheme, regionByType } from "./guides";
 
 /**
  * How a scene entity kind is skinned for a given activity. The first six are the concrete story
@@ -107,6 +108,14 @@ function tierStory(activity: SpatialActivity, level: Exclude<CpaLevel, "concrete
         pieces: "dots",
       };
     case "number_line_jump":
+      if (isOneMoreLess(activity)) {
+        return {
+          ask: `Start at ${activity.start}. Move the marker to one ${activity.target > activity.start ? "more" : "less"}!`,
+          icon: "✏️",
+          prop: "pin",
+          pieces: "hops",
+        };
+      }
       return {
         ask: `Hop to ${activity.target}! Move the marker along the number line.`,
         icon: "✏️",
@@ -122,7 +131,7 @@ function tierStory(activity: SpatialActivity, level: Exclude<CpaLevel, "concrete
       };
     case "balance_equation":
       return {
-        ask: "Make both sides even! Put dots on the empty side.",
+        ask: givenOnPan(activity) > 0 ? "Make both sides even! Add dots beside the ones already there." : "Make both sides even! Put dots on the empty side.",
         icon: "⚖️",
         prop: "dot",
         pieces: "dots",
@@ -191,7 +200,9 @@ export function storyFor(activity: Activity, level: CpaLevel = "concrete"): Stor
             ask:
               start === 0
                 ? `Wheee! Swing me to ${target}! Drag me along the vines.`
-                : `Ooh! I'm on vine ${start}. Swing ${step} more! Where do I land?`,
+                : isOneMoreLess(activity)
+                  ? `Ooh! I'm on vine ${start}. Swing me to one ${step > 0 ? "more" : "less"}!`
+                  : `Ooh! I'm on vine ${start}. Swing ${step} more! Where do I land?`,
             icon: "🐒",
             prop: "beaker",
             pieces: "swings",
@@ -217,7 +228,11 @@ export function storyFor(activity: Activity, level: CpaLevel = "concrete"): Stor
       };
     case "balance_equation":
       return {
-        ask: "A puzzle for us! Put stones on the empty side until the seesaw is level.",
+        ask: isJudgeItem(activity)
+          ? "A puzzle for us! I'm holding the seesaw still. Is it true? Will it stay level, or tip?"
+          : givenOnPan(activity) > 0
+            ? "A puzzle for us! Add stones beside the ones already there until the seesaw is level."
+            : "A puzzle for us! Put stones on the empty side until the seesaw is level.",
         icon: "⚖️",
         prop: "stone",
         pieces: "stones",
@@ -268,7 +283,8 @@ export function skinFor(activity: Activity, kind: string, tier: SceneTier = "con
   if (kind === "counter") return counterSkin(activity);
   if (kind === "unit") return "nut";
   if (kind === "rod") return "bamboo";
-  if (kind === "marker") return numberLineTheme(activity) === "pond" ? "frog" : "beaker";
+  // Free play is no animal's place, so its log's marker is a plain pin, not Rhythm or Beaker (2026-12-10).
+  if (kind === "marker") return activity.id.startsWith("sandbox:") ? "pin" : numberLineTheme(activity) === "pond" ? "frog" : "beaker";
   if (kind === "weight") return "stone";
   return "plain";
 }
@@ -314,9 +330,22 @@ export function pieceLabel(label: string, kind: string, skin: PieceSkin): string
   return named;
 }
 
-function balanceValue(activity: Extract<Activity, { type: "balance_equation" }>): number {
-  const side = activity.missing === "right" ? activity.left : activity.right;
-  return typeof side === "number" ? side : side.op === "+" ? side.left + side.right : side.left - side.right;
+/** One more or one less, said the counting way: "One more than 6 is 7!" */
+function oneMoreLessWords(start: number, target: number): string {
+  return `One ${target > start ? "more" : "less"} than ${start} is ${target}!`;
+}
+
+/** The work a balance item asked for, named: the box and the stones beside it, or the two sides compared. */
+function balanceWork(activity: BalanceActivity): string {
+  if (isJudgeItem(activity)) {
+    const l = exprValue(activity.left);
+    const r = exprValue(activity.right);
+    return `You checked both sides: ${l} and ${r} ${l === r ? "are the same, so it is true" : "are not the same, so it is false"}!`;
+  }
+  const shown = exprValue(activity[shownSide(activity)]);
+  const given = givenOnPan(activity);
+  if (given > 0) return `${given} and ${balanceKey(activity)} make ${shown}, just like the other side. The seesaw is level!`;
+  return `Both sides are ${shown}. The seesaw is level!`;
 }
 
 /**
@@ -333,6 +362,9 @@ export function praiseFor(activity: Activity, firstTry: boolean, level: CpaLevel
   }
   if (level === "pictorial" && activity.type === "ten_frame_build") {
     return `${lead}You put in ${activity.target} ${plural(activity.target, "dot", "dots")}, one at a time!`;
+  }
+  if (level !== "abstract" && isOneMoreLess(activity) && activity.type === "number_line_jump") {
+    return `${lead}${oneMoreLessWords(activity.start, activity.target)}`;
   }
   if (level === "pictorial" && activity.type === "number_line_jump") {
     return `${lead}You hopped the marker to ${activity.target}!`;
@@ -361,7 +393,7 @@ export function praiseFor(activity: Activity, firstTry: boolean, level: CpaLevel
       return `${lead}${tens} ${plural(tens, "ten", "tens")} and ${ones} ${plural(ones, "one", "ones")} make ${activity.value}!`;
     }
     case "balance_equation":
-      return `${lead}Both sides are ${balanceValue(activity)}. The seesaw is level!`;
+      return `${lead}${balanceWork(activity)}`;
     case "compare_quantity":
       return `${lead}You looked carefully at ${activity.a} and ${activity.b}!`;
     case "fact_recall": {

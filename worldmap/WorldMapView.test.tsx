@@ -123,6 +123,16 @@ describe("WorldMapView", () => {
     expect(onOpenSandbox).toHaveBeenCalledTimes(1);
   });
 
+  it("the button bar shows plain icons, no animal: Palette, Echo and Sage live in their own places only", () => {
+    renderMap({}, { onOpenSandbox: vi.fn(), onOpenJournal: vi.fn() });
+    for (const id of ["open-sandbox", "open-collection", "open-journal", "open-settings"]) expect(screen.getByTestId(id).querySelector("[data-animal]"), id).toBeNull();
+    expect(screen.getByTestId("sandbox-icon").querySelector('[data-icon="blocks"]')).not.toBeNull(); // toy blocks
+    expect(screen.getByTestId("journal-icon").querySelector('[data-icon="book"]')).not.toBeNull(); // a book
+    expect(screen.getByTestId("grown-ups-icon").querySelector('[data-icon="gear"]')).not.toBeNull(); // a gear
+    expect(screen.getByRole("button", { name: "Grown-ups" })).toBeInTheDocument(); // accessible names unchanged
+    expect(screen.getByRole("button", { name: "My Journal" })).toBeInTheDocument();
+  });
+
   it("every station shows its jungle guide from the cast", () => {
     renderMap({});
     const guides: Record<string, string> = { number_meadow: "beaker", fact_forest: "rhythm", place_valley: "atlas", balance_bay: "pixel" };
@@ -137,6 +147,7 @@ describe("WorldMapView", () => {
     expect(
       startStation({
         "number_sense.count": known,
+        "number_sense.one_more_less": known,
         "number_sense.cardinality": known,
         "number_sense.compare": known,
       }),
@@ -144,17 +155,19 @@ describe("WorldMapView", () => {
     expect(startStation({}, true)).toBe("number_meadow");
   });
 
-  it("keeps Newton off the painting: he is the Jungle's host, his face beside its name", () => {
+  it("shows no companion: Beaker, the Jungle's host, beside its name, and Newton nowhere on the Jungle map", () => {
     renderMap({});
-    expect(screen.getByTestId("journey").querySelector('[data-animal="newton"]')).toBeNull(); // not on the map itself
+    expect(screen.getByTestId("world-map").querySelector('[data-animal="newton"]')).toBeNull(); // Newton lives at Clean-Up Creek, not here
     const host = screen.getByTestId("jungle-host"); // the host beside the title
-    expect(host.querySelector('[data-animal="newton"]')).not.toBeNull(); // is Newton
+    expect(host.querySelector('[data-animal="beaker"]')).not.toBeNull(); // is Beaker, the first place's animal
     expect(host.closest("h1")).toHaveTextContent("Mathlings Jungle"); // in the Jungle's title, like every land page's host
   });
 
-  it("calm mode shows Zen the Sloth and holds the jungle still", () => {
+  it("calm mode holds the jungle still, with no Zen hanging over the map and no Journey on the nav (one place each)", () => {
     renderMap({}, { calmMode: true });
-    expect(screen.getByTestId("calm-zen").querySelector('[data-animal="zen"]')).not.toBeNull();
+    expect(screen.queryByTestId("calm-zen")).toBeNull();
+    expect(screen.getByTestId("world-map").querySelector('[data-animal="zen"]')).toBeNull(); // Zen lives in Hammock Hollow
+    expect(screen.getByTestId("world-map").querySelector('[data-animal="journey"]')).toBeNull(); // Journey lives in Butterfly Meadow
     expect(screen.getByTestId("jungle-backdrop")).toHaveAttribute("data-still", "true");
   });
 });

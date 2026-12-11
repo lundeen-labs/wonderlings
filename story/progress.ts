@@ -8,10 +8,10 @@
  * live place in it is: a charted area (`Place.charted`) counts toward nothing until it ships.
  *
  * Story moments (beats), shown one at a time on the map, each once:
- *   prologue      Newton tells why the Mathlings are hiding and points at the first place.
- *   arrive_land   arriving in a newly opened land (after the Jungle).
- *   place_helped  the guide says thank you, a stamp goes in the journal, Newton points onward.
- *   land_helped   the souvenir, and a glimpse of the next land's vehicle.
+ *   prologue      the narrator tells why the Mathlings are hiding and points at the first place.
+ *   arrive_land   the narrator, arriving in a newly opened land (after the Jungle).
+ *   place_helped  the guide says thank you, a stamp goes in the journal, and points to the next friend.
+ *   land_helped   the narrator: the souvenir, and a glimpse of the next land's vehicle.
  *   visit_back    a friend asks the child back when a mastered skill is due for review
  *                 ("Beaker misses you!", never "you forgot"); keyed by day, so at most one a day.
  * Mastery decides the order; nothing is gated by time, and nothing is lost by skipping a moment.
@@ -19,7 +19,7 @@
 
 import { MASTERY_THRESHOLD } from "../core/constants";
 import type { SkillId } from "../core/types";
-import type { CastId } from "../game/characters/types"; // any animal, each with its own voice
+import { type CastId, NARRATOR } from "../game/characters/types"; // any animal, each with its own voice, and the human narrator
 import { SKILL_DAG } from "../mastery/dag";
 import { LANDS, livePlaces } from "./lands"; // the World's lands, and the filter that skips charted areas
 import type { Beat, Land, Place } from "./types";
@@ -117,9 +117,9 @@ export function dueBeats(input: StoryInput, lands: readonly Land[] = LANDS): Bea
     key: "prologue",
     kind: "prologue",
     landId: first.id,
-    speaker: "newton",
+    speaker: NARRATOR, // the storyteller: no animal travels with the child
     lines: [
-      "Hello, explorer! I'm Newton.",
+      "Hello, explorer!",
       "A big storm blew the Mathlings out of the sky.",
       "They are hiding all over the jungle.",
       firstPlace ? `${firstPlace.guide.name.split(" ")[0]} needs help. Then a Mathling can come home!` : "Every friend helps a Mathling come home!",
@@ -135,7 +135,7 @@ export function dueBeats(input: StoryInput, lands: readonly Land[] = LANDS): Bea
         key: `arrive_land:${land.id}`,
         kind: "arrive_land",
         landId: land.id,
-        speaker: "newton",
+        speaker: NARRATOR,
         lines: [land.arrival],
       });
     }
@@ -158,7 +158,7 @@ export function dueBeats(input: StoryInput, lands: readonly Land[] = LANDS): Bea
         key: `land_helped:${land.id}`,
         kind: "land_helped",
         landId: land.id,
-        speaker: "newton",
+        speaker: NARRATOR,
         lines: [
           land.farewell,
           `You earned ${land.souvenir}!`,

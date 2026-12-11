@@ -7,16 +7,18 @@
  * - Tapping the guide shows the task again and says it again; tapping it while the bubble is open hides it.
  * - When the child has been quiet on the task for a while, the guide offers "Tap me if you want to hear it
  *   again!" in a small bubble (and says it), then again after more quiet time.
- * - After a miss, Newton steps in beside the guide with the hint in his bubble; tapping Newton shows and
- *   says it again, tapping again hides it.
+ * - After a miss, the guide's hint bubble opens with a small hint button beside the guide; tapping the button
+ *   shows and says the hint again (in the guide's voice), tapping again hides it. No second animal steps in:
+ *   the place's own animal gives its hints (there is no companion, 2026-12-10).
  *
  * Bubbles float over the scene (absolute), so opening one never moves the board or pushes Done off screen.
  * The task's words stay readable to a screen reader in ActivityPlayer's hidden copy of the ask; the hint
- * panels inside Newton's bubble are live regions of their own.
+ * panels inside the hint bubble are live regions of their own.
  */
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { NUDGE_FIRST_MS, NUDGE_REPEAT_MS, NUDGE_SHOW_MS } from "../core/constants";
 import { type AnimalId, Character, type CharacterState } from "../game/characters";
+import { HintIcon } from "../game/environment/ui"; // the hint button's light bulb
 import { PALETTE } from "../game/palette";
 import { bubbleHoldMs, TAP_ME_LINE } from "./guideTalk";
 
@@ -34,8 +36,6 @@ export interface GuideCornerProps {
   onHush: () => void;
   /** Say the "tap me" offer in the guide's voice (no-op with sound off). */
   onSayNudge: () => void;
-  /** The hint giver (Newton), shown beside the guide only while a miss is being explained. */
-  hintGuide: AnimalId;
   /** The hint and correction panels for the current miss, or null when there is no miss to explain. */
   hint: ReactNode | null;
   /** Changes on every new miss (opens the hint bubble); the hint's words and spoken length for its timing. */
@@ -94,9 +94,28 @@ function TalkButton({ animal, state, pulse, size, label, expanded, onClick, test
   );
 }
 
-/** The guide (and Newton after a miss) in the bottom-left corner, with the bubble rules described above. */
+/** A round hint button with a light bulb (at least 56 px): it belongs to the guide, whose hint it opens. */
+function HintButton({ guide, size, label, expanded, onClick }: { guide: AnimalId; size: number; label: string; expanded: boolean; onClick: () => void }) {
+  const side = Math.max(56, size); // never under the 56 px touch floor
+  return (
+    <button
+      type="button"
+      data-testid="hint-guide-button"
+      data-animal={guide} // the hint is the guide's own
+      aria-label={label} // the light bulb is a picture: the label says what tapping does
+      aria-expanded={expanded} // whether the hint bubble is open
+      onClick={onClick}
+      className="pointer-events-auto relative flex shrink-0 cursor-pointer items-center justify-center rounded-full border-[3px] border-jg-ink bg-white p-0 shadow-[0_4px_0_var(--color-jg-ink)] transition-transform duration-100 hover:scale-105 active:scale-95"
+      style={{ width: side, height: side }}
+    >
+      <HintIcon size={Math.round(side * 0.62)} />
+    </button>
+  );
+}
+
+/** The guide (and its hint button after a miss) in the bottom-left corner, with the bubble rules described above. */
 export function GuideCorner(props: GuideCornerProps) {
-  const { guide, state, pulse, ask, askSpokenMs, onSayAsk, onHush, onSayNudge, hintGuide, hint, hintKey, hintText, hintSpokenMs,
+  const { guide, state, pulse, ask, askSpokenMs, onSayAsk, onHush, onSayNudge, hint, hintKey, hintText, hintSpokenMs,
     quietKey, awaiting, celebrating, size, motion, reducedMotion, calm } = props;
   const [open, setOpen] = useState<"task" | "hint" | "nudge" | null>("task"); // which bubble is up (a new task opens with its ask)
   const [opened, setOpened] = useState(0); // bumps on every (re)open, restarting that bubble's own timer
@@ -117,7 +136,7 @@ export function GuideCorner(props: GuideCornerProps) {
     return () => clearTimeout(id);
   }, [open, opened, ask, askSpokenMs, hintText, hintSpokenMs]);
 
-  // A new miss: Newton's hint bubble opens over the guide's.
+  // A new miss: the guide's hint bubble opens over its task bubble.
   const lastHint = useRef(hintKey); // the miss already shown
   useEffect(() => {
     if (hintKey === lastHint.current) return; // same miss
@@ -158,7 +177,7 @@ export function GuideCorner(props: GuideCornerProps) {
     onSayAsk();
   };
 
-  /** Tapping Newton: hide the hint if it is showing, otherwise show it; the panels say it again as they open. */
+  /** Tapping the hint button: hide the hint if it is showing, otherwise show it; the panels say it again as they open. */
   const tapHint = () => {
     if (open === "hint") {
       setOpen(null);
@@ -177,7 +196,7 @@ export function GuideCorner(props: GuideCornerProps) {
         </Bubble>
       )}
       {open === "hint" && hint !== null && (
-        <div data-testid="hint-area" data-animal={hintGuide} className={`${motion ? "bubble-pop " : ""}pointer-events-auto mb-2 flex w-[min(92vw,30rem)] flex-col gap-2`}>
+        <div data-testid="hint-area" data-animal={guide} className={`${motion ? "bubble-pop " : ""}pointer-events-auto mb-2 flex w-[min(92vw,30rem)] flex-col gap-2`}>
           {hint}
         </div>
       )}
@@ -201,18 +220,12 @@ export function GuideCorner(props: GuideCornerProps) {
           glow={nudging && motion}
         />
         {hint !== null && (
-          <TalkButton
-            animal={hintGuide}
-            state="idle"
-            pulse={hintKey}
-            size={Math.round(size * 0.8)}
+          <HintButton
+            guide={guide}
+            size={Math.round(size * 0.6)}
             label={open === "hint" ? "Hide the hint" : "Hear the hint again"}
             expanded={open === "hint"}
             onClick={tapHint}
-            testId="hint-guide-button"
-            reducedMotion={reducedMotion}
-            calm={calm}
-            glow={false}
           />
         )}
       </div>

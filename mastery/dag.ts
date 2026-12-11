@@ -9,6 +9,7 @@ export interface SkillNode {
 
 export const SKILL_DAG: Record<SkillId, SkillNode> = {
   "number_sense.count": { id: "number_sense.count", label: "Counting & cardinality", prerequisites: [], gateway: true },
+  "number_sense.one_more_less": { id: "number_sense.one_more_less", label: "One more, one less", prerequisites: ["number_sense.count"] },
   "number_sense.cardinality": { id: "number_sense.cardinality", label: "Cardinality", prerequisites: ["number_sense.count"] },
   "number_sense.compare": { id: "number_sense.compare", label: "Compare quantities", prerequisites: ["number_sense.cardinality"] },
   "fluency.make_ten": { id: "fluency.make_ten", label: "Make ten", prerequisites: ["number_sense.cardinality"] },
@@ -16,6 +17,7 @@ export const SKILL_DAG: Record<SkillId, SkillNode> = {
   "place_value.teen": { id: "place_value.teen", label: "Teen numbers as ten + ones", prerequisites: ["number_sense.cardinality"] },
   "place_value.two_digit": { id: "place_value.two_digit", label: "Two-digit place value", prerequisites: ["place_value.teen"], gateway: true },
   "equality.relation": { id: "equality.relation", label: "Equal sign as a relation", prerequisites: ["fluency.add_within_20"], gateway: true },
+  "equality.unknown_position": { id: "equality.unknown_position", label: "The unknown in any place", prerequisites: ["equality.relation"] },
 };
 
 export function prerequisitesOf(id: SkillId): SkillId[] {

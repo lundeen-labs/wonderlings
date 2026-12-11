@@ -7,6 +7,7 @@ import { clearRenderers, registerRenderer } from "../player/registry";
 import type { Activity, ActivityType } from "../core/types";
 import type { Answer, RendererProps } from "../player/kernel";
 import TenFrame from "../manipulatives/TenFrame";
+import { balanceHolds, balanceKey } from "../core/balance";
 
 /** The answer that grades correct for each probe item, and one that grades wrong. */
 function answerFor(a: Activity, right: boolean): Answer {
@@ -20,10 +21,9 @@ function answerFor(a: Activity, right: boolean): Answer {
       return { kind: "count", value: (a.fact[1] === "+" ? a.fact[0] + a.fact[2] : a.fact[0] - a.fact[2]) + off };
     case "base_ten_compose":
       return { kind: "compose", tens: Math.floor(a.value / 10), ones: (a.value % 10) + off };
-    case "balance_equation": {
-      const e = a.left;
-      return { kind: "count", value: (typeof e === "number" ? e : e.left + e.right) + off };
-    }
+    case "balance_equation":
+      if (a.missing === "neither") return { kind: "truth", value: right === balanceHolds(a) }; // a true-or-false seesaw
+      return { kind: "count", value: balanceKey(a) + off }; // the number in the box
     default:
       return { kind: "count", value: -1 };
   }
@@ -66,13 +66,15 @@ async function answer(user: ReturnType<typeof userEvent.setup>, right: boolean):
 }
 
 describe("PlacementView — the silent warm-up", () => {
-  it("opens with Newton's welcome, a Let's play button and a big Skip warm-up button", () => {
+  it("opens with the narrator's welcome (no animal greets the child), a Let's play button and a big Skip warm-up button", () => {
     setup();
-    expect(screen.getByRole("heading", { name: "Warm-up with Newton" })).toBeInTheDocument();
-    const host = screen.getByTestId("companion");
-    expect(host).toHaveAttribute("data-animal", "newton");
-    expect(host).toHaveAttribute("data-state", "welcome");
-    expect(host).toHaveTextContent("Hello, I'm Newton!");
+    expect(screen.getByRole("heading", { name: "Warm-up games" })).toBeInTheDocument();
+    const card = screen.getByTestId("warmup-speech");
+    expect(card).toHaveAttribute("data-speaker", "narrator");
+    expect(card).not.toHaveAttribute("data-animal"); // no companion
+    expect(screen.getByTestId("placement").querySelector("[data-animal]")).toBeNull();
+    expect(card).toHaveTextContent("Hello! Let's play a few warm-up games together.");
+    expect(screen.getByTestId("placement").textContent).not.toMatch(/Newton/);
     expect(screen.getByTestId("placement-start")).toHaveTextContent("Let's play");
     expect(screen.getByTestId("placement-skip")).toHaveTextContent("Skip warm-up");
     expect(screen.getByTestId("placement-skip").className).toMatch(/min-h-14/);
@@ -110,7 +112,7 @@ describe("PlacementView — the silent warm-up", () => {
       "ten_frame_build:5",
       "fact:5+3",
       "base_ten:23",
-      "balance:3+4:r",
+      "balance:tf:8=5+3",
     ]);
     expect(screen.getByTestId("placement-end")).toBeInTheDocument();
     await user.click(screen.getByTestId("placement-finish"));
@@ -139,9 +141,10 @@ describe("PlacementView — the silent warm-up", () => {
     const afterWrong = screen.getByTestId("placement-ack").textContent;
     expect(afterRight).toBe(WARMUP_ACKS[0]);
     expect(afterWrong).toBe(WARMUP_ACKS[1]);
-    // Newton gives the same small nod for a right and a wrong answer.
-    expect(screen.getByTestId("companion")).toHaveAttribute("data-state", "celebrate1");
-    // Everything outside the (stub) board: Newton's words, the buttons, the heading.
+    // The place's animal gives the same small nod for a right and a wrong answer.
+    expect(screen.getByTestId("warmup-speech")).toHaveAttribute("data-state", "celebrate1");
+    expect(screen.getByTestId("warmup-speech").getAttribute("data-animal")).not.toBe("newton"); // the place's own animal, never a companion
+    // Everything outside the (stub) board: the animal's words, the buttons, the heading.
     const page = (screen.getByTestId("placement").textContent ?? "").replace(
       screen.getByTestId("placement-board").textContent ?? "",
       "",

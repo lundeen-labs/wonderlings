@@ -6,7 +6,7 @@ config_version=5
 [application]
 
 config/name="Mathlings"
-config/description="Learn K-2 math by moving the math itself — with Pip."
+config/description="Learn K-2 math by moving the math itself."
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"

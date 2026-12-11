@@ -1,5 +1,5 @@
 import type { SkillId } from "../core/types";
-import type { JungleId } from "../game/characters/types"; // a jungle companion (the region guides and friends are all from the Jungle)
+import type { JungleId } from "../game/characters/types"; // a drawn jungle animal (the region guides and friends are all from the Jungle)
 
 /**
  * A collectible creature. Each Mathling is bound 1:1 to a skill in the DAG and
@@ -39,10 +39,10 @@ export interface Region {
 }
 
 export const REGIONS: Region[] = [
-  { id: "number_meadow", name: "Banana Grove", guide: "beaker", skills: ["number_sense.count", "number_sense.cardinality", "number_sense.compare"] },
+  { id: "number_meadow", name: "Banana Grove", guide: "beaker", skills: ["number_sense.count", "number_sense.one_more_less", "number_sense.cardinality", "number_sense.compare"] },
   { id: "fact_forest", name: "Lily Pond", guide: "rhythm", skills: ["fluency.make_ten", "fluency.add_within_20"] },
   { id: "place_valley", name: "Tower Cliffs", guide: "atlas", skills: ["place_value.teen", "place_value.two_digit"] },
-  { id: "balance_bay", name: "Seesaw River", guide: "pixel", skills: ["equality.relation"] },
+  { id: "balance_bay", name: "Seesaw River", guide: "pixel", skills: ["equality.relation", "equality.unknown_position"] },
 ];
 
 /**
@@ -52,6 +52,7 @@ export const REGIONS: Region[] = [
  */
 export const MATHLINGS: Mathling[] = [
   { id: "tally", name: "Tally", skill: "number_sense.count", concept: "Counting", region: "number_meadow", gateway: true },
+  { id: "nextdoor", name: "Nextdoor", skill: "number_sense.one_more_less", concept: "One more, one less", region: "number_meadow", gateway: false },
   { id: "howmany", name: "Howmany", skill: "number_sense.cardinality", concept: "How many in all", region: "number_meadow", gateway: false },
   { id: "moreless", name: "Moreless", skill: "number_sense.compare", concept: "More & less", region: "number_meadow", gateway: false },
   { id: "tenny", name: "Tenny", skill: "fluency.make_ten", concept: "Make ten", region: "fact_forest", gateway: false },
@@ -59,6 +60,7 @@ export const MATHLINGS: Mathling[] = [
   { id: "teenie", name: "Teenie", skill: "place_value.teen", concept: "Teen numbers", region: "place_valley", gateway: false },
   { id: "rodney", name: "Rodney", skill: "place_value.two_digit", concept: "Tens & ones", region: "place_valley", gateway: true },
   { id: "equa", name: "Equa", skill: "equality.relation", concept: "The equals sign", region: "balance_bay", gateway: true },
+  { id: "boxy", name: "Boxy", skill: "equality.unknown_position", concept: "The missing number", region: "balance_bay", gateway: false },
 ];
 
 /** Look up the Mathling bound to a skill, if any. */

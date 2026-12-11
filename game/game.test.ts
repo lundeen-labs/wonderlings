@@ -11,6 +11,8 @@ import {
   BIG_CELEBRATION,
 } from "./particles";
 import { pieceLabel, praiseFor, skinFor, storyFor } from "./story";
+import { CONTENT } from "../content/index";
+import { boardThemeFor } from "./guides";
 import { PALETTE } from "./palette";
 
 const base = { id: "x", skills: [], cpa: "concrete" as const, promptAudio: "a" };
@@ -111,6 +113,27 @@ describe("story framing + process praise", () => {
     for (const a of [tf, teen, mt, nl, bt, bal, fr, cq]) {
       for (const firstTry of [true, false]) {
         expect(praiseFor(a, firstTry)).not.toMatch(/smart|clever|genius|natural|brilliant|talented/i);
+      }
+    }
+  });
+
+  it("tells one more and one less as counting, on the vines, never as a take-away story", () => {
+    const more: Activity = { ...base, type: "number_line_jump", start: 3, target: 4, step: 1, skills: ["number_sense.one_more_less"] };
+    const less: Activity = { ...more, start: 6, target: 5, step: -1 };
+    expect(storyFor(more).ask).toBe("Ooh! I'm on vine 3. Swing me to one more!");
+    expect(storyFor(less).ask).toBe("Ooh! I'm on vine 6. Swing me to one less!");
+    expect(storyFor(less, "pictorial").ask).toBe("Start at 6. Move the marker to one less!");
+    expect(praiseFor(more, true)).toBe("Wow! One more than 3 is 4!");
+    expect(praiseFor(less, false, "pictorial")).toBe("You kept trying! One less than 6 is 5!");
+    expect(boardThemeFor(less)).toBe("vines"); // not the bed: monkeys falling off are taking from
+    // Every Banana Grove counting item, at every tier: no take-from story (Hammock Hollow's idea).
+    const counting = CONTENT.filter((item) => item.skills.some((s) => s.startsWith("number_sense.")));
+    expect(counting.length).toBeGreaterThan(0);
+    for (const item of counting) {
+      for (const level of ["concrete", "pictorial", "abstract"] as const) {
+        for (const line of [storyFor(item, level).ask, praiseFor(item, true, level), praiseFor(item, false, level)]) {
+          expect(line, item.id).not.toMatch(/take away|fell off|taking/i);
+        }
       }
     }
   });

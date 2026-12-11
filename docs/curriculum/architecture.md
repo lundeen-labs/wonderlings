@@ -2,6 +2,12 @@
 
 **Status:** design, 2026-10-31. **Repo grounding:** `mastery/dag.ts` (8 live skills), `story/skills.ts` (59 charted skills), `story/lands.ts` (8 lands), `core/types.ts` (7 activity kinds), `content/generators.ts`, `player/diagnose.ts` (`PRODUCIBLE_TAGS`), `worldmap/WorldMapView.tsx` (`regionUnlocked`, `regionProgress`, `STATION_LOOK`), `placement/placement.ts`.
 
+**Fixed 2026-12-10:** weight comparison (#67 "Which Is Heavier?", the weight half of K.MD.A.1-2, ELOF P-MATH 8) has one home, Butterfly Meadow (`butterfly_meadow`, Journey the Butterfly, charted skill `measurement.compare_weight`). Kite Ridge keeps direct length comparison only, Seesaw River keeps equality only, and `measurement.attributes` is no longer planned. See docs/curriculum/land-alignment.md.
+
+**Fixed 2026-12-10 (Echo's place):** position words (#87, CCSS K.G.A.1: above, below, beside, in front of, behind, next to; Head Start ELOF P-MATH 10, "Child explores the positions of objects in space", corrected from P-MATH 11) have one home, Parrot Perch (`parrot_perch`, Echo the Parrot, charted skill `geometry.position`, grade K), the Jungle's ninth place. The Oasis keeps flat and solid shapes only. #87 is renamed "Echo Says Where" and uses Echo's own props, so Sage no longer appears outside Jaguar Rocks.
+
+**Fixed 2026-12-10 (no companion in the plan):** the suggested next area (§3.3, waves 0 and 5) is a glowing station and a narrator line, not Newton walking there; the on-ramp's offer after 3 misses is the narrator's. Newton guides only Clean-Up Creek. #25's rule is named by Palette (Toucan Treetops' guide). #16 and #17 move to Octopus Cave with Inky's pearls, so Beaker stays in Banana Grove.
+
 **Where Mathlings is today (measured from the generator loops):**
 - 7 activity kinds, plus 2 layout variants: Barrel of Monkeys (`layout: "chain"`) and Leap Frog.
 - About 598 items: fact_recall 297, base_ten_compose 89, number_line_jump 59, Leap Frog 24, balance_equation 50, compare_quantity 42, ten_frame_build 28, make_ten 9.
@@ -38,7 +44,7 @@
 | 2 | **A visual-to-symbolic ladder per objective, language-free first** | ST Math moves each objective from pictures with no words or symbols to symbols (Dot Count → Dot Count Symbolic; Push Box → Select Box Symbolic) (ST Math Educator Implementation Guide, play.stmath.com/…/educator_implementation_guide.pdf). | **CPA per activity kind is a build-failing invariant**: concrete (story props), pictorial (marks), abstract (the number sentence on `AbstractPad`). It runs **both ways**: a miss drops one tier, which already exists as `player/cpa.ts` `effectiveLevel`. ST Math only climbs. Words are spoken (voice-first), so the screen can stay language-light without needing a teacher, which was the EdSurge 2015 complaint about ST Math. |
 | 3 | **Feedback that shows the consequence** | ST Math animates what the answer does (the bridge falls short, the boat tips) (same guide). | Every renderer gets a **consequence beat** before the celebration or the hint. The seesaw tips toward the heavy side. Leap Frog lands on the wrong pad and the pad's number is spoken. The bar stops short of the whole. ST Math restarts a level after 2 misses; Mathlings **never restarts**. The hint ladder (`nudge → strategy → narrowed → worked`) continues from where the child is. |
 | 4 | **Score the strategy, not only the answer** | DreamBox's units say "Build 1 to 10 Optimally", and DreamBox states that it responds to the strategy used, not only right or wrong (dreambox.com/math/kindergarten; Common Sense review). | Each attempt records a **strategy tag** next to `correct`. Examples: `made-ten-first` versus `counted-all` on bridge-ten, `jumped-ten` versus `ten-ones` on the open number line, `used-rod` versus `ten-units`. Strategy skills (make ten, count on, doubles, place-value add) gain BKT evidence **only** from the efficient strategy, while correctness still counts for the content skill. DreamBox's rule is unpublished; Mathlings' rule is written in `mastery/evidence.ts` and shown to grown-ups. |
-| 5 | **One button plus an open library, a guide per domain** | Khan Kids has one Learning Path button and a browsable Library. Five animal guides each own a domain: Peck for numbers, Sandy for puzzles and memory (khanacademy.org/kids; App Store id1378467217). | **Newton's pick** is the one button: he walks to the suggested area. **The map is the library**: every area is open. Each place has one guide who owns one topic, labelled "Math · Topic" above the guide's head. Unlike Khan Kids, the suggestion has a stated reason the grown-up area can show ("suggested: Lily Pond, because counting is strong and making ten is next"). |
+| 5 | **One button plus an open library, a guide per domain** | Khan Kids has one Learning Path button and a browsable Library. Five animal guides each own a domain: Peck for numbers, Sandy for puzzles and memory (khanacademy.org/kids; App Store id1378467217). | **The suggested place** is the one button: its station glows and the narrator names it (Newton's walk was dropped, Fixed 2026-12-10). **The map is the library**: every area is open. Each place has one guide who owns one topic, labelled "Math · Topic" above the guide's head. Unlike Khan Kids, the suggestion has a stated reason the grown-up area can show ("suggested: Lily Pond, because counting is strong and making ten is next"). |
 | 6 | **Rewards tied to the learning** | Splash Math's aquarium reward was called "completely disconnected from the learning process" (commonsensemedia.org/app-reviews/1st-grade-splash-math-game). Khan Kids uses collections, not points. | Keep the existing rule: a Mathling is earned when a skill is mastered, deterministically (`rewards/catalog.ts`). Extend it with **living scenery**: the guide's place visibly changes as its skills grow (baskets fill, the tower rises). Progress is shown as part of the world, never as a number. No loot, no variable ratio. |
 | 7 | **Accept every correct form; never a dead end** | Todo Math's Equation Maker rejects `6 = 5 + 1` (gettingsmart.com/?p=70193). DreamBox users report answer-validation errors (Common Sense user reviews). Todo's finished levels cannot be revisited (Getting Smart). | **Grader equivalence property tests** become a build gate: every orientation of an equation, every coin combination, every valid partition and every valid sort rule is accepted. **Every area and every activity is always replayable.** |
 | 8 | **Never blocked by sound; adjustable repetition** | Khan Kids can get stuck when the device is muted (educationalappstore.com). Parents asked for a toggle on the auto-repeated instructions (support.khanacademy.org community post 31023561323661). | Every prompt has a caption and an icon, so the game is fully playable on mute. A grown-up setting chooses whether the prompt repeats automatically or plays on tap (Echo the Parrot). The narration volume control (mute, quieter, louder) is on the map, not buried. |
@@ -66,10 +72,9 @@ Legend: **live** = in `SKILL_DAG` today; **charted** = in `story/skills.ts`; **N
 | PK1 Match and count | `number_sense.match` | NEW | P-MATH 3; K.CC.4a | none |
 | | `number_sense.count` | live | P-MATH 1, 4; K.CC.4, K.CC.5 (to 5) | none |
 | PK2 Quick looks | `number_sense.subitize` | NEW | P-MATH 2 (to 5, then structured to 10) | none |
-| PK3 Patterns | `patterns.repeat` | NEW | P-MATH 8 | none |
+| PK3 Patterns | `patterns.repeat` | NEW | P-MATH 7 (fixed 2026-12-10; was P-MATH 8) | none |
 | PK4 Sort and describe | `data.sort_classify` | NEW | P-MATH 9; K.MD.3 | `number_sense.count` |
-| | `measurement.attributes` | NEW | P-MATH 9; K.MD.1, K.MD.2 | none |
-| PK5 Where things are | `geometry.position` | NEW | P-MATH 11; K.G.1 | none |
+| PK5 Where things are | `geometry.position` | charted (2026-12-10, Parrot Perch) | P-MATH 10 (fixed 2026-12-10; was P-MATH 11); K.G.A.1 | none |
 
 #### Kindergarten
 
@@ -91,6 +96,7 @@ Legend: **live** = in `SKILL_DAG` today; **charted** = in `story/skills.ts`; **N
 | K6 Shapes | `geometry.shapes_2d` | charted | K.G.2, K.G.4 | `count` |
 | | `geometry.shapes_3d` | charted | K.G.3 | `shapes_2d` |
 | | `geometry.compose` | charted (grade label K/1) | K.G.5, K.G.6, 1.G.2 | `attributes` (change to `shapes_2d` for K entry) |
+| K7 Heavier and lighter | `measurement.compare_weight` | charted (2026-12-10) | K.MD.A.1-2, weight half (ELOF P-MATH 8 for the PreK on-ramp) | `number_sense.compare` |
 
 #### Grade 1
 
@@ -115,7 +121,7 @@ Legend: **live** = in `SKILL_DAG` today; **charted** = in `story/skills.ts`; **N
 | | `place_value.ten_more_less` | charted | 1.NBT.5 | `two_digit` |
 | | `base_ten.add_100` | charted | 1.NBT.4 | `two_digit`, `add_within_20` |
 | | `base_ten.subtract_tens` | NEW | 1.NBT.6 | `ten_more_less` |
-| 1-5 Length, time, data | `measurement.compare_length` | charted | 1.MD.1 | `compare` (+ `attributes`) |
+| 1-5 Length, time, data | `measurement.compare_length` | charted | 1.MD.1 (and K.MD.A.2 length, #68) | `compare` |
 | | `measurement.length_units` | charted | 1.MD.2 | `compare_length` |
 | | `time.hour_half` | charted | 1.MD.3 | `count` |
 | | `data.picture_graph` | charted | 1.MD.4 | `compare` (+ `sort_classify`) |
@@ -164,7 +170,7 @@ Legend: **live** = in `SKILL_DAG` today; **charted** = in `story/skills.ts`; **N
    - Merge the NEW SkillIds and the K-2 charted ones into `SKILL_DAG`. The existing `story.test.ts` check (no cycles, graphs kept together) runs over the merged graph.
    - Add metadata to `SkillNode`: `domain`, `grade: "PK" | "K" | "1" | "2" | "3"`, `standards: string[]` (CCSS or ELOF codes), `topic` (the child-facing topic word).
 2. **Prerequisites stop being locks.** `isUnlocked` is no longer called by the map or the session. The edges feed:
-   - `readiness(skill)`: the product of the prerequisites' P(known). It drives Newton's pick and the on-ramp (section 3.3).
+   - `readiness(skill)`: the product of the prerequisites' P(known). It drives the suggested place and the on-ramp (section 3.3).
    - the existing selector's starting difficulty.
 3. **Gateways keep one job:** they mark the guardian Mathlings and the checkpoints `placement/placement.ts` probes. Placement gains one PreK gate (`number_sense.subitize`) ahead of `number_sense.count`.
 4. **New edges on live skills:**
@@ -173,7 +179,7 @@ Legend: **live** = in `SKILL_DAG` today; **charted** = in `story/skills.ts`; **N
    - `subtraction.take_away_10` gains `operations.join_separate_10`.
    - `geometry.compose` K entry: `shapes_2d`.
    - `data.picture_graph` gains `data.sort_classify`.
-   - `measurement.compare_length` gains `measurement.attributes`.
+   - ~~`measurement.compare_length` gains `measurement.attributes`.~~ Fixed 2026-12-10: `measurement.attributes` is not charted; weight is `measurement.compare_weight` at Butterfly Meadow and length stays `compare_length` at Kite Ridge.
 5. **Mathlings catalogue:** one Mathling per skill, so 60 new creatures across the 68 skills. Their art is a separate stream (see 6). A skill mastered before its creature is drawn earns a placeholder card **with the creature's name only**, never invented art.
 
 ---
@@ -182,9 +188,9 @@ Legend: **live** = in `SKILL_DAG` today; **charted** = in `story/skills.ts`; **N
 
 ### 3.1 Areas and their labels
 
-Every area's label is **"Math · Topic"**, shown above the guide's head. The `subject` field is generic: if a later subject ships, it becomes "Reading · Letters" and so on. Every v1 area is honestly Math. Patterns and sorting are math (ELOF P-MATH 8 and 9), so they are not given a separate "Logic" subject.
+Every area's label is **"Math · Topic"**, shown above the guide's head. The `subject` field is generic: if a later subject ships, it becomes "Reading · Letters" and so on. Every v1 area is honestly Math. Patterns and sorting are math (ELOF P-MATH 7 and 9), so they are not given a separate "Logic" subject.
 
-**Mathlings Jungle (PreK-1 number core): 7 places, 3 of them new**
+**Mathlings Jungle (PreK-1 number core): 9 places, 5 of them new** (Butterfly Meadow and Parrot Perch added 2026-12-10)
 
 | Place (id) | Guide | Label above the guide | Skills, in teaching order | Band |
 |---|---|---|---|---|
@@ -194,7 +200,9 @@ Every area's label is **"Math · Topic"**, shown above the guide's head. The `su
 | **Hammock Hollow** (`hammock_hollow`, NEW) | Zen the Sloth (cast; drops and gathers coconuts slowly) | Math · Adding & Taking Away | `join_separate_10`, `number_bonds_10`, `story_problems_10`, `fluency.within_5` | K |
 | Lily Pond (`fact_forest`) | Rhythm the Frog | Math · Adding to 20 | `make_ten`, `count_on`, `doubles_near`, `add_within_20` | K-1 |
 | Tower Cliffs (`place_valley`) | Atlas the Gorilla | Math · Tens & Ones | `teen`, `two_digit`, `compare_two_digit` | K-1 |
-| Seesaw River (`balance_bay`) | Pixel the Chameleon | Math · Equal Sides | `measurement.attributes` (heavier and lighter), `equality.relation`, `equality.unknown_position` | PK-1 |
+| Seesaw River (`balance_bay`) | Pixel the Chameleon | Math · Equal Sides | `equality.relation`, `equality.unknown_position` (equality only; weight moved to Butterfly Meadow, Fixed 2026-12-10) | 1 |
+| **Butterfly Meadow** (`butterfly_meadow`, NEW 2026-12-10) | Journey the Butterfly (cast; so light she rests on a flower) | Math · Heavier & Lighter | `measurement.compare_weight` | K |
+| **Parrot Perch** (`parrot_perch`, NEW 2026-12-10) | Echo the Parrot (cast; says each position word twice, like an echo) | Math · Above & Below | `geometry.position` | K |
 
 **Coral Reef (Grade 1 subtraction and story problems)**
 
@@ -210,7 +218,7 @@ Every area's label is **"Math · Topic"**, shown above the guide's head. The `su
 | Place | Guide | Label | Skills |
 |---|---|---|---|
 | Cloud Meadow | Bluebell the Bluebird | Math · Graphs | `picture_graph`, `bar_graph`, `data.line_plot_whole` |
-| Kite Ridge | Albert the Albatross | Math · Measuring Length | `compare_length`, `length_units`, `ruler`, `two_units`, `estimate` |
+| Kite Ridge | Albert the Albatross | Math · Measuring Length | `compare_length`, `length_units`, `ruler`, `two_units`, `estimate` (length only; weight is Butterfly Meadow's, Fixed 2026-12-10) |
 | Balloon Port | Hummy the Hummingbird | Math · Skip Counting | `length_problems`, `fives_tens`, `skip_count.hundreds` |
 | Sundial Peak | Gus the Goose | Math · Telling Time | `hour_half`, `five_minutes` |
 
@@ -218,7 +226,7 @@ Every area's label is **"Math · Topic"**, shown above the guide's head. The `su
 
 | Place | Guide | Label | Skills |
 |---|---|---|---|
-| Oasis | Cammie the Camel | Math · Shapes | `geometry.position`, `shapes_2d`, `shapes_3d` |
+| Oasis | Cammie the Camel | Math · Shapes | `shapes_2d`, `shapes_3d` (position words moved to Parrot Perch, Fixed 2026-12-10) |
 | Cactus Garden | Rosie the Roadrunner | Math · Shape Sides & Corners | `attributes`, `quadrilaterals` |
 | Dune Ridge | Finn the Fennec Fox | Math · Building Shapes | `compose`, `rows_columns` |
 | Sunset Tent | Tilly the Tortoise | Math · Equal Shares | `halves_quarters`, `thirds` |
@@ -247,7 +255,7 @@ Every area's label is **"Math · Topic"**, shown above the guide's head. The `su
 ### 3.3 Always open, with a suggested next area
 
 1. **No locks.** `regionUnlocked`, `blockingRegion`, the padlock, the "practise more in X first" wording and the grown-up "Bypass locks" setting are removed. Every shown place is tappable at any time.
-2. **Newton's pick.** One area at a time is suggested. Newton walks to it, a soft leaf trail glows, and he says "Want to visit Lily Pond?" The score is:
+2. **The suggested place.** One area at a time is suggested. Its station glows and the narrator says "Want to visit Lily Pond?" (Superseded 2026-12-10: no animal walks to it; Newton guides only Clean-Up Creek.) The score is:
    - `0.5 × fringe` (ready, meaning readiness ≥ 0.6, and not mastered),
    - `+ 0.3 × due-review weight` (the existing `mastery/retention.ts` retrievability),
    - `+ 0.2 × variety` (not the area of the last 2 sessions),
@@ -258,7 +266,7 @@ Every area's label is **"Math · Topic"**, shown above the guide's head. The `su
 4. **The on-ramp inside any area.** When the child enters an area whose skills are not ready, the selector serves, in order:
    1. the area's own skills at the **lowest rung of their range ladder**, at the concrete tier, with the hint ladder starting at `strategy`;
    2. if predicted success is still below 0.5, **warm-up items** from the place's `warmUp` list (the nearest prerequisite skills), drawn with this area's props. For example, at Tower Cliffs, counting bamboo nuts on a ten-frame.
-   3. After 3 first-try misses in a row, Newton offers, never forces: "Want to try Banana Grove for a bit?"
+   3. After 3 first-try misses in a row, the narrator offers, never forces: "Want to try Banana Grove for a bit?" (Superseded 2026-12-10: the narrator, not Newton.)
 
    Every answer still updates BKT, so mastery earned in any area counts everywhere.
 5. **Skipping ahead is rewarded honestly.** A child who masters `two_digit` without the place's earlier skills gets that Mathling. The scenery reflects the skills actually mastered.
@@ -293,8 +301,8 @@ Every area's label is **"Math · Topic"**, shown above the guide's head. The `su
 | 13 | `compare_quantity:groups` | Bigger Bunch (existing) | Choose the bunch with more, or say they are the same | `compare` | bananas / dots / — | `compare.chose-fewer`, `compare.false-equal`, `compare.missed-equal` | Counters | live |
 | 14 | `pairs:line_up` | Line Them Up | Drag two groups into two rows, one-to-one. The extras stick out | `compare` (K.CC.6 matching) | monkeys and bananas / dots / — | `compare.spread-length` (judged by row length, a conservation error) | **Pairs** (new: two-row snap) | |
 | 15 | `compare_quantity:numerals` | Number Showdown | Two numerals 1-10. Choose the bigger; the hint reveals the quantities beneath | `compare_numerals` (K.CC.7) | (hint shows bananas) / dots / numerals | `compare.chose-fewer`, `compare.digit-shape` | Counters, abstract tier | ★ |
-| 16 | `hundred_chart:fill` | Hundred Grove Gaps | A 1-120 chart with missing tiles: drag the right tile in | `count_120` (1.NBT.1) | fruit chart / grid / numbers | `sequence.decade-transition` (after 39 comes 40, not 310) | **HundredChart** (new) | |
-| 17 | `hundred_chart:path` | Monkey Bars | Move Beaker +1 (right) or +10 (down) to reach a target number | `ten_more_less`, `count_120` | bars / grid / "47 + 10" | `pv.ten-as-one` (moved one square for +10) | HundredChart | |
+| 16 | `hundred_chart:fill` | Pearl Chart Gaps | Octopus Cave (Fixed 2026-12-10; was "Hundred Grove Gaps" in the Jungle): a 1-120 chart with missing tiles: drag the right tile in | `count_120` (1.NBT.1) | pearl chart / grid / numbers | `sequence.decade-transition` (after 39 comes 40, not 310) | **HundredChart** (new) | |
+| 17 | `hundred_chart:path` | Inky's Pearl Path | Octopus Cave (Fixed 2026-12-10; was "Monkey Bars" with Beaker): move Inky +1 (right) or +10 (down) along the pearls to reach a target number | `ten_more_less`, `count_120` | pearls / grid / "47 + 10" | `pv.ten-as-one` (moved one square for +10) | HundredChart | |
 | 18 | `number_line_jump:estimate` | Where Does It Land? | A 0-10, 0-20 or 0-100 line with only its ends labelled. Drag the marker to where n belongs; graded within a tolerance | `count_sequence`, `two_digit` (number-line estimation; ST Math "Estimate On Number Line") | vine / plain line / — | `estimate.log-compression` (small numbers spread too wide) | NumberLine + tolerance grading | |
 | 19 | `tally:bundle` | Tally Sticks | Make tally marks; every fifth is a crossbar, then count by fives and ones | `count`, `fives_tens` | sticks / marks / numeral | `tally.no-bundle`, `count.off-by-one` | **Pairs** (stack mode) | |
 
@@ -307,7 +315,7 @@ Every area's label is **"Math · Topic"**, shown above the guide's head. The `su
 | 22 | `pattern_strip:unit` | Find the Repeat | Draw a vine around the part that repeats (the core unit) | `extend_create` | feathers / shapes / letters | `pattern.no-unit` | PatternStrip | |
 | 23 | `pattern_strip:translate` | Drum to Shapes | Hear or see a clap-stomp pattern, then build it with shapes. Each beat is shown as an icon too, so it works muted | `extend_create` | sounds and icons / shapes / letters | `pattern.no-unit` | PatternStrip | |
 | 24 | `pattern_strip:growing` | Growing Tower | Towers of 1, 3, 5 blocks: build the next | `patterns.growing` | blocks / squares / number sequence | `pattern.repeat-not-grow` | PatternStrip + blocks | |
-| 25 | `sort_bins:odd_one_out` | Which Doesn't Belong | Pick the one that doesn't fit. **Every defensible answer is accepted**; Newton names the rule the child used | `sort_classify`, `attributes` | fruit and animals / shapes / numbers | `sort.no-rule` | **SortBins** (new) | |
+| 25 | `sort_bins:odd_one_out` | Which Doesn't Belong | Pick the one that doesn't fit. **Every defensible answer is accepted**; Palette, Toucan Treetops' guide, names the rule the child used (Fixed 2026-12-10, was Newton) | `sort_classify`, `attributes` | fruit and animals / shapes / numbers | `sort.no-rule` | **SortBins** (new) | |
 
 ### 4.3 Operations and Algebraic Thinking (25)
 
@@ -364,7 +372,7 @@ Every area's label is **"Math · Topic"**, shown above the guide's head. The `su
 
 | # | Id | Name | Mechanic | Skills | C / P / A | Diagnoses | Renderer | W1 |
 |---|---|---|---|---|---|---|---|---|
-| 67 | `balance_equation:heavier` | Which Is Heavier? | Put two jungle objects on the seesaw; it tips; choose heavier, lighter or same | `measurement.attributes` (K.MD.2) | objects / silhouettes / — | `measure.bigger-is-heavier` (size taken for weight) | BalanceScale, object skin | ★ |
+| 67 | `balance_equation:heavier` | Which Is Heavier? | Butterfly Meadow (Fixed 2026-12-10): put two meadow objects on Journey's flower scale; it tips; choose heavier, lighter or same | `measurement.compare_weight` (K.MD.A.1-2, weight) | objects / silhouettes / — | `measure.bigger-is-heavier` (size taken for weight) | BalanceScale, object skin | ★ |
 | 68 | `measure:compare` | Snake Line-Up | Drag two snakes so their ends line up, then pick the longer | `compare_length` (K.MD.2, 1.MD.1) | snakes / bars / — | `measure.unaligned-ends` | **Measure** (new) | |
 | 69 | `measure:order_three` | Tallest Trees | Order three by length; then compare two using the third as a go-between | `compare_length` (1.MD.1, transitivity) | trees / bars / — | `measure.no-transitivity` | Measure | |
 | 70 | `measure:iterate` | Leaf Lengths | Lay leaves end to end along a snake with no gaps or overlaps; count them | `length_units` (1.MD.2) | leaves / units / numeral | `measure.gaps-overlaps`, `count.off-by-one` | Measure | |
@@ -389,7 +397,7 @@ Every area's label is **"Math · Topic"**, shown above the guide's head. The `su
 | 84 | `shape_select:hunt` | Shape Hunt | Tap every triangle in a desert scene, including rotated, skinny and big ones | `shapes_2d` (K.G.2) | scene shapes / outlines / names | `shape.orientation` ("upside-down isn't a triangle"), `shape.prototype` | **ShapeBoard** (select mode) | |
 | 85 | `sort_bins:flat_solid` | Flat or Solid | Sort objects into flat and solid; match a solid to its face prints in the sand | `shapes_3d` (K.G.3) | objects / outlines / names | `shape.face-as-solid` | SortBins | |
 | 86 | `sort_bins:sides_corners` | Sides and Corners | Sort shapes by number of sides or corners; colour and size are distractors | `attributes`, `quadrilaterals` (1.G.1, 2.G.1) | tiles / outlines / numbers | `shape.non-defining-attribute` (sorted by colour) | SortBins | |
-| 87 | `position:place` | Where's Sage? | Place Sage above, below, beside, in front of or behind the rock as Cammie says | `geometry.position` (K.G.1) | 3D-ish props / flat icons / words | `position.left-right-swap`, `position.front-behind` | **PositionScene** (new) | |
+| 87 | `position:place` | Echo Says Where | Parrot Perch (Fixed 2026-12-10; was "Where's Sage?" at the Oasis): Echo says a position word twice and the child puts a feather, a nest or a piece of fruit above, below, beside, in front of or behind the hollow log | `geometry.position` (K.G.A.1) | 3D-ish props / flat icons / words | `position.left-right-swap`, `position.front-behind` | **PositionScene** (new) | |
 | 88 | `shape_board:puzzle` | Oasis Tiles | Fill an outline with pattern-block tiles; rotate pieces to fit (mental rotation, as in ST Math Upright JiJi) | `compose` (K.G.6, 1.G.2) | tiles / outlines / count of pieces | `shape.no-rotation` | ShapeBoard | |
 | 89 | `shape_board:geoboard` | Rubber-Band Shapes | Stretch a band on pegs to make a shape with given sides or corners | `attributes`, `quadrilaterals` (K.G.5, 2.G.1) | pegs / dots / attribute words | `shape.prototype`, `shape.non-defining-attribute` | ShapeBoard (pegs) | |
 | 90 | `fraction_cut:share` | Fair Shares | Cut a flatbread or rectangle into 2, 4 or 3 **equal** shares; unequal cuts show who gets more | `halves_quarters`, `thirds` (1.G.3, 2.G.3) | food / shapes / words "half", "fourth", "third" | `fraction.unequal-parts-halves`, `fraction.more-parts-bigger` | **FractionCut** (new) | |
@@ -441,7 +449,7 @@ Every area's label is **"Math · Topic"**, shown above the guide's head. The `su
 7. **Places (`story/types.ts`).** `Place` gains `subject`, `topic` and `warmUp: SkillId[]`. `REGIONS` in `rewards/catalog.ts` is derived from the open places, never typed twice.
 8. **Session and map.**
    - `shell/session.ts` uses readiness and the on-ramp (3.3) instead of `isUnlocked`.
-   - `worldmap/WorldMapView.tsx` drops the lock and counter code and renders the label chip and Newton's pick.
+   - `worldmap/WorldMapView.tsx` drops the lock and counter code and renders the label chip and the suggested place's glow.
    - The settings `bypassLocks` field is migrated away (snapshot v2 keeps importing).
 
 ### 5.2 Renderer families
@@ -476,13 +484,13 @@ Effort: S ≤ 2 days, M 3-5 days, L 1-2 weeks, XL 2-4 weeks (single developer; e
 
 | Wave | Content | Effort | Exit check |
 |---|---|---|---|
-| **0: open world** | Remove locks, counters and `bypassLocks`. Add readiness, Newton's pick and the on-ramp. Move subject and topic into `Place` and draw the label chip. | M | Every place tappable on a fresh profile. Map shows no numerals. Session never returns `null` in any area. Playwright pass on the map. |
+| **0: open world** | Remove locks, counters and `bypassLocks`. Add readiness, the suggested place and the on-ramp. Move subject and topic into `Place` and draw the label chip. | M | Every place tappable on a fresh profile. Map shows no numerals. Session never returns `null` in any area. Playwright pass on the map. |
 | **1a: 16 reuse kinds** | The 16 kinds listed in section 4. Add the K skills `count_sequence`, `one_more_less`, `compare_numerals`, `join_separate_10`, `number_bonds_10`, `story_problems_10`, `within_5`, `count_on`, `unknown_position`, `subtract_tens` to `SKILL_DAG` with standards metadata. Add invariants 1, 2, 3, 4 and 7. | L | 23 kinds playable. About 1,800 items. All invariants green. Strategy tag on #38. |
 | **1b: small runtime additions** | The other 8 starred kinds. Open Hammock Hollow (Zen). | M | 31 kinds. |
 | **2: number core families** | SortBins, PatternStrip, Pairs, NumberBond, BarModel, HundredChart, Trace. Open Toucan Treetops, Jaguar Rocks and the Coral Reef. | XL | About 55 kinds. Jungle and Reef complete. |
 | **3: measurement, time, data, money** | Measure, Clock, GraphBuilder, CoinTray, PlaceCards. Open the Sky Isles, Switchback Trail and Summit Market. | XL | About 72 kinds. |
 | **4: geometry and arrays** | ShapeBoard, FractionCut, ArrayGrid, PositionScene. Open the Sunny Desert, Acacia Shade, Pine Hollow and Snow Lodge. | XL | All 91 kinds. The full PreK-2 scope playable. |
-| **5: evidence** | On-device pre and post probes per strand. Grown-up strand chart with percentages and the reason for Newton's pick. Formal Playwright and axe suite per renderer family. | L | Per-strand gain is visible to grown-ups, measured locally only. |
+| **5: evidence** | On-device pre and post probes per strand. Grown-up strand chart with percentages and the reason for the suggested place. Formal Playwright and axe suite per renderer family. | L | Per-strand gain is visible to grown-ups, measured locally only. |
 
 The Godot build (`godot/`) stays at its current 7 activities. Matching all 91 kinds there would roughly double every wave, so the React app is the source build.
 
@@ -492,13 +500,13 @@ The Godot build (`godot/`) stays at its current 7 activities. Matching all 91 ki
 
 | Risk | Why it matters | Mitigation | What would show the design is wrong |
 |---|---|---|---|
-| **Open areas let a young child wander into work far above their level** | A 4-year-old at Snow Lodge meets 3-digit regrouping. | The on-ramp (range ladder floor, warm-up skills, Newton's offer after 3 misses). | In playtests, first-try success below 50% across the first 10 items in an unready area, or the child leaving within 2 minutes, in more than 1 in 4 visits. Then add a soft "near-ready" ring of places around Newton's pick (still never a lock). |
+| **Open areas let a young child wander into work far above their level** | A 4-year-old at Snow Lodge meets 3-digit regrouping. | The on-ramp (range ladder floor, warm-up skills, the narrator's offer after 3 misses). | In playtests, first-try success below 50% across the first 10 items in an unready area, or the child leaving within 2 minutes, in more than 1 in 4 visits. Then add a soft "near-ready" ring of places around the suggested place (still never a lock). |
 | **Variety hurts practice** | A new mechanic costs a 5-year-old learning time. With 91 kinds, practice per mechanic may thin out, and BKT sees noisier evidence. | The selector rotates kinds within a skill only after 2 successes on the current kind. Each kind's first item opens with the `worked` demonstration. Elo per item absorbs the difficulty differences between kinds. | Time to first correct on a new kind stays above 3 attempts, or mastery takes more than 1.5 times the attempts of today's 7-kind baseline for the same skill (measure it from the `attempts` log). |
 | **Build size and grading quality** | 15 renderer families is a lot of surface. DreamBox's most common complaint is wrong grading. | Invariant 3 (equivalence property tests). One shared scene runtime. Families shipped in waves. | Any grading defect found in playtest that the property tests missed means the canonicaliser model is too narrow. Widen the tests before adding kinds. |
 | **The "better than the leaders" claim rests on design, not efficacy** | Most competitor evidence is vendor-produced. ST Math's only randomized trial was null. DreamBox's K-1 effect is small (+0.11). | Wave 5's local pre and post probes. The claim is stated only as "covers the full CCSS K-2 scope with every strand manipulable, transparent and adaptive", not as proven better outcomes. | Probes show no per-strand gain over 4 weeks of normal use. |
 | **Peek (quick looks) slipping toward a timer** | Subitizing research uses brief exposure; Mathlings bans timers. | Child-controlled peek with unlimited repeats, a strategy tag rather than a time score, and no penalty. | If peek-and-count makes the subitizing item meaningless (children count during long peeks), keep it as concrete-only practice and assess subitizing through #6 Jaguar Spots instead. |
-| **Zen's two roles** | Zen hosts Hammock Hollow and also offers the slow breath on a third miss. | Keep both: the breath line is Zen's character at every place. | Children treat Zen's breath as "go to Hammock Hollow". Then the place moves to Rhythm's far bank. |
-| **Patterns and position have no CCSS K-2 code** | The standards metadata check (invariant 7) needs a code. | Use ELOF P-MATH codes. | ELOF numbering differs from what is cited here; check before external use. |
+| ~~**Zen's two roles**~~ (resolved 2026-12-10) | Zen hosted Hammock Hollow and also offered the slow breath on a third miss everywhere. | Resolved: Zen guides Hammock Hollow only. The third-miss breath comes from the guide of the place being played, in its corner, with the breathing circle in its speech bubble (`player/feedback/CalmBreath.tsx`). | None left. |
+| **Patterns have no CCSS K-2 code** (position words are K.G.A.1, fixed 2026-12-10) | The standards metadata check (invariant 7) needs a code. | Use ELOF P-MATH codes (patterns P-MATH 7; position P-MATH 10, checked 2026-12-10 against headstart.gov). | ELOF numbering differs from what is cited here; check before external use. |
 | **Labels to pre-readers** | "Math · Counting" is text, and most PreK children cannot read it. | Every chip has an icon and is spoken on focus or tap. Grown-ups are the main readers. | Playtests show children ignore or are distracted by the chips. Then calm mode's hide-until-focus behaviour becomes the default for the child profile. |
 | **60 new Mathlings need art** | The rewards rely on creatures, and the art must follow the BrainBuddies jungle spec and the Lucas and Friends style. | Name-only cards until drawn. Art is a separate stream. | The children's motivation drops when cards are blank. |
 | **Godot falls behind** | Godot users see 7 kinds against 91. | Declare the React app the source build. | Tyler decides Godot is the shipping target. Then every wave's effort roughly doubles. |

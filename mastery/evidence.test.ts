@@ -26,6 +26,14 @@ describe("mastery evidence", () => {
     expect(rangeShown("number_sense.count", solved(1, 2, 3, 4), ladders)).toBe(false);
   });
 
+  it("counts only items still on the skill's ladder: a save's retagged or removed ids are no evidence", () => {
+    const stale = solvedFromAttempts(
+      ["fact:7-3", "fact:9-4", "fact:12-5", "t:9"].map((activityId) => ({ activityId, skills: ["number_sense.count"], correct: true })),
+    );
+    expect(rangeShown("number_sense.count", stale, ladders)).toBe(false); // one current item, not four
+    expect(rungCost(items[0], stale, ladders)).toBe(rungCost(items[0], solved(9), ladders)); // the rung is set by t:9 alone
+  });
+
   it("holds P(known) just under the threshold until the range is shown, and never un-masters", () => {
     expect(gatedPKnown(0.9, 0.98, false)).toBeLessThan(MASTERY_THRESHOLD);
     expect(gatedPKnown(0.9, 0.98, true)).toBe(0.98);

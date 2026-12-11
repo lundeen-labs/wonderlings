@@ -177,19 +177,77 @@ const rows: Row[] = [
 
   // ---- balance_equation ----
   {
-    // missing left; visible Expr side sums to 7 but relational answer is 2.
-    // Child types 7 (computed the sum) → operator-on-equals.
+    // "3 + 4 = ? + 5": the full side sums to 7 but the box is 2.
+    // Child puts 7 in the box (computed the sum) → operator-on-equals.
     name: "equality operator-on-equals (computed the sum)",
     activity: {
       ...base,
       id: "be",
       type: "balance_equation",
       left: { left: 3, op: "+", right: 4 },
-      right: 2,
-      missing: "left",
+      right: { left: 2, op: "+", right: 5 },
+      missing: "right",
+      unknown: "left",
     },
     answer: { kind: "count", value: 7 },
     expected: "equality.operator-on-equals",
+  },
+  {
+    // "3 + 4 = ? + 5" answered 12: every number added up (3 + 4 + 5).
+    name: "equality added-all (added every number)",
+    activity: {
+      ...base,
+      id: "be-all",
+      type: "balance_equation",
+      left: { left: 3, op: "+", right: 4 },
+      right: { left: 2, op: "+", right: 5 },
+      missing: "right",
+      unknown: "left",
+    },
+    answer: { kind: "count", value: 12 },
+    expected: "equality.added-all",
+  },
+  {
+    // "? + 3 = 5" answered 8: 5 and 3 added together.
+    name: "equality added-all (? + b = c answered b + c)",
+    activity: {
+      ...base,
+      id: "be-l",
+      type: "balance_equation",
+      left: { left: 2, op: "+", right: 3 },
+      right: 5,
+      missing: "left",
+      unknown: "left",
+    },
+    answer: { kind: "count", value: 8 },
+    expected: "equality.added-all",
+  },
+  {
+    // "7 = 8 − 1" is true; calling it false is the "answer comes next" reading of the equals sign.
+    name: "equality operator-on-equals (a true sentence called false)",
+    activity: { ...base, id: "tf-t", type: "balance_equation", left: 7, right: { left: 8, op: "-", right: 1 }, missing: "neither" },
+    answer: { kind: "truth", value: false },
+    expected: "equality.operator-on-equals",
+  },
+  {
+    // "4 + 1 = 3 + 3" is false; calling it true skipped working out a side.
+    name: "equality missed-unequal (a false sentence called true)",
+    activity: {
+      ...base,
+      id: "tf-f",
+      type: "balance_equation",
+      left: { left: 4, op: "+", right: 1 },
+      right: { left: 3, op: "+", right: 3 },
+      missing: "neither",
+    },
+    answer: { kind: "truth", value: true },
+    expected: "equality.missed-unequal",
+  },
+  {
+    name: "equality true/false answered with a count is not diagnosed",
+    activity: { ...base, id: "tf-c", type: "balance_equation", left: 6, right: 6, missing: "neither" },
+    answer: { kind: "count", value: 6 },
+    expected: undefined,
   },
   {
     name: "equality off-by-one (correct 7, answered 8)",

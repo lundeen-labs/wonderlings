@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { CONTENT } from "../content";
+import { CONTENT, WAITING_CONTENT } from "../content";
 import type { Activity } from "../core/types";
 import { REGIONS } from "../rewards/catalog";
-import { boardThemeFor, guideFor, JUNGLE_REGIONS, regionByType, regionOf } from "./guides";
+import * as guides from "./guides";
+import { boardThemeFor, guideFor, hintVoiceFor, JUNGLE_REGIONS, placeOf, regionByType, regionOf } from "./guides";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 
 const base = { id: "x", cpa: "concrete" as const, promptAudio: "a" };
 
@@ -37,6 +40,24 @@ describe("the jungle guides", () => {
     for (const activity of CONTENT) expect(regionByType(activity), activity.id).toBe(regionOf(activity));
   });
 
+  it("routes a skill to its own land's place, never to the Jungle place that plays the same board", () => {
+    const minus: Activity = { ...base, type: "fact_recall", fact: [5, "-", 3], skills: ["subtraction.within_20"] };
+    expect(placeOf(minus)).toEqual({ land: "reef", place: "kelp_forest" }); // the Coral Reef's, not Lily Pond's
+    expect(() => regionOf(minus)).toThrow(/kelp_forest/); // not playable until Kelp Forest opens
+    const bigHop: Activity = { ...base, type: "number_line_jump", start: 2, target: 5, step: 3, skills: ["operations.join_separate_10"] };
+    expect(placeOf(bigHop)).toEqual({ land: "jungle", place: "hammock_hollow" }); // charted, not open
+    expect(() => regionOf(bigHop)).toThrow(/hammock_hollow/);
+    const oneMore: Activity = { ...base, type: "number_line_jump", start: 2, target: 3, step: 1, skills: ["number_sense.one_more_less"] };
+    expect(regionOf(oneMore)).toBe("number_meadow");
+    const box: Activity = { ...base, type: "balance_equation", left: { left: 2, op: "+", right: 3 }, right: 5, missing: "left", unknown: "left", skills: ["equality.unknown_position"] };
+    expect(regionOf(box)).toBe("balance_bay");
+  });
+
+  it("every item waiting for an unopened place routes away from the live Jungle", () => {
+    expect(WAITING_CONTENT.length).toBeGreaterThan(0);
+    for (const item of WAITING_CONTENT) expect(() => regionOf(item), item.id).toThrow();
+  });
+
   it("an activity with no skill tag falls back to the type rule", () => {
     const make: Activity = { ...base, type: "make_ten", addend: 3, skills: [] };
     expect(regionOf(make)).toBe("fact_forest");
@@ -53,5 +74,21 @@ describe("the jungle guides", () => {
     expect(at({ type: "number_line_jump", start: 7, target: 13, step: 6 })).toBe("pond");
     expect(at({ type: "base_ten_compose", value: 34 })).toBe("cliff");
     expect(at({ type: "balance_equation", left: 2, right: 2, missing: "left" })).toBe("river");
+  });
+
+  it("has no game-wide calmer or celebrator: the place's own guide breathes and celebrates", () => {
+    expect("CALMER" in guides).toBe(false);
+    expect("MILESTONE" in guides).toBe(false);
+    for (const activity of CONTENT) {
+      expect(hintVoiceFor(activity), activity.id).toBe(guideFor(activity)); // one animal per place
+      expect(["zen", "journey"], activity.id).not.toContain(guideFor(activity)); // their places are not open yet
+    }
+  });
+
+  it("no source file brings back CALMER or MILESTONE", () => {
+    for (const file of ["game/guides.ts", "player/ActivityPlayer.tsx", "rewards/FriendshipMoment.tsx"]) {
+      const text = readFileSync(resolve(process.cwd(), file), "utf8"); // vitest runs from the repo root
+      expect(text, file).not.toMatch(/\bCALMER\b|\bMILESTONE\b/);
+    }
   });
 });

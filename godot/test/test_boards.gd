@@ -1,6 +1,6 @@
 extends GutTest
 ## Board engine: tap-to-place, drag-to-snap, send-home, the drawn==counted
-## invariant, locked pieces, the frog, regrouping ten ones, the balance, and the
+## invariant, locked pieces, the number-line marker, regrouping ten ones, the balance, and the
 ## pointer path driven with real input events.
 
 var holder: Control
@@ -81,21 +81,21 @@ func test_make_ten_counts_only_added_berries_and_locks_prefill() -> void:
 	assert_true(Story.grade(b.activity, b.answer()))
 
 
-func test_number_line_frog_steps_hops_and_answers_position() -> void:
+func test_number_line_marker_steps_hops_and_answers_position() -> void:
 	var b := _board({"id": "nl", "type": "number_line_jump", "start": 2, "target": 5, "skills": ["number_sense.count"]}) as NumberLineBoard
-	assert_eq(b.answer(), 2, "the frog starts on its start pad")
-	b.step(b.frog, 1)
-	b.step(b.frog, 1)
+	assert_eq(b.answer(), 2, "the marker starts on its start vine")
+	b.step(b.marker, 1)
+	b.step(b.marker, 1)
 	assert_eq(b.answer(), 4)
-	b.tap(b.frog)
-	assert_eq(b.answer(), 4, "a tap doesn't move the frog")
+	b.tap(b.marker)
+	assert_eq(b.answer(), 4, "a tap doesn't move the marker")
 	b.hop_to(5)
 	assert_eq(b.answer(), 5)
-	b._on_drag_started(b.frog)
-	b.frog.position = Vector2(b.MARGIN + 7.3 * b.PITCH, 999) - b.frog.size / 2.0
-	b._on_dragged(b.frog)
-	b.drop(b.frog)
-	assert_eq(b.answer(), 7, "drag clicks onto the nearest pad, and stays on the log")
+	b._on_drag_started(b.marker)
+	b.marker.position = Vector2(b.MARGIN + 7.3 * b.PITCH, 999) - b.marker.size / 2.0
+	b._on_dragged(b.marker)
+	b.drop(b.marker)
+	assert_eq(b.answer(), 7, "drag clicks onto the nearest pad, and stays on the line")
 
 
 func test_base_ten_regroups_ten_ones_into_a_ten() -> void:
@@ -143,6 +143,20 @@ func test_balance_state_and_tilt() -> void:
 	b.tap(b.pieces[3])
 	assert_eq(b.state(), "too many")
 	assert_gt(b.beam_angle, 0.0)
+
+
+func test_balance_given_stones_and_true_false() -> void:
+	var a := {"id": "box", "type": "balance_equation", "left": {"a": 2, "op": "+", "b": 3}, "right": 5, "missing": "left", "unknown": "left", "skills": ["equality.unknown_position"]}
+	var b := _board(a) as BalanceBoard
+	assert_eq(b.given(), 3, "three stones already on the child's pan")
+	for p in b.pieces.slice(0, 2):
+		b.tap(p)
+	assert_eq(b.state(), "balanced", "2 more beside the 3 make 5")
+	var tf := {"id": "tf", "type": "balance_equation", "left": 4, "right": {"a": 3, "op": "+", "b": 3}, "missing": "neither", "skills": ["equality.relation"]}
+	var j := _board(tf) as BalanceBoard
+	assert_eq(j.answer(), null, "no verdict yet")
+	j.choose(false)
+	assert_true(Story.grade(tf, j.answer()), "4 = 3 + 3 is false")
 
 
 func test_compare_and_fact_boards() -> void:
@@ -215,7 +229,7 @@ func test_a_ten_made_from_ones_can_be_put_away_by_dragging_it_out() -> void:
 	assert_eq(b.answer(), 0)
 
 
-func test_frog_ignores_pad_clicks_while_the_board_is_locked() -> void:
+func test_marker_ignores_vine_clicks_while_the_board_is_locked() -> void:
 	var b := _board({"id": "nl", "type": "number_line_jump", "start": 2, "target": 5, "skills": ["number_sense.count"]}) as NumberLineBoard
 	b.set_interactive(false)
 	var ev := InputEventMouseButton.new()

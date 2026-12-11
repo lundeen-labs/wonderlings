@@ -1,5 +1,5 @@
 /**
- * `<Character>`: one jungle companion, animated frame by frame from its illustrated sprite
+ * `<Character>`: one jungle animal, animated frame by frame from its illustrated sprite
  * sequences, as Tyler's BrainBuddies spec chose. Every step of the shared clock picks the frame
  * (`spriteAt`) and swaps the image only when the frame changes. The character appears as soon as
  * its first frame is decoded; a frame that is still on its way leaves the previous one on screen,
@@ -197,7 +197,7 @@ function nameProps(label: string | undefined) {
   return label ? ({ role: "img", "aria-label": label } as const) : ({ "aria-hidden": true } as const);
 }
 
-/** A jungle companion in a given state. */
+/** A jungle animal in a given state. */
 export function Character(props: CharacterProps) {
   return <SpriteView key={props.animal} {...props} />;
 }

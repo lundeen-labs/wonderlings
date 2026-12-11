@@ -1,6 +1,6 @@
 /**
  * The jungle screens' shared pieces: a host animal with a speech bubble, the sparkle-filling
- * progress bar, the padlock, heart and star icons, the button styles and the tap wiggle. The look
+ * progress bar, the padlock, heart, book, blocks, gear and star icons, the button styles and the tap wiggle. The look
  * and motion follow Tyler's age-band animation preferences (soft pop-ups, softly pulsing buttons,
  * wiggle on tap, sparkles, progress bars filling with sparkles); every animation lives in
  * `src/index.css` under "Jungle world", where reduced motion and calm mode stop it.
@@ -49,7 +49,10 @@ export function useTapWiggle(): void {
 }
 
 export interface HostSpeechProps {
-  animal: AnimalId;
+  /** The place's own animal; leave it out on a screen that is no animal's place (an icon stands there instead). */
+  animal?: AnimalId;
+  /** What stands beside the bubble when there is no animal (a neutral icon). */
+  icon?: ReactNode;
   state: CharacterState;
   /** Replays the state (and pops the bubble again) when it changes. */
   pulse?: number;
@@ -62,12 +65,15 @@ export interface HostSpeechProps {
   bubbleKey?: number | string;
 }
 
-/** A host animal beside a speech bubble that pops in. The words carry the meaning; the animal is decorative. */
-export function HostSpeech({ animal, state, pulse = 0, size = 112, reducedMotion, calm, children, testid = "host", bubbleKey }: HostSpeechProps) {
+/**
+ * A host animal (or, on a screen that is no animal's place, a neutral icon) beside a speech bubble that
+ * pops in. The words carry the meaning; the animal or icon is decorative.
+ */
+export function HostSpeech({ animal, icon, state, pulse = 0, size = 112, reducedMotion, calm, children, testid = "host", bubbleKey }: HostSpeechProps) {
   return (
     <div className="flex items-end gap-3" data-testid={testid} data-animal={animal} data-state={state}>
-      <div className="shrink-0" style={{ width: size, height: size }}>
-        <Character animal={animal} state={state} pulse={pulse} size={size} reducedMotion={reducedMotion} calm={calm} />
+      <div aria-hidden="true" className="flex shrink-0 items-center justify-center" style={{ width: size, height: size }}>
+        {animal ? <Character animal={animal} state={state} pulse={pulse} size={size} reducedMotion={reducedMotion} calm={calm} /> : icon}
       </div>
       <div
         key={bubbleKey ?? pulse}
@@ -104,6 +110,50 @@ export function HeartIcon({ filled, size = 24 }: { filled: boolean; size?: numbe
         strokeDasharray={filled ? undefined : "3 2.4"}
       />
       {filled && <path d="M 7,8.6 Q 7.8,7 9.6,7.2" fill="none" stroke="#FFFFFF" strokeWidth={1.8} strokeLinecap="round" />}
+    </svg>
+  );
+}
+
+/** An open storybook: the narrator's mark, where a story line is told by no animal. */
+export function BookIcon({ size = 22 }: { size?: number }) {
+  return (
+    <svg aria-hidden="true" focusable="false" width={size} height={size} viewBox="0 0 24 24" data-icon="book">
+      <path d="M 12,6.4 C 9.4,4.6 6,4.4 2.8,5.2 V 19 C 6,18.2 9.4,18.4 12,20.2 Z" fill="#FFFFFF" stroke={PALETTE.ink} strokeWidth={1.8} strokeLinejoin="round" />
+      <path d="M 12,6.4 C 14.6,4.6 18,4.4 21.2,5.2 V 19 C 18,18.2 14.6,18.4 12,20.2 Z" fill={PALETTE.golden} stroke={PALETTE.ink} strokeWidth={1.8} strokeLinejoin="round" />
+      <path d="M 5.4,9 Q 7.6,8.4 9.6,9.4 M 5.4,12.2 Q 7.6,11.6 9.6,12.6" fill="none" stroke={PALETTE.ink} strokeWidth={1.3} strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** A light bulb: the hint button's mark (the shape, not the colour, says "a hint"). */
+export function HintIcon({ size = 22 }: { size?: number }) {
+  return (
+    <svg aria-hidden="true" focusable="false" width={size} height={size} viewBox="0 0 24 24" data-icon="hint">
+      <path d="M 12,2.8 A 6.6,6.6 0 0 1 16,14.6 V 16.6 H 8 V 14.6 A 6.6,6.6 0 0 1 12,2.8 Z" fill={PALETTE.golden} stroke={PALETTE.ink} strokeWidth={2} strokeLinejoin="round" />
+      <path d="M 8.6,19 H 15.4 M 9.8,21.4 H 14.2" stroke={PALETTE.ink} strokeWidth={2} strokeLinecap="round" />
+      <path d="M 10,7.6 Q 10.8,6.2 12.4,6.2" fill="none" stroke="#FFFFFF" strokeWidth={1.6} strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** Three stacked toy blocks: the Free play button's mark (no animal: free play is no animal's place). */
+export function BlocksIcon({ size = 22 }: { size?: number }) {
+  return (
+    <svg aria-hidden="true" focusable="false" width={size} height={size} viewBox="0 0 24 24" data-icon="blocks" stroke={PALETTE.ink} strokeWidth={2} strokeLinejoin="round">
+      <rect x={2.5} y={12.5} width={9} height={9} rx={2} fill={PALETTE.coral} />
+      <rect x={12.5} y={12.5} width={9} height={9} rx={2} fill={PALETTE.golden} />
+      <rect x={7.5} y={2.5} width={9} height={9} rx={2} fill={PALETTE.mint} />
+    </svg>
+  );
+}
+
+/** A gear: the Grown-ups button's mark (settings and the grown-ups' hub; no animal). */
+export function GearIcon({ size = 22 }: { size?: number }) {
+  return (
+    <svg aria-hidden="true" focusable="false" width={size} height={size} viewBox="0 0 24 24" data-icon="gear">
+      <circle cx={12} cy={12} r={8.6} fill="none" stroke={PALETTE.ink} strokeWidth={4.4} strokeDasharray="3.4 3.35" />
+      <circle cx={12} cy={12} r={6.4} fill={PALETTE.lavender} stroke={PALETTE.ink} strokeWidth={2} />
+      <circle cx={12} cy={12} r={2.4} fill="#FFFFFF" stroke={PALETTE.ink} strokeWidth={1.8} />
     </svg>
   );
 }

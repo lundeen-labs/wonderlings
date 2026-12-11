@@ -263,7 +263,7 @@ html[data-calm="true"] .jg-card-in { animation: none; }
 }
 
 /* ------------------------------------------------------------------ *
- * Game feel — the play stage + Pip the companion (game/).
+ * Game feel — the play stage + the place animals (game/).
  * Every keyframe below is stopped by the reduced-motion kill-switches at the
  * top of this file (OS query + html[data-reduce-motion]); calm mode drops the
  * celebratory ones too. The faces/poses still change, so meaning survives.

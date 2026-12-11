@@ -13,7 +13,10 @@ describe("StoryMoment", () => {
     if (!beat) throw new Error("a fresh child has the prologue due");
     const onDone = vi.fn();
     render(<StoryMoment beat={beat} onDone={onDone} reducedMotion />);
-    expect(screen.getByRole("dialog")).toHaveTextContent("Hello, explorer! I'm Newton.");
+    expect(screen.getByRole("dialog")).toHaveTextContent("Hello, explorer!");
+    expect(screen.getByRole("dialog")).not.toHaveTextContent("Newton"); // no animal tells the story
+    expect(screen.getByTestId("story-narrator")).toBeInTheDocument(); // the narrator's storybook, not an animal
+    expect(screen.getByRole("dialog").querySelector("[data-animal]")).toBeNull();
     expect(screen.getByTestId("story-go")).toHaveFocus();
     await user.click(screen.getByTestId("story-go"));
     expect(onDone).toHaveBeenCalledWith(beat, true);

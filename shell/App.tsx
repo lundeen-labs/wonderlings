@@ -30,7 +30,7 @@ import {
   type MathlingsDB,
   type NameAudioRow,
 } from "../persistence/db";
-import { WELCOME_BACK } from "../profile/nameLines"; // Newton's hello with the child's name
+import { WELCOME_BACK } from "../profile/nameLines"; // the narrator's hello with the child's name
 import { personalise } from "../profile/profile"; // put the name in a line, or take its slot out
 import { speakTextWithName } from "../audio/speakWithName"; // says a line with the name in the grown-up's voice
 import { type ChoiceKey, type Choices, effectiveChoice } from "../rewards/ChooserView"; // the child's picks
@@ -44,7 +44,7 @@ import { setMasterVolume } from "../audio/volume";
 import WorldMapView from "../worldmap/WorldMapView";
 import { FriendshipMoment } from "../rewards/FriendshipMoment";
 import { JungleBackdrop, type JungleVariant, REGION_VARIANT } from "../game/environment";
-import { HostSpeech, jungleButton, useTapWiggle } from "../game/environment/ui";
+import { GearIcon, HostSpeech, jungleButton, useTapWiggle } from "../game/environment/ui";
 import { needsPlacement, seedPlacement } from "../placement/placement";
 import type { MasteryState } from "../mastery/select";
 import { isDueForReview } from "../mastery/retention";
@@ -106,7 +106,7 @@ const JournalView = lazy(() => import("../story/JournalView"));
 // Screens a child reaches only after the map load on first visit (each its own chunk, precached for offline play),
 // so the entry a tablet parses at launch holds only the map, the activity player and the manipulatives.
 const NameView = lazy(() => import("../profile/NameView")); // first launch only: a grown-up types the child's name, and may record it
-const PlacementView = lazy(() => import("../placement/PlacementView")); // first launch only: Newton's silent warm-up
+const PlacementView = lazy(() => import("../placement/PlacementView")); // first launch only: the silent warm-up
 const MyJungleView = lazy(() => import("../rewards/MyJungleView")); // friends, sticker book and the chooser, in three tabs
 const SandboxView = lazy(() => import("../sandbox/SandboxView")); // free play, opened from the map
 const WorldView = lazy(() => import("../world/WorldView")); // the World map, opened from the globe button
@@ -183,7 +183,7 @@ function Screen({
 
 /**
  * App shell — a dep-free view-state machine over one shared IndexedDB connection.
- *   [first launch only] placement (Newton's silent warm-up, or Skip) → home
+ *   [first launch only] placement (the silent warm-up, or Skip) → home
  *   home (world map) → activity (a region's items) → back to map
  *   home → sandbox (free play: picker ↔ board; writes nothing) → back to map
  *   home → collection (kid-facing, ungated)
@@ -221,7 +221,7 @@ export default function App() {
   const [childName, setChildName] = useState<string | null>(null); // null until a grown-up gives one
   const [nameAudio, setNameAudio] = useState<NameAudioRow | undefined>(undefined); // the recording, when there is one
   const afterNameRef = useRef<View>("home"); // where the first-launch name screen goes next (the warm-up or the map)
-  const welcomedRef = useRef(false); // Newton has said hello with the name this launch
+  const welcomedRef = useRef(false); // the hello with the name was said this launch
   // Rewards: every id owned (stickers, characters, backgrounds, themes) and the child's picks.
   const [rewardIds, setRewardIds] = useState<ReadonlySet<string>>(new Set()); // the rewardsOwned store's ids
   const [choices, setChoices] = useState<Choices>({}); // background, theme and buddy picks
@@ -342,7 +342,7 @@ export default function App() {
 
   // Travel to a land: the Jungle's own journey map, or any other land's page, with the fade into it.
   const openLand = useCallback((landId: string, via: "world" | "signpost") => {
-    setCurrentLandId(landId); // Newton is now in this land
+    setCurrentLandId(landId); // the child is now in this land
     setGreetLand(via === "world"); // a signpost's host is still talking, so the page stays quiet
     setTrip((t) => ({ landId, key: (t?.key ?? 0) + 1 })); // play the trip
     setView(landId === HOME_LAND ? "home" : "land"); // the Jungle keeps its journey map; every other land has a page
@@ -498,7 +498,7 @@ export default function App() {
     setView("collection"); // the friends tab first
   }, []);
 
-  // Newton says hello with the child's name once per launch, when the Jungle map is first on screen
+  // The narrator says hello with the child's name once per launch, when the Jungle map is first on screen
   // with no story moment over it and sound on.
   useEffect(() => {
     if (!ready || view !== "home" || beat || welcomedRef.current || !childName) return; // not the moment
@@ -647,7 +647,6 @@ export default function App() {
           onBack={() => setView("parent")}
           soundAvailable={AUDIO_FEATURE_ENABLED}
           deviceReducesMotion={osReducedMotion}
-          reducedMotion={reducedMotion}
         />
       </Screen>
     );
@@ -658,9 +657,9 @@ export default function App() {
       <Screen view="parent" variant="cliffs" calm={calm} reducedMotion={reducedMotion} grownUp>
         <section data-testid="parent-hub" className="mx-auto flex max-w-3xl flex-col items-stretch gap-6">
           <h1 className="jg-plaque m-0 self-center px-8 py-2 text-3xl font-black">Grown-ups</h1>
-          <HostSpeech animal="sage" state="welcome" size={120} reducedMotion={reducedMotion} calm={calm} testid="parent-host">
+          <HostSpeech icon={<GearIcon size={84} />} state="welcome" size={120} reducedMotion={reducedMotion} calm={calm} testid="parent-host">
             <p className="m-0 text-xl font-bold leading-snug">
-              Hello! I&apos;m Sage. Here are little maths games to play together at home, your settings, and a way to
+              Hello! Here are little maths games to play together at home, your settings, and a way to
               back up progress.
             </p>
           </HostSpeech>
@@ -694,14 +693,22 @@ export default function App() {
     // The play screen stands in the child's chosen background when there is one, else in its place's own painting.
     const variant = picked ? undefined : (regionId && REGION_VARIANT[regionId]) || "journey";
     if (!activity) {
+      const placeAnimal = regionId ? REGIONS.find((r) => r.id === regionId)?.guide : undefined; // the animal of the place the child tapped
+      const nothingNow = (
+        <output className="block text-xl font-bold leading-snug">
+          Nothing to practise here right now. Come back later and there will be more to review!
+        </output>
+      );
       return (
         <Screen background={backgroundId} view="activity-empty" variant={variant} calm={calm} reducedMotion={reducedMotion}>
           <div className="mx-auto flex max-w-2xl flex-col items-center gap-6">
-            <HostSpeech animal="newton" state="celebrate1" reducedMotion={reducedMotion} calm={calm}>
-              <output className="block text-xl font-bold leading-snug">
-                Nothing to practise here right now. Come back later and there will be more to review!
-              </output>
-            </HostSpeech>
+            {placeAnimal ? (
+              <HostSpeech animal={placeAnimal} state="celebrate1" reducedMotion={reducedMotion} calm={calm}>
+                {nothingNow}
+              </HostSpeech>
+            ) : (
+              <div className="jg-plaque px-5 py-4" data-testid="host">{nothingNow}</div> // no place known: the narrator's card, no animal
+            )}
             <button type="button" data-wiggle="" onClick={goHome} className={jungleButton.primary}>
               Back to the map
             </button>

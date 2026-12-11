@@ -1,6 +1,6 @@
 /**
  * The chooser (expansion plan §4, "Where the child chooses"): the child picks the map background
- * ("Places"), the colour theme ("Colours") and the corner companion, a Mathling ("Buddy"), from
+ * ("Places"), the colour theme ("Colours") and the corner buddy, a Mathling ("Buddy"), from
  * what they own. Every item is shown. Ones not earned yet stay visible but cannot be picked: the
  * button is disabled, drawn with a dashed outline and a faded picture, and points with
  * `aria-describedby` at the words saying how to earn it. The current pick is marked by a tick icon
@@ -21,7 +21,7 @@ import { DEFAULT_THEME_ID } from "./applyTheme"; // the theme used when nothing 
 import type { RewardItem } from "./rewardTypes"; // the catalogue item shape
 
 /** The three things a child chooses, the same strings as the keys of the `choices` store. */
-export type ChoiceKey = "background" | "theme" | "companion"; // map scenery, colour set, corner companion
+export type ChoiceKey = "background" | "theme" | "companion"; // map scenery, colour set, corner buddy (the stored key keeps its old name)
 
 /** The child's saved choices, one optional item id per key (unset means the default). */
 export interface Choices {
@@ -44,12 +44,12 @@ export interface ChooserViewProps {
 /** The background used when none is chosen: the jungle path, always owned. */
 export const DEFAULT_BACKGROUND_ID = "background.journey"; // the starting scenery
 
-/** What each key means when the child has not chosen yet; no companion is shown by default. */
+/** What each key means when the child has not chosen yet; no buddy is shown by default. */
 export const DEFAULT_CHOICES: Readonly<Choices> = { background: DEFAULT_BACKGROUND_ID, theme: DEFAULT_THEME_ID }; // the starting looks
 
 /**
  * The item id in effect for one key. Inputs: the saved choices and a key. Returns the saved id, or
- * the default for that key (undefined for the companion). Changes nothing.
+ * the default for that key (undefined for the buddy). Changes nothing.
  */
 export function effectiveChoice(choices: Choices, key: ChoiceKey): string | undefined {
   return choices[key] ?? DEFAULT_CHOICES[key]; // the saved pick wins over the default

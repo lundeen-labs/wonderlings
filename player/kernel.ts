@@ -1,5 +1,6 @@
 import type { SceneEvent } from "../interaction/scene";
-import type { Activity, CpaLevel, Expr, HintHighlight } from "../core/types";
+import type { Activity, CpaLevel, HintHighlight } from "../core/types";
+import { balanceHolds, balanceKey, isJudgeItem } from "../core/balance";
 import { diagnose } from "./diagnose";
 
 /**
@@ -11,6 +12,7 @@ export type Answer =
   | { kind: "count"; value: number } // ten-frame fill, fact recall, balance value
   | { kind: "position"; value: number } // number-line landing tick
   | { kind: "choice"; value: "a" | "b" | "equal" } // compare quantity
+  | { kind: "truth"; value: boolean } // a true/false equation on the seesaw: does it stay level?
   | { kind: "compose"; tens: number; ones: number }; // base-ten composition
 
 export interface Grade {
@@ -60,10 +62,6 @@ export interface RendererProps {
   bigCelebration?: boolean;
 }
 
-function evalExpr(e: Expr): number {
-  return typeof e === "number" ? e : e.op === "+" ? e.left + e.right : e.left - e.right;
-}
-
 /**
  * Grade a committed answer against an activity. Total over the discriminated
  * union — adding an activity variant forces a case here (compile error otherwise).
@@ -96,8 +94,11 @@ export function gradeAnswer(activity: Activity, answer: Answer): Grade {
       break;
     }
     case "balance_equation":
-      // The hidden side's value in content is the answer key; the child supplies it.
-      correct = answer.kind === "count" && answer.value === evalExpr(activity[activity.missing]);
+      // A true/false item is right when the child's verdict is the equation's truth; otherwise the
+      // child supplies the number in the box (the stones they add), which is the answer key.
+      correct = isJudgeItem(activity)
+        ? answer.kind === "truth" && answer.value === balanceHolds(activity)
+        : answer.kind === "count" && answer.value === balanceKey(activity);
       break;
     default: {
       const _exhaustive: never = activity;

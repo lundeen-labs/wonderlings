@@ -1,9 +1,9 @@
 /**
  * One free-play board on the shared {@link Stage}. The same pieces, drag, tap and
  * keyboard moves as the lessons, minus everything that judges: no Done button, no
- * grading, no hints, no "thinking" face. Palette the Toucan, the artist who hosts
- * free play, reacts to the child's hands. A polite live caption counts what is
- * on the board after every move.
+ * grading, no hints, no "thinking" face, and no animal: free play belongs to no
+ * place, so its hello stands beside toy blocks. A polite live caption counts what
+ * is on the board after every move.
  *
  * Nothing here can write: the component is given no database and no session, and
  * its `onAnswer` is never called (there is no commit control). Clear and Back are
@@ -57,7 +57,7 @@ const LABELS: Record<SandboxKind, string> = {
   ten_frame: "Two berry baskets with ten spaces each, and berries to put in them",
   make_ten: "Berry basket with ten spaces, and berries to put in it",
   base_ten: "Tens zone and ones zone, with towers of ten and single blocks to build with",
-  number_line: "Log with lily pads numbered 0 to 20, and a frog to move",
+  number_line: "Log with lily pads numbered 0 to 20, and a marker to move",
   balance: "Seesaw with two empty pans, and stones to put on either side",
 };
 
@@ -218,7 +218,7 @@ export default function SandboxBoard({ kind, reducedMotion, calmMode }: SandboxB
   }
 
   return (
-    // The board and its count only: Palette already said hello on the picker, so no words crowd the toy.
+    // The board and its count only: the picker already said hello beside the toy blocks, so no words crowd the toy.
     <div data-testid={`sandbox-board-${kind}`} className="flex flex-col gap-2">
       <p className="sr-only">Free play! Build anything you like. There is no wrong way here.</p>
       <div className="jg-plaque p-2 sm:p-4">

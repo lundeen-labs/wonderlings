@@ -44,7 +44,7 @@ export const SANDBOX_BOARDS: SandboxBoardInfo[] = [
   { kind: "ten_frame", title: "Berry baskets", icon: "🫐", blurb: "Two baskets of ten and lots of berries." },
   { kind: "make_ten", title: "Make ten", icon: "🧺", blurb: "One basket of ten. How many more to fill it?" },
   { kind: "base_ten", title: "Towers and blocks", icon: "🧱", blurb: "Build numbers from tens and ones." },
-  { kind: "number_line", title: "Frog's log", icon: "🐸", blurb: "Hop the frog from 0 to 20." },
+  { kind: "number_line", title: "Number log", icon: "📍", blurb: "Hop the marker from 0 to 20." },
   { kind: "balance", title: "Seesaw", icon: "⚖️", blurb: "Put stones on both sides. Can you make it even?" },
 ];
 
@@ -244,12 +244,12 @@ export function panCounts(scene: Scene): { left: number; right: number } {
   };
 }
 
-/** The tick the frog sits on (it always occupies one; 0 before it has moved). */
-export function frogTick(scene: Scene): number {
-  const frog = scene.entities.get("marker");
-  const m = frog?.occupies ? /^tick-(\d+)$/.exec(frog.occupies) : null;
+/** The tick the marker sits on (it always occupies one; 0 before it has moved). */
+export function markerTick(scene: Scene): number {
+  const marker = scene.entities.get("marker");
+  const m = marker?.occupies ? /^tick-(\d+)$/.exec(marker.occupies) : null;
   if (m) return Number(m[1]);
-  const last = frog?.data?.tickValue;
+  const last = marker?.data?.tickValue;
   return typeof last === "number" ? last : 0;
 }
 
@@ -278,7 +278,7 @@ export function sandboxCaption(kind: SandboxKind, scene: Scene): string {
       return `${plural(tens, "ten", "tens")} and ${plural(ones, "one", "ones")} is ${tens * 10 + ones}`;
     }
     case "number_line":
-      return `The frog is on ${frogTick(scene)}`;
+      return `The marker is on ${markerTick(scene)}`;
     case "balance": {
       const { left, right } = panCounts(scene);
       const verdict =

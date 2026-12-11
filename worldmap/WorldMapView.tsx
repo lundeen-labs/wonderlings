@@ -2,9 +2,8 @@
  * The home screen: the jungle journey map (Tyler's spec, "Learning Journey Maps"). A dirt trail
  * winds through the four stations, each guided by its jungle animal: Banana Grove (Beaker the
  * Monkey), Lily Pond (Rhythm the Frog), Tower Cliffs (Atlas the Gorilla) and Seesaw River (Pixel
- * the Chameleon). Newton the Elephant, the Jungle's host, is not on the painting: his face sits beside the
- * Jungle's name, as every land page shows its host (Tyler, 2026-11-03: "I want him in his own land like the
- * other animals").
+ * the Chameleon). Beaker the Monkey, the Jungle's host (its first place's animal), shows beside the
+ * Jungle's name, as every land page shows its host. No companion animal stands on the map (2026-12-10).
  *
  * Each station is one button: the guide, with a see-through card over its head saying the subject and
  * topic taught there ("MATH Counting"); the place's name is spoken, not printed. Every place is open (ALL_AREAS_OPEN): no
@@ -19,7 +18,7 @@ import { usePoseOnly } from "../game/characters/motionGate";
 import { HOME_LAND, worldLand } from "../world/graph"; // the Jungle's land id, whose signposts stand on this map, and its host
 import { GlobeButton, HostFace } from "../world/pieces"; // the button that opens the World map, and a host's face
 import { Signposts } from "../world/Signposts"; // the Jungle's signpost arrows to its neighbours
-import { jungleButton, LockIcon } from "../game/environment/ui";
+import { BlocksIcon, BookIcon, GearIcon, HeartIcon, jungleButton, LockIcon } from "../game/environment/ui";
 import { PALETTE } from "../game/palette";
 import { useMediaQuery, useShortScreen } from "../game/viewport";
 import { type BktState, isMastered } from "../mastery/bkt";
@@ -121,7 +120,7 @@ function useLayout(): JourneyLayout {
 const pctX = (layout: JourneyLayout, x: number) => `${(x / layout.width) * 100}%`;
 const pctY = (layout: JourneyLayout, y: number) => `${(y / layout.height) * 100}%`;
 
-/** The Jungle's host, Newton the Elephant, from the World's land table (so his name and sprite match his World map tile). */
+/** The Jungle's host, Beaker the Monkey, from the World's land table (so the name and sprite match the World map tile). */
 const JUNGLE_HOST = worldLand(HOME_LAND)!.host;
 
 const GROUND_SHADOW: CSSProperties = {
@@ -317,7 +316,7 @@ export default function WorldMapView({
           {buddy && <img data-testid="map-buddy" src={buddy.src} alt={`${buddy.name}, your buddy`} className="h-7 w-7 object-contain short:h-5 short:w-5" />} {/* the buddy, small */}
           Mathlings Jungle
           <span data-testid="jungle-host" className="ml-1 inline-flex">
-            <HostFace name={JUNGLE_HOST.name} sprite={JUNGLE_HOST.sprite} size={shortScreen ? 22 : 30} calm={calmMode} reducedMotion /> {/* Newton, the Jungle's host, beside its name as every land page shows its host */}
+            <HostFace name={JUNGLE_HOST.name} sprite={JUNGLE_HOST.sprite} size={shortScreen ? 22 : 30} calm={calmMode} reducedMotion /> {/* Beaker, the Jungle's host, beside its name as every land page shows its host */}
           </span>
         </h1>
         {/* the one instruction, smaller, with the child's name when there is one */}
@@ -401,8 +400,8 @@ export default function WorldMapView({
       <nav ref={navRef} aria-label="More" className={`absolute inset-x-3 bottom-3 z-20 flex justify-center short:bottom-2 ${compact ? "gap-2" : "flex-wrap gap-3"}`}>
         {onOpenSandbox && (
           <button type="button" data-testid="open-sandbox" data-wiggle="" onClick={onOpenSandbox} className={navButton}>
-            <span aria-hidden="true" className="-my-2 block">
-              <Character animal="palette" state="idle" size={navIcon} calm={calmMode} reducedMotion />
+            <span aria-hidden="true" data-testid="sandbox-icon" className="block">
+              <BlocksIcon size={Math.round(navIcon * 0.6)} /> {/* toy blocks, no animal: Palette lives in Toucan Treetops only */}
             </span>
             Free play
           </button>
@@ -415,8 +414,8 @@ export default function WorldMapView({
           className={navButton}
           style={{ background: PALETTE.peach }}
         >
-          <span aria-hidden="true" className="-my-2 block">
-            <Character animal="journey" state="idle" size={navIcon} calm={calmMode} reducedMotion />
+          <span aria-hidden="true" data-testid="friends-icon" className="block">
+            <HeartIcon filled size={Math.round(navIcon * 0.6)} /> {/* a heart, no animal: Journey lives in Butterfly Meadow only */}
           </span>
           Jungle Friends
         </button>
@@ -429,8 +428,8 @@ export default function WorldMapView({
             className={navButton}
             style={{ background: PALETTE.mint }}
           >
-            <span aria-hidden="true" className="-my-2 block">
-              <Character animal="echo" state="idle" size={navIcon} calm={calmMode} reducedMotion />
+            <span aria-hidden="true" data-testid="journal-icon" className="block">
+              <BookIcon size={Math.round(navIcon * 0.6)} /> {/* a book, no animal: Echo lives in Parrot Perch only */}
             </span>
             My Journal
           </button>
@@ -444,8 +443,8 @@ export default function WorldMapView({
           className={navButton}
           style={{ background: PALETTE.lavender }}
         >
-          <span aria-hidden="true" className="-my-2 block">
-            <Character animal="sage" state="idle" size={navIcon} calm={calmMode} reducedMotion />
+          <span aria-hidden="true" data-testid="grown-ups-icon" className="block">
+            <GearIcon size={Math.round(navIcon * 0.6)} /> {/* a gear, no animal: Sage lives in Jaguar Rocks only */}
           </span>
           Grown-ups
         </button>

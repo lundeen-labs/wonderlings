@@ -9,17 +9,24 @@
  * | place_valley   | Tower Cliffs  | Atlas the Gorilla    | bamboo tens and nut ones, teen crates     |
  * | balance_bay    | Seesaw River  | Pixel the Chameleon  | the log seesaw with river stones          |
  *
- * Around every activity: Newton the Elephant gives the hint ladder, Echo the Parrot reads the
- * prompt again, Zen the Sloth offers a slow breath on a third miss and Journey the Butterfly flies
- * in when a skill is mastered.
+ * Around every activity: the place's own animal gives the hint ladder and corrections, in its own
+ * voice (there is no companion animal, 2026-12-10). The same guide, in its corner, breathes with the child
+ * on a third miss and gives the biggest cheer when a skill is mastered: Zen the Sloth lives only in Hammock
+ * Hollow and Journey the Butterfly only in Butterfly Meadow, never in every activity. Echo the Parrot lives only in Parrot Perch;
+ * the place's own guide says the prompt again when tapped.
  *
- * The region an activity belongs to comes from its skill (the same skill-to-region table the
- * world map and the session use), so the guide is always the one whose region the child entered.
+ * The region an activity belongs to comes from its skill (the place in `story/lands.ts` that teaches
+ * it, whose Jungle places are the world map's regions with the same ids and skills), so the guide is
+ * always the one whose region the child entered.
  */
 
 import type { Activity } from "../core/types";
 import type { AnimalId } from "./characters";
-import { REGIONS } from "../rewards/catalog";
+import { NARRATOR, type Speaker } from "./characters/types"; // the storyteller, when no place is known
+import { LANDS } from "../story/lands"; // every land's places and the skills each teaches
+
+/** The Jungle's land id in `story/lands.ts`: the land whose live places are the four regions. */
+const JUNGLE_LAND_ID = "jungle";
 
 export type JungleRegionId = "number_meadow" | "fact_forest" | "place_valley" | "balance_bay";
 
@@ -37,13 +44,6 @@ export const JUNGLE_REGIONS: Record<JungleRegionId, JungleRegion> = {
   place_valley: { id: "place_valley", name: "Tower Cliffs", guide: "atlas" },
   balance_bay: { id: "balance_bay", name: "Seesaw River", guide: "pixel" },
 };
-
-/** The patient teacher who gives every hint (spec: "Wise Elephant ... patient teacher"). */
-export const HINT_GUIDE: AnimalId = "newton";
-/** Offers a slow breath after a third miss (spec: "Zen the Sloth ... breathing techniques, patience"). */
-export const CALMER: AnimalId = "zen";
-/** Flies in when a skill is mastered (spec: "celebrates learning milestones as personal growth"). */
-export const MILESTONE: AnimalId = "journey";
 
 function isJungleRegion(id: string): id is JungleRegionId {
   return Object.hasOwn(JUNGLE_REGIONS, id);
@@ -76,18 +76,51 @@ export function regionByType(activity: Activity): JungleRegionId {
   }
 }
 
-/** The region an activity belongs to: its first skill's region, else the content table by type. */
-export function regionOf(activity: Activity): JungleRegionId {
+/** Where an activity is taught: a land and one of its places. */
+export interface PlaceHome {
+  land: string;
+  place: string;
+}
+
+/**
+ * The place an activity belongs to, in any land: the place whose skills include the activity's first
+ * skill that any place teaches (`story/lands.ts`, open or charted), else, for an item no place lists,
+ * the Jungle's content table by type. A skill routes to its own land's place, so Kelp Forest's
+ * subtraction facts are the Coral Reef's, never Lily Pond's.
+ */
+export function placeOf(activity: Activity): PlaceHome {
   for (const skill of activity.skills) {
-    const region = REGIONS.find((r) => r.skills.includes(skill));
-    if (region !== undefined && isJungleRegion(region.id)) return region.id;
+    for (const land of LANDS) {
+      const place = land.places.find((p) => p.skills.includes(skill));
+      if (place !== undefined) return { land: land.id, place: place.id };
+    }
   }
-  return regionByType(activity);
+  return { land: JUNGLE_LAND_ID, place: regionByType(activity) };
+}
+
+/**
+ * The live Jungle region an activity belongs to (its guide, story and board come from it). An item whose
+ * skills belong to another land, or to a Jungle area that has not opened, has no region: asking for one
+ * throws, because such an item must never be played until its place opens (`content/index.ts` keeps it
+ * out of `CONTENT`).
+ */
+export function regionOf(activity: Activity): JungleRegionId {
+  const home = placeOf(activity);
+  if (home.land === JUNGLE_LAND_ID && isJungleRegion(home.place)) return home.place;
+  throw new Error(`${activity.id} belongs to ${home.land}/${home.place}, not a live Jungle place, so it cannot be played yet`);
 }
 
 /** The guide who hosts this activity. */
 export function guideFor(activity: Activity): AnimalId {
   return JUNGLE_REGIONS[regionOf(activity)].guide;
+}
+
+/**
+ * Who says an activity's hints and corrections: the animal of the place being played, in its own voice,
+ * else (no activity, so no place known) the narrator. No single animal gives hints across the game.
+ */
+export function hintVoiceFor(activity?: Activity): Speaker {
+  return activity ? guideFor(activity) : NARRATOR; // the place's own animal; the storyteller when no place is known
 }
 
 /** Which board an activity is played on, so its slots and frame are drawn as that place. */
@@ -104,7 +137,15 @@ export type NumberLineTheme = "pond" | "vines" | "bed";
 export function numberLineTheme(activity: Activity): NumberLineTheme {
   if (activity.type !== "number_line_jump") return "pond";
   if (regionOf(activity) === "fact_forest") return "pond";
+  // One more and one less are counting (K.CC.B.4c), on Beaker's vines both ways: the monkeys falling off
+  // the bed are taking from, which is Hammock Hollow's idea.
+  if (isOneMoreLess(activity)) return "vines";
   return (activity.step ?? activity.target - activity.start) < 0 ? "bed" : "vines";
+}
+
+/** A Banana Grove hop of exactly one, on or back: "one more, one less", told in counting words. */
+export function isOneMoreLess(activity: Activity): boolean {
+  return activity.type === "number_line_jump" && activity.skills.includes("number_sense.one_more_less");
 }
 
 /**

@@ -7,8 +7,8 @@ import { friendshipWords } from "./FriendshipMoment";
 const ALL = new Set(MATHLINGS.map((m) => m.id));
 
 describe("Jungle Friends", () => {
-  it("has every one of the ten animals exactly once", () => {
-    expect(FRIENDS.map((f) => f.animal).sort()).toEqual(Object.keys(ANIMALS).sort());
+  it("has every jungle animal exactly once, and not Newton, whose place is in Rainy Wetlands", () => {
+    expect(FRIENDS.map((f) => f.animal).sort()).toEqual(Object.keys(ANIMALS).filter((id) => id !== "newton").sort());
   });
 
   it("only uses the stored Mathling ids, so progress saved before the revamp still counts", () => {
@@ -31,9 +31,56 @@ describe("Jungle Friends", () => {
     }
   });
 
-  it("Newton grows at the gateway checkpoints and Journey with every skill", () => {
-    const newton = FRIENDS.find((f) => f.animal === "newton");
-    expect([...(newton?.mathlingIds ?? [])].sort()).toEqual(MATHLINGS.filter((m) => m.gateway).map((m) => m.id).sort());
+  it("no friend loses a heart an old save earned: hearts for the eight pre-2026-12-10 Mathlings never drop", () => {
+    // The friendships as they were before one-more-one-less and the box anywhere were added.
+    const before: Record<string, string[]> = {
+      beaker: ["tally", "howmany", "moreless"],
+      rhythm: ["tenny", "sumo"],
+      atlas: ["teenie", "rodney"],
+      pixel: ["equa"],
+      echo: ["howmany", "moreless", "equa"],
+      palette: ["tally", "tenny", "teenie", "equa"],
+      sage: ["moreless", "sumo", "rodney", "equa"],
+      zen: ["tenny", "teenie", "rodney"],
+    };
+    const oldIds = ["tally", "howmany", "moreless", "tenny", "sumo", "teenie", "rodney", "equa"];
+    // Every subset of the old eight, so any old save is covered.
+    for (let mask = 0; mask < 1 << oldIds.length; mask++) {
+      const owned = new Set(oldIds.filter((_, i) => mask & (1 << i)));
+      for (const f of FRIENDS) {
+        const was = (before[f.animal] ?? oldIds).filter((id) => owned.has(id)).length;
+        expect(friendshipHearts(f, owned), `${f.animal} ${[...owned]}`).toBeGreaterThanOrEqual(was);
+      }
+    }
+  });
+
+  it("no friend loses a heart any save earned: all 1024 sets of the ten Mathlings, against the friendships of 2026-12-10", () => {
+    // The friendships as they stood when Zen and Journey each got one place of their own (2026-12-10).
+    const ALL_IDS = MATHLINGS.map((m) => m.id);
+    const before: Record<string, string[]> = {
+      beaker: ["tally", "nextdoor", "howmany", "moreless"],
+      rhythm: ["tenny", "sumo"],
+      atlas: ["teenie", "rodney"],
+      pixel: ["equa", "boxy"],
+      echo: ["howmany", "moreless", "equa"],
+      palette: ["tally", "tenny", "teenie", "equa"],
+      sage: ["moreless", "sumo", "rodney", "equa", "boxy"],
+      zen: ["tenny", "teenie", "rodney"],
+      journey: ALL_IDS,
+    };
+    expect(ALL_IDS).toHaveLength(10);
+    expect(Object.keys(before).sort()).toEqual(FRIENDS.map((f) => f.animal).sort()); // no friend dropped
+    for (let mask = 0; mask < 1 << ALL_IDS.length; mask++) {
+      const owned = new Set(ALL_IDS.filter((_, i) => mask & (1 << i)));
+      for (const f of FRIENDS) {
+        const was = before[f.animal].filter((id) => owned.has(id)).length;
+        expect(friendshipHearts(f, owned), `${f.animal} ${[...owned]}`).toBeGreaterThanOrEqual(was);
+      }
+    }
+  });
+
+  it("has no game-wide mentor friend; Journey keeps every skill's heart (saves never lose one), as a friendship, not a role", () => {
+    expect(FRIENDS.some((f) => f.animal === "newton")).toBe(false); // Newton is no companion or math mentor
     const journey = FRIENDS.find((f) => f.animal === "journey");
     expect(journey?.mathlingIds.length).toBe(MATHLINGS.length);
   });
@@ -43,9 +90,9 @@ describe("Jungle Friends", () => {
     if (!beaker) throw new Error("no beaker");
     expect(friendshipHearts(beaker, new Set())).toBe(0);
     expect(friendshipHearts(beaker, new Set(["tally", "howmany"]))).toBe(2);
-    expect(friendshipHearts(beaker, ALL)).toBe(3);
+    expect(friendshipHearts(beaker, ALL)).toBe(4);
     expect(friendshipHearts(beaker, new Set(["howmany", "tally"]))).toBe(friendshipHearts(beaker, new Set(["tally", "howmany"])));
-    expect(friendConcepts(beaker)).toEqual(["Counting", "How many in all", "More & less"]);
+    expect(friendConcepts(beaker)).toEqual(["Counting", "One more, one less", "How many in all", "More & less"]);
   });
 
   it("a mastered skill's moment belongs to its station guide, praising the practice", () => {

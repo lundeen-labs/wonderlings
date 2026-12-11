@@ -203,14 +203,15 @@ describe("ActivityPlayer", () => {
     expect(screen.getByTestId("beat-praise")).toHaveTextContent("Wow! You put in 7 bananas, one at a time!");
   });
 
-  it("opens the hint in Newton's bubble over the scene, never inside the board's layout", () => {
+  it("opens the hint in the guide's bubble over the scene, never inside the board's layout", () => {
     renderPlayer();
     fireEvent.click(screen.getByText("wrong"));
     const hint = screen.getByTestId("hint-panel");
     expect(screen.getByTestId("guide-corner")).toContainElement(hint); // a floating bubble in the corner
     expect(screen.getByTestId("board")).not.toContainElement(hint); // so it cannot push the board or Done down
-    expect(screen.getByTestId("hint-guide-button")).toHaveAttribute("data-animal", "newton"); // Newton steps in
-    fireEvent.click(screen.getByTestId("hint-guide-button")); // tap Newton: the hint tucks away
+    expect(screen.getByTestId("hint-guide-button")).toHaveAttribute("data-animal", guideFor(item)); // the place's own animal's hint (Beaker in Banana Grove)
+    expect(screen.getByTestId("guide-corner").querySelector('[data-animal="newton"]')).toBeNull(); // no companion steps in
+    fireEvent.click(screen.getByTestId("hint-guide-button")); // tap the hint button: the hint tucks away
     expect(screen.queryByTestId("hint-panel")).not.toBeInTheDocument();
     fireEvent.click(screen.getByTestId("hint-guide-button")); // tap again: back
     expect(screen.getByTestId("hint-panel")).toBeInTheDocument();
@@ -324,6 +325,14 @@ describe("ActivityPlayer", () => {
 
       expect(speakText).toHaveBeenCalledTimes(1);
       expect(speakText).toHaveBeenCalledWith(praiseFor(item, true), guideFor(item));
+    });
+
+    it("says the hint after a miss in the voice of the place's own animal, never a companion's", () => {
+      renderAudioPlayer();
+      fireEvent.click(screen.getByText("wrong"));
+      const voices = vi.mocked(speakText).mock.calls.map((call) => call[1]); // every voice heard so far
+      expect(voices.length).toBeGreaterThan(0); // the hint (or correction) was said
+      expect(new Set(voices)).toEqual(new Set([guideFor(item)])); // all by the guide of Banana Grove
     });
 
     it("says the retry wording when the win followed a miss", () => {
@@ -609,24 +618,29 @@ describe("ActivityPlayer — the jungle cast follows the lifecycle", () => {
     expect(guideState()).toBe("idle");
   });
 
-  it("misses climb the support states: encourage, then the hint gesture with Newton, then Zen's breath", () => {
+  it("misses climb the support states: encourage, then the hint gesture from the guide, then the place animal's breath", () => {
     play();
     fireEvent.click(screen.getByText("wrong"));
     expect(guideState()).toBe("encourage");
-    expect(screen.getByTestId("hint-area")).toHaveAttribute("data-animal", "newton");
-    expect(screen.queryByTestId("zen-support")).not.toBeInTheDocument();
+    expect(screen.getByTestId("hint-area")).toHaveAttribute("data-animal", guideFor(item)); // the place's animal owns the hint
+    expect(screen.queryByTestId("calm-support")).not.toBeInTheDocument();
     fireEvent.click(screen.getByText("wrong"));
     expect(guideState()).toBe("hint");
     fireEvent.click(screen.getByText("wrong"));
     expect(guideState()).toBe("support");
-    expect(screen.getByTestId("zen-support")).toHaveTextContent("slow breath");
+    expect(screen.getByTestId("calm-support")).toHaveTextContent("slow breath");
+    // The breath is offered by the place's own guide, already in the corner in its support pose: the card
+    // names it and draws no second animal, and Zen never steps in across the game.
+    expect(screen.getByTestId("calm-support")).toHaveAttribute("data-speaker", guideFor(item));
+    expect(screen.getByTestId("calm-support").querySelector("[data-animal]")).toBeNull();
+    expect(document.querySelectorAll('[data-testid="character"][data-state="support"]')).toHaveLength(1);
+    expect(document.querySelector('[data-animal="zen"]')).toBeNull();
   });
 
   it("a first-try win is the medium celebration; a win after a hint is the small one", () => {
     play();
     fireEvent.click(screen.getByText("right"));
     expect(guideState()).toBe("celebrate2");
-    expect(screen.queryByTestId("journey")).not.toBeInTheDocument();
     expect(screen.getByTestId("stub-flags")).toHaveAttribute("data-big", "false");
   });
 
@@ -642,14 +656,19 @@ describe("ActivityPlayer — the jungle cast follows the lifecycle", () => {
     expect(onComplete).toHaveBeenCalledTimes(1);
   });
 
-  it("a win that masters the skill: the big celebration, confetti on the board, Journey flies in, 3.5 s beat", () => {
+  it("a win that masters the skill: the big celebration, confetti on the board, one animal (the guide) cheers, 3.5 s beat", () => {
     const onComplete = vi.fn();
     const masteredBy = vi.fn(() => true);
     play({ masteredBy, onComplete, reducedMotion: false });
     fireEvent.click(screen.getByText("right"));
     expect(masteredBy).toHaveBeenCalledWith(true);
     expect(guideState()).toBe("celebrate3");
-    expect(screen.getByTestId("journey")).toHaveAttribute("data-animal", "journey");
+    // Exactly one animal celebrates: the place's own guide in the corner, no second copy and no Journey.
+    const cheering = document.querySelectorAll('[data-testid="character"][data-state="celebrate3"]');
+    expect(cheering).toHaveLength(1);
+    expect(cheering[0]).toHaveAttribute("data-animal", guideFor(item));
+    expect(screen.queryByTestId("journey")).not.toBeInTheDocument(); // Journey lives in Butterfly Meadow only
+    expect(document.querySelector('[data-animal="journey"]')).toBeNull();
     expect(screen.getByTestId("stub-flags")).toHaveAttribute("data-big", "true");
     act(() => { vi.advanceTimersByTime(STATE_DURATION_MS.celebrate3 - 1); });
     expect(onComplete).not.toHaveBeenCalled();

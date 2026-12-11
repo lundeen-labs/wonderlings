@@ -20,7 +20,17 @@ export type Activity =
   | (ActivityBase & { type: "number_line_jump"; start: number; target: number; step?: number })
   | (ActivityBase & { type: "make_ten"; addend: number })
   | (ActivityBase & { type: "base_ten_compose"; value: number })
-  | (ActivityBase & { type: "balance_equation"; left: Expr; right: Expr; missing: "left" | "right" })
+  // Seesaw River. `missing` is the pan the child loads, or "neither": both pans are already loaded and the
+  // child says whether the seesaw stays level, i.e. whether the equation is true (1.OA.D.7). `unknown`, on a
+  // missing pan written as `a + b`, names which of its two numbers is the box: the other number already sits
+  // on that pan as fixed stones, so the box can stand in any place (1.OA.D.8). Without it the whole pan is the box.
+  | (ActivityBase & {
+      type: "balance_equation";
+      left: Expr;
+      right: Expr;
+      missing: "left" | "right" | "neither";
+      unknown?: "left" | "right";
+    })
   | (ActivityBase & { type: "compare_quantity"; a: number; b: number })
   | (ActivityBase & { type: "fact_recall"; fact: [number, Op, number] });
 

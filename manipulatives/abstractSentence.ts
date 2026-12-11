@@ -1,4 +1,5 @@
 import type { Activity, Expr } from "../core/types";
+import { balanceKey, isJudgeItem } from "../core/balance";
 import type { Answer } from "../player/kernel";
 import type { ResolvedHint } from "../content/hintLibrary";
 
@@ -16,7 +17,11 @@ import type { ResolvedHint } from "../content/hintLibrary";
  *   make_ten         "addend + ? = 10"                  → { count: n }
  *   number_line_jump "start + d = ?" / "start - d = ?"  → { position: n }
  *   base_ten_compose "tens×10 + ones = ?" ("30 + 4")    → { compose: ⌊n/10⌋ tens, n mod 10 ones }
- *   balance_equation both sides, the missing side "?"   → { count: n }
+ *   balance_equation both sides, the box where the item puts it ("? + 3 = 5",
+ *                    "3 + 5 = ? + 6", "2 + 3 = ?")      → { count: n }
+ *
+ * A true/false balance item ("7 = 8 − 1") has no box, so it is not one of these: the child
+ * answers it with true or false at every tier (`manipulatives/BalanceScale.tsx`).
  *
  * The ten-frame sentence anchors the target to 5 and 10 (the ten-frame's own two
  * landmarks), so the abstract item is still the ten-frame idea, written down.
@@ -50,6 +55,7 @@ const SPATIAL_TYPES: ReadonlySet<Activity["type"]> = new Set([
 ]);
 
 export function isSpatialActivity(activity: Activity): activity is SpatialActivity {
+  if (activity.type === "balance_equation" && isJudgeItem(activity)) return false; // true/false: no box to fill
   return SPATIAL_TYPES.has(activity.type);
 }
 
@@ -67,6 +73,12 @@ const UNKNOWN: SentenceToken = { kind: "unknown" };
 
 function exprTokens(e: Expr): SentenceToken[] {
   return typeof e === "number" ? [num(e)] : [num(e.left), op(e.op), num(e.right)];
+}
+
+/** The missing side: the whole side is the box, or (`unknown`) one of its two numbers is. */
+function boxedTokens(e: Expr, unknown: "left" | "right" | undefined): SentenceToken[] {
+  if (unknown === undefined || typeof e === "number") return [UNKNOWN];
+  return unknown === "left" ? [UNKNOWN, op(e.op), num(e.right)] : [num(e.left), op(e.op), UNKNOWN];
 }
 
 /** The number sentence for an activity's abstract tier. */
@@ -94,8 +106,9 @@ export function abstractSentence(activity: Activity): AbstractSentence {
       return { tokens: [num(tens * 10), op("+"), num(ones), op("="), UNKNOWN], maxDigits: 2 };
     }
     case "balance_equation": {
-      const left = a.missing === "left" ? [UNKNOWN] : exprTokens(a.left);
-      const right = a.missing === "right" ? [UNKNOWN] : exprTokens(a.right);
+      if (isJudgeItem(a)) throw new Error(`${a.id} is a true/false item: it has no box`);
+      const left = a.missing === "left" ? boxedTokens(a.left, a.unknown) : exprTokens(a.left);
+      const right = a.missing === "right" ? boxedTokens(a.right, a.unknown) : exprTokens(a.right);
       return { tokens: [...left, op("="), ...right], maxDigits: 2 };
     }
     default: {
@@ -124,10 +137,6 @@ export function answerFromEntry(activity: Activity, value: number): Answer {
   }
 }
 
-function evalExpr(e: Expr): number {
-  return typeof e === "number" ? e : e.op === "+" ? e.left + e.right : e.left - e.right;
-}
-
 /** The number that belongs in the box — the answer key `gradeAnswer` checks, as an entry. */
 export function correctEntry(activity: Activity): number {
   const a = asSpatial(activity);
@@ -141,7 +150,7 @@ export function correctEntry(activity: Activity): number {
     case "base_ten_compose":
       return a.value;
     case "balance_equation":
-      return evalExpr(a[a.missing]);
+      return balanceKey(a);
     default: {
       const _exhaustive: never = a;
       return _exhaustive;
@@ -188,26 +197,32 @@ export function spokenSentence(sentence: AbstractSentence, entry?: string): stri
 /**
  * How to work a sentence out, in counting words, without saying the answer:
  *   "a + b = ?" / "a − b = ?" (either side) → start at a and count on / back b;
- *   "a + ? = c"                            → start at a and count on to c;
- *   "? = n" / "n = ?"                      → the equals sign means the same amount.
+ *   "a + ? = c", "? + b = c", "c = a + ?"   → start at the number you know and count on to c;
+ *   "a + b = ? + d"                          → work out the full side first, then match it;
+ *   "? = n" / "n = ?"                        → the equals sign means the same amount.
  */
 function sentenceStrategy(sentence: AbstractSentence): string {
   const eq = sentence.tokens.findIndex((t) => t.kind === "operator" && t.symbol === "=");
   const sides = [sentence.tokens.slice(0, eq), sentence.tokens.slice(eq + 1)];
   const known = sides.find((s) => s.length === 3 && s.every((t) => t.kind !== "unknown"));
+  const partial = sides.find((s) => s.length === 3 && s.some((t) => t.kind === "unknown"));
+  if (partial !== undefined) {
+    const other = sides.find((s) => s !== partial);
+    const start = partial.find((t) => t.kind === "number");
+    if (start?.kind === "number" && other?.length === 1 && other[0].kind === "number") {
+      return `Start at ${start.value} and count on until you reach ${other[0].value}.`;
+    }
+    if (known !== undefined) {
+      const [a, o, b] = known;
+      if (a.kind === "number" && o.kind === "operator" && b.kind === "number") {
+        return `Work out ${a.value} ${o.symbol === "-" ? "minus" : "plus"} ${b.value} first. Then make the side with the box the same.`;
+      }
+    }
+  }
   if (known !== undefined) {
     const [a, o, b] = known;
     if (a.kind === "number" && o.kind === "operator" && b.kind === "number") {
       return `Start at ${a.value} and count ${o.symbol === "-" ? "back" : "on"} ${b.value}.`;
-    }
-  }
-  const partial = sides.find((s) => s.length === 3);
-  const other = sides.find((s) => s !== partial);
-  if (partial !== undefined && other?.length === 1) {
-    const [a] = partial;
-    const [c] = other;
-    if (a.kind === "number" && c.kind === "number") {
-      return `Start at ${a.value} and count on until you reach ${c.value}.`;
     }
   }
   return "The equals sign means both sides are the same amount.";

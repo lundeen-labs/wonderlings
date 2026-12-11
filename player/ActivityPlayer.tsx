@@ -7,15 +7,15 @@ import { useActivityMachine } from "./useActivityMachine";
 import { FeedbackBeat } from "./feedback/FeedbackBeat";
 import { HintPanel } from "./feedback/HintPanel";
 import { CorrectionPanel } from "./feedback/CorrectionPanel";
+import { CalmBreath } from "./feedback/CalmBreath"; // the third-miss breath, offered by the place's guide
 import { selectHint } from "./hints";
 import { effectiveLevel } from "./cpa";
 import { correctionFor } from "../content/misconceptions";
 import { narrationDurationMs, speakPrompt, speakText, stopSpeaking } from "../audio/narration";
 import { PropIcon } from "../game/art";
-import { Character, STATE_DURATION_MS, useCharacterDirector } from "../game/characters";
+import { STATE_DURATION_MS, useCharacterDirector } from "../game/characters";
 import { usePoseOnly } from "../game/characters/motionGate";
-import { CALMER, guideFor, HINT_GUIDE, MILESTONE, regionOf } from "../game/guides";
-import { PALETTE } from "../game/palette";
+import { guideFor, hintVoiceFor, regionOf } from "../game/guides";
 import { type PieceSkin, praiseFor, storyFor } from "../game/story";
 import { useShortScreen } from "../game/viewport";
 import { BoardFitContext } from "../game/boardFit"; // the box the board must fit (no scrolling)
@@ -33,7 +33,7 @@ const PRAISE_BREATH_MS = 400;
  */
 const PRAISE_HOLD_CAP_MS = 8000 / NARRATION_RATE;
 /**
- * True on a narrow screen (a phone held upright), where the guide and Newton are drawn smaller so the
+ * True on a narrow screen (a phone held upright), where the guide is drawn smaller so the
  * speech bubbles keep room for their words.
  */
 function useNarrow(): boolean {
@@ -87,7 +87,7 @@ export interface ActivityPlayerProps {
   firstOfSession?: boolean;
   /**
    * Whether a correct answer now would master a skill (given whether it was a first try). A
-   * mastered skill gets the big celebration: confetti and Journey the Butterfly. Read-only: the
+   * mastered skill gets the big celebration: confetti and the place's guide's biggest cheer. Read-only: the
    * mastery model itself is updated by the session after the beat, exactly as before.
    */
   masteredBy?: (firstTry: boolean) => boolean;
@@ -112,42 +112,19 @@ export function celebrationState(firstTry: boolean, mastered: boolean): Celebrat
   return firstTry ? "celebrate2" : "celebrate1";
 }
 
-/** Zen the Sloth's offer after a third miss: one slow breath together (the spec's 4 s extended support). */
-function ZenBreath({ misses, motion, reducedMotion, calm }: { misses: number; motion: boolean; reducedMotion: boolean; calm: boolean }) {
-  return (
-    <div
-      data-testid="zen-support"
-      data-animal={CALMER}
-      className={`${motion ? "slide-in " : ""}flex items-center gap-4 rounded-[24px] border-[3px] border-jg-ink bg-[#EEF9F4] px-4 py-2 text-jg-ink`}
-    >
-      <div aria-hidden="true" className="relative shrink-0" style={{ width: 76, height: 76 }}>
-        <svg aria-hidden="true" width={76} height={76} viewBox="0 0 92 92" style={{ position: "absolute", inset: 0 }}>
-          <circle className={motion ? "zen-breath" : undefined} cx={46} cy={50} r={42} fill={PALETTE.mint} />
-        </svg>
-        <div style={{ position: "relative" }}>
-          <Character animal={CALMER} state="support" pulse={misses} size={76} reducedMotion={reducedMotion} calm={calm} />
-        </div>
-      </div>
-      <p className="m-0 text-lg font-bold">
-        Zen says: let&apos;s take a slow breath together. Breathe in… and out. Then we&apos;ll try again.
-      </p>
-    </div>
-  );
-}
-
 /**
  * Mounts the registered renderer for `activity` and drives it through the activity lifecycle via
  * `useActivityMachine` (grading, chimes, the celebration timer and the single `onComplete` call).
  *
  * This component owns the jungle around the board: the region's guide asking for the favour in a
- * speech bubble, Echo's read-again control, Newton's hints, Zen's breath, Journey's milestone
- * flight, the region's scenery, and the character director that turns the lifecycle into the
+ * speech bubble, the guide's own say-it-again control (no Echo: Echo lives in Parrot Perch only), and the place's own animal giving the hints, the slow breath
+ * after a third miss and the mastery cheer (one animal, in the corner); the region's scenery, and the character director that turns the lifecycle into the
  * spec's animation states:
  *
  *   open -> welcome (2 s); first item of a session -> demonstrate (3 s) after the welcome;
  *   correct after a hint -> celebrate1 (1.5 s); first try -> celebrate2 (2.5 s);
- *   a mastered skill -> celebrate3 (3.5 s, confetti, Journey); miss 1 -> encourage (2 s);
- *   miss 2 -> hint (3 s); miss 3 and on -> support (4 s, Zen); 30 s with no touch -> attention (2 s).
+ *   a mastered skill -> celebrate3 (3.5 s, confetti, the guide's biggest cheer); miss 1 -> encourage (2 s);
+ *   miss 2 -> hint (3 s); miss 3 and on -> support (4 s, the guide breathes with the child); 30 s with no touch -> attention (2 s).
  *
  * The celebration beat holds for exactly the celebration state's length before advancing.
  * Feedback is colour **and** icon and words, never a buzzer (spec §11); a miss never auto-solves
@@ -174,6 +151,7 @@ export function ActivityPlayer({
 
   const region = regionOf(activity);
   const guide = guideFor(activity);
+  const hintVoice = hintVoiceFor(activity); // the place's own animal gives the hints
 
   // Mastery is predicted from the model as it stands before this answer.
   const masteredByRef = useRef(masteredBy);
@@ -310,7 +288,7 @@ export function ActivityPlayer({
   // activity loses its renderer must render the fallback, not throw "fewer hooks than expected".
   const tagSeen = useRef<{ miss: number; tag: string | undefined; before: string | undefined }>({ miss: 0, tag: undefined, before: undefined });
   // Counts every hint that begins (a miss, or Done on an untouched board, which hints without a miss),
-  // so Newton's bubble opens for each one.
+  // so the hint bubble opens for each one.
   const [hintSerial, setHintSerial] = useState(0);
   useEffect(() => {
     if (phase.name === "hinting") setHintSerial((n) => n + 1); // a new hinting phase object = a new hint
@@ -345,26 +323,26 @@ export function ActivityPlayer({
   const onPad = cpaLevel === "abstract" && isSpatialActivity(activity);
   const rung = phase.name === "hinting" ? selectHint(activity, phase.step) : null;
   const hint = rung !== null && onPad ? abstractHint(activity, rung) : rung;
-  // Newton names a misconception once: the same mistake again gets the next hint rung on its own
+  // The guide names a misconception once: the same mistake again gets the next hint rung on its own
   // instead of the identical "So close" line a second time.
   const tagNow = phase.name === "hinting" ? phase.misconceptionTag : undefined;
   const missNow = phase.name === "hinting" ? phase.missCount : 0;
   if (missNow > tagSeen.current.miss) tagSeen.current = { miss: missNow, tag: tagNow, before: tagSeen.current.tag };
   const repeated = tagNow !== undefined && tagSeen.current.before === tagNow;
   const correction = phase.name === "hinting" && !onPad && !repeated ? correctionFor(phase.misconceptionTag) : undefined;
-  // Newton gives every hint and correction, in his voice.
-  const speak = audioEnabled ? (text: string) => speakText(text, HINT_GUIDE) : undefined;
+  // The place's own animal gives every hint and correction, in its voice.
+  const speak = audioEnabled ? (text: string) => speakText(text, hintVoice) : undefined;
   const hintMisses = phase.name === "hinting" ? phase.missCount : 0;
   const concreteProp = storyFor(activity).prop;
 
-  // Newton's bubble after a miss: the correction and/or the hint, Zen's breath after a third miss, and the
+  // The hint bubble after a miss: the correction and/or the hint, the guide's breath after a third miss, and the
   // "show me with ..." offer. The panels speak as they open (so re-opening the bubble says it again).
   const hintNode =
     phase.name === "hinting" ? (
       <>
         {correction && <CorrectionPanel correction={correction} audioEnabled={audioEnabled} onSpeak={speak} />}
         {hint && <HintPanel hint={hint} audioEnabled={audioEnabled} onSpeak={correction ? undefined : speak} />}
-        {hintMisses >= 3 && <ZenBreath misses={hintMisses} motion={motion} reducedMotion={reducedMotion} calm={calmMode} />}
+        {hintMisses >= 3 && <CalmBreath speaker={guide} motion={motion} />}
         {cpaLevel !== "concrete" && (isSpatialActivity(activity) || activity.type === "fact_recall") && (
           <button
             type="button"
@@ -378,7 +356,7 @@ export function ActivityPlayer({
         )}
       </>
     ) : null;
-  // What Newton says first (the correction when there is one), for how long his bubble stays up.
+  // What the guide says first (the correction when there is one), for how long the hint bubble stays up.
   const hintSpoken = correction ? correction.speech : (hint?.speech ?? "");
   const cornerSize = short ? 64 : narrow ? 76 : 112; // the guide's size in the corner
 
@@ -443,17 +421,9 @@ export function ActivityPlayer({
           </div>
         )}
 
-        {/* A mastered skill: Journey the Butterfly flies in to celebrate the growth. */}
-        {phase.name === "celebrating" && won === "celebrate3" && (
-          <div aria-hidden="true" data-testid="journey" data-animal={MILESTONE} className="pointer-events-none absolute right-[4%] top-0 z-30">
-            <div className={motion ? "journey-flight" : undefined}>
-              <Character animal={MILESTONE} state="celebrate3" size={120} reducedMotion={reducedMotion} calm={calmMode} />
-            </div>
-          </div>
-        )}
       </div>
 
-      {/* The guide in the corner: its bubble shows the task, tap it to hear it again; Newton joins after a miss. */}
+      {/* The guide in the corner: its bubble shows the task, tap it to hear it again; the hint opens in its bubble after a miss. */}
       <GuideCorner
         guide={guide}
         state={director.state}
@@ -463,11 +433,10 @@ export function ActivityPlayer({
         onSayAsk={sayAskAgain}
         onHush={hush}
         onSayNudge={sayNudge}
-        hintGuide={HINT_GUIDE}
         hint={hintNode}
         hintKey={hintSerial}
         hintText={hintSpoken}
-        hintSpokenMs={audioEnabled && hintSpoken ? narrationDurationMs(hintSpoken, HINT_GUIDE) : null}
+        hintSpokenMs={audioEnabled && hintSpoken ? narrationDurationMs(hintSpoken, hintVoice) : null}
         quietKey={quietKey}
         awaiting={phase.name === "awaitingAttempt" || phase.name === "hinting"}
         celebrating={celebrating}

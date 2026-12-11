@@ -36,12 +36,14 @@ empty, Rhythm needs ten on every lily pad row, Atlas is building a tower. Each f
 activity. When the child has mastered the idea a place needs (the engine is 95% sure), the friend
 says thank you, the place's stamp goes in the child's journal, and that idea's Mathling comes home.
 
-**Newton the Elephant travels with the child.** He is the constant companion (the research's
-strongest lever: a consistent character who reacts to what the child does; Calvert et al. 2019,
-n = 217 children aged 3 to 6, a stronger bond with a math character predicted better learning).
-Newton is the Jungle's host: his face sits beside the Jungle's title, as every land shows its host, and he is not drawn on any map (2026-11-03). He gives the hints and carries the journal.
+**No companion travels with the child (2026-12-10).** Each place's own animal asks, reacts and
+gives that place's hints (a consistent character per place; Calvert et al. 2019, n = 217 children
+aged 3 to 6, a stronger bond with a math character predicted better learning). The narrator speaks
+the prologue, the World map and the land moments. Newton the Elephant is one of the animals: he
+guides Clean-Up Creek in Rainy Wetlands (Taking Care of the Earth, K-ESS3-3). The Jungle's host is
+Beaker.
 
-**Every land gives a souvenir.** Newton's compass, a shell porthole, a balloon sail, a tiled star
+**Every land gives a souvenir.** The jungle compass, a shell porthole, a balloon sail, a tiled star
 window, a brass bell, jeep wheels, rocket fins. In the last land the souvenirs become the **Star
 Rocket**, and the child flies every Mathling home. On the Star Bridge each friend from every land
 fills one gap with one favour (an interleaved review of everything), and the stars spell a thank
@@ -64,7 +66,6 @@ Frozen in `story/terms.ts`. Child words are short and concrete; code words are s
 | adventure | adventure | Adventure | The story of helping one place |
 | favour | help ("Can you help?") | Activity | One activity |
 | guide | friend | Guide | The animal who lives in a place |
-| companion | Newton | Companion | Newton, in every land |
 | mathling | Mathling | Mathling | One per skill; comes home on mastery |
 | stamp | stamp | Place stamp | A place whose skills are all mastered |
 | souvenir | souvenir | Land souvenir | A land fully helped; a part of the Star Rocket |
@@ -93,14 +94,14 @@ flowchart LR
 
 | # | Land | Status | Grade | Places (guide) | Travel | Souvenir |
 |---|---|---|---|---|---|---|
-| 1 | Mathlings Jungle | open | K-1 | Banana Grove (Beaker, monkey), Lily Pond (Rhythm, frog), Tower Cliffs (Atlas, gorilla), Seesaw River (Pixel, chameleon) | on foot | Newton's compass |
+| 1 | Mathlings Jungle | open | K-1 | Banana Grove (Beaker, monkey), Lily Pond (Rhythm, frog), Tower Cliffs (Atlas, gorilla), Seesaw River (Pixel, chameleon) | on foot | the jungle compass |
 | 2 | Coral Reef | charted | 1 | Shell Beach (Shelly, hermit crab), Kelp Forest (Otto, sea otter), Coral Garden (Clementine, clownfish), Octopus Cave (Inky, octopus) | bubble boat | shell porthole |
 | 3 | Sky Isles | charted | 1-2 | Cloud Meadow (Bluebell, bluebird), Kite Ridge (Albert, albatross), Balloon Port (Hummy, hummingbird), Sundial Peak (Gus, goose) | hot-air balloon | balloon sail |
 | 4 | Sunny Desert | charted | K-2 | Oasis (Cammie, camel), Cactus Garden (Rosie, roadrunner), Dune Ridge (Finn, fennec fox), Sunset Tent (Tilly, tortoise) | camel caravan | tiled star window |
 | 5 | Snowy Mountains | charted | 1-2 | Switchback Trail (Gracie, mountain goat), Pine Hollow (Marty, marmot), Snow Lodge (Luna, snow leopard), Summit Market (Yuki, yak) | mountain train | brass bell |
 | 6 | Sunny Savanna | charted | 2-3 | Acacia Shade (Mo, meerkat), Waterhole (Gigi, giraffe), Termite Towers (Ziggy, zebra), Baobab Bridge (Leo, lion cub) | safari jeep | jeep wheels |
 | 7 | Polar Ice | charted | 3 | Igloo Village (Frost, arctic fox), Puffin Cliffs (Poppy, puffin), Aurora Pond (Bo, polar bear), Whale Bay (Bella, beluga) | icebreaker | rocket fins |
-| 8 | Starlit Space | charted | 3 | Moon Garden (Journey), Planet Parade (Sage), Comet Slide (Echo), Star Bridge (Newton) | Star Rocket | the Star Map |
+| 8 | Starlit Space | charted | 3 | Moon Garden (Lumi), Planet Parade, Comet Slide, Star Bridge (Twinkle); its own natives guide it (Journey's one place is Butterfly Meadow in the Jungle, 2026-12-10) | Star Rocket | the Star Map |
 
 Each place in `lands.ts` carries its stage (the painted spot the guide stands on), the props that
 embody its math (shells in tide-pool ten-frames, kite tails measured end to end, igloo floors tiled
@@ -150,10 +151,10 @@ already knows, so an advanced child moves faster.
 
 | Moment | When | Who speaks | The ask |
 |---|---|---|---|
-| prologue | first visit to the map | Newton | "Tap Banana Grove to help!" (Let's go! walks straight in) |
+| prologue | first visit to the map | the narrator | "Tap Banana Grove to help!" (Let's go! walks straight in) |
 | place_helped | every skill of a place mastered | the place's guide | thanks, a stamp, and "Rhythm needs you next, at Lily Pond." |
-| land_helped | every place of a land helped | Newton | the farewell, the souvenir, and the next land ("being painted for us now" until it opens) |
-| arrive_land | a new land opens | Newton | the land's arrival line |
+| land_helped | every place of a land helped | the narrator | the farewell, the souvenir, and the next land ("being painted for us now" until it opens) |
+| arrive_land | a new land opens | the narrator | the land's arrival line |
 | visit_back | a mastered skill is due for review (at most once a day) | the guide of its place | "I miss you! Come and play again?", never "you forgot" |
 
 Every moment can be closed with "Later"; nothing is lost. The story never branches on failure: a
@@ -199,7 +200,7 @@ Status: **built** is in the app now; **next** is designed and ordered.
 | 6 | Collectible Mathlings earned on mastery, deterministic | Child | built | Informational rewards; no variable ratio |
 | 7 | Free play sandbox, play-together cards, calm mode, reduce motion, Play animations override | Both | built | Hirsh-Pasek "socially interactive"; accessibility |
 | 8 | Parent weekly summary in plain words ("this week: counting to 20; next: making ten") | Parent | next | Built from the attempts log on the device |
-| 9 | Goodnight ritual: Newton yawns, the map dims, one memory of the day; a parent-set daily limit ends after the current favour | Both | next | Natural stopping points; no autoplay |
+| 9 | Goodnight ritual: the map dims, the narrator recalls one memory of the day; a parent-set daily limit ends after the current favour | Both | next | Natural stopping points; no autoplay |
 | 10 | Travel scene per land (balloon rises, boat dives), 3 to 5 seconds, skippable | Child | next, with land 2 | A ritual for entering a land |
 | 11 | Treehouse home base that fills with souvenirs and Mathlings | Child | next | Collection without loss (Animal Crossing model) |
 | 12 | Mathlings that grow (egg, baby, big) as their skill is reviewed, and never shrink | Child | next | Pets that grow, with no decay or hunger |

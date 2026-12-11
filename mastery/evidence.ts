@@ -47,6 +47,19 @@ export function recordSolved(solved: Solved, activityId: string, skills: readonl
   }
 }
 
+/**
+ * How many of a skill's current items have been answered right. Only ids on its ladder count: a save
+ * can hold solved ids the skill no longer has (an item retagged to another skill, or gone), and those
+ * are no evidence for it.
+ */
+function solvedOnLadder(skill: SkillId, solved: Solved, ladder: readonly string[]): number {
+  const done = solved.get(skill);
+  if (!done) return 0;
+  let n = 0;
+  for (const id of ladder) if (done.has(id)) n += 1;
+  return n;
+}
+
 /** Whether `skill` has been answered right across its range (see the module comment). */
 export function rangeShown(skill: SkillId, solved: Solved, ladders: Ladders): boolean {
   const ladder = ladders.get(skill);
@@ -54,7 +67,7 @@ export function rangeShown(skill: SkillId, solved: Solved, ladders: Ladders): bo
   const done = solved.get(skill);
   if (!done) return false;
   const need = Math.min(MASTERY_MIN_ITEMS, ladder.length);
-  if (done.size < need) return false;
+  if (solvedOnLadder(skill, solved, ladder) < need) return false;
   const hardFrom = Math.floor(((ladder.length - 1) * 2) / 3);
   return ladder.some((id, i) => i >= hardFrom && done.has(id));
 }
@@ -79,7 +92,7 @@ export function rungCost(item: Activity, solved: Solved, ladders: Ladders): numb
   for (const s of item.skills) {
     const ladder = ladders.get(s);
     if (!ladder || ladder.length < 2) continue;
-    const done = solved.get(s)?.size ?? 0;
+    const done = solvedOnLadder(s, solved, ladder);
     const target = Math.round(Math.min(1, done / (MASTERY_MIN_ITEMS - 1)) * (ladder.length - 1));
     const at = ladder.indexOf(item.id);
     if (at >= 0) cost += (Math.abs(at - target) / (ladder.length - 1)) * RUNG_WEIGHT;

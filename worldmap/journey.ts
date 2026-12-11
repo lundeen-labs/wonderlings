@@ -2,8 +2,8 @@
  * The jungle journey map's geometry, measured on the painted world map (concept art of 2026-10-17,
  * `public/sprites/jungle/map_<layout>.webp`): one unit is one pixel of the painting. Each place has a
  * STAGE, the spot painted for its guide to stand on (Beaker's wooden platform in the banana grove,
- * Rhythm's giant lily pad, Atlas's grassy ledge, Pixel's mossy rock by the seesaw). Newton the Elephant is
- * not on the painting: he is the Jungle's host, shown beside its name (Tyler, 2026-11-03).
+ * Rhythm's giant lily pad, Atlas's grassy ledge, Pixel's mossy rock by the seesaw). The Jungle's host,
+ * Beaker, is shown beside its name; no companion stands on the painting.
  *
  * Two layouts: a wide painting for tablets and computers, and a tall one for phones.
  */

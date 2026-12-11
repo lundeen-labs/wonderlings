@@ -1,5 +1,5 @@
 /**
- * The character director: which state a jungle companion is in, from what the child just did.
+ * The character director: which state a jungle animal is in, from what the child just did.
  *
  * A pure reducer (`directorReducer`) maps game events onto the spec's animation trigger system:
  *
@@ -15,7 +15,7 @@
  * | miss, third attempt or later       | support      | 4000 | extended support animation             |
  * | 30 s with no touch, while idle     | attention    | 2000 | timeout, attention-getting animation   |
  *
- * When a state's time is up the companion returns to idle (or plays the demonstration that was
+ * When a state's time is up the animal returns to idle (or plays the demonstration that was
  * waiting behind the welcome). Nothing here is ever shown as a number: the 30 s wait is internal
  * and no countdown appears anywhere.
  *

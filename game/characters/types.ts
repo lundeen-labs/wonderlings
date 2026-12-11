@@ -1,6 +1,6 @@
 /** The drawn cast: every animal whose sprite frames ship under `public/sprites/<id>/` (the ten jungle animals). */
-export const JUNGLE_IDS = ["newton", "beaker", "rhythm", "atlas", "pixel", "palette", "zen", "echo", "sage", "journey"] as const; // the ten jungle companions (BrainBuddies spec)
-export type JungleId = (typeof JUNGLE_IDS)[number]; // a jungle companion, described in roster.ts ANIMALS
+export const JUNGLE_IDS = ["newton", "beaker", "rhythm", "atlas", "pixel", "palette", "zen", "echo", "sage", "journey"] as const; // the ten drawn BrainBuddies animals (Newton's place is in Rainy Wetlands)
+export type JungleId = (typeof JUNGLE_IDS)[number]; // a drawn BrainBuddies animal, described in roster.ts ANIMALS
 /** The natives whose frames are drawn, reviewed and packed (`scripts/sprites/ship_animal.sh`), in story order. */
 export const DRAWN_NATIVES = ["shelly", "otto", "clementine", "inky"] as const satisfies readonly NativeId[];
 export const DRAWN = [...JUNGLE_IDS, ...DRAWN_NATIVES] as const; // the folders under public/sprites (roster.test.ts checks they match)
@@ -30,6 +30,15 @@ export type NativeId = (typeof NATIVE_IDS)[number]; // an animal of a land beyon
 
 /** Every animal in the World: the drawn jungle cast and every land's natives. Each speaks in its own voice. */
 export type CastId = AnimalId | NativeId;
+
+/**
+ * The human storyteller's voice id (the `narrator` row in `scripts/narration/voices.json`, kept human by
+ * `render.py`). There is no companion animal: the narrator speaks the prologue, the land moments, the
+ * welcome and the World map, and an activity's hints are spoken by the animal of the place being played.
+ */
+export const NARRATOR = "narrator" as const;
+/** Who speaks a line: the human narrator, or an animal in its own voice. */
+export type Speaker = CastId | typeof NARRATOR;
 
 /** Whether a cast member's sprite frames ship, so it can be shown as a Character. Input: a cast id. Returns the type guard. */
 export function isDrawn(id: CastId): id is AnimalId {

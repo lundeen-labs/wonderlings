@@ -1,10 +1,10 @@
 class_name ActivityScreen
 extends Control
-## One region's play session: Pip asks for a favour in a speech bubble, the board
-## sits in the middle, Done commits. A right answer HOLDS a celebration beat (Pip
-## jumps, confetti, placed pieces dance, process praise naming what the child did)
+## One region's play session: the place's own animal asks for a favour in a speech
+## bubble, the board sits in the middle, Done commits. A right answer HOLDS a
+## celebration beat (the animal jumps, confetti, placed pieces dance, process praise naming what the child did)
 ## before the next activity — the fix for the old "flashcard" feel. A miss gives a
-## small board nudge, Pip thinks, and a specific hint appears ABOVE the board (in
+## small board nudge, the animal thinks, and a specific hint appears ABOVE the board (in
 ## view). The mastery signal is first-try correctness.
 
 signal exit_requested
@@ -18,7 +18,7 @@ var board: Board
 var misses := 0
 var celebrating := false
 
-var pip: Pip
+var guide: PlaceGuide
 var bubble_label: Label
 var hint_panel: PanelContainer
 var back_button: Button
@@ -63,14 +63,14 @@ func _ready() -> void:
 	back.pressed.connect(func(): exit_requested.emit())
 	top.add_child(back)
 
-	# Pip lives in a fixed-size holder so its jumps never fight the container layout.
-	var pip_holder := Control.new()
-	pip_holder.custom_minimum_size = Vector2(124, 128)
-	pip_holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	top.add_child(pip_holder)
-	pip = Pip.new()
-	pip.position = Vector2(2, 8)
-	pip_holder.add_child(pip)
+	# The place's animal lives in a fixed-size holder so its jumps never fight the container layout.
+	var guide_holder := Control.new()
+	guide_holder.custom_minimum_size = Vector2(124, 128)
+	guide_holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	top.add_child(guide_holder)
+	guide = PlaceGuide.new().setup(region_id if region_id != "" else "number_meadow")
+	guide.position = Vector2(2, 8)
+	guide_holder.add_child(guide)
 	var bubble := PanelContainer.new()
 	bubble.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bubble.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -197,17 +197,18 @@ func load_activity(a: Dictionary) -> void:
 	if a.is_empty():
 		bubble_label.text = "You've practised everything here for now! Let's visit another place."
 		done_button.visible = false
-		pip.set_phase("celebrating")
+		guide.set_phase("celebrating")
 		back_button.grab_focus.call_deferred()
 		return
+	guide.setup(region_id if region_id != "" else Story.region_by_type(a))  # the animal of the place being played
 	done_button.visible = true
 	done_button.disabled = false
 	bubble_label.text = Story.ask(a)
-	pip.set_phase("awaitingAttempt")
+	guide.set_phase("awaitingAttempt")
 	board = make_board(a)
-	board.picked.connect(func(_p): pip.react_pickup())
-	board.landed.connect(func(_p, _s): pip.react_drop(true))
-	board.went_home.connect(func(_p): pip.react_drop(false))
+	board.picked.connect(func(_p): guide.react_pickup())
+	board.landed.connect(func(_p, _s): guide.react_drop(true))
+	board.went_home.connect(func(_p): guide.react_drop(false))
 	board_holder.add_child(board)
 	_fit_board()
 	_focus_first.call_deferred()
@@ -282,7 +283,7 @@ func submit() -> void:
 		misses += 1
 		hint_label.text = Story.hint(activity, ans, misses)
 		_show_hint(true)
-		pip.set_phase("hinting")
+		guide.set_phase("hinting")
 		_nudge_board()
 
 
@@ -300,7 +301,7 @@ func celebrate() -> void:
 	_show_hint(false)
 	board.set_interactive(false)
 	done_button.disabled = true
-	pip.set_phase("celebrating")
+	guide.set_phase("celebrating")
 	var first_try := misses == 0
 	praise_title.text = "Yes! You did it." if first_try else "You worked it out!"
 	praise_label.text = Story.praise(activity, first_try)

@@ -11,7 +11,7 @@
 import type { SkillId } from "../core/types"; // skill ids are the keys of the mastery DAG
 
 /** The four sorts of reward, the same strings the `rewardsOwned` store saves in its `kind` field. */
-export type RewardKind = "sticker" | "character" | "background" | "theme"; // sticker book, corner companion, scenery, colour set
+export type RewardKind = "sticker" | "character" | "background" | "theme"; // sticker book, corner buddy, scenery, colour set
 
 /** Every reward kind, in the order the "My Jungle" tabs show them. */
 export const REWARD_KINDS: readonly RewardKind[] = ["sticker", "character", "background", "theme"]; // one tab per kind

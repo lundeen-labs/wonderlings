@@ -1,5 +1,9 @@
 import { describe, it, expect } from "vitest";
-import { CONTENT, validateContent, assertHintCoverage } from "./index";
+import { CONTENT, WAITING_CONTENT, isLiveItem, validateContent, assertHintCoverage } from "./index";
+import { balanceKey, exprValue } from "../core/balance";
+import { placeOf } from "../game/guides";
+import { SKILL_DAG } from "../mastery/dag";
+import { REGIONS } from "../rewards/catalog";
 import { hintsFor } from "./hintLibrary";
 
 describe("content registry", () => {
@@ -48,7 +52,7 @@ describe("content registry", () => {
         skills: ["equality.relation"],
         cpa: "pictorial",
         promptAudio: "balance.ok",
-        misconceptionTags: ["equality.operator-on-equals", "equality.off-by-one"],
+        misconceptionTags: ["equality.operator-on-equals", "equality.added-all", "equality.off-by-one", "equality.missed-unequal"],
       },
     ] as never;
     expect(() => validateContent(good)).not.toThrow();
@@ -119,5 +123,88 @@ describe("content registry", () => {
     const hints = hintsFor(CONTENT[0]);
     const broken = { ...hints, worked: { ...hints.worked, caption: "   " } };
     expect(() => assertHintCoverage(broken, "broken")).toThrow(/hint coverage/i);
+  });
+});
+
+// Each idea lives in exactly one place (docs/curriculum/land-alignment.md, 2026-12-10).
+describe("one idea, one place", () => {
+  const poolOf = (regionId: string) => {
+    const skills = new Set(REGIONS.find((r) => r.id === regionId)?.skills ?? []);
+    return CONTENT.filter((item) => item.skills.some((s) => skills.has(s)));
+  };
+
+  it("serves no item tagged with a skill of an unopened land or place", () => {
+    const live = new Set(REGIONS.flatMap((r) => r.skills));
+    for (const item of CONTENT) {
+      expect(isLiveItem(item), item.id).toBe(true);
+      for (const skill of item.skills) {
+        expect(skill in SKILL_DAG, `${item.id}: ${skill}`).toBe(true);
+        expect(live.has(skill), `${item.id}: ${skill} is taught at an open Jungle place`).toBe(true);
+      }
+      const home = placeOf(item);
+      expect(home.land, item.id).toBe("jungle");
+      expect(REGIONS.map((r) => r.id), item.id).toContain(home.place);
+    }
+  });
+
+  it("keeps the moved items waiting for their own places, out of the session", () => {
+    const waitingSkills = new Set(WAITING_CONTENT.flatMap((item) => item.skills));
+    expect([...waitingSkills].sort()).toEqual(["operations.join_separate_10", "subtraction.within_20"]);
+    expect(WAITING_CONTENT.filter((item) => item.skills.includes("subtraction.within_20"))).toHaveLength(176);
+    expect(WAITING_CONTENT.filter((item) => item.skills.includes("operations.join_separate_10"))).toHaveLength(38);
+    const live = new Set(CONTENT.map((item) => item.id));
+    for (const item of WAITING_CONTENT) {
+      expect(live.has(item.id), item.id).toBe(false);
+      expect(isLiveItem(item), item.id).toBe(false);
+    }
+  });
+
+  it("Lily Pond serves addition facts only", () => {
+    const facts = poolOf("fact_forest").filter((item) => item.type === "fact_recall");
+    expect(facts).toHaveLength(121);
+    for (const item of facts) if (item.type === "fact_recall") expect(item.fact[1], item.id).toBe("+");
+  });
+
+  it("Seesaw River serves no plain a + b = ?, and has true-or-false and both-sides equations", () => {
+    const pool = poolOf("balance_bay").filter((item) => item.type === "balance_equation");
+    const plainSum = pool.filter(
+      (item) => item.type === "balance_equation" && item.missing !== "neither" && item.unknown === undefined,
+    );
+    expect(plainSum.map((item) => item.id)).toEqual([]);
+    const judge = pool.filter((item) => item.type === "balance_equation" && item.missing === "neither");
+    expect(judge).toHaveLength(31);
+    expect(judge.some((item) => item.type === "balance_equation" && exprValue(item.left) === exprValue(item.right))).toBe(true); // some true
+    expect(judge.some((item) => item.type === "balance_equation" && exprValue(item.left) !== exprValue(item.right))).toBe(true); // some false
+    const bothSides = pool.filter(
+      (item) =>
+        item.type === "balance_equation" &&
+        item.missing !== "neither" &&
+        typeof item.left !== "number" &&
+        typeof item.right !== "number",
+    );
+    expect(bothSides).toHaveLength(16);
+    expect(pool.map((item) => item.id)).toContain("balance:tf:7=8-1"); // "7 = 8 - 1"
+    expect(pool.map((item) => item.id)).toContain("balance:tf:5+2=2+5"); // "5 + 2 = 2 + 5"
+    expect(pool.map((item) => item.id)).toContain("balance:tf:4+1=3+3"); // "4 + 1 = 3 + 3" is false
+    expect(pool.map((item) => item.id)).toContain("balance:tf:5+2=2+6"); // "5 + 2 = 2 + 6": the turn-around's false look-alike
+    expect(pool.map((item) => item.id)).toContain("balance:4+3=?+5"); // "4 + 3 = ? + 5"
+    // The gateway, equality.relation, is true-or-false only; every box is equality.unknown_position.
+    for (const item of pool) {
+      if (item.type !== "balance_equation") continue;
+      expect(item.skills, item.id).toEqual([item.missing === "neither" ? "equality.relation" : "equality.unknown_position"]);
+    }
+    // The box beside a known number on both sides is never the same "one less than the first number".
+    const boxes = new Set(bothSides.map((item) => (item.type === "balance_equation" ? balanceKey(item) : -1)));
+    expect(boxes.size).toBeGreaterThan(3);
+  });
+
+  it("Banana Grove serves only hops from 0 and hops of exactly one", () => {
+    const hops = poolOf("number_meadow").filter((item) => item.type === "number_line_jump");
+    expect(hops).toHaveLength(29); // 10 counting hops from 0, one more from 1-9, one less from 10-1
+    for (const item of hops) {
+      if (item.type !== "number_line_jump") continue;
+      expect(item.start === 0 || Math.abs(item.target - item.start) === 1, item.id).toBe(true);
+      expect(item.skills, item.id).toEqual([item.start === 0 ? "number_sense.count" : "number_sense.one_more_less"]);
+    }
   });
 });

@@ -1,3 +1,4 @@
+import { balanceKey } from "../core/balance";
 import { describe, it, expect } from "vitest";
 import type { Activity, CpaLevel } from "../core/types";
 import { gradeAnswer, type Answer } from "../player/kernel";
@@ -44,7 +45,7 @@ function placeTensOnes(scene: Scene, value: number) {
 }
 
 function placeOnPan(scene: Scene, value: number) {
-  const weights = [...scene.entities.values()].filter((e) => e.kind === "weight");
+  const weights = [...scene.entities.values()].filter((e) => e.kind === "weight" && !e.data?.locked); // the tray, not the stones fixed on the pan
   for (let i = 0; i < value; i++) moveEntityToSnap(scene, weights[i].id, PAN_SNAP_ID);
 }
 
@@ -223,8 +224,7 @@ describe("every shipped spatial item (CONTENT) at the two scene tiers", () => {
       case "base_ten_compose":
         return [a.value, a.value % 10 === 9 ? a.value - 1 : a.value + 1];
       case "balance_equation": {
-        const e = a[a.missing];
-        const key = typeof e === "number" ? e : e.op === "+" ? e.left + e.right : e.left - e.right;
+        const key = balanceKey(a); // the number in the box: the stones the child adds
         return [key, key + 1];
       }
       default:

@@ -59,10 +59,16 @@ describe("godot data export", () => {
 
   it("keeps type-specific fields in parameters and shared fields out of them", () => {
     const { activities } = buildStoryExport();
-    const fact = activities.find((a) => a.activity_id === "fact:7-3");
-    expect(fact?.parameters).toEqual({ fact: [7, "-", 3] });
-    const balance = activities.find((a) => a.activity_id === "balance:2+3:r");
-    expect(balance?.parameters).toEqual({ left: { left: 2, op: "+", right: 3 }, right: 5, missing: "right" });
+    const fact = activities.find((a) => a.activity_id === "fact:7+3");
+    expect(fact?.parameters).toEqual({ fact: [7, "+", 3] });
+    const balance = activities.find((a) => a.activity_id === "balance:4+3=?+5");
+    expect(balance?.parameters).toEqual({
+      left: { left: 4, op: "+", right: 3 },
+      right: { left: 2, op: "+", right: 5 },
+      missing: "right",
+      unknown: "left",
+    });
+    expect(activities.some((a) => a.activity_id === "fact:7-3")).toBe(false); // subtraction waits for Kelp Forest
     for (const record of activities) {
       for (const shared of ["id", "type", "skills", "cpa", "promptAudio", "misconceptionTags"]) {
         expect(record.parameters).not.toHaveProperty(shared);

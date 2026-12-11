@@ -1,4 +1,15 @@
 import type { Activity, Expr, Op, HintStep, HintHighlight } from "../core/types";
+import {
+  type BalanceActivity,
+  balanceKey,
+  exprLabel,
+  exprValue,
+  givenOnPan,
+  isJudgeItem,
+  missingLabel,
+  missingSide,
+  shownSide,
+} from "../core/balance";
 
 // `HintHighlight` is canonical in core/types; re-exported here for the existing
 // `ResolvedHint` consumers that import it from this module.
@@ -47,12 +58,9 @@ const ICON: Record<HintStep, string> = {
   worked: "📝",
 };
 
-function evalExpr(e: Expr): number {
-  return typeof e === "number" ? e : e.op === "+" ? e.left + e.right : e.left - e.right;
-}
-
-function exprText(e: Expr): string {
-  return typeof e === "number" ? String(e) : `${e.left} ${e.op} ${e.right}`;
+/** One side of an equation in words: "8 minus 1". */
+function exprWords(e: Expr): string {
+  return typeof e === "number" ? String(e) : `${e.left} ${opWord(e.op)} ${e.right}`;
 }
 
 function opWord(op: Op): string {
@@ -98,7 +106,7 @@ export function hintsFor(activity: Activity): Record<HintStep, ResolvedHint> {
     case "fact_recall":
       return factRecall(activity.fact[0], activity.fact[1], activity.fact[2]);
     case "balance_equation":
-      return balanceEquation(activity.left, activity.right, activity.missing);
+      return balanceEquation(activity);
     default: {
       const _exhaustive: never = activity;
       return _exhaustive;
@@ -404,15 +412,49 @@ function factRecall(a: number, op: Op, b: number): Record<HintStep, ResolvedHint
   };
 }
 
-function balanceEquation(
-  left: Expr,
-  right: Expr,
-  missing: "left" | "right"
-): Record<HintStep, ResolvedHint> {
-  const known = missing === "left" ? right : left;
-  const knownVal = evalExpr(known);
-  const answer = evalExpr(missing === "left" ? left : right);
-  const knownText = exprText(known);
+function balanceEquation(activity: BalanceActivity): Record<HintStep, ResolvedHint> {
+  if (isJudgeItem(activity)) return balanceJudge(activity);
+  const missing = missingSide(activity);
+  const known = activity[shownSide(activity)];
+  const knownVal = exprValue(known);
+  const answer = balanceKey(activity);
+  const knownText = exprLabel(known);
+  const given = givenOnPan(activity);
+  const glow = { highlight: { kind: "pulse-snap", snapId: `balance-${missing}` } } as const;
+  if (given > 0) {
+    // Part of the child's side is already loaded: the box is what it still needs.
+    const boxed = missingLabel(activity);
+    return {
+      nudge: rung("nudge", "Make both sides weigh the same.", "Make it level — both sides equal."),
+      strategy: rung(
+        "strategy",
+        `Count the full side. Then count the ${counted(given, "stone", "stones")} already on your side, and add stones until it matches.`,
+        "Count the full side, then add to your side until it matches.",
+      ),
+      narrowed: rung(
+        "narrowed",
+        `The other side shows ${exprWords(known)}, which is ${knownVal}. Your glowing side has ${given} already. Add stones until it is ${knownVal} too.`,
+        `Other side: ${knownVal}. Your side has ${given}. Add stones to match.`,
+        glow,
+      ),
+      worked: rung(
+        "worked",
+        `Watch: ${exprWords(known)} is ${knownVal}. ${given} and ${answer} make ${knownVal}, so the box is ${answer}. Now you try.`,
+        `${knownText} = ${knownVal}, and ${given} + ${answer} = ${knownVal}: the box is ${answer}. Now you try!`,
+        {
+          workedExample: {
+            steps: [
+              `Count the full side, ${knownText}: it equals ${knownVal}.`,
+              `Your side, ${boxed}, already has ${given}.`,
+              `${given} and ${answer} more make ${knownVal}.`,
+              `So the box is ${answer}.`,
+              "Now you try.",
+            ],
+          },
+        },
+      ),
+    };
+  }
   return {
     nudge: rung(
       "nudge",
@@ -428,7 +470,7 @@ function balanceEquation(
       "narrowed",
       `Count the side that shows ${knownText}. Then build the glowing empty side until it is the same.`,
       "Count the full side. Build the glowing side to match it.",
-      { highlight: { kind: "pulse-snap", snapId: `balance-${missing}` } }
+      glow
     ),
     worked: rung(
       "worked",
@@ -445,6 +487,39 @@ function balanceEquation(
           ],
         },
       }
+    ),
+  };
+}
+
+/** A true/false equation: both pans are loaded, and the child says whether the seesaw stays level. */
+function balanceJudge(activity: BalanceActivity): Record<HintStep, ResolvedHint> {
+  const l = exprValue(activity.left);
+  const r = exprValue(activity.right);
+  const lText = exprLabel(activity.left);
+  const rText = exprLabel(activity.right);
+  const verdict = l === r ? "true" : "false";
+  const because = l === r ? "They are the same, so the seesaw stays level." : "They are not the same, so the seesaw tips.";
+  return {
+    nudge: rung("nudge", "Look at both sides. Do they weigh the same?", "Do both sides weigh the same?"),
+    strategy: rung(
+      "strategy",
+      "Work out each side on its own. The same amount means the seesaw stays level, and the sentence is true.",
+      "Work out each side. Same amount = level = true.",
+    ),
+    narrowed: rung(
+      "narrowed",
+      `Count the left side, ${exprWords(activity.left)}. Then count the right side, ${exprWords(activity.right)}. Are they the same?`,
+      `Left: ${lText}. Right: ${rText}. The same amount?`,
+    ),
+    worked: rung(
+      "worked",
+      `Watch: ${exprWords(activity.left)} is ${l}, and ${exprWords(activity.right)} is ${r}. ${because} It is ${verdict}. Now you try.`,
+      `${lText} is ${l}; ${rText} is ${r}. It is ${verdict}. Now you try!`,
+      {
+        workedExample: {
+          steps: [`Left side: ${lText} is ${l}.`, `Right side: ${rText} is ${r}.`, because, `So it is ${verdict}.`, "Now you try."],
+        },
+      },
     ),
   };
 }

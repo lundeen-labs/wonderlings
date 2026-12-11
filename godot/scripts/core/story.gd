@@ -1,6 +1,6 @@
 class_name Story
 extends RefCounted
-## Story framing (the region's jungle guide asks for a favour, in the guide's voice from Tyler's
+## Story framing (the place's own animal asks for a favour, in the guide's voice from Tyler's
 ## BrainBuddies spec) and PROCESS praise (names what the child did, never who they are): the same
 ## copy as the web build (game/story.ts; test/test_parity.gd compares every line with
 ## godot/data/story.json), and the answer key + grading for every activity type.
@@ -49,10 +49,16 @@ static func ask(a: Dictionary) -> String:
 		"make_ten":
 			return "Plip, plop! %d %s on my raft. Add more to fill it up to 10!" % [a.addend, _plural(a.addend, "coconut is", "coconuts are")]
 		"number_line_jump":
-			return "Ooh! Rhythm wants to hop to %d! Drag Rhythm along the lily pads." % a.target
+			if is_one_more_less(a):
+				return "Ooh! I'm on vine %d. Swing me to one %s!" % [a.start, _more_or_less(a)]
+			return "Wheee! Swing me to %d! Drag me along the vines." % a.target
 		"base_ten_compose":
 			return "Let's build %d together. Bamboo sticks are tens and nuts are ones." % a.value
 		"balance_equation":
+			if is_judge(a):
+				return "A puzzle for us! I'm holding the seesaw still. Is it true? Will it stay level, or tip?"
+			if balance_given(a) > 0:
+				return "A puzzle for us! Add stones beside the ones already there until the seesaw is level."
 			return "A puzzle for us! Put stones on the empty side until the seesaw is level."
 		"compare_quantity":
 			return "Ooh, two banana bunches! Which bunch has more? Or are they the same?"
@@ -71,13 +77,15 @@ static func praise(a: Dictionary, first_try: bool) -> String:
 		"make_ten":
 			return lead + "%d and %d make 10!" % [a.addend, 10 - a.addend]
 		"number_line_jump":
-			return lead + "You hopped Rhythm to %d!" % a.target
+			if is_one_more_less(a):
+				return lead + "One %s than %d is %d!" % [_more_or_less(a), a.start, a.target]
+			return lead + "You swung me to %d, one vine at a time!" % a.target
 		"base_ten_compose":
 			var tens: int = a.value / 10
 			var ones: int = a.value % 10
 			return lead + "%d %s and %d %s make %d!" % [tens, _plural(tens, "ten", "tens"), ones, _plural(ones, "one", "ones"), a.value]
 		"balance_equation":
-			return lead + "Both sides are %d. The seesaw is level!" % Content.side_value(_shown_side(a))
+			return lead + _balance_work(a)
 		"compare_quantity":
 			return lead + "You looked carefully at %d and %d!" % [a.a, a.b]
 		"fact_recall":
@@ -89,9 +97,72 @@ static func fact_value(a: Dictionary) -> int:
 	return a.a + a.b if a.op == "+" else a.a - a.b
 
 
+## A Banana Grove hop of exactly one (web game/guides.ts isOneMoreLess): "one more, one less",
+## told as counting, never as a take-away story (taking from is Hammock Hollow's idea).
+static func is_one_more_less(a: Dictionary) -> bool:
+	return a.type == "number_line_jump" and "number_sense.one_more_less" in a.skills
+
+
+static func _more_or_less(a: Dictionary) -> String:
+	return "more" if a.target > a.start else "less"
+
+
+## A true-or-false equation: both pans loaded, the child says whether the seesaw stays level.
+static func is_judge(a: Dictionary) -> bool:
+	return a.missing == "neither"
+
+
+## Whether the equation is true: both sides weigh the same.
+static func balance_holds(a: Dictionary) -> bool:
+	return Content.side_value(a.left) == Content.side_value(a.right)
+
+
 ## The balance side that is SHOWN (loaded); the child builds the other one.
 static func _shown_side(a: Dictionary):
 	return a.left if a.missing == "right" else a.right
+
+
+## The side the child loads (it holds the box).
+static func _missing_side(a: Dictionary):
+	return a.left if a.missing == "left" else a.right
+
+
+## Stones already fixed on the child's pan: the known part of a partly-hidden side ("? + 3"), else 0.
+static func balance_given(a: Dictionary) -> int:
+	var side = _missing_side(a)
+	if not a.has("unknown") or not side is Dictionary:
+		return 0
+	return side.b if a.unknown == "left" else side.a
+
+
+## The number in the box: how many stones the child adds (web core/balance.ts balanceKey).
+static func balance_key(a: Dictionary) -> int:
+	var side = _missing_side(a)
+	if not a.has("unknown") or not side is Dictionary:
+		return Content.side_value(side)
+	return side.a if a.unknown == "left" else side.b
+
+
+## The child's pan as written, with the box: "?", "? + 3", "2 + ?".
+static func balance_missing_label(a: Dictionary) -> String:
+	var side = _missing_side(a)
+	if not a.has("unknown") or not side is Dictionary:
+		return "?"
+	return "? %s %d" % [side.op, side.b] if a.unknown == "left" else "%d %s ?" % [side.a, side.op]
+
+
+## The work a balance item asked for, named (web game/story.ts balanceWork).
+static func _balance_work(a: Dictionary) -> String:
+	if is_judge(a):
+		var l := Content.side_value(a.left)
+		var r := Content.side_value(a.right)
+		var verdict := "are the same, so it is true" if l == r else "are not the same, so it is false"
+		return "You checked both sides: %d and %d %s!" % [l, r, verdict]
+	var shown := balance_shown_value(a)
+	var given := balance_given(a)
+	if given > 0:
+		return "%d and %d make %d, just like the other side. The seesaw is level!" % [given, balance_key(a), shown]
+	return "Both sides are %d. The seesaw is level!" % shown
 
 
 static func balance_shown_value(a: Dictionary) -> int:
@@ -109,7 +180,7 @@ static func answer_key(a: Dictionary):
 		"make_ten": return 10 - a.addend
 		"number_line_jump": return a.target
 		"base_ten_compose": return a.value
-		"balance_equation": return balance_shown_value(a)
+		"balance_equation": return balance_holds(a) if is_judge(a) else balance_key(a)
 		"compare_quantity": return "a" if a.a > a.b else ("b" if a.b > a.a else "same")
 		"fact_recall": return fact_value(a)
 	return null
@@ -130,10 +201,14 @@ static func hint(a: Dictionary, answer, misses: int) -> String:
 		"make_ten":
 			return "Count the empty spaces. Each one needs a berry!"
 		"number_line_jump":
-			return "Count each hop from %d, one lily pad at a time." % a.start
+			return "Count each swing from %d, one vine at a time." % a.start
 		"base_ten_compose":
 			return "How many tens are in %d? How many ones are left?" % a.value
 		"balance_equation":
+			if is_judge(a):
+				return "Work out each side. Are the two numbers the same?"
+			if balance_given(a) > 0:
+				return "Count the stones already on your side. How many more make it level?"
 			return "Look at the seesaw. Which side is lower? That side is heavier."
 		"compare_quantity":
 			return "Try matching the berries in pairs. Which pile has some left over?"

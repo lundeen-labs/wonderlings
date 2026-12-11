@@ -29,16 +29,16 @@ game that matches their personality in the spec.
 
 | Animal (spec name) | Spec role and personality | Part in Mathlings | Signature motion (spec) |
 |---|---|---|---|
-| **Newton the Elephant** | Math mentor, patient teacher, graduation cap | Host of the whole game: world map, warm-up, hints. Counts with his trunk | Slow, thoughtful sway; trunk points and counts; cap adjust to celebrate |
+| **Newton the Elephant** | Math mentor, patient teacher, graduation cap | Host of the whole game: world map, warm-up, hints. Counts with his trunk (superseded 2026-12-10: no companion; Newton guides Clean-Up Creek only, the narrator speaks map and story lines, the place's own animal gives hints) | Slow, thoughtful sway; trunk points and counts; cap adjust to celebrate |
 | **Beaker the Monkey** | Curious scientist, goggles and lab coat | Guide of **Banana Grove** (was Number Meadow): counting and comparing | Bouncing, swinging on a vine, discovery gestures |
 | **Rhythm the Frog** | Pond musician, hops between lily pads | Guide of **Lily Pond** (was Fact Forest): make ten and adding, hops on the number line | Hopping, dancing to a beat |
 | **Atlas the Gorilla** | Gentle giant, careful strength | Guide of **Tower Cliffs** (was Place Valley): stacks bamboo bundles of ten | Powerful but careful lifting and stacking |
 | **Pixel the Chameleon** | Problem solver, changes colour | Guide of **Seesaw River** (was Balance Bay): equality. Turns one colour on both sides when they balance | Colour change, head tilt, curling tail |
-| **Palette the Toucan** | Artist, paint-splattered beak | Host of **Free play** | Graceful flight, paint flourishes |
-| **Zen the Sloth** | Calm meditation guide | Appears in calm mode and offers a slow breath after a third miss | Slow, meditative hang and breath |
-| **Echo the Parrot** | Social communicator, repeats words | Reads the prompt again ("Say it again"); shows the words in a bubble while audio is off | Wing gestures, head bob |
-| **Sage the Jaguar** | Storyteller with reading glasses | Tells each region's opening story; hosts the grown-ups' play-together cards | Prowl, dramatic storyteller poses |
-| **Journey the Butterfly** | Celebrates milestones as growth | Flies in for the biggest celebration, when a skill is mastered | Floating, wing flap cycle |
+| **Palette the Toucan** | Artist, paint-splattered beak | Host of **Free play** (superseded 2026-12-10: Palette guides Toucan Treetops only; free play shows toy blocks) | Graceful flight, paint flourishes |
+| **Zen the Sloth** | Calm meditation guide | Appears in calm mode and offers a slow breath after a third miss (superseded 2026-12-10: Zen guides Hammock Hollow only; the place's own animal offers the breath) | Slow, meditative hang and breath |
+| **Echo the Parrot** | Social communicator, repeats words | Reads the prompt again ("Say it again"); shows the words in a bubble while audio is off (superseded 2026-12-10: Echo guides Parrot Perch, position words, only) | Wing gestures, head bob |
+| **Sage the Jaguar** | Storyteller with reading glasses | Tells each region's opening story; hosts the grown-ups' play-together cards (superseded 2026-12-10: Sage guides Jaguar Rocks only; the narrator tells the stories and the grown-ups' hub shows a gear) | Prowl, dramatic storyteller poses |
+| **Journey the Butterfly** | Celebrates milestones as growth | Flies in for the biggest celebration, when a skill is mastered (superseded 2026-12-10: Journey guides Butterfly Meadow only; the place's own animal celebrates) | Floating, wing flap cycle |
 
 The collection becomes **Jungle Friends**: all 10 animals, each with a friendship level earned only by
 mastering skills (deterministic, never random). The earned ids already stored on devices keep working.
@@ -53,10 +53,10 @@ stateDiagram-v2
   Demonstrate --> Idle
   Idle --> Celebrate1: correct after a hint (1.5 s)
   Idle --> Celebrate2: correct first try (2.5 s)
-  Idle --> Celebrate3: skill mastered, confetti and Journey (3.5 s)
+  Idle --> Celebrate3: skill mastered, confetti and the place's animal (3.5 s)
   Idle --> Encourage: first miss (2 s)
   Idle --> HintGesture: second miss (3 s)
-  Idle --> Support: third miss, Zen offers a breath (4 s)
+  Idle --> Support: third miss, the place's animal offers a breath (4 s)
   Idle --> Attention: no touch for 30 s (2 s)
   Celebrate1 --> Idle
   Celebrate2 --> Idle

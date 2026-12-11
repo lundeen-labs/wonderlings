@@ -1,6 +1,6 @@
 /* ------------------------------------------------------------------ *
- * Activity screen motion: the guide's demonstration, the speech bubbles, Journey's milestone
- * flight, Zen's breathing circle and the softly pulsing read-again button (Tyler's ages 3-5
+ * Activity screen motion: the guide's demonstration, the speech bubbles, the third-miss
+ * breathing circle and the softly pulsing read-again button (Tyler's ages 3-5
  * animation preferences: bouncy and slow-paced, soft pop-ups, slide-in, soft pulsing buttons).
  *
  * Components add these classes only when motion is allowed. The reduced-motion kill-switches in
@@ -31,7 +31,7 @@
 }
 .bubble-pop { animation: bubble-pop 380ms cubic-bezier(0.34, 1.56, 0.64, 1) both; transform-origin: 0% 100%; }
 
-/* A panel slides in from the side (the hint card, Zen's offer). */
+/* A panel slides in from the side (the hint card, the calm-breath offer). */
 @keyframes slide-in {
   0% { transform: translateX(-24px); opacity: 0; }
   100% { transform: translateX(0); opacity: 1; }
@@ -46,25 +46,13 @@
 }
 .hint-grow { animation: hint-grow 360ms cubic-bezier(0.22, 1, 0.36, 1) both; overflow: hidden; }
 
-/* Journey the Butterfly flutters in across the board for a mastered skill (3.5 s, the level 3
-   celebration), loops up over the praise card and settles beside it. */
-@keyframes journey-flight {
-  0% { transform: translate(-46vw, 120px) rotate(-14deg) scale(0.7); opacity: 0; }
-  12% { opacity: 1; }
-  35% { transform: translate(-18vw, -40px) rotate(8deg) scale(0.9); }
-  60% { transform: translate(6vw, 30px) rotate(-6deg) scale(1); }
-  80% { transform: translate(0, -18px) rotate(4deg) scale(1.04); }
-  100% { transform: translate(0, 0) rotate(0) scale(1); opacity: 1; }
-}
-.journey-flight { animation: journey-flight 3500ms cubic-bezier(0.37, 0, 0.3, 1) both; }
-
-/* Zen's slow breath: the circle grows for the in-breath and shrinks for the out-breath. One
+/* The third-miss slow breath: the circle grows for the in-breath and shrinks for the out-breath. One
    breath is the 4 s support state. */
-@keyframes zen-breath {
+@keyframes calm-breath {
   0%, 100% { transform: scale(0.72); opacity: 0.55; }
   45%, 55% { transform: scale(1); opacity: 0.95; }
 }
-.zen-breath { animation: zen-breath 4000ms ease-in-out infinite; transform-origin: center; }
+.calm-breath { animation: calm-breath 4000ms ease-in-out infinite; transform-origin: center; }
 
 /* The read-again button glows softly while the guide is trying to catch the child's eye. */
 @keyframes soft-pulse {
@@ -85,7 +73,6 @@ html[data-calm="true"] .demo-carry,
 html[data-calm="true"] .bubble-pop,
 html[data-calm="true"] .slide-in,
 html[data-calm="true"] .hint-grow,
-html[data-calm="true"] .journey-flight,
-html[data-calm="true"] .zen-breath,
+html[data-calm="true"] .calm-breath,
 html[data-calm="true"] .soft-pulse,
 html[data-calm="true"] .praise-rise { animation: none; }

@@ -1,16 +1,15 @@
 class_name WorldMap
 extends Control
-## Home: the four regions as big cards along a path, with Pip standing by the one
-## you're pointing at. Locked regions are visibly locked (greyed, a lock badge that
-## says what to finish first) and explain themselves when tapped, instead of opening
-## a dead end. Grown-ups (settings) sits behind a simple parental question.
+## Home: the four regions as big cards along a path. The card's own focus ring shows
+## which region is selected; no companion stands on the map. Locked regions are
+## visibly locked (greyed, a lock badge that says what to finish first) and explain
+## themselves when tapped, instead of opening a dead end. Grown-ups (settings) sits behind a simple parental question.
 
 signal region_chosen(region_id: String)
 signal grown_ups_requested
 
 var cards: Dictionary = {}
 var notice: Label
-var pip: Pip
 var found_label: Label
 
 
@@ -46,8 +45,6 @@ func _ready() -> void:
 		var card := RegionCard.new()
 		card.region = r
 		card.pressed.connect(_on_card.bind(r.id))
-		card.focus_entered.connect(_move_pip.bind(r.id))
-		card.mouse_entered.connect(_move_pip.bind(r.id))
 		row.add_child(card)
 		cards[r.id] = card
 
@@ -70,11 +67,7 @@ func _ready() -> void:
 	grown.pressed.connect(func(): grown_ups_requested.emit())
 	bottom.add_child(grown)
 
-	pip = Pip.new()
-	pip.z_index = 30
-	add_child(pip)
 	refresh()
-	_place_pip.call_deferred("number_meadow")
 
 
 func refresh() -> void:
@@ -97,18 +90,3 @@ func _on_card(id: String) -> void:
 		notice.text = "%s opens when you finish %s. Keep going!" % [Skills.region(id).name, waiting if waiting != "" else "the grove"]
 		cards[id].wiggle()
 
-
-func _move_pip(id: String) -> void:
-	_place_pip(id)
-
-
-func _place_pip(id: String) -> void:
-	var card: Control = cards[id]
-	var target := card.global_position + Vector2(card.size.x / 2.0 - pip.size.x / 2.0, -pip.size.y + 18)
-	if not Game.motion_allowed() or pip.position == Vector2.ZERO:
-		pip.position = target
-		pip.set_meta("rest_y", target.y)
-		return
-	var t := create_tween()
-	t.tween_property(pip, "position", target, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	t.tween_callback(func(): pip.set_meta("rest_y", target.y))

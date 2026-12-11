@@ -1,7 +1,7 @@
 /**
  * The friendship moment: shown when a skill is mastered. The station's guide plays its biggest
- * celebration (the spec's level 3, with confetti) while Journey the Butterfly flutters beside it,
- * and the words say which friendship grew and what the child did to grow it (process praise: the
+ * celebration (the spec's level 3, with confetti), alone: no other animal flies in from elsewhere
+ * (Journey the Butterfly lives in Butterfly Meadow only, 2026-12-10), and the words say which friendship grew and what the child did to grow it (process praise: the
  * practising, never "you're so clever").
  */
 
@@ -59,9 +59,6 @@ export function FriendshipMoment({ earned, owned, reducedMotion, calmMode }: Fri
     >
       <span aria-hidden="true" className="relative block shrink-0" style={{ width: 120, height: 120 }}>
         <Character animal={animal} state="celebrate3" size={120} reducedMotion={reducedMotion} calm={calmMode} />
-        <span className="absolute -right-6 -top-4 block">
-          <Character animal="journey" state="celebrate3" size={64} reducedMotion={reducedMotion} calm={calmMode} />
-        </span>
       </span>
       <span className="flex min-w-0 flex-col gap-1">
         <span className="flex items-center gap-2 text-2xl font-black leading-tight">

@@ -1,10 +1,10 @@
 class_name Piece
 extends Button
-## One thing the child moves — a berry, block, tower, frog or stone. A real focusable
+## One thing the child moves — a berry, block, tower, marker or stone. A real focusable
 ## Button (keyboard, switch and — on desktop builds — screen readers via AccessKit)
 ## drawn as its story skin. Pointer input: a press-and-move past the slop drags it,
 ## a short press is a TAP (tap-to-place / send home). Keyboard: Enter/Space = tap;
-## the board handles arrows for pieces that slide (the frog).
+## the board handles arrows for pieces that slide (the number-line marker).
 ##
 ## All movement goes through the board, which owns the rules; the piece only reports
 ## gestures and animates.
@@ -20,7 +20,7 @@ const DRAG_SLOP := 10.0
 var kind := "counter"
 var skin := "berry"
 var locked := false
-## True for a piece that only slides along a line (the number-line frog).
+## True for a piece that only slides along a line (the number-line marker).
 var slides := false
 ## Where it lives in the tray (null-equivalent: has_origin false for born-in-place pieces).
 var origin := Vector2.ZERO

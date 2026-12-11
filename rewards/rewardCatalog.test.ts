@@ -11,8 +11,9 @@ import { SKILL_DAG } from "../mastery/dag"; // the skills that exist
 import { LANDS, livePlaces } from "../story/lands"; // the places and lands that exist
 import { frameUrl } from "../game/characters/sprites"; // the app's own sprite URL builder
 import { sceneUrl } from "../game/environment/JungleBackdrop"; // the app's own scene URL builder
-import { MATHLINGS } from "./catalog"; // the 8 Mathlings the characters must mirror
+import { MATHLINGS } from "./catalog"; // the Mathlings the characters must mirror
 import {
+  ALWAYS_OWNED_THEME_IDS, // the free themes
   BACKGROUNDS, // scenery items
   CHARACTERS, // Mathling companions
   REWARD_CATALOGUE, // every item
@@ -34,16 +35,16 @@ describe("rewards/rewardCatalog", () => {
     expect(new Set(ids).size).toBe(ids.length); // no id appears twice
   });
 
-  it("has the planned counts per kind (about 20 stickers, the 8 Mathlings)", () => {
-    expect(STICKERS.length).toBe(17); // 8 skills + 4 places + 1 land + 4 milestones
-    expect(CHARACTERS.length).toBe(8); // the 8 Mathlings
+  it("has the planned counts per kind (about 20 stickers, the 10 Mathlings)", () => {
+    expect(STICKERS.length).toBe(19); // 10 skills + 4 places + 1 land + 4 milestones
+    expect(CHARACTERS.length).toBe(10); // the 10 Mathlings
     expect(BACKGROUNDS.length).toBe(6); // jungle path + 4 places + whole map
     expect(THEMES.length).toBe(7); // default, calm, high contrast + 4 decorative
-    expect(REWARD_CATALOGUE.length).toBe(38); // the sum
+    expect(REWARD_CATALOGUE.length).toBe(42); // the sum
     for (const r of REWARD_CATALOGUE) expect(REWARD_KINDS).toContain(r.kind); // only the four kinds
   });
 
-  it("reuses the 8 Mathlings as characters with the same ids, names and skills", () => {
+  it("reuses the Mathlings as characters with the same ids, names and skills", () => {
     expect(CHARACTERS.map((c) => c.id)).toEqual(MATHLINGS.map((m) => m.id)); // same ids, same order: old saves keep working
     for (const m of MATHLINGS) {
       const c = rewardById(m.id); // the character item for this Mathling
@@ -51,6 +52,10 @@ describe("rewards/rewardCatalog", () => {
       expect(c?.name).toBe(m.name); // the name comes from the Mathling data, not a copy
       expect(c?.rule).toEqual({ type: "skillMastered", skill: m.skill }); // earned as before: master its skill
     }
+  });
+
+  it("pictures the always-owned themes with paintings, not animals (Zen and Newton live in their own places)", () => {
+    for (const id of ALWAYS_OWNED_THEME_IDS) expect(rewardById(id)?.art.source, id).toBe("jungle-scene");
   });
 
   it("names only skills that exist in the mastery DAG", () => {

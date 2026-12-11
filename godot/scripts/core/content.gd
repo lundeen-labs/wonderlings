@@ -5,10 +5,12 @@ extends RefCounted
 ##   {id, type, skills: Array[String], ...type fields}
 ## Types: ten_frame_build {target, frames}, make_ten {addend},
 ##        number_line_jump {start, target}, base_ten_compose {value},
-##        balance_equation {left: {a, op, b} | int, right: int, missing: "left"|"right"},
+##        balance_equation {left: {a, op, b} | int, right: {a, op, b} | int,
+##                          missing: "left"|"right"|"neither", unknown?: "left"|"right"},
 ##        compare_quantity {a, b}, fact_recall {a, op, b}
 
 static var _cache: Array = []
+static var _waiting: Array = []
 
 
 static func all_items() -> Array:
@@ -16,6 +18,16 @@ static func all_items() -> Array:
 		_cache = ten_frame_items() + make_ten_items() + number_line_items() \
 			+ compare_items() + fact_items() + base_ten_items() + balance_items()
 	return _cache
+
+
+## Items whose skills belong to lands that are not open yet (Kelp Forest's subtraction facts,
+## Hammock Hollow's hops of more than one), kept out of every session: web content/index.ts
+## WAITING_CONTENT. Each idea lives in one place, and these places are not built yet.
+static func waiting_items() -> Array:
+	if _waiting.is_empty():
+		for item in number_line_items(true) + subtraction_fact_items():
+			_waiting.append(item)
+	return _waiting
 
 
 static func ten_frame_items() -> Array:
@@ -36,22 +48,31 @@ static func make_ten_items() -> Array:
 	return out
 
 
-static func number_line_items() -> Array:
+## Hops on the number line (web content/generators.ts numberLineJumpItems, same order). Banana
+## Grove keeps counting: hops from 0, and one more / one less from every start (1-9 on, 10-1 back).
+## A longer hop is adding to or taking from, which belongs to Hammock Hollow; `waiting` returns those.
+static func number_line_items(waiting := false) -> Array:
 	var out := []
-	for target in range(1, 11):
-		out.append(_jump(0, target))
+	if not waiting:
+		for target in range(1, 11):
+			out.append(_jump(0, target, "number_sense.count"))
+		for start in range(1, 10):
+			out.append(_jump(start, start + 1, "number_sense.one_more_less"))
+		for start in range(10, 0, -1):
+			out.append(_jump(start, start - 1, "number_sense.one_more_less"))
+		return out
 	for start in range(1, 6):
-		for jump in range(1, 6):
-			out.append(_jump(start, start + jump))
+		for jump in range(2, 6):
+			out.append(_jump(start, start + jump, "operations.join_separate_10"))
 	for start in range(5, 11):
-		for jump in range(1, 5):
-			out.append(_jump(start, start - jump))
+		for jump in range(2, 5):
+			out.append(_jump(start, start - jump, "operations.join_separate_10"))
 	return out
 
 
-static func _jump(start: int, target: int) -> Dictionary:
+static func _jump(start: int, target: int, skill: String) -> Dictionary:
 	return {"id": "number_line_jump:%d-%d" % [start, target], "type": "number_line_jump",
-		"start": start, "target": target, "skills": ["number_sense.count"]}
+		"start": start, "target": target, "skills": [skill]}
 
 
 static func compare_items() -> Array:
@@ -71,6 +92,7 @@ static func compare_items() -> Array:
 	return out
 
 
+## Lily Pond keeps the addition facts only.
 static func fact_items() -> Array:
 	var out := []
 	for a in range(0, 11):
@@ -78,11 +100,17 @@ static func fact_items() -> Array:
 			if a + b <= 20:
 				out.append({"id": "fact:%d+%d" % [a, b], "type": "fact_recall",
 					"a": a, "op": "+", "b": b, "skills": ["fluency.add_within_20"]})
+	return out
+
+
+## Subtraction facts belong to Kelp Forest (subtraction.within_20), not open yet: waiting_items().
+static func subtraction_fact_items() -> Array:
+	var out := []
 	for a in range(0, 21):
 		for b in range(0, 11):
 			if a - b >= 0:
 				out.append({"id": "fact:%d-%d" % [a, b], "type": "fact_recall",
-					"a": a, "op": "-", "b": b, "skills": ["fluency.add_within_20"]})
+					"a": a, "op": "-", "b": b, "skills": ["subtraction.within_20"]})
 	return out
 
 
@@ -94,15 +122,80 @@ static func base_ten_items() -> Array:
 	return out
 
 
+## Seesaw River owns what "=" means (web content/generators.ts balanceEquationItems, same order):
+## true-or-false equations (equality.relation, the gateway); then the box anywhere
+## (equality.unknown_position): "? + b = c", "c = a + ?", and a box on both sides.
+const SHIFTS := [1, 2, -1, -2]
+
+
 static func balance_items() -> Array:
 	var out := []
+	for n in [3, 6, 9]:
+		out.append(_judge(n, n))
+	for pair in [[4, 5], [7, 6]]:
+		out.append(_judge(pair[0], pair[1]))
+	for t in [[5, 8, 3], [7, 8, 1], [4, 6, 2], [6, 9, 3]]:
+		out.append(_judge(t[0], _expr(t[1], "-", t[2])))
+		out.append(_judge(t[0] + 1, _expr(t[1], "-", t[2])))
+	for t in [[5, 2, 3], [6, 2, 4], [8, 5, 3]]:
+		out.append(_judge(t[0], _expr(t[1], "+", t[2])))
+		out.append(_judge(t[0] - 1, _expr(t[1], "+", t[2])))
+	for t in [[5, 2, 6], [3, 4, 4], [6, 1, 5]]:
+		out.append(_judge(_expr(t[0], "+", t[1]), _expr(t[1], "+", t[0])))
+		out.append(_judge(_expr(t[0], "+", t[1]), _expr(t[1], "+", t[2])))
+	for q in [[4, 2, 3, 3], [4, 1, 3, 3], [5, 3, 4, 4], [2, 5, 3, 3], [6, 2, 5, 3], [3, 4, 2, 6]]:
+		out.append(_judge(_expr(q[0], "+", q[1]), _expr(q[2], "+", q[3])))
 	for a in range(1, 6):
 		for b in range(1, 6):
-			for missing in ["right", "left"]:
-				out.append({"id": "balance:%d+%d:%s" % [a, b, missing[0]], "type": "balance_equation",
-					"left": {"a": a, "op": "+", "b": b}, "right": a + b, "missing": missing,
-					"skills": ["equality.relation"]})
+			out.append({"id": "balance:?+%d=%d" % [b, a + b], "type": "balance_equation",
+				"left": _expr(a, "+", b), "right": a + b, "missing": "left", "unknown": "left",
+				"skills": ["equality.unknown_position"]})
+	for a in range(1, 6):
+		for b in range(1, 6):
+			out.append({"id": "balance:%d=%d+?" % [a + b, a], "type": "balance_equation",
+				"left": a + b, "right": _expr(a, "+", b), "missing": "right", "unknown": "right",
+				"skills": ["equality.unknown_position"]})
+	var i := 0
+	for a in range(2, 6):
+		for b in range(2, 6):
+			var shift := 1
+			for j in 4:
+				var k: int = SHIFTS[(i + j) % 4]
+				if b + k >= 1 and a - k >= 1 and b + k != a:
+					shift = k
+					break
+			var d := b + shift
+			var box := a - shift
+			var item := {"type": "balance_equation", "skills": ["equality.unknown_position"]}
+			match i % 3:
+				0:
+					item.merge({"id": "balance:%d+%d=?+%d" % [a, b, d], "left": _expr(a, "+", b),
+						"right": _expr(box, "+", d), "missing": "right", "unknown": "left"})
+				1:
+					item.merge({"id": "balance:?+%d=%d+%d" % [d, a, b], "left": _expr(box, "+", d),
+						"right": _expr(a, "+", b), "missing": "left", "unknown": "left"})
+				_:
+					item.merge({"id": "balance:%d+%d=%d+?" % [a, b, d], "left": _expr(a, "+", b),
+						"right": _expr(d, "+", box), "missing": "right", "unknown": "right"})
+			out.append(item)
+			i += 1
 	return out
+
+
+static func _expr(a: int, op: String, b: int) -> Dictionary:
+	return {"a": a, "op": op, "b": b}
+
+
+static func _side_id(side) -> String:
+	if side is Dictionary:
+		return "%d%s%d" % [side.a, side.op, side.b]
+	return str(side)
+
+
+## A true-or-false equation: both pans loaded, nothing missing.
+static func _judge(left, right) -> Dictionary:
+	return {"id": "balance:tf:%s=%s" % [_side_id(left), _side_id(right)], "type": "balance_equation",
+		"left": left, "right": right, "missing": "neither", "skills": ["equality.relation"]}
 
 
 ## The numeric value of a balance side (an int, or {a, op, b}).

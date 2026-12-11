@@ -8,11 +8,10 @@
  *
  * `MapBackdrop` is that painting filling the whole screen, alive (`LivingPainting`: rippling water,
  * swaying leaves, drifting sun rays and pollen), placed by `mapPlacement` so the stations laid over
- * it land on their stages. In calm mode it softens and holds still, and Zen the Sloth hangs from the
- * canopy, as on every other screen. Decorative only; the stations are buttons laid over it.
+ * it land on their stages. In calm mode it softens and holds still (no animal is laid over it: Zen lives
+ * in Hammock Hollow only). Decorative only; the stations are buttons laid over it.
  */
 
-import { Character } from "../game/characters";
 import { usePoseOnly } from "../game/characters/motionGate";
 import { LivingPainting } from "../game/environment/LivingPainting";
 import type { JourneyLayout, PaintRect } from "./journey";
@@ -76,12 +75,6 @@ export function MapBackdrop({
         }
       />
       {calm && <div style={{ position: "absolute", inset: 0, background: "rgba(255, 255, 255, 0.22)" }} />}
-      {calm && (
-        // Calm mode: Zen the Sloth hangs quietly from the canopy at the top of the screen.
-        <div data-testid="calm-zen" style={{ position: "absolute", top: 0, right: "7%" }}>
-          <Character animal="zen" state="idle" size={132} calm />
-        </div>
-      )}
     </div>
   );
 }
