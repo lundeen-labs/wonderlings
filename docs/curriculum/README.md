@@ -5,10 +5,14 @@ Pedagogical standards alignment, competitor analysis datasets, and voice/narrati
 ## Inventory
 
 - `architecture.md` — Curriculum architecture linking activity families to CCSS skills and progressions.
+- `land-alignment.json`, `land-alignment.md` — Cross-land curriculum concept alignment dataset and specification.
 - `research-competitors.json` — Structured feature comparison dataset across early-learning competitors.
 - `research-voice.json` — Voice-first narration design dataset.
 
 ## Progress Log
+
+### 2026-12-13
+- Integrated `land-alignment.json` and `land-alignment.md` from `claude/cool-mayer-anbxg7`.
 
 ### 2026-12-10
 - Added `docs/curriculum/README.md` with complete file inventory.

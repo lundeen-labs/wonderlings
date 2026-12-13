@@ -4,12 +4,17 @@ Product specifications governing expansion land rollout, offline painted art pip
 
 ## Inventory
 
+- `chibi-animation-spec.md`, `chibi-spec.json` — Chibi animation state specification across the cast.
 - `expansion-plan.md`, `expansion-research.json` — Phased expansion plan and structured metadata.
-- `land-art-pipeline.md`, `piece-art-pipeline.md` — Historical land and piece art generation/packing documentation.
+- `frame-manifest.json`, `frame-manifest.md`, `frame-plan.json` — Generated sprite frame manifest and animation slot plan.
+- `land-art-pipeline.md`, `land-roster.md`, `landscape-plan.json`, `piece-art-pipeline.md` — Land roster, landscape painter plan, and historical piece art generation documentation.
 - `mobile-companion.md` — Mobile companion product requirements.
 - `world-design.md` — World map and per-land UX specification.
 
 ## Progress Log
+
+### 2026-12-13
+- Integrated chibi animation spec, frame manifest, land roster, and landscape plan docs from `claude/cool-mayer-anbxg7`.
 
 ### 2026-12-10
 - Added `docs/product/README.md`.
