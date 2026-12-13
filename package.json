@@ -59,7 +59,7 @@
     "@types/howler": "2.2.13",
     "@types/react": "19.2.15",
     "@types/react-dom": "19.2.3",
-    "@vitejs/plugin-react": "4.7.0",
+    "@vitejs/plugin-react": "6.2.1",
     "fake-indexeddb": "6.2.5",
     "happy-dom": "20.9.0",
     "knip": "5.64.1",
