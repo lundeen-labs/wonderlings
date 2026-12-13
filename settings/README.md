@@ -16,8 +16,14 @@ interface Settings { calmMode: boolean; reducedMotion: boolean; audio: boolean }
 ```
 
 - **`calmMode`** / **`reducedMotion`** are app-level overrides layered on top of the OS
-  `prefers-reduced-motion` signal — when either is on, the app suppresses non-essential
-  animation regardless of the OS setting.
+  `prefers-reduced-motion` signal — `DEFAULT_SETTINGS.playMotion` defaults `true` so desktop/Windows
+  accessibility flags do not unexpectedly freeze animated habitats unless the user turns on
+  in-app `reducedMotion` or `calmMode` (or switches off `playMotion`).
+
+## Progress Log
+
+### 2026-12-10
+- Set `DEFAULT_SETTINGS.playMotion = true` and updated `settings.ts` JSDoc (`SettingsView.test.tsx`, `settings.test.ts`) so devices with OS `prefers-reduced-motion` play habitat animations by default while preserving in-app `reducedMotion` / `calmMode` switches.
 - **`audio`** gates narration and sound effects.
 - **`music`** / **`musicVolume`** and **`effects`** / **`effectsVolume`** (2026-11-29, `docs/plans/specs/audio-music-sfx.md`
   section 2.4): music and nature sounds, and sound effects, each on/off with a 0..1 level under the master

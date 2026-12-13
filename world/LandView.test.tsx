@@ -83,6 +83,34 @@ describe("LandView", () => {
     unmount();
   });
 
+  it("places landscape land stations with biome transforms and triggers animal reactions on click", async () => {
+    const original = window.matchMedia;
+    window.matchMedia = vi.fn().mockImplementation((query: string) => ({
+      matches: false,
+      media: query,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+    }));
+    try {
+      const handlers = { onOpenWorld: vi.fn(), onGo: vi.fn<(to: string) => void>(), onStartArea: vi.fn<(id: string) => void>() };
+      const { unmount } = render(<LandView landId="reef" story={story} mastery={{}} {...handlers} reducedMotion={false} calmMode={false} />);
+      const station = screen.getByTestId("area-shell_beach");
+      expect(station).toHaveAttribute("data-station", "");
+      const motionLayer = station.querySelector("[data-testid='character']")?.parentElement;
+      expect(motionLayer?.style.transform).toMatch(/translate3d\(/);
+      const user = userEvent.setup();
+      await user.hover(station);
+      expect(station.querySelector("[data-testid='character']")).toHaveAttribute("data-state", "welcome");
+      await user.click(station);
+      expect(handlers.onStartArea).toHaveBeenCalledWith("shell_beach");
+      unmount();
+    } finally {
+      window.matchMedia = original;
+    }
+  });
+
   it("takes a signpost: the arrow hands its destination to the shell", async () => {
     const { onGo } = renderLand("reef");
     await userEvent.setup().click(screen.getByRole("button", { name: "Go east to Wonderlings Jungle. Math. Seven places." })); // the Reef's east arrow

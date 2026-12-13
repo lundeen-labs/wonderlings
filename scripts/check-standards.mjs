@@ -60,7 +60,6 @@ export const LEGACY_LINE_CEILINGS = {
   "shell/App.tsx": 883,
   "story/lands.ts": 1461,
   "world/pieces.tsx": 438,
-  "worldmap/WorldMapView.tsx": 475,
 };
 
 const SKIP_README_PREFIXES = [
@@ -70,6 +69,7 @@ const SKIP_README_PREFIXES = [
   "ios/",
   "godot/.godot/",
   "godot/addons/",
+  "godot/assets/",
   "godot/builds/",
   "notebooks/__marimo__/",
 ];

@@ -31,6 +31,7 @@ export interface CharacterProps {
   calm?: boolean;
   /** A colour wash over the body; Pixel the Chameleon uses it to change colour. */
   tint?: string;
+  lively?: boolean;
   /** Called once when a state's time is up and the character has returned to idle. */
   onStateEnd?: (state: CharacterState) => void;
   /** An accessible name. Without it the character is decorative. */
@@ -47,6 +48,15 @@ const CONFETTI_COLOURS = [
   PALETTE.golden,
   PALETTE.mint,
 ];
+
+function livelyExpressionAt(ageMs: number, stagger: number): "B" | "C" | "E" | null {
+  const c = (Math.max(0, ageMs) + stagger) % 3400;
+  if (c >= 900 && c < 1250) return "B";
+  if (c >= 1250 && c < 1600) return "C";
+  if (c >= 1600 && c < 1850) return "E";
+  if (c >= 2600 && c < 2850) return "B";
+  return null;
+}
 
 const STEP_MS = 1000 / 60;
 
@@ -85,7 +95,7 @@ function Confetti({ t, still }: { t: number; still: boolean }) {
   );
 }
 
-function SpriteView({ animal, state, size, pulse = 0, reducedMotion, calm, tint, onStateEnd, label }: CharacterProps) {
+function SpriteView({ animal, state, size, pulse = 0, reducedMotion, calm, tint, lively = false, onStateEnd, label }: CharacterProps) {
   const clock = useContext(ClockContext);
   const still = usePoseOnly(reducedMotion, calm);
   const stillRef = useRef(still);
@@ -96,6 +106,7 @@ function SpriteView({ animal, state, size, pulse = 0, reducedMotion, calm, tint,
   const onEnd = useRef(onStateEnd);
   onEnd.current = onStateEnd;
   const [frame, setFrame] = useState<SpriteFrame>(() => spriteAt(state, 0, 0, still));
+  const [livelyMouth, setLivelyMouth] = useState<"B" | "C" | "E" | null>(null);
   const [confettiT, setConfettiT] = useState(0);
   const [shown, setShown] = useState<CharacterState>(state);
   const extras = useExtras(animal, SEQUENCE_FRAMES); // its shipped extras, [] until the manifest arrives
@@ -114,12 +125,16 @@ function SpriteView({ animal, state, size, pulse = 0, reducedMotion, calm, tint,
     }
     const t = now - since.current;
     // the frame on screen: state, time into it, age, still pose, stagger, and the variant from extras + pulse
-    const next = spriteAt(current.current, t, now - born.current, stillRef.current, staggerMs(animal), extrasRef.current, pulseRef.current);
+    const age = now - born.current;
+    const stagger = staggerMs(animal);
+    const next = spriteAt(current.current, t, age, stillRef.current, stagger, extrasRef.current, pulseRef.current);
     setFrame((prev) => (prev.sequence === next.sequence && prev.n === next.n && prev.confetti === next.confetti ? prev : next));
     setShown(current.current);
+    const nextMouth = lively && !stillRef.current && current.current === "idle" && next.sequence === "idle" ? livelyExpressionAt(age, stagger) : null;
+    setLivelyMouth((prev) => (prev === nextMouth ? prev : nextMouth));
     if (next.confetti && !stillRef.current) setConfettiT(Math.floor(t / STEP_MS) * STEP_MS);
     if (ended) onEnd.current?.(ended);
-  }, [animal]);
+  }, [animal, lively]);
 
   // Start the state (again, when `pulse` changes) before the browser paints.
   useLayoutEffect(() => {
@@ -148,7 +163,8 @@ function SpriteView({ animal, state, size, pulse = 0, reducedMotion, calm, tint,
 
   // While this animal speaks, it holds its resting pose and its mouth follows the words (lip sync).
   const mouth = useMouth(animal);
-  const src = useShownUrl(mouth ? mouthUrl(animal, mouth) : frameUrl(animal, frame.sequence, frame.n));
+  const exprMouth = mouth ?? (!still && shown === "idle" && frame.sequence === "idle" ? livelyMouth : null);
+  const src = useShownUrl(exprMouth ? mouthUrl(animal, exprMouth) : frameUrl(animal, frame.sequence, frame.n));
   if (!src) {
     // Its first frame is still on its way: hold the square so the layout never jumps.
     return (
@@ -168,7 +184,8 @@ function SpriteView({ animal, state, size, pulse = 0, reducedMotion, calm, tint,
       data-testid="character"
       data-animal={animal}
       data-state={shown}
-      data-frame={mouth ? `mouth_${mouth}` : `${frame.sequence}_${String(frame.n).padStart(2, "0")}`}
+      data-frame={exprMouth ? `mouth_${exprMouth}` : `${frame.sequence}_${String(frame.n).padStart(2, "0")}`}
+      data-face={mouth ? "mouth" : exprMouth ? "lively" : "core"}
       data-speaking={mouth ? "true" : undefined}
       data-still={still ? "true" : "false"}
       {...nameProps(label)}

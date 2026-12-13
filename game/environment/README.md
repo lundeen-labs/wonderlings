@@ -4,8 +4,9 @@ Renders parallax land backdrops, interactive living scenes, and sprite-loop sunb
 
 ## Inventory
 
-- `biomes.ts`, `biomeShader.ts`, `biomes.test.ts` — 14-land biome climates, weather presets, particle physics, and WebGL2 shaders with live disturbance ripples and habitat anchors.
-- `habitat.ts`, `useHabitatInteraction.ts`, `habitat.test.ts`, `useHabitatInteraction.test.ts` — 67-animal ecological locomotion/water model and bidirectional landscape-to-animal disturbance coordinator.
+- `biomes.ts`, `biomeShader.ts`, `biomes.test.ts` — 14-land biome climates, non-warping water shimmer/sunbeams/particles, and WebGL2 shaders with live disturbance glints and habitat anchors.
+- `animalBehavior.ts`, `animalBehavior.test.ts` — Independent per-animal autonomous AI scheduler (`ANIMAL_PROFILES`, `createAnimalBrain`, `stepAnimalBrain`, `acknowledgePlayer`).
+- `habitat.ts`, `useHabitatInteraction.ts`, `habitat.test.ts`, `useHabitatInteraction.test.ts` — 67-animal grounded ecological habitat profiles and autonomous per-resident ecosystem coordinator.
 - `JungleBackdrop.tsx` — Parallax jungle background canvas and layer composition.
 - `LivingPainting.tsx` — Interactive biome-aware animated painting backdrop renderer.
 - `SpriteLoop.tsx` — Synchronized frame-loop sprite playback (`useLoopSrc`, `sequenceFrame`, `useSequenceFrame`) backed by `characters/registry.ts`.
@@ -23,6 +24,10 @@ Renders parallax land backdrops, interactive living scenes, and sprite-loop sunb
 ## Progress Log
 
 ### 2026-12-10 (Biome Weather & Ecological Habitats)
+- Tuned `biomeShader.ts` to cut bright sparkle motes by ~73% (`h < 0.94`, slow non-flickering glow, single sparse wind-drifted layer), restore calm mask-isolated laminar water flow (`m.r`), soft foliage/bush rustling (`m.g`), and subtle sunlit wind ribbons while keeping non-masked terrain rock-steady (zero motion sickness).
+- Added `animalBehavior.ts` / `animalBehavior.test.ts` replacing the synchronized relay in `useHabitatInteraction.ts` with independent per-animal AI schedules, zeroed UV foliage/water warp in `biomeShader.ts`, and grounded `habitatPoseStyle` in `habitat.ts` to eliminate motion sickness.
+- Upgraded `habitat.ts` and `useHabitatInteraction.ts` with active animation/ripple coordinators (`useHabitatInteraction.test.ts`).
+- Replaced ripple buffer `.slice(-4)` copy in `LivingPainting.tsx` with zero-allocation indexed iteration, exported `coverRect` for shared portrait UV math, and added `useHabitatInteraction.test.ts`.
 - Added `biomes.ts`, `biomeShader.ts`, `habitat.ts`, `useHabitatInteraction.ts`, and tests (`biomes.test.ts`, `habitat.test.ts`), upgrading `LivingPainting.tsx` into a 14-biome interactive canvas coupled to resident cast animals.
 
 ### 2026-12-10

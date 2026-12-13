@@ -34,18 +34,28 @@ describe("ecological animal-habitat engine", () => {
         dx: 0,
         dy: 0,
         rotDeg: 0,
+        scaleX: 1,
         scaleY: 1,
       });
     }
   });
 
-  it("gives distinct home-appropriate physics by gait and biome", () => {
-    const reefSwimmer = habitatPoseStyle("inky", "reef", 1.1, 0.5, false);
-    const groundWalkCalm = habitatPoseStyle("newton", "jungle", 1.1, 0.3, false);
-    const spaceFloat = habitatPoseStyle("orbit", "space", 1.1, 0.2, false);
-    expect(Math.abs(reefSwimmer.dy)).toBeGreaterThan(0);
-    expect(groundWalkCalm.dy).toBe(0);
-    expect(Math.abs(spaceFloat.dy)).toBeGreaterThan(0);
+  it("holds grounded neutral pose across all gaits and biomes without motion-sickness transforms", () => {
+    for (const [id, biome, inviting] of [
+      ["inky", "reef", false],
+      ["newton", "jungle", false],
+      ["newton", "jungle", true],
+      ["orbit", "space", false],
+      ["bluebell", "sky", true],
+    ] as const) {
+      expect(habitatPoseStyle(id, biome, 1.1, 0.5, false, 0, inviting)).toEqual({
+        dx: 0,
+        dy: 0,
+        rotDeg: 0,
+        scaleX: 1,
+        scaleY: 1,
+      });
+    }
   });
 
   it("selects ecological disturbance reactions within radius and ignores far taps", () => {

@@ -19,6 +19,8 @@ Manages character identities, land-to-cast mappings, frame schedules, extended s
 ## Progress Log
 
 ### 2026-12-10
+- Added `lively` idle facial micro-expression cycling (`mouth_B`/`C`/`E` smiles in `Character.tsx` + `Character.test.tsx`) staggered per animal whenever animation is active (`!still`).
+- Guarded `loadExtras` in `extras.ts` against `text/html` dev SPA fallback responses (`extras.test.ts`) to eliminate false JSON parse console errors on optional manifests.
 - Completed missing frames for Roxie (`hint`, `support`, `attention`) and promoted all 57 native casts into `DRAWN_NATIVES` in `types.ts` (all 67 cast animals 67/67 verified via `roster.test.ts`).
 - Replaced permanent prefetch lock in `registry.ts` with `createPrefetchScheduler`, added `deleteWhere` / `releasePrefix` eviction helpers and idle/blink/welcome priority ordering in `prefetchAnimal`, wired cleanup into `Character.tsx`, and expanded `registry.test.ts`.
 

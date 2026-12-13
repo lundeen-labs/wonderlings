@@ -1,11 +1,12 @@
 /**
  * Stateful coordinator binding a living landscape painting and its resident cast animals into one
- * reactive ecosystem: pointer taps inject live ripples + breezes, ambient wind gusts sweep the
- * biome periodically, and disturbed animals trigger ecological states + bounce ripples back into water/leaves.
+ * calm reactive ecosystem: each resident runs its own independent `AnimalBrain` autonomous behavior
+ * loop while responding smoothly to hover/focus/tap interactions.
  */
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { CharacterState } from "../characters/types";
+import { type AnimalBrain, acknowledgePlayer, createAnimalBrain, stepAnimalBrain } from "./animalBehavior";
 import { biomeFor, computeAmbientGust } from "./biomes";
 import { type DisturbanceSource, reactionForDisturbance, type WorldRipple } from "./habitat";
 
@@ -23,18 +24,21 @@ export interface ActiveReaction {
 
 const MAX_RIPPLES = 4;
 const RIPPLE_TTL_MS = 2200;
-const REACTION_MS = 1800;
+const REACTION_MS = 2200;
 
 export function useHabitatInteraction(biomeId: string, residents: readonly HabitatResident[], still: boolean) {
   const ripplesRef = useRef<WorldRipple[]>([]);
   const gustRef = useRef(biomeFor(biomeId).windBase);
   const residentsRef = useRef(residents);
   residentsRef.current = residents;
+  const brainsRef = useRef<Record<string, AnimalBrain>>({});
+  const reactionsRef = useRef<Readonly<Record<string, ActiveReaction>>>({});
   const nextRippleId = useRef(1);
   const pulseCounter = useRef(1);
   const [gust, setGust] = useState(gustRef.current);
   const [phase, setPhase] = useState(0);
   const [reactions, setReactions] = useState<Readonly<Record<string, ActiveReaction>>>({});
+  reactionsRef.current = reactions;
 
   const emitRipple = useCallback((u: number, v: number, strength: number, now: number) => {
     const fresh: WorldRipple = {
@@ -64,7 +68,11 @@ export function useHabitatInteraction(biomeId: string, residents: readonly Habit
         const dist = targetAnimalId === r.id ? 0 : Math.hypot(u - r.u, v - r.v);
         const rx = reactionForDisturbance(r.id, biomeId, dist, source);
         if (!rx) continue;
-        updates[r.id] = { state: rx.state, pulse: pulseCounter.current++, until: now + REACTION_MS };
+        const curBrain = brainsRef.current[r.id] ?? createAnimalBrain(r.id, now);
+        const ack = acknowledgePlayer(curBrain, now);
+        brainsRef.current[r.id] = ack.brain;
+        const nextState = source === "animal" ? ack.action : rx.state;
+        updates[r.id] = { state: nextState, pulse: pulseCounter.current++, until: now + REACTION_MS };
         if (source === "tap" && rx.rippleStrength > 0.4 && dist > 0.05) {
           emitRipple(r.u, r.v, rx.rippleStrength, now + 90);
         }
@@ -76,10 +84,11 @@ export function useHabitatInteraction(biomeId: string, residents: readonly Habit
     [biomeId, emitRipple, still],
   );
 
-  // Ambient weather pulse + home-motion clock (~8 Hz when active, zero timers when reduced motion/calm).
+  // Per-animal autonomous AI scheduler (~6 Hz tick when active, zero timers when reduced motion/calm).
   useEffect(() => {
     if (still) {
       ripplesRef.current = [];
+      brainsRef.current = {};
       setReactions((prev) => (Object.keys(prev).length === 0 ? prev : {}));
       const base = biomeFor(biomeId).windBase;
       gustRef.current = base;
@@ -87,7 +96,11 @@ export function useHabitatInteraction(biomeId: string, residents: readonly Habit
       return;
     }
     const climate = biomeFor(biomeId);
-    let lastGustTrigger = performance.now();
+    const startNow = performance.now();
+    for (const r of residentsRef.current) {
+      if (!brainsRef.current[r.id]) brainsRef.current[r.id] = createAnimalBrain(r.id, startNow);
+    }
+
     const timer = window.setInterval(() => {
       const now = performance.now();
       const tSec = now / 1000;
@@ -98,28 +111,31 @@ export function useHabitatInteraction(biomeId: string, residents: readonly Habit
         setGust(gustRef.current);
         setPhase(tSec);
 
-        setReactions((prev) => {
-          let expired = false;
-          for (const k of Object.keys(prev)) {
-            if (prev[k].until <= now) {
-              expired = true;
-              break;
-            }
-          }
-          if (!expired) return prev;
-          const next: Record<string, ActiveReaction> = {};
-          for (const [k, val] of Object.entries(prev)) {
-            if (val.until > now) next[k] = val;
-          }
-          return next;
-        });
-      }
+        const next: Record<string, ActiveReaction> = {};
+        let changed = false;
+        const activeSnapshot = reactionsRef.current;
 
-      if (now - lastGustTrigger > climate.gustPeriodSec * 1000) {
-        lastGustTrigger = now;
-        emitDisturbance(0.5, 0.35, "gust");
+        for (const [k, val] of Object.entries(activeSnapshot)) {
+          if (val.until > now) next[k] = val;
+          else changed = true;
+        }
+
+        for (const r of residentsRef.current) {
+          const curBrain = brainsRef.current[r.id] ?? createAnimalBrain(r.id, now);
+          const isBusy = Boolean(next[r.id]);
+          const res = stepAnimalBrain(curBrain, now, isBusy);
+          brainsRef.current[r.id] = res.brain;
+          if (res.action) {
+            next[r.id] = { state: res.action, pulse: pulseCounter.current++, until: now + REACTION_MS };
+            changed = true;
+          }
+        }
+
+        if (changed) {
+          setReactions(next);
+        }
       }
-    }, 125);
+    }, 160);
     return () => window.clearInterval(timer);
   }, [biomeId, emitDisturbance, still]);
 

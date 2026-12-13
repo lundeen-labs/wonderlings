@@ -8,6 +8,7 @@ import { openWorldMap } from "./helpers";
 test.describe("Toucan Treetops", () => {
   test("Palette's pattern strip plays from the Jungle map, axe-clean", async ({ page }) => {
     await openWorldMap(page);
+    await page.getByTestId("toggle-jungle-zone").click();
     const station = page.getByTestId("region-toucan_treetops");
     await expect(station).toHaveAccessibleName("Toucan Treetops: Math, Patterns & Sorting");
     await station.click();

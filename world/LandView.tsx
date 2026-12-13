@@ -16,6 +16,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { speakText } from "../audio/narration";
 import { usePoseOnly } from "../game/characters/motionGate";
 import { type HabitatAnchor, isAquaticHabitat } from "../game/environment/habitat";
+import { coverRect } from "../game/environment/LivingPainting";
 import { type HabitatResident, useHabitatInteraction } from "../game/environment/useHabitatInteraction";
 import { PagedGrid } from "../game/PagedGrid";
 import { useMediaQuery } from "../game/viewport";
@@ -64,7 +65,7 @@ const GUTTER = ARROW_PX + 4; // 68 px
  * dot, the land's subject, whether it can be played, and how to start it. Returns a button for a playable
  * area and a plain card otherwise.
  */
-function AreaCard({ place, dot, subject, playable, onStart, onHello }: { place: Place; dot: AreaDotState; subject: ReturnType<typeof mapLand>["subject"]; playable: boolean; onStart: () => void; onHello: () => void }) {
+function AreaCard({ place, dot, subject, playable, onStart, onHello, onDisturb }: { place: Place; dot: AreaDotState; subject: ReturnType<typeof mapLand>["subject"]; playable: boolean; onStart: () => void; onHello: () => void; onDisturb?: () => void }) {
   const look = SUBJECT_LOOK[subject]; // the subject's word and colour
   const inside = (
     <>
@@ -90,14 +91,38 @@ function AreaCard({ place, dot, subject, playable, onStart, onHello }: { place: 
   if (playable) {
     return (
       // A playable area: the whole card starts it.
-      <button type="button" data-testid={`area-${place.id}`} data-dot={dot} data-wiggle="" aria-label={`${place.name}: ${look.word}, ${place.topic ?? place.name}, ${DOT_WORDS[dot]}`} onClick={onStart} className={`${frame} cursor-pointer`}>
+      <button
+        type="button"
+        data-testid={`area-${place.id}`}
+        data-dot={dot}
+        data-wiggle=""
+        aria-label={`${place.name}: ${look.word}, ${place.topic ?? place.name}, ${DOT_WORDS[dot]}`}
+        onPointerEnter={() => onDisturb?.()}
+        onClick={() => {
+          onDisturb?.();
+          onStart();
+        }}
+        className={`${frame} cursor-pointer`}
+      >
         {inside} {/* the card's contents */}
       </button>
     );
   }
   return (
     // Being painted: the card cannot be played yet, so tapping it lets the area's guide say hello in its own voice.
-    <button type="button" data-testid={`area-${place.id}`} data-dot={dot} data-hello="" aria-label={`${place.name}: ${look.word}, ${place.topic ?? place.name}, being painted. Hear ${place.guide.name}.`} onClick={onHello} className={`${frame} cursor-pointer opacity-90`}>
+    <button
+      type="button"
+      data-testid={`area-${place.id}`}
+      data-dot={dot}
+      data-hello=""
+      aria-label={`${place.name}: ${look.word}, ${place.topic ?? place.name}, being painted. Hear ${place.guide.name}.`}
+      onPointerEnter={() => onDisturb?.()}
+      onClick={() => {
+        onDisturb?.();
+        onHello();
+      }}
+      className={`${frame} cursor-pointer opacity-90`}
+    >
       {inside} {/* the card's contents */}
     </button>
   );
@@ -203,7 +228,30 @@ export default function LandView({ landId, story, mastery, onOpenWorld, onGo, on
   const { ripplesRef, gustRef, gust, phase, reactions, emitDisturbance } = useHabitatInteraction(landId, residents, still);
 
   return (
-    <section ref={sectionRef} data-testid="land-view" data-land={landId} data-built={built ? "true" : "false"} data-painted={map ? "true" : "false"} aria-labelledby="land-title" className="relative flex min-h-0 flex-1 flex-col">
+    <section
+      ref={sectionRef}
+      data-testid="land-view"
+      data-land={landId}
+      data-built={built ? "true" : "false"}
+      data-painted={map ? "true" : "false"}
+      aria-labelledby="land-title"
+      className="relative flex min-h-0 flex-1 flex-col"
+      onPointerDown={(e) => {
+        if (!map) return;
+        if (painted && rect && areaRef.current) {
+          const box = areaRef.current.getBoundingClientRect();
+          emitDisturbance((e.clientX - box.left - rect.left) / Math.max(1, rect.width), (e.clientY - box.top - rect.top) / Math.max(1, rect.height), "tap");
+          return;
+        }
+        if (sectionRef.current) {
+          const sBox = sectionRef.current.getBoundingClientRect();
+          const bW = Math.max(1, (sectionRef.current.clientWidth || sBox.width) + bleed.section.left + bleed.section.right);
+          const bH = Math.max(1, (sectionRef.current.clientHeight || sBox.height) + bleed.section.top + bleed.section.bottom);
+          const c = coverRect(map.width / map.height, bW, bH);
+          emitDisturbance((e.clientX - sBox.left + bleed.section.left - c.left) / Math.max(1, c.width), (e.clientY - sBox.top + bleed.section.top - c.top) / Math.max(1, c.height), "tap");
+        }
+      }}
+    >
       {map && !wide && <LandBackdrop map={map} rect={null} bleed={bleed.section} calm={calmMode} reducedMotion={reducedMotion} ripplesRef={ripplesRef} gustRef={gustRef} habitats={habitats} />} {/* upright: the painting behind the cards */}
       {/* The slim header: the globe, the land's name and its subject. Sideways it floats in the top row beside the north arrows. */}
       <header ref={headerRef} className={`z-30 flex h-14 shrink-0 items-center gap-2 ${wide ? "absolute top-0 left-0" : "pr-16"}`}>
@@ -214,18 +262,7 @@ export default function LandView({ landId, story, mastery, onOpenWorld, onGo, on
         <SubjectBadge subject={place.subject} compact testId="land-subject" /> {/* the land's subject as its icon (its word is in the label), so a long name never pushes it under the sound button */}
       </header>
       {/* The map area: arrows on its edges, the host and the cards inside. */}
-      <div
-        ref={areaRef}
-        className="relative min-h-0 flex-1"
-        onPointerDown={(e) => {
-          if (!map || !areaRef.current) return;
-          const r = rect ?? { left: 0, top: 0, width: areaRef.current.clientWidth || 1, height: areaRef.current.clientHeight || 1 };
-          const box = areaRef.current.getBoundingClientRect();
-          const u = (e.clientX - box.left - r.left) / Math.max(1, r.width);
-          const v = (e.clientY - box.top - r.top) / Math.max(1, r.height);
-          emitDisturbance(u, v, "tap");
-        }}
-      >
+      <div ref={areaRef} className="relative min-h-0 flex-1">
         {painted && map && <LandBackdrop map={map} rect={rect} bleed={bleed.area} calm={calmMode} reducedMotion={reducedMotion} ripplesRef={ripplesRef} gustRef={gustRef} habitats={habitats} />} {/* sideways: the painting placed so every stage shows */}
         <Signposts
           landId={landId}
@@ -263,7 +300,20 @@ export default function LandView({ landId, story, mastery, onOpenWorld, onGo, on
             renderItem={(p) => {
               const dot = areaDot(land, p, story, mastery); // this area's dot
               const playable = built && !p.charted; // a live area of a built land
-              return <AreaCard place={p} dot={dot} subject={place.subject} playable={playable} onStart={() => onStartArea(p.id)} onHello={() => audioEnabled && void speakText(guideHello(p), p.guide.cast)} />; // the card; a painted-only card says its guide's hello
+              return (
+                <AreaCard
+                  place={p}
+                  dot={dot}
+                  subject={place.subject}
+                  playable={playable}
+                  onDisturb={() => {
+                    const st = map?.stages[p.id];
+                    emitDisturbance(st && map ? st.x / map.width : 0.5, st && map ? st.y / map.height : 0.5, "animal", p.guide.cast);
+                  }}
+                  onStart={() => onStartArea(p.id)}
+                  onHello={() => audioEnabled && void speakText(guideHello(p), p.guide.cast)}
+                />
+              ); // the card; a painted-only card says its guide's hello
             }}
           />
           )}

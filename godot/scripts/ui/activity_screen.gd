@@ -12,8 +12,16 @@ signal exit_requested
 const CELEBRATE_S := 1.4
 const CELEBRATE_CALM_S := 0.9
 
+const REGION_SCENES := {
+	"number_meadow": "grove_01.webp",
+	"fact_forest": "pond_01.webp",
+	"place_valley": "cliffs_01.webp",
+	"balance_bay": "river_01.webp",
+}
+
 var region_id := ""
 var activity: Dictionary = {}
+var _scene_bg: TextureRect
 var board: Board
 var misses := 0
 var celebrating := false
@@ -41,6 +49,14 @@ func _ready() -> void:
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
+
+	_scene_bg = TextureRect.new()
+	_scene_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_scene_bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_scene_bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_scene_bg.modulate = Color(1, 1, 1, 0.24)
+	_scene_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_scene_bg)
 
 	var root := VBoxContainer.new()
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -178,6 +194,9 @@ func _build_overlay() -> void:
 
 func start(p_region: String) -> void:
 	region_id = p_region
+	if _scene_bg != null:
+		var file_name: String = REGION_SCENES.get(region_id, "grove_01.webp")
+		_scene_bg.texture = JungleCharacter.load_sprite_texture("res://assets/sprites/jungle/" + file_name)
 	next_activity()
 
 

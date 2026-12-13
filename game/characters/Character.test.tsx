@@ -6,7 +6,7 @@ import { describe, expect, it, vi } from "vitest";
 import { Character } from "./Character";
 import { ClockContext, createManualClock } from "./clock";
 import { ANIMALS } from "./index";
-import { allFrames, BLINK_GAPS_MS, GESTURE_FIRST_MS, SEQUENCE_FRAMES, spriteAt, stillFrame } from "./sprites";
+import { allFrames, BLINK_GAPS_MS, GESTURE_FIRST_MS, SEQUENCE_FRAMES, spriteAt, staggerMs, stillFrame } from "./sprites";
 import { ACTIVE_STATES, ALL_STATES, type AnimalId, STATE_DURATION_MS } from "./types";
 
 const IDS = Object.keys(ANIMALS) as AnimalId[];
@@ -171,6 +171,17 @@ describe("Character", () => {
   it("lets Pixel the Chameleon change colour at runtime", () => {
     const { container } = renderAt(<Character animal="pixel" state="idle" size={64} tint="#FFC93C" />);
     expect(container.querySelector("[data-tint]")?.getAttribute("data-tint")).toBe("#FFC93C");
+  });
+
+  it("cycles lively facial expressions on idle stages while staying core when calm", () => {
+    const targetMs = (1000 - staggerMs("beaker") + 3400) % 3400 || 1000;
+    const { clock, container, unmount } = renderAt(<Character animal="beaker" state="idle" size={64} lively />);
+    act(() => clock.advance(targetMs));
+    expect(container.querySelector("[data-testid=character]")?.getAttribute("data-face")).toBe("lively");
+    unmount();
+    const stillView = renderAt(<Character animal="beaker" state="idle" size={64} lively calm />);
+    act(() => stillView.clock.advance(targetMs));
+    expect(stillView.container.querySelector("[data-testid=character]")?.getAttribute("data-face")).toBe("core");
   });
 
   it("copies the spec's names for all ten animals", () => {

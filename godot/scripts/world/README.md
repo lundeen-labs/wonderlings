@@ -1,0 +1,17 @@
+# Godot Living 2.5D World & Character Rigs
+
+2.5D layered Jungle world renderer, stage stations, autonomous per-animal AI loops, and shader-integrated animated characters.
+
+## Inventory
+
+- `animal_ai.gd`, `animal_ai.gd.uid` — Per-animal autonomous personality scheduler (`PROFILES`) driving independent non-repeating sprite actions (`demonstrate`, `gesture`, `hint`, `welcome`, `attention`, `encourage`, `celebrate1`) and player acknowledgements.
+- `living_jungle.gd`, `living_jungle.gd.uid` — Multi-layer 2.5D Jungle engine switching cleanly between **Jungle Trail** (`number_meadow`, `fact_forest`, `place_valley`, `balance_bay`) and **Canopy & Glade** (`jaguar_rocks`, `toucan_treetops`, `hammock_hollow`) with calm GPU shaders, stationary foreground rims, subtle sparse pollen motes, and interactive shimmer ripples.
+- `jungle_station.gd`, `jungle_station.gd.uid` — Interactive station button holding a translucent edge-safe `MATH` topic pill, animated `JungleCharacter`, lock explanation pill, and focus/hover wave triggers.
+- `jungle_character.gd`, `jungle_character.gd.uid` — Cached WebP sprite frame player (`idle`, `blink`, lively `mouth_B/C/E`, states) grounded solidly at neutral transforms (`0,0`, no wobble), grounded contact shadow, `AnimalAI`, and terrain-tinted shader material.
+
+## Progress Log
+
+### 2026-12-10
+- Reduced pollen/sparkle motes in `living_jungle.gd` (`amount = 5`, `alpha = 0.16`, slow horizontal breeze drift) and modulated `_wind_gust` smoothly in `step_motion` while keeping `_foreground.position.x` and characters stationary.
+- Added `animal_ai.gd` for independent per-animal autonomous loops, eliminated continuous bobbing/tilting/sway transforms to prevent motion sickness, and enabled `demonstrate` sprite sequences in `jungle_character.gd`.
+- Built `living_jungle.gd`, `jungle_station.gd`, and `jungle_character.gd` with safe map-state guards keeping `palette` and `zen` 100% branch-free while animating continuously.

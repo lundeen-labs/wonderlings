@@ -8,9 +8,9 @@ import { getSetting, putSetting, type WonderlingsDB } from "../persistence/db";
  * suppresses non-essential animation regardless of the OS setting. `audio`
  * gates narration / sound effects. `placementDone` records that the first-launch
  * warm-up (placement/) has run or been skipped, so it is offered exactly once.
- * `playMotion` lets a grown-up play the animations on a device whose system asks
- * for less motion (Windows with animation effects off, for one); the device's
- * request stays the default, and the in-app Reduce motion switch still wins.
+ * `playMotion` defaults to `true` so desktop systems with OS reduced-motion enabled still
+ * render animated habitats out of the box, while in-app `reducedMotion` and `calmMode`
+ * switches always hold animations still (and grown-ups can toggle `playMotion` off anytime).
  * `volume` (0 to 1) scales every sound the game makes: narration, the device-voice
  * fallback, the music and the effects. `audio: false` is mute; the volume is kept for when sound returns.
  * `music` and `effects` turn the music and nature sounds and the sound effects on or off separately from the
@@ -44,7 +44,7 @@ export const DEFAULT_SETTINGS: Settings = {
   audio: true,
   bypassLocks: false,
   placementDone: false,
-  playMotion: false,
+  playMotion: true,
   volume: DEFAULT_VOLUME, // 60%: comfortable on a phone at normal media volume
   music: true,
   musicVolume: DEFAULT_MUSIC_VOLUME,
@@ -64,7 +64,7 @@ export const settingsSchema = z.object({
   // "not done". The shell's first-launch rule (placement/placement.ts
   // `needsPlacement`) still treats any learner with mastery rows as placed.
   placementDone: z.boolean().catch(false),
-  playMotion: z.boolean().catch(false),
+  playMotion: z.boolean().catch(true),
   // A record from before the volume control reads as the default volume.
   volume: z.number().min(0).max(1).catch(DEFAULT_VOLUME),
   // Records from before music and effects read as on, at the default levels (no database version change).

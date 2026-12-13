@@ -12,4 +12,5 @@ Pure `RefCounted` GDScript classes mirroring TypeScript skill graphs, BKT master
 ## Progress Log
 
 ### 2026-12-10
+- Synced `content.gd` and `story.gd` with Web `content/generators.ts` (`ten_frame_build:chain-*`, `number_line_jump:leap-*`, `bed`/`vines`/`pond` themes), achieving 100% parity.
 - Added `godot/scripts/core/README.md`.

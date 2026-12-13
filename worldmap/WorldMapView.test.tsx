@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import WorldMapView, { EXTRA_STATIONS, startStation } from "./WorldMapView";
-import { LANDSCAPE, PORTRAIT } from "./journey";
+import { CANOPY_LANDSCAPE, CANOPY_PORTRAIT } from "./journey";
 import { REGIONS } from "../rewards/catalog";
 import { landById, livePlaces } from "../story/lands"; // the Jungle's places, to match the stations
 import type { MasteryState } from "../mastery/select";
@@ -105,32 +105,48 @@ describe("WorldMapView", () => {
     expect(onStartRegion).toHaveBeenCalledWith("balance_bay"); // opens straight away
   });
 
-  it("renders one station per catalog region, then one per opened Jungle area", () => {
+  it("defaults to Jungle Trail regions and exposes Canopy & Glade stations cleanly in their own zone", async () => {
+    const user = userEvent.setup();
     renderMap({});
-    expect(screen.getAllByTestId(/^region-/)).toHaveLength(REGIONS.length + EXTRA_STATIONS.length);
-    const jungle = landById("jungle")!; // the story's Jungle
+    expect(screen.getByTestId("world-map")).toHaveAttribute("data-zone", "trail");
+    expect(screen.getAllByTestId(/^region-/)).toHaveLength(REGIONS.length);
+    const jungle = landById("jungle")!;
     const regionIds = new Set(REGIONS.map((r) => r.id));
-    const newer = livePlaces(jungle).filter((p) => !regionIds.has(p.id)); // its live places beyond the four regions
-    expect(EXTRA_STATIONS.map((s) => [s.id, s.guide])).toEqual(newer.map((p) => [p.id, p.guide.cast])); // one station each, hosted by its guide
-    expect(EXTRA_STATIONS.map((s) => s.id)).toEqual(["jaguar_rocks", "toucan_treetops", "hammock_hollow"]); // all three newer areas play
-    for (const layout of [LANDSCAPE, PORTRAIT]) for (const s of EXTRA_STATIONS) expect(layout.stages[s.id], `${layout.name} ${s.id}`).toBeDefined(); // a stage on both paintings
+    const newer = livePlaces(jungle).filter((p) => !regionIds.has(p.id));
+    expect(EXTRA_STATIONS.map((s) => [s.id, s.guide])).toEqual(newer.map((p) => [p.id, p.guide.cast]));
+    expect(EXTRA_STATIONS.map((s) => s.id)).toEqual(["jaguar_rocks", "toucan_treetops", "hammock_hollow"]);
+    for (const layout of [CANOPY_LANDSCAPE, CANOPY_PORTRAIT]) {
+      for (const s of EXTRA_STATIONS) expect(layout.stages[s.id], `${layout.name} ${s.id}`).toBeDefined();
+    }
+    await user.click(screen.getByTestId("toggle-jungle-zone"));
+    expect(screen.getByTestId("world-map")).toHaveAttribute("data-zone", "canopy");
+    expect(screen.getAllByTestId(/^region-/)).toHaveLength(EXTRA_STATIONS.length);
   });
 
-  it("starts an opened Jungle area from its station, named by its topic", async () => {
+  it("starts opened Canopy & Glade areas from the zone toggle and returns cleanly on returnTo", async () => {
     const user = userEvent.setup();
     const onStartRegion = vi.fn();
     renderMap({}, { onStartRegion });
+    await user.click(screen.getByTestId("toggle-jungle-zone"));
     const names: Record<string, string> = {
-      jaguar_rocks: "Jaguar Rocks: Math, Quick Looks",
       toucan_treetops: "Toucan Treetops: Math, Patterns & Sorting",
+      jaguar_rocks: "Jaguar Rocks: Math, Quick Looks",
       hammock_hollow: "Hammock Hollow: Math, Adding & Taking Away",
     };
     for (const s of EXTRA_STATIONS) {
       const station = screen.getByTestId(`region-${s.id}`);
-      expect(station).toHaveAccessibleName(names[s.id]); // its place and topic, read aloud
+      expect(station).toHaveAccessibleName(names[s.id]);
       await user.click(station);
-      expect(onStartRegion).toHaveBeenCalledWith(s.id); // it plays
+      expect(onStartRegion).toHaveBeenCalledWith(s.id);
     }
+    await user.click(screen.getByTestId("toggle-jungle-zone"));
+    expect(screen.getByTestId("world-map")).toHaveAttribute("data-zone", "trail");
+  });
+
+  it("opens directly onto Canopy & Glade when returning from a canopy station", () => {
+    renderMap({}, { returnTo: "jaguar_rocks" });
+    expect(screen.getByTestId("world-map")).toHaveAttribute("data-zone", "canopy");
+    expect(screen.getByTestId("region-jaguar_rocks")).toBeInTheDocument();
   });
 
   it("shows the Free play button only when a sandbox handler is given", () => {
@@ -181,5 +197,22 @@ describe("WorldMapView", () => {
     renderMap({}, { calmMode: true });
     expect(screen.getByTestId("calm-zen").querySelector('[data-animal="zen"]')).not.toBeNull();
     expect(screen.getByTestId("jungle-backdrop")).toHaveAttribute("data-still", "true");
+    expect(screen.getByTestId("jungle-foreground")).toHaveAttribute("data-still", "true");
+  });
+
+  it("wires Jungle stations to ecological home motion and biome disturbance reactions", async () => {
+    const user = userEvent.setup();
+    const { onStartRegion } = renderMap({}, { reducedMotion: false, calmMode: false });
+    expect(screen.getByTestId("jungle-backdrop")).toHaveAttribute("data-biome", "jungle");
+    const fg = screen.getByTestId("jungle-foreground");
+    expect(fg).toBeInTheDocument();
+    expect(fg).toHaveAttribute("data-still", "false");
+    const grove = screen.getByTestId("region-number_meadow");
+    const motionWrap = grove.querySelector('[data-testid="character"]')?.parentElement;
+    expect(motionWrap?.style.transform).toMatch(/translate3d\(/);
+    await user.hover(grove);
+    expect(grove.querySelector('[data-testid="character"]')).toHaveAttribute("data-state", "welcome");
+    await user.click(grove);
+    expect(onStartRegion).toHaveBeenCalledWith("number_meadow");
   });
 });

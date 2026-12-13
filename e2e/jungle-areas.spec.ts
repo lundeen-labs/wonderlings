@@ -18,7 +18,8 @@ async function shot(page: Page, name: string): Promise<void> {
 test.describe("the Jungle's opened areas", () => {
   test("Jaguar Rocks: Sage's quick look stays in view, a stone card answers it, axe-clean", async ({ page }) => {
     await openWorldMap(page);
-    await page.getByTestId("region-jaguar_rocks").click(); // Sage's station on the Jungle map
+    await page.getByTestId("toggle-jungle-zone").click();
+    await page.getByTestId("region-jaguar_rocks").click(); // Sage's station in Canopy & Glade
     await expect(page.getByTestId("board")).toBeVisible();
     await expect(page.getByTestId("quick-look")).toBeVisible();
     await expect(page.getByTestId("story-ask")).toContainText("Mrrr. One quick look!"); // Sage's sound
@@ -38,7 +39,8 @@ test.describe("the Jungle's opened areas", () => {
 
   test("Hammock Hollow: coconuts into Zen's number bond, by keyboard, axe-clean", async ({ page }) => {
     await openWorldMap(page);
-    await page.getByTestId("region-hammock_hollow").click(); // Zen's station on the Jungle map
+    await page.getByTestId("toggle-jungle-zone").click();
+    await page.getByTestId("region-hammock_hollow").click(); // Zen's station in Canopy & Glade
     await expect(page.getByTestId("board")).toBeVisible();
     await expect(page.getByTestId("story-ask")).toContainText("Mmm, slowly."); // Zen's sound
     await expect(page.getByTestId("number-bond")).toBeVisible();

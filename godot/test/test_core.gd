@@ -44,7 +44,7 @@ func test_content_is_complete_and_unique() -> void:
 			assert_true(Skills.DAG.has(s), "unknown skill %s" % s)
 		assert_ne(Story.answer_key(it), null, "every item has an answer key")
 		assert_ne(Story.ask(it), "", "every item has a story")
-	assert_eq(Content.ten_frame_items().size(), 20)
+	assert_eq(Content.ten_frame_items().size(), 28)
 	assert_eq(Content.make_ten_items().size(), 9)
 	assert_eq(Content.base_ten_items().size(), 89)
 

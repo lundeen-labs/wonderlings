@@ -14,5 +14,6 @@ Continent-scale World map and individual Land screens connecting all 14 lands vi
 ## Progress Log
 
 ### 2026-12-10
+- Added `coverRect`-aligned portrait tap UV normalization and `AreaCard` disturbance emission in `LandView.tsx`, plus landscape transform/reaction verification in `LandView.test.tsx`.
 - Integrated biome climates, contact shadows, ambient lighting, ecological gait physics, and interactive tap/animal ripples across `LandPainting.tsx` and `LandView.tsx` (verified via `LandView.test.tsx`).
 - Added folder README and inventory for `world/`.

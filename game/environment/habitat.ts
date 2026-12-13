@@ -37,6 +37,7 @@ export interface HabitatPose {
   readonly dx: number;
   readonly dy: number;
   readonly rotDeg: number;
+  readonly scaleX: number;
   readonly scaleY: number;
 }
 
@@ -131,60 +132,19 @@ export function isAquaticHabitat(animalId: string, biomeId: BiomeId | string): b
 }
 
 /**
- * Ecological micro-motion integrating each animal into its painted habitat (zero transform when `still`).
+ * Solidly grounded habitat pose: keeps characters stationary on their stages with zero continuous
+ * rocking/bobbing/tilting so players never experience motion sickness; life comes from sprite frames.
  */
 export function habitatPoseStyle(
-  animalId: string,
-  biomeId: BiomeId | string,
-  tSec: number,
-  gust: number,
-  still: boolean,
-  offsetSeed = 0,
+  _animalId: string,
+  _biomeId: BiomeId | string,
+  _tSec: number,
+  _gust: number,
+  _still: boolean,
+  _offsetSeed = 0,
+  _inviting = false,
 ): HabitatPose {
-  if (still) return { dx: 0, dy: 0, rotDeg: 0, scaleY: 1 };
-  const h = habitatFor(animalId);
-  const t = tSec + offsetSeed * 1.37;
-
-  if (biomeId === "space" || h.move === "hover") {
-    return {
-      dx: Math.sin(t * 0.9 + gust * 0.5) * (1.8 + gust * 1.4),
-      dy: Math.sin(t * 1.7) * 3.0,
-      rotDeg: Math.sin(t * 1.1) * (1.6 + gust * 1.5),
-      scaleY: 1,
-    };
-  }
-  if (isAquaticHabitat(animalId, biomeId)) {
-    return {
-      dx: Math.sin(t * 0.85) * 1.5,
-      dy: Math.sin(t * 1.65) * 2.6,
-      rotDeg: Math.cos(t * 1.1) * (1.8 + gust * 0.8),
-      scaleY: 0.99 + Math.sin(t * 1.65) * 0.015,
-    };
-  }
-  if (h.move === "fly") {
-    return {
-      dx: Math.sin(t * 1.05) * (1.6 + gust * 1.6),
-      dy: -2.0 + Math.sin(t * 2.2) * 2.5,
-      rotDeg: Math.sin(t * 1.3 + gust * 0.4) * (2.0 + gust * 1.8),
-      scaleY: 1,
-    };
-  }
-  if (h.move === "climb") {
-    return {
-      dx: Math.sin(t * 0.95) * (1.2 + gust * 2.2),
-      dy: Math.abs(Math.sin(t * 0.95)) * 0.8,
-      rotDeg: Math.sin(t * 0.95) * (1.8 + gust * 2.4),
-      scaleY: 1,
-    };
-  }
-  // Terrestrial animals stay anchored on their stage rock/ground and subtly react to strong wind gusts.
-  const windLean = Math.max(0, gust - 0.55) * 2.2;
-  return {
-    dx: 0,
-    dy: 0,
-    rotDeg: Math.sin(t * 1.4) * windLean,
-    scaleY: 1 - Math.max(0, gust - 0.85) * 0.015,
-  };
+  return { dx: 0, dy: 0, rotDeg: 0, scaleX: 1, scaleY: 1 };
 }
 
 /** Deterministic ecological reaction when a tap, gust, or neighboring animal ripple reaches an animal. */

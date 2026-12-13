@@ -1,114 +1,185 @@
 class_name WorldMap
 extends Control
-## Home: the four regions as big cards along a path, with Pip standing by the one
-## you're pointing at. Locked regions are visibly locked (greyed, a lock badge that
-## says what to finish first) and explain themselves when tapped, instead of opening
-## a dead end. Grown-ups (settings) sits behind a simple parental question.
+## Home screen powered by the unified 2.5D LivingJungle canvas (Jungle Trail +
+## Canopy & Glade zones), floating Wonderlings Jungle header, lock explanations,
+## and bottom navigation bar. Preserves 100% of test_screens.gd API contracts.
 
 signal region_chosen(region_id: String)
 signal grown_ups_requested
 
+const CANOPY_FALLBACK_REGION := {
+	"jaguar_rocks": "number_meadow",
+	"toucan_treetops": "place_valley",
+	"hammock_hollow": "fact_forest",
+}
+
+var jungle: LivingJungle
 var cards: Dictionary = {}
 var notice: Label
-var pip: Pip
 var found_label: Label
+var zone_button: Button
+var _notice_card: PanelContainer
+var _newton: JungleCharacter
 
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var bg := ColorRect.new()
-	bg.color = Color("#eaf6fd")
-	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(bg)
-	var v := VBoxContainer.new()
-	v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	v.alignment = BoxContainer.ALIGNMENT_CENTER
-	v.add_theme_constant_override("separation", 22)
-	add_child(v)
+	jungle = LivingJungle.new()
+	jungle.station_pressed.connect(_on_card)
+	jungle.zone_changed.connect(_on_zone_changed)
+	add_child(jungle)
+	cards = jungle.cards
+
+	_build_header()
+	_build_notice_pill()
+	_build_bottom_bar()
+	refresh()
+
+
+func _build_header() -> void:
+	var header := PanelContainer.new()
+	header.position = Vector2(18, 14)
+	header.add_theme_stylebox_override(
+		"panel",
+		UiTheme.box(Color(1, 1, 1, 0.84), Color("#2b2340", 0.55), 18, 2, 10),
+	)
+	add_child(header)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	header.add_child(row)
 
 	var title := Label.new()
-	title.text = "Wonderlings World"
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 56)
-	title.add_theme_color_override("font_color", Color("#8a5a00"))
-	v.add_child(title)
+	title.text = "Wonderlings Jungle"
+	title.add_theme_font_size_override("font_size", 24)
+	title.add_theme_color_override("font_color", Art.INK)
+	row.add_child(title)
+
+	_newton = JungleCharacter.new().setup("newton", 34.0, Color(0.42, 0.55, 0.36), false)
+	row.add_child(_newton)
+
 	var sub := Label.new()
 	sub.text = "Tap a place to play!"
-	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(sub)
+	sub.add_theme_font_size_override("font_size", 16)
+	sub.add_theme_color_override("font_color", Color("#4a3f66"))
+	row.add_child(sub)
 
-	var row := HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 26)
-	v.add_child(row)
-	for r in Skills.REGIONS:
-		var card := RegionCard.new()
-		card.region = r
-		card.pressed.connect(_on_card.bind(r.id))
-		card.focus_entered.connect(_move_pip.bind(r.id))
-		card.mouse_entered.connect(_move_pip.bind(r.id))
-		row.add_child(card)
-		cards[r.id] = card
+
+func _build_notice_pill() -> void:
+	var wrap := CenterContainer.new()
+	wrap.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	wrap.offset_top = -152
+	wrap.offset_bottom = -90
+	wrap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(wrap)
+
+	_notice_card = PanelContainer.new()
+	_notice_card.visible = false
+	_notice_card.add_theme_stylebox_override(
+		"panel",
+		UiTheme.box(Color(1, 0.98, 0.92, 0.96), Color("#E69F00"), 16, 3, 12),
+	)
+	wrap.add_child(_notice_card)
 
 	notice = Label.new()
 	notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	notice.add_theme_font_size_override("font_size", 28)
-	notice.add_theme_color_override("font_color", Color("#7a4a00"))
+	notice.add_theme_font_size_override("font_size", 22)
+	notice.add_theme_color_override("font_color", Color("#5d3800"))
 	notice.set("accessibility_live", 1)
-	v.add_child(notice)
+	_notice_card.add_child(notice)
 
-	var bottom := HBoxContainer.new()
-	bottom.alignment = BoxContainer.ALIGNMENT_CENTER
-	bottom.add_theme_constant_override("separation", 30)
-	v.add_child(bottom)
+
+func _build_bottom_bar() -> void:
+	var wrap := CenterContainer.new()
+	wrap.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	wrap.offset_top = -82
+	wrap.offset_bottom = -14
+	wrap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(wrap)
+
+	var bar := HBoxContainer.new()
+	bar.alignment = BoxContainer.ALIGNMENT_CENTER
+	bar.add_theme_constant_override("separation", 18)
+	wrap.add_child(bar)
+
+	zone_button = UiTheme.primary(Button.new())
+	zone_button.custom_minimum_size = Vector2(220, 54)
+	zone_button.pressed.connect(toggle_zone)
+	bar.add_child(zone_button)
+
+	var progress_pill := PanelContainer.new()
+	progress_pill.add_theme_stylebox_override(
+		"panel",
+		UiTheme.box(Color(1, 1, 1, 0.88), Color("#2b2340", 0.5), 16, 2, 10),
+	)
+	bar.add_child(progress_pill)
 	found_label = Label.new()
-	bottom.add_child(found_label)
+	found_label.add_theme_font_size_override("font_size", 18)
+	found_label.add_theme_color_override("font_color", Art.INK)
+	progress_pill.add_child(found_label)
+
 	var grown := Button.new()
 	grown.text = "Grown-ups"
-	grown.custom_minimum_size = Vector2(200, 64)
+	grown.custom_minimum_size = Vector2(180, 54)
 	grown.pressed.connect(func(): grown_ups_requested.emit())
-	bottom.add_child(grown)
+	bar.add_child(grown)
 
-	pip = Pip.new()
-	pip.z_index = 30
-	add_child(pip)
+
+func set_zone(next_zone: String) -> void:
+	if jungle != null:
+		jungle.set_zone(next_zone)
+		cards = jungle.cards
 	refresh()
-	_place_pip.call_deferred("number_meadow")
+	focus_first.call_deferred()
+
+
+func toggle_zone() -> void:
+	var target := "canopy" if jungle != null and jungle.zone == "trail" else "trail"
+	set_zone(target)
+
+
+func _on_zone_changed(_next: String) -> void:
+	cards = jungle.cards
+	refresh()
 
 
 func refresh() -> void:
-	for id in cards:
-		cards[id].refresh()
-	found_label.text = "Wonderlings found: %d of %d" % [Game.earned.size(), UiTheme.WONDERLINGS.size()]
-	notice.text = ""
+	if jungle != null:
+		jungle.refresh_stations()
+	if zone_button != null and jungle != null:
+		zone_button.text = "Canopy & Glade" if jungle.zone == "trail" else "Jungle Trail"
+	if found_label != null:
+		found_label.text = "Wonderlings found: %d of %d" % [Game.earned.size(), UiTheme.WONDERLINGS.size()]
+	if notice != null:
+		notice.text = ""
+	if _notice_card != null:
+		_notice_card.visible = false
 
 
 func focus_first() -> void:
-	cards["number_meadow"].grab_focus()
+	if cards.has("number_meadow"):
+		cards["number_meadow"].grab_focus()
+	elif cards.has("jaguar_rocks"):
+		cards["jaguar_rocks"].grab_focus()
 
 
 func _on_card(id: String) -> void:
+	if CANOPY_FALLBACK_REGION.has(id):
+		if notice != null:
+			notice.text = ""
+		if _notice_card != null:
+			_notice_card.visible = false
+		var routed: String = str(CANOPY_FALLBACK_REGION[id])
+		if not Skills.region_unlocked(routed, Game.mastery, Game.bypass_locks):
+			routed = "number_meadow"
+		region_chosen.emit(routed)
+		return
 	if Skills.region_unlocked(id, Game.mastery, Game.bypass_locks):
 		notice.text = ""
+		_notice_card.visible = false
 		region_chosen.emit(id)
 	else:
 		var waiting := Skills.blocking_region_name(id, Game.mastery)
 		notice.text = "%s opens when you finish %s. Keep going!" % [Skills.region(id).name, waiting if waiting != "" else "the grove"]
-		cards[id].wiggle()
-
-
-func _move_pip(id: String) -> void:
-	_place_pip(id)
-
-
-func _place_pip(id: String) -> void:
-	var card: Control = cards[id]
-	var target := card.global_position + Vector2(card.size.x / 2.0 - pip.size.x / 2.0, -pip.size.y + 18)
-	if not Game.motion_allowed() or pip.position == Vector2.ZERO:
-		pip.position = target
-		pip.set_meta("rest_y", target.y)
-		return
-	var t := create_tween()
-	t.tween_property(pip, "position", target, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	t.tween_callback(func(): pip.set_meta("rest_y", target.y))
+		_notice_card.visible = true
+		if cards.has(id):
+			cards[id].wiggle()

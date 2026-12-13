@@ -56,6 +56,8 @@ static func to_godot(record: Dictionary) -> Dictionary:
 		"ten_frame_build":
 			item["target"] = _int(p.target)
 			item["frames"] = _int(p.frames)
+			if p.has("layout"):
+				item["layout"] = str(p.layout)
 		"make_ten":
 			item["addend"] = _int(p.addend)
 		"number_line_jump":

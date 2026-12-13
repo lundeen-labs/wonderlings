@@ -30,14 +30,14 @@ CAST = {
     "newton": ("Wise Elephant", "wise light blue baby elephant wearing a dark purple graduation cap with a golden tassel, "
                "lavender inner ears, kind patient eyes"),
     "palette": ("Creative Toucan", "creative teal toucan with a big orange beak splattered with colorful paint dots, "
-                "lemon yellow chest, perched on a short branch"),
+                "lemon yellow chest, standing upright on its two little orange feet"),
     "sage": ("Story Jaguar", "friendly golden jaguar cub with dark spots wearing round reading glasses, peach muzzle, "
              "holding a small storybook"),
     "rhythm": ("Musical Frog", "cheerful mint green frog with big round eyes and a pale yellow belly, sitting on a lily pad"),
-    "zen": ("Gentle Sloth", "gentle peach-brown sloth with a calm sleepy smile hanging by one arm from a single short isolated branch, no trees, no leaves, no scenery"),
-    "echo": ("Bright Parrot", "bright coral pink parrot with yellow and sky blue wings and a small crest, perched on a short branch"),
+    "zen": ("Gentle Sloth", "gentle peach-brown sloth with a calm sleepy smile sitting cozily with relaxed paws"),
+    "echo": ("Bright Parrot", "bright coral pink parrot with yellow and sky blue wings and a small crest, standing on its two yellow feet"),
     "atlas": ("Strong Gorilla", "gentle big soft purple gorilla with a peach face and chest, kind eyes, sitting"),
-    "pixel": ("Clever Chameleon", "clever aqua turquoise chameleon with a curled tail and big swivel eye, on a short branch"),
+    "pixel": ("Clever Chameleon", "clever aqua turquoise chameleon with one single curled tail behind it and big swivel eyes, standing on all four turquoise feet"),
     "journey": ("Happy Butterfly", "happy butterfly with a small smiling lavender body, big wings in coral pink, lemon yellow "
                 "and soft purple with round spots"),
 }
@@ -60,7 +60,7 @@ GESTURE = {
     "rhythm": dict(cheer="hopping up happily", big="dancing with both arms up and musical notes around", nod="tapping a foot to a beat",
                    point="pointing forward with one hand", think="tilting its head and puffing its throat",
                    wave="waving one hand", habit="puffing its throat like a drum", demo="hopping forward one lily pad"),
-    "zen": dict(cheer="smiling slowly with closed eyes", big="hanging upside down and smiling peacefully",
+    "zen": dict(cheer="smiling slowly with closed eyes", big="stretching both cozy paws wide with a big peaceful smile",
                 nod="slowly nodding", point="slowly reaching out one arm", think="breathing in slowly with eyes closed",
                 wave="slowly waving its free arm", habit="stretching slowly", demo="slowly showing a deep breath"),
     "echo": dict(cheer="flapping both wings happily", big="spinning with wings wide and feathers fluffed",
@@ -269,10 +269,10 @@ KEEP = {
     "newton": f"dark purple graduation cap with a golden tassel and an otherwise {BARE}",
     "sage": "round reading glasses, storybook and a bare spotted body with no clothes or hats",
     "palette": "very big curved bright orange toucan beak covered in colorful paint splatter dots with a black tip "
-               f"(the same big orange beak in every view, also from the front), the short branch it perches on and a {BARE}",
-    "echo": f"short branch it perches on and a {BARE}",
-    "pixel": f"curled tail, the short branch it stands on and a {BARE}",
-    "zen": f"short branch it hangs from by one arm and a {BARE}",
+               f"(the same big orange beak in every view, also from the front), standing upright on its two orange feet with a {BARE}",
+    "echo": f"two yellow feet standing on empty white space and a {BARE}",
+    "pixel": f"one single curled tail behind it, four turquoise feet standing on empty white space and a {BARE}",
+    "zen": f"relaxed peach-brown paws, gentle sleepy smile, sitting on empty white space and a {BARE}",
     "rhythm": f"green lily pad it sits on and a {BARE}",
     "atlas": f"tailless gorilla body (gorillas have no tail) and a {BARE}",
 }

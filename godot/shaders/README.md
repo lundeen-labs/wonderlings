@@ -1,0 +1,15 @@
+# Godot 4 GL Compatibility Shaders
+
+Unified 2D shaders so painted scenes, moving foliage/water, interactive tap ripples, sunbeam bounce lighting, and animated cast characters harmonize as a single illustrated world.
+
+## Inventory
+
+- `living_environment.gdshader`, `living_environment.gdshader.uid` — Biome `CanvasItem` shader animating water ripples/caustics (`mask.r`), breeze-driven foliage sway (`mask.g`), up to 4 interactive disturbance waves, and sunlit atmospheric wash while honoring `still_mode`.
+- `unified_character.gdshader`, `unified_character.gdshader.uid` — Character `CanvasItem` shader computing upper-left sun rim highlights, terrain-matched upward foot bounce tint (`ground_tint`), and scene-wide color grading (`atmosphere_tint`).
+
+## Progress Log
+
+### 2026-12-10
+- Tuned `living_environment.gdshader` to restore calm mask-isolated laminar water flow (`m.r`), gentle bush/foliage rustling (`m.g`), water-only tap ripples, and soft wind ribbons while lowering water sparkle shimmer to `0.05` and keeping unmasked terrain rock-steady.
+- Removed geometric UV foliage/water warping from `living_environment.gdshader` to eliminate motion sickness while preserving calm water brightness shimmer and sunbeam lighting.
+- Created `living_environment.gdshader` and `unified_character.gdshader` (GL Compatibility-safe with explicit vertex-to-fragment modulate propagation).

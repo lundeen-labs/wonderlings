@@ -5,10 +5,17 @@ Automation utilities for bundle budgeting, coding standards & SOLID verification
 ## Inventory
 
 - **Quality & Standards**: `check-bundle-budget.mjs`, `check-standards.mjs`, `check-standards.d.mts`, `check-standards.test.ts`, `check-commit-msg.mjs`, `check-commit-msg.d.mts`, `setup-hooks.mjs`, `setup-hooks.d.mts`
-- **Cross-Engine Data Export**: `export-godot-data.ts`, `godot-data.ts`, `godot-data.test.ts`
+- **Cross-Engine Data & Asset Export**: `export-godot-data.ts`, `godot-data.ts`, `godot-data.test.ts`, `sync-godot-assets.mjs`
 - **Pipeline Subfolders**: `layers/`, `mobile/`, `music/`, `narration/`, `previews/`, `sfx/`, `sprites/`
+
+## Tried, Superseded & Do-Not-Duplicate
+
+- **Legacy Line-Ceiling Waivers**: Files listed in `LEGACY_LINE_CEILINGS` inside `check-standards.mjs` are strict ratchets; remove each entry permanently once refactored below the 400-line SRP ceiling (`worldmap/WorldMapView.tsx` retired 2026-12-10). Do not re-add retired waivers or raise caps.
 
 ## Progress Log
 
 ### 2026-12-10
+- Expanded `sync-godot-assets.mjs` (`npm run godot:assets`) to sync `demonstrate_01..06.webp` frames alongside core animations and mouths (**370** total files synced into `godot/assets/sprites/`).
+- Added `sync-godot-assets.mjs` (`npm run godot:assets`) and exempted generated binary `godot/assets/` from README checks in `check-standards.mjs`.
+- Retired the `worldmap/WorldMapView.tsx` (475-line) legacy SRP exception from `LEGACY_LINE_CEILINGS` in `check-standards.mjs` after extracting `worldmap/MapStation.tsx` below the 400-line ceiling.
 - Added `scripts/README.md` plus `check-standards.mjs`, `check-commit-msg.mjs`, `setup-hooks.mjs`, and `check-standards.test.ts` for automated hook and CI enforcement.

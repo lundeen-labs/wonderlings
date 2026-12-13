@@ -78,6 +78,8 @@ async function openStation(page: Page, scenario: Scenario): Promise<void> {
     await page.getByTestId("land-reef").click();
     await page.getByRole("button", { name: new RegExp(`^${scenario.reefPlace}: Math`) }).click();
   } else {
+    const canopyIds = new Set(["jaguar_rocks", "toucan_treetops", "hammock_hollow"]);
+    if (scenario.region && canopyIds.has(scenario.region)) await page.getByTestId("toggle-jungle-zone").click();
     await page.getByTestId(`region-${scenario.region}`).press("Enter");
   }
   await expect(page.getByTestId("board")).toBeVisible();

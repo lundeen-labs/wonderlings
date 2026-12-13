@@ -48,6 +48,40 @@ test.describe("the living painting", () => {
   test("with reduced motion it holds still", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await openWorldMap(page);
+    await page.evaluate(
+      () =>
+        new Promise<void>((resolve, reject) => {
+          const open = indexedDB.open("mathlings");
+          open.onerror = () => reject(open.error);
+          open.onsuccess = () => {
+            const db = open.result;
+            const tx = db.transaction("settings", "readwrite");
+            const store = tx.objectStore("settings");
+            const get = store.get("appSettings");
+            get.onsuccess = () => {
+              const cur = (get.result as Record<string, unknown> | undefined) ?? {
+                calmMode: false,
+                reducedMotion: false,
+                audio: true,
+                bypassLocks: false,
+                placementDone: true,
+                volume: 0.6,
+                music: true,
+                musicVolume: 0.6,
+                effects: true,
+                effectsVolume: 0.8,
+              };
+              store.put({ ...cur, playMotion: false }, "appSettings");
+            };
+            tx.oncomplete = () => {
+              db.close();
+              resolve();
+            };
+          };
+        }),
+    );
+    await page.reload();
+    await expect(page.getByTestId("world-map")).toBeVisible();
     expect(await changedShare(page)).toBe(0);
   });
 });

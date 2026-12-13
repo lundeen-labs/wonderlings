@@ -9,7 +9,14 @@ Active local ComfyUI character animation, world map extension, extended gesture 
 - **Packing & QC Sheets**: `pack.py` (foot/center registration, breathing stretch frames, WebP export), `pack_extras.py` (extended library manifests), `land_sheet.py` (per-land visual QC contact sheets).
 - **Runner Scripts**: `queue_natives.sh`, `repack.ps1`, `reroll.ps1`, `ship_animal.sh`, `ship_extras.ps1`, `ship_natives.ps1`.
 
+## Tried, Superseded & Do-Not-Duplicate
+
+- **Baked-In Orphan Branches in Prompts (Superseded 2026-12-10)**: Replaced floating branch clauses for `palette`, `zen`, `pixel`, and `echo` in `cast.py` with prop-free feet/seated descriptions (and explicit single curled tail for `pixel`) so perches come from world scenery rather than floating sprite cutouts.
+
 ## Progress Log
 
 ### 2026-12-10
+- Regenerated and packed all 8 map-active prop-free sequences (`blink`, `mouth`, `gesture`, `welcome`, `attention`, `encourage`, `hint`, `celebrate1` + `idle`) for `palette` (`base0`) and `zen` (`base1`) so neither animal flashes floating branches while animating on Canopy & Glade.
+- Generated `map_canopy_wide.webp` (`2816x1216` ComfyUI base + reflect outpaint), `mask_map_canopy.webp`, `fg_map_canopy_wide.webp`, and clean 4-stage `fg_map_landscape_wide.webp`, updating `STILL` and `pack_masks` in `pack.py` (superseding the earlier road-overlay inpaint on `map_landscape_wide.webp`).
+- Switched `palette`, `zen`, `pixel`, and `echo` specs in `cast.py` to prop-free poses, updated `STILL["map_landscape"]` in `pack.py` to hold all 7 grounded Jungle stages steady during canopy sway, packed prop-free `pixel` (all 67 frames) + `palette`/`zen` idles, and generated the 3-stage Jungle inpaint + foreground occlusion mask.
 - Added folder README and complete active ComfyUI sprite pipeline inventory for `scripts/sprites/`.

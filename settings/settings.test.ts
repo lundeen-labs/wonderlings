@@ -68,7 +68,7 @@ describe("settings persistence", () => {
   it("a record from before music and effects loads with both on at their default levels", async () => {
     const db = await openWonderlingsDB();
     await putSetting(db, SETTINGS_KEY, { calmMode: true, reducedMotion: false, audio: true, bypassLocks: false, placementDone: true, playMotion: false, volume: 0.5 });
-    expect(await loadSettings(db)).toEqual({ ...DEFAULT_SETTINGS, calmMode: true, placementDone: true, volume: 0.5, music: true, musicVolume: 0.6, effects: true, effectsVolume: 0.8 });
+    expect(await loadSettings(db)).toEqual({ ...DEFAULT_SETTINGS, calmMode: true, placementDone: true, playMotion: false, volume: 0.5, music: true, musicVolume: 0.6, effects: true, effectsVolume: 0.8 });
     db.close();
   });
 

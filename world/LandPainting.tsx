@@ -135,7 +135,7 @@ export function LandStation({
   const topic = place.topic ?? place.name; // what the place teaches
   const still = usePoseOnly(reducedMotion, calm);
   const climate = biomeFor(map.landId);
-  const pose = habitatPoseStyle(place.guide.cast, map.landId, phase, gust, still, index);
+  const pose = habitatPoseStyle(place.guide.cast, map.landId, phase, gust, still, index, Boolean(reaction));
   const shadowStyle: CSSProperties = { left: "18%", right: "18%", bottom: "-3%", height: "12%", borderRadius: "50%", background: climate.shadowTint, filter: "blur(3px)" };
   const edge = stage.x > map.width * 0.8 ? "right" : stage.x < map.width * 0.2 ? "left" : "middle"; // keep the card inside the map near its edges
   const label = playable
@@ -186,8 +186,9 @@ export function LandStation({
           width: guideSize,
           height: guideSize,
           filter: calm ? undefined : climate.ambientFilter,
-          transform: still ? undefined : `translate(${pose.dx.toFixed(1)}px, ${pose.dy.toFixed(1)}px) rotate(${pose.rotDeg.toFixed(2)}deg) scaleY(${pose.scaleY.toFixed(3)})`,
-          transition: "transform 120ms linear",
+          transform: still ? undefined : `translate3d(${pose.dx.toFixed(1)}px, ${pose.dy.toFixed(1)}px, 0) rotate(${pose.rotDeg.toFixed(2)}deg) scale(${pose.scaleX.toFixed(3)}, ${pose.scaleY.toFixed(3)})`,
+          transformOrigin: "50% 94%",
+          transition: "transform 64ms linear",
         }}
       >
         <span className="absolute block" style={shadowStyle} /> {/* the shadow under its feet */}
@@ -199,6 +200,7 @@ export function LandStation({
             size={guideSize}
             calm={calm}
             reducedMotion={reducedMotion}
+            lively
           /> // the drawn animal
         ) : (
           <span className="absolute inset-x-0 bottom-0 flex justify-center">

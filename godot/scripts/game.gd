@@ -13,6 +13,7 @@ var mastery: Dictionary = {}
 ## Ids of Wonderlings earned (one per mastered skill — deterministic, never random).
 var earned: Array = []
 var reduced_motion := false
+var play_motion := true
 var calm_mode := false
 var bypass_locks := false
 ## Ids of the most recent activities (for the no-repeat rule).
@@ -27,9 +28,10 @@ func _ready() -> void:
 	load_game()
 
 
-## Animation is allowed unless the child (or the OS) asked for less motion.
+## Animation plays by default (`play_motion = true`) unless the child turned on
+## in-app Reduce motion / Calm mode (or toggled `play_motion` off on a reduced-motion OS).
 func motion_allowed() -> bool:
-	return not (reduced_motion or calm_mode or os_reduce_motion())
+	return not (reduced_motion or calm_mode or (os_reduce_motion() and not play_motion))
 
 
 ## Celebration extras (confetti, dancing) are also off in calm mode.
@@ -79,7 +81,7 @@ func save_game() -> void:
 		return
 	f.store_string(JSON.stringify({
 		"version": SAVE_VERSION, "mastery": mastery, "earned": earned,
-		"reduced_motion": reduced_motion, "calm_mode": calm_mode, "bypass_locks": bypass_locks,
+		"reduced_motion": reduced_motion, "play_motion": play_motion, "calm_mode": calm_mode, "bypass_locks": bypass_locks,
 	}))
 
 
@@ -98,6 +100,7 @@ func load_game() -> void:
 	if typeof(e) == TYPE_ARRAY:
 		earned = e.filter(func(x): return Skills.DAG.has(x))
 	reduced_motion = bool(data.get("reduced_motion", false))
+	play_motion = bool(data.get("play_motion", true))
 	calm_mode = bool(data.get("calm_mode", false))
 	bypass_locks = bool(data.get("bypass_locks", false))
 
@@ -108,6 +111,7 @@ func reset_for_tests() -> void:
 	earned = []
 	recent = []
 	reduced_motion = true
+	play_motion = true
 	calm_mode = false
 	bypass_locks = false
 	rng.seed = 12345

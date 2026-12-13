@@ -66,6 +66,15 @@ describe("loadExtras", () => {
     expect(err).not.toHaveBeenCalled(); // a 404 is expected, not an error
   });
 
+  it("treats SPA HTML fallback responses quietly without parse errors", async () => {
+    const err = vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response("<!doctype html><html></html>", { status: 200, headers: { "content-type": "text/html" } }),
+    );
+    await expect(loadExtras("beaker", SEQUENCE_FRAMES)).resolves.toEqual([]);
+    expect(err).not.toHaveBeenCalled();
+  });
+
   it("logs any other failure and still resolves to no extras", async () => {
     const err = vi.spyOn(console, "error").mockImplementation(() => {}); // capture it
     vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response("", { status: 500 })); // a server fault

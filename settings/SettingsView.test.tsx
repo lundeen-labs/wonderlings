@@ -19,7 +19,7 @@ describe("SettingsView", () => {
     const { unmount } = render(<SettingsView settings={DEFAULT_SETTINGS} onChange={onChange} onBack={vi.fn()} />);
     expect(screen.queryByTestId("toggle-play-motion")).not.toBeInTheDocument();
     unmount();
-    render(<SettingsView settings={DEFAULT_SETTINGS} onChange={onChange} onBack={vi.fn()} deviceReducesMotion />);
+    render(<SettingsView settings={{ ...DEFAULT_SETTINGS, playMotion: false }} onChange={onChange} onBack={vi.fn()} deviceReducesMotion />);
     await user.click(screen.getByTestId("toggle-play-motion"));
     expect(onChange).toHaveBeenCalledWith({ ...DEFAULT_SETTINGS, playMotion: true });
   });
@@ -65,7 +65,7 @@ describe("SettingsView", () => {
     const user = userEvent.setup();
     const { onChange } = renderView({ calmMode: true, reducedMotion: true, audio: false, bypassLocks: false });
     await user.click(screen.getByTestId("toggle-audio"));
-    expect(onChange).toHaveBeenCalledWith({ calmMode: true, reducedMotion: true, audio: true, bypassLocks: false, placementDone: false, playMotion: false, volume: 0.6, music: true, musicVolume: 0.6, effects: true, effectsVolume: 0.8 });
+    expect(onChange).toHaveBeenCalledWith({ calmMode: true, reducedMotion: true, audio: true, bypassLocks: false, placementDone: false, playMotion: true, volume: 0.6, music: true, musicVolume: 0.6, effects: true, effectsVolume: 0.8 });
   });
 
   it("Back/Done calls onBack", async () => {

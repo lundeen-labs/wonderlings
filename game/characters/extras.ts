@@ -88,6 +88,8 @@ export function loadExtras(animal: AnimalId, core: Readonly<Record<string, numbe
     .then(async (res) => {
       if (res.status === 404) return []; // not painted yet: core sequences only
       if (!res.ok) throw new Error(`HTTP ${res.status}`); // any other refusal is a real failure
+      const ct = (res.headers?.get?.("content-type") ?? "").toLowerCase();
+      if (ct.includes("text/html")) return []; // dev SPA HTML fallback for missing optional manifest
       return parseManifest(await res.json(), animal, core); // the valid rows
     })
     .catch((err: unknown) => {

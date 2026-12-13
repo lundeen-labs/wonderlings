@@ -38,11 +38,11 @@ float motes(vec2 px, float cell, float sx, float sy, float t) {
   vec2 c = floor(q);
   vec2 f = fract(q);
   float h = hash(c);
-  if (h < 0.78) return 0.0;
+  if (h < 0.94) return 0.0;
   vec2 o = vec2(hash(c + 3.1), hash(c + 7.7)) * 0.6 + 0.2;
   float d = length(f - o);
-  float twinkle = 0.55 + 0.45 * sin(t * 2.4 + h * 50.0);
-  return (smoothstep(0.085, 0.0, d) + smoothstep(0.3, 0.0, d) * 0.25) * twinkle;
+  float twinkle = 0.72 + 0.28 * sin(t * 0.85 + h * 50.0);
+  return (smoothstep(0.065, 0.0, d) * 0.65 + smoothstep(0.24, 0.0, d) * 0.16) * twinkle;
 }
 
 float bubblesLayer(vec2 px, float cell, float t, float gust) {
@@ -104,17 +104,21 @@ void main() {
   float aspect = uRect.z / uRect.w;
   vec2 p = uv * vec2(aspect, 1.0);
 
-  // Base water ripple + wind-modulated foliage sway.
-  vec2 ripple = vec2(
-    sin(p.y * 70.0 + t * 1.6) + sin((p.x + p.y) * 41.0 - t * 1.1),
-    cos(p.x * 63.0 - t * 1.3) + sin(p.y * 37.0 + t * 0.9)
-  );
-  vec2 offset = ripple * m.r * vec2(0.0009, 0.0009 * aspect) * uStrength.x;
-  float gustMul = 0.75 + 0.7 * uWindGust;
-  float sway = (sin(t * 1.1 + p.x * 7.0 + p.y * 3.0) * 0.65 + sin(t * 0.63 + p.x * 19.0 + t * uWindGust * 0.4) * 0.35) * gustMul;
-  offset.x += sway * m.g * 0.0016 * uStrength.y;
+  // Calm, mask-isolated motion: laminar water flow (m.r) and gentle bush sway (m.g); zero terrain wobble.
+  float live = clamp(1.0 - uCalm, 0.0, 1.0);
+  float waterMask = m.r;
+  float leafMask = m.g * (1.0 - waterMask);
+  vec2 waterFlow = vec2(
+    sin(p.y * 22.0 - t * 0.75 + p.x * 8.0) * 0.00075,
+    cos(p.x * 18.0 - t * 0.60) * 0.00045
+  ) * waterMask * uStrength.x * live;
+  vec2 bushRustle = vec2(
+    sin(p.y * 14.0 + p.x * 9.0 + t * (0.58 + 0.18 * uWindGust)) * (0.00085 + 0.00055 * uWindGust),
+    sin(p.x * 12.0 + t * 0.44) * 0.00028
+  ) * leafMask * uStrength.y * live;
+  vec2 offset = waterFlow + bushRustle;
 
-  // Interactive tap/animal ripples + resident aquatic habitat rings.
+  // Interactive tap/animal shimmer rings + water-only ripple displacement.
   float ringCrest = 0.0;
   for (int i = 0; i < 4; i++) {
     vec4 rp = uRipples[i];
@@ -123,11 +127,9 @@ void main() {
     float dist = length(dv);
     float radius = rp.z * 0.24;
     float band = exp(-pow((dist - radius) * 32.0, 2.0));
-    float fade = max(0.0, 1.0 - rp.z / 2.2) * rp.w * (1.0 - uCalm * 0.65);
-    vec2 dir = dist > 0.001 ? dv / dist : vec2(0.0, 0.0);
-    float wave = sin((dist - radius) * 80.0) * band * fade;
-    offset += dir * (wave * m.r * 0.0045 + band * fade * m.g * 0.0032);
-    ringCrest += max(0.0, band * fade) * (0.28 + 0.72 * m.r);
+    float fade = max(0.0, 1.0 - rp.z / 2.2) * rp.w * live;
+    offset += normalize(dv + vec2(1e-4)) * band * fade * 0.0016 * waterMask;
+    ringCrest += max(0.0, band * fade) * (0.10 + 0.40 * waterMask);
   }
 
   float habitatShadow = 0.0;
@@ -145,13 +147,13 @@ void main() {
     }
   }
 
-  vec3 col = texture(uPaint, uv + offset).rgb;
+  vec3 col = texture(uPaint, clamp(uv + offset, vec2(0.001), vec2(0.999))).rgb;
   col *= (1.0 - min(0.24, habitatShadow));
 
-  // Water sunlight glints + raindrop surface rings in rainy biomes.
-  float g = sin(p.x * 52.0 + t * 1.3) * sin(p.y * 71.0 - t * 1.0) + sin((p.x * 0.7 + p.y) * 39.0 + t * 0.8) * 0.6;
-  col += uLightTint * smoothstep(1.2, 1.55, g) * m.r * 0.3 * uStrength.x;
-  col += uParticleTint * min(0.38, ringCrest);
+  // Calm water sunlight sheen (soft flow, non-flickering).
+  float g = sin(p.x * 34.0 - t * 0.68) * sin(p.y * 46.0 - t * 0.52) + sin((p.x * 0.7 + p.y) * 24.0 + t * 0.45) * 0.5;
+  col += uLightTint * smoothstep(1.05, 1.55, g) * m.r * 0.09 * uStrength.x * live;
+  col += uParticleTint * min(0.24, ringCrest);
 
   // Raindrops dimpling water mask.
   if (uParticleKind == 3 && m.r > 0.2) {
@@ -172,7 +174,9 @@ void main() {
     float across = s.x * 0.85 - s.y * 0.53;
     float rays = pow(0.5 + 0.5 * sin(across * 9.0 + t * 0.12 + sin(across * 2.7 + t * 0.07) * 2.0), 5.0);
     float reach = exp(-dot(s, vec2(0.53, 0.85)) * 1.25);
-    weatherLight = uLightTint * rays * reach * (0.13 + 0.03 * sin(t * 0.5));
+    float windRibbon = smoothstep(0.35, 0.95, sin(su.x * 7.5 - t * (0.42 + 0.25 * uWindGust) + sin(su.y * 4.5 + t * 0.18) * 1.4)) * smoothstep(0.75, 0.12, su.y);
+    weatherLight = uLightTint * rays * reach * (0.075 + 0.015 * sin(t * 0.35))
+      + uLightTint * windRibbon * (0.032 + 0.024 * uWindGust);
   } else if (uWeatherKind == 1) {
     float c1 = sin(p.x * 26.0 + t * 0.9 + sin(p.y * 19.0 - t * 0.7));
     float c2 = cos(p.y * 23.0 - t * 0.8 + cos(p.x * 17.0 + t * 0.6));
@@ -198,7 +202,7 @@ void main() {
   float part = 0.0;
   float hScale = max(1.0, uView.y);
   if (uParticleKind == 0) {
-    part = motes(px, hScale * 0.075, 0.08 * uWindGust, 0.22, t) * 0.5 + motes(px + 37.0, hScale * 0.12, 0.05 * uWindGust, 0.14, t) * 0.38;
+    part = motes(px, hScale * 0.095, 0.08 + 0.14 * uWindGust, 0.12, t) * 0.20;
   } else if (uParticleKind == 1) {
     part = bubblesLayer(px, hScale * 0.07, t, uWindGust) * 0.55 + bubblesLayer(px + 41.0, hScale * 0.11, t * 0.8, uWindGust) * 0.4;
   } else if (uParticleKind == 2) {
@@ -208,14 +212,14 @@ void main() {
   } else if (uParticleKind == 4) {
     part = snowOrPetals(px, hScale * 0.09, t, uWindGust, true) * 0.55;
   } else if (uParticleKind == 5) {
-    part = motes(px, hScale * 0.085, 0.42 + 0.35 * uWindGust, 0.04, t) * 0.45;
+    part = motes(px, hScale * 0.11, 0.35 + 0.25 * uWindGust, 0.03, t) * 0.22;
   } else if (uParticleKind == 6) {
     part = stardustLayer(px, hScale * 0.085, t) * 0.65 + stardustLayer(px + 53.0, hScale * 0.14, t * 0.8) * 0.45;
   } else {
     float mist = 0.5 + 0.5 * sin(su.x * 7.0 - t * 0.3 + sin(su.y * 5.0));
     part = smoothstep(0.4, 0.95, su.y) * mist * 0.25;
   }
-  col += uParticleTint * part * (1.0 - uCalm * 0.7);
+  col += uParticleTint * part * (1.0 - uCalm * 0.85);
 
   outColor = vec4(col, 1.0);
 }`;

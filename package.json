@@ -22,6 +22,7 @@
     "narration:lines": "node scripts/narration/export-lines.mjs",
     "narration:build": "node scripts/narration/build.mjs",
     "godot:data": "tsx scripts/export-godot-data.ts",
+    "godot:assets": "node scripts/sync-godot-assets.mjs",
     "music:build": "python3 scripts/music/build.py",
     "music:check": "python3 scripts/music/check.py",
     "sfx:preview": "tsx scripts/sfx/preview.ts",

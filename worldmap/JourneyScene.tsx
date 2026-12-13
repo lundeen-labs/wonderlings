@@ -12,10 +12,10 @@
  * canopy, as on every other screen. Decorative only; the stations are buttons laid over it.
  */
 
-import { useEffect, useMemo, useRef } from "react";
+import { type RefObject, useEffect, useMemo, useRef } from "react";
 import { Character } from "../game/characters";
 import { usePoseOnly } from "../game/characters/motionGate";
-import { type HabitatAnchor, isAquaticHabitat } from "../game/environment/habitat";
+import { type HabitatAnchor, isAquaticHabitat, type WorldRipple } from "../game/environment/habitat";
 import { LivingPainting } from "../game/environment/LivingPainting";
 import { type HabitatResident, useHabitatInteraction } from "../game/environment/useHabitatInteraction";
 import type { JourneyLayout, PaintRect } from "./journey";
@@ -28,6 +28,53 @@ export function mapUrl(layout: JourneyLayout): string {
 
 export function mapMaskUrl(layout: JourneyLayout): string {
   return `${import.meta.env.BASE_URL}sprites/jungle/mask_map_${layout.art}.webp`;
+}
+
+export function mapForegroundUrl(layout: JourneyLayout): string | null {
+  return layout.art === "landscape" || layout.art === "canopy"
+    ? `${import.meta.env.BASE_URL}sprites/jungle/fg_map_${layout.art}_wide.webp`
+    : null;
+}
+
+export function MapForeground({
+  layout,
+  rect,
+  still = false,
+}: {
+  layout: JourneyLayout;
+  rect: PaintRect | null;
+  gust?: number;
+  still?: boolean;
+}) {
+  const src = mapForegroundUrl(layout);
+  if (!src) return null;
+  const pad = { x: layout.artPad.x / layout.width, y: layout.artPad.y / layout.height };
+  return (
+    <div
+      aria-hidden="true"
+      data-testid="jungle-foreground"
+      data-still={still ? "true" : "false"}
+      className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
+    >
+      <img
+        src={src}
+        alt=""
+        draggable={false}
+        style={
+          rect
+            ? {
+                position: "absolute",
+                left: rect.left - rect.width * pad.x,
+                top: rect.top - rect.height * pad.y,
+                width: rect.width * (1 + 2 * pad.x),
+                height: rect.height * (1 + 2 * pad.y),
+                maxWidth: "none",
+              }
+            : { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }
+        }
+      />
+    </div>
+  );
 }
 
 const STAGE_ANIMALS: Readonly<Record<string, string>> = {
@@ -45,11 +92,17 @@ export function MapBackdrop({
   rect,
   calm = false,
   reducedMotion = false,
+  ripplesRef,
+  gustRef,
+  onTap,
 }: {
   layout: JourneyLayout;
   rect: PaintRect | null;
   calm?: boolean;
   reducedMotion?: boolean;
+  ripplesRef?: RefObject<readonly WorldRipple[]>;
+  gustRef?: RefObject<number>;
+  onTap?: (u: number, v: number) => void;
 }) {
   const still = usePoseOnly(reducedMotion, calm);
   const backdropRef = useRef<HTMLDivElement | null>(null);
@@ -66,7 +119,10 @@ export function MapBackdrop({
       })),
     [layout, fullW, fullH],
   );
-  const { ripplesRef, gustRef, emitDisturbance } = useHabitatInteraction("jungle", NO_RESIDENTS, still);
+  const localHabitat = useHabitatInteraction("jungle", NO_RESIDENTS, still || Boolean(onTap));
+  const activeRipplesRef = ripplesRef ?? localHabitat.ripplesRef;
+  const activeGustRef = gustRef ?? localHabitat.gustRef;
+  const handleTap = onTap ?? ((u: number, v: number) => localHabitat.emitDisturbance(u, v, "tap"));
 
   useEffect(() => {
     const parent = backdropRef.current?.parentElement;
@@ -80,11 +136,11 @@ export function MapBackdrop({
       const rHeight = base.height * (1 + 2 * pad.y);
       const u = (e.clientX - box.left - rLeft) / Math.max(1, rWidth);
       const v = (e.clientY - box.top - rTop) / Math.max(1, rHeight);
-      emitDisturbance(u, v, "tap");
+      handleTap(u, v);
     };
     parent.addEventListener("pointerdown", onPointerDown, { passive: true });
     return () => parent.removeEventListener("pointerdown", onPointerDown);
-  }, [emitDisturbance, pad.x, pad.y, rect, still]);
+  }, [handleTap, pad.x, pad.y, rect, still]);
 
   return (
     <div
@@ -104,8 +160,8 @@ export function MapBackdrop({
         still={still}
         calm={calm}
         biome="jungle"
-        ripplesRef={ripplesRef}
-        gustRef={gustRef}
+        ripplesRef={activeRipplesRef}
+        gustRef={activeGustRef}
         habitats={habitats}
         fallback={
           <img

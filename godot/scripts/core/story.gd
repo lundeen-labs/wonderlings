@@ -20,7 +20,9 @@ static func region_by_type(a: Dictionary) -> String:
 	match a.type:
 		"ten_frame_build":
 			return "place_valley" if a.target > 10 else "number_meadow"
-		"number_line_jump", "compare_quantity":
+		"number_line_jump":
+			return "fact_forest" if a.target > 10 else "number_meadow"
+		"compare_quantity":
 			return "number_meadow"
 		"make_ten", "fact_recall":
 			return "fact_forest"
@@ -40,16 +42,36 @@ const FIRST_TRY_CHEER := {
 }
 
 
+static func _number_line_theme(a: Dictionary) -> String:
+	if region_by_type(a) == "fact_forest":
+		return "pond"
+	return "bed" if int(a.target) < int(a.start) else "vines"
+
+
 static func ask(a: Dictionary) -> String:
 	match a.type:
 		"ten_frame_build":
 			if a.target > 10:
 				return "Let's fill my crates with %d nuts together. Ten nuts fill one crate." % a.target
+			if a.get("layout", "") == "chain":
+				return "Ooh! A barrel of monkeys! Hook %d %s onto the branch!" % [a.target, _plural(a.target, "monkey", "monkeys")]
 			return "Ooh, bananas! Put %d %s in my basket!" % [a.target, _plural(a.target, "banana", "bananas")]
 		"make_ten":
 			return "Plip, plop! %d %s on my raft. Add more to fill it up to 10!" % [a.addend, _plural(a.addend, "coconut is", "coconuts are")]
 		"number_line_jump":
-			return "Ooh! Rhythm wants to hop to %d! Drag Rhythm along the lily pads." % a.target
+			var step: int = int(a.target) - int(a.start)
+			match _number_line_theme(a):
+				"bed":
+					var fell: int = -step
+					return "%d little monkeys jumping on the bed! %d fell off and bumped %s. Hop me back: how many are still jumping?" % [a.start, fell, "his head" if fell == 1 else "their heads"]
+				"vines":
+					if int(a.start) == 0:
+						return "Wheee! Swing me to %d! Drag me along the vines." % a.target
+					return "Ooh! I'm on vine %d. Swing %d more! Where do I land?" % [a.start, step]
+				_:
+					if int(a.target) == 10 and int(a.start) > 0:
+						return "Plip, plop! I'm on lily pad %d. Leap frog to lily pad 10!" % a.start
+					return "Leap frog! I'm on lily pad %d. Leap %d more! Where do I land?" % [a.start, step]
 		"base_ten_compose":
 			return "Let's build %d together. Bamboo sticks are tens and nuts are ones." % a.value
 		"balance_equation":
@@ -67,11 +89,19 @@ static func praise(a: Dictionary, first_try: bool) -> String:
 		"ten_frame_build":
 			if a.target > 10:
 				return lead + "You filled the crates with %d nuts, one at a time!" % a.target
+			if a.get("layout", "") == "chain":
+				return lead + "You hooked %d %s, one at a time!" % [a.target, _plural(a.target, "monkey", "monkeys")]
 			return lead + "You put in %d %s, one at a time!" % [a.target, _plural(a.target, "banana", "bananas")]
 		"make_ten":
 			return lead + "%d and %d make 10!" % [a.addend, 10 - a.addend]
 		"number_line_jump":
-			return lead + "You hopped Rhythm to %d!" % a.target
+			match _number_line_theme(a):
+				"bed":
+					return lead + "%d take away %d leaves %d %s on the bed!" % [a.start, int(a.start) - int(a.target), a.target, _plural(a.target, "monkey", "monkeys")]
+				"vines":
+					return lead + "You swung me to %d, one vine at a time!" % a.target
+				_:
+					return lead + "You leaped Rhythm to lily pad %d!" % a.target
 		"base_ten_compose":
 			var tens: int = a.value / 10
 			var ones: int = a.value % 10

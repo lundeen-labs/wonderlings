@@ -25,6 +25,9 @@ static func ten_frame_items() -> Array:
 			else ("number_sense.cardinality" if target <= 10 else "place_value.teen")
 		out.append({"id": "ten_frame_build:%d" % target, "type": "ten_frame_build",
 			"target": target, "frames": 2 if target > 10 else 1, "skills": [skill]})
+		if target >= 3 and target <= 10:
+			out.append({"id": "ten_frame_build:chain-%d" % target, "type": "ten_frame_build",
+				"target": target, "frames": 1, "layout": "chain", "skills": [skill]})
 	return out
 
 
@@ -46,6 +49,12 @@ static func number_line_items() -> Array:
 	for start in range(5, 11):
 		for jump in range(1, 5):
 			out.append(_jump(start, start - jump))
+	for start in range(5, 10):
+		for step in range(3, 9):
+			var target: int = start + step
+			if target > 10 and target <= 17:
+				out.append({"id": "number_line_jump:leap-%d-%d" % [start, target], "type": "number_line_jump",
+					"start": start, "target": target, "skills": ["fluency.add_within_20"]})
 	return out
 
 

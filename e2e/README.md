@@ -10,4 +10,6 @@ Browser-level Playwright specifications verifying play flows, responsive phone/t
 ## Progress Log
 
 ### 2026-12-10
+- Updated `living.spec.ts` ("with reduced motion it holds still") and `visual.spec.ts` to seed `playMotion: false` in IndexedDB alongside `reducedMotion: "reduce"` so default-live `DEFAULT_SETTINGS.playMotion = true` still allows deterministic snapshot/freeze verification.
+- Updated `jungle-areas.spec.ts`, `treetops.spec.ts`, and `no-cover.spec.ts` to click `toggle-jungle-zone` before selecting Canopy & Glade stations (`jaguar_rocks`, `toucan_treetops`, `hammock_hollow`).
 - Added folder README and complete Playwright E2E inventory for `e2e/`.

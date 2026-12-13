@@ -267,8 +267,23 @@ def pack_world(variant: str, painting: str) -> None:
 # Where each painting's guides stand (the map's stages from worldmap/journey.ts, the scenes' board
 # stage), as (x, y, radius) shares of the painting. Nothing sways there, so a guide never floats.
 STILL = {
-    "map_landscape": [(380 / 1664, 708 / 928, 0.09), (440 / 1664, 268 / 928, 0.09), (1150 / 1664, 272 / 928, 0.09), (1462 / 1664, 684 / 928, 0.09)],
-    "map_portrait": [(465 / 928, 1372 / 1664, 0.12), (520 / 928, 842 / 1664, 0.12), (390 / 928, 458 / 1664, 0.12), (860 / 928, 258 / 1664, 0.12)],
+    "map_landscape": [
+        (380 / 1664, 708 / 928, 0.09),
+        (440 / 1664, 268 / 928, 0.09),
+        (1150 / 1664, 272 / 928, 0.09),
+        (1462 / 1664, 684 / 928, 0.09),
+    ],
+    "map_portrait": [
+        (465 / 928, 1372 / 1664, 0.12),
+        (520 / 928, 842 / 1664, 0.12),
+        (390 / 928, 458 / 1664, 0.12),
+        (860 / 928, 258 / 1664, 0.12),
+    ],
+    "map_canopy": [
+        (465 / 1664, 538 / 928, 0.09),
+        (840 / 1664, 248 / 928, 0.09),
+        (1245 / 1664, 672 / 928, 0.09),
+    ],
 }
 SCENE_STILL = [(0.5, 0.6, 0.3)]
 MASK_W = 512
@@ -309,9 +324,9 @@ def motion_mask(im: Image.Image, stills: list[tuple[float, float, float]], pad: 
 
 def pack_masks(name: str) -> None:
     """The Jungle's motion masks (see motion_mask): every jungle scene and the two journey maps, or the one named."""
-    names = [p.stem.removesuffix("_01") for p in sorted((OUT / "jungle").glob("*_01.webp"))] + ["map_landscape", "map_portrait"]  # every jungle painting
+    names = [p.stem.removesuffix("_01") for p in sorted((OUT / "jungle").glob("*_01.webp"))] + ["map_landscape", "map_portrait", "map_canopy"]  # every jungle painting
     # The map's file is painted past the painting by these margins (scripts/sprites/extend.py PAD).
-    pads = {"map_landscape": (576, 144), "map_portrait": (176, 320)}
+    pads = {"map_landscape": (576, 144), "map_portrait": (176, 320), "map_canopy": (576, 144)}
     for n in names if name == "all" else [name]:  # each painting asked for
         src = OUT / "jungle" / (f"{n}_wide.webp" if n.startswith("map_") else f"{n}_01.webp")  # its packed picture
         out = OUT / "jungle" / f"mask_{n}.webp"  # where its mask goes

@@ -55,6 +55,7 @@ func _ready() -> void:
 	h.text = "Settings"
 	h.add_theme_font_size_override("font_size", 44)
 	panel.add_child(h)
+	_toggle("play_motion", "Play animations (even when device asks for less motion)")
 	_toggle("reduced_motion", "Reduce motion (no bouncing or sliding)")
 	_toggle("calm_mode", "Calm mode (no confetti, quieter screens)")
 	_toggle("bypass_locks", "Unlock every place")

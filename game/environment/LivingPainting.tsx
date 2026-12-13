@@ -212,9 +212,10 @@ export function LivingPainting({
             g.uniform4fv(uRipples, EMPTY_RIPPLES);
           } else {
             rippleBuf.fill(0);
-            const active = s.ripplesRef.current.slice(-4);
-            for (let i = 0; i < active.length; i++) {
-              const rp = active[i];
+            const list = s.ripplesRef.current;
+            const startIdx = Math.max(0, list.length - 4);
+            for (let i = 0; i < list.length - startIdx; i++) {
+              const rp = list[startIdx + i];
               const age = Math.max(0, (now - rp.startedAtMs) / 1000);
               if (age < 2.2) {
                 rippleBuf[i * 4] = rp.u;

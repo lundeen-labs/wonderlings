@@ -51,14 +51,22 @@ func _user_args() -> Dictionary:
 	return out
 
 
-## Verification driver: map shot → region → place the right number of pieces by
-## tapping → shot → Done → celebration shot → miss on the next item → hint shot.
+## Verification driver: trail map shot → canopy shot → region → place the right
+## number of pieces by tapping → shot → Done → celebration shot → miss → hint shot.
 func _autoplay(region: String, shot: String) -> void:
 	Game.persist = false
+	Game.reduced_motion = false
+	Game.play_motion = true
 	if region != "number_meadow":
 		Game.bypass_locks = true
 	await _frames(20)
 	await _shot(shot + "_map.png")
+	if current is WorldMap:
+		(current as WorldMap).set_zone("canopy")
+		await _frames(25)
+		await _shot(shot + "_canopy.png")
+		(current as WorldMap).set_zone("trail")
+		await _frames(15)
 	show_region(region)
 	await _frames(20)
 	var screen := current as ActivityScreen

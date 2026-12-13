@@ -14,7 +14,7 @@ describe("useHabitatInteraction", () => {
     vi.useRealTimers();
   });
 
-  it("caps live disturbance ripples at 4 and expires reactions after 1800 ms", () => {
+  it("caps live disturbance ripples at 4, runs autonomous AI loops, and expires reactions after 2200 ms", () => {
     vi.useFakeTimers();
     const { result, unmount } = renderHook(() => useHabitatInteraction("reef", REEF_RESIDENTS, false));
 
@@ -31,10 +31,23 @@ describe("useHabitatInteraction", () => {
     expect(result.current.reactions.shelly?.state).toBe("welcome");
 
     act(() => {
-      vi.advanceTimersByTime(1900);
+      vi.advanceTimersByTime(2250);
     });
     expect(result.current.reactions.shelly).toBeUndefined();
     expect(result.current.phase).toBeGreaterThan(0);
+
+    // Advance so independent AnimalBrain timers trigger autonomous activity on at least one resident.
+    let sawAutonomous = false;
+    for (let step = 0; step < 30; step++) {
+      act(() => {
+        vi.advanceTimersByTime(250);
+      });
+      if (Object.keys(result.current.reactions).length > 0) {
+        sawAutonomous = true;
+        break;
+      }
+    }
+    expect(sawAutonomous).toBe(true);
     unmount();
   });
 

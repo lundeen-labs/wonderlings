@@ -20,13 +20,21 @@ with `winget install GodotEngine.GodotEngine`.
 | Folder | What |
 |---|---|
 | `.gitignore`, `icon.svg`, `icon.svg.import` | Godot project ignores and launcher icon (`project.godot`, `export_presets.cfg`). |
+| `assets/` | Shared painted environments and prop-free animated Jungle cast sprites (`npm run godot:assets`). |
+| `shaders/` | Unified GL Compatibility shaders (`living_environment.gdshader`, `unified_character.gdshader`). |
 | `data/` | `skills.json` and `story.json` exported from TypeScript via `scripts/export-godot-data.ts`. |
 | `scenes/` | Root `main.tscn` Godot scene. |
+| `scripts/world/` | `living_jungle.gd`, `jungle_station.gd`, `jungle_character.gd` — 2.5D layered Jungle Trail & Canopy Glade engine with terrain shaders, lively facial micro-expressions, and round-robin invitations. |
 | `scripts/core/` | `skills.gd` (skill graph, regions, locks), `content.gd` (every item family), `mastery.gd` (BKT + item selection, no-repeat), `story.gd` (Pip's asks, process praise, answer keys, hints) |
 | `scripts/board/` | the play engine: `board.gd` (rules: tap-to-place, drag-to-snap, send home, drawn == counted), `piece.gd`, `slot.gd`, `art.gd`, and one board per activity |
 | `scripts/ui/` | `main.gd` (shell + autoplay driver), `world_map.gd`, `region_card.gd`, `activity_screen.gd` (celebration beat, hints), `pip.gd` (the companion), `grown_ups.gd` (gated settings), `ui_theme.gd` |
-| `test/` | GUT 9.7.1 tests: core logic, every board, the activity flow, map locks |
+| `test/` | GUT 9.7.1 tests: core logic, every board, the activity flow, map locks, and living 2.5D world engine |
 | `tools/verify.sh` | import + all tests + a windowed autoplay of every region with screenshots |
+
+## Progress Log
+
+### 2026-12-10
+- Upgraded `godot/` into a unified 2.5D engine (`shaders/`, `scripts/world/`, `assets/`) combining painted Jungle Trail & Canopy Glade habitats, animated prop-free sprites, terrain-tinted rim/bounce shaders, foreground foliage occlusion, pollen particles, default-live motion (`Game.play_motion = true`), and full `test_parity.gd` / `test_living_world.gd` coverage.
 
 ## Verify
 
