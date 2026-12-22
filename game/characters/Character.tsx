@@ -49,11 +49,10 @@ const CONFETTI_COLOURS = [
   PALETTE.mint,
 ];
 
-function livelyExpressionAt(ageMs: number, stagger: number): "B" | "C" | "E" | null {
+function livelyExpressionAt(ageMs: number, stagger: number): "B" | "E" | null {
   const c = (Math.max(0, ageMs) + stagger) % 3400;
-  if (c >= 900 && c < 1250) return "B";
-  if (c >= 1250 && c < 1600) return "C";
-  if (c >= 1600 && c < 1850) return "E";
+  if (c >= 900 && c < 1350) return "B";
+  if (c >= 1650 && c < 2050) return "E";
   if (c >= 2600 && c < 2850) return "B";
   return null;
 }
@@ -106,7 +105,7 @@ function SpriteView({ animal, state, size, pulse = 0, reducedMotion, calm, tint,
   const onEnd = useRef(onStateEnd);
   onEnd.current = onStateEnd;
   const [frame, setFrame] = useState<SpriteFrame>(() => spriteAt(state, 0, 0, still));
-  const [livelyMouth, setLivelyMouth] = useState<"B" | "C" | "E" | null>(null);
+  const [livelyMouth, setLivelyMouth] = useState<"B" | "E" | null>(null);
   const [confettiT, setConfettiT] = useState(0);
   const [shown, setShown] = useState<CharacterState>(state);
   const extras = useExtras(animal, SEQUENCE_FRAMES); // its shipped extras, [] until the manifest arrives

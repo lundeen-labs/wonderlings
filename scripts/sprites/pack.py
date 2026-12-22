@@ -135,6 +135,19 @@ def pack_animal(animal: str, seqs: dict | None = None) -> None:
                     big.paste(sm, (round(SIZE + SIZE / 2 - acx * scale * expect), round(SIZE + SIZE * FEET - afeet * scale * expect)), sm)
                     out = fit(big)
                     k = expect
+                # Strict body-height consistency guard so shrunken or swollen action frames rescale smoothly
+                # about the grounded feet point to match idle height within ~12%.
+                cur_h = tall(out)
+                if 0.45 < cur_h < 0.88 or 1.12 < cur_h < 1.6:
+                    acx, afeet, _ = anchor(im)
+                    adj = k * (1.0 / cur_h)
+                    out = place_head(im, scale * adj, fx, ftop, hx * scale, htop * scale, bcx * scale, bfeet * scale)
+                    if not 0.82 < tall(out) < 1.22:
+                        big = Image.new("RGBA", (SIZE * 3, SIZE * 3), (0, 0, 0, 0))
+                        sm = im.resize((max(1, round(im.width * scale * adj)), max(1, round(im.height * scale * adj))), Image.LANCZOS)
+                        big.paste(sm, (round(SIZE + SIZE / 2 - acx * scale * adj), round(SIZE + SIZE * FEET - afeet * scale * adj)), sm)
+                        out = fit(big)
+                    print(f"  SCALE-FIX {f.name}: {cur_h:.0%} -> {tall(out):.0%} of base")
                 # The base's own height, measured on the packed frame, against the base's: a frame
                 # still far off (a head measured wrongly and no fallback possible) is drawn again.
                 if not 0.6 < tall(out) < 1.6:
@@ -270,7 +283,7 @@ STILL = {
     "map_landscape": [
         (380 / 1664, 708 / 928, 0.09),
         (440 / 1664, 268 / 928, 0.09),
-        (1150 / 1664, 272 / 928, 0.09),
+        (1150 / 1664, 294 / 928, 0.09),
         (1462 / 1664, 684 / 928, 0.09),
     ],
     "map_portrait": [

@@ -41,7 +41,7 @@ const TRAIL_STATIONS := [
 		"topic": "Tens & Ones",
 		"dot": Color("#CC79A7"),
 		"ground": Color(0.45, 0.60, 0.25),
-		"stage": Vector2(1150.0, 272.0),
+		"stage": Vector2(1150.0, 294.0),
 	},
 	{
 		"id": "balance_bay",

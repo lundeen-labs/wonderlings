@@ -18,6 +18,9 @@ Manages character identities, land-to-cast mappings, frame schedules, extended s
 
 ## Progress Log
 
+### 2026-12-22
+- Restricted ambient `livelyExpressionAt` idle cycling in `Character.tsx` to gentle smiles (`mouth_B` and `mouth_E` only, removing startled `mouth_C` from idle cycles while keeping `mouth_A..F` intact for spoken lip-sync).
+
 ### 2026-12-10
 - Added `lively` idle facial micro-expression cycling (`mouth_B`/`C`/`E` smiles in `Character.tsx` + `Character.test.tsx`) staggered per animal whenever animation is active (`!still`).
 - Guarded `loadExtras` in `extras.ts` against `text/html` dev SPA fallback responses (`extras.test.ts`) to eliminate false JSON parse console errors on optional manifests.

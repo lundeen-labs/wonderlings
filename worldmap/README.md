@@ -27,6 +27,9 @@ The jungle behind it renders through `game/environment`'s WebGL2 `LivingPainting
 
 ## Progress Log
 
+### 2026-12-22
+- Lowered `place_valley` (Atlas) landscape stage anchor in `journey.ts` (`y: 272 -> 294`) so standing Gorilla feet sit solidly centered on the grassy cliff terrace instead of hovering near its upper rim.
+
 ### 2026-12-10
 - Removed gust-driven horizontal sway from `MapForeground` (`JourneyScene.tsx`) and tightened `MapStation.tsx` to zero-wobble grounded poses driven by independent `AnimalBrain` actions (keeping `palette`/`zen` on prop-free `idle`, blinks, and lively `mouth_B/C/E` smiles).
 - Guarded `palette` and `zen` map hover/invitation states in `MapStation.tsx` (`effectiveState = "idle"`, allowing auto-gesture, lively `mouth_B/C/E` smiles, and inviting squash/sway bounce + shader ripples without flashing legacy branch frames) and kept `palette` (`gesture`) / `zen` (`idle`) safe in Godot's `JungleStation`.

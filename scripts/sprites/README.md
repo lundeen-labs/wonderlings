@@ -15,6 +15,10 @@ Active local ComfyUI character animation, world map extension, extended gesture 
 
 ## Progress Log
 
+### 2026-12-22
+- Hardened `cast.py` (flat-footed standing Gorilla `atlas`, symmetrical-eye 4-foot single-tail Chameleon `pixel`, friendly soft-browed `beaker`, drum-free `rhythm`, non-fanged `mouth_B`, purely positive edit templates), added ComfyUI auto-directory lookup and 4-frame VRAM cache clearing in `generate.py`, and added body-height `SCALE-FIX` normalization in `pack.py`.
+- Regenerated and packed all 67 standing `atlas` frames (`base2`) plus 32 targeted defect frames across `pixel` (15), `beaker` (10), `rhythm` (5), and `sage` (2), verified via visual contact sheets, and synced 370 sprites into Godot via `npm run godot:assets`.
+
 ### 2026-12-10
 - Regenerated and packed all 8 map-active prop-free sequences (`blink`, `mouth`, `gesture`, `welcome`, `attention`, `encourage`, `hint`, `celebrate1` + `idle`) for `palette` (`base0`) and `zen` (`base1`) so neither animal flashes floating branches while animating on Canopy & Glade.
 - Generated `map_canopy_wide.webp` (`2816x1216` ComfyUI base + reflect outpaint), `mask_map_canopy.webp`, `fg_map_canopy_wide.webp`, and clean 4-stage `fg_map_landscape_wide.webp`, updating `STILL` and `pack_masks` in `pack.py` (superseding the earlier road-overlay inpaint on `map_landscape_wide.webp`).

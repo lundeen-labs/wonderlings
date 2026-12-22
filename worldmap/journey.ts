@@ -52,7 +52,7 @@ export const LANDSCAPE: JourneyLayout = {
   stages: {
     number_meadow: { x: 380, y: 708 },
     fact_forest: { x: 440, y: 268 },
-    place_valley: { x: 1150, y: 272 },
+    place_valley: { x: 1150, y: 294 },
     balance_bay: { x: 1462, y: 684 },
   },
   guideShare: 0.1,

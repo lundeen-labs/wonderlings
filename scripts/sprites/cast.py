@@ -36,17 +36,17 @@ CAST = {
     "rhythm": ("Musical Frog", "cheerful mint green frog with big round eyes and a pale yellow belly, sitting on a lily pad"),
     "zen": ("Gentle Sloth", "gentle peach-brown sloth with a calm sleepy smile sitting cozily with relaxed paws"),
     "echo": ("Bright Parrot", "bright coral pink parrot with yellow and sky blue wings and a small crest, standing on its two yellow feet"),
-    "atlas": ("Strong Gorilla", "gentle big soft purple gorilla with a peach face and chest, kind eyes, sitting"),
-    "pixel": ("Clever Chameleon", "clever aqua turquoise chameleon with one single curled tail behind it and big swivel eyes, standing on all four turquoise feet"),
+    "atlas": ("Strong Gorilla", "gentle big soft purple gorilla with a peach face and chest, kind friendly eyes, flat-footed sturdy standing stance firmly planted on both feet on the ground, relaxed arms"),
+    "pixel": ("Clever Chameleon", "clever aqua turquoise chameleon with one single curled tail behind it and big matching symmetrical shiny eyes looking gently forward, standing low on all four turquoise feet"),
     "journey": ("Happy Butterfly", "happy butterfly with a small smiling lavender body, big wings in coral pink, lemon yellow "
                 "and soft purple with round spots"),
 }
 
 # Per-animal gestures taken from the spec's trigger lines (success, struggle, hint, signature habit).
 GESTURE = {
-    "beaker": dict(cheer="jumping up with arms raised", big="doing a happy backflip", nod="clapping his hands",
-                   point="pointing forward encouragingly", think="scratching his chin thoughtfully",
-                   wave="waving one arm high", habit="scratching his head curiously", demo="holding up a magnifying glass"),
+    "beaker": dict(cheer="jumping up with arms raised and a bright joyful smile", big="cheering proudly with both arms open and a joyful smile", nod="clapping his hands warmly",
+                   point="pointing forward cleanly with an empty hand and gentle smile", think="tilting his head softly with relaxed curved eyebrows and a gentle smile",
+                   wave="waving one arm cleanly with relaxed curved eyebrows and a joyful smile", habit="tilting his head with a friendly warm smile and relaxed hands at his side", demo="pointing happily forward with one empty open hand and a friendly smile"),
     "newton": dict(cheer="raising his trunk high in approval", big="adjusting his graduation cap proudly and trumpeting",
                    nod="giving an approving nod", point="gently tapping forward with his trunk tip",
                    think="touching his trunk to his chin, thinking", wave="waving his trunk hello",
@@ -58,20 +58,20 @@ GESTURE = {
                  nod="doing a storyteller bow", point="pointing with one paw", think="peering over its glasses curiously",
                  wave="waving one paw", habit="turning a page of the storybook", demo="opening the storybook toward the viewer"),
     "rhythm": dict(cheer="hopping up happily", big="dancing with both arms up and musical notes around", nod="tapping a foot to a beat",
-                   point="pointing forward with one hand", think="tilting its head and puffing its throat",
-                   wave="waving one hand", habit="puffing its throat like a drum", demo="hopping forward one lily pad"),
+                   point="pointing forward with one hand", think="tilting its head cheerfully on its lily pad",
+                   wave="waving one hand gently on its lily pad", habit="puffing its smooth light-yellow chin in a cheerful smile while sitting calmly on its lily pad", demo="tapping its green lily pad gently"),
     "zen": dict(cheer="smiling slowly with closed eyes", big="stretching both cozy paws wide with a big peaceful smile",
                 nod="slowly nodding", point="slowly reaching out one arm", think="breathing in slowly with eyes closed",
                 wave="slowly waving its free arm", habit="stretching slowly", demo="slowly showing a deep breath"),
     "echo": dict(cheer="flapping both wings happily", big="spinning with wings wide and feathers fluffed",
                  nod="bobbing its head", point="pointing with one wing", think="tilting its head and listening",
                  wave="waving one wing", habit="bobbing its head", demo="opening its beak to speak clearly"),
-    "atlas": dict(cheer="raising both fists gently in joy", big="lifting a bundle of bamboo high over his head",
-                  nod="giving a thumbs up", point="pointing forward carefully", think="scratching his head gently",
-                  wave="waving one big hand", habit="patting his chest softly", demo="carefully stacking a bamboo stick"),
-    "pixel": dict(cheer="turning bright golden yellow with delight", big="turning rainbow colored with its tail curled high",
-                  nod="nodding its head", point="pointing with its tail tip", think="tilting its head with one eye swiveled",
-                  wave="waving one front foot", habit="curling and uncurling its tail", demo="changing to a lemon yellow color"),
+    "atlas": dict(cheer="raising both arms gently in joy while standing planted on both feet", big="flexing both friendly arms proudly while standing planted on both feet",
+                  nod="giving a gentle thumbs up while standing firmly on both feet", point="pointing forward carefully with relaxed smile while standing on both feet", think="touching his chin gently with kind relaxed eyes while standing on both feet",
+                  wave="waving one big hand warmly while standing firmly on both feet", habit="patting his peach chest softly with both kind hands while standing firmly on both feet", demo="counting calmly on his open fingers while standing firmly on both feet"),
+    "pixel": dict(cheer="turning warm sunny yellow with delight, big symmetrical gentle eyes, staying low on all four turquoise feet with one single curled tail", big="showing cheerful rainbow stripes with one single curled tail raised while staying low on all four turquoise feet",
+                  nod="giving a gentle happy nod on all four turquoise feet with big symmetrical shiny eyes", point="curling its one single turquoise tail slightly while standing solidly on all four feet", think="tilting its head slightly with matching symmetrical friendly eyes, standing low on all four feet",
+                  wave="lifting one small front turquoise foot in a gentle low wave while standing grounded on the other three feet with matching friendly eyes", habit="curling its one single striped tail happily on all four turquoise feet", demo="glowing bright lemon yellow while keeping all four feet planted on the ground with matching gentle eyes"),
     "journey": dict(cheer="fluttering up with wings wide", big="flying in a loop with sparkles trailing", nod="dipping gracefully",
                     point="pointing with one antenna", think="hovering softly with wings half closed",
                     wave="waving one wing tip", habit="opening and closing its wings slowly", demo="floating upward gently"),
@@ -192,44 +192,44 @@ def sequences(a: str) -> dict[str, list[str]]:
         # from the base picture with nothing else changing; pack.py composites only the mouth onto
         # the base, so a talking face never shifts (scripts/sprites/pack.py `pack_mouths`).
         "mouth": [STILL.replace("the same happy open smile, ", "") + p for p in [
-            "the only change is the mouth: lips gently pressed closed, as when saying the sound M",
-            "the only change is the mouth: slightly open with the teeth showing, as when saying the sound EE",
-            "the only change is the mouth: open, as when saying the sound EH",
-            "the only change is the mouth: wide open, as when saying the sound AH",
-            "the only change is the mouth: lips slightly rounded and open, as when saying the sound OH",
-            "the only change is the mouth: lips puckered into a small round shape, as when saying the sound OO",
+            "the only change is the mouth: lips gently pressed closed in a calm soft smile, as when saying M",
+            "the only change is the mouth: open in a soft happy curved smile showing smooth rounded smile, as when saying EE",
+            "the only change is the mouth: gently open in a warm oval smile, as when saying EH",
+            "the only change is the mouth: happily wide open in a warm rounded smile, as when saying AH",
+            "the only change is the mouth: softly rounded in a gentle oh-smile, as when saying OH",
+            "the only change is the mouth: softly puckered in a gentle oo-smile, as when saying OO",
         ]],
         "gesture": [f"beginning {g['habit']}", g["habit"], f"still {g['habit']}, content", "returning to natural position"],
         "welcome": [
-            "noticing the child's approach, head turning toward viewer, welcome gesture beginning, frame 1 of 6",
-            "with brightening expression, eyes widening with recognition, welcome frame 2 of 6",
+            "noticing the child's approach, facing forward with a gentle warm smile, welcome gesture beginning, frame 1 of 6",
+            "with a joyful warm smile and relaxed soft curved eyebrows, welcome frame 2 of 6",
             f"{g['wave']}, friendly welcome wave starting, welcome frame 3 of 6",
-            "with both arms raised in enthusiastic welcome, peak greeting position, welcome frame 4 of 6",
-            "lowering arms while maintaining friendly expression, welcome gesture completing, welcome frame 5 of 6",
-            "returning to attentive position with empty hands, smiling at the viewer, ready to play, welcome frame 6 of 6",
+            f"{g['wave']} in enthusiastic warm greeting, peak greeting position, welcome frame 4 of 6",
+            "settling calmly while maintaining a warm friendly smile, welcome gesture completing, welcome frame 5 of 6",
+            "returning to attentive standing pose with empty hands, smiling warmly at the viewer, ready to play, welcome frame 6 of 6",
         ],
         "demonstrate": [
-            "looking down at an activity in front of it, curious, demonstration frame 1 of 6",
+            "looking gently at the activity with a warm curious smile, demonstration frame 1 of 6",
             f"{g['demo']}, demonstration frame 2 of 6",
-            f"{g['demo']}, clearly showing how, demonstration frame 3 of 6",
-            f"{g['point']}, inviting the child, demonstration frame 4 of 6",
+            f"{g['demo']}, clearly showing how with a warm smile, demonstration frame 3 of 6",
+            f"{g['point']}, inviting the child kindly, demonstration frame 4 of 6",
             "smiling and nodding encouragingly at the viewer, demonstration frame 5 of 6",
-            "returning to attentive position, ready, demonstration frame 6 of 6",
+            "returning to attentive pose with a gentle smile, ready, demonstration frame 6 of 6",
         ],
         "celebrate1": ["smiling brightly, small celebration frame 1 of 4", f"{g['nod']}, frame 2 of 4",
                        f"{g['nod']} with a happy grin, frame 3 of 4", "settling back happily, frame 4 of 4"],
-        "celebrate2": ["crouching slightly with excitement, celebration frame 1 of 6", f"beginning {g['cheer']}, frame 2 of 6",
+        "celebrate2": ["bending slightly with warm excitement, celebration frame 1 of 6", f"beginning {g['cheer']}, frame 2 of 6",
                        f"{g['cheer']} at its peak, frame 3 of 6", f"still {g['cheer']}, very happy, frame 4 of 6",
-                       "coming back down with a big grin, frame 5 of 6", "in its natural pose again, beaming at the viewer, frame 6 of 6"],
-        "celebrate3": ["gasping with delight, eyes wide and shining, big celebration frame 1 of 8", "crouching to spring, frame 2 of 8",
+                       "settling back down with a big grin, frame 5 of 6", "in its natural pose again, beaming at the viewer, frame 6 of 6"],
+        "celebrate3": ["beaming happily with bright friendly eyes, big celebration frame 1 of 8", "leaning forward eagerly, frame 2 of 8",
                        f"beginning {g['big']}, frame 3 of 8", f"{g['big']}, frame 4 of 8", f"{g['big']} at the peak, frame 5 of 8",
-                       f"finishing {g['big']}, frame 6 of 8", "landing with arms wide and a huge smile, frame 7 of 8",
+                       f"finishing {g['big']}, frame 6 of 8", "settling cleanly with a joyful wide smile, frame 7 of 8",
                        "proud and happy in natural position, frame 8 of 8"],
         "encourage": ["looking at the viewer with a warm gentle smile, encouragement frame 1 of 4",
                       "giving a soft reassuring nod, frame 2 of 4", f"{g['point']}, frame 3 of 4",
                       "smiling warmly, ready to try again, frame 4 of 4"],
-        "hint": ["leaning forward helpfully, hint frame 1 of 6", f"{g['think']}, frame 2 of 6",
-                 f"{g['think']}, eyes widening as it understands, frame 3 of 6", "smiling delightedly with bright eyes, empty hands, frame 4 of 6",
+        "hint": ["leaning forward helpfully with a kind warm smile, hint frame 1 of 6", f"{g['think']}, frame 2 of 6",
+                 f"{g['think']}, smiling brighter with a gentle idea, frame 3 of 6", "smiling delightedly with friendly eyes, empty hands, frame 4 of 6",
                  f"{g['point']} to show the way, frame 5 of 6", "smiling helpfully at the viewer, frame 6 of 6"],
         "support": ["calm with soft eyes, support frame 1 of 8", "breathing in slowly, chest rising, frame 2 of 8",
                     "cheeks gently puffed with a calm deep breath, arms relaxed and empty, frame 3 of 8", "relaxed with a soft calm smile, shoulders down, frame 4 of 8",
@@ -293,13 +293,13 @@ def frame_prompt(a: str, phrase: str) -> str:
     keep = KEEP.get(a, BARE)
     view = VIEW.get(a, "Front view, still facing the viewer")
     return (f"Same {noun} with exactly the same design, colors, {keep} and art style, {action}. "
-            f"{view}. Keep the character the same size and in the same place in the "
-            "picture, with the whole body inside the picture and empty white space below the feet, "
+            f"{view}. Keep soft relaxed curved eyebrows, big symmetrical friendly eyes, warm gentle expression, "
+            "and keep the exact same character height and body proportions in the center of the picture with clean white space below the feet, "
             # At cfg 1 the negative prompt is never read, and naming an object here, even as "no lightbulbs",
             # makes the edit model draw it: the 2026-12-08 list of "no question marks, no sparkles, ..." put
             # those marks into nearly every redrawn frame. So the empty picture is described, never its absences.
             "keep the same glossy chibi cartoon style, outline and shading, "  # style lock
-            "only the character alone on a plain pure white background, the rest of the picture empty white.")  # empty picture, said positively
+            "only the single character alone on a pure empty white background.")  # empty picture, said positively
 
 
 # The jungle environment, as the spec's "Core Jungle Environment Prompts" list it.

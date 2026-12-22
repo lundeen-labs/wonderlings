@@ -125,6 +125,9 @@ No timers, no punitive streaks, no leaderboards, no loot/variable-ratio rewards.
 
 ## Progress Log
 
+### 2026-12-22
+- Grounded Atlas (`place_valley` `y: 272 -> 294` across `worldmap/journey.ts` and `godot/scripts/world/living_jungle.gd`), restricted ambient idle smiles (`mouth_B`/`E` only in `Character.tsx` and `jungle_character.gd`), hardened `scripts/sprites/{cast.py,generate.py,pack.py}`, regenerated all 67 standing `atlas` frames + 32 targeted defect frames across `pixel`, `beaker`, `rhythm`, and `sage`, and synced 370 Jungle sprites into Godot (`npm run godot:assets`).
+
 ### 2026-12-10
 - Calmed sparkle/mote density (~73% fewer Web motes, 5 low-alpha pollen motes in Godot) and restored gentle mask-isolated laminar water flow, bush/foliage rustle, and soft wind ribbons across `game/environment/biomeShader.ts`, `godot/shaders/living_environment.gdshader`, and `godot/scripts/world/living_jungle.gd` while keeping terrain, foreground cutouts, and grounded animals motion-sickness-free.
 - Eliminated motion-sickness wobble/rocking/sway across BOTH engines (`living_environment.gdshader`, `biomeShader.ts`, `jungle_character.gd`, `habitat.ts`, `JourneyScene.tsx`) and added independent per-animal autonomous AI loops (`godot/scripts/world/animal_ai.gd`, `game/environment/animalBehavior.ts`) plus `demonstrate` sprite syncing (`scripts/sync-godot-assets.mjs`).

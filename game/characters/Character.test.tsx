@@ -174,10 +174,14 @@ describe("Character", () => {
   });
 
   it("cycles lively facial expressions on idle stages while staying core when calm", () => {
-    const targetMs = (1000 - staggerMs("beaker") + 3400) % 3400 || 1000;
+    const targetMs = (((1000 - staggerMs("beaker")) % 3400) + 3400) % 3400 || 1000;
     const { clock, container, unmount } = renderAt(<Character animal="beaker" state="idle" size={64} lively />);
     act(() => clock.advance(targetMs));
     expect(container.querySelector("[data-testid=character]")?.getAttribute("data-face")).toBe("lively");
+    for (let ms = 0; ms < 3400; ms += 150) {
+      act(() => clock.advance(150));
+      expect(container.querySelector("[data-testid=character]")?.getAttribute("data-frame")).not.toBe("mouth_C");
+    }
     unmount();
     const stillView = renderAt(<Character animal="beaker" state="idle" size={64} lively calm />);
     act(() => stillView.clock.advance(targetMs));

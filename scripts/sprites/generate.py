@@ -34,13 +34,47 @@ import cast_extras  # noqa: E402  the extended library, drawn with --extras
 HOST = "http://127.0.0.1:8188"
 # ComfyUI's folder: COMFYUI_DIR when set (the install moved to %LOCALAPPDATA%\Programs\ComfyUI on
 # 2026-12-07 and the E:\ComfyUI junction was left pointing at the old C:\ComfyUI), else E:\ComfyUI.
-COMFY_DIR = Path(__import__("os").environ.get("COMFYUI_DIR", r"E:\ComfyUI"))  # where ComfyUI lives on this PC
+def _find_comfy_dir() -> Path:
+    import os
+    env = os.environ.get("COMFYUI_DIR")
+    if env:
+        return Path(env)
+    for cand in (
+        Path(os.environ.get("LOCALAPPDATA", "")) / "Programs" / "ComfyUI",
+        Path(r"E:\ComfyUI"),
+        Path(r"C:\ComfyUI"),
+    ):
+        if (cand / "input").is_dir() and (cand / "output").is_dir():
+            return cand
+    return Path(r"E:\ComfyUI")
+
+
+COMFY_DIR = _find_comfy_dir()
 COMFY_IN = COMFY_DIR / "input"  # pictures handed to LoadImage nodes are copied here
 COMFY_OUT = COMFY_DIR / "output"  # SaveImage nodes write here; post() reads the files back from it
 RAW = Path(r"E:\tmp\sprites-raw")
 SIDE = int(__import__("os").environ.get("SPRITE_SIDE", "1024"))
 BG_EDIT = (1376, 768)  # the 1664x928 backgrounds' shape (179%), in multiples of 16
-NEG = "photo, realistic, fur strands, hairy texture, painterly, watercolor, sketch, flat vector, text, watermark, frame, border, blurry, extra limbs, deformed, scary"
+NEG = (
+    "photo, realistic, fur strands, hairy texture, painterly, watercolor, sketch, flat vector, "
+    "text, watermark, frame, border, blurry, extra limbs, deformed, scary, motion lines, sweat drops, "
+    "comic marks, angry eyebrows, furrowed brow, sharp fangs, pointy teeth, floating branch, orphan stick, "
+    "double tail, two tails, shrinking character"
+)
+
+
+def _free_comfy_cache() -> None:
+    """Clear ComfyUI unused tensor cache between batches so long multi-frame runs stay in VRAM."""
+    try:
+        req = urllib.request.Request(
+            f"{HOST}/free",
+            b'{"unload_models": false, "free_memory": true}',
+            {"Content-Type": "application/json"},
+        )
+        urllib.request.urlopen(req, timeout=5).read()
+    except Exception:
+        pass
+    time.sleep(1.5)
 
 
 def post(graph: dict) -> list[Path]:
@@ -194,6 +228,7 @@ def main() -> None:
         # the core sequences, or with --extras the extended library (its names never repeat a core name)
         seqs = cast_extras.extra_sequences(a.id) if a.extras else cast.sequences(a.id)
         only = [x for x in a.only.split(",") if x]
+        drawn = 0
         for name, phrases in seqs.items():
             if only and name not in only:
                 continue
@@ -219,6 +254,9 @@ def main() -> None:
                         (out / f"{stem}.{kind}.png").unlink(missing_ok=True)
                     raise RuntimeError(f"{stem} came out black 3 times; the GPU or model is unhealthy")
                 print(f"{stem}: {time.time() - t:.0f}s", flush=True)
+                drawn += 1
+                if drawn % 4 == 0:
+                    _free_comfy_cache()
     elif a.what == "background":
         # `id` is the scene (journey, grove, pond, cliffs, river). Without --base: candidates.
         # With --base N: the spec's 4 sunbeam phases drawn on candidate N.

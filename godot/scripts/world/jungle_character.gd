@@ -163,11 +163,9 @@ func _refresh_frame() -> void:
 
 
 func _lively_mouth(c: float) -> String:
-	if c >= 0.90 and c < 1.25:
+	if c >= 0.90 and c < 1.35:
 		return "B"
-	if c >= 1.25 and c < 1.60:
-		return "C"
-	if c >= 1.60 and c < 1.85:
+	if c >= 1.65 and c < 2.05:
 		return "E"
 	if c >= 2.60 and c < 2.85:
 		return "B"
