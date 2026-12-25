@@ -77,6 +77,10 @@ export interface FitLandOptions {
   top: number;
   bottom: number;
   hasTop?: boolean;
+  hasTopRight?: boolean;
+  hasBottom?: boolean;
+  hasBottomLeft?: boolean;
+  headerWidth?: number;
   hasLeft: boolean;
   hasRight: boolean;
   sideGutter: number;
@@ -102,15 +106,24 @@ function pillRect(p: Point, r: PaintRect, mapWidth: number): BoxRect {
   const guidePx = Math.max(48, Math.round(r.width * LAND_GUIDE_SHARE));
   const sx = r.left + p.x * scale;
   const sy = r.top + p.y * scale;
-  const halfW = Math.max(guidePx * 0.6, 108);
-  return [sx - halfW, sy - guidePx - BANNER_PX, sx + halfW, sy - guidePx];
+  const width = Math.max(guidePx * 1.2, 216);
+  // Mirror LandStation's inward edge anchoring (`< 20%` left-anchored, `> 80%` right-anchored).
+  if (p.x < mapWidth * 0.2) {
+    const left = sx - guidePx * 0.5 - 6;
+    return [left, sy - guidePx - BANNER_PX, left + width, sy - guidePx];
+  }
+  if (p.x > mapWidth * 0.8) {
+    const right = sx + guidePx * 0.5 + 6;
+    return [right - width, sy - guidePx - BANNER_PX, right, sy - guidePx];
+  }
+  return [sx - width / 2, sy - guidePx - BANNER_PX, sx + width / 2, sy - guidePx];
 }
 
 /**
  * Full-bleed-first, band-aware placement for a painted land map: uses `coverRect` directly whenever
  * every stage guide and its floating topic pill stay inside the viewport and clear of active chrome
  * (zero out-of-bounds margins); otherwise falls back to a slim 16 px side margin expanding only when
- * a station intersects an active mid-vertical signpost band.
+ * a station guide or pill intersects an active mid-vertical signpost band.
  */
 export function fitLandPlacement(map: LandMap, viewW: number, viewH: number, opts: FitLandOptions): PaintRect {
   const bandHalf = opts.signpostHeight / 2 + 6;
@@ -120,11 +133,13 @@ export function fitLandPlacement(map: LandMap, viewW: number, viewH: number, opt
 
   const cov = coverRect(map.width / map.height, viewW, viewH);
   const chrome: BoxRect[] = [
-    [0, 0, 280, 64],
+    [0, 0, Math.max(120, opts.headerWidth || 280), 64],
     [viewW / 2 - 190, Math.max(64, opts.top - 52), viewW / 2 + 190, opts.top],
   ];
   if (opts.hasTop) chrome.push([viewW / 2 - 120, 0, viewW / 2 + 120, opts.signpostHeight + 12]);
-  if (opts.bottom > 16) chrome.push([viewW / 2 - 120, viewH - opts.bottom, viewW / 2 + 120, viewH]);
+  if (opts.hasTopRight) chrome.push([viewW - 76 - opts.sideGutter, 0, viewW - 76, opts.signpostHeight + 12]);
+  if (opts.hasBottom) chrome.push([viewW / 2 - 120, viewH - opts.bottom, viewW / 2 + 120, viewH]);
+  if (opts.hasBottomLeft) chrome.push([0, viewH - opts.bottom, opts.sideGutter, viewH]);
   if (opts.hasLeft) chrome.push([0, bandTop, opts.sideGutter, bandBottom]);
   if (opts.hasRight) chrome.push([viewW - opts.sideGutter, bandTop, viewW, bandBottom]);
 
@@ -152,6 +167,7 @@ export function fitLandPlacement(map: LandMap, viewW: number, viewH: number, opt
       const stTop = Math.min(body[1], pill[1]);
       const stBottom = Math.max(body[3], pill[3]);
       if (stBottom < bandTop || stTop > bandBottom) continue;
+      // Fallback gutter expansion tracks the guide body (keeping narrow lands from over-shrinking).
       if (opts.hasLeft && body[0] < opts.sideGutter) needLeft = true;
       if (opts.hasRight && body[2] > viewW - opts.sideGutter) needRight = true;
     }

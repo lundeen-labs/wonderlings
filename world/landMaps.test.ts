@@ -77,6 +77,7 @@ describe("land maps", () => {
       top: 120,
       bottom: 76,
       hasTop: true,
+      hasBottom: true,
       hasLeft: true,
       hasRight: true,
       sideGutter: SIGNPOST_W + 12,
@@ -105,7 +106,10 @@ describe("land maps", () => {
         const r = fitLandPlacement(map, w, h, {
           top: 120,
           bottom,
-          hasTop: edges.has("top") || edges.has("topRight"),
+          hasTop: edges.has("top"),
+          hasTopRight: edges.has("topRight"),
+          hasBottom: edges.has("bottom"),
+          hasBottomLeft: edges.has("bottomLeft"),
           hasLeft,
           hasRight,
           sideGutter: SIGNPOST_W + 12,
@@ -121,6 +125,7 @@ describe("land maps", () => {
           const stTop = sy - guidePx - BANNER_PX;
           const stBottom = sy + guidePx * 0.15;
           if (stBottom < bandTop || stTop > bandBottom) continue;
+          // Checks guide body clearance against SIGNPOST_W (224 px) matching fallback expansion bounds.
           if (hasLeft) expect(sx - guidePx * 0.6, `${id}.${placeId} ${w}x${h} left`).toBeGreaterThanOrEqual(SIGNPOST_W - 0.5);
           if (hasRight) expect(sx + guidePx * 0.6, `${id}.${placeId} ${w}x${h} right`).toBeLessThanOrEqual(w - SIGNPOST_W + 0.5);
         }

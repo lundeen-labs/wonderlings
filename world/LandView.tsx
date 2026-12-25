@@ -203,6 +203,10 @@ export default function LandView({ landId, story, mastery, onOpenWorld, onGo, on
     paddingRight: edges.has("right") ? gutterX : 0, // clear of the east arrows
   };
   const painted = map !== null && wide; // held sideways with a painting: the areas stand on the map itself
+  const hasTopCenter = edges.has("top");
+  const hasTopRight = edges.has("topRight");
+  const hasBottomCenter = edges.has("bottom");
+  const hasBottomLeft = edges.has("bottomLeft");
   const hasLeft = edges.has("left");
   const hasRight = edges.has("right");
   const rect = useMemo(
@@ -211,14 +215,18 @@ export default function LandView({ landId, story, mastery, onOpenWorld, onGo, on
         ? fitLandPlacement(map, area.w, area.h, {
             top: area.hostBottom + 4,
             bottom: pad.paddingBottom + 4,
-            hasTop: top,
+            hasTop: hasTopCenter,
+            hasTopRight,
+            hasBottom: hasBottomCenter,
+            hasBottomLeft,
+            headerWidth,
             hasLeft,
             hasRight,
             sideGutter: gutterX,
             signpostHeight: SIGNPOST_H,
           })
         : null,
-    [painted, map, area.w, area.h, area.hostBottom, pad.paddingBottom, top, hasLeft, hasRight, gutterX],
+    [painted, map, area.w, area.h, area.hostBottom, pad.paddingBottom, hasTopCenter, hasTopRight, hasBottomCenter, hasBottomLeft, headerWidth, hasLeft, hasRight, gutterX],
   ); // where the painting goes so every guide and its card fit between the host and the arrows
   const guideSize = rect && map ? Math.max(48, Math.round(rect.width * LAND_GUIDE_SHARE)) : 0; // a guide's height on screen
   const still = usePoseOnly(reducedMotion, calmMode);
