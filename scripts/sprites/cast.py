@@ -158,7 +158,7 @@ NATIVES = {
 # How each body plan waves, points and thinks, so every gesture is one the animal can make.
 _BODY = {
     "wing": dict(wave="waving one wing", point="pointing with one wing", think="tilting its head curiously with a gentle smile", nod="nodding its head"),
-    "fin": dict(wave="waving one fin", point="pointing with one fin", think="floating still with a curious look", nod="nodding happily"),
+    "fin": dict(wave="fluttering one smooth rounded side fin", point="tilting its nose forward happily", think="floating still with a curious look", nod="nodding happily"),
     "paw": dict(wave="waving one paw", point="pointing with one paw", think="tapping its chin with a paw", nod="giving a happy nod"),
     "hoof": dict(wave="lifting one front hoof hello", point="pointing with its nose", think="tilting its head thoughtfully", nod="giving a happy nod"),
     "foot": dict(wave="lifting one front foot hello", point="pointing with one front foot", think="tilting its head thoughtfully", nod="giving a slow nod"),
@@ -197,15 +197,30 @@ def sequences(a: str) -> dict[str, list[str]]:
         else "cheeks gently puffed with a calm deep breath, arms relaxed and empty, frame 3 of 8"
     )
     support_heart = (
-        "tucking one orange side fin gently against its striped fish body, frame 5 of 8"
+        "tucking one side fin gently against its body, frame 5 of 8"
         if is_fish
         else "placing a hand on its heart kindly, frame 5 of 8"
     )
+    idle_rest = (
+        "completely unchanged horizontal swimming pose with fins relaxed at its sides, idle breathing position 1 of 4"
+        if is_fish
+        else "completely unchanged resting pose with arms relaxed at the sides, idle breathing position 1 of 4"
+    )
+    idle_peak = (
+        "the gill covers and belly gently expanded at peak breath intake, fins steady, idle breathing position 3 of 4"
+        if is_fish
+        else "the chest is gently fully expanded at peak breath intake, shoulders raised a tiny bit, idle breathing position 3 of 4"
+    )
+    support_relax = (
+        "relaxed with a soft calm smile, floating level with fins resting, frame 4 of 8"
+        if is_fish
+        else "relaxed with a soft calm smile, shoulders down, frame 4 of 8"
+    )
     return {
         "idle": [STILL + p for p in [
-            "completely unchanged resting pose with arms relaxed at the sides, idle breathing position 1 of 4",
+            idle_rest,
             "the chest is slightly expanded, continuing breath cycle, idle breathing position 2 of 4",
-            "the chest is gently fully expanded at peak breath intake, shoulders raised a tiny bit, idle breathing position 3 of 4",
+            idle_peak,
             "the chest settles back to natural, completing breath cycle, idle breathing position 4 of 4",
         ]],
         "blink": [STILL + "the only change is that both eyes are gently closed in a blink"],
@@ -253,7 +268,7 @@ def sequences(a: str) -> dict[str, list[str]]:
                  f"{g['think']}, smiling brighter with a gentle idea, frame 3 of 6", hint_smile,
                  f"{g['point']} to show the way, frame 5 of 6", "smiling helpfully at the viewer, frame 6 of 6"],
         "support": ["calm with soft eyes, support frame 1 of 8", "breathing in slowly, chest rising, frame 2 of 8",
-                    support_breathe, "relaxed with a soft calm smile, shoulders down, frame 4 of 8",
+                    support_breathe, support_relax,
                     support_heart, f"{g['point']} gently, frame 6 of 8",
                     "giving a warm reassuring smile, frame 7 of 8", "calm and ready together, frame 8 of 8"],
         "attention": [f"{g['wave']} playfully to get attention, frame 1 of 4", f"{g['wave']} higher, frame 2 of 4",
