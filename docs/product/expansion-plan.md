@@ -158,7 +158,7 @@ The strand follows the IES K-3 foundational reading practice guide, which rates 
 | R02 | `syllable_clap` Syllable Claps | B | RF.K.2.b | Tap the drum once per beat, then join the chunks (ba-na-na). |
 | R03 | `onset_rime_slide` Sound Slider | D | RF.K.2.c | Slide from /s/ to /un/ and hear "sun" blend. |
 | R04 | `sound_sort` Sound Sort | B | RF.K.2.d, RF.1.2.c | Sort pictures into baskets by first, then last, then middle sound. |
-| R05 | `sound_boxes` Sound Boxes (Elkonin) | B | RF.K.2.d, RF.1.2.d | Push one counter per sound into the boxes. This reuses the ten-frame scene. |
+| R05 | `sound_boxes` Sound Boxes (Elkonin) | B | RF.1.2.d (RF.K.2.d is Sound Pools') | Push one counter per sound into the boxes. This reuses the ten-frame scene. |
 | R06 | `sound_swap` Sound Swap | D | RF.K.2.e | Change one sound to make a new word (cat → hat). |
 | R07 | `letter_match` Letter Garden | B | RF.K.1.d, RF.K.3.a | Pair each letter with its sound and keyword picture; trace its shape. |
 | R08 | `tile_build` Tile Builder | B | RF.K.3.a-b, RF.1.3.b | Drag letter tiles into 3 slots to build a CVC word. |
@@ -210,7 +210,7 @@ NGSS assessment boundaries are built into the graders. For example, warmer and c
 | S17 | `weather_tally` Weather Watch | D | K-ESS2-1, K-ESS3-2 | Tally a month of weather icons and prepare for the forecast. |
 | S18 | `sky_cycle` Sun, Moon and Seasons | D | 1-ESS1-1, 1-ESS1-2 | Scrub a time-of-day slider with 8 fixed stops; compare daylight bars. |
 | S19 | `land_water_map` Map the Water | D | 2-ESS2-2, 2-ESS2-3 | Build a map from tiles; sort water into solid and liquid. |
-| S20 | `erosion_defense` Stop the Washaway | D | 2-ESS2-1, 2-ESS1-1, K-ESS2-2 | Place roots and rocks so less soil washes away; sort fast and slow changes. |
+| S20 | `erosion_defense` Stop the Washaway | D | 2-ESS2-1, 2-ESS1-1 (K-ESS2-2 is Habitat Hills' `science.life.change_home`) | Place roots and rocks so less soil washes away; sort fast and slow changes. |
 
 **Why Wave C has these six kinds:** they depend only on math skills that are playable today (`number_sense.count`, `number_sense.compare`), and none needs sound to work. Kinds that need `measurement.length_units` or `data.picture_graph` (S9, S14, S17, S18) wait until those math skills are playable. Kinds that need sound (S4, S7) wait for Wave D, and ship with captions and visible shaking for when audio is off.
 

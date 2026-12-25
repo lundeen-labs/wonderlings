@@ -155,10 +155,10 @@ const native = (id: NativeId, land: string, name: string, species: string, role:
  * reader, pitch, energy and pace (`scripts/narration/voices.json`).
  */
 export const NATIVES: Record<NativeId, NativeInfo> = {
-  shelly: native("shelly", "reef", "Shelly", "Hermit Crab", "Taking away at Shell Beach", "Busy beachcomber", "Quick, clicky, cheerful", "Scuttling sideways, peeking out of her shell"), // Coral Reef
+  shelly: native("shelly", "reef", "Shelly", "Hermit Crab", "Parts and whole at Shell Beach", "Busy beachcomber", "Quick, clicky, cheerful", "Scuttling sideways, peeking out of her shell"), // Coral Reef
   otto: native("otto", "reef", "Otto", "Sea Otter", "Subtracting in the Kelp Forest", "Easygoing floater", "Relaxed, playful, warm", "Floating on his back, paws together"),
   clementine: native("clementine", "reef", "Clementine", "Clownfish", "Story problems in the Coral Garden", "Bubbly friend", "Bubbly, bright, fast", "Darting in and out of her anemone"),
-  inky: native("inky", "reef", "Inky", "Octopus", "Counting to 120 in Octopus Cave", "Clever counter", "Curious, clever, wiggly", "Waving eight arms one after another"),
+  inky: native("inky", "reef", "Inky", "Octopus", "Counting to 120 and tens in Octopus Cave", "Clever counter", "Curious, clever, wiggly", "Waving eight arms one after another"),
   bluebell: native("bluebell", "sky", "Bluebell", "Bluebird", "Graphs on Cloud Meadow", "Sweet singer", "Sweet, sing-song, light", "Hopping and fluttering between clouds"), // Sky Isles
   albert: native("albert", "sky", "Albert", "Albatross", "Measuring on Kite Ridge", "Grand traveller", "Deep, grand, unhurried", "Gliding on wide still wings"),
   hummy: native("hummy", "sky", "Hummy", "Hummingbird", "Skip counting at Balloon Port", "Tiny dynamo", "Tiny, zippy, very quick", "Hovering in place with blurred wings"),
@@ -168,7 +168,7 @@ export const NATIVES: Record<NativeId, NativeInfo> = {
   finn: native("finn", "desert", "Finn", "Fennec Fox", "Building shapes on Dune Ridge", "Gentle listener", "Soft-spoken, gentle", "Swivelling his big ears to listen"),
   tilly: native("tilly", "desert", "Tilly", "Tortoise", "Equal shares at the Sunset Tent", "Wise old friend", "Very slow, wise, kind", "Stretching her neck slowly out of her shell"),
   gracie: native("gracie", "mountains", "Gracie", "Mountain Goat", "Hundreds on Switchback Trail", "Brave climber", "Bright, brave, sure", "Leaping from ledge to ledge"), // Snowy Mountains
-  marty: native("marty", "mountains", "Marty", "Marmot", "Adding to 100 in Pine Hollow", "Chatty lookout", "Chatty, whistly, eager", "Standing up tall on a rock to whistle"),
+  marty: native("marty", "mountains", "Marty", "Marmot", "Adding to 1000 in Pine Hollow", "Chatty lookout", "Chatty, whistly, eager", "Standing up tall on a rock to whistle"),
   luna: native("luna", "mountains", "Luna", "Snow Leopard", "Subtracting at the Snow Lodge", "Quiet protector", "Quiet, gentle, purring", "Curling her long fluffy tail"),
   yuki: native("yuki", "mountains", "Yuki", "Yak", "Money at the Summit Market", "Warm trader", "Deep, warm, steady", "Shaking snow off her shaggy coat"),
   mo: native("mo", "savanna", "Mo", "Meerkat", "Odd, even and arrays at Acacia Shade", "Alert lookout", "Alert, quick, bright", "Popping up to stand and look around"), // Sunny Savanna

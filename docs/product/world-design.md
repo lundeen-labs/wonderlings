@@ -111,21 +111,21 @@ Each area shows a topic card over its guide's head, such as "MATH · Counting". 
 | Tower Cliffs (`place_valley`) | Atlas the Gorilla | MATH · Tens & Ones | teen, two_digit, compare_two_digit | live |
 | Seesaw River (`balance_bay`) | Pixel the Chameleon | MATH · Equal Sides | equality.relation, unknown_position | live |
 | Jaguar Rocks | Sage the Jaguar | MATH · Quick Looks | number_sense.subitize | 1 |
-| Toucan Treetops | Palette the Toucan | MATH · Patterns & Sorting | match, patterns.repeat, extend_create, growing, data.sort_classify | 1 |
+| Toucan Treetops | Palette the Toucan | MATH · Patterns & Sorting | match, patterns.repeat, extend_create, data.sort_classify (patterns.growing dropped, Fixed 2026-12-25) | 1 |
 | Hammock Hollow | Zen the Sloth | MATH · Adding & Taking Away | join_separate_10, story_problems_10, number_bonds_10, within_5 | 1b |
 | Butterfly Meadow (`butterfly_meadow`, 2026-12-10) | Journey the Butterfly | MATH · Heavier & Lighter | measurement.compare_weight (K.MD.A.1-2, weight) | charted |
 | Parrot Perch (`parrot_perch`, 2026-12-10) | Echo the Parrot | MATH · Above & Below | geometry.position (K.G.A.1; ELOF P-MATH 10) | charted |
 
-**2. Coral Reef.** Host: **Shelly the Hermit Crab**. Math: taking away, story problems, counting to 120. Trip: a little bubble boat. 4 areas.
+**2. Coral Reef.** Host: **Shelly the Hermit Crab**. Math: parts and whole, subtracting within 20, story problems, counting to 120 and tens. Trip: a little bubble boat. 4 areas.
 
 | Area | Guide | Topic card |
 |---|---|---|
-| Shell Beach | Shelly the Hermit Crab | MATH · Taking Away |
+| Shell Beach | Shelly the Hermit Crab | MATH · Parts & Whole |
 | Kelp Forest | Otto the Sea Otter | MATH · Subtracting to 20 |
 | Coral Garden | Clementine the Clownfish | MATH · Story Problems |
-| Octopus Cave | Inky the Octopus | MATH · Counting to 120 |
+| Octopus Cave | Inky the Octopus | MATH · Counting to 120 & Tens |
 
-**3. Sky Isles.** Host: **Bluebell the Bluebird**. Math: measuring, time, graphs, skip counting. Trip: hot-air balloon. 4 areas.
+**3. Sky Isles.** Host: **Bluebell the Bluebird**. Math: measuring and adding lengths (all of length at Kite Ridge), time, graphs, skip counting by 5s and 10s. Trip: hot-air balloon. 4 areas.
 
 | Area | Guide | Topic card |
 |---|---|---|
@@ -143,16 +143,16 @@ Each area shows a topic card over its guide's head, such as "MATH · Counting". 
 | Dune Ridge | Finn the Fennec Fox | MATH · Building Shapes |
 | Sunset Tent | Tilly the Tortoise | MATH · Equal Shares |
 
-**5. Snowy Mountains.** Host: **Gracie the Mountain Goat**. Math: hundreds, adding and subtracting to 100 and 1,000, money. Trip: mountain train. 4 areas.
+**5. Snowy Mountains.** Host: **Gracie the Mountain Goat**. Math: hundreds, counting to 1,000, adding and subtracting to 100 and 1,000, money (adding within 100 by tens and ones is Octopus Cave's, Fixed 2026-12-25). Trip: mountain train. 4 areas.
 
 | Area | Guide | Topic card |
 |---|---|---|
 | Switchback Trail | Gracie the Mountain Goat | MATH · Hundreds |
-| Pine Hollow | Marty the Marmot | MATH · Adding to 100 |
-| Snow Lodge | Luna the Snow Leopard | MATH · Subtracting to 100 |
+| Pine Hollow | Marty the Marmot | MATH · Adding to 1000 |
+| Snow Lodge | Luna the Snow Leopard | MATH · Subtracting to 1000 |
 | Summit Market | Yuki the Yak | MATH · Money |
 
-**6. Sunny Savanna.** Host: **Mo the Meerkat**. Math: odd and even, arrays, then Grade 3 multiplying and dividing. Trip: safari jeep. 4 areas, 1 of them K-2.
+**6. Sunny Savanna.** Host: **Mo the Meerkat**. Math: odd and even, arrays, then Grade 3 multiplying and dividing. Trip: safari jeep. 4 areas, 1 of them K-2. Termite Towers is division only; every times-facts skill (`facts_3_4_6` included) is Baobab Bridge's (Fixed 2026-12-25).
 
 | Area | Guide | Topic card | Band |
 |---|---|---|---|
@@ -163,7 +163,7 @@ Each area shows a topic card over its guide's head, such as "MATH · Counting". 
 
 **7. Polar Ice** (Grade 3). Host: **Frost the Arctic Fox**. Math: area, perimeter, fractions. Trip: icebreaker. 4 areas: Igloo Village (Frost, *Area & Perimeter*), Puffin Cliffs (Poppy, *Unit Fractions*), Aurora Pond (Bo, *Fractions on a Line*), Whale Bay (Bella, *Equal Fractions*).
 
-**8. Starlit Space** (Grade 3 and review). Host: **Lumi the Luna Moth**. Trip: Star Rocket. 4 areas: Moon Garden (Lumi, *Rounding*), Planet Parade (Orbit the Owl, *Elapsed Time*), Comet Slide (Nova the Bat, *Line Plots*), Star Bridge (Twinkle the Firefly, *Number Patterns*).
+**8. Starlit Space** (Grade 3 and review). Host: **Lumi the Luna Moth**. Trip: Star Rocket. 4 areas: Moon Garden (Lumi, *Rounding*), Planet Parade (Orbit the Owl, *Elapsed Time*), Comet Slide (Nova the Bat, *Line Plots*: whole-unit line plots, 2.MD.D.9, are its first rung, Fixed 2026-12-25), Star Bridge (Twinkle the Firefly, *Number Patterns*).
 
 ### Reading (3 lands, 16 areas)
 
@@ -176,8 +176,8 @@ The reading lands follow the order of the Common Core Foundational Skills. *Soun
 | Rhyme Rocks | Dash the Dipper | READING · Rhymes | reading.pa.rhyme | R01 rhyme_pair | RF.K.2.a | B |
 | Drum Ledge | Kip the Kingfisher | READING · Word Beats | reading.pa.syllable | R02 syllable_clap | RF.K.2.b | B |
 | Sound Pools | Paddle the Platypus | READING · First, Last & Middle Sounds | reading.pa.initial / final / medial | R04 sound_sort | RF.K.2.d, RF.1.2.c | B |
-| Box Bridge | Sal the Salmon | READING · Sounds in a Word | reading.pa.segment | R05 sound_boxes | RF.K.2.d, RF.1.2.d | B |
-| Slide Rapids | Ripple the River Otter | READING · Blending Sounds | reading.pa.blend (new) | R03 onset_rime_slide | RF.K.2.c | D1 |
+| Box Bridge | Sal the Salmon | READING · Sounds in a Word | reading.pa.segment (grade 1) | R05 sound_boxes | RF.1.2.d | B |
+| Slide Rapids | Ripple the River Otter | READING · Blending Sounds | reading.pa.blend, reading.pa.blend_phonemes (new) | R03 onset_rime_slide | RF.K.2.c, RF.1.2.b | D1 |
 | Swap Spring | Nell the Newt | READING · Swapping Sounds | reading.pa.substitute (new) | R06 sound_swap | RF.K.2.e | D1 |
 
 **10. Alphabet Orchard.** Host: **Bea the Honeybee**. An orchard where letters grow like fruit. Reading: letters and their sounds (print and phonics). Trip: a pony cart. 5 areas.
@@ -187,7 +187,7 @@ The reading lands follow the order of the Common Core Foundational Skills. *Soun
 | Letter Garden | Bea the Honeybee | READING · Letters | reading.print.letters, reading.phon.letter_sound | R07 letter_match | RF.K.1.d, RF.K.3.a | B |
 | Tile Workshop | Nutmeg the Squirrel | READING · Building Words | reading.phon.cvc_build | R08 tile_build | RF.K.3.a-b, RF.1.3.b | B |
 | Word Ladder | Inchy the Inchworm | READING · Word Chains | reading.phon.word_chain (new) | R09 word_chain | RF.K.3.d | D1 |
-| Vowel Switch | Hazel the Hedgehog | READING · Long & Short Vowels | reading.phon.vowels (new) | R10 vowel_switch | RF.1.2.a, RF.1.3.c, RF.2.3.b | D1 |
+| Vowel Switch | Hazel the Hedgehog | READING · Long & Short Vowels | reading.phon.vowels, reading.phon.vowel_teams (new) | R10 vowel_switch | RF.1.2.a, RF.1.3.c, RF.2.3.a, RF.2.3.b, RF.2.3.e | D1 |
 | Digraph Docks | Dabble the Duck | READING · Two Letters, One Sound | reading.phon.digraphs (new) | R11 digraph_magnet | RF.1.3.a | D1 |
 
 **11. Storybook Town.** Host: **Penny the Pigeon**. A little town of libraries and a theatre. Reading: words, sentences and stories. Trip: a town tram. 5 areas.
@@ -207,19 +207,19 @@ The reading lands follow the order of the Common Core Foundational Skills. *Soun
 | Area | Guide | Topic card | Kinds | Standards | Wave |
 |---|---|---|---|---|---|
 | Needs Garden | Dottie the Ladybug | SCIENCE · What Living Things Need | S12 needs_provider | K-LS1-1, K-ESS3-1 | C |
-| Habitat Hills | Clover the Rabbit | SCIENCE · Homes for Animals | S13 habitat_sort (counting kinds in D2) | K-ESS3-1, 2-LS4-1 | C / D2 |
+| Habitat Hills | Clover the Rabbit | SCIENCE · Homes for Animals | S13 habitat_sort (counting kinds in D2) | K-ESS3-1, 2-LS4-1, K-ESS2-2 (`science.life.change_home`, Fixed 2026-12-25) | C / D2 |
 | Seed Trail | Chip the Chipmunk | SCIENCE · How Plants Grow | S14 fair_plant_test, S15 seed_pollen_carrier | 2-LS2-1, 2-LS2-2 | D2 |
-| Family Nest | Rory the Robin | SCIENCE · Parents & Babies | S16 parent_young_match | 1-LS3-1, 1-LS1-2, 1-LS1-1 | D2 |
+| Family Nest | Rory the Robin | SCIENCE · Parents & Babies | S16 parent_young_match | 1-LS3-1, 1-LS1-2, 1-LS1-1 (`science.life.body_parts`, Fixed 2026-12-25) | D2 |
 
 **13. Tinker Canyon.** Host: **Bruno the Bighorn**. A red-rock canyon full of workshops. Science: forces, light, sound, heat and materials. Trip: a mine cart. 5 areas.
 
 | Area | Guide | Topic card | Kinds | Standards | Wave |
 |---|---|---|---|---|---|
 | Push Park | Bruno the Bighorn | SCIENCE · Pushes & Pulls | S1 push_pull, S2 ramp_target | K-PS2-1, K-PS2-2 | C / D2 |
-| Warm Ledge | Sunny the Lizard | SCIENCE · Sun & Heat | S3 sun_shade, S11 heat_change | K-PS3-1, K-PS3-2, 2-PS1-4 | C / D2 |
+| Warm Ledge | Sunny the Lizard | SCIENCE · Sun & Heat | S3 sun_shade | K-PS3-1, K-PS3-2 | C |
 | Glow Cave | Ringo the Ringtail | SCIENCE · Light | S5 light_dark_see, S6 light_materials | 1-PS4-2, 1-PS4-3 | C / D2 |
 | Drum Hollow | Tucker the Woodpecker | SCIENCE · Sound & Signals | S4 sound_vibration, S7 signal_pattern | 1-PS4-1, 1-PS4-4 | D2 |
-| Materials Market | Patch the Pack Rat | SCIENCE · Materials | S8 material_sort, S9 material_test_pick, S10 rebuild_pieces | 2-PS1-1, 2-PS1-2, 2-PS1-3 | C / D2 |
+| Materials Market | Patch the Pack Rat | SCIENCE · Materials | S8 material_sort, S9 material_test_pick, S10 rebuild_pieces, S11 heat_change (moved from Warm Ledge, Fixed 2026-12-25) | 2-PS1-1, 2-PS1-2, 2-PS1-3, 2-PS1-4 | C / D2 |
 
 **14. Rainy Wetlands.** Host: **Hattie the Heron**. Reed beds, ponds and big skies. Science: weather, the sky, land and water, and taking care of the earth. Trip: a lily-pad canoe. 5 areas.
 
@@ -228,10 +228,10 @@ The reading lands follow the order of the Common Core Foundational Skills. *Soun
 | Weather Tower | Hattie the Heron | SCIENCE · Weather | S17 weather_tally | K-ESS2-1, K-ESS3-2 | D2 |
 | Sun & Moon Hill | Moss the Turtle | SCIENCE · Sun, Moon & Seasons | S18 sky_cycle | 1-ESS1-1, 1-ESS1-2 | D2 |
 | Water Map Bay | Zip the Dragonfly | SCIENCE · Land & Water | S19 land_water_map | 2-ESS2-2, 2-ESS2-3 | D2 |
-| Washaway Banks | Benny the Beaver | SCIENCE · Wind & Water Change Land | S20 erosion_defense | 2-ESS2-1, 2-ESS1-1, K-ESS2-2 | D2 |
+| Washaway Banks | Benny the Beaver | SCIENCE · Wind & Water Change Land | S20 erosion_defense | 2-ESS2-1, 2-ESS1-1 | D2 |
 | Clean-Up Creek (`cleanup_creek`) | Newton the Elephant | SCIENCE · Taking Care of the Earth | (new kind, e.g. litter sort / reuse-recycle, turn off the dripping tap) | K-ESS3-3 | D2 |
 
-Proposed science skill ids, one or more per area: `science.life.needs`, `.habitats`, `.diversity`, `.plant_growth`, `.seeds_pollen`, `.parents_young`; `science.phys.push_pull`, `.ramps`, `.sun_warmth`, `.light`, `.light_materials`, `.sound`, `.signals`; `science.matter.properties`, `.choose`, `.rebuild`, `.heat_change`; `science.earth.weather`, `.water_maps`, `.erosion`, `.care`; `science.space.sky_patterns`. That is 22 ids, replacing the earlier "about 8".
+Proposed science skill ids, one or more per area: `science.life.needs`, `.habitats`, `.change_home`, `.diversity`, `.plant_growth`, `.seeds_pollen`, `.parents_young`, `.body_parts`; `science.phys.push_pull`, `.ramps`, `.sun_warmth`, `.light`, `.light_materials`, `.sound`, `.signals`; `science.matter.properties`, `.choose`, `.rebuild`, `.heat_change`; `science.earth.weather`, `.water_maps`, `.erosion`, `.care`; `science.space.sky_patterns`. That is 24 ids (`.change_home` and `.body_parts` added Fixed 2026-12-25), replacing the earlier "about 8".
 
 ---
 

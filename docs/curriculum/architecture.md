@@ -95,7 +95,7 @@ Legend: **live** = in `SKILL_DAG` today; **charted** = in `story/skills.ts`; **N
 | K5 Patterns | `patterns.extend_create` | NEW | ELOF and NCTM (no CCSS K code) | `patterns.repeat` |
 | K6 Shapes | `geometry.shapes_2d` | charted | K.G.2, K.G.4 | `count` |
 | | `geometry.shapes_3d` | charted | K.G.3 | `shapes_2d` |
-| | `geometry.compose` | charted (grade label K/1) | K.G.5, K.G.6, 1.G.2 | `attributes` (change to `shapes_2d` for K entry) |
+| | `geometry.compose` | charted (grade K; Fixed 2026-12-25) | K.G.5, K.G.6, 1.G.2 | `shapes_2d` |
 | K7 Heavier and lighter | `measurement.compare_weight` | charted (2026-12-10) | K.MD.A.1-2, weight half (ELOF P-MATH 8 for the PreK on-ramp) | `number_sense.compare` |
 
 #### Grade 1
@@ -108,8 +108,7 @@ Legend: **live** = in `SKILL_DAG` today; **charted** = in `story/skills.ts`; **N
 | | `fluency.add_within_20` | live, gateway | 1.OA.6 | `make_ten` (+ `count_on`) |
 | | `operations.add_three` | charted | 1.OA.2 | `add_within_20` |
 | | `operations.properties` | charted | 1.OA.3 | `add_three` |
-| 1-2 Subtraction | `subtraction.take_away_10` | charted | 1.OA.1, 1.OA.6 | `cardinality` (+ `join_separate_10`) |
-| | `subtraction.part_whole` | charted | 1.OA.4, 1.OA.6 | `take_away_10`, `make_ten` |
+| 1-2 Subtraction | `subtraction.part_whole` | charted | 1.OA.C.6 (relationship clause) | `join_separate_10`, `make_ten` (`take_away_10` deleted, Fixed 2026-12-25: take-from within 10 is Hammock Hollow's) |
 | | `subtraction.missing_addend` | charted | 1.OA.4 | `part_whole` |
 | | `subtraction.within_20` | charted, gateway | 1.OA.6 | `missing_addend`, `add_within_20` |
 | | `operations.story_problems_20` | charted | 1.OA.1 (all 15 problem types, including compare) | `within_20` |
@@ -119,41 +118,41 @@ Legend: **live** = in `SKILL_DAG` today; **charted** = in `story/skills.ts`; **N
 | | `place_value.two_digit` | live, gateway | 1.NBT.2 | `teen` |
 | | `place_value.compare_two_digit` | NEW | 1.NBT.3 | `two_digit` |
 | | `place_value.ten_more_less` | charted | 1.NBT.5 | `two_digit` |
-| | `base_ten.add_100` | charted | 1.NBT.4 | `two_digit`, `add_within_20` |
-| | `base_ten.subtract_tens` | NEW | 1.NBT.6 | `ten_more_less` |
+| | `base_ten.add_100` | charted (Octopus Cave, Fixed 2026-12-25) | 1.NBT.4 | `two_digit`, `add_within_20` |
+| | `base_ten.subtract_tens` | charted (Octopus Cave, Fixed 2026-12-25) | 1.NBT.6 | `ten_more_less` |
 | 1-5 Length, time, data | `measurement.compare_length` | charted | 1.MD.1 (and K.MD.A.2 length, #68) | `compare` |
 | | `measurement.length_units` | charted | 1.MD.2 | `compare_length` |
 | | `time.hour_half` | charted | 1.MD.3 | `count` |
 | | `data.picture_graph` | charted | 1.MD.4 | `compare` (+ `sort_classify`) |
 | 1-6 Shapes and halves | `geometry.attributes` | charted | 1.G.1 | `shapes_2d` |
 | | `fractions.halves_quarters` | charted, gateway | 1.G.3 | `attributes`, `compare` |
-| 1-7 Growing patterns | `patterns.growing` | NEW | readiness for 2.NBT.2 and 3.OA.9 | `extend_create`, `count_sequence` |
 
 #### Grade 2
 
 | Unit | SkillId | Status | CCSS | Prerequisites |
 |---|---|---|---|---|
-| 2-1 Hundreds | `place_value.hundreds` | charted, gateway | 2.NBT.1 | `two_digit` |
+| 2-1 Hundreds | `place_value.hundreds` | charted (gateway flag moved to `subtract_1000`, Fixed 2026-12-25) | 2.NBT.1 | `two_digit` |
 | | `skip_count.fives_tens` | charted, gateway | 2.NBT.2 | `two_digit` |
-| | `skip_count.hundreds` | NEW | 2.NBT.2 | `fives_tens`, `hundreds` |
-| | `place_value.expanded_form` | NEW | 2.NBT.3 | `hundreds` |
+| | `skip_count.hundreds` | charted (Switchback Trail, Fixed 2026-12-25) | 2.NBT.2 | `fives_tens`, `hundreds` |
+| | `place_value.expanded_form` | charted (Switchback Trail, Fixed 2026-12-25) | 2.NBT.3 | `hundreds` |
 | | `place_value.compare_three_digit` | charted | 2.NBT.4 | `hundreds` |
 | | `place_value.mental_ten_hundred` | charted | 2.NBT.8 | `ten_more_less`, `hundreds` |
 | 2-2 Add and subtract within 100 | `base_ten.add_100_regroup` | charted | 2.NBT.5 | `add_100` |
-| | `base_ten.subtract_100` | charted, gateway | 2.NBT.5 | `add_100_regroup`, `within_20` |
-| | `base_ten.add_several` | NEW | 2.NBT.6 | `add_100_regroup` |
+| | `base_ten.subtract_100` | charted | 2.NBT.5 | `add_100_regroup`, `within_20` |
+| | `base_ten.add_several` | charted (Pine Hollow, Fixed 2026-12-25) | 2.NBT.6 | `add_100_regroup` |
 | | facts from memory | per-fact DSR in `mastery/facts.ts` (no new SkillId) | 2.OA.2 | — |
-| 2-3 Within 1000, two steps | `base_ten.add_subtract_1000` | charted | 2.NBT.7 | `subtract_100`, `hundreds` |
+| 2-3 Within 1000, two steps | `base_ten.add_1000` | charted (Pine Hollow; split from `add_subtract_1000`, Fixed 2026-12-25) | 2.NBT.7 (adding) | `add_100_regroup`, `hundreds` |
+| | `base_ten.subtract_1000` | charted, gateway (Snow Lodge, Fixed 2026-12-25) | 2.NBT.7 (subtracting) | `subtract_100`, `hundreds` |
 | | `operations.two_step` | charted | 2.OA.1 | `subtract_100`, `story_problems_20` |
 | 2-4 Measure | `measurement.ruler` | charted | 2.MD.1 | `length_units`, `add_within_20` |
-| | `measurement.two_units` | NEW | 2.MD.2 | `ruler` |
-| | `measurement.estimate` | NEW | 2.MD.3 | `ruler` |
-| | `measurement.length_problems` | charted | 2.MD.4, 2.MD.5, 2.MD.6 | `ruler`, `within_20` |
+| | `measurement.two_units` | charted (Kite Ridge, Fixed 2026-12-25) | 2.MD.2 | `ruler` |
+| | `measurement.estimate` | charted (Kite Ridge, Fixed 2026-12-25) | 2.MD.3 | `ruler` |
+| | `measurement.length_problems` | charted (Kite Ridge, Fixed 2026-12-25) | 2.MD.4, 2.MD.5, 2.MD.6 | `ruler`, `within_20` |
 | 2-5 Time and money | `time.five_minutes` | charted | 2.MD.7 | `hour_half`, `fives_tens` |
 | | `money.coins` | charted | 2.MD.8 | `fives_tens` |
 | | `money.amounts` | charted | 2.MD.8 | `coins`, `add_100` |
 | 2-6 Data | `data.bar_graph` | charted | 2.MD.10 | `picture_graph`, `within_20` |
-| | `data.line_plot_whole` | NEW | 2.MD.9 | `ruler`, `picture_graph` |
+| | `data.line_plot_whole` | charted (Comet Slide's first rung, Fixed 2026-12-25) | 2.MD.9 | `ruler`, `picture_graph` |
 | 2-7 Shapes and shares | `geometry.quadrilaterals` | charted | 2.G.1 | `attributes` |
 | | `geometry.rows_columns` | charted | 2.G.2 | `compose`, `add_within_20` |
 | | `fractions.thirds` | charted | 2.G.3 | `halves_quarters` |
@@ -176,8 +175,8 @@ Legend: **live** = in `SKILL_DAG` today; **charted** = in `story/skills.ts`; **N
 4. **New edges on live skills:**
    - `fluency.make_ten` gains `operations.number_bonds_10`.
    - `fluency.add_within_20` gains `fluency.count_on`.
-   - `subtraction.take_away_10` gains `operations.join_separate_10`.
-   - `geometry.compose` K entry: `shapes_2d`.
+   - ~~`subtraction.take_away_10` gains `operations.join_separate_10`.~~ Fixed 2026-12-25: `take_away_10` is deleted; `subtraction.part_whole` takes `operations.join_separate_10` instead.
+   - `geometry.compose` K entry: `shapes_2d` (Fixed 2026-12-25).
    - `data.picture_graph` gains `data.sort_classify`.
    - ~~`measurement.compare_length` gains `measurement.attributes`.~~ Fixed 2026-12-10: `measurement.attributes` is not charted; weight is `measurement.compare_weight` at Butterfly Meadow and length stays `compare_length` at Kite Ridge.
 5. **Mathlings catalogue:** one Mathling per skill, so 60 new creatures across the 68 skills. Their art is a separate stream (see 6). A skill mastered before its creature is drawn earns a placeholder card **with the creature's name only**, never invented art.
@@ -208,26 +207,26 @@ Every area's label is **"Math · Topic"**, shown above the guide's head. The `su
 
 | Place | Guide | Label | Skills |
 |---|---|---|---|
-| Shell Beach | Shelly the Hermit Crab | Math · Taking Away | `take_away_10`, `part_whole` |
+| Shell Beach | Shelly the Hermit Crab | Math · Parts & Whole | `part_whole` (Fixed 2026-12-25) |
 | Kelp Forest | Otto the Sea Otter | Math · Subtracting to 20 | `missing_addend`, `within_20` |
 | Coral Garden | Clementine the Clownfish | Math · Story Problems | `story_problems_20`, `add_three`, `properties` |
-| Octopus Cave | Inky the Octopus | Math · Counting to 120 | `count_120`, `ten_more_less`, `base_ten.subtract_tens` |
+| Octopus Cave | Inky the Octopus | Math · Counting to 120 & Tens | `count_120`, `ten_more_less`, `base_ten.add_100`, `base_ten.subtract_tens` (Fixed 2026-12-25) |
 
 **Sky Isles (measurement, time, data)**
 
 | Place | Guide | Label | Skills |
 |---|---|---|---|
-| Cloud Meadow | Bluebell the Bluebird | Math · Graphs | `picture_graph`, `bar_graph`, `data.line_plot_whole` |
-| Kite Ridge | Albert the Albatross | Math · Measuring Length | `compare_length`, `length_units`, `ruler`, `two_units`, `estimate` (length only; weight is Butterfly Meadow's, Fixed 2026-12-10) |
-| Balloon Port | Hummy the Hummingbird | Math · Skip Counting | `length_problems`, `fives_tens`, `skip_count.hundreds` |
-| Sundial Peak | Gus the Goose | Math · Telling Time | `hour_half`, `five_minutes` |
+| Cloud Meadow | Bluebell the Bluebird | Math · Graphs | `picture_graph`, `bar_graph` (`data.line_plot_whole` moved to Comet Slide, Fixed 2026-12-25) |
+| Kite Ridge | Albert the Albatross | Math · Measuring Length | `compare_length`, `length_units`, `ruler`, `two_units`, `estimate`, `length_problems` (all of length, Fixed 2026-12-25; weight is Butterfly Meadow's, Fixed 2026-12-10) |
+| Balloon Port | Hummy the Hummingbird | Math · Skip Counting | `fives_tens` (5s and 10s within 120; `skip_count.hundreds` is Switchback Trail's, Fixed 2026-12-25) |
+| Sundial Peak | Gus the Goose | Math · Telling Time | `hour_half`, `five_minutes`, `time.one_minute` (Fixed 2026-12-25) |
 
 **Sunny Desert (shapes and equal shares)**
 
 | Place | Guide | Label | Skills |
 |---|---|---|---|
 | Oasis | Cammie the Camel | Math · Shapes | `shapes_2d`, `shapes_3d` (position words moved to Parrot Perch, Fixed 2026-12-10) |
-| Cactus Garden | Rosie the Roadrunner | Math · Shape Sides & Corners | `attributes`, `quadrilaterals` |
+| Cactus Garden | Rosie the Roadrunner | Math · Shape Sides & Corners | `attributes`, `quadrilaterals`, `quadrilateral_kinds` (3.G.1, Fixed 2026-12-25) |
 | Dune Ridge | Finn the Fennec Fox | Math · Building Shapes | `compose`, `rows_columns` |
 | Sunset Tent | Tilly the Tortoise | Math · Equal Shares | `halves_quarters`, `thirds` |
 
@@ -235,9 +234,9 @@ Every area's label is **"Math · Topic"**, shown above the guide's head. The `su
 
 | Place | Guide | Label | Skills |
 |---|---|---|---|
-| Switchback Trail | Gracie the Mountain Goat | Math · Hundreds | `hundreds`, `expanded_form`, `compare_three_digit`, `mental_ten_hundred` |
-| Pine Hollow | Marty the Marmot | Math · Adding to 100 | `add_100`, `add_100_regroup`, `add_several` |
-| Snow Lodge | Luna the Snow Leopard | Math · Subtracting to 100 | `subtract_100`, `add_subtract_1000` |
+| Switchback Trail | Gracie the Mountain Goat | Math · Hundreds | `hundreds`, `expanded_form`, `compare_three_digit`, `mental_ten_hundred`, `skip_count.hundreds` (Fixed 2026-12-25) |
+| Pine Hollow | Marty the Marmot | Math · Adding to 1000 | `add_100_regroup`, `add_several`, `add_1000` (`add_100` moved to Octopus Cave, Fixed 2026-12-25) |
+| Snow Lodge | Luna the Snow Leopard | Math · Subtracting to 1000 | `subtract_100`, `subtract_1000` (the land's one gateway, Fixed 2026-12-25) |
 | Summit Market | Yuki the Yak | Math · Money | `coins`, `amounts`, `two_step` |
 
 **Sunny Savanna (in scope only for):** Acacia Shade, Mo the Meerkat, "Math · Odd, Even & Arrays" (`odd_even`, `arrays`).
@@ -314,7 +313,7 @@ Every area's label is **"Math · Topic"**, shown above the guide's head. The `su
 | 21 | `pattern_strip:extend` | What Comes Next | Extend AB, ABB, AAB, ABC patterns | `repeat`, `extend_create` | feathers / shapes / letters | `pattern.no-unit`, `pattern.last-item-repeat` | PatternStrip | |
 | 22 | `pattern_strip:unit` | Find the Repeat | Draw a vine around the part that repeats (the core unit) | `extend_create` | feathers / shapes / letters | `pattern.no-unit` | PatternStrip | |
 | 23 | `pattern_strip:translate` | Drum to Shapes | Hear or see a clap-stomp pattern, then build it with shapes. Each beat is shown as an icon too, so it works muted | `extend_create` | sounds and icons / shapes / letters | `pattern.no-unit` | PatternStrip | |
-| 24 | `pattern_strip:growing` | Growing Tower | Towers of 1, 3, 5 blocks: build the next | `patterns.growing` | blocks / squares / number sequence | `pattern.repeat-not-grow` | PatternStrip + blocks | |
+| 24 | ~~`pattern_strip:growing`~~ (dropped with `patterns.growing`, Fixed 2026-12-25) | Growing Tower | Towers of 1, 3, 5 blocks: build the next | `patterns.growing` | blocks / squares / number sequence | `pattern.repeat-not-grow` | PatternStrip + blocks | |
 | 25 | `sort_bins:odd_one_out` | Which Doesn't Belong | Pick the one that doesn't fit. **Every defensible answer is accepted**; Palette, Toucan Treetops' guide, names the rule the child used (Fixed 2026-12-10, was Newton) | `sort_classify`, `attributes` | fruit and animals / shapes / numbers | `sort.no-rule` | **SortBins** (new) | |
 
 ### 4.3 Operations and Algebraic Thinking (25)
@@ -326,7 +325,7 @@ Every area's label is **"Math · Topic"**, shown above the guide's head. The `su
 | 28 | `fact_recall:within_5` | Five-Finger Facts | Sums and differences within 5, pictured as a hand before the bare fact | `within_5` (K.OA.5) | fingers / dots / equation | same as #27 + `fact.added-not-subtracted` | FactRecall, generator only | ★ |
 | 29 | `number_line_jump:leap` | Leap Frog (existing) | Hop on from 5-9 across 10 | `add_within_20` | frog / ticks / AbstractPad | `numberline.*` | NumberLine | live |
 | 30 | `ten_frame_build:join` | Hop On the Log | Frogs sit on a log (locked); drag more on; say how many now | `join_separate_10`, `story_problems_10` | frogs / dots / "4 + 3 = ?" | `count.recounted-all` (strategy), `tenframe.off-by-one` | MakeTen scene generalised | ★ |
-| 31 | `ten_frame_build:separate` | Hop Off the Log | Swipe frogs off into the pond; say how many are left | `join_separate_10`, `take_away_10` | frogs / dots / "7 − 2 = ?" | `story.added-not-subtracted`, `tenframe.off-by-one` | TenFrame + remove gesture (drag off a snap) | ★ |
+| 31 | `ten_frame_build:separate` | Hop Off the Log | Swipe frogs off into the pond; say how many are left | `join_separate_10` (`take_away_10` deleted, Fixed 2026-12-25) | frogs / dots / "7 − 2 = ?" | `story.added-not-subtracted`, `tenframe.off-by-one` | TenFrame + remove gesture (drag off a snap) | ★ |
 | 32 | `make_ten:spill` | Coconut Spill | n coconuts spill into two shells; drag them to find another way to make n | `number_bonds_10` (K.OA.3) | coconuts / two-colour dots / "5 = 2 + ?" | `bond.repeated-split`, `maketen.repeated-addend` | MakeTen generalised to whole n | ★ |
 | 33 | `make_ten:hidden` | Under the Leaf | n bananas in all; some are hidden under a leaf. How many are hiding? | `number_bonds_10`, `missing_addend` | bananas / dots / "8 = 5 + ?" | `bond.part-as-whole`, `maketen.filled-to-ten-total` | MakeTen generalised + cover | ★ |
 | 34 | `number_bond:build` | Bond Nest | A whole nest and two part nests: drag counters, then numerals, into the parts | `number_bonds_10`, `part_whole` | eggs / dots / numbers | `bond.part-as-whole`, `bond.parts-exceed-whole` | **NumberBond** (new) | |
@@ -360,12 +359,12 @@ Every area's label is **"Math · Topic"**, shown above the guide's head. The `su
 | 57 | `base_ten_compose:regroup_add` | New Ten Tower | Two-digit addition with regrouping | `add_100_regroup` (2.NBT.5) | bamboo / sticks / vertical form | `pv.no-regroup`, `pv.carried-to-ones` | BaseTenBlocks | |
 | 58 | `base_ten_compose:unbundle` | Untie a Bundle | 52 − 27: untie a bundle into 10 ones, then take away | `subtract_100` (2.NBT.5) | bamboo / sticks / vertical form | `pv.smaller-from-larger` (52 − 27 = 35) | BaseTenBlocks + unbundle gesture | |
 | 59 | `base_ten_compose:hundreds` | Hundred Rafts | Flats (100), rods and units to 999 | `hundreds` (2.NBT.1) | log rafts / squares / AbstractPad | `pv.zero-placeholder` (305 read as 35), `baseten.tens-ones-swapped` | BaseTenBlocks + flat piece | |
-| 60 | `base_ten_compose:add_1000` | Rope Bridge Sums | Add or subtract within 1000 with flats | `add_subtract_1000` (2.NBT.7) | rafts / squares / vertical form | `pv.no-regroup`, `pv.smaller-from-larger` | BaseTenBlocks | |
+| 60 | `base_ten_compose:add_1000` | Rope Bridge Sums | Add or subtract within 1000 with flats | `add_1000` / `subtract_1000` (2.NBT.7; split, Fixed 2026-12-25) | rafts / squares / vertical form | `pv.no-regroup`, `pv.smaller-from-larger` | BaseTenBlocks | |
 | 61 | `place_cards:expand` | Number Expanders | Drag hidden-place cards 300 + 40 + 5 to stack into 345, and back apart | `expanded_form` (2.NBT.3) | cards on rafts / cards / numerals | `pv.zero-placeholder`, `pv.digit-face-value` | **PlaceCards** (AbstractPad variant) | |
 | 62 | `number_line_jump:compare_2d` | Who's Further Along? | Place two numbers on a 0-100 vine, then choose >, < or = | `compare_two_digit` (1.NBT.3) | vine / ticks / "47 ? 74" | `pv.compare-ones-first`, `compare.symbol-direction` | NumberLine + sign choice | |
 | 63 | `number_line_jump:compare_3d` | Mountain Markers | Same on 0-1000 | `compare_three_digit` (2.NBT.4) | trail / ticks / sign | `pv.compare-ones-first` | NumberLine | |
 | 64 | `number_line_jump:open` | Open Vine | An empty line: the child chooses jump sizes to add or subtract within 100. **Strategy scored** (jump of ten versus ten ones) | `add_100`, `subtract_100`, `fives_tens` | vine / open line / equation | `pv.ten-ones-only` (strategy), `numberline.wrong-direction` | NumberLine + free jumps | |
-| 65 | `number_line_jump:skip` | Skip-Hop Trail | Hop by 5s, 10s or 100s to a target; name the landing spots | `fives_tens`, `skip_count.hundreds` | hummingbird / ticks / sequence | `skip.lost-place`, `skip.decade-crossing` | NumberLine, steps 5, 10, 100 | ★ |
+| 65 | `number_line_jump:skip` | Skip-Hop Trail | Hop by 5s or 10s to a target within 120; name the landing spots (the 100s steps are Switchback Trail's `skip_count.hundreds`, Fixed 2026-12-25) | `fives_tens` | hummingbird / ticks / sequence | `skip.lost-place`, `skip.decade-crossing` | NumberLine, steps 5, 10, within 120 | ★ |
 | 66 | `base_ten_compose:add_several` | Basket Totals | Add up to four 2-digit numbers by grouping tens first | `add_several` (2.NBT.6) | bamboo / sticks / column sum | `pv.no-regroup`, `add3.left-to-right-only` | BaseTenBlocks | |
 
 ### 4.5 Measurement, Time, Money and Data (14)

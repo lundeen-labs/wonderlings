@@ -194,8 +194,8 @@ export const LANDS: readonly Land[] = [
         charted: true, // designed, not playable yet: counts toward nothing
         guide: guide(cast(PALETTE_BEAK, "What comes next?")), // Palette, the artist of colours and patterns
         stage: "A painted perch high in the treetops.", // where Palette stands
-        props: "Feather patterns to copy, extend and grow; fruit to match and sort into baskets.", // what the favours are made of
-        skills: ["number_sense.match", "patterns.repeat", "patterns.extend_create", "patterns.growing", "data.sort_classify"], // world-design §3: five skills
+        props: "Feather patterns to copy and extend; fruit to match and sort into baskets.", // what the favours are made of
+        skills: ["number_sense.match", "patterns.repeat", "patterns.extend_create", "data.sort_classify"], // world-design §3; patterns.growing dropped 2026-12-25 (no K-3 standard of its own)
         need: "Palette paints patterns. Can you see what comes next?", // what the place needs
         thanks: "You found the part that repeats, every time!", // said when the area is helped
       },
@@ -242,7 +242,7 @@ export const LANDS: readonly Land[] = [
     order: 2,
     name: "Coral Reef",
     status: "charted",
-    teaches: "Taking away, parts and whole, subtracting within 20, story problems, adding three numbers, counting to 120.",
+    teaches: "Parts and whole, subtracting within 20, story problems, adding three numbers, counting to 120, tens more and less, adding and subtracting tens.",
     vehicle: "A little bubble boat, a submarine that dives below the waves.",
     souvenir: "a shiny shell porthole",
     palette: "Sky blue and mint water, lemon sun shafts, coral pink.",
@@ -254,7 +254,7 @@ export const LANDS: readonly Land[] = [
       {
         id: "shell_beach",
         name: "Shell Beach",
-        topic: "Taking Away", // the topic card over the guide: MATH · Taking Away
+        topic: "Parts & Whole", // the topic card over the guide: MATH · Parts & Whole (take-from within 10 is Hammock Hollow's, 2026-12-25)
         guide: guide({
           cast: "shelly", // Shelly the Hermit Crab
           animal: "Hermit crab",
@@ -264,10 +264,10 @@ export const LANDS: readonly Land[] = [
           factSource: "https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/hermit-crab",
         }),
         stage: "A sand shelf beside a big open clam shell.",
-        props: "Shells in tide pools shaped like ten-frames; waves take some away.",
-        skills: ["subtraction.take_away_10", "subtraction.part_whole"],
-        need: "The waves took Shelly's shells. How many are left?",
-        thanks: "You found how many were left, every time!",
+        props: "Shells split between two tide pools: two parts make the whole.",
+        skills: ["subtraction.part_whole"], // 1.OA.C.6, the relationship clause
+        need: "Shelly's shells are in two pools. How many make the whole?",
+        thanks: "You found both parts and the whole, every time!",
       },
       {
         id: "kelp_forest",
@@ -308,7 +308,7 @@ export const LANDS: readonly Land[] = [
       {
         id: "octopus_cave",
         name: "Octopus Cave",
-        topic: "Counting to 120", // the topic card over the guide: MATH · Counting to 120
+        topic: "Counting to 120 & Tens", // the topic card over the guide: MATH · Counting to 120 & Tens
         guide: guide({
           cast: "inky", // Inky the Octopus
           animal: "Octopus",
@@ -319,7 +319,7 @@ export const LANDS: readonly Land[] = [
         }),
         stage: "A ledge at the mouth of the cave, lit by glowing pearls.",
         props: "A long path of pearls to 120, strings of ten pearls.",
-        skills: ["number_sense.count_120", "place_value.ten_more_less"],
+        skills: ["number_sense.count_120", "place_value.ten_more_less", "base_ten.add_100", "base_ten.subtract_tens"], // 1.NBT.A.1, 1.NBT.C.5, 1.NBT.C.4 and 1.NBT.C.6
         need: "Inky's pearl path goes very far. Can you count it?",
         thanks: "You counted all the way to the end of the path!",
       },
@@ -330,7 +330,7 @@ export const LANDS: readonly Land[] = [
     order: 3,
     name: "Sky Isles",
     status: "charted",
-    teaches: "Comparing and measuring length, rulers, telling time, picture and bar graphs, skip counting by 5s and 10s.",
+    teaches: "Comparing and measuring length, rulers, two units, estimating and adding lengths, telling time, picture and bar graphs, skip counting by 5s and 10s.",
     vehicle: "A striped hot-air balloon that floats up through the clouds.",
     souvenir: "a balloon sail",
     palette: "Sky blue, lemon, soft purple, cloud white.",
@@ -371,7 +371,7 @@ export const LANDS: readonly Land[] = [
         }),
         stage: "A floating rock with a kite post.",
         props: "Kite tails and wings measured with feather units and a ruler.",
-        skills: ["measurement.compare_length", "measurement.length_units", "measurement.ruler"],
+        skills: ["measurement.compare_length", "measurement.length_units", "measurement.ruler", "measurement.two_units", "measurement.estimate", "measurement.length_problems"], // all of length (2026-12-25): 1.MD.A.1-2, 2.MD.A.1-4, 2.MD.B.5-6
         need: "Albert's kite strings are tangled. Which one is longest?",
         thanks: "You measured end to end, with no gaps!",
       },
@@ -388,9 +388,9 @@ export const LANDS: readonly Land[] = [
           factSource: "https://animals.sandiegozoo.org/animals/hummingbird",
         }),
         stage: "The deck of a balloon basket.",
-        props: "Ropes in lengths to add; balloons tied in fives and tens.",
-        skills: ["measurement.length_problems", "skip_count.fives_tens"],
-        need: "The balloons need ropes. Hummy counts by fives and tens.",
+        props: "Balloons tied in fives and tens.",
+        skills: ["skip_count.fives_tens"], // 2.NBT.A.2, steps of 5 and 10 within 120; adding lengths is Kite Ridge's
+        need: "The balloons are tied in bunches. Hummy counts by fives and tens.",
         thanks: "You skip counted every bundle of balloons!",
       },
       {
@@ -407,7 +407,7 @@ export const LANDS: readonly Land[] = [
         }),
         stage: "The flat top of a sunny peak beside a big clock.",
         props: "The cloud clock and the sundial's shadow.",
-        skills: ["time.hour_half", "time.five_minutes"],
+        skills: ["time.hour_half", "time.five_minutes", "time.one_minute"], // 1.MD.B.3, 2.MD.C.7 and 3.MD.A.1 (to the minute)
         need: "The geese fly at the right time. Gus needs the clock read.",
         thanks: "You read the clock, hour hand first!",
       },
@@ -459,7 +459,7 @@ export const LANDS: readonly Land[] = [
         }),
         stage: "A flat stone beside a tall saguaro cactus.",
         props: "Shapes made of cactus arms: count the sides and corners.",
-        skills: ["geometry.attributes", "geometry.quadrilaterals"],
+        skills: ["geometry.attributes", "geometry.quadrilaterals", "geometry.quadrilateral_kinds"], // 1.G.A.1, 2.G.A.1 and 3.G.A.1
         need: "Rosie's shape signs are mixed up. Which shape is which?",
         thanks: "You counted the sides and corners to be sure!",
       },
@@ -506,7 +506,7 @@ export const LANDS: readonly Land[] = [
     order: 5,
     name: "Snowy Mountains",
     status: "charted",
-    teaches: "Hundreds, tens and ones, comparing big numbers, adding and subtracting within 100 and 1000, coins and money.",
+    teaches: "Hundreds, tens and ones, counting to 1000, comparing big numbers, adding within 100 and 1000, subtracting within 100 and 1000, coins and money.",
     vehicle: "A little red mountain train that climbs the switchbacks.",
     souvenir: "a brass bell",
     palette: "Sky blue and mint snow, lemon sun, golden glow on the peaks.",
@@ -529,14 +529,14 @@ export const LANDS: readonly Land[] = [
         }),
         stage: "A wide ledge at a bend in the trail.",
         props: "Trail markers counting hundreds, tens and ones.",
-        skills: ["place_value.hundreds", "place_value.compare_three_digit", "place_value.mental_ten_hundred"],
+        skills: ["place_value.hundreds", "place_value.expanded_form", "place_value.compare_three_digit", "place_value.mental_ten_hundred", "skip_count.hundreds"], // 2.NBT.A.1, A.3, A.4, B.8 and A.2 (hundreds)
         need: "The trail markers fell down. Gracie needs them in order.",
         thanks: "You put the hundreds, tens and ones in their places!",
       },
       {
         id: "pine_hollow",
         name: "Pine Hollow",
-        topic: "Adding to 100", // the topic card over the guide: MATH · Adding to 100
+        topic: "Adding to 1000", // the topic card over the guide: MATH · Adding to 1000
         guide: guide({
           cast: "marty", // Marty the Marmot
           animal: "Marmot",
@@ -547,14 +547,14 @@ export const LANDS: readonly Land[] = [
         }),
         stage: "A log beside a little cabin in the pines.",
         props: "Logs in bundles of ten to add; ten loose logs make a new bundle.",
-        skills: ["base_ten.add_100", "base_ten.add_100_regroup"],
+        skills: ["base_ten.add_100_regroup", "base_ten.add_several", "base_ten.add_1000"], // 2.NBT.B.5, B.6 and B.7 (adding); add_100 (1.NBT.C.4) is Octopus Cave's
         need: "Marty is stacking logs for winter. How many in all?",
         thanks: "You made a new ten when the ones were full!",
       },
       {
         id: "snow_lodge",
         name: "Snow Lodge",
-        topic: "Subtracting to 100", // the topic card over the guide: MATH · Subtracting to 100
+        topic: "Subtracting to 1000", // the topic card over the guide: MATH · Subtracting to 1000
         guide: guide({
           cast: "luna", // Luna the Snow Leopard
           animal: "Snow leopard",
@@ -565,7 +565,7 @@ export const LANDS: readonly Land[] = [
         }),
         stage: "A snow bank by the lodge door.",
         props: "Snowballs in tens and hundreds; some roll away.",
-        skills: ["base_ten.subtract_100", "base_ten.add_subtract_1000"],
+        skills: ["base_ten.subtract_100", "base_ten.subtract_1000"], // 2.NBT.B.5 and B.7 (subtracting); subtract_1000 is the land's gateway
         need: "Luna's snowballs rolled away. How many are left?",
         thanks: "You took apart a ten when you needed more ones!",
       },
@@ -653,7 +653,7 @@ export const LANDS: readonly Land[] = [
         }),
         stage: "The step at the foot of a tall termite mound.",
         props: "Seeds shared equally among friends; mound blocks in equal stacks.",
-        skills: ["division.share_group", "division.missing_factor", "multiplication.facts_3_4_6"],
+        skills: ["division.share_group", "division.missing_factor", "multiplication.story_problems"], // 3.OA.A.2, A.4, B.6 and A.3: division only; times facts are Baobab Bridge's
         need: "Ziggy has seeds to share. Everyone gets the same.",
         thanks: "You shared fairly, one each, again and again!",
       },
@@ -671,7 +671,7 @@ export const LANDS: readonly Land[] = [
         }),
         stage: "A hollow in the trunk of a giant baobab tree.",
         props: "Bridge planks in arrays that split into easy facts.",
-        skills: ["multiplication.distributive", "multiplication.facts_7_8_9", "multiplication.fluency_100"],
+        skills: ["multiplication.facts_3_4_6", "multiplication.distributive", "multiplication.facts_7_8_9", "multiplication.fluency_100", "multiplication.tens", "operations.two_step_four_ops"], // 3.OA.C.7, B.5, 3.NBT.A.3 and 3.OA.D.8
         need: "Leo's bridge needs planks. Big facts are easier in parts.",
         thanks: "You split the big fact into easy facts!",
       },
@@ -682,7 +682,7 @@ export const LANDS: readonly Land[] = [
     order: 7,
     name: "Polar Ice",
     status: "charted",
-    teaches: "Area with tiles, area as rows times columns, perimeter, unit fractions, fractions on the number line, equivalent fractions.",
+    teaches: "Area with tiles, area as rows times columns, perimeter, splitting shapes to find area, unit fractions, fractions on the number line, equivalent fractions.",
     vehicle: "A little icebreaker ship through the floating ice.",
     souvenir: "a pair of warm rocket fins",
     palette: "Soft purple, mint ice, sky blue, aurora teal and magenta.",
@@ -705,7 +705,7 @@ export const LANDS: readonly Land[] = [
         }),
         stage: "An ice-block step at the door of an igloo.",
         props: "Igloo floors tiled with ice squares; a fence around the edge.",
-        skills: ["area.tile", "area.multiply", "area.perimeter"],
+        skills: ["area.tile", "area.multiply", "area.perimeter", "area.decompose"], // 3.MD.C.5-6, C.7.a-b, D.8 and C.7.c-d
         need: "Frost is building a new igloo floor. How many ice tiles?",
         thanks: "You covered every square, with no gaps!",
       },
@@ -723,7 +723,7 @@ export const LANDS: readonly Land[] = [
         }),
         stage: "A grassy ledge on the sea cliffs.",
         props: "Fish bars cut into equal parts.",
-        skills: ["fractions.unit", "fractions.build"],
+        skills: ["fractions.unit", "fractions.build"], // 3.NF.A.1 and 3.G.A.2
         need: "Poppy cut the fish bar into parts. What part is one?",
         thanks: "You built the fraction from equal parts!",
       },
@@ -770,7 +770,7 @@ export const LANDS: readonly Land[] = [
     order: 8,
     name: "Starlit Space",
     status: "charted",
-    teaches: "Rounding, elapsed time, line plots, number patterns, and a review of every land.",
+    teaches: "Rounding, elapsed time, line plots, scaled graphs, number patterns, and a review of every land.",
     vehicle: "The Star Rocket, built from a souvenir from every land.",
     souvenir: "the Star Map",
     palette: "Deep blue, soft purple, lemon stars, magenta nebula.",
@@ -829,7 +829,7 @@ export const LANDS: readonly Land[] = [
         }),
         stage: "The bright tail of a slow comet.",
         props: "Comet tails measured and marked on a line plot.",
-        skills: ["data.line_plot"],
+        skills: ["data.line_plot_whole", "data.line_plot", "data.scaled_graph"], // 2.MD.D.9 (first rung), 3.MD.B.4 and 3.MD.B.3
         need: "Nova measured the comet tails. Let's mark them on a line.",
         thanks: "Your line plot shows every comet!",
       },
@@ -935,7 +935,7 @@ export const LANDS: readonly Land[] = [
         }),
         stage: "The end of a rope bridge across the river.", // where Sal stands
         props: "Bridge planks as sound boxes, one counter pushed in for each sound.", // R05 sound_boxes
-        skills: ["reading.pa.segment"], // RF.K.2.d and RF.1.2.d
+        skills: ["reading.pa.segment"], // RF.1.2.d only (RF.K.2.d is Sound Pools')
         need: "The bridge needs planks. Each sound in a word fills one.", // what the place needs
         thanks: "The bridge is whole! You pushed one counter for every sound.", // said when the area is helped
       },
@@ -953,7 +953,7 @@ export const LANDS: readonly Land[] = [
         }),
         stage: "A wet rock at the top of a smooth water slide.", // where Ripple stands
         props: "A first-sound raft and an end-sound raft that slide together into one word.", // R03 onset_rime_slide
-        skills: ["reading.pa.blend"], // RF.K.2.c
+        skills: ["reading.pa.blend", "reading.pa.blend_phonemes"], // RF.K.2.c and RF.1.2.b
         need: "Ripple's rafts are apart. Slide the sounds together to make a word.", // what the place needs
         thanks: "Splash! You joined the sounds and said the whole word.", // said when the area is helped
       },
@@ -1059,7 +1059,7 @@ export const LANDS: readonly Land[] = [
         }),
         stage: "A stone switch beside the orchard pond.", // where Hazel sits
         props: "Word signs with a switch: add an e, and cap turns into cape.", // R10 vowel_switch
-        skills: ["reading.phon.vowels"], // RF.1.2.a, RF.1.3.c and RF.2.3.b
+        skills: ["reading.phon.vowels", "reading.phon.vowel_teams"], // the long-vowel half of RF.K.3.b, RF.1.2.a, RF.1.3.c and RF.2.3.a; vowel teams: RF.1.3.c, RF.2.3.b and RF.2.3.e
         need: "Hazel's word signs keep changing. Is the vowel long or short?", // what the place needs
         thanks: "You heard the vowel change, short and then long!", // said when the area is helped
       },
@@ -1194,7 +1194,7 @@ export const LANDS: readonly Land[] = [
     order: 12, // first science land
     name: "Discovery Grove", // the land's name
     status: "charted", // designed, being painted
-    teaches: "What plants and animals need, homes for animals, how many kinds live in a place, how plants grow and spread, and how babies are like their parents.", // life science, K-LS1-1 to 2-LS4-1
+    teaches: "What plants and animals need, homes for animals and how animals change them, how many kinds live in a place, how plants grow and spread, body parts that help, and how babies are like their parents.", // life science, K-LS1-1 to 2-LS4-1
     vehicle: "A dandelion glider, floating down the flower path.", // the short trip there
     souvenir: "a pair of petal wings", // the keepsake for helping every area
     palette: "Blossom pink, leaf green, sunny yellow, sky blue.", // mood colours of the painting
@@ -1234,8 +1234,8 @@ export const LANDS: readonly Land[] = [
           factSource: "https://www.nwf.org/Magazines/National-Wildlife/2013/North-American-Rabbits-Slideshow", // the page that says it
         }),
         stage: "A sunny rock on top of a grassy hill.", // where Clover sits
-        props: "Animal cards to move to a pond, a forest or a desert home, then count the kinds.", // S13 habitat_sort
-        skills: ["science.life.habitats", "science.life.diversity"], // K-ESS3-1 and 2-LS4-1
+        props: "Animal cards to move to a pond, a forest or a desert home, then count the kinds; a beaver dam that changes a stream.", // S13 habitat_sort
+        skills: ["science.life.habitats", "science.life.change_home", "science.life.diversity"], // K-ESS3-1, K-ESS2-2 and 2-LS4-1
         need: "The animals are lost. Help each one find its home.", // what the place needs
         thanks: "Every animal is home! You matched each one to its place.", // said when the area is helped
       },
@@ -1270,8 +1270,8 @@ export const LANDS: readonly Land[] = [
           factSource: "https://nationalzoo.si.edu/animals/american-robin", // the page that says it
         }),
         stage: "A wide branch beside a big nest.", // where Rory sits
-        props: "Baby and grown-up animal cards to match by how they look and act.", // S16 parent_young_match
-        skills: ["science.life.parents_young"], // 1-LS3-1, 1-LS1-2 and 1-LS1-1
+        props: "Baby and grown-up animal cards to match by how they look and act, and the body parts that help them.", // S16 parent_young_match
+        skills: ["science.life.parents_young", "science.life.body_parts"], // 1-LS3-1 and 1-LS1-2; body parts: 1-LS1-1
         need: "The babies are looking for their parents. Can you match them?", // what the place needs
         thanks: "Every baby found its family! You looked for how they are alike.", // said when the area is helped
       },
@@ -1322,8 +1322,8 @@ export const LANDS: readonly Land[] = [
           factSource: "https://home.nps.gov/zion/learn/nature/reptiles.htm", // the page that says it
         }),
         stage: "A shady rock beside a sunny ledge.", // where Sunny hangs
-        props: "Rocks in sun and shade, umbrellas, and ice and butter that change when warmed.", // S3 sun_shade, S11 heat_change
-        skills: ["science.phys.sun_warmth", "science.matter.heat_change"], // K-PS3-1, K-PS3-2 and 2-PS1-4
+        props: "Rocks in sun and shade, and a canopy to make shade.", // S3 sun_shade
+        skills: ["science.phys.sun_warmth"], // K-PS3-1 and K-PS3-2; heating and cooling (2-PS1-4) is Materials Market's
         need: "Sunny is too hot in the sun. Can you make some shade?", // what the place needs
         thanks: "You made cool shade! The sun warms what it shines on.", // said when the area is helped
       },
@@ -1376,8 +1376,8 @@ export const LANDS: readonly Land[] = [
           factSource: "https://www.nps.gov/orpi/learn/nature/packrat.htm", // the page that says it
         }),
         stage: "A crate stall in the canyon market.", // where Patch works
-        props: "Wood, metal, cloth and plastic to sort, test and build with.", // S8 material_sort, S9 material_test_pick, S10 rebuild_pieces
-        skills: ["science.matter.properties", "science.matter.choose", "science.matter.rebuild"], // 2-PS1-1, 2-PS1-2 and 2-PS1-3
+        props: "Wood, metal, cloth and plastic to sort, test and build with; butter, chocolate and clay to warm and cool.", // S8 material_sort, S9 material_test_pick, S10 rebuild_pieces, S11 heat_change
+        skills: ["science.matter.properties", "science.matter.choose", "science.matter.rebuild", "science.matter.heat_change"], // 2-PS1-1, 2-PS1-2, 2-PS1-3 and 2-PS1-4
         need: "Patch's stall is mixed up. Sort things by what they are made of.", // what the place needs
         thanks: "You sorted and tested every piece! Now we can build with them.", // said when the area is helped
       },
@@ -1465,7 +1465,7 @@ export const LANDS: readonly Land[] = [
         }),
         stage: "A muddy bank beside the river.", // where Benny stands
         props: "Sand, rocks, plants and walls to stop wind and water carrying the land away.", // S20 erosion_defense
-        skills: ["science.earth.erosion"], // 2-ESS2-1, 2-ESS1-1 and K-ESS2-2
+        skills: ["science.earth.erosion"], // 2-ESS2-1 and 2-ESS1-1 (K-ESS2-2 is Habitat Hills')
         need: "The river washes the bank away. Benny needs it to stay.", // what the place needs
         thanks: "The bank holds! Your rocks and plants keep the land in place.", // said when the area is helped
       },
