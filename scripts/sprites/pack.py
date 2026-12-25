@@ -50,6 +50,14 @@ def anchor(im: Image.Image) -> tuple[float, float, float]:
     return cx, float(bottom), float(height)
 
 
+def base_scale(im: Image.Image, bh: float) -> float:
+    """Uniform scale keeping upright bases at FILL height and wide reclining bases within 90% width."""
+    a = np.asarray(im.getchannel("A"), dtype=np.float32) / 255.0
+    cols = np.where(a.max(axis=0) > 0.5)[0]
+    bw = float(cols.max() - cols.min() + 1)
+    return min(SIZE * FILL / bh, SIZE * 0.90 / bw)
+
+
 def place(im: Image.Image, scale: float, cx: float, feet: float) -> Image.Image:
     w, h = im.size
     small = im.resize((max(1, round(w * scale)), max(1, round(h * scale))), Image.LANCZOS)
@@ -91,7 +99,7 @@ def pack_animal(animal: str, seqs: dict | None = None) -> None:
     base = clean(Image.open(src / f"base{chosen}.cut.png").convert("RGBA"))
     bcx, bfeet, bh = anchor(base)
     hx, htop, hw = head(base)
-    scale = SIZE * FILL / bh
+    scale = base_scale(base, bh)
     dest = OUT / animal
     dest.mkdir(parents=True, exist_ok=True)
     total = 0
@@ -295,7 +303,7 @@ STILL = {
     "map_canopy": [
         (465 / 1664, 538 / 928, 0.09),
         (840 / 1664, 248 / 928, 0.09),
-        (1245 / 1664, 672 / 928, 0.09),
+        (1212 / 1664, 752 / 928, 0.09),
     ],
 }
 SCENE_STILL = [(0.5, 0.6, 0.3)]
@@ -391,7 +399,7 @@ def pack_mouths(animal: str) -> None:
     base = clean(Image.open(src / f"base{chosen}.cut.png").convert("RGBA"))
     bcx, bfeet, bh = anchor(base)
     hx, htop, hw = head(base)
-    scale = SIZE * FILL / bh
+    scale = base_scale(base, bh)
     rest = breathe(base, scale, bcx, bfeet, 0.0)
     rest_a = np.asarray(rest).astype(np.float32)
     # The face box on the packed base: the head's width across, from a third of the way down.

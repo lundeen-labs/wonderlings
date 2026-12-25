@@ -14,6 +14,9 @@ Contains the visual game chrome, manipulative stage wrappers, palette tokens, ph
 
 ## Progress Log
 
+### 2026-12-25
+- Upgraded `PagedGrid.tsx` page-turner arrows from 56 px Unicode glyphs to 64 px buttons with crisp 28 px bold SVG chevrons.
+
 ### 2026-12-10
 - Cleaned the remaining Blender pipeline doc comment in `treetopsSprites.ts`, wired unmount prefetch cancellation in `characters/Character.tsx` and `environment/SpriteLoop.tsx`, and upgraded `characters/registry.ts`.
 

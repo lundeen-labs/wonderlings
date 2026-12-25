@@ -82,7 +82,7 @@ export const PORTRAIT: JourneyLayout = {
 const CANOPY_STAGES: Record<string, Point> = {
   jaguar_rocks: { x: 465, y: 538 },
   toucan_treetops: { x: 840, y: 248 },
-  hammock_hollow: { x: 1245, y: 672 },
+  hammock_hollow: { x: 1212, y: 752 },
 };
 
 export const CANOPY_LANDSCAPE: JourneyLayout = {
@@ -123,7 +123,7 @@ export function journeyLayout(portrait: boolean, zone: JungleZone): JourneyLayou
  */
 export const MAP_INSETS = {
   landscape: { top: 56, bottom: 84 }, // corner title pill above, one row of buttons below
-  portrait: { top: 108, bottom: 140 }, // upright phone: title above, two-line buttons below
+  portrait: { top: 142, bottom: 204 }, // upright phone: title + north signpost above, south signpost + nav below
 } as const;
 
 /** The height of a station's card (subject and topic, then the place name) above its guide's head. */

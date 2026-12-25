@@ -212,7 +212,7 @@ export default function WorldMapView({
   const navButton = shortScreen
     ? `${jungleButton.secondary} min-w-0 flex-1 gap-1 px-2 text-base leading-tight`
     : compact
-      ? `${jungleButton.secondary} min-w-0 flex-1 flex-col gap-0 px-1 py-1 text-sm leading-tight`
+      ? `${jungleButton.secondary} min-w-0 flex-1 flex-col gap-0 px-0.5 py-1 text-[11px] leading-tight`
       : `${jungleButton.secondary} pl-2`;
 
   return (
@@ -311,15 +311,14 @@ export default function WorldMapView({
           landId={HOME_LAND}
           onGo={onSignpost}
           audioEnabled={audioEnabled}
+          compact={compact}
           calm={calmMode}
           reducedMotion={reducedMotion}
           edgeStyle={{
-            // The north arrow stands at the top right, clear of the stations' cards in the middle: upright below the sound button, sideways left of it.
-            top: layout.name === "portrait" ? { top: 64, right: 4, left: "auto", translate: "none" } : { top: shortScreen ? 2 : 6, right: 72, left: "auto", translate: "none" },
-            // The south arrow stands just above the button bar; upright it moves to the right corner, clear of the first station.
-            bottom: layout.name === "portrait" ? { bottom: navTop + 4, right: 4, left: "auto", translate: "none" } : { bottom: navTop + 4 },
-            right: { right: 4 }, // a little in from the right edge
-            left: { left: 4 }, // a little in from the left edge
+            top: layout.name === "portrait" ? { top: 82, right: 6, left: "auto", translate: "none" } : { top: shortScreen ? 4 : 10, right: 78, left: "auto", translate: "none" },
+            bottom: layout.name === "portrait" ? { bottom: navTop + 6 } : { bottom: navTop + 10 },
+            right: { right: 10, top: zone === "canopy" ? "30%" : layout.name === "portrait" ? "52%" : "48%" },
+            left: { left: 10, top: zone === "canopy" ? "26%" : layout.name === "portrait" ? "52%" : "48%" },
           }}
         />
       )}

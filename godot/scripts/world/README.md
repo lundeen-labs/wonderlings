@@ -11,6 +11,9 @@
 
 ## Progress Log
 
+### 2026-12-25
+- Updated `hammock_hollow` anchor in `living_jungle.gd` (`Vector2(1212, 752)`) to seat the new lounging `zen` sprite inside the rebuilt braided hammock foreground rim (`fg_map_canopy_wide.webp`) in sync with Web.
+
 ### 2026-12-22
 - Lowered `place_valley` (Atlas) stage anchor in `living_jungle.gd` (`y: 272 -> 294`) and restricted `_lively_mouth` in `jungle_character.gd` to calm idle smiles (`B`/`E` only) matching Web parity.
 

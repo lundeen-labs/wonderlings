@@ -94,6 +94,7 @@ export default function JournalView({ story, onBack, reducedMotion = false, calm
   const index = Math.max(0, LANDS.findIndex((l) => l.id === landId)); // its place in the list
   const land = LANDS[index] ?? LANDS[0];
   const arrow = `${jungleButton.secondary} px-3 disabled:invisible`; // the big land arrows
+  const arrowBox = { minWidth: 56, minHeight: 48 };
   return (
     // One screen, no scrolling: a slim header, ◀ land ▶ arrows, then the land's page.
     <section data-testid="journal" aria-labelledby="journal-title" className="mx-auto flex h-full min-h-0 w-full max-w-5xl flex-col gap-2 text-jg-ink">
@@ -115,15 +116,19 @@ export default function JournalView({ story, onBack, reducedMotion = false, calm
         </p>
       </header>
       <nav aria-label="Lands" className="flex items-center justify-center gap-2">
-        <button type="button" data-testid="journal-prev-land" aria-label="Previous land" disabled={index === 0} onClick={() => setLandId(LANDS[index - 1].id)} className={arrow}>
-          <span aria-hidden="true">◀</span>
+        <button type="button" data-testid="journal-prev-land" aria-label="Previous land" disabled={index === 0} onClick={() => setLandId(LANDS[index - 1].id)} className={arrow} style={arrowBox}>
+          <svg aria-hidden="true" focusable="false" width={24} height={24} viewBox="0 0 24 24">
+            <path d="M15 4 L7 12 L15 20" fill="none" stroke="#2B2340" strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
         </button>
         <h2 data-testid={`journal-tab-${land.id}`} aria-current="page" className="jg-plaque m-0 flex min-w-40 items-center justify-center gap-1 px-4 py-1 text-xl font-black">
           {land.status === "charted" && <LockIcon size={18} />}
           {land.name}
         </h2>
-        <button type="button" data-testid="journal-next-land" aria-label="Next land" disabled={index >= LANDS.length - 1} onClick={() => setLandId(LANDS[index + 1].id)} className={arrow}>
-          <span aria-hidden="true">▶</span>
+        <button type="button" data-testid="journal-next-land" aria-label="Next land" disabled={index >= LANDS.length - 1} onClick={() => setLandId(LANDS[index + 1].id)} className={arrow} style={arrowBox}>
+          <svg aria-hidden="true" focusable="false" width={24} height={24} viewBox="0 0 24 24">
+            <path d="M9 4 L17 12 L9 20" fill="none" stroke="#2B2340" strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
         </button>
       </nav>
       <LandPage land={land} story={story} reducedMotion={reducedMotion} calm={calmMode} />

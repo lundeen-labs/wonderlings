@@ -80,7 +80,7 @@ const CANOPY_STATIONS := [
 		"topic": "Adding & Taking Away",
 		"dot": Color("#009E73"),
 		"ground": Color(0.56, 0.44, 0.28),
-		"stage": Vector2(1245.0, 672.0),
+		"stage": Vector2(1212.0, 752.0),
 	},
 ]
 

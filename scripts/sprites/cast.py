@@ -34,7 +34,7 @@ CAST = {
     "sage": ("Story Jaguar", "friendly golden jaguar cub with dark spots wearing round reading glasses, peach muzzle, "
              "holding a small storybook"),
     "rhythm": ("Musical Frog", "cheerful mint green frog with big round eyes and a pale yellow belly, sitting on a lily pad"),
-    "zen": ("Gentle Sloth", "gentle peach-brown sloth with a calm sleepy smile sitting cozily with relaxed paws"),
+    "zen": ("Gentle Sloth", "gentle peach-brown sloth with a calm sleepy smile lying back cozily on its back in a gentle U-shaped reclining pose, head raised slightly on the left facing the viewer, arms relaxed gently on its round belly, and little legs tucked up on the right, floating alone against plain empty white space"),
     "echo": ("Bright Parrot", "bright coral pink parrot with yellow and sky blue wings and a small crest, standing on its two yellow feet"),
     "atlas": ("Strong Gorilla", "gentle big soft purple gorilla with a peach face and chest, kind friendly eyes, flat-footed sturdy standing stance firmly planted on both feet on the ground, relaxed arms"),
     "pixel": ("Clever Chameleon", "clever aqua turquoise chameleon with one single curled tail behind it and big matching symmetrical shiny eyes looking gently forward, standing low on all four turquoise feet"),
@@ -60,9 +60,9 @@ GESTURE = {
     "rhythm": dict(cheer="hopping up happily", big="dancing with both arms up and musical notes around", nod="tapping a foot to a beat",
                    point="pointing forward with one hand", think="tilting its head cheerfully on its lily pad",
                    wave="waving one hand gently on its lily pad", habit="puffing its smooth light-yellow chin in a cheerful smile while sitting calmly on its lily pad", demo="tapping its green lily pad gently"),
-    "zen": dict(cheer="smiling slowly with closed eyes", big="stretching both cozy paws wide with a big peaceful smile",
-                nod="slowly nodding", point="slowly reaching out one arm", think="breathing in slowly with eyes closed",
-                wave="slowly waving its free arm", habit="stretching slowly", demo="slowly showing a deep breath"),
+    "zen": dict(cheer="smiling slowly with closed eyes while lying back in a gentle curved reclining pose", big="stretching both cozy paws gently open with a big peaceful smile while lying back in a gentle curved reclining pose",
+                nod="slowly nodding its raised head while lying back in a gentle curved reclining pose", point="slowly reaching one relaxed paw upward while lying back in a gentle curved reclining pose", think="breathing in slowly with eyes closed while lying back in a gentle curved reclining pose",
+                wave="slowly waving one relaxed paw hello while lying back in a gentle curved reclining pose", habit="resting peacefully with a tiny cozy stretch while lying back in a gentle curved reclining pose", demo="slowly taking a calm deep breath while lying back in a gentle curved reclining pose"),
     "echo": dict(cheer="flapping both wings happily", big="spinning with wings wide and feathers fluffed",
                  nod="bobbing its head", point="pointing with one wing", think="tilting its head and listening",
                  wave="waving one wing", habit="bobbing its head", demo="opening its beak to speak clearly"),
@@ -206,7 +206,7 @@ def sequences(a: str) -> dict[str, list[str]]:
             f"{g['wave']}, friendly welcome wave starting, welcome frame 3 of 6",
             f"{g['wave']} in enthusiastic warm greeting, peak greeting position, welcome frame 4 of 6",
             "settling calmly while maintaining a warm friendly smile, welcome gesture completing, welcome frame 5 of 6",
-            "returning to attentive standing pose with empty hands, smiling warmly at the viewer, ready to play, welcome frame 6 of 6",
+            "returning to natural attentive pose with empty hands, smiling warmly at the viewer, ready to play, welcome frame 6 of 6",
         ],
         "demonstrate": [
             "looking gently at the activity with a warm curious smile, demonstration frame 1 of 6",
@@ -272,7 +272,7 @@ KEEP = {
                f"(the same big orange beak in every view, also from the front), standing upright on its two orange feet with a {BARE}",
     "echo": f"two yellow feet standing on empty white space and a {BARE}",
     "pixel": f"one single curled tail behind it, four turquoise feet standing on empty white space and a {BARE}",
-    "zen": f"relaxed peach-brown paws, gentle sleepy smile, sitting on empty white space and a {BARE}",
+    "zen": f"gentle U-shaped reclining body alone on empty white space, relaxed peach-brown paws, gentle sleepy smile, and a {BARE}",
     "rhythm": f"green lily pad it sits on and a {BARE}",
     "atlas": f"tailless gorilla body (gorillas have no tail) and a {BARE}",
 }
@@ -280,7 +280,10 @@ KEEP = {
 
 # How the frame is seen. Asked for a front view, the toucan turned its beak toward the viewer and the
 # model drew it as a narrow black crow's beak (6 of 56 frames on 2026-10-17); its base is three-quarter.
-VIEW = {"palette": "Same three-quarter side view as the picture with the big orange beak pointing to the right, eyes looking at the viewer"}
+VIEW = {
+    "palette": "Same three-quarter side view as the picture with the big orange beak pointing to the right, eyes looking at the viewer",
+    "zen": "Gentle curved reclining pose alone on empty white space with head turned facing the viewer so both big shiny eyes and calm smile face forward",
+}
 
 
 def frame_prompt(a: str, phrase: str) -> str:

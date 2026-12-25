@@ -148,8 +148,32 @@ describe("Signposts", () => {
   it("puts Sky Isles' rocket at the top and the way back down at Starlit Space's bottom", () => {
     const { unmount } = render(<Signposts landId="sky" onGo={vi.fn()} reducedMotion />); // Sky Isles
     expect(screen.getByTestId("signpost-space")).toHaveAttribute("data-dir", "up"); // the Star Rocket pad
+    expect(screen.getByTestId("signpost-space")).toHaveTextContent("Starlit Space"); // visible land name
     unmount(); // next
     render(<Signposts landId="space" onGo={vi.fn()} reducedMotion />); // Starlit Space
     expect(screen.getByTestId("signpost-sky").closest("[data-edge]")).toHaveAttribute("data-edge", "bottom"); // down at the bottom
+    expect(screen.getByTestId("signpost-sky")).toHaveTextContent("Sky Isles"); // visible land name
+  });
+
+  it("shows readable land names, directional arrow medallions, and compact side tiles", () => {
+    const { unmount } = render(
+      <div className="relative">
+        <Signposts landId="jungle" onGo={vi.fn()} reducedMotion />
+      </div>,
+    );
+    expect(screen.getByTestId("signpost-sky")).toHaveTextContent("Sky Isles");
+    expect(screen.getByTestId("signpost-waterfall")).toHaveTextContent("Word Waterfall");
+    expect(screen.getByTestId("signpost-grove")).toHaveTextContent("Discovery Grove");
+    expect(screen.getByTestId("signpost-reef")).toHaveTextContent("Coral Reef");
+    expect(screen.getByTestId("signpost-waterfall").querySelector("svg path")).not.toBeNull();
+    unmount();
+    render(
+      <div className="relative">
+        <Signposts landId="jungle" onGo={vi.fn()} compact reducedMotion />
+      </div>,
+    );
+    expect(screen.getByTestId("signpost-reef")).toHaveTextContent("Coral Reef");
+    expect(screen.getByTestId("signpost-waterfall")).toHaveTextContent("Word Waterfall");
+    expect(screen.getByTestId("signpost-reef")).toHaveStyle({ width: "82px", minHeight: "82px" });
   });
 });

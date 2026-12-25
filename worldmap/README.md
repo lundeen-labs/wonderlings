@@ -27,6 +27,9 @@ The jungle behind it renders through `game/environment`'s WebGL2 `LivingPainting
 
 ## Progress Log
 
+### 2026-12-25
+- Repositioned redesigned `Signposts` cleanly in `WorldMapView.tsx` (passing `compact={compact}`, wider non-overlapping offsets around header, sound button, stations, and bottom nav) and moved `CANOPY_STAGES.hammock_hollow` (`journey.ts`) to `{ x: 1212, y: 752 }` behind the rebuilt front braided hammock crescent in `fg_map_canopy_wide.webp` so lounging Zen sits snugly inside the hammock pocket.
+
 ### 2026-12-22
 - Lowered `place_valley` (Atlas) landscape stage anchor in `journey.ts` (`y: 272 -> 294`) so standing Gorilla feet sit solidly centered on the grassy cliff terrace instead of hovering near its upper rim.
 

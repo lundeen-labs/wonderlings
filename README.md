@@ -125,6 +125,10 @@ No timers, no punitive streaks, no leaderboards, no loot/variable-ratio rewards.
 
 ## Progress Log
 
+### 2026-12-25
+- Redesigned and repositioned all path navigation signposts (`world/Signposts.tsx`, `worldmap/WorldMapView.tsx`, `world/LandView.tsx`) into high-contrast trail plaques with bold Okabe-Ito arrow medallions, host faces, readable destination land names, and responsive portrait tiles, and upgraded paging chevrons in `game/PagedGrid.tsx` (`64 px` SVG arrows) and `story/JournalView.tsx` (`56x48 px` SVG arrows).
+- Redrew and packed all lounging `zen` (sloth) frames in a prop-free U-shaped reclining posture (`base2`), added horizontal `base_scale` packing protection in `scripts/sprites/pack.py`, rebuilt the full golden braided front hammock crescent in `fg_map_canopy_wide.webp`, aligned `hammock_hollow` (`1212, 752`) across Web and Godot 4, and synced sprites into Godot.
+
 ### 2026-12-22
 - Grounded Atlas (`place_valley` `y: 272 -> 294` across `worldmap/journey.ts` and `godot/scripts/world/living_jungle.gd`), restricted ambient idle smiles (`mouth_B`/`E` only in `Character.tsx` and `jungle_character.gd`), hardened `scripts/sprites/{cast.py,generate.py,pack.py}`, regenerated all 67 standing `atlas` frames + 32 targeted defect frames across `pixel`, `beaker`, `rhythm`, and `sage`, and synced 370 Jungle sprites into Godot (`npm run godot:assets`).
 

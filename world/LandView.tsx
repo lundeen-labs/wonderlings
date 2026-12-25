@@ -26,7 +26,7 @@ import { SUBJECT_LOOK } from "./graph";
 import { LAND_GUIDE_SHARE, landMap, landPlacement } from "./landMaps";
 import { type Bleed, LandBackdrop, LandStation, NO_BLEED } from "./LandPainting";
 import { AreaDot, GlobeButton, HostFace, SubjectBadge, SubjectIcon } from "./pieces";
-import { ARROW_PX, EDGE_OF, edgesWithArrows, Signposts } from "./Signposts";
+import { EDGE_OF, edgesWithArrows, SIGNPOST_COMPACT_W, SIGNPOST_H, SIGNPOST_W, Signposts } from "./Signposts";
 import { type AreaDot as AreaDotState, areaDot, guideHello, hostLine, hostVoice, landIsBuilt, mapLand, type SkillProgress, shownSignposts, storyLand } from "./state";
 
 export interface LandViewProps {
@@ -57,8 +57,8 @@ const DOT_WORDS: Record<AreaDotState, string> = {
   star: "helped", // a star: every skill mastered
 };
 
-/** Room kept clear on an edge that carries arrows: the arrow plus a small gap, in CSS px. */
-const GUTTER = ARROW_PX + 4; // 68 px
+/** Room kept clear on an edge that carries signposts: vertical and horizontal gutters in CSS px. */
+const GUTTER_Y = SIGNPOST_H + 12; // 72 px for top/bottom plaques
 
 /**
  * One area's card: its guide, its name, its "SUBJECT · Topic" card and its dot. Inputs: the area, its
@@ -140,7 +140,7 @@ export default function LandView({ landId, story, mastery, onOpenWorld, onGo, on
   const wide = !useMediaQuery("(orientation: portrait)"); // held sideways: the header shares the top row with the north arrows
   const edges = edgesWithArrows(landId); // which edges carry arrows
   const topCount = shownSignposts(landId).filter((s) => EDGE_OF[s.dir] === "top").length; // arrows on the top edge
-  const topWidth = topCount * ARROW_PX + Math.max(0, topCount - 1) * 4; // their row's width in CSS px (4 px gaps)
+  const topWidth = topCount * SIGNPOST_W + Math.max(0, topCount - 1) * 8; // their row's width in CSS px (8 px gaps)
   const headerRef = useRef<HTMLElement | null>(null); // the header, measured so a north arrow never stands on it
   const [headerWidth, setHeaderWidth] = useState(0); // its width in CSS px
   useLayoutEffect(() => {
@@ -195,11 +195,12 @@ export default function LandView({ landId, story, mastery, onOpenWorld, onGo, on
 
   const top = edges.has("top") || edges.has("topRight"); // arrows along the top
   const bottom = edges.has("bottom") || edges.has("bottomLeft"); // arrows along the bottom
+  const gutterX = wide ? SIGNPOST_W + 12 : SIGNPOST_COMPACT_W + 6; // 196 px desktop / 90 px portrait side lanes
   const pad = {
-    paddingTop: wide ? GUTTER : top ? GUTTER : 0, // sideways the header row is always there; upright only when arrows are
-    paddingBottom: bottom ? GUTTER : 0, // clear of the bottom arrows
-    paddingLeft: edges.has("left") ? GUTTER : 0, // clear of the west arrows
-    paddingRight: edges.has("right") ? GUTTER : 0, // clear of the east arrows
+    paddingTop: wide ? GUTTER_Y : top ? GUTTER_Y : 0, // sideways the header row is always there; upright only when arrows are
+    paddingBottom: bottom ? GUTTER_Y : 0, // clear of the bottom arrows
+    paddingLeft: edges.has("left") ? gutterX : 0, // clear of the west arrows
+    paddingRight: edges.has("right") ? gutterX : 0, // clear of the east arrows
   };
   const painted = map !== null && wide; // held sideways with a painting: the areas stand on the map itself
   const rect = useMemo(
@@ -268,13 +269,14 @@ export default function LandView({ landId, story, mastery, onOpenWorld, onGo, on
           landId={landId}
           onGo={onGo}
           audioEnabled={audioEnabled}
+          compact={!wide}
           calm={calmMode}
           reducedMotion={reducedMotion}
           edgeStyle={
             wide
               ? {
-                  topRight: { right: 64 }, // sideways, the north-east arrow stands left of the sound button
-                  top: { left: `max(calc(50% - ${topWidth / 2}px), ${headerWidth + 8}px)`, translate: "none" }, // and the north arrows stay centred unless the header reaches them, then stand just right of it
+                  topRight: { right: 76 }, // sideways, the north-east signpost stands left of the sound button
+                  top: { left: `max(calc(50% - ${topWidth / 2}px), ${headerWidth + 8}px)`, translate: "none" }, // and the north signposts stay centred unless the header reaches them, then stand just right of it
                 }
               : undefined
           }

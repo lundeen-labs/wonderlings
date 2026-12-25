@@ -26,7 +26,7 @@ export interface PagedGridProps<T> {
   testId?: string;
 }
 
-const ARROW_PX = 56; // each arrow button's width (the touch floor), plus room on both sides of the grid
+const ARROW_PX = 64; // each arrow button's width (generous touch floor), plus room on both sides of the grid
 const DOTS_PX = 20; // the page dots' row, kept inside the grid's own box so nothing hangs below it
 const ARROW_GAP_PX = 12; // the space between each arrow and the cards; the measurement and the layout both use it
 
@@ -71,7 +71,9 @@ export function PagedGrid<T>({ items, renderItem, keyOf, minCardWidth, cardHeigh
       style={{ paddingBottom: DOTS_PX, gap: ARROW_GAP_PX }} // the dots' row lives inside the box; the arrows stand the measured gap from the cards
     >
       <button type="button" data-testid={`${testId}-prev`} aria-label={`Previous ${noun}`} disabled={current === 0} onClick={() => setPage(current - 1)} className={arrow} style={{ width: ARROW_PX, height: ARROW_PX }}>
-        <span aria-hidden="true">◀</span>
+        <svg aria-hidden="true" focusable="false" width={28} height={28} viewBox="0 0 28 28">
+          <path d="M18 5 L9 14 L18 23" fill="none" stroke="#2B2340" strokeWidth={3.8} strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
       </button>
       <ul
         className="m-0 grid list-none p-0"
@@ -84,7 +86,9 @@ export function PagedGrid<T>({ items, renderItem, keyOf, minCardWidth, cardHeigh
         ))}
       </ul>
       <button type="button" data-testid={`${testId}-next`} aria-label={`More ${noun}`} disabled={current >= pages - 1} onClick={() => setPage(current + 1)} className={arrow} style={{ width: ARROW_PX, height: ARROW_PX }}>
-        <span aria-hidden="true">▶</span>
+        <svg aria-hidden="true" focusable="false" width={28} height={28} viewBox="0 0 28 28">
+          <path d="M10 5 L19 14 L10 23" fill="none" stroke="#2B2340" strokeWidth={3.8} strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
       </button>
       {pages > 1 && (
         // Page dots, not numbers: the filled dot is the page on screen; a screen reader hears "Page 2 of 3".

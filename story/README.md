@@ -13,5 +13,8 @@ Authoritative 14-land curriculum map, narrative prose, frozen child vocabulary, 
 
 ## Progress Log
 
+### 2026-12-25
+- Upgraded `JournalView.tsx` previous/next land arrows (`journal-prev-land`, `journal-next-land`) to bold 24 px SVG directional chevrons with `56x48 px` minimum hit targets.
+
 ### 2026-12-10
 - Added folder README and inventory for `story/`.
