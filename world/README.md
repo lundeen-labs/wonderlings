@@ -14,6 +14,7 @@ Continent-scale World map and individual Land screens connecting all 14 lands vi
 ## Progress Log
 
 ### 2026-12-25
+- Added full-bleed-first, band-aware `fitLandPlacement` in `landMaps.ts` (uses `coverRect` directly whenever every stage clears active chrome; otherwise slim `16 px` side margin expanding only when a station intersects an active mid-vertical signpost band) and wired it into `LandView.tsx` with `hasTop`; added full-bleed Coral Reef and zero-overlap assertions across all 13 painted lands in `landMaps.test.ts`.
 - Redesigned `Signposts.tsx` from 64 px cryptic wooden arrows into high-contrast trail signpost plaques (`z-30`, above foreground foliage) with Okabe-Ito subject arrow medallions, larger host faces, readable destination land names, and responsive `compact` vertical side tiles, expanding directional gutters in `LandView.tsx` (`GUTTER_Y = 72 px`, `gutterX = 236 px` desktop / `90 px` portrait) and adding text/compact assertions in `LandView.test.tsx`.
 
 ### 2026-12-10

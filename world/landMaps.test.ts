@@ -4,9 +4,10 @@ import { existsSync } from "node:fs"; // the packed files on disk
 import { resolve } from "node:path"; // paths from the repo root
 import { describe, expect, it } from "vitest";
 import { BANNER_PX } from "../worldmap/journey";
-import { WORLD_LANDS } from "./graph";
+import { signpostsOf, WORLD_LANDS } from "./graph";
 import maps from "./land-maps.json";
-import { LAND_GUIDE_SHARE, landMap, landPlacement } from "./landMaps";
+import { fitLandPlacement, LAND_GUIDE_SHARE, landMap, landPlacement } from "./landMaps";
+import { EDGE_OF, SIGNPOST_H, SIGNPOST_W } from "./Signposts";
 import { storyLand } from "./state";
 
 const ROOT = resolve(import.meta.dirname, ".."); // the repo root
@@ -63,6 +64,65 @@ describe("land maps", () => {
           expect(x, `${id} ${w}x${h}`).toBeLessThanOrEqual(w - insets.right + 0.5); // and the east ones
           expect(y - guide - BANNER_PX, `${id} ${w}x${h}`).toBeGreaterThanOrEqual(insets.top - 0.5); // the card over the guide clears the host
           expect(y, `${id} ${w}x${h}`).toBeLessThanOrEqual(h - insets.bottom + 0.5); // the feet clear the bottom arrows
+        }
+      }
+    }
+  });
+
+  it("fills Coral Reef edge-to-edge on all four sides while keeping every station clear of active chrome", () => {
+    const reef = landMap("reef");
+    expect(reef).not.toBeNull();
+    if (!reef) return;
+    const r = fitLandPlacement(reef, 1280, 800, {
+      top: 120,
+      bottom: 76,
+      hasTop: true,
+      hasLeft: true,
+      hasRight: true,
+      sideGutter: SIGNPOST_W + 12,
+      signpostHeight: SIGNPOST_H,
+    });
+    expect(r.left).toBeLessThanOrEqual(0);
+    expect(r.top).toBeLessThanOrEqual(0);
+    expect(r.left + r.width).toBeGreaterThanOrEqual(1280);
+    expect(r.top + r.height).toBeGreaterThanOrEqual(800);
+  });
+
+  it("prevents station overlap with active mid-edge signpost bands across all 13 painted lands and viewports", () => {
+    for (const id of PAINTED) {
+      const map = landMap(id);
+      if (!map) continue;
+      const edges = new Set(signpostsOf(id).map((s) => EDGE_OF[s.dir]));
+      const hasLeft = edges.has("left");
+      const hasRight = edges.has("right");
+      const bottom = edges.has("bottom") || edges.has("bottomLeft") ? 76 : 8;
+      for (const [w, h] of [
+        [1280, 800],
+        [1280, 720],
+        [1440, 900],
+        [1024, 700],
+      ]) {
+        const r = fitLandPlacement(map, w, h, {
+          top: 120,
+          bottom,
+          hasTop: edges.has("top") || edges.has("topRight"),
+          hasLeft,
+          hasRight,
+          sideGutter: SIGNPOST_W + 12,
+          signpostHeight: SIGNPOST_H,
+        });
+        const scale = r.width / map.width;
+        const guidePx = Math.max(48, Math.round(r.width * LAND_GUIDE_SHARE));
+        const bandTop = h / 2 - (SIGNPOST_H / 2 + 6);
+        const bandBottom = h / 2 + (SIGNPOST_H / 2 + 6);
+        for (const [placeId, s] of Object.entries(map.stages)) {
+          const sx = r.left + s.x * scale;
+          const sy = r.top + s.y * scale;
+          const stTop = sy - guidePx - BANNER_PX;
+          const stBottom = sy + guidePx * 0.15;
+          if (stBottom < bandTop || stTop > bandBottom) continue;
+          if (hasLeft) expect(sx - guidePx * 0.6, `${id}.${placeId} ${w}x${h} left`).toBeGreaterThanOrEqual(SIGNPOST_W - 0.5);
+          if (hasRight) expect(sx + guidePx * 0.6, `${id}.${placeId} ${w}x${h} right`).toBeLessThanOrEqual(w - SIGNPOST_W + 0.5);
         }
       }
     }

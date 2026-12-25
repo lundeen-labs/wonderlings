@@ -66,4 +66,10 @@ describe("biome climate engine", () => {
     expect(LIVING_FRAG).toContain("uniform vec4 uRipples[4];");
     expect(LIVING_FRAG).toContain("uniform vec4 uHabitats[8];");
   });
+
+  it("samples uPaint with unwrapped coordinates and soft-focus mipmap outer bleed", () => {
+    expect(LIVING_FRAG).toContain("texture(uPaint, sampleUv)");
+    expect(LIVING_FRAG).toContain("textureLod(uPaint, sampleUv, lod)");
+    expect(LIVING_FRAG).not.toContain("clamp(uv + offset, vec2(0.001), vec2(0.999))");
+  });
 });

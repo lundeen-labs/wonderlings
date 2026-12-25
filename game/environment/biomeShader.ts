@@ -147,7 +147,18 @@ void main() {
     }
   }
 
-  vec3 col = texture(uPaint, clamp(uv + offset, vec2(0.001), vec2(0.999))).rgb;
+  // Both uPaint and uMask use MIRRORED_REPEAT; outside [0, 1] feather smoothly into a soft-focus
+  // mipmap bleed so margins never show clamped barcode stripes or sharp upside-down landmarks.
+  vec2 sampleUv = uv + offset;
+  vec2 outDist = max(vec2(0.0) - uv, uv - vec2(1.0));
+  float outside = max(outDist.x, outDist.y);
+  vec3 col = texture(uPaint, sampleUv).rgb;
+  if (outside > 0.0) {
+    float lod = clamp(outside * 36.0, 0.0, 5.0);
+    vec3 soft = textureLod(uPaint, sampleUv, lod).rgb;
+    float blend = smoothstep(0.0, 0.055, outside);
+    col = mix(col, mix(soft, uLightTint * 0.4 + soft * 0.6, 0.22 * blend), blend);
+  }
   col *= (1.0 - min(0.24, habitatShadow));
 
   // Calm water sunlight sheen (soft flow, non-flickering).

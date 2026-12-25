@@ -5,6 +5,7 @@
  * A land without an entry has no painting yet and its page shows its areas as cards.
  */
 
+import { coverRect } from "../game/environment/LivingPainting";
 import { BANNER_PX, fitBox, type MapFrame, type PaintRect, type Point } from "../worldmap/journey";
 import maps from "./land-maps.json";
 
@@ -70,4 +71,96 @@ export function landPlacement(map: LandMap, viewW: number, viewH: number, insets
   const innerW = Math.max(1, viewW - insets.left - insets.right); // width between the side insets
   const r = fitBox(box, map.width, map.height, innerW, viewH, frame); // placed in that width
   return { ...r, left: r.left + insets.left }; // shifted past the left inset
+}
+
+export interface FitLandOptions {
+  top: number;
+  bottom: number;
+  hasTop?: boolean;
+  hasLeft: boolean;
+  hasRight: boolean;
+  sideGutter: number;
+  signpostHeight: number;
+}
+
+type BoxRect = readonly [number, number, number, number];
+
+function overlapsRect(a: BoxRect, b: BoxRect): boolean {
+  return !(a[2] <= b[0] || a[0] >= b[2] || a[3] <= b[1] || a[1] >= b[3]);
+}
+
+function stationRect(p: Point, r: PaintRect, mapWidth: number): BoxRect {
+  const scale = r.width / mapWidth;
+  const guidePx = Math.max(48, Math.round(r.width * LAND_GUIDE_SHARE));
+  const sx = r.left + p.x * scale;
+  const sy = r.top + p.y * scale;
+  return [sx - guidePx * 0.6, sy - guidePx, sx + guidePx * 0.6, sy + guidePx * 0.15];
+}
+
+function pillRect(p: Point, r: PaintRect, mapWidth: number): BoxRect {
+  const scale = r.width / mapWidth;
+  const guidePx = Math.max(48, Math.round(r.width * LAND_GUIDE_SHARE));
+  const sx = r.left + p.x * scale;
+  const sy = r.top + p.y * scale;
+  const halfW = Math.max(guidePx * 0.6, 108);
+  return [sx - halfW, sy - guidePx - BANNER_PX, sx + halfW, sy - guidePx];
+}
+
+/**
+ * Full-bleed-first, band-aware placement for a painted land map: uses `coverRect` directly whenever
+ * every stage guide and its floating topic pill stay inside the viewport and clear of active chrome
+ * (zero out-of-bounds margins); otherwise falls back to a slim 16 px side margin expanding only when
+ * a station intersects an active mid-vertical signpost band.
+ */
+export function fitLandPlacement(map: LandMap, viewW: number, viewH: number, opts: FitLandOptions): PaintRect {
+  const bandHalf = opts.signpostHeight / 2 + 6;
+  const bandTop = viewH / 2 - bandHalf;
+  const bandBottom = viewH / 2 + bandHalf;
+  const pts = Object.values(map.stages);
+
+  const cov = coverRect(map.width / map.height, viewW, viewH);
+  const chrome: BoxRect[] = [
+    [0, 0, 280, 64],
+    [viewW / 2 - 190, Math.max(64, opts.top - 52), viewW / 2 + 190, opts.top],
+  ];
+  if (opts.hasTop) chrome.push([viewW / 2 - 120, 0, viewW / 2 + 120, opts.signpostHeight + 12]);
+  if (opts.bottom > 16) chrome.push([viewW / 2 - 120, viewH - opts.bottom, viewW / 2 + 120, viewH]);
+  if (opts.hasLeft) chrome.push([0, bandTop, opts.sideGutter, bandBottom]);
+  if (opts.hasRight) chrome.push([viewW - opts.sideGutter, bandTop, viewW, bandBottom]);
+
+  const coverFits = pts.every((p) => {
+    const body = stationRect(p, cov, map.width);
+    const pill = pillRect(p, cov, map.width);
+    for (const box of [body, pill]) {
+      if (box[0] < 4 || box[1] < 4 || box[2] > viewW - 4 || box[3] > viewH - 4) return false;
+      if (chrome.some((cr) => overlapsRect(box, cr))) return false;
+    }
+    return true;
+  });
+  if (coverFits) return cov;
+
+  let leftInset = opts.hasLeft ? 16 : 0;
+  let rightInset = opts.hasRight ? 16 : 0;
+
+  for (let i = 0; i < 2; i++) {
+    const r = landPlacement(map, viewW, viewH, { top: opts.top, bottom: opts.bottom, left: leftInset, right: rightInset });
+    let needLeft = false;
+    let needRight = false;
+    for (const p of pts) {
+      const body = stationRect(p, r, map.width);
+      const pill = pillRect(p, r, map.width);
+      const stTop = Math.min(body[1], pill[1]);
+      const stBottom = Math.max(body[3], pill[3]);
+      if (stBottom < bandTop || stTop > bandBottom) continue;
+      if (opts.hasLeft && body[0] < opts.sideGutter) needLeft = true;
+      if (opts.hasRight && body[2] > viewW - opts.sideGutter) needRight = true;
+    }
+    const nextLeft = needLeft ? opts.sideGutter : leftInset;
+    const nextRight = needRight ? opts.sideGutter : rightInset;
+    if (nextLeft === leftInset && nextRight === rightInset) return r;
+    leftInset = nextLeft;
+    rightInset = nextRight;
+  }
+
+  return landPlacement(map, viewW, viewH, { top: opts.top, bottom: opts.bottom, left: leftInset, right: rightInset });
 }

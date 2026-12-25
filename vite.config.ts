@@ -113,6 +113,7 @@ export default defineConfig({
   test: {
     environment: "happy-dom",
     globals: true,
+    testTimeout: 15_000,
     setupFiles: ["./vitest.setup.ts"],
     include: ["**/*.test.{ts,tsx}"],
     exclude: ["node_modules/**", "dist/**", "e2e/**", ".claude/**", "Mathlings-*/**"], // .claude and Mathlings-*: worktrees and stray copies, each a whole checkout

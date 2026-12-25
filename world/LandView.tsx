@@ -23,7 +23,7 @@ import { useMediaQuery } from "../game/viewport";
 import type { StoryState } from "../story/progress";
 import type { Place } from "../story/types";
 import { SUBJECT_LOOK } from "./graph";
-import { LAND_GUIDE_SHARE, landMap, landPlacement } from "./landMaps";
+import { fitLandPlacement, LAND_GUIDE_SHARE, landMap } from "./landMaps";
 import { type Bleed, LandBackdrop, LandStation, NO_BLEED } from "./LandPainting";
 import { AreaDot, GlobeButton, HostFace, SubjectBadge, SubjectIcon } from "./pieces";
 import { EDGE_OF, edgesWithArrows, SIGNPOST_COMPACT_W, SIGNPOST_H, SIGNPOST_W, Signposts } from "./Signposts";
@@ -203,9 +203,22 @@ export default function LandView({ landId, story, mastery, onOpenWorld, onGo, on
     paddingRight: edges.has("right") ? gutterX : 0, // clear of the east arrows
   };
   const painted = map !== null && wide; // held sideways with a painting: the areas stand on the map itself
+  const hasLeft = edges.has("left");
+  const hasRight = edges.has("right");
   const rect = useMemo(
-    () => (painted && map ? landPlacement(map, area.w, area.h, { top: area.hostBottom + 4, bottom: pad.paddingBottom + 4, left: pad.paddingLeft, right: pad.paddingRight }) : null),
-    [painted, map, area.w, area.h, area.hostBottom, pad.paddingBottom, pad.paddingLeft, pad.paddingRight],
+    () =>
+      painted && map
+        ? fitLandPlacement(map, area.w, area.h, {
+            top: area.hostBottom + 4,
+            bottom: pad.paddingBottom + 4,
+            hasTop: top,
+            hasLeft,
+            hasRight,
+            sideGutter: gutterX,
+            signpostHeight: SIGNPOST_H,
+          })
+        : null,
+    [painted, map, area.w, area.h, area.hostBottom, pad.paddingBottom, top, hasLeft, hasRight, gutterX],
   ); // where the painting goes so every guide and its card fit between the host and the arrows
   const guideSize = rect && map ? Math.max(48, Math.round(rect.width * LAND_GUIDE_SHARE)) : 0; // a guide's height on screen
   const still = usePoseOnly(reducedMotion, calmMode);
@@ -284,8 +297,8 @@ export default function LandView({ landId, story, mastery, onOpenWorld, onGo, on
         <div className="absolute inset-0 flex min-h-0 flex-col gap-1" style={pad}>
           {/* The host and a short line. */}
           <div ref={hostRef} data-testid="land-host" className="relative z-20 flex shrink-0 items-center gap-2 self-center">
-            <HostFace name={place.host.name} sprite={place.host.sprite} size={wide ? 34 : 44} calm={calmMode} reducedMotion={reducedMotion} /> {/* the land's host; smaller held sideways, where height is short */}
-            <p className="jg-speech relative m-0 rounded-2xl border-[3px] border-jg-ink bg-white px-3 py-1 text-sm font-bold leading-snug text-jg-ink min-[420px]:text-base short:text-sm">
+            <HostFace name={place.host.name} sprite={place.host.sprite} size={painted ? 28 : wide ? 34 : 44} calm={calmMode} reducedMotion={reducedMotion} /> {/* the land's host; smaller held sideways and on wide painted maps so it clears upper station pills */}
+            <p className={`jg-speech relative m-0 rounded-2xl border-[3px] border-jg-ink bg-white font-bold leading-snug text-jg-ink ${painted ? "max-w-[330px] px-2.5 py-0.5 text-[13px]" : "px-3 py-1 text-sm min-[420px]:text-base short:text-sm"}`}>
               {line} {/* e.g. "Newton is still painting this land!" */}
             </p>
           </div>
