@@ -28,7 +28,7 @@ const REACTION_MS = 2200;
 
 export function useHabitatInteraction(biomeId: string, residents: readonly HabitatResident[], still: boolean) {
   const ripplesRef = useRef<WorldRipple[]>([]);
-  const gustRef = useRef(biomeFor(biomeId).windBase);
+  const gustRef = useRef(0);
   const residentsRef = useRef(residents);
   residentsRef.current = residents;
   const brainsRef = useRef<Record<string, AnimalBrain>>({});
@@ -57,8 +57,8 @@ export function useHabitatInteraction(biomeId: string, residents: readonly Habit
       if (still) return;
       const now = performance.now();
       emitRipple(u, v, source === "gust" ? 0.65 : 1.0, now);
-      if (source === "gust") gustRef.current = Math.min(1.45, biomeFor(biomeId).windBase + biomeFor(biomeId).windGustAmp);
-      else gustRef.current = Math.min(1.35, gustRef.current + 0.35);
+      if (source === "gust") gustRef.current = Math.min(0.65, biomeFor(biomeId).windGustAmp);
+      else gustRef.current = Math.min(0.65, gustRef.current + 0.18);
       if (residentsRef.current.length === 0) return;
       setGust(gustRef.current);
 
@@ -90,9 +90,8 @@ export function useHabitatInteraction(biomeId: string, residents: readonly Habit
       ripplesRef.current = [];
       brainsRef.current = {};
       setReactions((prev) => (Object.keys(prev).length === 0 ? prev : {}));
-      const base = biomeFor(biomeId).windBase;
-      gustRef.current = base;
-      setGust((prev) => (prev === base ? prev : base));
+      gustRef.current = 0;
+      setGust((prev) => (prev === 0 ? prev : 0));
       return;
     }
     const climate = biomeFor(biomeId);
@@ -105,7 +104,7 @@ export function useHabitatInteraction(biomeId: string, residents: readonly Habit
       const now = performance.now();
       const tSec = now / 1000;
       const baseGust = computeAmbientGust(climate, tSec);
-      gustRef.current = gustRef.current * 0.85 + baseGust * 0.15;
+      gustRef.current = gustRef.current * 0.82 + baseGust * 0.18;
 
       if (residentsRef.current.length > 0) {
         setGust(gustRef.current);

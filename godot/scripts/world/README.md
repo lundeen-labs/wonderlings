@@ -12,6 +12,7 @@
 ## Progress Log
 
 ### 2026-12-25
+- Replaced continuous sine wind modulation in `living_jungle.gd` with an intermittent `17.6 s` raised-cosine breeze bell curve (resting at `0.0` ~75% of the cycle and peaking softly at `0.45`) verified by `test_living_world.gd`.
 - Updated `hammock_hollow` anchor in `living_jungle.gd` (`Vector2(1212, 752)`) to seat the new lounging `zen` sprite inside the rebuilt braided hammock foreground rim (`fg_map_canopy_wide.webp`) in sync with Web.
 
 ### 2026-12-22

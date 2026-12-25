@@ -6,7 +6,7 @@ shader_type canvas_item;
 
 uniform sampler2D mask_tex : hint_default_black, filter_linear;
 uniform float time_sec = 0.0;
-uniform float wind_gust = 0.35;
+uniform float wind_gust = 0.0;
 uniform float still_mode = 0.0;
 uniform vec4 ripples[4]; // (u, v, age_sec, strength)
 varying vec4 v_mod;
@@ -24,8 +24,8 @@ void fragment() {
 
 	// Soft masked foliage rustle and slow directional water flow; non-masked terrain holds steady
 	vec2 foliage_offset = vec2(
-		sin(uv.y * 15.0 + uv.x * 10.0 + time_sec * (0.58 + 0.18 * wind_gust)) * (0.00085 + wind_gust * 0.00065),
-		sin(uv.x * 12.0 + time_sec * 0.44) * 0.00028
+		sin(uv.y * 12.0 + uv.x * 7.5 + time_sec * 0.62) * (0.00008 + wind_gust * 0.00062),
+		sin(uv.x * 10.0 + time_sec * 0.46) * (0.00003 + wind_gust * 0.00022)
 	) * foliage * live;
 	vec2 water_offset = vec2(
 		sin(uv.y * 22.0 - time_sec * 0.75 + uv.x * 8.0) * 0.00075,
@@ -55,7 +55,7 @@ void fragment() {
 	float w2 = sin((uv.x + uv.y) * 34.0 - time_sec * 0.72) * cos(uv.x * 26.0 + time_sec * 0.56);
 	float sparkle = smoothstep(0.65, 1.0, 0.5 + 0.5 * w2) * water * live * 0.05;
 	float sunbeam = smoothstep(0.0, 1.0, 1.0 - (uv.x * 0.55 + uv.y * 0.75)) * 0.022;
-	float wind_wisp = smoothstep(0.35, 0.95, sin(uv.x * 7.5 - time_sec * (0.42 + 0.25 * wind_gust) + sin(uv.y * 4.5 + time_sec * 0.18) * 1.4)) * smoothstep(0.75, 0.12, uv.y) * live * (0.022 + 0.018 * wind_gust);
+	float wind_wisp = smoothstep(0.45, 0.96, sin(uv.x * 7.5 - time_sec * 0.45 + sin(uv.y * 4.5 + time_sec * 0.18) * 1.4)) * smoothstep(0.75, 0.12, uv.y) * live * (0.024 * wind_gust);
 	col.rgb += vec3(0.78, 0.94, 1.0) * (sparkle + ripple_glint * live);
 	col.rgb += vec3(1.0, 0.95, 0.78) * (sunbeam + wind_wisp);
 	col.rgb = clamp(col.rgb, vec3(0.0), vec3(1.0));

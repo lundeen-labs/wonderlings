@@ -97,7 +97,7 @@ var _env_shader: Shader
 var _env_mat: ShaderMaterial
 
 var _phase_s := 0.0
-var _wind_gust := 0.35
+var _wind_gust := 0.0
 var _ripples: Array = []
 
 
@@ -271,7 +271,12 @@ func step_motion(delta: float) -> void:
 		_pollen.visible = not still
 	if not still:
 		_phase_s += delta
-		_wind_gust = 0.28 + 0.18 * (0.5 + 0.5 * sin(_phase_s * 0.24))
+		var cycle := 17.6
+		var u := fposmod(_phase_s, cycle) / cycle
+		var bell := 0.0
+		if u >= 0.12 and u <= 0.37:
+			bell = 0.5 - 0.5 * cos(((u - 0.12) / 0.25) * TAU)
+		_wind_gust = 0.45 * bell
 		for i in range(_ripples.size() - 1, -1, -1):
 			var r: Vector4 = _ripples[i]
 			r.z += delta

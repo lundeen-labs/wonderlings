@@ -33,6 +33,21 @@ describe("biome climate engine", () => {
     }
   });
 
+  it("keeps wind calm most of the cycle and swells smoothly only during the periodic breeze window", () => {
+    const jungle = BIOME_CLIMATES.jungle;
+    const cycle = Math.max(12, jungle.gustPeriodSec * 1.6);
+    let calmCount = 0;
+    let peak = 0;
+    const samples = 40;
+    for (let i = 0; i < samples; i++) {
+      const g = computeAmbientGust(jungle, (i / samples) * cycle);
+      if (g === 0) calmCount++;
+      if (g > peak) peak = g;
+    }
+    expect(calmCount).toBeGreaterThan(samples * 0.65);
+    expect(peak).toBeCloseTo(jungle.windGustAmp, 2);
+  });
+
   it("exposes WebGL2 biome, ripple, and habitat uniforms in LIVING_FRAG", () => {
     expect(LIVING_VERT).toContain("#version 300 es");
     expect(LIVING_FRAG).toContain("uniform int uWeatherKind;");

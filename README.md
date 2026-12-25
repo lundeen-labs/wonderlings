@@ -126,6 +126,7 @@ No timers, no punitive streaks, no leaderboards, no loot/variable-ratio rewards.
 ## Progress Log
 
 ### 2026-12-25
+- Made environmental wind subtle and intermittent across Web (`game/environment/{biomes.ts,biomeShader.ts,useHabitatInteraction.ts,LivingPainting.tsx}`) and Godot 4 (`godot/shaders/living_environment.gdshader`, `godot/scripts/world/living_jungle.gd`): calm-by-default raised-cosine breeze (~25% active window per cycle, resting at `0` otherwise), constant-frequency sway with no phase whipsaw, gust-gated wind ribbons, and gentle constant particle drift while preserving calm water flow.
 - Redesigned and repositioned all path navigation signposts (`world/Signposts.tsx`, `worldmap/WorldMapView.tsx`, `world/LandView.tsx`) into high-contrast trail plaques with bold Okabe-Ito arrow medallions, host faces, readable destination land names, and responsive portrait tiles, and upgraded paging chevrons in `game/PagedGrid.tsx` (`64 px` SVG arrows) and `story/JournalView.tsx` (`56x48 px` SVG arrows).
 - Redrew and packed all lounging `zen` (sloth) frames in a prop-free U-shaped reclining posture (`base2`), added horizontal `base_scale` packing protection in `scripts/sprites/pack.py`, rebuilt the full golden braided front hammock crescent in `fg_map_canopy_wide.webp`, aligned `hammock_hollow` (`1212, 752`) across Web and Godot 4, and synced sprites into Godot.
 

@@ -113,8 +113,8 @@ void main() {
     cos(p.x * 18.0 - t * 0.60) * 0.00045
   ) * waterMask * uStrength.x * live;
   vec2 bushRustle = vec2(
-    sin(p.y * 14.0 + p.x * 9.0 + t * (0.58 + 0.18 * uWindGust)) * (0.00085 + 0.00055 * uWindGust),
-    sin(p.x * 12.0 + t * 0.44) * 0.00028
+    sin(p.y * 12.0 + p.x * 7.5 + t * 0.62) * (0.00008 + 0.00062 * uWindGust),
+    sin(p.x * 10.0 + t * 0.46) * (0.00003 + 0.00022 * uWindGust)
   ) * leafMask * uStrength.y * live;
   vec2 offset = waterFlow + bushRustle;
 
@@ -174,9 +174,9 @@ void main() {
     float across = s.x * 0.85 - s.y * 0.53;
     float rays = pow(0.5 + 0.5 * sin(across * 9.0 + t * 0.12 + sin(across * 2.7 + t * 0.07) * 2.0), 5.0);
     float reach = exp(-dot(s, vec2(0.53, 0.85)) * 1.25);
-    float windRibbon = smoothstep(0.35, 0.95, sin(su.x * 7.5 - t * (0.42 + 0.25 * uWindGust) + sin(su.y * 4.5 + t * 0.18) * 1.4)) * smoothstep(0.75, 0.12, su.y);
+    float windRibbon = smoothstep(0.45, 0.96, sin(su.x * 7.5 - t * 0.45 + sin(su.y * 4.5 + t * 0.18) * 1.4)) * smoothstep(0.75, 0.12, su.y);
     weatherLight = uLightTint * rays * reach * (0.075 + 0.015 * sin(t * 0.35))
-      + uLightTint * windRibbon * (0.032 + 0.024 * uWindGust);
+      + uLightTint * windRibbon * (0.028 * uWindGust);
   } else if (uWeatherKind == 1) {
     float c1 = sin(p.x * 26.0 + t * 0.9 + sin(p.y * 19.0 - t * 0.7));
     float c2 = cos(p.y * 23.0 - t * 0.8 + cos(p.x * 17.0 + t * 0.6));
@@ -193,8 +193,8 @@ void main() {
     float sheen = pow(0.5 + 0.5 * sin((s.x * 0.6 - s.y * 0.8) * 5.0 + t * 0.18), 3.0);
     weatherLight = uLightTint * sheen * 0.08;
   } else {
-    float wisp = pow(0.5 + 0.5 * sin(su.x * 11.0 - t * (0.35 + 0.2 * uWindGust) + sin(su.y * 6.0) * 1.8), 4.0);
-    weatherLight = uLightTint * wisp * smoothstep(0.85, 0.05, su.y) * 0.12;
+    float wisp = pow(0.5 + 0.5 * sin(su.x * 11.0 - t * 0.36 + sin(su.y * 6.0) * 1.8), 4.0);
+    weatherLight = uLightTint * wisp * smoothstep(0.85, 0.05, su.y) * (0.025 + 0.075 * uWindGust);
   }
   col = 1.0 - (1.0 - col) * (1.0 - weatherLight * (1.0 - uCalm * 0.55));
 
@@ -202,7 +202,7 @@ void main() {
   float part = 0.0;
   float hScale = max(1.0, uView.y);
   if (uParticleKind == 0) {
-    part = motes(px, hScale * 0.095, 0.08 + 0.14 * uWindGust, 0.12, t) * 0.20;
+    part = motes(px, hScale * 0.095, 0.06, 0.12, t) * 0.20;
   } else if (uParticleKind == 1) {
     part = bubblesLayer(px, hScale * 0.07, t, uWindGust) * 0.55 + bubblesLayer(px + 41.0, hScale * 0.11, t * 0.8, uWindGust) * 0.4;
   } else if (uParticleKind == 2) {
@@ -212,7 +212,7 @@ void main() {
   } else if (uParticleKind == 4) {
     part = snowOrPetals(px, hScale * 0.09, t, uWindGust, true) * 0.55;
   } else if (uParticleKind == 5) {
-    part = motes(px, hScale * 0.11, 0.35 + 0.25 * uWindGust, 0.03, t) * 0.22;
+    part = motes(px, hScale * 0.11, 0.24, 0.03, t) * 0.22;
   } else if (uParticleKind == 6) {
     part = stardustLayer(px, hScale * 0.085, t) * 0.65 + stardustLayer(px + 53.0, hScale * 0.14, t * 0.8) * 0.45;
   } else {

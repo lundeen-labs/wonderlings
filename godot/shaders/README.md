@@ -9,6 +9,9 @@ Unified 2D shaders so painted scenes, moving foliage/water, interactive tap ripp
 
 ## Progress Log
 
+### 2026-12-25
+- Defaulted `wind_gust` to `0.0` in `living_environment.gdshader`, removed constant wind-ribbon floors and gust-driven phase-speed modulation from `foliage_offset` and `wind_wisp`, and kept calm foliage sway barely perceptible between periodic breezes.
+
 ### 2026-12-10
 - Tuned `living_environment.gdshader` to restore calm mask-isolated laminar water flow (`m.r`), gentle bush/foliage rustling (`m.g`), water-only tap ripples, and soft wind ribbons while lowering water sparkle shimmer to `0.05` and keeping unmasked terrain rock-steady.
 - Removed geometric UV foliage/water warping from `living_environment.gdshader` to eliminate motion sickness while preserving calm water brightness shimmer and sunbeam lighting.

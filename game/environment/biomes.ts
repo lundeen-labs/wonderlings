@@ -291,11 +291,11 @@ export function biomeFor(landId: string): BiomeClimate {
   return BIOME_CLIMATES[landId as BiomeId] ?? BIOME_CLIMATES.jungle;
 }
 
-/** Deterministic smooth ambient wind gust wave (`0..1`) combining primary swell and overtone shimmer. */
+/** Calm-by-default intermittent ambient breeze envelope: rests at 0 most of the cycle and swells softly every so often. */
 export function computeAmbientGust(climateSpec: BiomeClimate, tSec: number): number {
-  const period = Math.max(2, climateSpec.gustPeriodSec);
-  const w1 = 0.5 + 0.5 * Math.sin((tSec * Math.PI * 2) / period);
-  const w2 = 0.5 + 0.5 * Math.sin((tSec * Math.PI * 2) / (period * 0.43) + 1.1);
-  const raw = climateSpec.windBase + climateSpec.windGustAmp * (w1 * 0.72 + w2 * 0.28);
-  return Math.max(0, Math.min(1.5, raw));
+  const cycle = Math.max(12, climateSpec.gustPeriodSec * 1.6);
+  const u = (((tSec % cycle) + cycle) % cycle) / cycle;
+  if (u < 0.12 || u > 0.37) return 0;
+  const bell = 0.5 - 0.5 * Math.cos(((u - 0.12) / 0.25) * Math.PI * 2);
+  return Math.max(0, Math.min(1.5, climateSpec.windGustAmp * bell));
 }

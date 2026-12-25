@@ -59,6 +59,27 @@ func test_lively_faces_and_grounded_non_wobbling_transforms() -> void:
 	assert_eq(rig.current_frame_name, "idle_01")
 
 
+func test_intermittent_breeze_rests_at_zero_then_swells_softly() -> void:
+	Game.reduced_motion = false
+	Game.calm_mode = false
+	Game.play_motion = true
+
+	var lj := LivingJungle.new()
+	lj.size = Vector2(1280, 800)
+	add_child_autofree(lj)
+	await wait_process_frames(2)
+
+	var calm_steps := 0
+	var peak := 0.0
+	for _i in 176:
+		lj.step_motion(0.1)
+		if lj._wind_gust == 0.0:
+			calm_steps += 1
+		peak = maxf(peak, lj._wind_gust)
+	assert_gt(calm_steps, 115, "ambient wind rests at 0.0 for most of the 17.6 s cycle")
+	assert_almost_eq(peak, 0.45, 0.02, "breeze swells smoothly to gentle peak")
+
+
 func test_animal_ai_runs_independent_autonomous_loops_and_acknowledges_player() -> void:
 	var ai_a := AnimalAI.new("beaker")
 	var ai_b := AnimalAI.new("zen")

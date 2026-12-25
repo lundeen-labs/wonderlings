@@ -206,7 +206,7 @@ export function LivingPainting({
           g.uniform3f(uLightTint, climate.lightTint[0], climate.lightTint[1], climate.lightTint[2]);
           g.uniform3f(uParticleTint, climate.particleTint[0], climate.particleTint[1], climate.particleTint[2]);
           g.uniform2f(uStrength, climate.waterStrength, climate.foliageStrength);
-          g.uniform1f(uWindGust, s.still ? 0.15 : (s.gustRef?.current ?? computeAmbientGust(climate, tSec)));
+          g.uniform1f(uWindGust, s.still ? 0.0 : (s.gustRef?.current ?? computeAmbientGust(climate, tSec)));
 
           if (s.still || !s.ripplesRef?.current?.length) {
             g.uniform4fv(uRipples, EMPTY_RIPPLES);

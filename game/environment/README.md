@@ -23,6 +23,9 @@ Renders parallax land backdrops, interactive living scenes, and sprite-loop sunb
 
 ## Progress Log
 
+### 2026-12-25
+- Replaced continuous wind sway with a calm-by-default intermittent raised-cosine breeze envelope (`computeAmbientGust` in `biomes.ts`: active ~25% of each cycle, resting at `0` otherwise), initialized and reset `gustRef` to `0` in `useHabitatInteraction.ts` and `LivingPainting.tsx`, softened tap gust impulses, removed constant wind/ribbon phase whipsaw in `biomeShader.ts`, and stabilized pollen/dust drift speed with water flow preserved (`biomes.test.ts`).
+
 ### 2026-12-10 (Biome Weather & Ecological Habitats)
 - Tuned `biomeShader.ts` to cut bright sparkle motes by ~73% (`h < 0.94`, slow non-flickering glow, single sparse wind-drifted layer), restore calm mask-isolated laminar water flow (`m.r`), soft foliage/bush rustling (`m.g`), and subtle sunlit wind ribbons while keeping non-masked terrain rock-steady (zero motion sickness).
 - Added `animalBehavior.ts` / `animalBehavior.test.ts` replacing the synchronized relay in `useHabitatInteraction.ts` with independent per-animal AI schedules, zeroed UV foliage/water warp in `biomeShader.ts`, and grounded `habitatPoseStyle` in `habitat.ts` to eliminate motion sickness.
