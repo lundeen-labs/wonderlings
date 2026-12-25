@@ -51,9 +51,14 @@ preview). Tests: `e2e/sound.spec.ts` with the fixture in `e2e/soundFixture.ts`, 
 `sound.test.ts`, `soundEngine.test.ts`, `speakWithName.test.ts`, `speech.test.ts`, `sprite.test.ts`,
 `tapSfx.test.ts`, `volume.test.ts`, `weld.test.ts`.
 
+## Tried, Superseded & Do-Not-Duplicate
+
+- **Per-Test 15 s Determinism Timeout (Superseded 2026-12-25)**: A temporary 15,000 ms timeout added to the determinism test in `lines.test.ts` was reverted once `testTimeout: 15_000` was set globally in `vite.config.ts` (note: line 78's earlier coverage test timeout remains intact).
+
 ## Progress Log
 
 ### 2026-12-25
+- Reverted the temporary per-test 15,000 ms timeout on the determinism test in `lines.test.ts` after replacing it with the global `testTimeout: 15_000` configuration in `vite.config.ts`.
 - Attached a non-enumerable writable `__default` entry (`[0, totalDurationMs]`) to the Howler sprite map in `sprite.ts` preventing Howler 2.2.4's HTML5 `_endListener` from throwing on WebM Blob `Infinity` durations (`sprite.test.ts`), and gave the full narration-line coverage test in `lines.test.ts` a 15 s timeout margin under parallel load.
 
 ### 2026-12-10
