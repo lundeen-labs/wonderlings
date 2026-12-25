@@ -192,6 +192,17 @@ describe("narration sprite", () => {
     expect(spriteLineDurationMs("constructor")).toBeNull();
   });
 
+  it("attaches a non-enumerable writable __default sprite entry so Howler HTML5 never throws on Infinity duration", async () => {
+    stubNetwork();
+    await loadNarrationSprite();
+    const sprite = howlState.instances[0].options.sprite as Record<string, [number, number]>;
+    expect(sprite.__default).toEqual([0, 3650]);
+    expect(Object.keys(sprite)).toEqual(["n0000000000000a", "n0000000000000b"]);
+    expect(spriteHasLine("__default")).toBe(false);
+    sprite.__default[1] = 4000;
+    expect(sprite.__default[1]).toBe(4000);
+  });
+
   it("reports a clip's real length: the recorded length, played as recorded (the slow speed is baked in)", async () => {
     stubNetwork();
     await loadNarrationSprite();

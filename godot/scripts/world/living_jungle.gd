@@ -98,6 +98,7 @@ var _env_mat: ShaderMaterial
 
 var _phase_s := 0.0
 var _wind_gust := 0.0
+var _tap_gust := 0.0
 var _ripples: Array = []
 
 
@@ -173,6 +174,8 @@ func emit_disturbance(u: float, v: float, animal_id := "") -> void:
 	_ripples.append(Vector4(clampf(u, 0.0, 1.0), clampf(v, 0.0, 1.0), 0.0, 0.95))
 	if _ripples.size() > 4:
 		_ripples.pop_front()
+	if Game.motion_allowed():
+		_tap_gust = minf(0.65, _tap_gust + 0.18)
 	if animal_id != "":
 		for st in active_stations:
 			if st.guide_id == animal_id and st.rig != null and Game.motion_allowed():
@@ -271,12 +274,20 @@ func step_motion(delta: float) -> void:
 		_pollen.visible = not still
 	if not still:
 		_phase_s += delta
-		var cycle := 17.6
-		var u := fposmod(_phase_s, cycle) / cycle
+		var base_cycle := 17.6
+		var idx := floorf(_phase_s / base_cycle)
+		var jitter := fposmod(absf(sin(idx * 12.9898 + 78.233)), 1.0)
+		var start := 0.1 + jitter * 0.52
+		var width := 0.22
+		var u := fposmod(_phase_s, base_cycle) / base_cycle
 		var bell := 0.0
-		if u >= 0.12 and u <= 0.37:
-			bell = 0.5 - 0.5 * cos(((u - 0.12) / 0.25) * TAU)
-		_wind_gust = 0.45 * bell
+		if u >= start and u <= start + width:
+			bell = 0.5 - 0.5 * cos(((u - start) / width) * TAU)
+		var ambient := 0.45 * bell
+		_tap_gust = lerpf(_tap_gust, 0.0, clampf(delta * 1.4, 0.0, 1.0))
+		if _tap_gust < 0.005:
+			_tap_gust = 0.0
+		_wind_gust = minf(0.65, maxf(ambient, _tap_gust))
 		for i in range(_ripples.size() - 1, -1, -1):
 			var r: Vector4 = _ripples[i]
 			r.z += delta
@@ -286,6 +297,7 @@ func step_motion(delta: float) -> void:
 				_ripples[i] = r
 	else:
 		_wind_gust = 0.0
+		_tap_gust = 0.0
 		_ripples.clear()
 
 	if _env_mat != null:

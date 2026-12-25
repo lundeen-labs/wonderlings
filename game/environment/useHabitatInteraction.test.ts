@@ -85,6 +85,24 @@ describe("useHabitatInteraction", () => {
       vi.advanceTimersByTime(1000);
     });
     expect(result.current.ripplesRef.current).toEqual([]);
+    expect(result.current.gustRef.current).toBe(0);
+    unmount();
+  });
+
+  it("initializes gustRef to 0, clamps tap impulses to 0.65, and decays cleanly", () => {
+    vi.useFakeTimers();
+    const { result, unmount } = renderHook(() => useHabitatInteraction("jungle", REEF_RESIDENTS, false));
+    expect(result.current.gustRef.current).toBe(0);
+
+    act(() => {
+      for (let i = 0; i < 6; i++) result.current.emitDisturbance(0.4, 0.5, "tap");
+    });
+    expect(result.current.gustRef.current).toBeCloseTo(0.65, 3);
+
+    act(() => {
+      vi.advanceTimersByTime(640);
+    });
+    expect(result.current.gustRef.current).toBeLessThan(0.65);
     unmount();
   });
 });

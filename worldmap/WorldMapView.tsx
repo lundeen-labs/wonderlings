@@ -232,13 +232,16 @@ export default function WorldMapView({
         </div>
       )}
       {/* A small see-through title in the top-left corner (beside the globe), so the painting, not the words, fills the screen. */}
-      <header className={`absolute top-2 z-30 flex items-baseline gap-2 whitespace-nowrap max-[480px]:flex-col max-[480px]:items-start max-[480px]:gap-0 ${onOpenWorld ? "left-[4.5rem] short:left-[4.25rem]" : "left-3"} rounded-2xl border-2 border-jg-ink/50 bg-white/70 px-3 py-1 text-jg-ink shadow-[0_2px_0_rgba(43,35,64,0.2)] backdrop-blur-sm short:top-1 ${onOpenWorld ? "" : "short:left-2"} short:px-2 short:py-0.5`}>
+      <header
+        className={`absolute top-2 z-30 flex items-baseline gap-2 whitespace-nowrap max-[480px]:flex-col max-[480px]:items-start max-[480px]:gap-0 ${onOpenWorld ? "left-[4.5rem] short:left-[4.25rem]" : "left-3"} rounded-2xl border-2 border-jg-ink/50 bg-white/70 ${layout.name === "portrait" ? "px-2" : "px-3"} py-1 text-jg-ink shadow-[0_2px_0_rgba(43,35,64,0.2)] backdrop-blur-sm short:top-1 ${onOpenWorld ? "" : "short:left-2"} short:px-2 short:py-0.5`}
+        style={layout.name === "portrait" ? { maxWidth: "calc(100% - 9rem)" } : undefined}
+      >
         {/* the game's name, with the child's buddy beside it when one is picked */}
-        <h1 className="m-0 flex items-center gap-1 text-xl font-black tracking-tight md:text-2xl short:text-base!">
+        <h1 className={`m-0 flex items-center gap-1 ${layout.name === "portrait" ? "text-base" : "text-xl md:text-2xl"} font-black tracking-tight short:text-base!`}>
           {buddy && <img data-testid="map-buddy" src={buddy.src} alt={`${buddy.name}, your buddy`} className="h-7 w-7 object-contain short:h-5 short:w-5" />} {/* the buddy, small */}
           Wonderlings Jungle
           <span data-testid="jungle-host" className="ml-1 inline-flex">
-            <HostFace name={JUNGLE_HOST.name} sprite={JUNGLE_HOST.sprite} size={shortScreen ? 22 : 30} calm={calmMode} reducedMotion /> {/* Newton, the Jungle's host, beside its name as every land page shows its host */}
+            <HostFace name={JUNGLE_HOST.name} sprite={JUNGLE_HOST.sprite} size={compact ? 22 : 30} calm={calmMode} reducedMotion /> {/* Newton, the Jungle's host, beside its name as every land page shows its host */}
           </span>
         </h1>
         {/* the one instruction, smaller, with the child's name when there is one */}

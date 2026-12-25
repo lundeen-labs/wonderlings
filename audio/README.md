@@ -53,5 +53,8 @@ preview). Tests: `e2e/sound.spec.ts` with the fixture in `e2e/soundFixture.ts`, 
 
 ## Progress Log
 
+### 2026-12-25
+- Attached a non-enumerable writable `__default` entry (`[0, totalDurationMs]`) to the Howler sprite map in `sprite.ts` preventing Howler 2.2.4's HTML5 `_endListener` from throwing on WebM Blob `Infinity` durations (`sprite.test.ts`), and gave the full narration-line coverage test in `lines.test.ts` a 15 s timeout margin under parallel load.
+
 ### 2026-12-10
 - Synced complete test and helper file inventory (`chimes.ts`, `fakeAudio.ts`, and 22 co-located `.test.ts[x]` suites).

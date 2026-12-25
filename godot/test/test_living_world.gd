@@ -79,6 +79,14 @@ func test_intermittent_breeze_rests_at_zero_then_swells_softly() -> void:
 	assert_gt(calm_steps, 115, "ambient wind rests at 0.0 for most of the 17.6 s cycle")
 	assert_almost_eq(peak, 0.45, 0.02, "breeze swells smoothly to gentle peak")
 
+	# Tap gust impulse is damped, capped at 0.65, and decays back toward 0.0
+	for _j in 6:
+		lj.emit_disturbance(0.5, 0.5)
+	assert_almost_eq(lj._tap_gust, 0.65, 0.01, "tap gust capped at 0.65")
+	for _k in 60:
+		lj.step_motion(0.1)
+	assert_eq(lj._tap_gust, 0.0, "tap gust decays cleanly to 0.0")
+
 
 func test_animal_ai_runs_independent_autonomous_loops_and_acknowledges_player() -> void:
 	var ai_a := AnimalAI.new("beaker")

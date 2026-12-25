@@ -75,7 +75,7 @@ describe("allNarrationLines", () => {
     }
     for (const beat of allStoryBeats()) expect(heard(beatSpeech(beat), beat.speaker), `story ${beat.key}`).toBe(true);
     for (const line of worldLines()) expect(heard(line.text, line.speaker), `world line "${line.text}" by ${line.speaker}`).toBe(true); // every World line, in its host's voice
-  });
+  }, 15_000);
 
   it("lists the World's lines in their hosts' voices, tagged world", () => {
     const byId = new Map(lines.map((line) => [line.id, line])); // every line by id

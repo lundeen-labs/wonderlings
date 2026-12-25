@@ -33,19 +33,30 @@ describe("biome climate engine", () => {
     }
   });
 
-  it("keeps wind calm most of the cycle and swells smoothly only during the periodic breeze window", () => {
+  it("keeps wind calm most of each cycle and varies breeze timing across consecutive cycles", () => {
     const jungle = BIOME_CLIMATES.jungle;
-    const cycle = Math.max(12, jungle.gustPeriodSec * 1.6);
-    let calmCount = 0;
-    let peak = 0;
-    const samples = 40;
-    for (let i = 0; i < samples; i++) {
-      const g = computeAmbientGust(jungle, (i / samples) * cycle);
-      if (g === 0) calmCount++;
-      if (g > peak) peak = g;
-    }
-    expect(calmCount).toBeGreaterThan(samples * 0.65);
-    expect(peak).toBeCloseTo(jungle.windGustAmp, 2);
+    const cycle = Math.max(14, jungle.gustPeriodSec * 1.6);
+    const sampleCycle = (offset: number) => {
+      let calmCount = 0;
+      let peak = 0;
+      let peakAt = 0;
+      const samples = 50;
+      for (let i = 0; i < samples; i++) {
+        const g = computeAmbientGust(jungle, offset * cycle + (i / samples) * cycle);
+        if (g === 0) calmCount++;
+        if (g > peak) {
+          peak = g;
+          peakAt = i / samples;
+        }
+      }
+      return { calmCount, peak, peakAt, samples };
+    };
+    const c0 = sampleCycle(0);
+    const c1 = sampleCycle(1);
+    expect(c0.calmCount).toBeGreaterThan(c0.samples * 0.65);
+    expect(c0.peak).toBeCloseTo(jungle.windGustAmp, 2);
+    expect(c1.calmCount).toBeGreaterThan(c1.samples * 0.65);
+    expect(Math.abs(c0.peakAt - c1.peakAt)).toBeGreaterThan(0.05);
   });
 
   it("exposes WebGL2 biome, ripple, and habitat uniforms in LIVING_FRAG", () => {

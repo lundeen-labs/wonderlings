@@ -111,6 +111,17 @@ async function loadSprite(): Promise<boolean> {
     const src = objectUrl;
     const { Howl } = howlerModule;
 
+    const totalDurationMs = Math.max(1, ...Object.values(manifest).map(([s, d]) => s + d));
+    const howlSprite: SpriteManifest = { ...manifest };
+    // Howler 2.2.4 HTML5 _endListener reads `_sprite.__default[1]` when a WebM Blob reports Infinity duration;
+    // attach a non-enumerable writable entry so it never throws while keeping manifest keys clean.
+    Object.defineProperty(howlSprite, "__default", {
+      value: [0, totalDurationMs],
+      writable: true,
+      configurable: true,
+      enumerable: false,
+    });
+
     const howl = await new Promise<HowlInstance>((resolve, reject) => {
       const instance: HowlInstance = new Howl({
         src: [src],
@@ -119,7 +130,7 @@ async function loadSprite(): Promise<boolean> {
         preload: true,
         // No rate: every clip is recorded at the slow speaking speed already (scripts/narration/toon.py), so it plays as
         // recorded. Slowing it here too stretched it twice and sounded echoey (2026-11-03).
-        sprite: manifest,
+        sprite: howlSprite,
         onload: () => resolve(instance),
         onloaderror: (_id, error) => reject(new Error(`narration sprite failed to decode: ${String(error)}`)),
       });

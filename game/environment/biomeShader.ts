@@ -113,8 +113,8 @@ void main() {
     cos(p.x * 18.0 - t * 0.60) * 0.00045
   ) * waterMask * uStrength.x * live;
   vec2 bushRustle = vec2(
-    sin(p.y * 12.0 + p.x * 7.5 + t * 0.62) * (0.00008 + 0.00062 * uWindGust),
-    sin(p.x * 10.0 + t * 0.46) * (0.00003 + 0.00022 * uWindGust)
+    sin(p.y * 12.0 + p.x * 7.5 + t * 0.62) * (0.00058 * uWindGust),
+    sin(p.x * 10.0 + t * 0.46) * (0.00020 * uWindGust)
   ) * leafMask * uStrength.y * live;
   vec2 offset = waterFlow + bushRustle;
 
@@ -194,7 +194,7 @@ void main() {
     weatherLight = uLightTint * sheen * 0.08;
   } else {
     float wisp = pow(0.5 + 0.5 * sin(su.x * 11.0 - t * 0.36 + sin(su.y * 6.0) * 1.8), 4.0);
-    weatherLight = uLightTint * wisp * smoothstep(0.85, 0.05, su.y) * (0.025 + 0.075 * uWindGust);
+    weatherLight = uLightTint * wisp * smoothstep(0.85, 0.05, su.y) * (0.085 * uWindGust);
   }
   col = 1.0 - (1.0 - col) * (1.0 - weatherLight * (1.0 - uCalm * 0.55));
 

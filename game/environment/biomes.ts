@@ -60,7 +60,6 @@ export interface BiomeClimate {
   readonly ambientFilter: string;
   readonly waterStrength: number;
   readonly foliageStrength: number;
-  readonly windBase: number;
   readonly windGustAmp: number;
   readonly gustPeriodSec: number;
   readonly backdropBg: string;
@@ -85,7 +84,6 @@ export const BIOME_CLIMATES: Record<BiomeId, BiomeClimate> = {
     ambientFilter: "drop-shadow(0 2px 3px rgba(38, 72, 34, 0.25)) saturate(1.04)",
     waterStrength: 1.0,
     foliageStrength: 1.0,
-    windBase: 0.35,
     windGustAmp: 0.45,
     gustPeriodSec: 11.0,
     backdropBg: "#3f8f4f",
@@ -100,7 +98,6 @@ export const BIOME_CLIMATES: Record<BiomeId, BiomeClimate> = {
     ambientFilter: "drop-shadow(0 2px 4px rgba(14, 92, 128, 0.32)) brightness(0.99)",
     waterStrength: 1.35,
     foliageStrength: 1.15,
-    windBase: 0.45,
     windGustAmp: 0.35,
     gustPeriodSec: 9.0,
     backdropBg: "#1e6888",
@@ -115,7 +112,6 @@ export const BIOME_CLIMATES: Record<BiomeId, BiomeClimate> = {
     ambientFilter: "drop-shadow(0 3px 4px rgba(64, 112, 168, 0.22)) brightness(1.02)",
     waterStrength: 0.9,
     foliageStrength: 1.25,
-    windBase: 0.65,
     windGustAmp: 0.6,
     gustPeriodSec: 8.5,
     backdropBg: "#5ba6d6",
@@ -130,7 +126,6 @@ export const BIOME_CLIMATES: Record<BiomeId, BiomeClimate> = {
     ambientFilter: "drop-shadow(0 2px 3px rgba(138, 86, 36, 0.26)) sepia(0.06)",
     waterStrength: 0.7,
     foliageStrength: 0.85,
-    windBase: 0.55,
     windGustAmp: 0.5,
     gustPeriodSec: 12.0,
     backdropBg: "#d69956",
@@ -145,7 +140,6 @@ export const BIOME_CLIMATES: Record<BiomeId, BiomeClimate> = {
     ambientFilter: "drop-shadow(0 2px 3px rgba(56, 86, 128, 0.25)) saturate(0.96)",
     waterStrength: 0.9,
     foliageStrength: 1.15,
-    windBase: 0.6,
     windGustAmp: 0.55,
     gustPeriodSec: 9.5,
     backdropBg: "#5d7d9c",
@@ -160,7 +154,6 @@ export const BIOME_CLIMATES: Record<BiomeId, BiomeClimate> = {
     ambientFilter: "drop-shadow(0 2px 3px rgba(124, 82, 32, 0.24)) saturate(1.05)",
     waterStrength: 0.9,
     foliageStrength: 1.2,
-    windBase: 0.5,
     windGustAmp: 0.45,
     gustPeriodSec: 10.5,
     backdropBg: "#c99648",
@@ -175,7 +168,6 @@ export const BIOME_CLIMATES: Record<BiomeId, BiomeClimate> = {
     ambientFilter: "drop-shadow(0 2px 4px rgba(48, 132, 168, 0.26)) brightness(1.01)",
     waterStrength: 1.0,
     foliageStrength: 0.75,
-    windBase: 0.55,
     windGustAmp: 0.5,
     gustPeriodSec: 10.0,
     backdropBg: "#396e94",
@@ -190,7 +182,6 @@ export const BIOME_CLIMATES: Record<BiomeId, BiomeClimate> = {
     ambientFilter: "drop-shadow(0 0 6px rgba(130, 155, 255, 0.32))",
     waterStrength: 0.25,
     foliageStrength: 0.35,
-    windBase: 0.18,
     windGustAmp: 0.22,
     gustPeriodSec: 13.5,
     backdropBg: "#1b2448",
@@ -205,7 +196,6 @@ export const BIOME_CLIMATES: Record<BiomeId, BiomeClimate> = {
     ambientFilter: "drop-shadow(0 2px 3px rgba(24, 82, 88, 0.25)) saturate(1.04)",
     waterStrength: 1.4,
     foliageStrength: 1.15,
-    windBase: 0.45,
     windGustAmp: 0.4,
     gustPeriodSec: 9.0,
     backdropBg: "#2f6f8f",
@@ -220,7 +210,6 @@ export const BIOME_CLIMATES: Record<BiomeId, BiomeClimate> = {
     ambientFilter: "drop-shadow(0 2px 3px rgba(64, 92, 34, 0.22)) saturate(1.03)",
     waterStrength: 0.9,
     foliageStrength: 1.25,
-    windBase: 0.42,
     windGustAmp: 0.48,
     gustPeriodSec: 10.0,
     backdropBg: "#5f8c46",
@@ -235,7 +224,6 @@ export const BIOME_CLIMATES: Record<BiomeId, BiomeClimate> = {
     ambientFilter: "drop-shadow(0 2px 3px rgba(72, 58, 44, 0.22))",
     waterStrength: 0.85,
     foliageStrength: 0.95,
-    windBase: 0.35,
     windGustAmp: 0.35,
     gustPeriodSec: 12.0,
     backdropBg: "#7f8f6e",
@@ -250,7 +238,6 @@ export const BIOME_CLIMATES: Record<BiomeId, BiomeClimate> = {
     ambientFilter: "drop-shadow(0 2px 3px rgba(42, 78, 32, 0.26)) saturate(1.04)",
     waterStrength: 0.95,
     foliageStrength: 1.15,
-    windBase: 0.38,
     windGustAmp: 0.42,
     gustPeriodSec: 11.5,
     backdropBg: "#3d7a42",
@@ -265,7 +252,6 @@ export const BIOME_CLIMATES: Record<BiomeId, BiomeClimate> = {
     ambientFilter: "drop-shadow(0 2px 3px rgba(128, 62, 36, 0.26)) saturate(1.03)",
     waterStrength: 0.85,
     foliageStrength: 0.85,
-    windBase: 0.52,
     windGustAmp: 0.5,
     gustPeriodSec: 10.5,
     backdropBg: "#b86842",
@@ -280,7 +266,6 @@ export const BIOME_CLIMATES: Record<BiomeId, BiomeClimate> = {
     ambientFilter: "drop-shadow(0 2px 3px rgba(32, 68, 74, 0.28)) saturate(0.95)",
     waterStrength: 1.25,
     foliageStrength: 1.1,
-    windBase: 0.48,
     windGustAmp: 0.42,
     gustPeriodSec: 9.5,
     backdropBg: "#3b6b6b",
@@ -291,11 +276,15 @@ export function biomeFor(landId: string): BiomeClimate {
   return BIOME_CLIMATES[landId as BiomeId] ?? BIOME_CLIMATES.jungle;
 }
 
-/** Calm-by-default intermittent ambient breeze envelope: rests at 0 most of the cycle and swells softly every so often. */
+/** Calm-by-default, non-repeating jittered ambient breeze: rests at 0 ~78% of each cycle and swells organically. */
 export function computeAmbientGust(climateSpec: BiomeClimate, tSec: number): number {
-  const cycle = Math.max(12, climateSpec.gustPeriodSec * 1.6);
-  const u = (((tSec % cycle) + cycle) % cycle) / cycle;
-  if (u < 0.12 || u > 0.37) return 0;
-  const bell = 0.5 - 0.5 * Math.cos(((u - 0.12) / 0.25) * Math.PI * 2);
+  const baseCycle = Math.max(14, climateSpec.gustPeriodSec * 1.6);
+  const idx = Math.floor(tSec / baseCycle);
+  const jitter = Math.abs(Math.sin(idx * 12.9898 + 78.233)) % 1;
+  const start = 0.1 + jitter * 0.52;
+  const width = 0.22;
+  const u = (((tSec % baseCycle) + baseCycle) % baseCycle) / baseCycle;
+  if (u < start || u > start + width) return 0;
+  const bell = 0.5 - 0.5 * Math.cos(((u - start) / width) * Math.PI * 2);
   return Math.max(0, Math.min(1.5, climateSpec.windGustAmp * bell));
 }

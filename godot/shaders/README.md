@@ -10,6 +10,7 @@ Unified 2D shaders so painted scenes, moving foliage/water, interactive tap ripp
 ## Progress Log
 
 ### 2026-12-25
+- Zeroed residual calm-air foliage sway floor in `living_environment.gdshader` so leaves hold completely still between periodic breezes and tap gusts.
 - Defaulted `wind_gust` to `0.0` in `living_environment.gdshader`, removed constant wind-ribbon floors and gust-driven phase-speed modulation from `foliage_offset` and `wind_wisp`, and kept calm foliage sway barely perceptible between periodic breezes.
 
 ### 2026-12-10

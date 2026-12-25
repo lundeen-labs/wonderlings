@@ -24,8 +24,8 @@ void fragment() {
 
 	// Soft masked foliage rustle and slow directional water flow; non-masked terrain holds steady
 	vec2 foliage_offset = vec2(
-		sin(uv.y * 12.0 + uv.x * 7.5 + time_sec * 0.62) * (0.00008 + wind_gust * 0.00062),
-		sin(uv.x * 10.0 + time_sec * 0.46) * (0.00003 + wind_gust * 0.00022)
+		sin(uv.y * 12.0 + uv.x * 7.5 + time_sec * 0.62) * (wind_gust * 0.00058),
+		sin(uv.x * 10.0 + time_sec * 0.46) * (wind_gust * 0.00020)
 	) * foliage * live;
 	vec2 water_offset = vec2(
 		sin(uv.y * 22.0 - time_sec * 0.75 + uv.x * 8.0) * 0.00075,

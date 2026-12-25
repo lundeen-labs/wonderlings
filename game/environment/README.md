@@ -24,6 +24,7 @@ Renders parallax land backdrops, interactive living scenes, and sprite-loop sunb
 ## Progress Log
 
 ### 2026-12-25
+- Removed unused `windBase` from `BiomeClimate` (`biomes.ts`), upgraded `computeAmbientGust` to a deterministic non-repeating jittered intermittent breeze, zeroed residual calm-air foliage and sky-breeze wisp floors in `biomeShader.ts`, and added jittered-cycle and gust-impulse assertions (`biomes.test.ts`, `useHabitatInteraction.test.ts`).
 - Replaced continuous wind sway with a calm-by-default intermittent raised-cosine breeze envelope (`computeAmbientGust` in `biomes.ts`: active ~25% of each cycle, resting at `0` otherwise), initialized and reset `gustRef` to `0` in `useHabitatInteraction.ts` and `LivingPainting.tsx`, softened tap gust impulses, removed constant wind/ribbon phase whipsaw in `biomeShader.ts`, and stabilized pollen/dust drift speed with water flow preserved (`biomes.test.ts`).
 
 ### 2026-12-10 (Biome Weather & Ecological Habitats)
