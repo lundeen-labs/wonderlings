@@ -573,5 +573,37 @@ class TestContactSheet(unittest.TestCase):
             self.assertEqual([p.name for p in contact_sheet.maps(raw)], ["maps_reef.png"])
 
 
+class GeminiPromptTests(unittest.TestCase):
+    """docs/product/gemini-prompts.md (MA1-T68): one prompt per animal and land, with the kit's shape and background."""
+
+    def test_one_prompt_per_animal_and_land(self):
+        import gemini_prompts
+
+        p = gemini_prompts.prompts()
+        self.assertEqual(sorted(a for a, _, _ in p["animals"]), sorted(chibi.ANIMALS))
+        self.assertEqual(sorted(l for l, _, _ in p["lands"]), sorted(chibi.LANDS))
+        self.assertEqual((len(p["animals"]), len(p["lands"])), (67, 14))
+
+    def test_shape_and_background(self):
+        import gemini_prompts
+
+        p = gemini_prompts.prompts()
+        for aid, _, text in p["animals"]:
+            self.assertIn("1:1", text, aid)
+            self.assertIn("#FFFFFF", text, aid)
+            self.assertIn(chibi.look(aid), text, aid)
+        for lid, _, text in p["lands"]:
+            self.assertIn("16:9", text, lid)
+            self.assertIn("no animals", text, lid)
+        for _, _, text in p["animals"] + p["lands"]:
+            self.assertNotIn("..", text)
+
+    def test_document_is_up_to_date(self):
+        import gemini_prompts
+
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(gemini_prompts.main(["--check"]), 0, "run python scripts/sprites/gemini_prompts.py")
+
+
 if __name__ == "__main__":
     unittest.main()

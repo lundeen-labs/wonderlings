@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animation review list</title>
+<meta name="claude:search" content="A review list of every planned chibi animation in a children's learning game: 67 animals, each with its land, home place, idle routine and signature action, and 14 lands with their ambient loops and background motion. Reviewers mark each item approved or needing a change, add a note, and copy their notes. Laid out as a world grid of lands over cards, like an animation bible or production checklist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#10201a);--ink:light-dark(#1d2a22,#eef4ec);--soft:light-dark(#5b6b60,#a9bcae);--card:light-dark(#ffffff,#172b23);--line:light-dark(#e3e6d8,#2b4237);--leaf:#1f6b3a;--leafd:#14482a;--sun:#ffcf3f;--math:#0072B2;--reading:#E69F00;--science:#009E73;--change:#D55E00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2","Atkinson Hyperlegible",system-ui,sans-serif;line-height:1.05;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:linear-gradient(160deg,var(--leaf),var(--leafd));color:#fff}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,48px);align-items:center}
+header h1{font-size:clamp(34px,5vw,52px)}
+header p{max-width:60ch;color:#e5f3e7;margin:.7em 0 0}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:20px}
+.facts b{display:block;font:800 34px/1 "Baloo 2",sans-serif;color:var(--sun)}
+.facts span{font-size:14px;color:#d6ecd9}
+.map{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tile{display:flex;flex-direction:column;justify-content:space-between;min-height:84px;padding:10px;border-radius:16px;color:#fff;text-decoration:none;border:2px solid rgba(255,255,255,.25);box-shadow:0 4px 0 rgba(0,0,0,.18);position:relative}
+.tile:hover,.tile:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.tile b{font-size:14px;line-height:1.15}
+.tile small{font-size:13px;color:rgba(255,255,255,.92)}
+.tile .prog{position:absolute;left:0;bottom:0;height:5px;background:var(--sun);border-radius:0 0 0 14px}
+.math{background:var(--math)}.reading{background:#b86f00}.science{background:#007a5a}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:14px;color:#e5f3e7}
+.key i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.bar{position:relative;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:10px max(5vw,16px)}
+.meter{flex:1 1 100%;display:flex;align-items:center;gap:10px;font-size:15px}
+.track{flex:1;height:12px;border-radius:9px;background:var(--line);overflow:hidden;display:flex}
+.track span{display:block;height:100%}
+input[type=search]{font:16px "Atkinson Hyperlegible",sans-serif;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);flex:1 1 200px;min-height:44px}
+select,button{font:700 15px "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.main{background:var(--leaf);border-color:var(--leaf);color:#fff}
+:focus-visible{outline:3px solid var(--math);outline-offset:2px}
+.land{border-top:1px solid var(--line)}
+.land>.wrap>h2{font-size:clamp(30px,4vw,42px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.chip{font:700 13px "Atkinson Hyperlegible",sans-serif;padding:4px 10px;border-radius:99px;color:#fff}
+.lead{color:var(--soft);margin:.4em 0 1.2em}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:18px}
+.panel h3{font-size:24px;margin-bottom:8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--soft)}
+td.s{white-space:nowrap}
+ul.bg{margin:.4em 0 0;padding-left:1.2em;columns:2 320px;column-gap:32px}
+ul.bg li{break-inside:avoid;margin-bottom:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:26px}
+.card .who{color:var(--soft);font-size:15px;margin-top:2px}
+.card h4{margin:0;font-size:15px}
+.card h4 em{font-style:normal;font-weight:400;color:var(--soft)}
+ol{margin:4px 0 0;padding-left:1.3em}
+ol li{margin-bottom:2px}
+.prop{font-size:15px;color:var(--soft);margin:2px 0 0}
+.rev{margin-top:auto;border-top:1px dashed var(--line);padding-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rev label{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:12px;border:2px solid var(--line);cursor:pointer;font-weight:700;font-size:15px}
+.rev input[type=radio]{width:18px;height:18px;margin:0}
+.rev label.ok:has(input:checked){border-color:var(--science);background:color-mix(in srgb,var(--science) 15%,transparent)}
+.rev label.ch:has(input:checked){border-color:var(--change);background:color-mix(in srgb,var(--change) 15%,transparent)}
+.rev textarea{flex:1 1 100%;font:16px "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.hide{display:none!important}
+footer{color:var(--soft);font-size:14px}
+dialog{border:0;border-radius:18px;padding:20px;max-width:min(640px,92vw);background:var(--card);color:var(--ink)}
+dialog textarea{width:100%;height:50vh;font:14px/1.45 ui-monospace,monospace;border-radius:10px;border:1px solid var(--line);padding:10px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+@media(min-width:900px){.bar{position:sticky;top:0}}
+@media(max-width:760px){header .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--soft);font-size:13px}.stack td:empty{display:none}.tile{min-height:70px;padding:7px}.tile b{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.tile{transition:transform .15s}.tile:hover{transform:translateY(-2px)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>Every animation, ready for your review</h1>
+      <p>Nothing gets painted until you approve this list. Each animal has one idle routine and one signature action that uses something from its home. Each land has six ambient loops and small background moments. Mark each item <b>Approve</b> or <b>Needs change</b>, write what to change, then copy your notes back to Claude.</p>
+      <div class="facts">
+        <div><b>67</b><span>animals</span></div>
+        <div><b>14</b><span>lands</span></div>
+        <div><b>134</b><span>animal animations</span></div>
+        <div><b>84</b><span>ambient loops</span></div>
+      </div>
+    </div>
+    <div>
+      <nav class="map" id="map" aria-label="Lands, laid out as on the World map"></nav>
+      <div class="key"><span><i class="math"></i>Math</span><span><i class="reading"></i>Reading</span><span><i class="science"></i>Science</span><span>Yellow strip: how much of a land you have reviewed</span></div>
+    </div>
+  </div>
+</header>
+<div class="bar">
+  <div class="wrap">
+    <div class="meter"><span id="count" style="flex:none">0 of 81 reviewed</span><div class="track" aria-hidden="true"><span id="okbar" style="background:var(--science)"></span><span id="chbar" style="background:var(--change)"></span></div></div>
+    <input type="search" id="q" placeholder="Search animals, places, actions" aria-label="Search">
+    <select id="show" aria-label="Show"><option value="all">Show all</option><option value="todo">Not reviewed yet</option><option value="change">Needs change</option><option value="ok">Approved</option></select>
+    <button class="main" id="copy" type="button">Copy review notes</button>
+  </div>
+</div>
+<main id="lands"></main>
+<footer class="band"><div class="wrap">Built from <code>docs/product/chibi-spec.json</code> on branch <code>claude/cool-mayer-anbxg7</code> (Zoho task MA1-T67). Your marks are kept in this browser only; use <b>Copy review notes</b> to send them on. Loop and routine lengths are in seconds.</div></footer>
+<dialog id="dlg"><h3 style="margin-bottom:8px">Your review notes</h3><p id="dlgmsg" style="margin-top:0">Copied. Paste them into your chat with Claude.</p><textarea id="notes" readonly></textarea><p style="text-align:right;margin-bottom:0"><button id="close" type="button">Close</button></p></dialog>
+<script>
+{
+const LANDS = __DATA__;
+const KEY = "animation-review-v1";
+let marks = {};
+try { marks = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { marks = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(marks)); } catch (e) {} };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SUBJ = { math: "Math", reading: "Reading", science: "Science" };
+const items = [];
+LANDS.forEach(l => { items.push({ key: "land:" + l.id, land: l.id, label: l.name + " (land loops)" }); l.animals.forEach(a => items.push({ key: "animal:" + a.id, land: l.id, label: a.name + " the " + a.species + " (" + l.name + ")" })); });
+
+const rev = key => {
+  const m = marks[key] || {};
+  return `<div class="rev" data-key="${esc(key)}">
+    <label class="ok"><input type="radio" name="r-${esc(key)}" value="ok" ${m.v === "ok" ? "checked" : ""}>Approve</label>
+    <label class="ch"><input type="radio" name="r-${esc(key)}" value="change" ${m.v === "change" ? "checked" : ""}>Needs change</label>
+    <textarea id="n-${esc(key)}" rows="1" placeholder="What should change? (optional)" aria-label="Note">${esc(m.note || "")}</textarea>
+  </div>`;
+};
+
+document.getElementById("map").innerHTML = LANDS.map(l =>
+  `<a class="tile ${l.subject}" href="#${esc(l.id)}" style="grid-column:${l.col};grid-row:${l.row + 1}"><b>${esc(l.name)}</b><small>${l.animals.length} animals</small><span class="prog" id="p-${esc(l.id)}"></span></a>`).join("");
+
+document.getElementById("lands").innerHTML = LANDS.map(l => `
+<section class="land band" id="${esc(l.id)}" data-land="${esc(l.id)}"><div class="wrap">
+  <h2>${esc(l.name)} <span class="chip ${l.subject}">${SUBJ[l.subject]}</span></h2>
+  <p class="lead">${l.animals.length} animals, ${l.loops.length} ambient loops, ${l.bg.length} background moments.</p>
+  <div class="panel item" data-key="land:${esc(l.id)}" data-text="${esc((l.name + " " + l.loops.map(x => x.n + " " + x.m).join(" ") + " " + l.bg.join(" ")).toLowerCase())}">
+    <h3>Ambient loops</h3>
+    <div class="scroll"><table class="stack"><thead><tr><th>Loop</th><th>Layer</th><th>What moves</th><th>Length</th></tr></thead><tbody>
+    ${l.loops.map(x => `<tr><td><b>${esc(x.n)}</b></td><td>${esc(x.layer)}</td><td>${esc(x.m)}</td><td class="s">${esc(x.s)} s</td></tr>`).join("")}
+    </tbody></table></div>
+    <h3 style="margin-top:14px">Background moments</h3>
+    <ul class="bg">${l.bg.map(b => `<li>${esc(b)}</li>`).join("")}</ul>
+    ${rev("land:" + l.id)}
+  </div>
+  <div class="cards">${l.animals.map(a => `
+    <article class="card item" data-key="animal:${esc(a.id)}" data-text="${esc([a.name, a.species, a.home, a.sig, a.prop, ...a.idle, ...a.sigBeats].join(" ").toLowerCase())}">
+      <div><h3>${esc(a.name)}</h3><div class="who">${esc(a.species)} · ${esc(a.home)}</div></div>
+      <div><h4>Idle routine <em>${esc(a.idleLen)} s, every ${esc(a.idleEvery)} s</em></h4><ol>${a.idle.map(b => `<li>${esc(b)}</li>`).join("")}</ol></div>
+      <div><h4>Signature: ${esc(a.sig)} <em>${esc(a.sigLen)} s</em></h4><p class="prop">Uses: ${esc(a.prop)}</p><ol>${a.sigBeats.map(b => `<li>${esc(b)}</li>`).join("")}</ol></div>
+      ${rev("animal:" + a.id)}
+    </article>`).join("")}</div>
+</div></section>`).join("");
+
+const q = document.getElementById("q"), show = document.getElementById("show");
+const refresh = () => {
+  const ok = items.filter(i => marks[i.key]?.v === "ok").length, ch = items.filter(i => marks[i.key]?.v === "change").length;
+  document.getElementById("count").textContent = `${ok + ch} of ${items.length} reviewed: ${ok} approved, ${ch} to change`;
+  document.getElementById("okbar").style.width = (100 * ok / items.length) + "%";
+  document.getElementById("chbar").style.width = (100 * ch / items.length) + "%";
+  LANDS.forEach(l => { const mine = items.filter(i => i.land === l.id); const done = mine.filter(i => marks[i.key]?.v).length; document.getElementById("p-" + l.id).style.width = (100 * done / mine.length) + "%"; });
+  const term = q.value.trim().toLowerCase(), mode = show.value;
+  document.querySelectorAll(".item").forEach(el => {
+    const v = marks[el.dataset.key]?.v;
+    const pass = (!term || el.dataset.text.includes(term)) && (mode === "all" || (mode === "todo" ? !v : v === mode));
+    el.classList.toggle("hide", !pass);
+  });
+  document.querySelectorAll(".land").forEach(s => s.classList.toggle("hide", !s.querySelector(".item:not(.hide)")));
+};
+document.getElementById("lands").addEventListener("change", e => {
+  const box = e.target.closest(".rev"); if (!box || e.target.type !== "radio") return;
+  const k = box.dataset.key; marks[k] = { ...(marks[k] || {}), v: e.target.value }; save(); refresh();
+});
+document.getElementById("lands").addEventListener("input", e => {
+  const box = e.target.closest(".rev"); if (!box || e.target.tagName !== "TEXTAREA") return;
+  const k = box.dataset.key; marks[k] = { ...(marks[k] || {}), note: e.target.value }; save();
+});
+q.addEventListener("input", refresh); show.addEventListener("change", refresh);
+const dlg = document.getElementById("dlg");
+document.getElementById("copy").addEventListener("click", async () => {
+  const line = i => { const m = marks[i.key] || {}; return `- ${i.label}${m.note ? ": " + m.note.trim() : ""}`; };
+  const ch = items.filter(i => marks[i.key]?.v === "change"), ok = items.filter(i => marks[i.key]?.v === "ok"), todo = items.filter(i => !marks[i.key]?.v);
+  const text = [`Animation review (MA1-T67): ${ok.length} approved, ${ch.length} need a change, ${todo.length} not reviewed.`, "",
+    "Needs change:", ...(ch.length ? ch.map(line) : ["- none"]), "",
+    "Approved:", ...(ok.length ? ok.map(line) : ["- none"]), "",
+    "Not reviewed yet:", ...(todo.length ? todo.map(i => "- " + i.label) : ["- none"])].join("\n");
+  document.getElementById("notes").value = text;
+  let copied = false; try { await navigator.clipboard.writeText(text); copied = true; } catch (e) {}
+  document.getElementById("dlgmsg").textContent = copied ? "Copied. Paste them into your chat with Claude." : "Select all of the text below and copy it, then paste it into your chat with Claude.";
+  dlg.showModal();
+});
+document.getElementById("close").addEventListener("click", () => dlg.close());
+refresh();
+}
+</script>
+</body>
+</html>

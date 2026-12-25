@@ -361,7 +361,7 @@ def frame_prompt(aid: str, phrase: str, seq: str = "") -> str:
 # ---- Environments ----------------------------------------------------------------------------------------------------
 
 STYLE_ENV = ("Chibi cartoon game art: everything round, soft and squashy with simplified chunky shapes, thick clean "
-             "warm-brown outlines on every shape, flat fills with one soft highlight and one soft shadow, bright saturated "
+             "outlines on every shape (in the colour the look names, else warm brown), flat fills with one soft highlight and one soft shadow, bright saturated "
              "candy colours, warm gentle light. Absolutely no words, labels, letters or writing anywhere in the picture, no "
              "signs, no animals, no characters, no people")
 
@@ -387,7 +387,7 @@ def land_map_prompt(land: str) -> str:
 
 def _jungle_places() -> dict[str, str]:
     """The Jungle map's four places from cast.PLACES with their names cut off ("Banana Grove: a sunny ..." -> "a sunny ...")."""
-    return {rid: env_text(text.split(": ", 1)[1]) for rid, text in cast.PLACES.items()}
+    return {rid: env_text(text.split(": ", 1)[1]).rstrip(".") for rid, text in cast.PLACES.items()}
 
 
 JUNGLE_ARTS = ("landscape", "portrait")

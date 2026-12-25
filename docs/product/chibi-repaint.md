@@ -19,6 +19,7 @@ Code session can run it end to end from `docs/product/chibi-repaint-handoff.md`.
 | `scripts/sprites/contact_sheet.py` | Makes labelled grids for choosing candidates (maps, bases, an animal's frames). It can also overlay a 100 px grid on a painting, for measuring stages. |
 | `scripts/sprites/pack.py` | Exports the WebP files to `public/sprites`, as before. It writes only when you run it. `--chibi` reads the repaint's frames, including `routine_NN` and `signature_NN`. `--out` writes a review copy somewhere else. |
 | `scripts/sprites/preview.py` | Writes an animated WebP preview of every animation to `docs/product/previews/` for the spec. |
+| `scripts/sprites/gemini_prompts.py` | Writes `docs/product/gemini-prompts.md`: the base-picture and land-map prompts with the size and background the kit expects, for pasting into Gemini by hand. Calls nothing and needs no key. |
 | `scripts/sprites/test_repaint.py` | Tests that need no GPU. Run them with `npm run sprites:test`. |
 
 **Separate folders.** Raw repaint renders go to `SPRITE_RAW`, which defaults to `E:\tmp\sprites-chibi`. Two things are
