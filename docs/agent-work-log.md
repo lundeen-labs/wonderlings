@@ -33,3 +33,13 @@ Branch: `claude/cool-mayer-anbxg7` (draft PR lundeen-labs/Mathlings#35).
   Live Jungle content, narration, Godot data (export covers live skills only) unchanged. Not done (need art, a
   decision or new activities): reordering places inside a land, renaming Banana Grove / Echo Library, new boards and
   generators, the live Jungle's unowned standards. Checks: typecheck, 1147 tests, lint, knip, Godot data drift guard.
+
+## 2026-12-25 · MA1-T65 · Review page now plays every animation (MA1-T67 follow-up)
+
+Asked for: "I need to see the actual animations not just contextual ideas." The review page (same link, "Animation review list") now plays a moving preview beside every Approve / Needs change control. Earlier marks still load.
+
+- **Lands, real art:** all 84 ambient loops of all 14 lands run the app's living-painting motion on each land's real painted map (`scripts/sprites/preview.py lands`). Each preview names the motion it shows; loops the app has no motion for yet (clouds, island bob, gears, aurora, snowfall) show the whole map with today's motion, labelled "the whole painting with today's motion".
+- **Animals with art (14):** newton, beaker, rhythm, atlas, pixel, palette, zen, echo, sage, journey, shelly, otto, clementine, inky. Their real current sprite is moved through each idle-routine and signature beat by code ("motion sketch on the real sprite"), plus a "Painted moves" tab with their real existing clips (welcome, celebrate, demonstrate).
+- **Animals without art (53):** a code-drawn chibi stand-in in the animal's colours, labelled "Stand-in", moved through the same beats.
+- **Not real yet:** no animal's idle routine or signature action is painted. That needs new frames, which stay on hold until the list is approved.
+- Built by `scripts/docs/animation-review/build.py <out> --previews <dir>`; beat-to-motion map in `scripts/docs/animation-review/sketch.json` (build refuses to run if it drifts from `docs/product/chibi-spec.json`).
