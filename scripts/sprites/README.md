@@ -16,6 +16,7 @@ Active local ComfyUI character animation, world map extension, extended gesture 
 ## Progress Log
 
 ### 2026-12-25
+- Hardened fish prompts (`clementine`, `sal`, `bella`) in `cast.py` (added `KEEP["clementine"]`, `VIEW["clementine"]`, fin-only `sequences()`, fish-safe `frame_prompt`), regenerated and packed all 56 swimming clownfish action frames for `clementine` from `base0`, and cleared the blurry grass patch over Atlas in `fg_map_landscape_wide.webp`.
 - Added horizontal width-cap `base_scale` normalization and full-silhouette reclining `anchor` centring in `pack.py`, rewrote `zen` in `cast.py` for a prop-free U-shaped reclining lounging posture (`base2`, zero baked hammock/tail/branch), regenerated and packed all 67 lounging `zen` frames (4 idle, 57 action/blink, 6 talking mouths), rebuilt the full golden braided hammock crescent rim in `fg_map_canopy_wide.webp`, and aligned `STILL["map_canopy"]` to `(1212, 752)`.
 
 ### 2026-12-22

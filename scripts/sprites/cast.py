@@ -86,7 +86,7 @@ NATIVES = {
     # Coral Reef
     "shelly": ("Busy Hermit Crab", "busy little coral orange hermit crab living in a swirly peach and lavender seashell, big eyes on short stalks, one bigger claw", "claw", "peeking out of her shell", "tapping a shell with her claw", "doing a happy sideways scuttle dance", "clicking both claws up"),
     "otto": ("Easygoing Sea Otter", "easygoing chocolate brown sea otter with a cream face and whiskers, floating on his back", "paw", "rubbing his paws together", "holding a round pebble on his tummy", "rolling over happily on his back", "clapping his paws"),
-    "clementine": ("Bubbly Clownfish", "bubbly bright orange clownfish with three white stripes edged in black, floating beside a soft pink anemone", "fin", "darting in and out of the anemone", "blowing a small bubble", "doing a looping swim with bubbles", "flicking her fins happily"),
+    "clementine": ("Bubbly Clownfish", "bubbly bright orange clownfish with three white stripes edged in black, round orange pectoral fins and tail fin, swimming smoothly as a real fish", "fin", "wiggling its orange tail fin happily", "swimming gently forward while fluttering one orange side fin", "doing a joyful tilted swimming loop with fins fluttering", "flicking both orange side fins and tail fin happily"),
     "inky": ("Clever Octopus", "clever soft purple octopus with eight curly tentacles dotted with pink suckers", "tentacle", "waving his tentacles one after another", "pointing with two tentacles at once", "spinning with all eight tentacles out", "raising four tentacles up"),
     # Sky Isles
     "bluebell": ("Sweet Bluebird", "sweet sky blue bluebird with a warm orange chest, perched on a small white cloud", "wing", "fluffing her feathers", "fluttering one wing", "singing happily with her beak wide open", "flapping both wings"),
@@ -180,6 +180,27 @@ STILL = ("exactly the same pose, head angle, face, the same happy open smile, op
 
 def sequences(a: str) -> dict[str, list[str]]:
     g = GESTURE[a]
+    is_fish = a in ("clementine", "sal", "bella")
+    welcome_end = (
+        "returning to calm horizontal swimming pose with fins relaxed gently at its sides, smiling warmly at the viewer, ready to play, welcome frame 6 of 6"
+        if is_fish
+        else "returning to natural attentive pose with empty hands, smiling warmly at the viewer, ready to play, welcome frame 6 of 6"
+    )
+    hint_smile = (
+        "smiling delightedly with friendly eyes while floating calmly, hint frame 4 of 6"
+        if is_fish
+        else "smiling delightedly with friendly eyes, empty hands, frame 4 of 6"
+    )
+    support_breathe = (
+        "cheeks gently puffed with a calm bubble breath, fins relaxed gently at its sides, frame 3 of 8"
+        if is_fish
+        else "cheeks gently puffed with a calm deep breath, arms relaxed and empty, frame 3 of 8"
+    )
+    support_heart = (
+        "tucking one orange side fin gently against its striped fish body, frame 5 of 8"
+        if is_fish
+        else "placing a hand on its heart kindly, frame 5 of 8"
+    )
     return {
         "idle": [STILL + p for p in [
             "completely unchanged resting pose with arms relaxed at the sides, idle breathing position 1 of 4",
@@ -206,7 +227,7 @@ def sequences(a: str) -> dict[str, list[str]]:
             f"{g['wave']}, friendly welcome wave starting, welcome frame 3 of 6",
             f"{g['wave']} in enthusiastic warm greeting, peak greeting position, welcome frame 4 of 6",
             "settling calmly while maintaining a warm friendly smile, welcome gesture completing, welcome frame 5 of 6",
-            "returning to natural attentive pose with empty hands, smiling warmly at the viewer, ready to play, welcome frame 6 of 6",
+            welcome_end,
         ],
         "demonstrate": [
             "looking gently at the activity with a warm curious smile, demonstration frame 1 of 6",
@@ -229,11 +250,11 @@ def sequences(a: str) -> dict[str, list[str]]:
                       "giving a soft reassuring nod, frame 2 of 4", f"{g['point']}, frame 3 of 4",
                       "smiling warmly, ready to try again, frame 4 of 4"],
         "hint": ["leaning forward helpfully with a kind warm smile, hint frame 1 of 6", f"{g['think']}, frame 2 of 6",
-                 f"{g['think']}, smiling brighter with a gentle idea, frame 3 of 6", "smiling delightedly with friendly eyes, empty hands, frame 4 of 6",
+                 f"{g['think']}, smiling brighter with a gentle idea, frame 3 of 6", hint_smile,
                  f"{g['point']} to show the way, frame 5 of 6", "smiling helpfully at the viewer, frame 6 of 6"],
         "support": ["calm with soft eyes, support frame 1 of 8", "breathing in slowly, chest rising, frame 2 of 8",
-                    "cheeks gently puffed with a calm deep breath, arms relaxed and empty, frame 3 of 8", "relaxed with a soft calm smile, shoulders down, frame 4 of 8",
-                    "placing a hand on its heart kindly, frame 5 of 8", f"{g['point']} gently, frame 6 of 8",
+                    support_breathe, "relaxed with a soft calm smile, shoulders down, frame 4 of 8",
+                    support_heart, f"{g['point']} gently, frame 6 of 8",
                     "giving a warm reassuring smile, frame 7 of 8", "calm and ready together, frame 8 of 8"],
         "attention": [f"{g['wave']} playfully to get attention, frame 1 of 4", f"{g['wave']} higher, frame 2 of 4",
                       "leaning toward the viewer with a playful grin, frame 3 of 4",
@@ -261,6 +282,7 @@ KEEP = {
     "clover": f"long floppy lop ears hanging down beside her face (never standing up), round chubby body and a {BARE}",  # a lop bunny
     "hattie": f"round chibi body with a short neck and short orange legs, slate blue-grey feathers and a {BARE}",  # her base is a round chick, not a long-necked heron
     "dash": f"round slate grey body with a short tail and a {BARE}, with nothing under its feet",  # the base stands on nothing
+    "clementine": f"horizontal swimming clownfish body with orange pectoral fins, dorsal fin, and tail fin, three white stripes edged in black, purely a swimming fish with fins only, and a {BARE}",
     "sal": f"fins and tail, with no legs, feet or hands, and a {BARE}",  # a fish
     "bella": f"flippers and tail, with no legs, feet or hands, and a {BARE}",  # a beluga
     "inchy": f"soft segmented body with tiny stubby legs and no hands, and a {BARE}",  # a caterpillar
@@ -282,6 +304,7 @@ KEEP = {
 # model drew it as a narrow black crow's beak (6 of 56 frames on 2026-10-17); its base is three-quarter.
 VIEW = {
     "palette": "Same three-quarter side view as the picture with the big orange beak pointing to the right, eyes looking at the viewer",
+    "clementine": "Same horizontal three-quarter swimming clownfish orientation as the picture (round orange fish head on the left, striped fish body, orange tail fin on the right), big shiny eyes looking happily toward the viewer",
     "zen": "Gentle curved reclining pose alone on empty white space with head turned facing the viewer so both big shiny eyes and calm smile face forward",
 }
 
@@ -295,9 +318,14 @@ def frame_prompt(a: str, phrase: str) -> str:
     # and overalls in 16 of 61 frames on 2026-10-17), so every animal is told exactly what it wears.
     keep = KEEP.get(a, BARE)
     view = VIEW.get(a, "Front view, still facing the viewer")
+    space_note = (
+        "with clean empty white space all around the swimming fish"
+        if a in ("clementine", "sal", "bella")
+        else "with clean white space below the feet"
+    )
     return (f"Same {noun} with exactly the same design, colors, {keep} and art style, {action}. "
             f"{view}. Keep soft relaxed curved eyebrows, big symmetrical friendly eyes, warm gentle expression, "
-            "and keep the exact same character height and body proportions in the center of the picture with clean white space below the feet, "
+            f"and keep the exact same character height and body proportions in the center of the picture {space_note}, "
             # At cfg 1 the negative prompt is never read, and naming an object here, even as "no lightbulbs",
             # makes the edit model draw it: the 2026-12-08 list of "no question marks, no sparkles, ..." put
             # those marks into nearly every redrawn frame. So the empty picture is described, never its absences.

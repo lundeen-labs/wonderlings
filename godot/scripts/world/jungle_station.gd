@@ -129,7 +129,7 @@ func _build_lock_badge() -> void:
 		"panel",
 		UiTheme.box(Color(1, 0.99, 0.96, 0.95), Color("#9b958a"), 12, 2, 6),
 	)
-	_lock_pill.position = Vector2(size.x * 0.14, size.y * 0.80)
+	_lock_pill.position = Vector2(size.x * 0.14, size.y * 0.98)
 	_lock_sub = Label.new()
 	_lock_sub.add_theme_font_size_override("font_size", 12)
 	_lock_sub.add_theme_color_override("font_color", Art.INK)
