@@ -14,7 +14,7 @@ Continent-scale World map and individual Land screens connecting all 14 lands vi
 ## Progress Log
 
 ### 2026-12-25
-- Redesigned `Signposts.tsx` from 64 px cryptic wooden arrows into high-contrast trail signpost plaques (`z-30`, above foreground foliage) with Okabe-Ito subject arrow medallions, larger host faces, readable destination land names, and responsive `compact` vertical side tiles, expanding directional gutters in `LandView.tsx` (`GUTTER_Y = 72 px`, `gutterX = 196 px` desktop / `90 px` portrait) and adding text/compact assertions in `LandView.test.tsx`.
+- Redesigned `Signposts.tsx` from 64 px cryptic wooden arrows into high-contrast trail signpost plaques (`z-30`, above foreground foliage) with Okabe-Ito subject arrow medallions, larger host faces, readable destination land names, and responsive `compact` vertical side tiles, expanding directional gutters in `LandView.tsx` (`GUTTER_Y = 72 px`, `gutterX = 236 px` desktop / `90 px` portrait) and adding text/compact assertions in `LandView.test.tsx`.
 
 ### 2026-12-10
 - Added `coverRect`-aligned portrait tap UV normalization and `AreaCard` disturbance emission in `LandView.tsx`, plus landscape transform/reaction verification in `LandView.test.tsx`.

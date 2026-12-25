@@ -39,14 +39,20 @@ FEET = 0.93  # where the feet line sits, from the top
 
 
 def anchor(im: Image.Image) -> tuple[float, float, float]:
-    """(centre x of the lower body, feet line y, opaque height) of an RGBA image."""
+    """(centre x of the body, feet line y, opaque height) of an RGBA image."""
     a = np.asarray(im.getchannel("A"), dtype=np.float32) / 255.0
     rows = np.where(a.max(axis=1) > 0.5)[0]
+    cols = np.where(a.max(axis=0) > 0.5)[0]
     top, bottom = rows.min(), rows.max()
     height = bottom - top + 1
-    band = a[int(bottom - height * 0.3) : bottom + 1]
-    xs = np.arange(a.shape[1], dtype=np.float32)
-    cx = float((band.sum(axis=0) * xs).sum() / max(band.sum(), 1e-6))
+    width = cols.max() - cols.min() + 1
+    if width > height * 1.05:
+        # Wide reclining poses (e.g., lounging sloth): centre on full silhouette so the head never clips x=0.
+        cx = float((cols.min() + cols.max()) / 2.0)
+    else:
+        band = a[int(bottom - height * 0.3) : bottom + 1]
+        xs = np.arange(a.shape[1], dtype=np.float32)
+        cx = float((band.sum(axis=0) * xs).sum() / max(band.sum(), 1e-6))
     return cx, float(bottom), float(height)
 
 
@@ -418,11 +424,12 @@ def pack_mouths(animal: str) -> None:
         # scale and a range around it, and keep the scale and shift whose face box best matches the resting face.
         scales = {hw / mw, expect, *(expect * f for f in np.linspace(0.8, 1.25, 10))}  # candidate scales
         ref = rest_a[y0:y1, x0:x1]  # the resting face box every candidate is compared with
+    # Fine alignment search (2026-12-25): wider reclining poses can drift slightly further horizontally.
         best, shift, moved = None, (0, 0), None  # best error so far, its shift and its placed frame
         for k in scales:  # each candidate scale
             placed = np.asarray(place_head(im, scale * k, mx, mtop, hx * scale, htop * scale, bcx * scale, bfeet * scale)).astype(np.float32)  # the frame at that scale
-            for dy in range(-8, 9):  # fine alignment: vertical shift within 8 px
-                for dx in range(-8, 9):  # and horizontal
+            for dy in range(-10, 11):  # fine alignment: vertical shift within 10 px
+                for dx in range(-10, 11):  # and horizontal
                     cand = np.roll(np.roll(placed, dy, axis=0), dx, axis=1)[y0:y1, x0:x1]  # the shifted face box
                     err = float(np.abs(cand - ref).mean())  # mean colour and alpha difference from the resting face
                     if best is None or err < best:  # the closest match so far

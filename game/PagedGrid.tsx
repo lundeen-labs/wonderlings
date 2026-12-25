@@ -4,7 +4,7 @@
  *
  * The grid measures its own box (it should be a flex child with min-height 0), works out how many columns
  * of at least `minCardWidth` and rows of `cardHeight` fit, and shows one page of that many cards. When there
- * are more cards than fit, a ◀ and a ▶ button (56 px, the touch floor) turn the page, and "2 of 3" says where
+ * are more cards than fit, a ◀ and a ▶ button (64 px, well above the touch floor) turn the page, and "2 of 3" says where
  * the child is (also read out to a screen reader). Used by Jungle Friends and the free-play picker.
  */
 import { type ReactNode, useLayoutEffect, useRef, useState } from "react";
@@ -59,7 +59,7 @@ export function PagedGrid<T>({ items, renderItem, keyOf, minCardWidth, cardHeigh
   const pages = Math.max(1, Math.ceil(items.length / perPage)); // pages needed
   const current = Math.min(page, pages - 1); // stay valid when a rotation makes pages bigger
   const shown = items.slice(current * perPage, current * perPage + perPage); // this page's cards
-  const arrow = "flex shrink-0 cursor-pointer items-center justify-center rounded-full border-[3px] border-jg-ink bg-jg-golden text-3xl font-black text-jg-ink shadow-[0_4px_0_var(--color-jg-ink)] transition-transform duration-100 hover:scale-105 active:translate-y-1 disabled:invisible"; // big round arrows
+  const arrow = "flex shrink-0 cursor-pointer items-center justify-center rounded-full border-[3px] border-jg-ink bg-jg-golden font-black text-jg-ink shadow-[0_4px_0_var(--color-jg-ink)] transition-transform duration-100 hover:scale-105 active:translate-y-1 disabled:invisible"; // big round arrows
 
   return (
     <div

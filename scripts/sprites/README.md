@@ -16,7 +16,7 @@ Active local ComfyUI character animation, world map extension, extended gesture 
 ## Progress Log
 
 ### 2026-12-25
-- Added horizontal width-cap `base_scale` normalization in `pack.py`, rewrote `zen` in `cast.py` for a prop-free U-shaped reclining lounging posture (`base2`, zero baked hammock/tail/branch), regenerated and packed all 63 lounging `zen` animation frames + talking mouths, expanded `NEG` in `generate.py`, rebuilt the full golden braided hammock crescent rim in `fg_map_canopy_wide.webp`, and aligned `STILL["map_canopy"]` to `(1212, 752)`.
+- Added horizontal width-cap `base_scale` normalization and full-silhouette reclining `anchor` centring in `pack.py`, rewrote `zen` in `cast.py` for a prop-free U-shaped reclining lounging posture (`base2`, zero baked hammock/tail/branch), regenerated and packed all 67 lounging `zen` frames (4 idle, 57 action/blink, 6 talking mouths), rebuilt the full golden braided hammock crescent rim in `fg_map_canopy_wide.webp`, and aligned `STILL["map_canopy"]` to `(1212, 752)`.
 
 ### 2026-12-22
 - Hardened `cast.py` (flat-footed standing Gorilla `atlas`, symmetrical-eye 4-foot single-tail Chameleon `pixel`, friendly soft-browed `beaker`, drum-free `rhythm`, non-fanged `mouth_B`, purely positive edit templates), added ComfyUI auto-directory lookup and 4-frame VRAM cache clearing in `generate.py`, and added body-height `SCALE-FIX` normalization in `pack.py`.

@@ -59,8 +59,8 @@ const TURN: Record<Direction, number> = {
   "north-east": -45,
 };
 
-/** Full desktop signpost plaque width estimate for edge gutters and header clearing (CSS px). */
-export const SIGNPOST_W = 184;
+/** Full desktop signpost plaque width estimate for edge gutters and header clearing (CSS px; fits longest name "Wonderlings Jungle"). */
+export const SIGNPOST_W = 224;
 /** Full desktop signpost plaque height (CSS px). */
 export const SIGNPOST_H = 60;
 /** Compact portrait side signpost width (CSS px). */

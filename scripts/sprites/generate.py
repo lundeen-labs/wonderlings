@@ -59,7 +59,7 @@ NEG = (
     "photo, realistic, fur strands, hairy texture, painterly, watercolor, sketch, flat vector, "
     "text, watermark, frame, border, blurry, extra limbs, deformed, scary, motion lines, sweat drops, "
     "comic marks, angry eyebrows, furrowed brow, sharp fangs, pointy teeth, floating branch, orphan stick, "
-    "double tail, two tails, shrinking character, hammock, sling, rope, net, bed, cushion, pillow, blanket, cradle, swing, branch"
+    "double tail, two tails, shrinking character"
 )
 
 

@@ -195,7 +195,7 @@ export default function LandView({ landId, story, mastery, onOpenWorld, onGo, on
 
   const top = edges.has("top") || edges.has("topRight"); // arrows along the top
   const bottom = edges.has("bottom") || edges.has("bottomLeft"); // arrows along the bottom
-  const gutterX = wide ? SIGNPOST_W + 12 : SIGNPOST_COMPACT_W + 6; // 196 px desktop / 90 px portrait side lanes
+  const gutterX = wide ? SIGNPOST_W + 12 : SIGNPOST_COMPACT_W + 6; // 236 px desktop / 90 px portrait side lanes
   const pad = {
     paddingTop: wide ? GUTTER_Y : top ? GUTTER_Y : 0, // sideways the header row is always there; upright only when arrows are
     paddingBottom: bottom ? GUTTER_Y : 0, // clear of the bottom arrows
