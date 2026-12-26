@@ -2,7 +2,7 @@ import { CALIBRATION_DEFAULTS } from "../core/constants";
 import type { Attempt } from "../core/types";
 
 /**
- * Online Elo calibration — Mathlings' take on Duolingo's "Birdbrain". After every
+ * Online Elo calibration — Wonderlings' take on Duolingo's "Birdbrain". After every
  * attempt, the learner's ability and the answered item's difficulty are nudged
  * toward each other by the outcome (an Elo update), so item selection can use the
  * *observed* difficulty of each item for this learner instead of relying solely

@@ -183,7 +183,7 @@ export default function WorldView({ story, mastery, currentLandId, onOpenLand, a
       {/* The title, small and see-through, so the map fills the screen. Upright it has its own row; sideways it floats over the starry band. */}
       <header className={`z-30 flex items-center ${upright ? "mb-1 h-14 pr-16" : "pointer-events-none absolute top-0 left-0"}`}>
         <h1 id="world-title" className="m-0 rounded-2xl border-2 border-jg-ink/50 bg-white/80 px-3 py-1 text-lg font-black leading-tight text-jg-ink short:text-base">
-          {WORLD_TITLE} {/* "The Mathlings World" (one constant, world-design §7.7) */}
+          {WORLD_TITLE} {/* "The Wonderlings World" (one constant, world-design §7.7) */}
         </h1>
       </header>
       <div ref={gridRef} data-testid="world-grid" className="relative min-h-0 flex-1">

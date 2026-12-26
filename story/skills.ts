@@ -47,7 +47,7 @@ const s = (id: string, label: string, grade: ChartedSkill["grade"], prerequisite
 });
 
 export const CHARTED_SKILLS: readonly ChartedSkill[] = [
-  // Mathlings Jungle, the five new areas (world-design §3 table 1; ids from docs/curriculum/architecture.md).
+  // Wonderlings Jungle, the five new areas (world-design §3 table 1; ids from docs/curriculum/architecture.md).
   s("number_sense.subitize", "Quick looks: see how many at once", "PK", [], "counters"), // Jaguar Rocks: PreK quick looks to 5, then structured to 10 (ELOF P-MATH 2)
   s("number_sense.match", "Match and count", "PK", [], "counters"), // Toucan Treetops: K.CC.B.4a, one-to-one matching
   s("patterns.repeat", "Copy a repeating pattern", "PK", [], "pattern strip"), // Toucan Treetops: PreK patterns (ELOF P-MATH 7)

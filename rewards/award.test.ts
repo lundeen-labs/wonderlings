@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { earnedMathlings, newlyEarned } from "./award";
+import { earnedWonderlings, newlyEarned } from "./award";
 import type { MasteryState } from "../mastery/select";
 import { MASTERY_THRESHOLD } from "../core/constants";
 
@@ -8,28 +8,28 @@ const LEARNING = { pKnown: MASTERY_THRESHOLD - 0.01 };
 
 describe("rewards/award", () => {
   it("earns nothing from empty mastery state", () => {
-    expect(earnedMathlings({})).toEqual([]);
+    expect(earnedWonderlings({})).toEqual([]);
   });
 
-  it("earns a Mathling exactly when its skill crosses the mastery threshold", () => {
+  it("earns a Wonderling exactly when its skill crosses the mastery threshold", () => {
     const justBelow: MasteryState = { "number_sense.count": LEARNING };
-    expect(earnedMathlings(justBelow)).toEqual([]);
+    expect(earnedWonderlings(justBelow)).toEqual([]);
 
     const atThreshold: MasteryState = { "number_sense.count": MASTERED };
-    const earned = earnedMathlings(atThreshold);
+    const earned = earnedWonderlings(atThreshold);
     expect(earned.map((m) => m.id)).toEqual(["tally"]);
   });
 
-  it("earns multiple Mathlings as multiple skills are mastered", () => {
+  it("earns multiple Wonderlings as multiple skills are mastered", () => {
     const mastery: MasteryState = {
       "number_sense.count": MASTERED,
       "fluency.add_within_20": MASTERED,
       "place_value.teen": LEARNING,
     };
-    expect(earnedMathlings(mastery).map((m) => m.id).sort()).toEqual(["sumo", "tally"]);
+    expect(earnedWonderlings(mastery).map((m) => m.id).sort()).toEqual(["sumo", "tally"]);
   });
 
-  it("newlyEarned excludes already-owned Mathlings", () => {
+  it("newlyEarned excludes already-owned Wonderlings", () => {
     const mastery: MasteryState = {
       "number_sense.count": MASTERED,
       "fluency.add_within_20": MASTERED,

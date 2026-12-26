@@ -1,6 +1,6 @@
 /**
  * The chooser (expansion plan §4, "Where the child chooses"): the child picks the map background
- * ("Places"), the colour theme ("Colours") and the corner buddy, a Mathling ("Buddy"), from
+ * ("Places"), the colour theme ("Colours") and the corner buddy, a Wonderling ("Buddy"), from
  * what they own. Every item is shown. Ones not earned yet stay visible but cannot be picked: the
  * button is disabled, drawn with a dashed outline and a faded picture, and points with
  * `aria-describedby` at the words saying how to earn it. The current pick is marked by a tick icon
@@ -27,7 +27,7 @@ export type ChoiceKey = "background" | "theme" | "companion"; // map scenery, co
 export interface Choices {
   background?: string; // a BACKGROUNDS id, e.g. "background.fact_forest"
   theme?: string; // a THEMES id, e.g. "theme.autumn"
-  companion?: string; // a CHARACTERS id (a Mathling), e.g. "tally"
+  companion?: string; // a CHARACTERS id (a Wonderling), e.g. "tally"
 }
 
 export interface ChooserViewProps {
@@ -67,7 +67,7 @@ interface KindTab {
 const KIND_TABS: readonly KindTab[] = [
   { key: "background", label: "Places", items: BACKGROUNDS, noun: "places" }, // the scenery behind map and play
   { key: "theme", label: "Colours", items: THEMES, noun: "colours" }, // the whole app's colour set
-  { key: "companion", label: "Buddy", items: CHARACTERS, noun: "buddies" }, // the Mathling in the corner
+  { key: "companion", label: "Buddy", items: CHARACTERS, noun: "buddies" }, // the Wonderling in the corner
 ];
 
 /** The narrowest a choice card may be, in CSS px. */
@@ -78,12 +78,12 @@ const CHOICE_CARD_HEIGHT = 150; // picture, name and the chosen mark
 
 /**
  * The small picture on a kind button. Input: the kind. Returns its icon: a landscape for places,
- * a palette for colours, and the first Mathling's picture for the buddy.
+ * a palette for colours, and the first Wonderling's picture for the buddy.
  */
 function KindIcon({ kind }: { kind: ChoiceKey }): ReactNode {
   if (kind === "background") return <PlaceIcon size={28} />; // a little landscape
   if (kind === "theme") return <PaletteIcon size={28} />; // a painter's palette
-  return <img src={rewardArtUrl(CHARACTERS[0])} alt="" aria-hidden="true" draggable={false} className="h-8 w-8 object-contain" />; // a Mathling's own picture
+  return <img src={rewardArtUrl(CHARACTERS[0])} alt="" aria-hidden="true" draggable={false} className="h-8 w-8 object-contain" />; // a Wonderling's own picture
 }
 
 /**

@@ -42,9 +42,9 @@ describe("rewards/earn", () => {
     now.mockRestore(); // stop watching Date.now
   });
 
-  it("unlocks exactly the first skill's sticker, Mathling and the first milestone when one skill is mastered", () => {
+  it("unlocks exactly the first skill's sticker, Wonderling and the first milestone when one skill is mastered", () => {
     const earned = ids(earnedItems(masteryOf(["number_sense.count"]), new Set())); // master counting only
-    expect(earned).toEqual(["sticker.skill.tally", "sticker.milestone.1", "tally"]); // its sticker, the 1-skill milestone, its Mathling
+    expect(earned).toEqual(["sticker.skill.tally", "sticker.milestone.1", "tally"]); // its sticker, the 1-skill milestone, its Wonderling
   });
 
   it("each skillMastered rule unlocks exactly its own items and nothing for other skills", () => {

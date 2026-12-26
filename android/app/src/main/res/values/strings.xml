@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Mathlings</string>
-    <string name="title_activity_main">Mathlings</string>
+    <string name="app_name">Wonderlings</string>
+    <string name="title_activity_main">Wonderlings</string>
     <string name="package_name">com.lundeenlabs.mathlings</string>
     <string name="custom_url_scheme">com.lundeenlabs.mathlings</string>
 </resources>

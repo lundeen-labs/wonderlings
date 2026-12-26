@@ -1,13 +1,13 @@
 # Expansion Plan: from a math jungle to math, reading and science
 
-**Status:** plan, 2026-11-01. **Superseded in part (2026-12-10):** there is no companion or host on every screen; the narrator greets the child by name, each place's animal gives its own hints, and Newton the Elephant guides only his own place, Clean-Up Creek in Rainy Wetlands. **Grounded in:** `core/types.ts`, `persistence/db.ts` (version 2), `shell/App.tsx` (views), `story/lands.ts` (8 lands, Jungle open), `rewards/` (8 Mathlings, 10 friends), `audio/narration.ts`, `docs/curriculum/architecture.md`, `docs/curriculum/research-competitors.json`, and six research findings (Ello, AdaptedMind, Lucas & Friends, reading, science, system design).
+**Status:** plan, 2026-11-01. **Superseded in part (2026-12-10):** there is no companion or host on every screen; the narrator greets the child by name, each place's animal gives its own hints, and Newton the Elephant guides only his own place, Clean-Up Creek in Rainy Wetlands. **Grounded in:** `core/types.ts`, `persistence/db.ts` (version 2), `shell/App.tsx` (views), `story/lands.ts` (8 lands, Jungle open), `rewards/` (8 Wonderlings, 10 friends), `audio/narration.ts`, `docs/curriculum/architecture.md`, `docs/curriculum/research-competitors.json`, and six research findings (Ello, AdaptedMind, Lucas & Friends, reading, science, system design).
 
 ---
 
 ## 1. Introduction
 
 ### Problem statement
-Today Mathlings teaches only K-2 math. The child has no name in the game. Rewards are 8 Mathlings and 10 friendship hearts, all tied to math mastery. The only progress record is a thin attempt log (`activityId`, `skills`, `correct`, `predicted`, `ts`). The owner wants four things:
+Today Wonderlings teaches only K-2 math. The child has no name in the game. Rewards are 8 Wonderlings and 10 friendship hearts, all tied to math mastery. The only progress record is a thin attempt log (`activityId`, `skills`, `correct`, `predicted`, `ts`). The owner wants four things:
 - a learning world for math, reading and science;
 - characters that say the child's name, entered once;
 - saved completion records;
@@ -95,7 +95,7 @@ On later visits the child goes straight to the map. Newton says "Welcome back, M
 | Kind | What it is | First set | Where it shows |
 |---|---|---|---|
 | **Sticker** | Art the child places on sticker-book pages | One per skill (math, reading, science) plus 6 process stickers | Sticker book |
-| **Character** | A companion who sits in the play-screen corner (`player/GuideCorner.tsx`) | The 8 existing Mathlings (same ids, so old saves keep working), plus one Mathling per new subject place | Corner companion; Collection |
+| **Character** | A companion who sits in the play-screen corner (`player/GuideCorner.tsx`) | The 8 existing Wonderlings (same ids, so old saves keep working), plus one Wonderling per new subject place | Corner companion; Collection |
 | **Background** | The scenery behind the map and play screen | One per place, earned when that place is helped (all its skills mastered) | Map and Stage |
 | **Theme** | Colour and particle sets (`html[data-theme]`) | Earnable themes are decorative: Rainy Season, Starry Night, Festival, Autumn | Whole app |
 
@@ -106,7 +106,7 @@ On later visits the child goes straight to the map. Newton says "Welcome back, M
 | Rule | Example | Grants |
 |---|---|---|
 | `skillMastered` | Master "Rhyme pairs" | That skill's sticker |
-| `placeHelped` | Every skill in Word Waterfall mastered | That place's background and its Mathling |
+| `placeHelped` | Every skill in Word Waterfall mastered | That place's background and its Wonderling |
 | `activitiesCompleted` (cumulative, never resets) | 25, 50, 100, 200 activities | Decorative themes, one at each step |
 | `keptGoing` (cumulative) | Solved after using a hint: 5, 15 and 30 times | Process stickers ("You kept going!") |
 | `friendHearts` | A jungle friend reaches 3 hearts | A companion accessory |
@@ -328,7 +328,7 @@ NGSS assessment boundaries are built into the graders. For example, warmer and c
 - `player/diagnose.ts` and corrections: reading tags.
 - `player/hints.ts`: reading strategies.
 - `shell/App.tsx`: 6 `registerRenderer` lines.
-- `rewards/rewardCatalog.ts`: reading stickers, background and Mathling.
+- `rewards/rewardCatalog.ts`: reading stickers, background and Wonderling.
 
 **Tests:**
 - one `scene-derive` round-trip per kind;
@@ -366,7 +366,7 @@ NGSS assessment boundaries are built into the graders. For example, warmer and c
 - `worldmap/WorldMapView.tsx`.
 - `player/diagnose.ts`: science tags.
 - `shell/App.tsx`: registrations.
-- `rewards/rewardCatalog.ts`: science stickers, background and Mathling.
+- `rewards/rewardCatalog.ts`: science stickers, background and Wonderling.
 
 **Tests:**
 - one test per sim table, checking expected outcomes;
@@ -410,7 +410,7 @@ Split into four slices. Each ships on its own.
 
 ## 9. Adopt, adapt, avoid
 
-| Product | Feature | Call | Mathlings version | Source |
+| Product | Feature | Call | Wonderlings version | Source |
 |---|---|---|---|---|
 | Ello | Listen-and-respond hint sequence (bounce, highlight, sound out) | Adapt | The hint ladder per word; tap to hear. No hesitation timer. | https://www.ello.com/how-it-works |
 | Ello | Cloud speech and LLM processing, 30-day audio retention | Avoid | Nothing leaves the device; CSP `connect-src 'self'` | https://ello.com/legal/childrens-privacy-policy |
@@ -452,7 +452,7 @@ Split into four slices. Each ships on its own.
 
 | # | Decision | Recommended default |
 |---|---|---|
-| 1 | **Public product name.** The app will teach more than math. Keep "Mathlings"? | Keep "Mathlings" for the creatures and the code. Choose a public name before any store listing. The map title changes in one place. |
+| 1 | **Public product name.** The app will teach more than math. Keep "Mathlings"? | **Decided 2026-12-26:** the app and its creatures are now "Wonderlings" (see `docs/product/rename-wonderlings.md`). The map title changed in one place (`WORLD_TITLE`). |
 | 2 | How the name is spoken | Grown-up recording first, device voice second, text only last |
 | 3 | Is the name in the backup file? | Name text yes; the recording only if the grown-up ticks the box |
 | 4 | Cloud sync | Off, and it can never carry the name or the recording |
@@ -463,4 +463,4 @@ Split into four slices. Each ships on its own.
 | 9 | Subject guides | ~~Echo the Parrot for reading~~; ~~Journey the Butterfly for science~~ (superseded 2026-12-10: no subject-wide guides; Journey guides Butterfly Meadow only) |
 | 10 | Natural-disaster items (volcano, earthquake) | Include as gentle cartoons, with a grown-up setting to hide them |
 | 11 | Science kinds that need sound | Ship with captions and visible shaking; sound plays when audio is on |
-| 12 | Which reward kinds get new art first | Stickers and backgrounds. Characters reuse the 8 Mathlings; themes are colour tokens. |
+| 12 | Which reward kinds get new art first | Stickers and backgrounds. Characters reuse the 8 Wonderlings; themes are colour tokens. |

@@ -1,4 +1,4 @@
-# The Mathlings World: math, science and reading
+# The Wonderlings World: math, science and reading
 
 **Status:** design, 2026-11-01. **Replaces:** the single four-place jungle map as the top level of the app.
 **Grounded in:** `story/lands.ts` (8 lands, Jungle open, 7 charted), `story/types.ts` (Land and Place), `worldmap/WorldMapView.tsx` and `worldmap/journey.ts` (the painted journey map, `STATION_LOOK` subject and topic cards), `game/guides.ts` (`JUNGLE_REGIONS`, `guideFor`), `rewards/catalog.ts` (`REGIONS`), Tyler's 10-animal spec in `_ideas/BrainBuddies` (glossy 2.5D chibi style, like Lucas & Friends), `docs/product/expansion-plan.md`, and the curriculum task list in Zoho.
@@ -39,7 +39,7 @@ Split of the 56 K-2 areas by subject: math 46%, reading 29%, science 25%. (Clean
 
 ## 2. Geography
 
-The world is one painted continent. **Math** fills the west and north, **Reading** the east and **Science** the south. The Mathlings Jungle sits in the middle, and it is still where the child starts. Starlit Space floats above the map; the child reaches it by rocket from Sky Isles.
+The world is one painted continent. **Math** fills the west and north, **Reading** the east and **Science** the south. The Wonderlings Jungle sits in the middle, and it is still where the child starts. Starlit Space floats above the map; the child reaches it by rocket from Sky Isles.
 
 ```
                                         ( Starlit Space )            <- up from Sky Isles
@@ -47,7 +47,7 @@ The world is one painted continent. **Math** fills the west and north, **Reading
  col 1              col 2               col 3               col 4               col 5
  [Polar Ice] ---- [Snowy Mountains] -- [Sky Isles] ------ [Alphabet Orchard] -- [Storybook Town]
                         |                   |                   |                 /
- [Sunny Savanna] - [Coral Reef] ------ [MATHLINGS JUNGLE] - [Word Waterfall] ---/
+ [Sunny Savanna] - [Coral Reef] ------ [WONDERLINGS JUNGLE] - [Word Waterfall] ---/
        |                |                   |                   |
  [Sunny Desert] -- [Rainy Wetlands] -- [Discovery Grove] -- [Tinker Canyon]
 
@@ -67,15 +67,15 @@ From the Jungle, one arrow leads to each subject. North (Sky Isles) and west (Co
 | 3 | Sky Isles | east | Alphabet Orchard | a balloon landing in the orchard |
 | 4 | Alphabet Orchard | east | Storybook Town | the orchard lane into town |
 | 5 | Sunny Savanna | east | Coral Reef | the dusty track down to the beach |
-| 6 | Coral Reef | east | Mathlings Jungle | the beach path into the trees |
-| 7 | Mathlings Jungle | east | Word Waterfall | the river under the canopy |
+| 6 | Coral Reef | east | Wonderlings Jungle | the beach path into the trees |
+| 7 | Wonderlings Jungle | east | Word Waterfall | the river under the canopy |
 | 8 | Sunny Desert | east | Rainy Wetlands | a dry wash that turns into a marsh |
 | 9 | Rainy Wetlands | east | Discovery Grove | a boardwalk over the reeds |
 | 10 | Discovery Grove | east | Tinker Canyon | a trail into red rock |
 | 11 | Snowy Mountains | south | Coral Reef | a mountain stream down to the sea |
 | 12 | Coral Reef | south | Rainy Wetlands | the tidal marsh |
-| 13 | Sky Isles | south | Mathlings Jungle | the balloon's rope ladder |
-| 14 | Mathlings Jungle | south | Discovery Grove | the flower path |
+| 13 | Sky Isles | south | Wonderlings Jungle | the balloon's rope ladder |
+| 14 | Wonderlings Jungle | south | Discovery Grove | the flower path |
 | 15 | Alphabet Orchard | south | Word Waterfall | the stream from the orchard pond |
 | 16 | Word Waterfall | south | Tinker Canyon | the river into the canyon |
 | 17 | Sunny Savanna | south | Sunny Desert | the dry lands |
@@ -86,7 +86,7 @@ Every path works both ways. A path shows as an arrow at **both** ends, so the 19
 
 | Land | Number of arrows | | Land | Number of arrows |
 |---|---|---|---|---|
-| Mathlings Jungle | 4 | | Word Waterfall | 4 |
+| Wonderlings Jungle | 4 | | Word Waterfall | 4 |
 | Coral Reef | 4 | | Alphabet Orchard | 3 |
 | Sky Isles | 4 | | Storybook Town | 2 |
 | Snowy Mountains | 3 | | Discovery Grove | 3 |
@@ -102,7 +102,7 @@ Each area shows a topic card over its guide's head, such as "MATH · Counting". 
 
 ### Math (8 lands, 37 areas)
 
-**1. Mathlings Jungle.** Host: **Beaker the Monkey**. Math: numbers to 20, adding and taking away, patterns. Trip: on foot. 9 areas.
+**1. Wonderlings Jungle.** Host: **Beaker the Monkey**. Math: numbers to 20, adding and taking away, patterns. Trip: on foot. 9 areas.
 
 | Area | Guide | Topic card | Skills | Wave |
 |---|---|---|---|---|
@@ -296,7 +296,7 @@ From anywhere, any area is at most three taps away: the globe, then the land, th
 
 | Land | Host | Its animals |
 |---|---|---|
-| Mathlings Jungle | **Beaker the Monkey** | The 9 jungle spec animals, one place each (Newton now lives in Rainy Wetlands) |
+| Wonderlings Jungle | **Beaker the Monkey** | The 9 jungle spec animals, one place each (Newton now lives in Rainy Wetlands) |
 | Coral Reef | **Shelly the Hermit Crab** | Shelly the Hermit Crab, Otto the Sea Otter, Clementine the Clownfish, Inky the Octopus |
 | Sky Isles | **Bluebell the Bluebird** | Bluebell the Bluebird, Albert the Albatross, Hummy the Hummingbird, Gus the Goose |
 | Sunny Desert | **Cammie the Camel** | Cammie the Camel, Rosie the Roadrunner, Finn the Fennec Fox, Tilly the Tortoise |
@@ -321,10 +321,10 @@ From anywhere, any area is at most three taps away: the globe, then the land, th
 
 | Today (`REGIONS` id) | Name | Guide | In the World |
 |---|---|---|---|
-| `number_meadow` | Banana Grove | Beaker | Mathlings Jungle, area 1 (MATH · Counting) |
-| `fact_forest` | Lily Pond | Rhythm | Mathlings Jungle, area 2 (MATH · Adding to 20) |
-| `place_valley` | Tower Cliffs | Atlas | Mathlings Jungle, area 3 (MATH · Tens & Ones) |
-| `balance_bay` | Seesaw River | Pixel | Mathlings Jungle, area 4 (MATH · Equal Sides) |
+| `number_meadow` | Banana Grove | Beaker | Wonderlings Jungle, area 1 (MATH · Counting) |
+| `fact_forest` | Lily Pond | Rhythm | Wonderlings Jungle, area 2 (MATH · Adding to 20) |
+| `place_valley` | Tower Cliffs | Atlas | Wonderlings Jungle, area 3 (MATH · Tens & Ones) |
+| `balance_bay` | Seesaw River | Pixel | Wonderlings Jungle, area 4 (MATH · Equal Sides) |
 
 - **The ids do not change**, so saved progress, `attempts` and the Godot build all still match.
 - The Jungle grows from 4 areas to 9: Jaguar Rocks, Toucan Treetops, Hammock Hollow, Butterfly Meadow and Parrot Perch (both 2026-12-10) join, each needing a stage and a trail stop on the jungle painting.
@@ -348,8 +348,8 @@ From anywhere, any area is at most three taps away: the globe, then the land, th
    - **The fix:** souvenirs decorate the rocket and never gate the trip.
 6. **Skill nodes are planned only for the Wave B reading skills and "about 8" science skills.**
    - **The fix:** add the 10 Wave D1 reading ids and the 21 science ids named above, so every area keys on its own cluster.
-7. **The public name is undecided.** "Mathlings" no longer covers reading and science.
-   - **The fix:** the World map title lives in one constant, so the open task "Decide public product name" changes one line.
+7. **The public name was undecided.** "Mathlings" no longer covered reading and science.
+   - **The fix:** the World map title lives in one constant, so the open task "Decide public product name" changes one line. **Decided 2026-12-26:** the name is now Wonderlings (`docs/product/rename-wonderlings.md`).
 
 ---
 

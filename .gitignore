@@ -16,8 +16,9 @@ playwright-report/
 test-results/
 .vitest/
 .playwright-mcp/
+wonderlings-*.png
 mathlings-*.png
-!public/mathlings-icon-*.png
+!public/wonderlings-icon-*.png
 
 # Env / secrets
 .env
@@ -62,3 +63,8 @@ __pycache__/
 
 # Firebase CLI deploy cache (file hashes from the last hosting deploy; machine-local)
 .firebase/
+
+# Godot 4 copies of the packed sprites (scripts/sprites/godot_import.py rebuilds them from public/sprites in seconds);
+# godot/data/sprites.json, which lists them, stays tracked
+godot/assets/animals/
+godot/assets/lands/

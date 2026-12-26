@@ -6,9 +6,9 @@ between the DOM app and the engine.
 ## Responsibility
 
 - **`session.ts`** — the learning loop. `createSession(db?, regionId?)` hydrates per-skill mastery
-  and the collected-Mathling set from IndexedDB, picks a DAG-aware item (`selectNextItem`, optionally
+  and the collected-Wonderling set from IndexedDB, picks a DAG-aware item (`selectNextItem`, optionally
   scoped to one world-map region's skills), and on `submit()` updates BKT, persists, **awards any
-  Mathlings whose skill just crossed the mastery threshold** (deterministic, persisted, returned for a
+  Wonderlings whose skill just crossed the mastery threshold** (deterministic, persisted, returned for a
   celebration), and advances. The just-served item is excluded from the next pick (anti-repeat).
   `Session` exposes `current` / `submit` / `mastery` / `owned` / `close`. **Note:** when given a shared
   `db`, the session reuses that connection, so the shell does **not** call `close()` on it (that would
@@ -17,7 +17,7 @@ between the DOM app and the engine.
   `home` (world map), `activity` (region session through `<ActivityPlayer>`), `collection`
   (kid-facing, ungated), and a grown-up area (`parent` hub → `settings` / export-restore) **guarded by
   the parental gate**. Registers all five renderers at module load, loads settings (calm mode →
-  `html[data-calm]`; `reducedMotion` = OS ‖ setting), and surfaces a Mathling celebration banner.
+  `html[data-calm]`; `reducedMotion` = OS ‖ setting), and surfaces a Wonderling celebration banner.
   `src/App.tsx` re-exports this as the app entry.
 
 ## Public interface

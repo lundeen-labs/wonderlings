@@ -19,7 +19,7 @@ describe("ParentArea", () => {
     const onRestoreFile = vi.fn<(f: File) => void>();
     render(<ParentArea onExport={vi.fn()} onRestoreFile={onRestoreFile} onBack={vi.fn()} />);
 
-    const file = new File(['{"version":1}'], "mathlings-backup.json", {
+    const file = new File(['{"version":1}'], "wonderlings-backup.json", {
       type: "application/json",
     });
     await user.upload(screen.getByTestId("restore-input"), file);
@@ -47,7 +47,7 @@ describe("ParentArea", () => {
     expect(total.querySelectorAll("td")[1]).toHaveTextContent("67"); // areas
     expect(total.querySelectorAll("td")[2]).toHaveTextContent("4"); // playable now: the Jungle's four live places
     expect(screen.getByTestId("world-key-subject-Reading").querySelectorAll("td")[1]).toHaveTextContent("16"); // reading areas
-    expect(screen.getByTestId("world-key-land-Mathlings Jungle").querySelectorAll("td")[3].textContent).toMatch(/^\d+%$/); // a whole percentage
+    expect(screen.getByTestId("world-key-land-Wonderlings Jungle").querySelectorAll("td")[3].textContent).toMatch(/^\d+%$/); // a whole percentage
     for (const head of screen.getAllByRole("columnheader").slice(1)) expect(head).toHaveAttribute("title"); // every column says how it is counted
   });
 

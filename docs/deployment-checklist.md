@@ -1,4 +1,4 @@
-# Mathlings — End-to-End Deployment Checklist
+# Wonderlings — End-to-End Deployment Checklist
 
 **Scope:** A free, no-accounts, local-first K-2 math PWA. No backend, no database server, no auth, no
 billing, no PII. Distribution is a **static web build** first (zero app-store review), then an optional
@@ -95,7 +95,7 @@ Legend: 🔴 blocker · 🟠 strongly recommended before public launch · 🟡 p
       a previously-started session is fully playable from precache + IndexedDB.
 - [ ] **SW update strategy chosen and tested:** prompt-to-refresh or auto-update on next launch. Confirm a
       new deploy actually reaches an already-installed client (this is your only "hotfix" channel — verify it).
-- [ ] **iOS Safari eviction mitigation** (spec §211): payload kept tiny; periodic "back up your Mathlings"
+- [ ] **iOS Safari eviction mitigation** (spec §211): payload kept tiny; periodic "back up your Wonderlings"
       export affordance behind the parental gate; tested that export works on iOS Safari. Document the
       ~7-day idle eviction risk in user-facing copy.
 - [ ] **Graceful degradation** (spec §17): IndexedDB unavailable → in-memory session + export-prompt;
@@ -188,7 +188,7 @@ Legend: 🔴 blocker · 🟠 strongly recommended before public launch · 🟡 p
 - [ ] App loads over HTTPS on: desktop Chrome, iPad Safari, Android Chrome tablet.
 - [ ] **Installable:** Add-to-Home-Screen works on Android (auto prompt) and iOS Safari (manual share-sheet);
       installed icon launches standalone, correct orientation, correct theme color.
-- [ ] Full activity loop playable end-to-end; mastery advances; a Mathling unlocks.
+- [ ] Full activity loop playable end-to-end; mastery advances; a Wonderling unlocks.
 - [ ] Reload mid-progress → state restored from IndexedDB.
 - [ ] Export → wipe site data → restore → progress identical (the no-account backup path, live).
 - [ ] Offline reload works (Phase 3 verified again on the real URL).

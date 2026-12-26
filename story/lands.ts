@@ -1,5 +1,5 @@
 /**
- * The lands of the Mathlings World, in story order (design and research: `docs/design/story-bible.md`
+ * The lands of the Wonderlings World, in story order (design and research: `docs/design/story-bible.md`
  * and `docs/product/world-design.md`). Fourteen lands: eight of math (1 to 8), three of reading
  * (9 to 11: Word Waterfall, Alphabet Orchard, Storybook Town) and three of science (12 to 14:
  * Discovery Grove, Tinker Canyon, Rainy Wetlands). Every id is also in `world/graph.ts` `WORLD_LANDS`.
@@ -103,7 +103,7 @@ export const LANDS: readonly Land[] = [
   {
     id: "jungle",
     order: 1,
-    name: "Mathlings Jungle",
+    name: "Wonderlings Jungle",
     status: "open",
     teaches: "Counting, comparing, making ten, adding within 20, tens and ones, and what the equals sign means.",
     vehicle: "On foot, along the sandy path.",
@@ -111,7 +111,7 @@ export const LANDS: readonly Land[] = [
     palette: "Leaf green, banana yellow, pond blue, warm sand.",
     ambient: "Water ripples and glints, leaves sway, sun rays and pollen drift.",
     sound: "Birdsong, a soft marimba, frogs at the pond.",
-    arrival: "Welcome to the jungle! The Mathlings are hiding here.",
+    arrival: "Welcome to the jungle! The Wonderlings are hiding here.",
     farewell: "You helped every friend in the jungle! The jungle compass shows the way to the sea.",
     places: [
       jungle("number_meadow", {
@@ -776,8 +776,8 @@ export const LANDS: readonly Land[] = [
     palette: "Deep blue, soft purple, lemon stars, magenta nebula.",
     ambient: "Stars fade in and out slowly, nebula clouds drift, soft meteor streaks.",
     sound: "Calm pads and a music box.",
-    arrival: "Blast off! The Mathlings came from the stars. Let's take them home.",
-    farewell: "Every Mathling is home! The stars spell a thank you, just for you.",
+    arrival: "Blast off! The Wonderlings came from the stars. Let's take them home.",
+    farewell: "Every Wonderling is home! The stars spell a thank you, just for you.",
     places: [
       {
         id: "moon_garden",

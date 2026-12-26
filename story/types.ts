@@ -2,7 +2,7 @@
  * The story's shape (design: `docs/design/story-bible.md`). The words in code are stable English
  * ids; the words a child sees are in `terms.ts`.
  *
- *   Saga (the whole Mathlings story)
+ *   Saga (the whole Wonderlings story)
  *     Land      a biome with its own painting, vehicle and souvenir   (child word: "land")
  *       Place   one stop on the land's path, with a guide on a stage   (child word: the place's name)
  *         Adventure  the story around one visit to a place: arrive, a need, favours, thanks

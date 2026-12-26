@@ -93,7 +93,7 @@ function LearningPath({ story }: { story: StoryState }) {
         The learning path
       </h3>
       <p className="m-0 text-base leading-relaxed">
-        Mathlings is one story across {LANDS.length} lands. A place opens when the skills before it are mastered (95% sure), never by time
+        Wonderlings is one story across {LANDS.length} lands. A place opens when the skills before it are mastered (95% sure), never by time
         spent. Mastered skills come back for short review visits so they stick.
       </p>
       <ol className="m-0 flex list-none flex-col gap-2 p-0">
@@ -116,7 +116,7 @@ function LearningPath({ story }: { story: StoryState }) {
 }
 
 /**
- * Parent area (spec §210/§211). Because Mathlings has no accounts, a versioned JSON
+ * Parent area (spec §210/§211). Because Wonderlings has no accounts, a versioned JSON
  * snapshot is the only backup path — and on iOS Safari local storage can be evicted
  * after ~7 days idle, so the copy gently nudges periodic backup. This view only fires
  * callbacks: the actual snapshot read/write lives in `persistence/transfer.ts` and is

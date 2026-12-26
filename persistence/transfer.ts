@@ -2,7 +2,7 @@ import { z } from "zod/mini";
 import type { IDBPDatabase } from "idb";
 import type { FactState } from "../mastery/facts";
 import { DSR_DEFAULTS } from "../core/constants";
-import { PROFILE_KEY, type MathlingsDB } from "./db";
+import { PROFILE_KEY, type WonderlingsDB } from "./db";
 
 /**
  * Versioned local backup, written to a file only by a grown-up.
@@ -14,17 +14,17 @@ import { PROFILE_KEY, type MathlingsDB } from "./db";
  */
 export interface Snapshot {
   version: 3; // the format written today
-  mastery: MathlingsDB["mastery"]["value"][]; // BKT state per skill
-  facts: MathlingsDB["facts"]["value"][]; // DSR fact schedule
-  collection: MathlingsDB["collection"]["value"][]; // Mathlings collected
-  attempts: MathlingsDB["attempts"]["value"][]; // the response log
+  mastery: WonderlingsDB["mastery"]["value"][]; // BKT state per skill
+  facts: WonderlingsDB["facts"]["value"][]; // DSR fact schedule
+  collection: WonderlingsDB["collection"]["value"][]; // Wonderlings collected
+  attempts: WonderlingsDB["attempts"]["value"][]; // the response log
   /** Keyless `settings` store, captured as key/value pairs. */
   settings?: { key: string; value: unknown }[];
   /** The child's name, present unless the grown-up left it out. */
-  profile?: MathlingsDB["profile"]["value"];
+  profile?: WonderlingsDB["profile"]["value"];
   /** The name recording as base64, present only when the grown-up opted in. */
   nameAudio?: { base64: string; mime: string; durationMs: number; recordedAt: number };
-  rewardsOwned: MathlingsDB["rewardsOwned"]["value"][]; // every owned reward
+  rewardsOwned: WonderlingsDB["rewardsOwned"]["value"][]; // every owned reward
   choices: { key: string; value: unknown }[]; // background, theme, companion picks
 }
 
@@ -70,7 +70,7 @@ const attemptSchema = z.object({
 });
 
 const collectionRowSchema = z.object({
-  id: z.string(), // Mathling id
+  id: z.string(), // Wonderling id
   unlockedAt: z.number(), // epoch ms earned
 });
 
@@ -101,7 +101,7 @@ const v1SnapshotSchema = z.object({
   version: z.literal(1), // the first format
   mastery: z.array(masteryRowSchema), // mastery rows
   facts: z.array(sm2FactSchema), // SM-2 facts
-  collection: z.array(collectionRowSchema), // Mathlings
+  collection: z.array(collectionRowSchema), // Wonderlings
   settings: z.optional(z.array(keyValueSchema)), // settings, when present
 });
 
@@ -109,7 +109,7 @@ const v2SnapshotSchema = z.object({
   version: z.literal(2), // the continuous-learning format
   mastery: z.array(masteryRowSchema), // mastery rows
   facts: z.array(dsrFactSchema), // DSR facts
-  collection: z.array(collectionRowSchema), // Mathlings
+  collection: z.array(collectionRowSchema), // Wonderlings
   attempts: z.optional(z.array(attemptSchema)), // response log
   settings: z.optional(z.array(keyValueSchema)), // settings
 });
@@ -158,7 +158,7 @@ function fromBase64(text: string): ArrayBuffer {
  * Inputs: the database and what the grown-up chose to include (name yes by default, recording no
  * by default). Returns the snapshot; reads only, writes nothing.
  */
-export async function exportSnapshot(db: IDBPDatabase<MathlingsDB>, options: ExportOptions = {}): Promise<Snapshot> {
+export async function exportSnapshot(db: IDBPDatabase<WonderlingsDB>, options: ExportOptions = {}): Promise<Snapshot> {
   const includeName = options.includeName ?? true; // name in by default
   const includeRecording = options.includeRecording ?? false; // recording out by default
   const zip = async (store: "settings" | "choices") => { // keyless stores: pair keys with values
@@ -172,7 +172,7 @@ export async function exportSnapshot(db: IDBPDatabase<MathlingsDB>, options: Exp
     version: 3, // today's format
     mastery: await db.getAll("mastery"), // learning state
     facts: await db.getAll("facts"), // fact schedule
-    collection: await db.getAll("collection"), // Mathlings
+    collection: await db.getAll("collection"), // Wonderlings
     attempts: await db.getAll("attempts"), // response log
     settings: await zip("settings"), // settings pairs
     ...(profile ? { profile } : {}), // the name only when present and included
@@ -189,12 +189,12 @@ export async function exportSnapshot(db: IDBPDatabase<MathlingsDB>, options: Exp
  * recording are replaced only when the file carries them, so a backup made without the name does not
  * erase the name already on this device. Choices are replaced by a v3 file and kept for older ones.
  */
-export async function importSnapshot(db: IDBPDatabase<MathlingsDB>, raw: unknown): Promise<void> {
+export async function importSnapshot(db: IDBPDatabase<WonderlingsDB>, raw: unknown): Promise<void> {
   const snap = snapshotSchema.parse(raw); // throws on any invalid field or unsupported version, before any write
 
   const facts: FactState[] = snap.version === 1 ? snap.facts.map(sm2ToDsr) : snap.facts; // facts in today's shape
   const attempts = snap.version === 1 ? [] : (snap.attempts ?? []); // v1 had no log
-  const owned = snap.version === 3 ? snap.rewardsOwned : snap.collection.map((c) => ({ id: c.id, kind: "character" as const, earnedAt: c.unlockedAt })); // older files: Mathlings become owned characters
+  const owned = snap.version === 3 ? snap.rewardsOwned : snap.collection.map((c) => ({ id: c.id, kind: "character" as const, earnedAt: c.unlockedAt })); // older files: Wonderlings become owned characters
 
   const tx = db.transaction(["mastery", "facts", "collection", "settings", "attempts", "rewardsOwned", "choices", "profile", "nameAudio"], "readwrite"); // one all-or-nothing write
   const store = <N extends "mastery" | "facts" | "collection" | "settings" | "attempts" | "rewardsOwned" | "choices" | "profile" | "nameAudio">(n: N) => tx.objectStore(n); // shorthand
@@ -204,7 +204,7 @@ export async function importSnapshot(db: IDBPDatabase<MathlingsDB>, raw: unknown
   await Promise.all([
     ...snap.mastery.map((m) => store("mastery").put(m)), // mastery rows
     ...facts.map((f) => store("facts").put(f)), // facts
-    ...snap.collection.map((c) => store("collection").put(c)), // Mathlings
+    ...snap.collection.map((c) => store("collection").put(c)), // Wonderlings
     ...(snap.settings ?? []).map((s) => store("settings").put(s.value, s.key)), // settings, keyless: explicit key
     ...attempts.map((a) => store("attempts").put(a)), // log rows get fresh auto-increment keys
     ...owned.map((r) => store("rewardsOwned").put(r)), // owned rewards

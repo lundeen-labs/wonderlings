@@ -1,5 +1,5 @@
 /**
- * Who hosts each activity: the jungle cast from Tyler's BrainBuddies spec, mapped onto Mathlings'
+ * Who hosts each activity: the jungle cast from Tyler's BrainBuddies spec, mapped onto Wonderlings'
  * four regions by `docs/plans/2026-10-16-jungle-revamp.md` ("The cast").
  *
  * | region id      | jungle name   | guide                | what lives there                         |

@@ -8,7 +8,7 @@ import type { FactState } from "../mastery/facts";
  *  with rows written before the continuous-learning engine existed. */
 export type MasteryRow = { skill: SkillId } & BktState & { lastSeenAt?: number };
 
-export interface MathlingsDB extends DBSchema {
+export interface WonderlingsDB extends DBSchema {
   mastery: { key: SkillId; value: MasteryRow };
   facts: { key: string; value: FactState; indexes: { byDue: number } };
   settings: { key: string; value: unknown };
@@ -49,7 +49,7 @@ export interface OwnedReward {
 
 type StoreName = "mastery" | "facts" | "settings" | "collection" | "attempts" | "profile" | "nameAudio" | "rewardsOwned" | "choices";
 
-const DB_NAME = "mathlings";
+const DB_NAME = "mathlings"; // kept from before the Wonderlings rename (2026-12-26): renaming the database would leave every saved game behind
 const DB_VERSION = 3; // v3 adds profile, nameAudio, rewardsOwned and choices
 
 /** The single key the profile and name-recording stores use (one child per device). */
@@ -61,11 +61,11 @@ export const PROFILE_KEY = "child";
  * `createObjectStore` (which would throw ConstraintError). New stores/indexes
  * are appended as new guarded blocks as the schema evolves.
  */
-export function upgradeMathlingsDB(
-  db: IDBPDatabase<MathlingsDB>,
+export function upgradeWonderlingsDB(
+  db: IDBPDatabase<WonderlingsDB>,
   oldVersion: number,
   newVersion: number | null,
-  tx: IDBPTransaction<MathlingsDB, ArrayLike<StoreName>, "versionchange">,
+  tx: IDBPTransaction<WonderlingsDB, ArrayLike<StoreName>, "versionchange">,
 ): void {
   const target = newVersion ?? DB_VERSION; // the version being opened (null only when deleting)
   const step = (n: number) => oldVersion < n && target >= n; // run version n's block only when this open crosses it
@@ -91,30 +91,30 @@ export function upgradeMathlingsDB(
     db.createObjectStore("nameAudio"); // out-of-line key: one recording under PROFILE_KEY
     db.createObjectStore("rewardsOwned", { keyPath: "id" }); // one row per owned reward, keyed by its id
     db.createObjectStore("choices"); // out-of-line keys: "background", "theme", "companion"
-    if (oldVersion >= 1) void copyCollectionToRewards(tx); // an existing install keeps its Mathlings as owned characters
+    if (oldVersion >= 1) void copyCollectionToRewards(tx); // an existing install keeps its Wonderlings as owned characters
   }
 }
 
 /**
- * Copy every collected Mathling into `rewardsOwned` as a character, during the v3 upgrade.
- * Input: the upgrade transaction. Writes one row per Mathling; a row that already exists is kept,
+ * Copy every collected Wonderling into `rewardsOwned` as a character, during the v3 upgrade.
+ * Input: the upgrade transaction. Writes one row per Wonderling; a row that already exists is kept,
  * so running it again adds no duplicates.
  */
-async function copyCollectionToRewards(tx: IDBPTransaction<MathlingsDB, ArrayLike<StoreName>, "versionchange">): Promise<void> {
+async function copyCollectionToRewards(tx: IDBPTransaction<WonderlingsDB, ArrayLike<StoreName>, "versionchange">): Promise<void> {
   const owned = tx.objectStore("rewardsOwned"); // the new store
-  for (const row of await tx.objectStore("collection").getAll()) { // every Mathling the child has
+  for (const row of await tx.objectStore("collection").getAll()) { // every Wonderling the child has
     if ((await owned.get(row.id)) === undefined) await owned.put({ id: row.id, kind: "character", earnedAt: row.unlockedAt }); // add it once
   }
 }
 
-export function openMathlingsDB(): Promise<IDBPDatabase<MathlingsDB>> {
-  return openDB<MathlingsDB>(DB_NAME, DB_VERSION, {
-    upgrade: upgradeMathlingsDB,
+export function openWonderlingsDB(): Promise<IDBPDatabase<WonderlingsDB>> {
+  return openDB<WonderlingsDB>(DB_NAME, DB_VERSION, {
+    upgrade: upgradeWonderlingsDB,
   });
 }
 
 export async function putMastery(
-  db: IDBPDatabase<MathlingsDB>,
+  db: IDBPDatabase<WonderlingsDB>,
   skill: SkillId,
   state: BktState,
   lastSeenAt?: number,
@@ -128,7 +128,7 @@ export async function putMastery(
   }
 }
 
-export function getMastery(db: IDBPDatabase<MathlingsDB>, skill: SkillId) {
+export function getMastery(db: IDBPDatabase<WonderlingsDB>, skill: SkillId) {
   try {
     return db.get("mastery", skill);
   } catch (err) {
@@ -137,7 +137,7 @@ export function getMastery(db: IDBPDatabase<MathlingsDB>, skill: SkillId) {
   }
 }
 
-export async function putFact(db: IDBPDatabase<MathlingsDB>, fact: FactState): Promise<void> {
+export async function putFact(db: IDBPDatabase<WonderlingsDB>, fact: FactState): Promise<void> {
   try {
     await db.put("facts", fact);
   } catch (err) {
@@ -145,7 +145,7 @@ export async function putFact(db: IDBPDatabase<MathlingsDB>, fact: FactState): P
   }
 }
 
-export function getAllFacts(db: IDBPDatabase<MathlingsDB>): Promise<FactState[]> {
+export function getAllFacts(db: IDBPDatabase<WonderlingsDB>): Promise<FactState[]> {
   try {
     return db.getAll("facts");
   } catch (err) {
@@ -154,7 +154,7 @@ export function getAllFacts(db: IDBPDatabase<MathlingsDB>): Promise<FactState[]>
   }
 }
 
-export async function putSetting(db: IDBPDatabase<MathlingsDB>, key: string, value: unknown): Promise<void> {
+export async function putSetting(db: IDBPDatabase<WonderlingsDB>, key: string, value: unknown): Promise<void> {
   try {
     await db.put("settings", value, key);
   } catch (err) {
@@ -162,7 +162,7 @@ export async function putSetting(db: IDBPDatabase<MathlingsDB>, key: string, val
   }
 }
 
-export function getSetting(db: IDBPDatabase<MathlingsDB>, key: string) {
+export function getSetting(db: IDBPDatabase<WonderlingsDB>, key: string) {
   try {
     return db.get("settings", key);
   } catch (err) {
@@ -172,7 +172,7 @@ export function getSetting(db: IDBPDatabase<MathlingsDB>, key: string) {
 }
 
 export async function putCollected(
-  db: IDBPDatabase<MathlingsDB>,
+  db: IDBPDatabase<WonderlingsDB>,
   id: string,
   unlockedAt: number,
 ): Promise<void> {
@@ -183,7 +183,7 @@ export async function putCollected(
   }
 }
 
-export function getCollection(db: IDBPDatabase<MathlingsDB>) {
+export function getCollection(db: IDBPDatabase<WonderlingsDB>) {
   try {
     return db.getAll("collection");
   } catch (err) {
@@ -192,7 +192,7 @@ export function getCollection(db: IDBPDatabase<MathlingsDB>) {
   }
 }
 
-export async function putAttempt(db: IDBPDatabase<MathlingsDB>, attempt: Attempt): Promise<void> {
+export async function putAttempt(db: IDBPDatabase<WonderlingsDB>, attempt: Attempt): Promise<void> {
   try {
     await db.add("attempts", attempt); // append-only — auto-increment key
   } catch (err) {
@@ -200,7 +200,7 @@ export async function putAttempt(db: IDBPDatabase<MathlingsDB>, attempt: Attempt
   }
 }
 
-export function getAllAttempts(db: IDBPDatabase<MathlingsDB>): Promise<Attempt[]> {
+export function getAllAttempts(db: IDBPDatabase<WonderlingsDB>): Promise<Attempt[]> {
   try {
     return db.getAll("attempts");
   } catch (err) {
@@ -209,7 +209,7 @@ export function getAllAttempts(db: IDBPDatabase<MathlingsDB>): Promise<Attempt[]
   }
 }
 
-export function getAttemptsBySkill(db: IDBPDatabase<MathlingsDB>, skill: SkillId): Promise<Attempt[]> {
+export function getAttemptsBySkill(db: IDBPDatabase<WonderlingsDB>, skill: SkillId): Promise<Attempt[]> {
   try {
     return db.getAllFromIndex("attempts", "bySkill", skill);
   } catch (err) {
@@ -219,7 +219,7 @@ export function getAttemptsBySkill(db: IDBPDatabase<MathlingsDB>, skill: SkillId
 }
 
 /** Read the child's profile. Returns undefined when no name has been set (or storage fails). */
-export async function getProfile(db: IDBPDatabase<MathlingsDB>): Promise<ProfileRow | undefined> {
+export async function getProfile(db: IDBPDatabase<WonderlingsDB>): Promise<ProfileRow | undefined> {
   try {
     return await db.get("profile", PROFILE_KEY); // the one profile row
   } catch (err) {
@@ -229,7 +229,7 @@ export async function getProfile(db: IDBPDatabase<MathlingsDB>): Promise<Profile
 }
 
 /** Save the child's name (already checked by checkName). Writes the profile row. */
-export async function putProfile(db: IDBPDatabase<MathlingsDB>, row: ProfileRow): Promise<void> {
+export async function putProfile(db: IDBPDatabase<WonderlingsDB>, row: ProfileRow): Promise<void> {
   try {
     await db.put("profile", row, PROFILE_KEY); // replace the one row
   } catch (err) {
@@ -238,7 +238,7 @@ export async function putProfile(db: IDBPDatabase<MathlingsDB>, row: ProfileRow)
 }
 
 /** Delete the child's name and its recording together (the grown-up's "delete" button). */
-export async function deleteProfile(db: IDBPDatabase<MathlingsDB>): Promise<void> {
+export async function deleteProfile(db: IDBPDatabase<WonderlingsDB>): Promise<void> {
   try {
     const tx = db.transaction(["profile", "nameAudio"], "readwrite"); // both go, or neither
     await Promise.all([tx.objectStore("profile").delete(PROFILE_KEY), tx.objectStore("nameAudio").delete(PROFILE_KEY), tx.done]); // remove both rows
@@ -248,7 +248,7 @@ export async function deleteProfile(db: IDBPDatabase<MathlingsDB>): Promise<void
 }
 
 /** Read the name recording. Returns undefined when there is none. */
-export async function getNameAudio(db: IDBPDatabase<MathlingsDB>): Promise<NameAudioRow | undefined> {
+export async function getNameAudio(db: IDBPDatabase<WonderlingsDB>): Promise<NameAudioRow | undefined> {
   try {
     return await db.get("nameAudio", PROFILE_KEY); // the one recording
   } catch (err) {
@@ -258,7 +258,7 @@ export async function getNameAudio(db: IDBPDatabase<MathlingsDB>): Promise<NameA
 }
 
 /** Save (or replace) the name recording. */
-export async function putNameAudio(db: IDBPDatabase<MathlingsDB>, row: NameAudioRow): Promise<void> {
+export async function putNameAudio(db: IDBPDatabase<WonderlingsDB>, row: NameAudioRow): Promise<void> {
   try {
     await db.put("nameAudio", row, PROFILE_KEY); // replace the one recording
   } catch (err) {
@@ -267,7 +267,7 @@ export async function putNameAudio(db: IDBPDatabase<MathlingsDB>, row: NameAudio
 }
 
 /** Delete only the name recording (re-record or "use the device voice"). */
-export async function deleteNameAudio(db: IDBPDatabase<MathlingsDB>): Promise<void> {
+export async function deleteNameAudio(db: IDBPDatabase<WonderlingsDB>): Promise<void> {
   try {
     await db.delete("nameAudio", PROFILE_KEY); // remove the recording
   } catch (err) {
@@ -276,7 +276,7 @@ export async function deleteNameAudio(db: IDBPDatabase<MathlingsDB>): Promise<vo
 }
 
 /** Every reward the child owns (empty when storage fails). */
-export async function getOwnedRewards(db: IDBPDatabase<MathlingsDB>): Promise<OwnedReward[]> {
+export async function getOwnedRewards(db: IDBPDatabase<WonderlingsDB>): Promise<OwnedReward[]> {
   try {
     return await db.getAll("rewardsOwned"); // all owned rows
   } catch (err) {
@@ -286,7 +286,7 @@ export async function getOwnedRewards(db: IDBPDatabase<MathlingsDB>): Promise<Ow
 }
 
 /** Record one earned reward. Writing the same id again keeps one row (keyPath id). */
-export async function putOwnedReward(db: IDBPDatabase<MathlingsDB>, row: OwnedReward): Promise<void> {
+export async function putOwnedReward(db: IDBPDatabase<WonderlingsDB>, row: OwnedReward): Promise<void> {
   try {
     await db.put("rewardsOwned", row); // one row per reward id
   } catch (err) {
@@ -295,7 +295,7 @@ export async function putOwnedReward(db: IDBPDatabase<MathlingsDB>, row: OwnedRe
 }
 
 /** The child's picks (background, theme, companion), as an object; empty when none are saved. */
-export async function getChoices(db: IDBPDatabase<MathlingsDB>): Promise<Record<string, string>> {
+export async function getChoices(db: IDBPDatabase<WonderlingsDB>): Promise<Record<string, string>> {
   try {
     const keys = await db.getAllKeys("choices"); // which picks exist
     const values = await db.getAll("choices"); // their values, in the same order
@@ -307,7 +307,7 @@ export async function getChoices(db: IDBPDatabase<MathlingsDB>): Promise<Record<
 }
 
 /** Save one pick: key is "background", "theme" or "companion"; id is the chosen reward's id. */
-export async function putChoice(db: IDBPDatabase<MathlingsDB>, key: string, id: string): Promise<void> {
+export async function putChoice(db: IDBPDatabase<WonderlingsDB>, key: string, id: string): Promise<void> {
   try {
     await db.put("choices", id, key); // replace that pick
   } catch (err) {

@@ -7,7 +7,7 @@ import type { CapacitorConfig } from "@capacitor/cli";
  */
 const config: CapacitorConfig = {
   appId: "com.lundeenlabs.mathlings",
-  appName: "Mathlings",
+  appName: "Wonderlings",
   webDir: "dist",
   // A kids app never loads remote content; navigation stays inside the bundle.
   server: { androidScheme: "https" },

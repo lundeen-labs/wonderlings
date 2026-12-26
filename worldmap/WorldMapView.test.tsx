@@ -160,7 +160,7 @@ describe("WorldMapView", () => {
     expect(screen.getByTestId("world-map").querySelector('[data-animal="newton"]')).toBeNull(); // Newton lives at Clean-Up Creek, not here
     const host = screen.getByTestId("jungle-host"); // the host beside the title
     expect(host.querySelector('[data-animal="beaker"]')).not.toBeNull(); // is Beaker, the first place's animal
-    expect(host.closest("h1")).toHaveTextContent("Mathlings Jungle"); // in the Jungle's title, like every land page's host
+    expect(host.closest("h1")).toHaveTextContent("Wonderlings Jungle"); // in the Jungle's title, like every land page's host
   });
 
   it("calm mode holds the jungle still, with no Zen hanging over the map and no Journey on the nav (one place each)", () => {

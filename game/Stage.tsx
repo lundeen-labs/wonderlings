@@ -1,5 +1,5 @@
 /**
- * The Stage — Mathlings' play surface. ONE layer that is both what the child sees
+ * The Stage — Wonderlings' play surface. ONE layer that is both what the child sees
  * and what assistive tech uses, replacing the old pair of a Pixi canvas (visual)
  * stacked under a transparent DOM mirror (accessible). That pair had two defects
  * the play-test measured: the two layers disagreed on geometry (a 480×320 canvas

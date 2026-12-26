@@ -1,4 +1,4 @@
-# Mathlings — Design Spec
+# Wonderlings — Design Spec
 
 - **Date:** 2026-05-28
 - **Status:** Design approved. Pending implementation plan (next step: `writing-plans`).
@@ -8,9 +8,9 @@
 
 ## 1. Product summary
 
-Mathlings is a **free, no-accounts, web + tablet** Progressive Web App (PWA) that teaches **K-2 mathematics** by letting children *manipulate the concept itself* — ten-frames, number lines, base-ten blocks, and a balance scale — rather than drilling abstract symbols. An adaptive **mastery engine** sits underneath every activity, and a gentle layer of collectible creatures (the **Mathlings**) provides reward without manipulation.
+Wonderlings is a **free, no-accounts, web + tablet** Progressive Web App (PWA) that teaches **K-2 mathematics** by letting children *manipulate the concept itself* — ten-frames, number lines, base-ten blocks, and a balance scale — rather than drilling abstract symbols. An adaptive **mastery engine** sits underneath every activity, and a gentle layer of collectible creatures (the **Wonderlings**) provides reward without manipulation.
 
-The product's wedge, identified in the competitive research (§20), is the **empty quadrant**: conceptual-depth leaders (DragonBox, Zearn, ST Math) are unengaging; engagement leaders (Prodigy, Boddle, SplashLearn) are conceptually shallow and use ethically questionable monetization. **No competitor owns depth + delight + kid-safe ethics simultaneously.** Mathlings targets that intersection. The "free, no accounts, no ads, no data collection" stance is not a constraint — it is the #1 differentiator the research flagged, and the brand.
+The product's wedge, identified in the competitive research (§20), is the **empty quadrant**: conceptual-depth leaders (DragonBox, Zearn, ST Math) are unengaging; engagement leaders (Prodigy, Boddle, SplashLearn) are conceptually shallow and use ethically questionable monetization. **No competitor owns depth + delight + kid-safe ethics simultaneously.** Wonderlings targets that intersection. The "free, no accounts, no ads, no data collection" stance is not a constraint — it is the #1 differentiator the research flagged, and the brand.
 
 ## 2. Goals & non-goals
 
@@ -78,7 +78,7 @@ Math is strictly vertical; an un-mastered prerequisite poisons everything downst
 
 - **A — concept-as-mechanic:** the interaction *is* the math. To show 13, the child builds it on a ten-frame or composes a ten-rod and three units; to solve `7 + 6`, the child drags counters to "make ten" then adds the rest. The manipulation teaches the structure; symbols are introduced only after the concrete model is fluent.
 - **B — adaptive mastery engine:** under every activity, a skill graph tracks per-skill mastery and selects the next item at the right difficulty. Fact fluency runs on a separate spaced-repetition track.
-- **Thin reward layer:** collectible **Mathlings** (creatures) and customization act as a *currency sink*, plus non-contingent surprise delights. Deliberately thin to avoid the **overjustification effect** (extrinsic rewards collapsing intrinsic interest — more severe in children). **No timers, no punitive streaks, no leaderboards, no loot boxes / variable-ratio rewards.**
+- **Thin reward layer:** collectible **Wonderlings** (creatures) and customization act as a *currency sink*, plus non-contingent surprise delights. Deliberately thin to avoid the **overjustification effect** (extrinsic rewards collapsing intrinsic interest — more severe in children). **No timers, no punitive streaks, no leaderboards, no loot boxes / variable-ratio rewards.**
 
 ## 6. System architecture
 
@@ -190,7 +190,7 @@ Sourced from `docs/research/engagement-ux.md`.
 
 ## 12. Reward / meta layer
 
-- **Mathlings** are collectible creatures, each themed to a concept (e.g., a ten-frame creature, a number-line creature). Collecting and customizing them is the only persistent reward and acts as a **currency sink**.
+- **Wonderlings** are collectible creatures, each themed to a concept (e.g., a ten-frame creature, a number-line creature). Collecting and customizing them is the only persistent reward and acts as a **currency sink**.
 - Currency ("stars") is earned for **effort and mastery**, not speed. No variable-ratio drops, no loot boxes.
 - A light **world map** provides spatial cohesion (regions ≈ skill clusters) without a heavy narrative.
 - **Explicitly excluded:** daily-streak guilt mechanics, countdown timers, competitive leaderboards, any child-reachable purchase.
@@ -206,9 +206,9 @@ Sourced from `docs/research/engagement-ux.md` (web-verified May 2026).
 
 ## 14. Persistence
 
-- **Local-first IndexedDB** via the `idb` library: mastery state (per-skill BKT params), fact-scheduler state (per-fact SM-2), collected Mathlings, settings.
+- **Local-first IndexedDB** via the `idb` library: mastery state (per-skill BKT params), fact-scheduler state (per-fact SM-2), collected Wonderlings, settings.
 - **Export / restore:** one tap (behind the parental gate) writes/reads a JSON snapshot to the device — anonymous, no PII, the backup mechanism in the absence of accounts.
-- **iOS Safari eviction:** iOS PWAs can have storage evicted after ~7 days idle. Mitigations: keep the stored payload tiny; prompt for export periodically; surface a clear "back up your Mathlings" affordance. The eventual Capacitor iOS build uses native storage and removes eviction entirely. Web and Android tablets are unaffected.
+- **iOS Safari eviction:** iOS PWAs can have storage evicted after ~7 days idle. Mitigations: keep the stored payload tiny; prompt for export periodically; surface a clear "back up your Wonderlings" affordance. The eventual Capacitor iOS build uses native storage and removes eviction entirely. Web and Android tablets are unaffected.
 
 ## 15. Tech stack (pinned)
 
@@ -232,7 +232,7 @@ Exact patch versions are pinned at scaffold time per the version-pinning standar
 ## 16. Project structure (domain-driven flat, ≤ 2 levels)
 
 ```
-Applications/Mathlings/
+Applications/Wonderlings/
   shell/          entry, routing, home/world-map, settings, parental gate
   player/         ActivityPlayer, renderer registry, interaction kernel, feedback bus
   manipulatives/  TenFrame, NumberLine, BaseTenBlocks, BalanceScale, Counters (Pixi + DOM)

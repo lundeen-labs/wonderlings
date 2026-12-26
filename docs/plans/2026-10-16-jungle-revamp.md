@@ -1,11 +1,11 @@
-# Mathlings jungle revamp: characters, animation and physics (2026-10-16)
+# Wonderlings jungle revamp: characters, animation and physics (2026-10-16)
 
 Branch: `feat/jungle-revamp`, from `feat/research-roadmap`.
 
 ## Introduction
 
 **Problem.** Tyler's character and design data was never applied. The app has one generic mascot (Pip),
-eight abstract "Mathling" creatures, emoji-like pieces, tween-only motion and a pastel card map. His spec
+eight abstract "Wonderling" creatures, emoji-like pieces, tween-only motion and a pastel card map. His spec
 describes a jungle world with 10 named animal companions, a timed animation-trigger system, colour
 palettes by age and animation preferences by age.
 
@@ -22,12 +22,12 @@ the learning engine (skill graph, mastery tracking, hints, CPA tiers), accessibi
 **Done is measured by:** every gate below green, and a real-browser play-through where each region is
 hosted by its animal, every animation state fires at the spec's duration, and pieces move with physics.
 
-## The cast (from the spec, mapped onto Mathlings' math)
+## The cast (from the spec, mapped onto Wonderlings' math)
 
-Mathlings teaches K-2 math, so the math mentor leads, and the other animals each take the part of the
+Wonderlings teaches K-2 math, so the math mentor leads, and the other animals each take the part of the
 game that matches their personality in the spec.
 
-| Animal (spec name) | Spec role and personality | Part in Mathlings | Signature motion (spec) |
+| Animal (spec name) | Spec role and personality | Part in Wonderlings | Signature motion (spec) |
 |---|---|---|---|
 | **Newton the Elephant** | Math mentor, patient teacher, graduation cap | Host of the whole game: world map, warm-up, hints. Counts with his trunk (superseded 2026-12-10: no companion; Newton guides Clean-Up Creek only, the narrator speaks map and story lines, the place's own animal gives hints) | Slow, thoughtful sway; trunk points and counts; cap adjust to celebrate |
 | **Beaker the Monkey** | Curious scientist, goggles and lab coat | Guide of **Banana Grove** (was Number Meadow): counting and comparing | Bouncing, swinging on a vine, discovery gestures |
@@ -108,7 +108,7 @@ leaf sway, 4-phase sunbeams, 8-frame butterfly flap).
 
 ## Taken from the spec and left out (non-negotiables)
 
-The spec is also a business plan. These parts conflict with Mathlings' rules (free, no accounts, COPPA,
+The spec is also a business plan. These parts conflict with Wonderlings' rules (free, no accounts, COPPA,
 no streaks, no loot), so they are not built: the freemium tiers and in-app purchases, learning streaks and
 streak counters, weekly challenges, push notifications, emailed analytics, cloud asset delivery,
 the analytics pipeline and A/B testing, and the treasure-chest unlock. Friendship levels, journey maps and

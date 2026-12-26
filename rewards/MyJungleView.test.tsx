@@ -75,7 +75,7 @@ describe("MyJungleView", () => {
     expect(onBack).toHaveBeenCalledTimes(2); // both Backs reached the shell
   });
 
-  it("an owned Mathling grows its friendship in the Friends panel", () => {
+  it("an owned Wonderling grows its friendship in the Friends panel", () => {
     renderJungle({ owned: new Set(["tally"]) }); // Tally owned
     expect(screen.getByTestId("friend-beaker")).toHaveAttribute("data-met", "true"); // Beaker's friendship grew
   });

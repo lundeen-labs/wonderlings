@@ -1,7 +1,7 @@
 # worldmap/
 
 The app's **home screen**: the jungle journey map from Tyler's BrainBuddies spec ("Learning
-Journey Maps"), mapped onto Mathlings in `docs/plans/2026-10-16-jungle-revamp.md`.
+Journey Maps"), mapped onto Wonderlings in `docs/plans/2026-10-16-jungle-revamp.md`.
 
 ## Contents
 
@@ -9,7 +9,7 @@ Journey Maps"), mapped onto Mathlings in `docs/plans/2026-10-16-jungle-revamp.md
   `Region`, each guided by its jungle animal: Banana Grove (Beaker the Monkey), Lily Pond
   (Rhythm the Frog), Tower Cliffs (Atlas the Gorilla), Seesaw River (Pixel the Chameleon).
   Beaker the Monkey, the Jungle's host (its first place's animal), shows beside the title
-  "Mathlings Jungle", as every land page shows its host; no companion stands on the map (2026-12-10). Each station
+  "Wonderlings Jungle", as every land page shows its host; no companion stands on the map (2026-12-10). Each station
   is one button: guide, name, what is practised, a progress bar that fills with sparkles, the
   whole-number `X / Y` count, and when locked a padlock with the words "After <station>".
   Also `regionUnlocked`, `blockingRegion` and `startStation` (the station a keyboard player starts on).

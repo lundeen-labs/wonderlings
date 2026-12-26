@@ -9,7 +9,7 @@ import { retrievability, isDueForReview } from "../mastery/retention";
 import { initFact, reviewFact, factRetrievability, type FactState } from "../mastery/facts";
 import { fromAttempts, updateElo, expectedSuccess, type EloModel } from "../mastery/calibration";
 import {
-  openMathlingsDB,
+  openWonderlingsDB,
   putMastery,
   putCollected,
   putAttempt,
@@ -18,9 +18,9 @@ import {
   getAllAttempts,
   getOwnedRewards,
   putOwnedReward,
-  type MathlingsDB,
+  type WonderlingsDB,
 } from "../persistence/db";
-import { REGIONS, newlyEarned, type Mathling } from "../rewards/index";
+import { REGIONS, newlyEarned, type Wonderling } from "../rewards/index";
 import { earnedItems } from "../rewards/earn"; // the reward catalogue's deterministic earning rules
 
 /** Serve a spaced review roughly every Nth new-learning item while reviews are
@@ -47,15 +47,15 @@ export interface Session {
   current(): Activity | null;
   /**
    * Record the outcome of the current activity: update BKT + the spaced-review
-   * schedule, log the attempt, persist, award, advance. Returns any Mathlings
+   * schedule, log the attempt, persist, award, advance. Returns any Wonderlings
    * newly earned by this answer (a skill crossing the mastery threshold).
    */
-  submit(grade: { correct: boolean }): Promise<Mathling[]>;
+  submit(grade: { correct: boolean }): Promise<Wonderling[]>;
   /** Live read of per-skill mastery (for shell UI / debugging). */
   mastery(): Readonly<MasteryState>;
   /** Whether answering the current activity right on the first try would master one of its skills. */
   wouldMaster(correct: boolean): boolean;
-  /** Live read of collected Mathling ids. */
+  /** Live read of collected Wonderling ids. */
   owned(): ReadonlySet<string>;
   /** Close the IndexedDB connection (call on unmount / before deleteDB in tests). */
   close(): void;
@@ -74,12 +74,12 @@ export interface Session {
  * logic deterministic in tests.
  */
 export async function createSession(
-  db?: IDBPDatabase<MathlingsDB>,
+  db?: IDBPDatabase<WonderlingsDB>,
   regionId?: string,
   now: () => number = () => Date.now(),
   bypassLocks?: boolean,
 ): Promise<Session> {
-  const database = db ?? (await openMathlingsDB());
+  const database = db ?? (await openWonderlingsDB());
 
   const rows = await database.getAll("mastery");
   const mastery: MasteryState = {};
@@ -267,7 +267,7 @@ export async function createSession(
       recent.push(answered.id);
       if (recent.length > RECENT_WINDOW) recent.shift();
 
-      // Award any Mathlings whose skill just crossed the mastery threshold.
+      // Award any Wonderlings whose skill just crossed the mastery threshold.
       const fresh = newlyEarned(mastery, owned);
       if (fresh.length > 0) {
         for (const m of fresh) {
@@ -275,7 +275,7 @@ export async function createSession(
           await putCollected(database, m.id, nowMs);
         }
       }
-      // Save every reward this answer earned (stickers, backgrounds, themes, and the Mathlings as characters).
+      // Save every reward this answer earned (stickers, backgrounds, themes, and the Wonderlings as characters).
       for (const item of earnedItems(mastery, ownedRewards)) { // only rewards not owned yet, in catalogue order
         ownedRewards.add(item.id); // owned from now on, so it is never earned twice
         await putOwnedReward(database, { id: item.id, kind: item.kind, earnedAt: nowMs }); // kept on this device

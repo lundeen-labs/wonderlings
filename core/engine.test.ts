@@ -5,7 +5,7 @@ import { CONTENT } from "../content/index";
 import { SKILL_DAG } from "../mastery/dag";
 import { initBkt, updateBkt, isMastered } from "../mastery/bkt";
 import { selectNextItem, type MasteryState } from "../mastery/select";
-import { openMathlingsDB, putMastery, getMastery } from "../persistence/db";
+import { openWonderlingsDB, putMastery, getMastery } from "../persistence/db";
 
 beforeEach(async () => {
   await deleteDB("mathlings");
@@ -43,11 +43,11 @@ describe("engine integration", () => {
     }
     expect(isMastered(mastery[skill])).toBe(true);
 
-    const db1 = await openMathlingsDB();
+    const db1 = await openWonderlingsDB();
     await putMastery(db1, skill, mastery[skill]);
     db1.close();
 
-    const db2 = await openMathlingsDB();
+    const db2 = await openWonderlingsDB();
     const reloaded = await getMastery(db2, skill);
     expect(reloaded?.pKnown).toBeCloseTo(mastery[skill].pKnown, 10);
     db2.close();

@@ -1,4 +1,4 @@
-# Mathlings M2 — First Playable Slice Implementation Plan
+# Wonderlings M2 — First Playable Slice Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 > **Docs-first:** This stack is bleeding-edge. Before writing `@pixi/react` v8, Tailwind v4 `@theme`, or Vitest 4 config, query **context7** with the pinned IDs in the project `CLAUDE.md` ("Dev tooling" section). Do not invent PixiJS v8 / `@pixi/react` v8 API from memory.
@@ -111,7 +111,7 @@ export function selectNextItem<T extends { id: string; skills: string[] }>(
 
 ```ts
 it("rejects a malformed version-1 snapshot with no partial write", async () => {
-  const db = await openMathlingsDB();
+  const db = await openWonderlingsDB();
   await putMastery(db, { skill: "number_sense.count", pKnown: 0.5 });
   const before = await db.getAll("mastery");
   const bad = { version: 1, mastery: [{ pKnown: "not-a-number" }], facts: [], collection: [] };
@@ -138,7 +138,7 @@ const snapshotSchema = z.object({
   collection: z.array(z.object({ id: z.string(), unlockedAt: z.number() })),
 }); // adjust each record shape to the ACTUAL FactState/Mastery/collection types in core — read them.
 
-export async function importSnapshot(db: MathlingsDB, raw: unknown): Promise<void> {
+export async function importSnapshot(db: WonderlingsDB, raw: unknown): Promise<void> {
   const snap = snapshotSchema.parse(raw); // throws ZodError before any write
   const tx = db.transaction(["mastery", "facts", "collection"], "readwrite");
   await Promise.all([tx.objectStore("mastery").clear(), tx.objectStore("facts").clear(), tx.objectStore("collection").clear()]);
@@ -170,10 +170,10 @@ export async function importSnapshot(db: MathlingsDB, raw: unknown): Promise<voi
 
 ```ts
 it("upgrading to a higher version does not throw on an existing DB", async () => {
-  const db1 = await openMathlingsDB();      // creates at current DB_VERSION
+  const db1 = await openWonderlingsDB();      // creates at current DB_VERSION
   db1.close();
   // simulate a future bump by reopening with version+1 via the same upgrade path
-  await expect(openMathlingsDB()).resolves.toBeDefined();
+  await expect(openWonderlingsDB()).resolves.toBeDefined();
 });
 ```
 
@@ -183,7 +183,7 @@ it("upgrading to a higher version does not throw on an existing DB", async () =>
 - [ ] **Step 3: Implement** — read `db.ts`, change the upgrade signature to guard:
 
 ```ts
-openDB<MathlingsSchema>(DB_NAME, DB_VERSION, {
+openDB<WonderlingsSchema>(DB_NAME, DB_VERSION, {
   upgrade(db, oldVersion) {
     if (oldVersion < 1) {
       db.createObjectStore("mastery", { keyPath: "skill" });
@@ -321,10 +321,10 @@ export const CONTENT: Activity[] = validateContent(RAW_CONTENT); // throws at im
 
 ```ts
 it("round-trips settings", async () => {
-  const db = await openMathlingsDB();
+  const db = await openWonderlingsDB();
   await putSetting(db, "calmMode", true);
   const snap = await exportSnapshot(db);
-  const db2 = await openMathlingsDB(); await db2.clear("settings"); // fresh
+  const db2 = await openWonderlingsDB(); await db2.clear("settings"); // fresh
   await importSnapshot(db2, snap);
   expect(await getSetting(db2, "calmMode")).toBe(true);
 });
@@ -655,4 +655,4 @@ it("advances to a next item after a correct answer", async () => {
 - §11 a11y (tokens, fonts, reduce-motion, color+icon, calm) → Task 1 ✓
 - §17 error handling (WebGL→DOM fallback) → Task 6 fallback ✓
 - §18 testing (unit + content invariants + pedagogy + E2E + axe) → Tasks 0e, 8 ✓
-- Deferred to M3: NumberLine, BaseTenBlocks, BalanceScale, Counters + their activity types & full balance grading; M4: home/world-map, settings, parental gate, Mathlings collection; M5: Howler narration, full a11y/captions/switch-access, PWA install, polish.
+- Deferred to M3: NumberLine, BaseTenBlocks, BalanceScale, Counters + their activity types & full balance grading; M4: home/world-map, settings, parental gate, Wonderlings collection; M5: Howler narration, full a11y/captions/switch-access, PWA install, polish.

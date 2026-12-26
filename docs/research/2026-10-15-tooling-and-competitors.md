@@ -1,4 +1,4 @@
-# Mathlings: tooling, pipelines and competitor landscape (2026-10-15)
+# Wonderlings: tooling, pipelines and competitor landscape (2026-10-15)
 
 Interactive version, which ranks all 93 items with adjustable weights:
 `notebooks/research_landscape.py` (served with `marimo run --port 2730`). Data:
@@ -6,7 +6,7 @@ Interactive version, which ranks all 93 items with adjustable weights:
 
 ## Introduction
 
-**Problem.** Which tools, pipelines and competitor ideas would most improve Mathlings next, and
+**Problem.** Which tools, pipelines and competitor ideas would most improve Wonderlings next, and
 which ones would break its promises (no accounts, no data collection, no timers, no streaks, voice
 first, accessibility first)?
 
@@ -53,7 +53,7 @@ Star ratings, prices and vendor efficacy claims come from App Store pages and ag
      complaint was filed in 2021; no outcome was found.
    - Kahoot!/DragonBox: identity-linked data and a subscription wall.
    - Duolingo: streaks and hearts. Duolingo Math's 2026 status could not be confirmed.
-   - Khan Kids' App Store label lists analytics identifiers, which makes Mathlings' zero-analytics
+   - Khan Kids' App Store label lists analytics identifiers, which makes Wonderlings' zero-analytics
      posture a real differentiator.
 6. **Store path.** Keep React as the primary, accessible build. Godot's AccessKit screen-reader
    support is desktop-only and experimental (since 4.5), and its mobile support is unverified. Before
@@ -92,9 +92,9 @@ This analysis left the files untouched because they are not its work.
 
 ## Conclusions
 
-**Insight.** The largest gains come from making Mathlings' existing promises testable and audible.
+**Insight.** The largest gains come from making Wonderlings' existing promises testable and audible.
 New features matter less. The competitor field is crowded with paywalls and identity-linked data,
-so Mathlings' free and data-free posture, together with its depth of manipulatives and mastery, is
+so Wonderlings' free and data-free posture, together with its depth of manipulatives and mastery, is
 the differentiator.
 
 **Recommended order.**

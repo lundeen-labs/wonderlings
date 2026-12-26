@@ -14,13 +14,13 @@ export interface Term {
 }
 
 export const TERMS: readonly Term[] = [
-  { code: "saga", child: "Mathlings", grownUp: "The Mathlings story", meaning: "The whole adventure, from the Jungle to the stars." },
+  { code: "saga", child: "Wonderlings", grownUp: "The Wonderlings story", meaning: "The whole adventure, from the Jungle to the stars." },
   { code: "land", child: "land", grownUp: "Land", meaning: "A biome with its own painting, travel and souvenir (the Jungle, the Coral Reef...)." },
   { code: "place", child: "(the place's name)", grownUp: "Place", meaning: "One stop on a land's path, with a guide on a painted stage." },
   { code: "adventure", child: "adventure", grownUp: "Adventure", meaning: "The story of helping one place: arrive, a need, favours, thanks." },
   { code: "favour", child: "help", grownUp: "Activity", meaning: "One activity, asked by the guide as a favour." },
   { code: "guide", child: "friend", grownUp: "Guide", meaning: "The animal who lives in a place and asks for help." },
-  { code: "mathling", child: "Mathling", grownUp: "Mathling", meaning: "A small creature of starlight, one per skill, who comes home when the skill is mastered." },
+  { code: "wonderling", child: "Wonderling", grownUp: "Wonderling", meaning: "A small creature of starlight, one per skill, who comes home when the skill is mastered." },
   { code: "stamp", child: "stamp", grownUp: "Place stamp", meaning: "A mark in the field journal for a place whose skills are all mastered." },
   { code: "souvenir", child: "souvenir", grownUp: "Land souvenir", meaning: "A keepsake for helping every place in a land; each one becomes a part of the Star Rocket." },
   { code: "journal", child: "journal", grownUp: "Field journal", meaning: "The book of lands, stamps, souvenirs and animal facts." },

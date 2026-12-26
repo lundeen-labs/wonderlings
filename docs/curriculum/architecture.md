@@ -1,4 +1,4 @@
-# Mathlings Curriculum Architecture: PreK to Grade 2
+# Wonderlings Curriculum Architecture: PreK to Grade 2
 
 **Status:** design, 2026-10-31. **Repo grounding:** `mastery/dag.ts` (8 live skills), `story/skills.ts` (59 charted skills), `story/lands.ts` (8 lands), `core/types.ts` (7 activity kinds), `content/generators.ts`, `player/diagnose.ts` (`PRODUCIBLE_TAGS`), `worldmap/WorldMapView.tsx` (`regionUnlocked`, `regionProgress`, `STATION_LOOK`), `placement/placement.ts`.
 
@@ -8,7 +8,7 @@
 
 **Fixed 2026-12-10 (no companion in the plan):** the suggested next area (§3.3, waves 0 and 5) is a glowing station and a narrator line, not Newton walking there; the on-ramp's offer after 3 misses is the narrator's. Newton guides only Clean-Up Creek. #25's rule is named by Palette (Toucan Treetops' guide). #16 and #17 move to Octopus Cave with Inky's pearls, so Beaker stays in Banana Grove.
 
-**Where Mathlings is today (measured from the generator loops):**
+**Where Wonderlings is today (measured from the generator loops):**
 - 7 activity kinds, plus 2 layout variants: Barrel of Monkeys (`layout: "chain"`) and Leap Frog.
 - About 598 items: fact_recall 297, base_ten_compose 89, number_line_jump 59, Leap Frog 24, balance_equation 50, compare_quantity 42, ten_frame_build 28, make_ten 9.
 - 8 live skills in 4 Jungle regions, and 51 more skills charted but not playable yet.
@@ -36,16 +36,16 @@
 | **SplashLearn** | PreK-5 math plus reading. 13 game categories. Per-grade unit order **not published**. | About 9 formats (count, sort and compare, shapes, add with visuals, multiple choice and drag, visual models, fact practice, word problems, reward layer). The company quotes 4,000+, 9,000+ and 15,000+ activities on different pages. | A "Learning Path" of daily milestones that adds practice on struggle. Model not published. Parents cannot customise the sequence. | ESSA Level III, correlational: more problems solved per week went with higher in-platform mastery. Company-authored. | Repetitive. The reward (an aquarium) is "completely disconnected from the learning process" (Common Sense). Timed format. Upsell prompts during play. |
 | **Todo Math (Enuma) / Kitkit School** | PreK-2. Lettered levels A-G (counting to 10 up to 2-digit add and subtract and multiplication readiness). Strands include clocks and calendars and logic (memory, pictographs). | About 15 named activities (tracing, counting, number line in fives, Shape Finder, Equation Maker, Matrix, Keep the Change, Word Grocery…). "2,000+ activities". Kitkit: 2,400 activities in 22 sessions. | Placement test, then levels, with manual level changes. Continuous adaptivity not described. Strong accommodations: left-handed mode, dyslexic font, fine-motor input options. | Kitkit co-won the $10M Global Learning XPRIZE (Tanzania, more than 3,000 children, 15 months). Todo Math has no independent study. | Equation Maker **rejects valid forms such as 6 = 5 + 1**. Finished levels cannot be revisited. Subscription friction. |
 
-### 1.2 Design moves Mathlings copies or beats
+### 1.2 Design moves Wonderlings copies or beats
 
-| # | Move | What the leader does (source) | What Mathlings does, and why it beats it |
+| # | Move | What the leader does (source) | What Wonderlings does, and why it beats it |
 |---|---|---|---|
 | 1 | **Spiral strands with a growing number range** | DreamBox runs one strand per idea and widens the range each grade: Build to 10, 20, 50, 100; Place Value to 100, 500, 1000; Number Pairs, then Number Pairs to 200 (DreamBox Curriculum Guide 2023, info.discoveryeducation.com/…/DreamBox-Math-Curriculum-Guide-2023.pdf). | Each activity kind declares a **range ladder** (for example, the ten-frame from 5 up to 20, the number line from 10 up to 1000). The selector climbs the ladder per skill, so one mechanic keeps serving across grades with no new UI. Unlike DreamBox, the ladder is visible to grown-ups as a strand chart. |
 | 2 | **A visual-to-symbolic ladder per objective, language-free first** | ST Math moves each objective from pictures with no words or symbols to symbols (Dot Count → Dot Count Symbolic; Push Box → Select Box Symbolic) (ST Math Educator Implementation Guide, play.stmath.com/…/educator_implementation_guide.pdf). | **CPA per activity kind is a build-failing invariant**: concrete (story props), pictorial (marks), abstract (the number sentence on `AbstractPad`). It runs **both ways**: a miss drops one tier, which already exists as `player/cpa.ts` `effectiveLevel`. ST Math only climbs. Words are spoken (voice-first), so the screen can stay language-light without needing a teacher, which was the EdSurge 2015 complaint about ST Math. |
-| 3 | **Feedback that shows the consequence** | ST Math animates what the answer does (the bridge falls short, the boat tips) (same guide). | Every renderer gets a **consequence beat** before the celebration or the hint. The seesaw tips toward the heavy side. Leap Frog lands on the wrong pad and the pad's number is spoken. The bar stops short of the whole. ST Math restarts a level after 2 misses; Mathlings **never restarts**. The hint ladder (`nudge → strategy → narrowed → worked`) continues from where the child is. |
-| 4 | **Score the strategy, not only the answer** | DreamBox's units say "Build 1 to 10 Optimally", and DreamBox states that it responds to the strategy used, not only right or wrong (dreambox.com/math/kindergarten; Common Sense review). | Each attempt records a **strategy tag** next to `correct`. Examples: `made-ten-first` versus `counted-all` on bridge-ten, `jumped-ten` versus `ten-ones` on the open number line, `used-rod` versus `ten-units`. Strategy skills (make ten, count on, doubles, place-value add) gain BKT evidence **only** from the efficient strategy, while correctness still counts for the content skill. DreamBox's rule is unpublished; Mathlings' rule is written in `mastery/evidence.ts` and shown to grown-ups. |
+| 3 | **Feedback that shows the consequence** | ST Math animates what the answer does (the bridge falls short, the boat tips) (same guide). | Every renderer gets a **consequence beat** before the celebration or the hint. The seesaw tips toward the heavy side. Leap Frog lands on the wrong pad and the pad's number is spoken. The bar stops short of the whole. ST Math restarts a level after 2 misses; Wonderlings **never restarts**. The hint ladder (`nudge → strategy → narrowed → worked`) continues from where the child is. |
+| 4 | **Score the strategy, not only the answer** | DreamBox's units say "Build 1 to 10 Optimally", and DreamBox states that it responds to the strategy used, not only right or wrong (dreambox.com/math/kindergarten; Common Sense review). | Each attempt records a **strategy tag** next to `correct`. Examples: `made-ten-first` versus `counted-all` on bridge-ten, `jumped-ten` versus `ten-ones` on the open number line, `used-rod` versus `ten-units`. Strategy skills (make ten, count on, doubles, place-value add) gain BKT evidence **only** from the efficient strategy, while correctness still counts for the content skill. DreamBox's rule is unpublished; Wonderlings' rule is written in `mastery/evidence.ts` and shown to grown-ups. |
 | 5 | **One button plus an open library, a guide per domain** | Khan Kids has one Learning Path button and a browsable Library. Five animal guides each own a domain: Peck for numbers, Sandy for puzzles and memory (khanacademy.org/kids; App Store id1378467217). | **The suggested place** is the one button: its station glows and the narrator names it (Newton's walk was dropped, Fixed 2026-12-10). **The map is the library**: every area is open. Each place has one guide who owns one topic, labelled "Math · Topic" above the guide's head. Unlike Khan Kids, the suggestion has a stated reason the grown-up area can show ("suggested: Lily Pond, because counting is strong and making ten is next"). |
-| 6 | **Rewards tied to the learning** | Splash Math's aquarium reward was called "completely disconnected from the learning process" (commonsensemedia.org/app-reviews/1st-grade-splash-math-game). Khan Kids uses collections, not points. | Keep the existing rule: a Mathling is earned when a skill is mastered, deterministically (`rewards/catalog.ts`). Extend it with **living scenery**: the guide's place visibly changes as its skills grow (baskets fill, the tower rises). Progress is shown as part of the world, never as a number. No loot, no variable ratio. |
+| 6 | **Rewards tied to the learning** | Splash Math's aquarium reward was called "completely disconnected from the learning process" (commonsensemedia.org/app-reviews/1st-grade-splash-math-game). Khan Kids uses collections, not points. | Keep the existing rule: a Wonderling is earned when a skill is mastered, deterministically (`rewards/catalog.ts`). Extend it with **living scenery**: the guide's place visibly changes as its skills grow (baskets fill, the tower rises). Progress is shown as part of the world, never as a number. No loot, no variable ratio. |
 | 7 | **Accept every correct form; never a dead end** | Todo Math's Equation Maker rejects `6 = 5 + 1` (gettingsmart.com/?p=70193). DreamBox users report answer-validation errors (Common Sense user reviews). Todo's finished levels cannot be revisited (Getting Smart). | **Grader equivalence property tests** become a build gate: every orientation of an equation, every coin combination, every valid partition and every valid sort rule is accepted. **Every area and every activity is always replayable.** |
 | 8 | **Never blocked by sound; adjustable repetition** | Khan Kids can get stuck when the device is muted (educationalappstore.com). Parents asked for a toggle on the auto-repeated instructions (support.khanacademy.org community post 31023561323661). | Every prompt has a caption and an icon, so the game is fully playable on mute. A grown-up setting chooses whether the prompt repeats automatically or plays on tap (Echo the Parrot). The narration volume control (mute, quieter, louder) is on the map, not buried. |
 
@@ -171,7 +171,7 @@ Legend: **live** = in `SKILL_DAG` today; **charted** = in `story/skills.ts`; **N
 2. **Prerequisites stop being locks.** `isUnlocked` is no longer called by the map or the session. The edges feed:
    - `readiness(skill)`: the product of the prerequisites' P(known). It drives the suggested place and the on-ramp (section 3.3).
    - the existing selector's starting difficulty.
-3. **Gateways keep one job:** they mark the guardian Mathlings and the checkpoints `placement/placement.ts` probes. Placement gains one PreK gate (`number_sense.subitize`) ahead of `number_sense.count`.
+3. **Gateways keep one job:** they mark the guardian Wonderlings and the checkpoints `placement/placement.ts` probes. Placement gains one PreK gate (`number_sense.subitize`) ahead of `number_sense.count`.
 4. **New edges on live skills:**
    - `fluency.make_ten` gains `operations.number_bonds_10`.
    - `fluency.add_within_20` gains `fluency.count_on`.
@@ -179,7 +179,7 @@ Legend: **live** = in `SKILL_DAG` today; **charted** = in `story/skills.ts`; **N
    - `geometry.compose` K entry: `shapes_2d` (Fixed 2026-12-25).
    - `data.picture_graph` gains `data.sort_classify`.
    - ~~`measurement.compare_length` gains `measurement.attributes`.~~ Fixed 2026-12-10: `measurement.attributes` is not charted; weight is `measurement.compare_weight` at Butterfly Meadow and length stays `compare_length` at Kite Ridge.
-5. **Mathlings catalogue:** one Mathling per skill, so 60 new creatures across the 68 skills. Their art is a separate stream (see 6). A skill mastered before its creature is drawn earns a placeholder card **with the creature's name only**, never invented art.
+5. **Wonderlings catalogue:** one Wonderling per skill, so 60 new creatures across the 68 skills. Their art is a separate stream (see 6). A skill mastered before its creature is drawn earns a placeholder card **with the creature's name only**, never invented art.
 
 ---
 
@@ -189,7 +189,7 @@ Legend: **live** = in `SKILL_DAG` today; **charted** = in `story/skills.ts`; **N
 
 Every area's label is **"Math · Topic"**, shown above the guide's head. The `subject` field is generic: if a later subject ships, it becomes "Reading · Letters" and so on. Every v1 area is honestly Math. Patterns and sorting are math (ELOF P-MATH 7 and 9), so they are not given a separate "Logic" subject.
 
-**Mathlings Jungle (PreK-1 number core): 9 places, 5 of them new** (Butterfly Meadow and Parrot Perch added 2026-12-10)
+**Wonderlings Jungle (PreK-1 number core): 9 places, 5 of them new** (Butterfly Meadow and Parrot Perch added 2026-12-10)
 
 | Place (id) | Guide | Label above the guide | Skills, in teaching order | Band |
 |---|---|---|---|---|
@@ -268,7 +268,7 @@ Every area's label is **"Math · Topic"**, shown above the guide's head. The `su
    3. After 3 first-try misses in a row, the narrator offers, never forces: "Want to try Banana Grove for a bit?" (Superseded 2026-12-10: the narrator, not Newton.)
 
    Every answer still updates BKT, so mastery earned in any area counts everywhere.
-5. **Skipping ahead is rewarded honestly.** A child who masters `two_digit` without the place's earlier skills gets that Mathling. The scenery reflects the skills actually mastered.
+5. **Skipping ahead is rewarded honestly.** A child who masters `two_digit` without the place's earlier skills gets that Wonderling. The scenery reflects the skills actually mastered.
 
 ---
 
@@ -503,15 +503,15 @@ The Godot build (`godot/`) stays at its current 7 activities. Matching all 91 ki
 | **Variety hurts practice** | A new mechanic costs a 5-year-old learning time. With 91 kinds, practice per mechanic may thin out, and BKT sees noisier evidence. | The selector rotates kinds within a skill only after 2 successes on the current kind. Each kind's first item opens with the `worked` demonstration. Elo per item absorbs the difficulty differences between kinds. | Time to first correct on a new kind stays above 3 attempts, or mastery takes more than 1.5 times the attempts of today's 7-kind baseline for the same skill (measure it from the `attempts` log). |
 | **Build size and grading quality** | 15 renderer families is a lot of surface. DreamBox's most common complaint is wrong grading. | Invariant 3 (equivalence property tests). One shared scene runtime. Families shipped in waves. | Any grading defect found in playtest that the property tests missed means the canonicaliser model is too narrow. Widen the tests before adding kinds. |
 | **The "better than the leaders" claim rests on design, not efficacy** | Most competitor evidence is vendor-produced. ST Math's only randomized trial was null. DreamBox's K-1 effect is small (+0.11). | Wave 5's local pre and post probes. The claim is stated only as "covers the full CCSS K-2 scope with every strand manipulable, transparent and adaptive", not as proven better outcomes. | Probes show no per-strand gain over 4 weeks of normal use. |
-| **Peek (quick looks) slipping toward a timer** | Subitizing research uses brief exposure; Mathlings bans timers. | Child-controlled peek with unlimited repeats, a strategy tag rather than a time score, and no penalty. | If peek-and-count makes the subitizing item meaningless (children count during long peeks), keep it as concrete-only practice and assess subitizing through #6 Jaguar Spots instead. |
+| **Peek (quick looks) slipping toward a timer** | Subitizing research uses brief exposure; Wonderlings bans timers. | Child-controlled peek with unlimited repeats, a strategy tag rather than a time score, and no penalty. | If peek-and-count makes the subitizing item meaningless (children count during long peeks), keep it as concrete-only practice and assess subitizing through #6 Jaguar Spots instead. |
 | ~~**Zen's two roles**~~ (resolved 2026-12-10) | Zen hosted Hammock Hollow and also offered the slow breath on a third miss everywhere. | Resolved: Zen guides Hammock Hollow only. The third-miss breath comes from the guide of the place being played, in its corner, with the breathing circle in its speech bubble (`player/feedback/CalmBreath.tsx`). | None left. |
 | **Patterns have no CCSS K-2 code** (position words are K.G.A.1, fixed 2026-12-10) | The standards metadata check (invariant 7) needs a code. | Use ELOF P-MATH codes (patterns P-MATH 7; position P-MATH 10, checked 2026-12-10 against headstart.gov). | ELOF numbering differs from what is cited here; check before external use. |
 | **Labels to pre-readers** | "Math · Counting" is text, and most PreK children cannot read it. | Every chip has an icon and is spoken on focus or tap. Grown-ups are the main readers. | Playtests show children ignore or are distracted by the chips. Then calm mode's hide-until-focus behaviour becomes the default for the child profile. |
-| **60 new Mathlings need art** | The rewards rely on creatures, and the art must follow the BrainBuddies jungle spec and the Lucas and Friends style. | Name-only cards until drawn. Art is a separate stream. | The children's motivation drops when cards are blank. |
+| **60 new Wonderlings need art** | The rewards rely on creatures, and the art must follow the BrainBuddies jungle spec and the Lucas and Friends style. | Name-only cards until drawn. Art is a separate stream. | The children's motivation drops when cards are blank. |
 | **Godot falls behind** | Godot users see 7 kinds against 91. | Declare the React app the source build. | Tyler decides Godot is the shipping target. Then every wave's effort roughly doubles. |
 
 **Assumptions this design depends on:**
-1. CCSS K-2 plus ELOF is the right spine for the families Mathlings serves.
+1. CCSS K-2 plus ELOF is the right spine for the families Wonderlings serves.
 2. Mastery that is per-skill and independent of activity kind (BKT plus Elo) stays valid when evidence comes from many mechanics.
 3. Strategy tags can be derived reliably from gesture traces.
 4. An always-open map with a suggestion produces as much learning as a gated path.

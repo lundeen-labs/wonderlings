@@ -314,7 +314,7 @@ export default function WorldMapView({
         {/* the game's name, with the child's buddy beside it when one is picked */}
         <h1 className="m-0 flex items-center gap-1 text-xl font-black tracking-tight md:text-2xl short:text-base!">
           {buddy && <img data-testid="map-buddy" src={buddy.src} alt={`${buddy.name}, your buddy`} className="h-7 w-7 object-contain short:h-5 short:w-5" />} {/* the buddy, small */}
-          Mathlings Jungle
+          Wonderlings Jungle
           <span data-testid="jungle-host" className="ml-1 inline-flex">
             <HostFace name={JUNGLE_HOST.name} sprite={JUNGLE_HOST.sprite} size={shortScreen ? 22 : 30} calm={calmMode} reducedMotion /> {/* Beaker, the Jungle's host, beside its name as every land page shows its host */}
           </span>

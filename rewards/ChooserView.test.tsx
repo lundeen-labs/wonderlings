@@ -62,15 +62,15 @@ describe("ChooserView", () => {
     expect(onChoose).toHaveBeenLastCalledWith("theme", "theme.calm"); // saved under "theme"
   });
 
-  it("the Buddy kind lists the Mathlings and marks the saved companion", async () => {
+  it("the Buddy kind lists the Wonderlings and marks the saved companion", async () => {
     const user = userEvent.setup(); // a simulated child
     const onChoose = vi.fn(); // the shell's save
-    const companion = CHARACTERS[1]; // a Mathling the child owns and chose
-    render(<ChooserView owned={new Set([companion.id])} choices={{ companion: companion.id }} onChoose={onChoose} onBack={vi.fn()} />); // one Mathling owned and chosen
+    const companion = CHARACTERS[1]; // a Wonderling the child owns and chose
+    render(<ChooserView owned={new Set([companion.id])} choices={{ companion: companion.id }} onChoose={onChoose} onBack={vi.fn()} />); // one Wonderling owned and chosen
     await user.click(screen.getByTestId("chooser-kind-companion")); // open Buddy
-    expect(screen.getAllByTestId(/^choice-/)).toHaveLength(CHARACTERS.length); // every Mathling is shown
+    expect(screen.getAllByTestId(/^choice-/)).toHaveLength(CHARACTERS.length); // every Wonderling is shown
     expect(screen.getByTestId(`choice-${companion.id}`)).toHaveAttribute("data-chosen", "true"); // the saved companion is marked
-    expect(screen.getByTestId(`choice-${CHARACTERS[0].id}`)).toBeDisabled(); // an unearned Mathling cannot be picked
+    expect(screen.getByTestId(`choice-${CHARACTERS[0].id}`)).toBeDisabled(); // an unearned Wonderling cannot be picked
   });
 
   it("the kind buttons are 56 px targets that say which kind is open", async () => {

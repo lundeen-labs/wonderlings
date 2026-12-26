@@ -1,14 +1,14 @@
 {
  "0": {
-  "summary": "Ello's useful ideas for Mathlings are its listen-and-respond loop (a bounce, then a highlight, then a sounded-out word on tap), decodable-only text, a placement read, and a star-funded cosmetic \"Learning Tree\". None of that needs a server. Ello's own privacy policy shows what to avoid: it records child audio, may send it to LLM providers, keeps it 30 days (flagged sessions up to 5 years), and collects the child's first name, age and birth month. The Mathlings version listens on the device only, and anything that cannot run locally is dropped. The best path is a closed-vocabulary reader: a small set of expected words and sounds, checked by an offline recognizer or by tap, so no audio ever leaves the phone. Rewards stay cosmetic and mastery-paid, with no store tied to a streak. The parent view reads local IndexedDB progress and exports it through the existing grown-ups export. Ello's evidence for its pedagogy and levelling is thin on its public pages (marketing claims only), so those items are marked unconfirmed and should be treated as design inspiration, not proven method.",
+  "summary": "Ello's useful ideas for Wonderlings are its listen-and-respond loop (a bounce, then a highlight, then a sounded-out word on tap), decodable-only text, a placement read, and a star-funded cosmetic \"Learning Tree\". None of that needs a server. Ello's own privacy policy shows what to avoid: it records child audio, may send it to LLM providers, keeps it 30 days (flagged sessions up to 5 years), and collects the child's first name, age and birth month. The Wonderlings version listens on the device only, and anything that cannot run locally is dropped. The best path is a closed-vocabulary reader: a small set of expected words and sounds, checked by an offline recognizer or by tap, so no audio ever leaves the phone. Rewards stay cosmetic and mastery-paid, with no store tied to a streak. The parent view reads local IndexedDB progress and exports it through the existing grown-ups export. Ello's evidence for its pedagogy and levelling is thin on its public pages (marketing claims only), so those items are marked unconfirmed and should be treated as design inspiration, not proven method.",
   "features": [
    {
     "name": "Real-time read-aloud listening with confidence and hesitation detection",
     "what_it_does": "Child reads a book aloud; Ello says it 'listens in real time', detects confidence on individual words and hesitation, then responds with a hint, a different approach, or a cheer. Ello claims it 'built and patented speech recognition specifically for children'. A reviewer describes the word bouncing on first miss, highlighting on second, and being sounded out on tap (reviewer account only, not Ello's own text).",
-    "fit_for_mathlings": "adapt",
+    "fit_for_wonderlings": "adapt",
     "why_it_works": "Immediate, specific, low-stakes feedback on the exact word that failed is the core of oral-reading-fluency coaching; it is the same mechanism as the existing hint ladder (nudge, strategy, narrowed, worked). Ello publishes no efficacy study on its pages I fetched; effect size is unconfirmed.",
     "how_to_build_it_here": "Model a read-aloud activity as a new Activity union variant (e.g. read_aloud_words) with a word list and per-word expected sound, rendered through the existing Stage/DomBackend so every word is a real button (tap = 'I read this' or 'help me'). Reuse player/hints ladderStep for the bounce, highlight, then sounded-out sequence, and the pre-rendered Chatterbox clips for the sound-out audio (one clip per phoneme and per word, same sprite pipeline as narration). Recognition is optional and local: see the speech-recognition entries. Grade through gradeAnswer with misconceptionTags such as reversal (b/d), vowel-swap, dropped-ending. Voice-first: every instruction is a pre-rendered clip. No timer on the word.",
-    "non_negotiable_conflicts": "Ello's 'hesitation' signal measures response time; Mathlings has a no-timers rule, so use hesitation only as an invisible hint trigger (offer help after a long pause), never show or score it.",
+    "non_negotiable_conflicts": "Ello's 'hesitation' signal measures response time; Wonderlings has a no-timers rule, so use hesitation only as an invisible hint trigger (offer help after a long pause), never show or score it.",
     "source_urls": [
      "https://www.ello.com",
      "https://www.ello.com/how-it-works",
@@ -18,8 +18,8 @@
    {
     "name": "Speech recognition where the audio goes (cloud vs device) and what it means for COPPA",
     "what_it_does": "Ello's Children's Privacy Policy says it collects raw audio 'for the child to interact via voice with the AI Teacher', that conversation transcripts and audio inputs 'may be processed by LLMs solely to provide the service', raw audio is deleted 30 days after the session, flagged-safety sessions are kept 5 years, and optional 'General Service Improvement' (needs explicit verifiable parental consent) covers improving child speech models. The policy does not state whether recognition runs on-device or on servers; the COPPA notice says data 'may be stored and processed in servers within or outside of the United States'. The App Store label lists Audio Data as 'Data Not Linked to You'. Consent uses a 'Text Plus' two-step SMS code.",
-    "fit_for_mathlings": "avoid",
-    "why_it_works": "It works for Ello because server-side models are strong at child speech, but it makes Ello an operator collecting audio, name, age, birth month, grade and parent phone, which triggers verifiable parental consent under COPPA. Mathlings' premise (no child PII leaves the device) removes that whole compliance surface.",
+    "fit_for_wonderlings": "avoid",
+    "why_it_works": "It works for Ello because server-side models are strong at child speech, but it makes Ello an operator collecting audio, name, age, birth month, grade and parent phone, which triggers verifiable parental consent under COPPA. Wonderlings' premise (no child PII leaves the device) removes that whole compliance surface.",
     "how_to_build_it_here": "Do not send audio anywhere. No fetch of audio, no cloud ASR, no LLM transcription. If any recognition is used it must be on-device (see next entries) and the raw audio buffer must be discarded in memory after the match, never written to IndexedDB, never in the export snapshot. State this in the Grown-ups area. Keep the CSP restrictive (connect-src self) so a future change cannot silently exfiltrate audio.",
     "non_negotiable_conflicts": "Directly conflicts with COPPA-clean and no-data-collection. Ello's parent-consent-by-SMS flow, 30-day audio retention, 5-year flagged retention and model-improvement collection are all unacceptable here.",
     "source_urls": [
@@ -30,8 +30,8 @@
    },
    {
     "name": "On-device recognition option A: Web Speech API with processLocally",
-    "what_it_does": "Not an Ello feature; this is the browser route Mathlings could use. MDN documents SpeechRecognition.processLocally: true means recognition must be done locally on the device, false (default) lets the user agent choose local or remote, so the default may send audio to a server. MDN marks it experimental and its page text I retrieved did not confirm browser support; available()/install() static methods are listed for language packs.",
-    "fit_for_mathlings": "adapt",
+    "what_it_does": "Not an Ello feature; this is the browser route Wonderlings could use. MDN documents SpeechRecognition.processLocally: true means recognition must be done locally on the device, false (default) lets the user agent choose local or remote, so the default may send audio to a server. MDN marks it experimental and its page text I retrieved did not confirm browser support; available()/install() static methods are listed for language packs.",
+    "fit_for_wonderlings": "adapt",
     "why_it_works": "Zero shipped model, small code. Only safe if processLocally = true is set and available() confirms a local pack; otherwise audio could go to the vendor's cloud.",
     "how_to_build_it_here": "A new audio/listen.ts domain beside audio/: feature-detect SpeechRecognition, set processLocally = true, call available(['en-US']) and only start if it reports local readiness; otherwise fall back to the tap-only path with no error shown to the child. Use a closed word list through grammar/biasing where supported, else compare the transcript against the expected word with a phoneme-tolerant match (edit distance on the target). Result is a boolean per word, nothing stored. Gate behind a Grown-ups toggle, default off, with plain text saying audio stays on the device. Verify support per browser before promising; support is unconfirmed.",
     "non_negotiable_conflicts": "If processLocally is unsupported, the API may silently use cloud recognition, which would violate COPPA-clean; the code must refuse to start rather than fall back to remote.",
@@ -42,7 +42,7 @@
    {
     "name": "On-device recognition option B: offline WASM recognizer (Vosk or similar) with a closed vocabulary",
     "what_it_does": "Vosk describes itself as an 'offline open source speech recognition toolkit' and says its models are small (about 50 MB). The repository page I fetched did not confirm browser/WASM support (a webjs folder exists; unconfirmed). Not an Ello feature.",
-    "fit_for_mathlings": "adapt",
+    "fit_for_wonderlings": "adapt",
     "why_it_works": "A grammar-restricted recognizer (only the 10 to 40 words in the current activity) is far more accurate than open dictation and works offline, which matches a PWA.",
     "how_to_build_it_here": "Load the model lazily from the service-worker precache only when a read-aloud activity first opens, run in a Web Worker so the pointer FSM and tweens are not blocked, restrict the grammar to the activity's word list plus an 'unknown' token, and return per-word match/mismatch to useActivityMachine. Budget: ~50 MB on top of current assets, so make it an opt-in download from Grown-ups. Child-speech accuracy is the open risk: Ello says it built a child-specific model; off-the-shelf adult models may mis-score young children, so the tap-to-confirm path must always be the primary route and recognition only a convenience. Measure on real recordings from the family-test build before enabling by default (unconfirmed accuracy).",
     "non_negotiable_conflicts": "Model download size vs offline-first PWA budget; child-voice error rate could punish correct reading, so a miss must never count against mastery without a human or tap confirmation.",
@@ -53,8 +53,8 @@
    {
     "name": "Placement read and adaptive levelling",
     "what_it_does": "First session: child reads a short story aloud, 'as the pages get harder, Ello pinpoints exactly where they are'; progress is shown as milestones such as 'cracking a new reading level'. The pages do not say how many levels exist or how they are defined (unconfirmed).",
-    "fit_for_mathlings": "adapt",
-    "why_it_works": "A placement probe avoids both boredom and frustration; Mathlings already targets the 80% success band with BKT and Elo, so the same engine can level reading without a new algorithm.",
+    "fit_for_wonderlings": "adapt",
+    "why_it_works": "A placement probe avoids both boredom and frustration; Wonderlings already targets the 80% success band with BKT and Elo, so the same engine can level reading without a new algorithm.",
     "how_to_build_it_here": "Add reading skills to the skill DAG in mastery/ (letter sounds, CVC blending, digraphs, sight words, decodable sentences) with prerequisites, each skill tracked by the existing BKT; choose the next item with the existing ~80% band selector. Placement = a short adaptive probe that walks the DAG upward until two misses, writing initial pKnown for skipped-ahead skills (cap prior at below mastery so spaced review still verifies). Levels are derived labels over DAG clusters, never gating by age. Item generators in content/generators emit word and sentence items; Zod invariants require misconceptionTags and hint coverage as for math.",
     "non_negotiable_conflicts": "Mastery-gated, not coverage-gated: placement may unlock but must not mark mastered without evidence. No timers in the probe.",
     "source_urls": [
@@ -65,7 +65,7 @@
    {
     "name": "Science of Reading pedagogy: explicit phonics and 'I Do, We Do, You Do'",
     "what_it_does": "Ello says reading instruction is 'built on the Science of Reading', includes a phonics lesson in the daily plan, and uses 'I Do, We Do, You Do' (show a concept, practise with the child, then independent try). Ello's pages do not name a scope-and-sequence or cite studies (unconfirmed).",
-    "fit_for_mathlings": "adopt",
+    "fit_for_wonderlings": "adopt",
     "why_it_works": "Explicit, systematic phonics with gradual release is the mainstream evidence-based approach for early decoding; the gradual-release shape also matches the existing CPA concrete-to-abstract fade.",
     "how_to_build_it_here": "Map the three phases to existing machinery: I Do = a character demonstration clip with the sound highlighted (pre-rendered narration + particles); We Do = scaffolded items with the hint ladder fully available (worked step allowed); You Do = unassisted items that feed BKT. Add an optional cpa-like field (or reuse CpaLevel) for phase so effectiveLevel can drop a stuck child back to We Do. Phonics content is typed data: grapheme to phoneme map, word families, blend sets, validated by Zod. Source the scope and sequence from a published standard (cite it when writing the doc) rather than copying Ello's.",
     "non_negotiable_conflicts": "None; keep process praise ('you sounded out every letter') not ability praise.",
@@ -77,7 +77,7 @@
    {
     "name": "Decodable book library",
     "what_it_does": "Ello's current App Store listing says '1,200+ decodable books built on the Science of Reading' (an older listing cited 700+; counts differ by source). Books are matched to the child's level and children can also create their own stories.",
-    "fit_for_mathlings": "adapt",
+    "fit_for_wonderlings": "adapt",
     "why_it_works": "Decodable text lets a child apply only phonics patterns already taught, which prevents guessing from pictures and builds confidence.",
     "how_to_build_it_here": "Do not try to match 1,200 books. Author a small set of original decodable micro-stories as typed data (pages of tokens, each token tagged with the grapheme pattern it needs), generated or validated so every word uses only taught patterns plus a declared sight-word list; a build-time invariant fails if a page contains an untaught pattern. Render on the Stage with tap-a-word-to-hear (pre-rendered per-word clips from the Chatterbox pipeline, packed in the existing audio sprite). Illustrations come from the jungle cast. Original text only; no third-party book content.",
     "non_negotiable_conflicts": "Licensing: use only original or properly licensed text. Asset budget: clips for every word add to the sprite size, so cap the vocabulary per release.",
@@ -89,7 +89,7 @@
    {
     "name": "Daily quests (short personalised session, capped at about 15 minutes)",
     "what_it_does": "A personalised mix of reading and math each day, 'up to 15 minutes per day': a book to read aloud, a phonics lesson, a math puzzle, a story to create together, chosen from prior progress.",
-    "fit_for_mathlings": "adapt",
+    "fit_for_wonderlings": "adapt",
     "why_it_works": "A bounded, varied session reduces fatigue and gives a natural stopping point. Interleaving subjects also supports retention, consistent with the existing interleaved review.",
     "how_to_build_it_here": "Extend shell/session.ts to compose a 'today's adventure' of 4 to 6 items across subjects (due reviews plus fringe skills from math, reading, science) using the existing interleave logic. Show a soft end ('great adventure, come back whenever') rather than a locked daily limit. No clock visible and no streak counter.",
     "non_negotiable_conflicts": "A time cap displayed as a countdown is a timer; use item count, not minutes. A 'daily' framing must not create streak pressure or lock content.",
@@ -101,7 +101,7 @@
    {
     "name": "Stars and a growing Learning Tree (Prize Store)",
     "what_it_does": "Every activity earns stars, harder ones earn more. Stars are spent in a Prize Store on branches, decorations and backgrounds for the child's Learning Tree, which 'grows taller with every quest'.",
-    "fit_for_mathlings": "adapt",
+    "fit_for_wonderlings": "adapt",
     "why_it_works": "A persistent, visible creation the child owns gives a sense of progress and choice without an opponent; spending is self-directed (intrinsic cosmetic), not a gamble.",
     "how_to_build_it_here": "Reward = deterministic, mastery-linked, like the existing rewards/award. Replace 'stars per activity' with 'stickers earned per newly mastered skill and per process milestone (tried a hint, kept going)', so cost never depends on speed. Add a rewards/ catalog of unlockables (stickers, characters, map backgrounds, themes) as typed data, a purchase-free unlock table keyed by skill/mastery milestone, a persisted 'owned' and 'equipped' store (new IndexedDB store, snapshot version bump), and a 'My Jungle' collection screen where each item is placed or equipped. Theme applies via html[data-theme] tokens like calm mode. Show the next unlock as a fixed, visible goal.",
     "non_negotiable_conflicts": "A spendable star currency invites grinding and variable-ratio feel; keep unlocks deterministic and non-consumable (never lose items). No loot boxes, no random draws, no streak bonuses, no leaderboard. Stars that can run out create loss framing; prefer 'unlocked at milestone' over 'spend to buy'.",
@@ -112,7 +112,7 @@
    {
     "name": "Parent dashboard",
     "what_it_does": "Shows what the child worked on, which skills are mastered, what Ello is focusing on next, and milestones; the home page also mentions progress reports covering strengths, development areas and milestones, plus alerts to a grown-up when something needs attention (safety filters).",
-    "fit_for_mathlings": "adapt",
+    "fit_for_wonderlings": "adapt",
     "why_it_works": "Parents are the buyer and the support at home; a plain report of mastered skills and next skill lets them reinforce offline.",
     "how_to_build_it_here": "Add a Progress tab to the gated parent/ area reading local IndexedDB (mastery pKnown, attempts log, retention, rewards) and rendering per-subject mastered, in-progress and next-up skills with the skill DAG, in plain sentences with how each number is computed. Export remains the existing JSON snapshot plus an optional printable summary built client-side. No emailed reports, no cloud sync, no accounts. Multi-child: the child profile (name only) is a local record; progress stores keyed by profile id.",
     "non_negotiable_conflicts": "Ello's server-side alerts and emailed reports require a backend and contact data; not allowed. Everything must stay local and the name must stay on device.",
@@ -124,7 +124,7 @@
    {
     "name": "Child profile with the child's first name, entered once",
     "what_it_does": "Ello's policy says it collects a child profile including first name, age, birth month and year, grade, academic level, educational context, activities and interests, and learner profiles; characters use it to personalise. Parental consent is collected by SMS.",
-    "fit_for_mathlings": "adapt",
+    "fit_for_wonderlings": "adapt",
     "why_it_works": "Hearing one's own name raises attention and attachment; the owner has already asked for it.",
     "how_to_build_it_here": "Collect only a first name or nickname, typed or chosen by a grown-up, stored in IndexedDB on device only (settings or a new profile store), excluded by default from the export or marked so the grown-up knows it is in the file. No age, birth date, grade or contact data. Voice: Chatterbox cannot pre-render arbitrary names, so either (a) offer a fixed set of the most common names pre-rendered as clips, with the sentence stitched from a greeting clip + name clip + closing clip, or (b) allow the grown-up to pick a nickname from a pre-rendered list or a character-given pet name. Free-typed names fall back to on-screen text with the generic voice line. Do not synthesise with a cloud TTS (that would send the name off device).",
     "non_negotiable_conflicts": "Name is arguably personal information, so it must never leave the device; no cloud TTS for names; do not log it. The stitched-clip approach needs prosody care so the splice does not sound robotic.",
@@ -135,8 +135,8 @@
    {
     "name": "Pricing model and free tier",
     "what_it_does": "Ello's current site says free daily reading and math activities with 'a free, excellent experience for all families' and an optional paid upgrade. The Ello 2.0 App Store listing says Free with an optional 'Unlimited' tier and does not show prices on the fetched page. Search results from older or third-party pages cite $14.99/month digital, an annual plan around $139, $39.99/month with paperbacks and a $2.99 access discount (conflicting and unconfirmed in a primary source).",
-    "fit_for_mathlings": "avoid",
-    "why_it_works": "Freemium funds Ello's cloud speech and LLM cost. Mathlings has no server cost per child and a free, no-ads, no-accounts charter.",
+    "fit_for_wonderlings": "avoid",
+    "why_it_works": "Freemium funds Ello's cloud speech and LLM cost. Wonderlings has no server cost per child and a free, no-ads, no-accounts charter.",
     "how_to_build_it_here": "Nothing to build. Keep the whole product free, with no paywall or purchase screen in the child path. If funding is ever needed, fund via a one-time grown-up donation outside the child flow, not a subscription gating content. Any change here is the owner's product decision.",
     "non_negotiable_conflicts": "Subscription paywalls, upgrade prompts shown to children and any payment data collection conflict with the charter.",
     "source_urls": [
@@ -147,7 +147,7 @@
    {
     "name": "Safety filters and generative AI companion (children can create stories 'about anything')",
     "what_it_does": "Ello says everything a child says 'passes through real-time safety filters' and a grown-up is alerted when something needs attention; children can create original stories 'about anything they love'. Model providers may process transcripts and audio.",
-    "fit_for_mathlings": "avoid",
+    "fit_for_wonderlings": "avoid",
     "why_it_works": "It relies on a cloud LLM; it is engaging but unbounded and needs moderation infrastructure.",
     "how_to_build_it_here": "Replace with a bounded story-maker: the child picks a character, a place and an object from fixed pre-rendered sets and the app assembles a templated story from typed data using pre-rendered narration clips. No generative text, no network call.",
     "non_negotiable_conflicts": "Any server-side LLM or moderation pipeline violates COPPA-clean and no-data-leaves-device.",
@@ -167,13 +167,13 @@
   ]
  },
  "1": {
-  "summary": "AdaptedMind's confirmed core is a short pretest, automatic difficulty adjustment, ongoing formative checks on new and old skills, and an explanation video shown on a miss; its reward layer is points, badges and collectible monsters. Most of the product's depth (reading, reward economy, report contents) could not be confirmed from primary sources, because the site's inner pages render client-side and returned no text to my fetches. Only the homepage, the enrollment page's subject list and search-result snippets were readable. The best idea to borrow is the video-on-a-miss mechanic, which maps directly onto Mathlings' existing hint ladder and misconception diagnosis; the compliant version keeps the child in the same activity and never gates on a timer. Its reward model of points, badges and monsters is compatible with the non-negotiables only if rewards stay deterministic and mastery-gated, which Mathlings' collection already is. Any \"earn points then spend on prizes\" loop, streak, or leaderboard-style pressure should be rejected, and the owner should treat all review-sourced reward detail as unconfirmed until someone logs in to a free trial.",
+  "summary": "AdaptedMind's confirmed core is a short pretest, automatic difficulty adjustment, ongoing formative checks on new and old skills, and an explanation video shown on a miss; its reward layer is points, badges and collectible monsters. Most of the product's depth (reading, reward economy, report contents) could not be confirmed from primary sources, because the site's inner pages render client-side and returned no text to my fetches. Only the homepage, the enrollment page's subject list and search-result snippets were readable. The best idea to borrow is the video-on-a-miss mechanic, which maps directly onto Wonderlings' existing hint ladder and misconception diagnosis; the compliant version keeps the child in the same activity and never gates on a timer. Its reward model of points, badges and monsters is compatible with the non-negotiables only if rewards stay deterministic and mastery-gated, which Wonderlings' collection already is. Any \"earn points then spend on prizes\" loop, streak, or leaderboard-style pressure should be rejected, and the owner should treat all review-sourced reward detail as unconfirmed until someone logs in to a free trial.",
   "features": [
    {
     "name": "Pretest placement",
     "what_it_does": "Each student starts with a quick pretest that sets the starting point in the curriculum. Homepage wording: \"The pretest determines the best starting point in the curriculum for the student.\" Parents can also choose skills themselves (that part comes only from a search-result summary of the enrollment page, unconfirmed on a primary page).",
     "why_it_works": "Skips content the child already knows, so the first session is not boring or frustrating. This is the same idea as ALEKS-style knowledge-space placement. No efficacy data from AdaptedMind was found. Pretest length, item count and algorithm are unconfirmed.",
-    "fit_for_mathlings": "adapt",
+    "fit_for_wonderlings": "adapt",
     "how_to_build_it_here": "Do not add a separate test screen. Run a 'warm-up trail' for a new child: 5 to 8 items spread across the skill DAG's gateway skills, played as a normal story activity with no score shown. Feed each answer into the existing BKT as evidence (pKnown update), and seed Elo ability from it. Unlock the DAG fringe from the result. Make it skippable, and let a grown-up set a starting grade in the gated Grown-ups area. Reuse mastery/ and shell/session.ts; for reading and science add one gateway skill per subject so each subject places independently.",
     "non_negotiable_conflicts": "A visible 'test' framing can feel like failure for K-2. Compliant version: no score, no pass/fail language, narrated by the guide animal, no timer.",
     "source_urls": [
@@ -183,8 +183,8 @@
    {
     "name": "Automatic difficulty adjustment and gap-finding",
     "what_it_does": "Homepage: \"As students continue to practice on AdaptedMind, we adjust the difficulty of the math automatically. We use data to find and address learning gaps.\" Algorithm details (BKT, IRT, rules) are not published; unconfirmed.",
-    "why_it_works": "Keeps the child in a productive success band. Mathlings already does this (BKT plus Elo, 75 to 85 percent target band), so this is parity, not a gap.",
-    "fit_for_mathlings": "adopt",
+    "why_it_works": "Keeps the child in a productive success band. Wonderlings already does this (BKT plus Elo, 75 to 85 percent target band), so this is parity, not a gap.",
+    "fit_for_wonderlings": "adopt",
     "how_to_build_it_here": "Already built in mastery/. Extend by making skills subject-tagged (math, reading, science) in the same DAG so one selector interleaves subjects. No new engine work beyond new skill nodes and generators.",
     "non_negotiable_conflicts": "None.",
     "source_urls": [
@@ -195,7 +195,7 @@
     "name": "Ongoing formative assessment on new and old skills",
     "what_it_does": "Homepage: \"AdaptedMind automatically administers formative assessments on new and old skills, assuring that students' mastery of topics is robust.\" Frequency and format unconfirmed.",
     "why_it_works": "Spaced re-checking of old skills guards against forgetting; the research basis is spaced retrieval practice. AdaptedMind publishes no outcome data for it.",
-    "fit_for_mathlings": "adopt",
+    "fit_for_wonderlings": "adopt",
     "how_to_build_it_here": "Already present as mastery/retention.ts plus the DSR/FSRS-lite fact scheduler and interleaved sessions in shell/session.ts. Surface it kindly: a returning-friend framing ('Pip remembers you learned this') rather than a quiz label. Add the same review hooks to new reading and science skills.",
     "non_negotiable_conflicts": "None, as long as review is never framed as a test or timed.",
     "source_urls": [
@@ -206,8 +206,8 @@
     "name": "Teacher explanation video on a missed problem",
     "what_it_does": "Homepage: \"If a student ever misses a problem, one of our teachers explains it to them in a video.\" It also claims \"over 10,000 explanation videos\" so the child \"can work independently without ever getting stuck.\" Whether videos are per-problem or per-skill is unconfirmed.",
     "why_it_works": "Immediate corrective feedback at the moment of error, delivered without needing a parent. Worked-example instruction after an error is well supported in learning research, but no AdaptedMind-specific efficacy data was found.",
-    "fit_for_mathlings": "adapt",
-    "how_to_build_it_here": "Mathlings already has a graduated hint ladder (nudge, strategy, narrowed, worked) plus misconception diagnosis with 16 tags. Add a short 'show me' step at the top of the ladder: the guide animal re-enacts the manipulation (a scripted tween on the same Scene, e.g. counters sliding into the ten-frame) with pre-rendered Chatterbox narration chosen by misconceptionTag. This is data (a recorded move list per tag) played through the existing interaction runtime, not video files, so it stays small and offline. Never auto-solve on the first miss, and let the child retry afterward.",
+    "fit_for_wonderlings": "adapt",
+    "how_to_build_it_here": "Wonderlings already has a graduated hint ladder (nudge, strategy, narrowed, worked) plus misconception diagnosis with 16 tags. Add a short 'show me' step at the top of the ladder: the guide animal re-enacts the manipulation (a scripted tween on the same Scene, e.g. counters sliding into the ten-frame) with pre-rendered Chatterbox narration chosen by misconceptionTag. This is data (a recorded move list per tag) played through the existing interaction runtime, not video files, so it stays small and offline. Never auto-solve on the first miss, and let the child retry afterward.",
     "non_negotiable_conflicts": "Video as the main teaching channel would drift toward passive watching, and 10,000 videos is not buildable. Compliant version: tag-keyed animated worked examples in the same manipulative, child retries immediately.",
     "source_urls": [
      "https://www.adaptedmind.com/"
@@ -217,8 +217,8 @@
     "name": "Points, badges and collectible monsters",
     "what_it_does": "Confirmed from the homepage: \"Points, badges, cute monsters...who knew learning could be this enjoyable?\" and game designers add \"interactivity and incentives.\" Search-result snippets from parent reviews (not primary, unconfirmed) say points are earned for correct answers, that big point gains and prizes come from mastering skills, that star badges are awarded per mastered lesson, and that monsters have accessories to earn and interact with the child on correct answers.",
     "why_it_works": "Visible progress tokens tied to mastery give extrinsic motivation a bridge to competence. Risk: rewards for correct answers can crowd out intrinsic interest and push guessing.",
-    "fit_for_mathlings": "adapt",
-    "how_to_build_it_here": "Mathlings' rewards/ already awards 8 Mathlings deterministically on skill mastery. Extend the same award() function into a reward catalog with four item kinds: sticker, character, background, theme, each unlocked by a named mastery milestone (skill mastered, area completed, kind-of-help-used well), shown in a Collection. Store in IndexedDB with a new store and bump the schema; include it in the export/restore snapshot. Add accessories to characters as another deterministic unlock kind. Award on mastery events only, never per answer.",
+    "fit_for_wonderlings": "adapt",
+    "how_to_build_it_here": "Wonderlings' rewards/ already awards 8 Wonderlings deterministically on skill mastery. Extend the same award() function into a reward catalog with four item kinds: sticker, character, background, theme, each unlocked by a named mastery milestone (skill mastered, area completed, kind-of-help-used well), shown in a Collection. Store in IndexedDB with a new store and bump the schema; include it in the export/restore snapshot. Add accessories to characters as another deterministic unlock kind. Award on mastery events only, never per answer.",
     "non_negotiable_conflicts": "Points per correct answer encourage guessing and edge toward variable-ratio feel if amounts vary. Compliant version: no point currency at all; fixed, announced unlock rules ('master Counting to 10 and Pip gets a hat'); the same action always yields the same reward; process praise copy ('you tried a new strategy').",
     "source_urls": [
      "https://www.adaptedmind.com/",
@@ -229,7 +229,7 @@
     "name": "Points spent on prizes (reward economy)",
     "what_it_does": "Unconfirmed on any primary page. Review snippets suggest points unlock prizes and monster accessories, but the exact shop, prices and earn rates were not found. A reviewer also said the reward layer can be distracting.",
     "why_it_works": "A spend loop makes rewards feel like choices, but it also creates grind and optimizing behavior.",
-    "fit_for_mathlings": "avoid",
+    "fit_for_wonderlings": "avoid",
     "how_to_build_it_here": "Do not build a currency or shop. Use direct milestone unlocks instead (see the previous feature). If the owner wants child choice, let the child pick which unlocked item to wear or which background to show, which gives agency without a spending economy.",
     "non_negotiable_conflicts": "A points currency with a shop drifts into loot and variable-ratio territory and invites repeated play for tokens. Reject.",
     "source_urls": [
@@ -240,7 +240,7 @@
     "name": "Parent and teacher progress reports",
     "what_it_does": "Homepage: \"Our reports are simple, intuitive and actionable. And if you'd like, we can send them straight to your inbox.\" Listed features: real-time data, reports by email, actionable insights, classroom reporting for teachers. Search summaries say reports show which lessons need more work and which skills are mastered; exact report layouts were not viewable.",
     "why_it_works": "Gives the paying adult a reason to trust the product and to help at home. The mastery and needs-work split is the useful part.",
-    "fit_for_mathlings": "adapt",
+    "fit_for_wonderlings": "adapt",
     "how_to_build_it_here": "Add a Progress tab inside the gated Grown-ups area, computed on-device from the attempts log and BKT: per subject, skills mastered, skills in progress, skills due for review, recent misconception tags in plain words, and a suggested at-home activity. Export a printable or shareable summary file through the existing export mechanism. No email sending, no server.",
     "non_negotiable_conflicts": "Emailed reports require sending child data off the device and an address: conflicts with COPPA-clean and no-accounts. Compliant version: on-device report, parent-initiated share or print only.",
     "source_urls": [
@@ -251,7 +251,7 @@
     "name": "Reading program",
     "what_it_does": "Reading is listed in navigation and the enrollment page lists Math, Reading, Science, Social Studies and Super Skills. A third-party listing describes reading as comprehension, spelling and vocabulary, and a KidSafe listing mentions reading, science, social studies and growth mindset. None of these confirm phonics, passage format, leveling or adaptivity for reading. All reading details are unconfirmed.",
     "why_it_works": "Unknown for this product. Early reading research favors systematic phonics for K-2, so a comprehension-and-vocabulary focus alone would not be the right model to copy.",
-    "fit_for_mathlings": "adapt",
+    "fit_for_wonderlings": "adapt",
     "how_to_build_it_here": "Do not copy AdaptedMind; use it only as evidence that a K-6 vendor packages reading, science and social studies as sibling subjects on the same placement and reward system. Build reading as new activity kinds on the same engine (letter-sound match, blend-a-word with drag-to-slot tiles, sight-word build, read-aloud with highlighted words and tap-to-hear). Reuse Scene/SnapTarget for tiles, Chatterbox narration for word audio, and add reading skills to the DAG with their own gateway checkpoints.",
     "non_negotiable_conflicts": "None specific. Voice-first requirement means every reading item needs narrated prompts.",
     "source_urls": [
@@ -264,7 +264,7 @@
     "name": "Science, social studies and Super Skills as sibling subjects",
     "what_it_does": "The enrollment page lists Science, Social Studies and Super Skills next to Math and Reading. Content and format of each are unconfirmed.",
     "why_it_works": "Single login and one reward system across subjects; breadth keeps a family subscribed. No evidence of learning effect.",
-    "fit_for_mathlings": "adapt",
+    "fit_for_wonderlings": "adapt",
     "how_to_build_it_here": "Make subject a first-class tag on skills and map areas: each world-map region already is a skill cluster with an animal guide, so add science and reading regions with their own guides. Keep one shared collection and one name-aware narration system across subjects.",
     "non_negotiable_conflicts": "None.",
     "source_urls": [
@@ -275,8 +275,8 @@
     "name": "Child-facing game framing, with data collection that conflicts",
     "what_it_does": "Homepage frames math as a game 'world' where 'math feels like play.' The site loads Google Tag Manager, Google Analytics, Google Ads tags and New Relic (visible in the page source for the marketing pages), with consent defaults denied for EU regions. Whether the logged-in child app uses the same trackers is unconfirmed.",
     "why_it_works": "Game framing raises approach motivation; tracking serves the vendor, not the child.",
-    "fit_for_mathlings": "avoid",
-    "how_to_build_it_here": "Copy the framing only. Keep Mathlings' no-analytics, no-third-party-tag stance and use a content-security policy to enforce it.",
+    "fit_for_wonderlings": "avoid",
+    "how_to_build_it_here": "Copy the framing only. Keep Wonderlings' no-analytics, no-third-party-tag stance and use a content-security policy to enforce it.",
     "non_negotiable_conflicts": "Third-party analytics and ad tags on the product conflict with COPPA-clean, no third-party ads or analytics. Reject.",
     "source_urls": [
      "https://www.adaptedmind.com/"
@@ -286,7 +286,7 @@
     "name": "Streaks, timers and leaderboards check",
     "what_it_does": "No primary evidence was found of timers, streaks or leaderboards in AdaptedMind. Absence of evidence only; the logged-in product was not inspected.",
     "why_it_works": "Not applicable.",
-    "fit_for_mathlings": "avoid",
+    "fit_for_wonderlings": "avoid",
     "how_to_build_it_here": "Nothing to build. Keep the non-negotiables as written. If the owner wants confirmation of what AdaptedMind actually does, someone needs to sign up for the free trial and record screens.",
     "non_negotiable_conflicts": "Not determined for AdaptedMind; unconfirmed.",
     "source_urls": [
@@ -303,15 +303,15 @@
   ]
  },
  "2": {
-  "summary": "Lucas & Friends (RV AppStudios) is a family of free, ad-free (self-reported), offline, no-data-collected toddler/preschool apps (ages 0-5, with a math app to grade 7); it has no formal reward economy, which is exactly what fits Mathlings' non-negotiables. The most borrowable ideas are its many tiny 3-5 minute-free mini-games (sorting, matching, patterns, shape puzzles, odd-one-out, tracing) played with large tap/drag targets and no fail states, its seasonal theme packs, and its character video-call/'talks to you' pattern that maps directly onto saying the child's name. Its rewards are light and fit Mathlings: stickers inside a coloring game, certificates for reading milestones (Sight Words v1.3.6), a 'learning bar' that fills in one mode, and seasonal sticker packs; nothing found uses timers, streaks, leaderboards or loot boxes. Roughly 8 of its ~15 documented game types (sorting, matching, patterns, shapes/tangram, number ordering, tracing, memory match, mazes) map onto manipulable-activity kinds, while the call, coloring and music toys map onto the reward and companion layers rather than the skill engine. Much about session structure and character dialogue is unconfirmed because the store pages are thin and the developer's own site lists apps only; those items are flagged below.",
+  "summary": "Lucas & Friends (RV AppStudios) is a family of free, ad-free (self-reported), offline, no-data-collected toddler/preschool apps (ages 0-5, with a math app to grade 7); it has no formal reward economy, which is exactly what fits Wonderlings' non-negotiables. The most borrowable ideas are its many tiny 3-5 minute-free mini-games (sorting, matching, patterns, shape puzzles, odd-one-out, tracing) played with large tap/drag targets and no fail states, its seasonal theme packs, and its character video-call/'talks to you' pattern that maps directly onto saying the child's name. Its rewards are light and fit Wonderlings: stickers inside a coloring game, certificates for reading milestones (Sight Words v1.3.6), a 'learning bar' that fills in one mode, and seasonal sticker packs; nothing found uses timers, streaks, leaderboards or loot boxes. Roughly 8 of its ~15 documented game types (sorting, matching, patterns, shapes/tangram, number ordering, tracing, memory match, mazes) map onto manipulable-activity kinds, while the call, coloring and music toys map onto the reward and companion layers rather than the skill engine. Much about session structure and character dialogue is unconfirmed because the store pages are thin and the developer's own site lists apps only; those items are flagged below.",
   "features": [
    {
     "name": "Catalogue breadth: many small mini-games per app",
     "what_it_does": "Kids Games: For Toddlers 3-5 bundles 25+ games; Toddler & Preschool Kids Games ~15-20; each is one short mechanic: Find the Difference, Which Tool Works, Smart Choice, What Comes Next, Repeat the Sound Pattern, Crossword Word Play, Tangram, Sort Colors by Numbers (balloon ordering), Logic Mode, Stacking Rings, Shape Puzzle; plus sorting, matching, odd-one-out, ascending/descending, mazes, drawing, toy sorting, hot-and-cold sorting, Healthy Food Run, cake making, feeding animals. Skill areas claimed: colors, shapes, coordination, motor skills, memory, number recognition, counting, alphabet, Montessori-inspired.",
-    "fit_for_mathlings": "adapt",
+    "fit_for_wonderlings": "adapt",
     "why_it_works": "Variety keeps 3-5 year olds engaged with very short attention spans (App Store listing shows 85M+ Google Play downloads and 4.4 stars from ~1.8K iOS ratings). No efficacy evidence found; engagement is inferred from download counts only (unconfirmed causal link).",
     "how_to_build_it_here": "Add new activity kinds to the discriminated union in core/ (e.g. sort_by_attribute, pattern_continue, odd_one_out, shape_fit, order_sequence) each with one renderer, one registerRenderer line and one scenes/* builder on the interaction/ runtime. Pre-K number sense (ordering, pattern, shape) feeds the new K-readiness skills in the DAG. Keep BKT/Elo underneath so variety does not replace mastery gating.",
-    "non_negotiable_conflicts": "Wide menu of 25+ games is coverage-driven, not mastery-gated; Mathlings must route kids through the skill DAG instead of a free menu.",
+    "non_negotiable_conflicts": "Wide menu of 25+ games is coverage-driven, not mastery-gated; Wonderlings must route kids through the skill DAG instead of a free menu.",
     "source_urls": [
      "https://apps.apple.com/us/app/-/id1613310657",
      "https://apps.apple.com/app/id6472886437",
@@ -321,7 +321,7 @@
    {
     "name": "ABC / phonics tracing and spoken-word modes",
     "what_it_does": "ABC Kids: Learn to Trace Alphabets with Phonics (85M+ downloads, free, no ads/IAP per developer site). Sight Words Pre-K to 3rd modes: Learn to Spell, Memory Match, Sticky Words (a voice pronounces the word), Mystery Letters, Word Bingo, Sentence Maker, Listen & Match (hear a word, pick its label), Bubble Pop, later Jump & Learn, Memory Flashcards, Word Search, Crossword, Learn Month Mode, First Words Adventure.",
-    "fit_for_mathlings": "adapt",
+    "fit_for_wonderlings": "adapt",
     "why_it_works": "Listen-then-choose and trace-the-shape pair audio with a physical gesture, which is multimodal and voice-first; matches phonics practice for pre-readers. No efficacy data found.",
     "how_to_build_it_here": "Reuse the pre-rendered Chatterbox narration pipeline (scripts/narration) to voice each letter/sound/word; add activity kinds trace_letter (pointer FSM path-following on interaction/), listen_and_match (choice renderer like Counters compare), memory_match (pairs grid), build_word (drag letter tiles to snap targets, like TenFrame cells). Reading area content authored as typed data with Zod invariants.",
     "non_negotiable_conflicts": "Bubble Pop / Block Demolition style arcade modes risk reward-chasing and speed pressure; skip any timed or score variants.",
@@ -333,8 +333,8 @@
    {
     "name": "Math Games and Math Kids",
     "what_it_does": "Math Games: Learn Math Easily (listed Grades 1-7 on the developer site, 50M+ downloads) covers +, -, x, division, fractions, decimals, 1-3 digit addition, with a split-screen two-player interface; a separate Math Kids app targets preschool/K/grade 1 number identification and early add/subtract puzzles. iOS listing: free, 4+, data not collected; Microsoft Store listing says no third-party ads or IAP.",
-    "fit_for_mathlings": "avoid",
-    "why_it_works": "Drill-oriented formats; two-player split screen adds competition. Mathlings already has a deeper CPA/manipulative engine; no pedagogical advantage found here.",
+    "fit_for_wonderlings": "avoid",
+    "why_it_works": "Drill-oriented formats; two-player split screen adds competition. Wonderlings already has a deeper CPA/manipulative engine; no pedagogical advantage found here.",
     "how_to_build_it_here": "No import. Possible small borrow: a cooperative two-child shared-screen mode (non-competitive) as a later accessibility/sibling feature on the existing Stage.",
     "non_negotiable_conflicts": "Two-player split screen is competitive by default; math drills are fact-recall style without CPA or misconception diagnosis.",
     "source_urls": [
@@ -345,7 +345,7 @@
    {
     "name": "Character video/phone calls (characters talk to the child)",
     "what_it_does": "Baby Phone & Kids Games (4.2 stars, 1M+ downloads, ages 0-5): pretend phone calls to Lucas (a lion cub), Ruby, Lilly, Brody and family; calls have cartoon voices, cheerful music and short conversations meant to build listening and social skills; a video-call mode shows characters reacting with facial expressions and voices; kids can send emoji and sticker messages with the characters. Developer describes tone as gentle and playful. A reviewer found Lucas's expression unsettling.",
-    "fit_for_mathlings": "adopt",
+    "fit_for_wonderlings": "adopt",
     "why_it_works": "Direct address by a familiar character builds parasocial attachment, which is the mechanism the owner wants for name-saying. Exact dialogue script and whether the child's name is spoken are unconfirmed; store pages do not say the apps use the child's name.",
     "how_to_build_it_here": "Ask the name once in shell/ onboarding, store in the IndexedDB settings store (on-device only, COPPA-clean). Name audio cannot be fully pre-rendered per arbitrary name, so use (a) a pre-rendered name-token approach for a curated common-names list via the Chatterbox render pipeline, with an on-device Web Speech fallback for the name syllable only, or (b) characters address the child by a pet nickname chosen from icons plus the typed name shown as text. Extend game/Companion.tsx and game/story.ts to have 'greeting', 'hint with name', and 'celebration with name' lines; keep a tap-to-call 'call a guide' screen on the map where the guide animal talks for 10-20 s with no tasks.",
     "non_negotiable_conflicts": "None if calls never push the child back ('come back!' guilt messages) and no data leaves the device. Avoid uncanny facial expressions: test character faces against the existing Lucas & Friends-style art spec.",
@@ -356,9 +356,9 @@
    {
     "name": "Stickers inside the coloring app, earned by completing games",
     "what_it_does": "Coloring Games (Lucas & Friends, 200M+ Google Play downloads, ads and IAP absent per developer): five modes Fun Paint, Color Fill, Drawing, Glow Pen, Number Paint; Color Fill offers stickers, glitter, crayons and patterns; seasonal sticker packs added in updates. A search-returned Microsoft Store listing said stickers are earned for completing games; the App Store page did not describe how stickers are earned (partly unconfirmed).",
-    "fit_for_mathlings": "adopt",
+    "fit_for_wonderlings": "adopt",
     "why_it_works": "Stickers are a creative, non-competitive reward: the child expresses themselves with them instead of scoring. Fixed, mastery-linked awards avoid variable-ratio reward schedules.",
-    "how_to_build_it_here": "Add rewards/ sticker catalog (deterministic, like the existing Mathling award on skill mastery): one sticker per mastered skill or process-praise event. A 'sticker book' scene (scene/Entity/SnapTarget runtime) where stickers are dragged onto a background page; persist placements in IndexedDB v3 store. Seasonal packs shipped as static assets, unlocked by date not by chance.",
+    "how_to_build_it_here": "Add rewards/ sticker catalog (deterministic, like the existing Wonderling award on skill mastery): one sticker per mastered skill or process-praise event. A 'sticker book' scene (scene/Entity/SnapTarget runtime) where stickers are dragged onto a background page; persist placements in IndexedDB v3 store. Seasonal packs shipped as static assets, unlocked by date not by chance.",
     "non_negotiable_conflicts": "Do not make stickers random drops; do not gate by streaks. Unlock deterministically by mastery or by a fixed set of milestones.",
     "source_urls": [
      "https://apps.apple.com/us/app/-/id1480696573",
@@ -368,7 +368,7 @@
    {
     "name": "Milestone certificates and the 'learning bar'",
     "what_it_does": "Sight Words v1.3.6 added certificates children earn at reading milestones; Toddler & Preschool Kids Games' Healthy Food Run mode fills a 'learning bar' as the child plays. No other reward system documented across the apps.",
-    "fit_for_mathlings": "adopt",
+    "fit_for_wonderlings": "adopt",
     "why_it_works": "A certificate marks real mastery (not time spent), and a progress bar shows effort without a fail state. Evidence of effect not found.",
     "how_to_build_it_here": "Generate a printable/saveable certificate (SVG or canvas to PNG) from the stored name + mastered skill clusters in the grown-up area, shown after a region mastery event; reuse the DomBackend a11y pattern so it is screen-reader labeled. Use the existing region mastery progress for a per-region fill bar that never decreases.",
     "non_negotiable_conflicts": "Certificate must show the name only on-device/saved locally; no upload. Progress bar must be monotonic (no loss or reset).",
@@ -380,7 +380,7 @@
    {
     "name": "Seasonal themes and categories",
     "what_it_does": "Kids Games for Toddlers 3-5 ships rotating themes: Halloween, autumn, back to school, chocolate, summer, Easter/spring, winter, Christmas; listing advertises 'multiple themes and categories to choose from'. Coloring app adds seasonal sticker packs (e.g. Mother's Day).",
-    "fit_for_mathlings": "adopt",
+    "fit_for_wonderlings": "adopt",
     "why_it_works": "Reskinning the same mechanic keeps familiar tasks feeling fresh with no new rules for the child; cheap to produce.",
     "how_to_build_it_here": "Add a theme token layer in a11y/ @theme (palette, background art, particle set) selected in the grown-up area or unlocked by milestones; backgrounds as WebP assets with the same Atkinson typography. Activities remain data; theme only changes Stage and map art. Offer 'calm' variants that respect html[data-calm].",
     "non_negotiable_conflicts": "Date-limited availability (disappearing holiday content) creates FOMO; keep all themes permanently available.",
@@ -392,9 +392,9 @@
    {
     "name": "Offline-first, ad-free, no data collected",
     "what_it_does": "Developer site lists 18 kids apps with 'No Ads' and 'No In-App Purchases', 41 games and 26 utilities 'FREE-To-Play'. iOS privacy labels for the four kids apps checked read 'The developer does not collect any data from this app' (self-reported; Apple says unverified). The Kids Games 3-5 listing says no internet or Wi-Fi needed. Monetization route for the adult apps is not stated (unconfirmed). One reviewer claims data goes to third parties; not verified.",
-    "fit_for_mathlings": "adopt",
+    "fit_for_wonderlings": "adopt",
     "why_it_works": "Trust and COPPA-style safety; offline play works in cars and homes without Wi-Fi, which suits a PWA with a service worker.",
-    "how_to_build_it_here": "Already the Mathlings default (vite-plugin-pwa, IndexedDB). Keep and state it on the grown-up area screen; add a plain-language privacy card that lists what is stored (name, progress, stickers) and offers export/delete.",
+    "how_to_build_it_here": "Already the Wonderlings default (vite-plugin-pwa, IndexedDB). Keep and state it on the grown-up area screen; add a plain-language privacy card that lists what is stored (name, progress, stickers) and offers export/delete.",
     "non_negotiable_conflicts": "None. Avoid copying the opaque 'ad-free' claim without verifying in-app behavior: the developer's own privacy policy was not read here (unconfirmed).",
     "source_urls": [
      "https://rvappstudios.com",
@@ -405,7 +405,7 @@
    {
     "name": "Interaction patterns for ages 3-6",
     "what_it_does": "Large targets, tap and drag, matching, sorting, stacking rings, tangram shape-fitting, mazes, and tracing; short single-purpose screens with colorful graphics, sound effects, background music. Parent controls described in one user review (separate profiles per child, harder games) rather than by the developer.",
-    "fit_for_mathlings": "adapt",
+    "fit_for_wonderlings": "adapt",
     "why_it_works": "One verb per screen lowers cognitive load for pre-readers; the engine already has pointer FSM, magnetic snap and group-of-ten. Which games are 3 vs 5 year old targeted is not documented (unconfirmed).",
     "how_to_build_it_here": "Reuse interaction/ for sort (drag to bins as SnapTargets), stack (ordered snap), tangram (rotate-snap with a rotation gesture added to arena), maze (path-follow tracing). Keep >=56px targets, DomBackend mirror for a11y, narration prompt per task, hint ladder nudge->strategy->narrowed->worked.",
     "non_negotiable_conflicts": "Background music and busy visuals conflict with calm mode; keep music off by default under AUDIO_FEATURE_ENABLED and honor reduce-motion.",
@@ -417,7 +417,7 @@
    {
     "name": "Science-like and thinking games",
     "what_it_does": "Which Tool Works, Smart Choice (decision scenarios), What Comes Next, Logic Mode, Repeat the Sound Pattern, hot-and-cold sorting, feeding hungry animals, Healthy Food Run (food categories). No explicit science curriculum found; these are early-reasoning and classification games.",
-    "fit_for_mathlings": "adapt",
+    "fit_for_wonderlings": "adapt",
     "why_it_works": "Classification, prediction and cause-effect are the foundation of early science practice; stated as such by me, not by the developer.",
     "how_to_build_it_here": "Seed the new science area with classify_by_property, cause_and_effect (choose the tool), predict_next (pattern) and habitat/animal feeding scenes using the jungle animals; content typed as data with misconceptionTags such as confuses-size-with-weight.",
     "non_negotiable_conflicts": "None found; avoid health or diet moralizing content from Healthy Food Run copy without review.",
@@ -429,9 +429,9 @@
    {
     "name": "Collectibles, rooms, dress-up",
     "what_it_does": "Developer site mentions 'collectibles' for the coloring app only; no rooms or dress-up found in any listing checked. Sticker messaging exists inside Baby Phone.",
-    "fit_for_mathlings": "avoid",
-    "why_it_works": "Not applicable: no confirmed rooms or dress-up system, so nothing to model. Mathlings already has 8 earnable Mathlings.",
-    "how_to_build_it_here": "For the owner's reward list (stickers, characters, backgrounds, themes), build them from the Mathlings award model rather than copying Lucas & Friends: stickers (sticker book scene), characters (extend rewards/catalog with the 10 jungle animals), backgrounds and themes (a11y token layer). Dress-up can follow later as cosmetic-only drag-onto-character with no scarcity.",
+    "fit_for_wonderlings": "avoid",
+    "why_it_works": "Not applicable: no confirmed rooms or dress-up system, so nothing to model. Wonderlings already has 8 earnable Wonderlings.",
+    "how_to_build_it_here": "For the owner's reward list (stickers, characters, backgrounds, themes), build them from the Wonderlings award model rather than copying Lucas & Friends: stickers (sticker book scene), characters (extend rewards/catalog with the 10 jungle animals), backgrounds and themes (a11y token layer). Dress-up can follow later as cosmetic-only drag-onto-character with no scarcity.",
     "non_negotiable_conflicts": "Collectible sets invite completionist pressure; show 'found so far' without counters of what is missing and never use random unlocks.",
     "source_urls": [
      "https://rvappstudios.com"
@@ -448,12 +448,12 @@
   ]
  },
  "3": {
-  "summary": "Follow the IES K-3 practice guide: its two \"Strong\" recommendations are to teach sound segments linked to letters and to teach decoding and word building, and a daily connected-text habit is rated \"Moderate\". Build reading as 16 manipulations (moving tiles, sliding onset to rime, sorting pictures, acting out sentences) on the existing scene/snap/DomBackend runtime plus the BKT, hint-ladder and misconception machinery. The one new hard dependency is audio: isolated phonemes (/b/ not \"buh\") must be recorded cleanly, the Chatterbox offline TTS is unconfirmed for that, so plan a one-off human recording of about 44 phonemes plus a word bank. Speaking is optional and off by default, because browser SpeechRecognition.processLocally is marked experimental on MDN and a child's voice must never leave the device (Ello's own policy keeps at-home audio 30 days and may pass it to LLM providers, which Mathlings must not copy). Order the ladder as rhyme and syllables, then onset-rime and phonemes, then letter sounds and CVC building, then digraphs and blends, then high-frequency words, then decodable sentences, with fluency as repeated re-reading of one sentence.",
+  "summary": "Follow the IES K-3 practice guide: its two \"Strong\" recommendations are to teach sound segments linked to letters and to teach decoding and word building, and a daily connected-text habit is rated \"Moderate\". Build reading as 16 manipulations (moving tiles, sliding onset to rime, sorting pictures, acting out sentences) on the existing scene/snap/DomBackend runtime plus the BKT, hint-ladder and misconception machinery. The one new hard dependency is audio: isolated phonemes (/b/ not \"buh\") must be recorded cleanly, the Chatterbox offline TTS is unconfirmed for that, so plan a one-off human recording of about 44 phonemes plus a word bank. Speaking is optional and off by default, because browser SpeechRecognition.processLocally is marked experimental on MDN and a child's voice must never leave the device (Ello's own policy keeps at-home audio 30 days and may pass it to LLM providers, which Wonderlings must not copy). Order the ladder as rhyme and syllables, then onset-rime and phonemes, then letter sounds and CVC building, then digraphs and blends, then high-frequency words, then decodable sentences, with fluency as repeated re-reading of one sentence.",
   "features": [
    {
     "name": "R01 Rhyme Pairs (drag to the rhyming friend)",
     "what_it_does": "Child drags a picture to the animal whose picture rhymes (cat-hat); distractors share a first sound, not a rhyme. Ages 4-5, PreK/K entry point.",
-    "fit_for_mathlings": "adopt",
+    "fit_for_wonderlings": "adopt",
     "why_it_works": "Rhyme is the earliest phonological skill; IES guide sequences rhyme before blending and segmenting (Strong evidence for sound awareness).",
     "how_to_build_it_here": "Skill node PA.rhyme (no prereq). Standard RF.K.2.a. Scene: picture entities + one SnapTarget; reuses the Stage/Companion. CPA: concrete = real pictures with spoken names, pictorial = pictures plus rime-ending highlight, abstract = printed word endings (-at). Hint ladder: nudge (replay both words slowly), strategy (stretch the ending), narrowed (remove the odd distractor), worked (Pip says both and joins them). Misconceptions: same-first-sound-as-rhyme, meaning match (dog-bone). Audio: whole-word clips only (about 150 words, easy for the existing pipeline). No speech needed.",
     "source_urls": [
@@ -464,7 +464,7 @@
    {
     "name": "R02 Syllable Claps (tap the beats, drag the chunks)",
     "what_it_does": "Pip says a word; child taps a drum once per syllable, then drags that many chunk tiles together to rebuild the word (ba-na-na).",
-    "fit_for_mathlings": "adopt",
+    "fit_for_wonderlings": "adopt",
     "why_it_works": "Counting, blending and segmenting syllables is an explicit kindergarten standard and is easier than phonemes, so it builds the segmenting concept first.",
     "how_to_build_it_here": "Node PA.syllable (prereq none). RF.K.2.b. Drum tap uses the arena tap gesture; chunk-drag uses SnapTarget row. CPA: concrete = clap/drum with no text, pictorial = syllable boxes under the picture, abstract = word split into printed syllables. Hints: replay with exaggerated gaps; show boxes; highlight first chunk; worked. Misconceptions: counting letters, counting phonemes, counting only the first beat. Audio: each word as separate syllable clips plus whole word (can be cut from Chatterbox renders at syllable boundaries; verify). Not a no-timer violation as taps are not timed. No speech.",
     "source_urls": [
@@ -474,7 +474,7 @@
    {
     "name": "R03 Sound Slider (blend onset and rime)",
     "what_it_does": "A two-part track: the child drags a handle from the onset (/s/) toward the rime (/un/) and the voice blends continuously as the handle moves; releasing on the join says the word and shows the picture.",
-    "fit_for_mathlings": "adapt",
+    "fit_for_wonderlings": "adapt",
     "why_it_works": "Onset-rime blending is RF.K.2.c; NRP found blending and segmenting the strongest taught pair of skills.",
     "how_to_build_it_here": "Node PA.onset_rime (prereq PA.rhyme, PA.syllable). Scene: marker constrained to an axis with tick snaps, same pattern as buildNumberLineScene. Needs three clips per item (onset, rime, whole) and the slider crossfades between them; no true real-time morphing. CPA: concrete = two pictured parts, pictorial = parts with color halves, abstract = onset letter + rime letters. Hints: nudge replay slow; strategy: slide slowly; narrowed: show the picture; worked: Pip slides. Misconceptions: stops at onset only, adds a vowel to the consonant (buh-un). Audio: clean isolated onset clips are the hard part; continuant sounds (/s/, /m/, /f/) are easier than stops (/b/, /p/).",
     "source_urls": [
@@ -485,7 +485,7 @@
    {
     "name": "R04 Sound Sort (first, middle, last sound baskets)",
     "what_it_does": "Child drags pictures into baskets labeled by a sound (a speaker icon), e.g. everything that begins with /m/; later sorts by final or medial sound.",
-    "fit_for_mathlings": "adopt",
+    "fit_for_wonderlings": "adopt",
     "why_it_works": "Isolating initial, medial and final sounds is RF.K.2.d / RF.1.2.c, and sorting is a classic concrete phonemic task.",
     "how_to_build_it_here": "Nodes PA.initial, PA.final, PA.medial in that order (prereq PA.onset_rime). Reuses the sort/Counters pattern with SnapTargets as baskets. CPA: concrete = pictures, pictorial = pictures plus the target letter on the basket, abstract = printed words. Hints: replay the basket sound; say the picture slowly stretching the target; remove a distractor; worked. Misconceptions: sorting by letter name, by meaning, by the last sound when asked for first. Audio: isolated phoneme per basket (needs the clean phoneme bank), words are whole clips. Avoid CVCs ending in /l/ /r/ /x/ per the K.2.d note. No speech.",
     "source_urls": [
@@ -496,7 +496,7 @@
    {
     "name": "R05 Sound Boxes (Elkonin tap-and-push)",
     "what_it_does": "A row of 2-4 boxes under a picture; the child drags one counter into a box per sound while the word is stretched, then (later) places a letter on each counter.",
-    "fit_for_mathlings": "adopt",
+    "fit_for_wonderlings": "adopt",
     "why_it_works": "Segmenting with counters then letters is the core NRP-aligned technique (letters made effects larger, about 0.67 vs 0.38 as reported by a secondary summary; verify in the NRP report).",
     "how_to_build_it_here": "Node PA.segment (prereq PA.initial, PA.final). RF.K.2.d, RF.1.2.d. It is structurally the ten-frame: counters to cells, so reuse buildTenFrameScene with n cells and deriveAnswer = count equals phoneme count. CPA: concrete = counters, pictorial = dots then letter-shaped counters, abstract = letters directly (becomes R08). Hints: replay stretched; strategy: touch the first box and say first sound; narrowed: show how many boxes; worked: Pip pushes each. Misconceptions: counting letters not sounds (ship = 4 vs 3), counting syllables, skipping the vowel. Audio: stretched-word clip plus per-phoneme clips; no speech.",
     "source_urls": [
@@ -507,7 +507,7 @@
    {
     "name": "R06 Sound Swap (add, delete, change a sound)",
     "what_it_does": "A word is built from counters; the child changes one counter to make a new word (cat to hat; cat to at; cat to cap) and hears the result.",
-    "fit_for_mathlings": "adapt",
+    "fit_for_wonderlings": "adapt",
     "why_it_works": "Add/substitute phonemes is RF.K.2.e; it forces manipulation of an already-segmented word, deepening segmenting.",
     "how_to_build_it_here": "Node PA.manipulate (prereq PA.segment). Same sound-box scene, with a tray of replacement sounds. Needs a pre-rendered clip for every legal word in a chain, so author chains as data (words graph) and render only real words. CPA: counters, then letters, then written words. Hints and misconceptions: changes the wrong position, produces a non-word; the diagnosis can say which position changed. Audio: whole-word clips for each chain plus phoneme bank. No speech.",
     "source_urls": [
@@ -517,7 +517,7 @@
    {
     "name": "R07 Letter Garden (letter shape, name, sound match)",
     "what_it_does": "Child drags or traces a letter to its sound/picture (a on apple), with a tracing path for letter formation; uppercase and lowercase pair up.",
-    "fit_for_mathlings": "adapt",
+    "fit_for_wonderlings": "adapt",
     "why_it_works": "Letter knowledge and one-to-one letter-sound correspondence are RF.K.1.d and RF.K.3.a, prerequisites to every phonics task.",
     "how_to_build_it_here": "Nodes PRINT.letters and PHON.letter_sound (introduce in small sets of about 4-6 in a fixed order e.g. s a t p i n; ordering is a pedagogical choice, unconfirmed against a primary source). Trace uses the pointer FSM with a path-follow behavior (new but small); drag-to-pair uses SnapTargets. CPA: concrete = textured/large letter with picture, pictorial = letter with keyword picture, abstract = letter alone. Hints: replay sound; show keyword picture; highlight path; worked. Misconceptions: b/d, p/q reversals, name vs sound. Audio: letter name plus clean letter sound plus keyword; tracing needs no audio. No speech.",
     "source_urls": [
@@ -527,7 +527,7 @@
    {
     "name": "R08 Tile Builder (drag letter tiles to build a CVC word)",
     "what_it_does": "Pip shows a picture and says the word; child drags letter tiles into 3 slots, each tile saying its sound when placed, and the word is blended aloud when full.",
-    "fit_for_mathlings": "adopt",
+    "fit_for_wonderlings": "adopt",
     "why_it_works": "Word building with letters is the encoding half of decoding and is listed under IES Recommendation 3 (Strong).",
     "how_to_build_it_here": "Node PHON.cvc_build (prereq PA.segment, PHON.letter_sound). RF.K.3.a, RF.K.3.b, RF.1.3.b. Scene: tile entities + three SnapTargets, deriveAnswer = joined string, graded by gradeAnswer like fact_recall. CPA: concrete = tiles with picture and sound boxes, pictorial = picture only, abstract = hear the word only. Hints: replay the word; the first slot lights; narrowed to 3-4 tiles; worked. Misconceptions: reversed order, wrong short vowel (pen/pin), dropped final consonant. Audio: phoneme per tile plus whole word. Tile sound on drop is a phoneme clip. No speech.",
     "source_urls": [
@@ -538,7 +538,7 @@
    {
     "name": "R09 Word Chain Ladder (change one letter)",
     "what_it_does": "A ladder of rungs: the child swaps one tile to turn cat into cot into dot, each rung read aloud.",
-    "fit_for_mathlings": "adapt",
+    "fit_for_wonderlings": "adapt",
     "why_it_works": "Minimal pair work trains attention to the differing sound (RF.K.3.d) and the vowel sounds.",
     "how_to_build_it_here": "Node PHON.word_families (prereq PHON.cvc_build). RF.K.3.d, RF.K.3.b. Extends R08 with a ladder layout, one slot active at a time. CPA: picture ladder, then printed. Hints: highlight changing slot; replay; narrow tiles; worked. Misconceptions: changes two letters, ignores vowel. Audio: whole-word clips for each rung.",
     "source_urls": [
@@ -548,7 +548,7 @@
    {
     "name": "R10 Vowel Switch (short vs long, magic e)",
     "what_it_does": "A word with a slider or an e-tile: child drags the silent e to the end of cap and hears and sees it become cape; also sorts short/long vowel words.",
-    "fit_for_mathlings": "adapt",
+    "fit_for_wonderlings": "adapt",
     "why_it_works": "Distinguishing long from short vowels and final-e are RF.1.2.a and RF.1.3.c; the visible manipulation shows the rule.",
     "how_to_build_it_here": "Nodes PHON.long_short, PHON.silent_e (prereq PHON.word_families). Tile-builder variant with a trailing e tile and a vowel-sound toggle. CPA: concrete = pictures cap/cape, pictorial = picture with vowel highlighted, abstract = printed pair. Hints: replay both; show the e; worked. Misconceptions: reads cape as cap, pronounces the e. Audio: pair clips. Vowel teams (ai, ee, oa) extend this node for RF.2.3.b.",
     "source_urls": [
@@ -559,7 +559,7 @@
    {
     "name": "R11 Digraph and Blend Magnets (sh, ch, th, st, bl)",
     "what_it_does": "Two-letter tiles snap together as one sound unit in word building (ship = sh+i+p), with a magnet snap that refuses to split a digraph.",
-    "fit_for_mathlings": "adapt",
+    "fit_for_wonderlings": "adapt",
     "why_it_works": "Digraph spelling-sound knowledge is RF.1.3.a; treating sh as one unit prevents counting it as two sounds.",
     "how_to_build_it_here": "Nodes PHON.digraphs, PHON.blends (prereq PHON.cvc_build). Extends the group-of-ten snap idea: a glued pair behaves as one Entity (like base-ten collapse). Sound boxes with 3 boxes for ship teach the one-sound idea. Hints and misconceptions: reads sh as s-h, counts four sounds, adds a vowel in a blend (fulat). Audio: digraph phonemes (/sh/, /ch/, /th/ voiced and unvoiced) must be recorded cleanly.",
     "source_urls": [
@@ -569,7 +569,7 @@
    {
     "name": "R12 Sight Word Stepping Stones",
     "what_it_does": "High-frequency words (the, of, to, you, said) appear as stones the child builds from letter tiles after seeing, hearing and tracing the word, then hops across a river by finding the word in a sentence.",
-    "fit_for_mathlings": "adapt",
+    "fit_for_wonderlings": "adapt",
     "why_it_works": "RF.K.3.c and RF.1.3.g/RF.2.3.f require irregular and high-frequency words read by sight; building them with tiles ties them to their letters (orthographic mapping, a science-of-reading concept; not verified in a primary source here).",
     "how_to_build_it_here": "Node WORD.hf_k1, WORD.hf_g2 (word lists must be sourced: Dolch/Fry are published lists, licensing and exact lists unconfirmed). Reuse tile builder with a reveal-then-hide step (word shown, then covered). Spaced review: reuse mastery/facts.ts DSR/FSRS-lite scheduler per word, a natural fit because a word is a fact. Hints: replay; show first letter; show again; worked. Misconceptions: sounding out an irregular word (said as sayd), letter reversal. Audio: whole-word clips and in-sentence clips. No speech.",
     "source_urls": [
@@ -580,7 +580,7 @@
    {
     "name": "R13 Syllable Splitter (two-syllable words, prefixes and suffixes)",
     "what_it_does": "Child drags a slice-line through a printed word to cut it into syllables, or drags prefix/suffix tiles onto a base word (un+lock, jump+ed) to build and hear the new word.",
-    "fit_for_mathlings": "adapt",
+    "fit_for_wonderlings": "adapt",
     "why_it_works": "RF.1.3.d/e, RF.1.3.f and RF.2.3.c/d need syllable and morpheme knowledge; physically cutting or attaching parts makes the structure visible.",
     "how_to_build_it_here": "Nodes WORD.syllable_split, WORD.inflections, WORD.affixes (prereq PHON.digraphs, PHON.long_short). Cut line = new drag behavior on the pointer FSM; affix attach = SnapTarget on base word. Hints: show vowel count; highlight a chunk; worked. Misconceptions: cutting mid-vowel-team, splitting a digraph. Audio: whole-word and part clips.",
     "source_urls": [
@@ -591,7 +591,7 @@
    {
     "name": "R14 Picture Match (decode and match a word to a picture)",
     "what_it_does": "A printed decodable word appears with no audio; the child reads it silently and drags it to one of three pictures. First test of decoding without hearing the word first.",
-    "fit_for_mathlings": "adopt",
+    "fit_for_wonderlings": "adopt",
     "why_it_works": "Decoding regularly spelled words is RF.1.3.b; matching to pictures checks meaning without needing speech.",
     "how_to_build_it_here": "Node PHON.decode_match (prereq PHON.cvc_build). Reuses compare_quantity choice pattern with SnapTargets. Words generated only from taught grapheme sets (decodability filter at content-build, build-failing like the misconceptionTags invariant). CPA: abstract-only; scaffold by providing tile sound taps. Hints: tap letters to hear sounds; blend the first two; narrowed to two pictures; worked. Misconceptions: guesses from the first letter, picks by picture frequency. Audio: only for hints.",
     "source_urls": [
@@ -601,7 +601,7 @@
    {
     "name": "R15 Act-It-Out Sentences (read a decodable sentence, make the scene happen)",
     "what_it_does": "A short decodable sentence (\"Pip sits on the red log.\") with taught words only; the child performs it by dragging Pip and props, and the scene checks the action (Pip, red log).",
-    "fit_for_mathlings": "adopt",
+    "fit_for_wonderlings": "adopt",
     "why_it_works": "Connected text daily is IES Recommendation 4 (Moderate) and RF.K.4/RF.1.4.a; acting it out checks comprehension without quizzing.",
     "how_to_build_it_here": "Nodes TEXT.sentence_k, TEXT.sentence_g1, TEXT.sentence_g2 (prereq PHON.decode_match plus WORD.hf_k1). Scene with props and target regions; deriveAnswer = final positions mapped to a set of acceptable end states. Decodability enforced by content invariant (sentence uses only taught graphemes and sight words, otherwise build fails). Word tap = hear that word (support, not penalty). Hints: highlight the word where the child went wrong, replay sentence, narrowed props, worked. Misconceptions: ignores a modifier (red), swaps subject/object. Audio: one clip per sentence plus per word; sentence 'expression' prosody matters later for fluency (RF.1.4.b). No speech.",
     "source_urls": [
@@ -613,7 +613,7 @@
    {
     "name": "R16 Echo Reading (read-along re-reading for fluency, optional voice)",
     "what_it_does": "The same short passage is re-read three times: Pip reads a phrase and highlights words, the child taps along word by word at their own pace, then reads it alone while Pip stays quiet unless tapped. Optional: the child may read aloud into the mic.",
-    "fit_for_mathlings": "adapt",
+    "fit_for_wonderlings": "adapt",
     "why_it_works": "RF.1.4.b/RF.2.4.b ask for accuracy, rate and expression on successive readings; repeated reading is the target of the standard (fluency evidence page could not be fetched, so the repeated-reading effect size is unconfirmed).",
     "how_to_build_it_here": "Node TEXT.fluency (prereq TEXT.sentence_*). Rate must not be timed or shown to the child (no-timers non-negotiable): count self-paced taps only, never WPM. Self-correct support: tap a word to hear it (RF.1.4.c). Voice option: SpeechRecognition with processLocally=true where available (MDN marks it experimental; browser support table was not retrievable); otherwise skip silently. Never upload audio; no recording is stored. Safe fallback with no mic: the child marks each word as 'I read it' / 'help me', which is self-report data. On-device ASR alternatives (a WASM Whisper or Vosk model) are unconfirmed here and would add tens of MB, so defer. Audio: passage clips per phrase.",
     "source_urls": [
@@ -626,19 +626,19 @@
    "Phoneme audio: can Chatterbox produce clean isolated stops (/b/ /p/ /d/ /t/ /g/ /k/) without a trailing schwa? Unconfirmed; the safe plan is a human or specialist recording of about 44 phonemes, then trim and normalise through the existing -18 LUFS chain.",
    "Which high-frequency word list (Dolch, Fry or other) and which decodable-text sequence (grapheme order) to license or author? Both are choices not set by CCSS and need a source decision.",
    "Does the owner want any voice input in v1? Recommended default: none, with R16 optional and only via on-device recognition, and a no-mic self-report fallback.",
-   "Mathlings has no SpeechRecognition or getUserMedia code today (searched the repo); adding a mic permission affects the COPPA-clean posture and app-store listings, so confirm before building.",
+   "Wonderlings has no SpeechRecognition or getUserMedia code today (searched the repo); adding a mic permission affects the COPPA-clean posture and app-store listings, so confirm before building.",
    "Evidence unconfirmed from primary text: NRP effect sizes (0.67 vs 0.38 with letters, dosage thresholds) came from secondary summaries; the NICHD PDF could not be parsed in this session.",
    "Reading Rockets, the IES PDF and Ello pages returned 403 or binary content for some requests, so repeated-reading effect size and Ello's exact speech architecture are not confirmed.",
    "How reading skills sit in the shared DAG: separate Reading strand vs unified graph, and whether reading unlocks anything in math (e.g., word problems) or stays independent."
   ]
  },
  "4": {
-  "summary": "Science fits Mathlings with no change to the learning engine: add one deterministic \"sim\" scene family (pure state-to-outcome tables, no physics runtime) so each of 20 new activity kinds is one union variant, one scene builder under scenes/, one registerRenderer line and one diagnose tag set, exactly as CLAUDE.md prescribes for a new kind. Every NGSS expectation is graded by a deterministic predicate over the child's final configuration (a fair test varies one variable, a shade covers every sunny cell, a sort matches a tag table), so BKT, Elo, spaced review, hints and CPA work unchanged, and CPA maps cleanly: concrete = act on the thing, pictorial = predict from a picture, abstract = read a chart or tally. Math is a real prerequisite only where NGSS demands it: counting and comparing (number_sense.count, number_sense.compare), length (measurement.compare_length, measurement.length_units), and tallies/picture graphs (data.picture_graph); these are already charted in story/skills.ts, so science nodes depend on existing SkillIds and the science strand opens as 8 new Jungle places with 8 new animal guides. NGSS assessment boundaries are copied into the graders as hard limits (K-PS2-1 never varies strength and direction together; K-PS3-1 uses only warmer/cooler; 2-LS2-1 tests one variable at a time; 2-PS1-2 measures only length; 2-LS4-1 never asks for species names), which keeps content defensible and keeps every item to a single clean idea. The main risks are asset volume (about 8 new guides, 20 scene sets, roughly 700 narration lines through the Chatterbox pipeline) and the unconfirmed ones listed under open questions: guide animals must be reconciled with Tyler's 10-animal jungle spec, and no science-gap evidence from Ello, AdaptedMind or Lucas & Friends was gathered here.",
+  "summary": "Science fits Wonderlings with no change to the learning engine: add one deterministic \"sim\" scene family (pure state-to-outcome tables, no physics runtime) so each of 20 new activity kinds is one union variant, one scene builder under scenes/, one registerRenderer line and one diagnose tag set, exactly as CLAUDE.md prescribes for a new kind. Every NGSS expectation is graded by a deterministic predicate over the child's final configuration (a fair test varies one variable, a shade covers every sunny cell, a sort matches a tag table), so BKT, Elo, spaced review, hints and CPA work unchanged, and CPA maps cleanly: concrete = act on the thing, pictorial = predict from a picture, abstract = read a chart or tally. Math is a real prerequisite only where NGSS demands it: counting and comparing (number_sense.count, number_sense.compare), length (measurement.compare_length, measurement.length_units), and tallies/picture graphs (data.picture_graph); these are already charted in story/skills.ts, so science nodes depend on existing SkillIds and the science strand opens as 8 new Jungle places with 8 new animal guides. NGSS assessment boundaries are copied into the graders as hard limits (K-PS2-1 never varies strength and direction together; K-PS3-1 uses only warmer/cooler; 2-LS2-1 tests one variable at a time; 2-PS1-2 measures only length; 2-LS4-1 never asks for species names), which keeps content defensible and keeps every item to a single clean idea. The main risks are asset volume (about 8 new guides, 20 scene sets, roughly 700 narration lines through the Chatterbox pipeline) and the unconfirmed ones listed under open questions: guide animals must be reconciled with Tyler's 10-animal jungle spec, and no science-gap evidence from Ello, AdaptedMind or Lucas & Friends was gathered here.",
   "features": [
    {
     "name": "1. push_pull_motion (Roll and Push)",
     "what_it_does": "PE K-PS2-1. DAG node science.force.push_pull; prereqs number_sense.compare (more/less, bigger/smaller). Child pushes or pulls a ball/crate on a jungle path using a 3-level strength lever (soft/medium/hard) OR a direction arrow, never both in one item, and watches how it moves. Variants: predict then test; 'make it go farther'; 'make it turn toward the pond'.",
-    "fit_for_mathlings": "adopt",
+    "fit_for_wonderlings": "adopt",
     "how_to_build_it_here": "Union variant {type:'push_pull', vary:'strength'|'direction', start, goalZone}. Scene builder buildPushPullScene: entity = ball + force handle; SnapTargets = 3 strength notches or 8 direction ticks. Pure function outcome(strengthLevel, direction) -> landing cell via lookup table (soft=2 cells, medium=4, hard=6), so no physics engine and results replay exactly. Graded: deriveAnswer = landing cell equals goal zone (make-it-go-there) or chosen comparison word matches table (farther/shorter). Hints ladder: nudge 'What did the soft push do?', strategy 'A harder push goes farther', narrowed (two notches highlighted), worked (animal shows the right notch). Misconceptions (diagnose tags): pushpull.pulled-when-push-needed, pushpull.direction-ignored, pushpull.strength-vs-direction-mixed, pushpull.bigger-always-faster. Assets: ball/crate sprite, 3 handle states, dust-puff particle, thud/roll SFX, 12 narration lines; DomBackend announces 'ball moved 4 steps right'.",
     "why_it_works": "Predict-observe-explain on a manipulated variable is the investigation pattern NGSS asks for; a deterministic table makes the outcome learnable and checkable.",
     "non_negotiable_conflicts": "None. No timer; ball motion is a tween gated by the reduced-motion/calm switch. Process praise: 'You tried a harder push and compared.'",
@@ -649,7 +649,7 @@
    {
     "name": "2. ramp_target (Ramp Builder)",
     "what_it_does": "PE K-PS2-2 (engineering). DAG node science.force.design_push; prereqs science.force.push_pull, measurement.compare_length. Child sets ramp height (1-5 blocks), or places a bumper, so a marble reaches a marked mat or knocks down a stack of fruit. Friction is out of scope per the PE boundary.",
-    "fit_for_mathlings": "adopt",
+    "fit_for_wonderlings": "adopt",
     "how_to_build_it_here": "Variant {type:'ramp_target', targetCell, obstacles?}. Scene: drag blocks onto a ramp support (SnapTargets 1-5, group count shown as a ten-frame row), bumper drops into path cells. Deterministic: landing = f(height, bumperCell) from a small table; items are generated so exactly one or two solutions exist. Graded: marble landing cell == target (or all stack items toppled). Math coupling: height is counted with counters (number_sense.count) and distance read off a number line (measurement.compare_length). Hints: nudge 'Did it go far enough?', strategy 'Taller ramp, faster roll', narrowed (heights 3 and 4 only), worked. Misconceptions: ramp.too-short-undershoot-repeat, ramp.bumper-wrong-side, ramp.changed-two-things. Assets: ramp/blocks, marble, fruit stack, 10 lines, knock-down SFX.",
     "why_it_works": "Iterative design with immediate analysed data (NGSS 'analyze data to determine whether a design works') is also the mastery loop's retry-with-hint pattern; shows trial-and-error as normal.",
     "non_negotiable_conflicts": "None; no countdown, no stars for fewest attempts (would be punitive), only process praise.",
@@ -660,7 +660,7 @@
    {
     "name": "3. sun_shade (Sun, Shade and Warm) with build mode",
     "what_it_does": "PEs K-PS3-1 and K-PS3-2. DAG nodes science.energy.sun_warms (prereq number_sense.compare) and science.energy.make_shade (prereqs science.energy.sun_warms, geometry.shapes_2d). Test mode: sand, soil, rock and water are set in sun or shade; the child touches two and says which is warmer. Build mode: place an umbrella/canopy/tent so a sun-direction ray leaves the marked picnic area shaded.",
-    "fit_for_mathlings": "adopt",
+    "fit_for_wonderlings": "adopt",
     "how_to_build_it_here": "Two layouts of one variant {type:'sun_shade', mode:'compare'|'build', surface, sunDir}. Temperature is a relative rank only (sun > shade for every surface; matches NGSS boundary 'warmer/cooler', no degrees shown). Build mode: grid of 6-12 cells, sunDir steps from {left,overhead,right}; deterministic shadow(cell, canopy, sunDir) by integer offset; graded = every cell in the target area is shadowed. Hints: nudge 'Where is the sun coming from?', strategy 'Shade goes opposite the sun', narrowed, worked. Misconceptions: shade.canopy-on-sun-side, shade.shades-wrong-cells, warm.shade-is-warmer. Assets: surface tiles, sun with draggable-free direction pips, thermometer-colour band (sky-blue cooler / orange warmer, never red-green), 14 lines.",
     "why_it_works": "Embodied cause (sun) and effect (warmth) plus a design loop; relative comparison avoids reading decimal temperatures (also matches the owner's no-decimals preference).",
     "non_negotiable_conflicts": "None. Warm/cool encoded by position plus label/icon, not colour alone (accessibility).",
@@ -671,7 +671,7 @@
    {
     "name": "4. sound_vibration (Pluck and Feel)",
     "what_it_does": "PE 1-PS4-1. DAG node science.sound.vibration; prereqs number_sense.count. Child plucks a stretched string or taps a drum/tuning fork, sees and feels (haptic where available) it shake and hears the sound, then holds a paper strip near a speaker to see sound make it shake; stopping the vibration stops the sound.",
-    "fit_for_mathlings": "adopt",
+    "fit_for_wonderlings": "adopt",
     "how_to_build_it_here": "Variant {type:'sound_vibration', source:'string'|'fork'|'drum', task:'cause'|'stop'|'listener'}. Scene: pluck gesture (drag-and-release on string; arena already handles drag), a hold-your-finger-on-it SnapTarget that damps vibration. State machine: vibrating iff excited and not damped; sound audible iff vibrating. Graded: child's sequence of actions yields the stated state (e.g. 'make it quiet' = damp the string). Web Audio synthesizes the tones (existing playSuccessChime approach), so no sample files; amplitude envelope tied to vibration amplitude. Hints: nudge 'Touch the string. What do you feel?'. Misconceptions: vibration.sound-without-shaking, vibration.stop-by-pressing-away. Assets: string/fork/drum art with oscillation wobble (SVG transform, off in reduced motion), 8 lines, navigator vibration API optional.",
     "why_it_works": "Connecting the sensory event (sound) to its mechanism (shaking) is the NGSS target; synthesized sound with a visible wobble gives two redundant cues.",
     "non_negotiable_conflicts": "Audio is currently behind AUDIO_FEATURE_ENABLED; this kind needs sound on for full effect, so it needs a visible-only fallback (wobble + captions) when muted.",
@@ -682,7 +682,7 @@
    {
     "name": "5. light_dark_see (Dark Cave Torch)",
     "what_it_does": "PE 1-PS4-2. DAG node science.light.needs_light; prereq number_sense.count. Child enters a dark cave drawing, switches a torch/firefly on, aims it, and finds which hidden objects become visible; objects that glow on their own are visible without a torch.",
-    "fit_for_mathlings": "adopt",
+    "fit_for_wonderlings": "adopt",
     "how_to_build_it_here": "Variant {type:'light_dark_see', hidden:[{id, glows:boolean, cell}]}. Torch = draggable cone entity over a cell grid; an object is 'seen' iff its cell is in the cone or glows. Graded: child lists/taps the objects they can see, or finds all N hidden items (count them: number_sense.count). Deterministic set-membership check. Hints: nudge 'What does the light touch?'. Misconceptions: light.seen-without-light, light.torch-makes-objects-glow, light.eyes-send-light. Assets: cave backdrop with darkness mask (CSS mask, cheap on phones), cone shape, glowing firefly/mushroom, 9 lines.",
     "why_it_works": "A manipulable darkness-and-cone turns an abstract claim into something the child discovers; counting what is revealed couples science and number sense.",
     "non_negotiable_conflicts": "Darkness overlay must keep text/controls high contrast and the DomBackend mirror must expose every hidden item's name only once revealed (screen reader parity).",
@@ -693,7 +693,7 @@
    {
     "name": "6. light_materials (Beam Test Sort)",
     "what_it_does": "PE 1-PS4-3. DAG node science.light.materials; prereqs science.light.needs_light, number_sense.compare. Child drags objects (clear plastic, wax paper, cardboard, mirror, leaf, water) into a flashlight beam and watches what happens, then sorts them into transparent / translucent / opaque / reflective bins.",
-    "fit_for_mathlings": "adopt",
+    "fit_for_wonderlings": "adopt",
     "how_to_build_it_here": "Variant {type:'light_materials', items:[{id, material}], bins}. Beam passes fully, dims, stops, or bounces by a lookup tag on each item; sort bins are SnapTargets. Graded: each item's bin equals its tag. Items are chosen from a reviewed material list (no speed-of-light content per boundary). Hints: nudge 'Does the light get through?', strategy 'Look at the spot behind it', narrowed (two bins), worked. Misconceptions: materials.translucent-as-transparent, materials.shiny-means-clear, materials.dark-means-opaque. Assets: 8-10 item sprites, beam renderer, bin art with icon+pattern+label (not colour only), 16 lines.",
     "why_it_works": "The investigation is reproducible and the sort is the proof; four-way categorisation uses the same mechanics as compare_quantity-style drag but with a rich domain.",
     "non_negotiable_conflicts": "Binning vocabulary 'translucent' is hard for pre-readers: always voiced with picture, one new word per item (writing rules in story bible).",
@@ -704,7 +704,7 @@
    {
     "name": "7. signal_pattern (Jungle Telephone)",
     "what_it_does": "PE 1-PS4-4 (engineering). DAG node science.communicate.signal; prereqs science.sound.vibration, pattern/count skill (number_sense.count). Child sends and receives a message over a distance with a light lantern (long/short flashes), a drum beat, or a cup-and-string phone (string must be taut), reproducing a 2-5 beat pattern.",
-    "fit_for_mathlings": "adopt",
+    "fit_for_wonderlings": "adopt",
     "how_to_build_it_here": "Variant {type:'signal_pattern', medium:'light'|'drum'|'cup_string', pattern: ('s'|'l')[]}. Scene: tap pad to enter beats; cup phone has a tension slider that must be tight (snap target) or the 'receiver' stays silent. Graded: entered beat array equals target pattern (receive mode: child copies what they saw/heard). Hints replay the pattern in slow motion with beat-count numerals. Misconceptions: signal.slack-string, signal.long-short-swapped, signal.dropped-beat. Assets: lantern, drum, two cups, cord, beat dots, 12 lines; works muted via flashes.",
     "why_it_works": "Rhythm copying is proven in early-years music and numeracy pattern work; communication distance engineering is exactly what the PE specifies.",
     "non_negotiable_conflicts": "None; no timing pressure\u2014beat entry is untimed (a timed rhythm game would violate no-timers).",
@@ -715,7 +715,7 @@
    {
     "name": "8. material_sort (Materials Market)",
     "what_it_does": "PE 2-PS1-1. DAG node science.matter.properties; prereqs science.light.materials (shared vocabulary) and number_sense.compare. Child sorts objects by an observable property: colour, texture (rough/smooth), hardness (hard/soft), flexibility (bendy/stiff); picks the sorting rule themselves in 'free' items.",
-    "fit_for_mathlings": "adopt",
+    "fit_for_wonderlings": "adopt",
     "how_to_build_it_here": "Variant {type:'material_sort', property, items:[{id, props:{...}}], bins}. Items touchable (press = 'squish/bend' micro-animation reveals hardness/flexibility). Graded: each item's bin equals items[i].props[property]; free-sort items accept any valid property grouping where every bin is homogeneous (deterministic test). Hints: nudge 'Press it. Does it bend?'. Misconceptions: sort.mixed-bin, sort.size-instead-of-property, sort.colour-only. Assets: ~24 object sprites with 4 property tags, squish/bend micro-animation states, 12 lines.",
     "why_it_works": "Open sorting by self-chosen attribute is a core early-science skill and gives a free 'explain your rule' voice prompt.",
     "non_negotiable_conflicts": "None; tags must come from a reviewed table so no ambiguous item (is a sponge soft or absorbent) reaches the grader.",
@@ -726,7 +726,7 @@
    {
     "name": "9. material_test_pick (Which Material Works?)",
     "what_it_does": "PE 2-PS1-2. DAG node science.matter.choose_material; prereqs science.matter.properties, measurement.length_units. Child reads test results (bar of a rope stretching by N units, a cloth soaking N cups, a stick bending), then picks the material best for a job (a bridge rope, a rain cover, a sponge).",
-    "fit_for_mathlings": "adopt",
+    "fit_for_wonderlings": "adopt",
     "how_to_build_it_here": "Variant {type:'material_test_pick', job, tests:[{material, measure:number(length units only), property}], answer}. Quantities limited to length per NGSS boundary, shown as unit blocks counted end to end (measurement.length_units). Graded: chosen material equals argmax/argmin of the relevant measure (deterministic). CPA: concrete = drag blocks to measure; pictorial = read bars; abstract = compare numerals. Hints compare two bars side by side. Misconceptions: choose.picked-shiniest, choose.ignored-data, choose.compared-wrong-property. Assets: material illustrations, unit-block ruler, 10 lines.",
     "why_it_works": "Tying a choice to data is the exact transfer of the measurement and comparison skills into evidence use.",
     "non_negotiable_conflicts": "Requires measurement.length_units to exist as an open skill (charted but unconfirmed as playable).",
@@ -737,7 +737,7 @@
    {
     "name": "10. rebuild_pieces (Take Apart, Build New)",
     "what_it_does": "PE 2-PS1-3. DAG node science.matter.rebuild; prereqs geometry.shapes_2d, number_sense.count. Child takes a small construction apart into pieces and rebuilds it into a different object (e.g. a hut into a raft) from the same N blocks.",
-    "fit_for_mathlings": "adopt",
+    "fit_for_wonderlings": "adopt",
     "how_to_build_it_here": "Variant {type:'rebuild_pieces', pieces:[{shape,count}], targetSilhouette}. Reuses snap/scene runtime: pieces are Entities, silhouette cells are SnapTargets. Graded: placed multiset equals the original multiset (conservation: nothing added or lost) AND fills the silhouette. Count check surfaces 'you used 6 pieces and had 6' with a counter row. Hints: nudge 'Same pieces. Count them.'. Misconceptions: rebuild.piece-left-over, rebuild.extra-piece, rebuild.rotated-silhouette-miss. Assets: 6-10 coloured pieces with pattern fills, 6 silhouettes, 8 lines.",
     "why_it_works": "Conservation of pieces under rearrangement is both a science idea and a Piagetian number idea; composition also feeds geometry.compose.",
     "non_negotiable_conflicts": "Silhouette snapping must be forgiving (magnetic snap already built) for small-motor accessibility.",
@@ -748,7 +748,7 @@
    {
     "name": "11. heat_change (Heat and Cool Kitchen)",
     "what_it_does": "PE 2-PS1-4. DAG node science.matter.reversible_change; prereqs science.matter.properties, science.energy.sun_warms. Child heats or cools butter, water, an egg, paper, a leaf, then tries to undo it (cool the melted butter), and sorts the change into 'can go back' vs 'cannot go back'.",
-    "fit_for_mathlings": "adapt",
+    "fit_for_wonderlings": "adapt",
     "how_to_build_it_here": "Variant {type:'heat_change', substance, action:'heat'|'cool', question:'result'|'can_undo'}. Each substance has a tiny finite-state machine (butter: solid<->melted reversible; egg: raw->cooked irreversible). Graded by the machine: undo action returns to original state or not. Safe, no real hazards depicted; heat is a sun/lamp icon, not a flame. Hints: nudge 'Can we make it like it was?'. Misconceptions: change.all-reversible, change.all-irreversible, change.cooling-undoes-cooking. Assets: 8 substances x 2-3 state sprites, 12 lines. Note: paper-burning example is in the PE clarification; use browning/warming paper over a lamp, not fire.",
     "why_it_works": "Predict-then-test with undo is a direct manipulation of reversibility; finite-state machines keep grading exact.",
     "non_negotiable_conflicts": "Avoid burn/fire imagery for children; adapt the paper example to scorching under a lamp.",
@@ -759,7 +759,7 @@
    {
     "name": "12. needs_provider (Give It What It Needs)",
     "what_it_does": "PEs K-LS1-1 and K-ESS3-1. DAG node science.life.needs; prereqs number_sense.count, number_sense.compare. Child cares for a plant and an animal: drag sun, water, and the right food (leaf vs fish vs seeds) until the creature's needs-meter is satisfied; later items ask 'which needs does the monkey have that the tree does not?' (animals need food, plants do not).",
-    "fit_for_mathlings": "adopt",
+    "fit_for_wonderlings": "adopt",
     "how_to_build_it_here": "Variant {type:'needs_provider', organism, needs:Set<'water'|'light'|'food:<kind>'>, offered:[...]}. Graded: delivered set equals needs set (extras flagged, wrong food kind flagged); comparison items grade set difference. Needs are shown as pictogram slots (3 slots), not a number, but quantity of water cups uses counting. Misconceptions: needs.plants-eat-food, needs.any-food-ok, needs.forgot-water, needs.too-much-water. Assets: 6 organisms x happy/droopy sprites, food/water/sun tokens, 14 lines.",
     "why_it_works": "A tamagotchi-style care loop that is not punitive: the creature never 'dies', it just stays droopy until the right need is met, then perks up (process praise).",
     "non_negotiable_conflicts": "No streak/neglect mechanic: no decay over real time; state only changes on child action.",
@@ -771,7 +771,7 @@
    {
     "name": "13. habitat_sort (Who Lives Where?)",
     "what_it_does": "PEs K-ESS3-1 and 2-LS4-1. DAG nodes science.eco.habitat_match (prereq science.life.needs) and science.eco.habitat_variety (prereqs science.eco.habitat_match, data.picture_graph). Child places animals/plants in forest, pond, meadow, cliff, burrow, and in the second level counts how many kinds live in each habitat and compares.",
-    "fit_for_mathlings": "adopt",
+    "fit_for_wonderlings": "adopt",
     "how_to_build_it_here": "Variant {type:'habitat_sort', habitats:[...], creatures:[{id, habitat:Set}], task:'place'|'count_kinds'|'compare_habitats'}. Graded: placement in any habitat in the creature's allowed set; count tasks graded as integer equality, compare tasks as greater/less (compare_quantity machinery reused). Boundary honoured: counts kinds, never requires naming species. Misconceptions: habitat.needs-ignored (e.g. fish on land), habitat.counted-individuals-not-kinds, habitat.single-habitat-only. Assets: 5 habitat backdrops (bible-aligned), 20-30 creature sprites, 18 lines.",
     "why_it_works": "Matches the existing sort/compare mechanics; counting kinds teaches categorisation and bar-graph precursors.",
     "non_negotiable_conflicts": "Creature art quota; all creatures need the glossy 2.5D Lucas & Friends style per project memory.",
@@ -783,7 +783,7 @@
    {
     "name": "14. fair_plant_test (Grow Test)",
     "what_it_does": "PE 2-LS2-1. DAG node science.life.plant_test; prereqs science.life.needs, data.picture_graph, number_sense.compare. Child sets up four pots from {water, no water} x {light, dark}, changing only one thing between the two pots being compared, then reads the grown heights (counted units) to conclude plants need both.",
-    "fit_for_mathlings": "adopt",
+    "fit_for_wonderlings": "adopt",
     "how_to_build_it_here": "Variant {type:'fair_plant_test', question:'water'|'light'}. Step 1 grader: the compared pair differ in exactly one variable (predicate on the two configs). Step 2 grader: outcome from a table (grown iff water AND light), child picks which pot grew and fills a unit-block height bar. Boundary honoured: one variable at a time. Hints: nudge 'What is different between these pots?', strategy 'Change only one thing', narrowed, worked. Misconceptions: fairtest.changed-two-things, fairtest.changed-nothing, fairtest.concluded-without-control. Assets: pot sprites with 3 growth stages, sun/water icons, unit-block bars, 14 lines. Time is shown as a day-stepper the child advances manually (no real-time wait).",
     "why_it_works": "Teaches controlling variables, the biggest K-2 science practice gap; step-by-step day advance keeps it untimed and re-playable.",
     "non_negotiable_conflicts": "Day-stepper must never be real-time (no timers, no punishment for waiting).",
@@ -794,7 +794,7 @@
    {
     "name": "15. seed_pollen_carrier (Seed and Pollen Trail)",
     "what_it_does": "PE 2-LS2-2 (engineering). DAG node science.eco.spread; prereqs science.life.plant_test, geometry.shapes_2d. Child builds a simple model of how an animal moves seeds or pollen: attaches burrs to fur, drops seeds in droppings, or has a bee rub pollen from one flower to the next, then routes the animal from plant A to plant B.",
-    "fit_for_mathlings": "adopt",
+    "fit_for_wonderlings": "adopt",
     "how_to_build_it_here": "Variant {type:'seed_pollen_carrier', carrier:'bee'|'monkey'|'bird', mode:'pollen'|'seed', route:[cells]}. Scene: drag a seed/pollen token onto the carrier body (snap to fur/legs/beak per mode), then drag the carrier along cells; grader: token attached to a valid body slot AND token deposited on a new plant cell. Misconceptions: spread.token-left-behind, spread.pollen-same-flower, spread.seed-no-carrier. Assets: 3 carriers with attach slots, 4 plant sprites, pollen/seed particles, 12 lines.",
     "why_it_works": "Modelling by dragging a token along a path makes cause-and-effect visible; the animal guide itself can be the carrier.",
     "non_negotiable_conflicts": "None.",
@@ -805,7 +805,7 @@
    {
     "name": "16. parent_young_match (Family Match and Helpful Parts)",
     "what_it_does": "PEs 1-LS3-1, 1-LS1-2, 1-LS1-1. DAG nodes science.life.same_but_different (prereq number_sense.compare), science.life.parent_signals (prereq science.life.needs) and science.life.nature_helps (prereq science.life.parent_signals, geometry.shapes_2d). Three layouts: match each baby to its parent and spot one difference between look-alikes (leaf sizes); match baby signal (chirp) to parent response (feed); match an animal/plant part to a human problem (shell -> helmet, quills -> fence).",
-    "fit_for_mathlings": "adapt",
+    "fit_for_wonderlings": "adapt",
     "how_to_build_it_here": "Variant {type:'parent_young_match', layout:'family'|'signal'|'part_problem', pairs}. Graded as perfect-matching against a reviewed pair table; 'family' items accept any difference choice from a list of true differences. Boundary honoured: no metamorphosis animals, no hybrids. Hints narrow to two candidates. Misconceptions: match.looks-identical-assumed, match.signal-reversed, match.part-by-colour. Assets: ~20 parent/young pairs, 10 part-problem cards, parent-response animations, audio chirps, 20 lines.",
     "why_it_works": "Matching is a mechanic the engine already supports; family-resemblance is intuitively motivating and naturally supports hearing the child's name ('Beaker's baby looks like Beaker, like you look like your family' kept optional).",
     "non_negotiable_conflicts": "Family content must avoid assuming household structure; use animals only, no human family photos.",
@@ -817,7 +817,7 @@
    {
     "name": "17. weather_tally (Weather Watch)",
     "what_it_does": "PEs K-ESS2-1 and K-ESS3-2. DAG nodes science.earth.weather_patterns (prereqs number_sense.count, data.picture_graph) and science.earth.forecast_prepare (prereq science.earth.weather_patterns). Child reads a month calendar of sunny/cloudy/rainy icons, tallies each type, and answers pattern questions (more sunny or rainy days? mornings cooler than afternoons?); forecast level: given tomorrow's storm icon, pick what to prepare (shelter, umbrella).",
-    "fit_for_mathlings": "adopt",
+    "fit_for_wonderlings": "adopt",
     "how_to_build_it_here": "Variant {type:'weather_tally', days:[{icon, tempBand:'cooler'|'warmer'}], question}. Data are fixed reviewed calendars (no generated 'real' weather data; nothing is claimed as live). Graded: tally integer equals count; compare answers equal argmax; boundary honoured: whole numbers and warmer/cooler only. Hints: tap-to-highlight all days of one icon while counting. Misconceptions: tally.double-counted, tally.skipped-day, tally.wrong-icon-type. Assets: 4 weather icons, calendar art, tally mark sprite, 14 lines.",
     "why_it_works": "Directly drills data.picture_graph and counting inside a real science context, so science progress reinforces math mastery.",
     "non_negotiable_conflicts": "Zero-mock-data applies to app data, not to curriculum content: calendars are authored content with clear provenance and a content-invariant test, not simulated telemetry.",
@@ -829,7 +829,7 @@
    {
     "name": "18. sky_cycle (Sun, Moon and Seasons)",
     "what_it_does": "PEs 1-ESS1-1 and 1-ESS1-2. DAG nodes science.space.sky_patterns (prereq number_sense.compare) and science.space.daylight_seasons (prereqs science.space.sky_patterns, measurement.compare_length). Child scrubs a time-of-day slider: sun and moon rise, cross and set; stars visible only at night; second level compares the daylight bar of winter, spring, fall, summer by length.",
-    "fit_for_mathlings": "adopt",
+    "fit_for_wonderlings": "adopt",
     "how_to_build_it_here": "Variant {type:'sky_cycle', task:'predict_position'|'stars_when'|'daylight_compare'}. Scrubber has 8 discrete stops (sunrise to night) to keep grading deterministic; graded: positions/stars at the chosen stop vs table, or longer-bar choice equals the true relative daylight. Boundary honoured: relative lengths only, not hours. Misconceptions: sky.sun-moves-opposite, sky.stars-at-noon, sky.summer-short-days. Assets: layered sky parallax, sun/moon/stars sprites, day-length bars, 12 lines. This is the one kind where a scrubber is the point of the activity (time moves).",
     "why_it_works": "Scrubbing time makes the daily cycle directly observable; bar comparison reuses measurement.compare_length.",
     "non_negotiable_conflicts": "Do not claim local-sky accuracy for every latitude; use a generic hemisphere statement in copy (marked as simplification in the build review).",
@@ -840,7 +840,7 @@
    {
     "name": "19. land_water_map (Map the Water)",
     "what_it_does": "PEs 2-ESS2-2 and 2-ESS2-3. DAG node science.earth.land_water (prereqs geometry.shapes_2d, number_sense.count). Child builds a small map from tiles of hills, river, pond, plain, and sorts places where water is found (ice cap, pond, rain) into solid or liquid.",
-    "fit_for_mathlings": "adopt",
+    "fit_for_wonderlings": "adopt",
     "how_to_build_it_here": "Variant {type:'land_water_map', gridSize, features:[{kind, cells}]} and {mode:'water_state'}. Graded: placed tiles satisfy a structural predicate (e.g. 'a river touches the lake', 'two hills, one pond') computed from the tile grid; water-state sort graded against tag table (liquid/solid). Boundary honoured: no scale or quantitative map reading. Misconceptions: map.land-in-water, map.river-flows-uphill (river must connect high tile to low), map.ice-is-liquid. Assets: 8 tile types, 6 water-state cards, 12 lines.",
     "why_it_works": "Tile placement gives model-making agency; predicates keep one-correct-answer ambiguity out of grading.",
     "non_negotiable_conflicts": "None.",
@@ -851,7 +851,7 @@
    {
     "name": "20. erosion_defense (Stop the Washaway)",
     "what_it_does": "PEs 2-ESS2-1, 2-ESS1-1, K-ESS2-2. DAG node science.earth.change_land (prereqs science.earth.land_water, science.life.needs). Child places roots/shrubs, rocks, a windbreak or a dike so rain or wind carries away less soil from a slope or dune, compares two designs, and sorts events as fast (volcano, earthquake) or slow (erosion); includes a 'plants and animals change their environment' mini-item (roots crack stone, squirrel buries food).",
-    "fit_for_mathlings": "adapt",
+    "fit_for_wonderlings": "adapt",
     "how_to_build_it_here": "Variant {type:'erosion_defense', terrain, force:'rain'|'wind', budget:number}. Deterministic cell-flow: each rain tick moves soil one cell down unless blocked by an anchor; result is integer soil units lost, computed in a pure function. Graded: lost soil <= threshold (design works) and compare two designs picks lower loss; fast/slow sort vs tag table. Math coupling: budget of N pieces forces counting and add/subtract; soil loss read as unit blocks. Misconceptions: erosion.blocked-wrong-side, erosion.all-pieces-used-regardless, erosion.fast-slow-mixed. Assets: terrain art, 5 defense pieces, soil particles, rain/wind loops, 16 lines. Do not show scary disaster imagery for volcano/earthquake (cartoon icons only).",
     "why_it_works": "A closed-form cell-flow model gives repeatable, comparable designs, perfect for 'compare multiple solutions'.",
     "non_negotiable_conflicts": "Natural-disaster content must be gentle and optional; parent-gate setting to hide disaster items if desired.",
@@ -864,8 +864,8 @@
    {
     "name": "Jungle map: 8 science places and guides",
     "what_it_does": "Fits the 20 kinds into the open Jungle land as eight new places labelled 'Science \u00b7 Topic' like the existing 'Subject \u00b7 Topic' signs; every place is open (no lock), with a suggested-next hint from the prerequisite graph. Proposed guides (animal choices are proposals that must be checked against the owner's 10-animal jungle spec in the project memory, which was not re-read here): Roll Rock Hill (Dash the Armadillo; kinds 1, 2), Sun Clearing (Sloane the Sloth; 3, 11), Echo Canyon (Hoot the Owl; 4, 5, 6, 7), Tinker Hut (Toby the Toucan; 8, 9, 10), Garden Glade (Poppy the Butterfly; 12, 14, 15), Habitat Hollow (Tango the Tapir; 13, 16), Weather Tower (Stormy the Parrot; 17, 18), River Bend (Rio the Capybara; 19, 20).",
-    "fit_for_mathlings": "adopt",
-    "how_to_build_it_here": "Add 8 entries to REGIONS (rewards/catalog.ts) and matching Place objects in story/lands.ts with the Guide fields already used (name, animal, sprite, sound, catchphrase, fact + factSource). Add science SkillIds to story/skills.ts (about 27 nodes, listed with prereqs above; existing math prerequisites reused). Reward hook: finishing a place yields a science sticker or a Mathling (rewards/award.ts deterministic, not random). Sprite work through the sprite pipeline (gamedev-sprite-pipeline), narration through the Chatterbox sprite renderer with the child's name token. Estimated asset load: 8 guides, 20 scene sets, about 280 new narration lines for the first 12 kinds.",
+    "fit_for_wonderlings": "adopt",
+    "how_to_build_it_here": "Add 8 entries to REGIONS (rewards/catalog.ts) and matching Place objects in story/lands.ts with the Guide fields already used (name, animal, sprite, sound, catchphrase, fact + factSource). Add science SkillIds to story/skills.ts (about 27 nodes, listed with prereqs above; existing math prerequisites reused). Reward hook: finishing a place yields a science sticker or a Wonderling (rewards/award.ts deterministic, not random). Sprite work through the sprite pipeline (gamedev-sprite-pipeline), narration through the Chatterbox sprite renderer with the child's name token. Estimated asset load: 8 guides, 20 scene sets, about 280 new narration lines for the first 12 kinds.",
     "why_it_works": "One shared world keeps the existing map, awards and guide voice; a place per topic cluster mirrors how the maths regions already work.",
     "non_negotiable_conflicts": "Each guide fact needs a primary source URL (factSource) per the existing Guide type; do not ship unsourced animal facts.",
     "source_urls": [
@@ -876,7 +876,7 @@
    {
     "name": "Cross-cutting engine work for the science strand",
     "what_it_does": "Shared pieces so the 20 kinds are cheap: (a) a deterministic 'sim table' module (scenes/sim/) with pure functions for outcomes (push distance, shadow cells, vibration state, material tags, soil flow) and a parity test per table; (b) a 'fair test' predicate library (one-variable-changed check) reused by kinds 1, 14; (c) a 'predict-observe-explain' beat added to the lifecycle between attempt and celebration (child commits a prediction first, then sees the outcome), implemented as an optional phase in player/lifecycle.ts; (d) science tags added to PRODUCIBLE_TAGS and CORRECTIONS (closure test already enforces coverage); (e) CPA effectiveLevel mapping: concrete = act, pictorial = predict from picture, abstract = chart/tally.",
-    "fit_for_mathlings": "adopt",
+    "fit_for_wonderlings": "adopt",
     "how_to_build_it_here": "Extend core/types.ts Activity union with the 20 variants; extend content/ Zod schema + generators with item families (each kind needs 25-60 items for the Elo/BKT bands); add science to mastery/dag.ts through the SkillIds; no change to BKT, Elo, retention or facts. Add Playwright+axe coverage for the five most interactive scenes. Keep every new item's text routed through the existing writing rules (short sentences, one new science word at a time).",
     "why_it_works": "Reuses the hint ladder, misconception diagnosis and spaced review, so science mastery is tracked like math mastery.",
     "non_negotiable_conflicts": "The predict-then-observe beat must be skippable and untimed; the closure test must fail the build if a producible tag lacks a correction.",
@@ -894,14 +894,14 @@
   ]
  },
  "5": {
-  "summary": "The child's name should live only in a new on-device IndexedDB store and be excluded from the Firestore sync and from default export. The recommended way to speak it is a grown-up recording the name once on the device, with the device's own voice as fallback and a silent text-only bubble as the last resort. Pre-rendering names is rejected because it is large, only partly covers real names, and needs hours of GPU render time. In-browser neural TTS adds a 63 to 326 MB download and does not match the Chatterbox voices. Rewards should extend the existing deterministic Mathlings and Jungle Friends system into a general `rewards/` catalog (stickers, characters, backgrounds, themes) that is unlocked by pure functions of mastery, completions and journal stamps, and owned in a new `rewardsOwned` IndexedDB store at schema version 3. Completion records should be built from the existing `attempts` log by adding optional fields to it; `attempts` rows currently carry only `activityId`, `skills`, `correct`, `predicted` and `ts`. Two views would read those records: a child view of what they have done and a grown-up view with per-skill detail. Commit 31678eb writes `mastery`, `owned` and `settings` to Firestore on every change, so the new name must never join `settings` as a field, and the same sync needs a consent gate or a stripped payload to meet the no-PII-leaves-device rule.",
+  "summary": "The child's name should live only in a new on-device IndexedDB store and be excluded from the Firestore sync and from default export. The recommended way to speak it is a grown-up recording the name once on the device, with the device's own voice as fallback and a silent text-only bubble as the last resort. Pre-rendering names is rejected because it is large, only partly covers real names, and needs hours of GPU render time. In-browser neural TTS adds a 63 to 326 MB download and does not match the Chatterbox voices. Rewards should extend the existing deterministic Wonderlings and Jungle Friends system into a general `rewards/` catalog (stickers, characters, backgrounds, themes) that is unlocked by pure functions of mastery, completions and journal stamps, and owned in a new `rewardsOwned` IndexedDB store at schema version 3. Completion records should be built from the existing `attempts` log by adding optional fields to it; `attempts` rows currently carry only `activityId`, `skills`, `correct`, `predicted` and `ts`. Two views would read those records: a child view of what they have done and a grown-up view with per-skill detail. Commit 31678eb writes `mastery`, `owned` and `settings` to Firestore on every change, so the new name must never join `settings` as a field, and the same sync needs a consent gate or a stripped payload to meet the no-PII-leaves-device rule.",
   "features": [
    {
     "name": "Child's name: on-device store, one-time entry, grown-up edit, no sync",
     "what_it_does": "A first-launch 'What is your name?' screen (nickname, 1 to 20 characters) saves the name once. Bubbles render it as text ({name} tokens), and characters speak it through the voice chosen below. A grown-up can change or clear it in ParentArea. The name never leaves the device.",
-    "fit_for_mathlings": "adopt",
+    "fit_for_wonderlings": "adopt",
     "why_it_works": "Name personalisation is a core Ello/AdaptedMind-style engagement hook, and a nickname is allowed by the no-PII non-negotiable only if it stays on the device. The facts below come from the repo. settings/settings.ts holds a zod-validated Settings object under one key, 'appSettings' (SETTINGS_KEY), in the 'settings' store. persistence/db.ts is at DB_VERSION 2 with stores mastery, facts, settings, collection and attempts. shell/App.tsx, line 55, has View = placement | home | activity | sandbox | collection | journal | parent | settings, and its boot logic decides placement with needsPlacement(). Commit 31678eb (shell/App.tsx plus src/firebase.ts, which uses a PLACEHOLDER config) runs setDoc(doc(firestore,'users',uid,'progress'), { mastery, owned, settings }, { merge:true }) on every change to mastery, owned or settings. If the name were added to Settings it would be uploaded, because the whole settings object is sent. So the name goes in its own store and the sync payload is changed to send a named allow-list.",
-    "how_to_build_it_here": "SCHEMA AND STORAGE.\n1. persistence/db.ts: bump DB_VERSION to 3. Add a guarded block `if (oldVersion < 3) { db.createObjectStore('profile'); }` to upgradeMathlingsDB and add `profile: { key: string; value: unknown }` to MathlingsDB. Add 'profile' to the StoreName union. Add getProfile/putProfile helpers that use try/catch and console.warn like the existing helpers.\n2. New profile/profile.ts: `Profile = { childName: string | null; nameAudioId: string | null }` with a zod profileSchema (name trimmed, 1 to 20 characters, letters, spaces, hyphen and apostrophe). It exports loadProfile(db), saveProfile(db, p), and sanitizeName(raw), which also rejects empty input and obvious profanity from a small local list.\n3. Do not add the name to Settings or to the settingsSchema.\n\nSHELL AND UI.\n4. shell/App.tsx: add 'welcome' to View. After boot, if profile.childName === null and the profile has no `nameAsked: true` flag, setView('welcome') BEFORE placement, so the name is asked first and placement second. Add `nameAsked` to Profile so a Skip is remembered and the screen shows exactly once.\n5. New profile/NameView.tsx: a large text field, a Skip button, and a Next button that is at least 56px high. The prompt is spoken by Newton (an existing pre-rendered line). The page is tablet-safe: no scrolling, per task #6.\n6. parent/ParentArea.tsx: add a 'Child's name' section with change, clear, and 'record the name again'. The parental gate already guards it. Add a one-sentence notice that the name stays on this device.\n\nSYNC AND EXPORT.\n7. shell/App.tsx, the Firestore effect (commit 31678eb): replace `settings` in the payload with an explicit allow-list (calmMode, reducedMotion, audio, volume, and so on, never profile). Also gate the whole effect on a new Settings flag `cloudSync: boolean` (default false) toggled in ParentArea, so no progress leaves the device without a grown-up opting in. Firebase currently signs in anonymously at import time (src/firebase.ts), so move signInAnonymously behind the same flag.\n8. persistence/transfer.ts: add `profile?: {key,value}[]` to Snapshot. exportSnapshot includes the profile only when ParentArea's 'Include name in backup' box is ticked (default on, because the file stays under the grown-up's control). importSnapshot restores it if present. Bump the snapshot to version 3 with a v2-compat path, as the existing v1 to v2 path does.\n\nTEXT.\n9. game/story.ts, game/guides.ts and player/guideTalk.ts: add a pure personalise(text, name) that replaces the token {name}. When the name is null it returns the line with the token and its surrounding comma removed ('Great job, {name}!' becomes 'Great job!'). Add 'name' variants only to praise, celebration and welcome-back lines, about 20 lines. Never put the name in hint or misconception lines.\n\nTESTS.\nprofile/profile.test.ts: 'accepts a one-word name', 'trims and caps at 20 characters', 'rejects empty and symbol-only names'.\npersistence/db.test.ts: 'upgrades v2 to v3 keeping mastery, attempts and settings'.\nsettings/settings.test.ts: 'does not contain childName'.\nshell/App.test.tsx: 'shows the welcome view once, then placement', and 'Firestore payload contains no profile or name'.\npersistence/transfer.test.ts: 'export omits the name when unticked', and 'v2 snapshots still import'.\nlines.test.ts: 'every {name} line has a name-free fallback in the sprite'.",
+    "how_to_build_it_here": "SCHEMA AND STORAGE.\n1. persistence/db.ts: bump DB_VERSION to 3. Add a guarded block `if (oldVersion < 3) { db.createObjectStore('profile'); }` to upgradeWonderlingsDB and add `profile: { key: string; value: unknown }` to WonderlingsDB. Add 'profile' to the StoreName union. Add getProfile/putProfile helpers that use try/catch and console.warn like the existing helpers.\n2. New profile/profile.ts: `Profile = { childName: string | null; nameAudioId: string | null }` with a zod profileSchema (name trimmed, 1 to 20 characters, letters, spaces, hyphen and apostrophe). It exports loadProfile(db), saveProfile(db, p), and sanitizeName(raw), which also rejects empty input and obvious profanity from a small local list.\n3. Do not add the name to Settings or to the settingsSchema.\n\nSHELL AND UI.\n4. shell/App.tsx: add 'welcome' to View. After boot, if profile.childName === null and the profile has no `nameAsked: true` flag, setView('welcome') BEFORE placement, so the name is asked first and placement second. Add `nameAsked` to Profile so a Skip is remembered and the screen shows exactly once.\n5. New profile/NameView.tsx: a large text field, a Skip button, and a Next button that is at least 56px high. The prompt is spoken by Newton (an existing pre-rendered line). The page is tablet-safe: no scrolling, per task #6.\n6. parent/ParentArea.tsx: add a 'Child's name' section with change, clear, and 'record the name again'. The parental gate already guards it. Add a one-sentence notice that the name stays on this device.\n\nSYNC AND EXPORT.\n7. shell/App.tsx, the Firestore effect (commit 31678eb): replace `settings` in the payload with an explicit allow-list (calmMode, reducedMotion, audio, volume, and so on, never profile). Also gate the whole effect on a new Settings flag `cloudSync: boolean` (default false) toggled in ParentArea, so no progress leaves the device without a grown-up opting in. Firebase currently signs in anonymously at import time (src/firebase.ts), so move signInAnonymously behind the same flag.\n8. persistence/transfer.ts: add `profile?: {key,value}[]` to Snapshot. exportSnapshot includes the profile only when ParentArea's 'Include name in backup' box is ticked (default on, because the file stays under the grown-up's control). importSnapshot restores it if present. Bump the snapshot to version 3 with a v2-compat path, as the existing v1 to v2 path does.\n\nTEXT.\n9. game/story.ts, game/guides.ts and player/guideTalk.ts: add a pure personalise(text, name) that replaces the token {name}. When the name is null it returns the line with the token and its surrounding comma removed ('Great job, {name}!' becomes 'Great job!'). Add 'name' variants only to praise, celebration and welcome-back lines, about 20 lines. Never put the name in hint or misconception lines.\n\nTESTS.\nprofile/profile.test.ts: 'accepts a one-word name', 'trims and caps at 20 characters', 'rejects empty and symbol-only names'.\npersistence/db.test.ts: 'upgrades v2 to v3 keeping mastery, attempts and settings'.\nsettings/settings.test.ts: 'does not contain childName'.\nshell/App.test.tsx: 'shows the welcome view once, then placement', and 'Firestore payload contains no profile or name'.\npersistence/transfer.test.ts: 'export omits the name when unticked', and 'v2 snapshots still import'.\nlines.test.ts: 'every {name} line has a name-free fallback in the sprite'.",
     "non_negotiable_conflicts": "COPPA / no-PII: the name must be device-only. Commit 31678eb currently uploads the whole settings object and signs in anonymously at import time, so its sync needs the allow-list and consent gate in steps 7 above before the name ships. No timers, streaks or loot are involved.",
     "source_urls": [
      "https://www.ftc.gov/business-guidance/resources/complying-online-tracking-practices-childrens-privacy-protection-rule-six-step-compliance-plan-your-business (unconfirmed, not fetched this session; named for the COPPA personal-information definition)",
@@ -912,7 +912,7 @@
    {
     "name": "Speaking the name: grown-up recording, device voice fallback (options compared)",
     "what_it_does": "Characters say the child's name inside praise and welcome lines. Because clips are pre-rendered offline (about 5,213 clips, public/audio/narration.mp3 is 133 MB and narration.webm 92 MB), the name has to be added at play time as a short separate clip that is played between pre-rendered halves of a sentence.",
-    "fit_for_mathlings": "adapt",
+    "fit_for_wonderlings": "adapt",
     "why_it_works": "Splicing works because the lines are short (mean about 51 characters) and the player already supports cued playback: audio/narration.ts plays sprite clips by id (narrationLineId = hash of speaker|text), gives mouth cues, and has speakWithDeviceVoice() for lines missing from the sprite, restricted to localService voices so no text goes to a remote server. A name clip only has to match one speaker's voice weakly, because a name said in a parent's voice reads as 'my parent said my name', which children respond to. OPTIONS COMPARED. (A) Pre-rendered name library, most common US first names x speakers: the SSA national baby-name data is the primary source but ssa.gov returned Access Denied (HTTP 403) to curl and WebFetch this session, so the real counts are UNCONFIRMED. Measured cost model from this repo: about 7 s per clip per voice. 1,000 names x 11 speakers = 11,000 clips = about 21 GPU hours (about 17,000 s x 1 worker at about 20% GPU; the parallel runner reaches maybe 2 to 3 workers, about 7 to 10 hours). 200 names x 11 = 2,200 clips = about 4.3 h. At the current mixed-format size (133 MB mp3 for 5,213 clips = about 25.5 KB per clip) 11,000 name clips add about 280 MB, over double the present sprite. It also fails for any name outside the list (unusual spellings), which is a real exclusion problem for children. REJECT. (B) On-device neural TTS in a worker (Kokoro/Piper): Kokoro-82M ONNX is Apache-2.0 with files of 326 MB (fp32), 163 MB (fp16), 92.4 MB (8-bit), 86 MB (q8f16) per the onnx-community model page; the smallest is a one-time 86 MB download. Piper en_US-lessac-low.onnx is 63.2 MB plus a config file. Both need an ONNX runtime in WASM (about 10 MB, unconfirmed) and give seconds of latency on a phone, and neither voice matches the Chatterbox human-reference speakers, so the name would sound like a different person. It also breaks the offline-after-install promise on first use unless precached. REJECT as primary, keep as a future option. (C) The device's own speech voice for just the name (already in the code as speakWithDeviceVoice): 0 MB, instant, fully on-device, but the voice differs from the character and some devices have no local voice (the code then stays silent). Good as a fallback. (D) A grown-up records the name once with MediaRecorder (about 1 s, about 8 to 20 KB as opus/webm), stored in IndexedDB: 0 MB shipped, works for any name in any pronunciation, correct pronunciation guaranteed, and it is the parent's voice. Cost: one extra step in the Grown-up area and a microphone permission prompt (requires the gate; the recording never leaves the device).",
     "how_to_build_it_here": "RECOMMENDATION: D as primary, C as fallback, then text only.\n1. persistence/db.ts (the v3 migration above): add a `nameAudio` store (`createObjectStore('nameAudio')`, key 'child', value `{ blob: Blob, mime: string, recordedAt: number }`). Add putNameAudio/getNameAudio/deleteNameAudio helpers.\n2. New audio/nameClip.ts: recordName(): uses navigator.mediaDevices.getUserMedia({audio:true}) and MediaRecorder, stops after 2.5 s or on button press, trims silence by decoding with AudioContext and cutting where amplitude is under -50 dB, normalises peak to -1.5 dBFS (same ceiling as the narration), returns a Blob. playName(): decodes the blob once into an AudioBuffer and plays it through the same masterVolume() gain as the other audio (audio/volume.ts), so mute and volume apply.\n3. audio/narration.ts: add speakTextWithName(parts: [textBefore, textAfter], speaker). It plays the sprite clip for part 1, then the name clip (or device-voice utterance), then the sprite clip for part 2. Each part is looked up by narrationLineId(part, speaker), so the pre-rendered library must contain the halves (see step 5). Mouth cues: reuse spriteMouthCues for the halves and run startMouth(speaker, null, position) during the name, as the device-voice path already does.\n4. Fallback chain: nameAudio blob, then speakWithDeviceVoice(name) restricted to localService voices, then skip the spoken name (the bubble still shows the text). Never use a remote voice.\n5. scripts/narration/export-lines.mjs and audio/lines.ts: for every line template that carries {name}, emit TWO lines (before and after the token) per speaker rather than one with the name, so the existing build renders them with no changes to render.py. About 20 templates x 6 to 11 speakers x 2 = 240 to 440 extra clips = about 0.5 to 0.9 GPU hours and about 6 to 11 MB (estimated from 25.5 KB per clip). Add them to audio/lines.test.ts expectations.\n6. parent/ParentArea.tsx and profile/NameRecorder.tsx: Record, Play back, Re-record, Delete buttons; microphone permission prompt explained in a sentence; denied permission falls straight back to the device voice without an error screen.\n7. Service worker: nameAudio is in IndexedDB, not the cache, so it survives updates and needs no precache entry.\n\nTESTS: audio/nameClip.test.ts: 'trims leading and trailing silence', 'peak-normalises to -1.5 dBFS', 'plays through the master volume gain'. audio/narration.test.ts: 'speaks before, name, after in order', 'falls back to device voice when no recording', 'falls back to text only when no local voice', 'a newer speak cancels a pending name'. profile/NameRecorder.test.tsx: 'permission denied shows device-voice note without an error'. persistence/db.test.ts: 'v3 adds nameAudio and profile stores'.",
     "non_negotiable_conflicts": "Remote/cloud TTS is excluded (violates on-device). MediaRecorder needs a secure context (HTTPS or localhost), which the deployed PWA has. The recording is biometric-adjacent child or parent voice data: it stays in IndexedDB, is excluded from Firestore, and is excluded from the default export (include only if the grown-up ticks 'include the name recording'). Voice-first for pre-readers is served better by this than by a text-only name.",
@@ -926,9 +926,9 @@
    {
     "name": "Reward system: stickers, characters, backgrounds, themes",
     "what_it_does": "Extends the existing deterministic collection. A new general reward catalog has four kinds: sticker, character, background, theme. Each reward has a stated rule (for example 'master Counting' or 'finish 5 activities with no hints'). The child owns it when the rule is true, then chooses what to use: a sticker book page, a companion for the play screen corner, a background for the map and play screens, and a colour theme.",
-    "fit_for_mathlings": "adapt",
-    "why_it_works": "What exists: rewards/catalog.ts has 8 Mathlings, each bound 1:1 to a skill, plus 4 REGIONS. rewards/award.ts has earnedMathlings(mastery) and newlyEarned(mastery, owned), which are pure functions of mastery state. rewards/friends.ts has 10 jungle Friends whose hearts equal the number of mastered skills they care about; it reads the Mathling ids so older saves still load. The collection store holds `{id, unlockedAt}` rows. story/progress.ts derives place and land states from mastery only, and the journal stamps places. All of this is deterministic and informational, which fits the non-negotiables (no loot, no variable ratio). The research's caution applies: rewards are an overjustification risk, so the child gets to choose among earned items and nothing is consumed or expires. Cosmetic choice (avatar, background, theme) is the pattern shared by Ello, AdaptedMind and Lucas & Friends but those product claims are UNCONFIRMED in this session (not fetched; see docs/curriculum/research-competitors.json for the prior research).",
-    "how_to_build_it_here": "DATA MODEL.\n1. rewards/rewardTypes.ts: `RewardKind = 'sticker'|'character'|'background'|'theme'`; `Reward = { id: string; kind: RewardKind; name: string; art: string; rule: RewardRule; description: string }`; `RewardRule` is a discriminated union: `{type:'skillMastered', skill}`, `{type:'placeHelped', placeId}`, `{type:'landHelped', landId}`, `{type:'activitiesCompleted', n}`, `{type:'firstTryRun', n}` (n correct first tries in a row, which is informational, never a streak that resets a visible counter), `{type:'friendHearts', animal, hearts}`. All are 'is the condition true now', so there is no randomness and no timer.\n2. rewards/rewardCatalog.ts: the data. Start with 4 REGIONS x 1 sticker, the 8 Mathlings migrated as kind 'character' with the same ids (tally, howmany and so on) so existing saves keep working, 10 jungle backgrounds (one per animal friendship at 3 hearts), 4 themes (default, calm, high-contrast, night). Every theme must pass contrast checks and keep Okabe-Ito semantics.\n3. rewards/earn.ts: `earnedRewards(state: {mastery, attemptsSummary, story, friends}): Reward[]` and `newlyEarnedRewards(state, owned: ReadonlySet<string>)`, both pure. Keep rewards/award.ts as a thin wrapper that filters kind==='character' so its callers and tests do not change.\n4. persistence/db.ts (the same v3 block): `createObjectStore('rewardsOwned', { keyPath: 'id' })` with value `{ id, kind, unlockedAt, rule }`, and `createObjectStore('choices')` (key 'current') with value `{ backgroundId, themeId, companionId, stickerPage: {rewardId,x,y}[] }`. v3 migration copies every `collection` row into `rewardsOwned` as kind 'character' (idempotent: skip rows already present) and leaves `collection` in place for v2 export compatibility. Add putReward/getRewards/putChoices/getChoices.\n5. persistence/transfer.ts: Snapshot v3 adds `rewardsOwned` and `choices`; import accepts v1, v2 and v3. Rewards and choices carry no PII and are exported by default.\n\nUI.\n6. rewards/StickerBookView.tsx: a grid of every sticker with earned ones in colour and unearned ones as outlines labelled with their rule in plain words ('Master Counting to get this'), tap to place on a page (drag with keyboard alternative like Stage.tsx). No countdowns, no 'only X left'.\n7. rewards/ChooserView.tsx: tabs for Backgrounds, Themes, Companion; only earned items are selectable, locked ones show the rule. Choices apply immediately; theme sets `html[data-theme]`, next to the existing `html[data-calm]` mechanism in a11y/.\n8. rewards/CollectionView.tsx: keep, and add a link into the sticker book and chooser. worldmap/WorldMapView.tsx reads choices.backgroundId for the map scenery. shell/App.tsx: add views 'stickers' and 'choose'; where it currently surfaces newlyEarned after a session (the celebration banner), call newlyEarnedRewards instead and persist with putReward; rewards/FriendshipMoment.tsx is reused for character unlocks and a simple 'You got a new sticker!' card handles the rest, voiced by the guide.\n9. Process praise: reward copy names the effort ('You kept practising counting'), reusing PRACTICE in rewards/friends.ts, never ability praise ('you are smart').\n\nSYNC: allow-list sync from the name feature sends rewardsOwned ids only (no timestamps needed).\n\nTESTS: rewards/earn.test.ts: 'is deterministic for the same state', 'earns nothing for empty mastery', 'a sticker unlocks when its skill is mastered', 'a stamp, once earned, is never taken back (uses earned set)', 'never returns a reward whose rule is false'. rewards/rewardCatalog.test.ts: 'every id is unique', 'every skill and place id in a rule exists in SKILL_DAG and LANDS', 'every reward has art and a plain-words rule'. persistence/db.test.ts: 'v2 collection rows appear in rewardsOwned after upgrade', 'upgrade is idempotent'. persistence/transfer.test.ts: 'v2 snapshot imports and v3 round-trips rewards'. rewards/ChooserView.test.tsx: 'locked items cannot be selected', 'choice persists'. rewards/noVariableRatio.test.ts: asserts the catalog has no rule type containing random, timer or streak.",
+    "fit_for_wonderlings": "adapt",
+    "why_it_works": "What exists: rewards/catalog.ts has 8 Wonderlings, each bound 1:1 to a skill, plus 4 REGIONS. rewards/award.ts has earnedWonderlings(mastery) and newlyEarned(mastery, owned), which are pure functions of mastery state. rewards/friends.ts has 10 jungle Friends whose hearts equal the number of mastered skills they care about; it reads the Wonderling ids so older saves still load. The collection store holds `{id, unlockedAt}` rows. story/progress.ts derives place and land states from mastery only, and the journal stamps places. All of this is deterministic and informational, which fits the non-negotiables (no loot, no variable ratio). The research's caution applies: rewards are an overjustification risk, so the child gets to choose among earned items and nothing is consumed or expires. Cosmetic choice (avatar, background, theme) is the pattern shared by Ello, AdaptedMind and Lucas & Friends but those product claims are UNCONFIRMED in this session (not fetched; see docs/curriculum/research-competitors.json for the prior research).",
+    "how_to_build_it_here": "DATA MODEL.\n1. rewards/rewardTypes.ts: `RewardKind = 'sticker'|'character'|'background'|'theme'`; `Reward = { id: string; kind: RewardKind; name: string; art: string; rule: RewardRule; description: string }`; `RewardRule` is a discriminated union: `{type:'skillMastered', skill}`, `{type:'placeHelped', placeId}`, `{type:'landHelped', landId}`, `{type:'activitiesCompleted', n}`, `{type:'firstTryRun', n}` (n correct first tries in a row, which is informational, never a streak that resets a visible counter), `{type:'friendHearts', animal, hearts}`. All are 'is the condition true now', so there is no randomness and no timer.\n2. rewards/rewardCatalog.ts: the data. Start with 4 REGIONS x 1 sticker, the 8 Wonderlings migrated as kind 'character' with the same ids (tally, howmany and so on) so existing saves keep working, 10 jungle backgrounds (one per animal friendship at 3 hearts), 4 themes (default, calm, high-contrast, night). Every theme must pass contrast checks and keep Okabe-Ito semantics.\n3. rewards/earn.ts: `earnedRewards(state: {mastery, attemptsSummary, story, friends}): Reward[]` and `newlyEarnedRewards(state, owned: ReadonlySet<string>)`, both pure. Keep rewards/award.ts as a thin wrapper that filters kind==='character' so its callers and tests do not change.\n4. persistence/db.ts (the same v3 block): `createObjectStore('rewardsOwned', { keyPath: 'id' })` with value `{ id, kind, unlockedAt, rule }`, and `createObjectStore('choices')` (key 'current') with value `{ backgroundId, themeId, companionId, stickerPage: {rewardId,x,y}[] }`. v3 migration copies every `collection` row into `rewardsOwned` as kind 'character' (idempotent: skip rows already present) and leaves `collection` in place for v2 export compatibility. Add putReward/getRewards/putChoices/getChoices.\n5. persistence/transfer.ts: Snapshot v3 adds `rewardsOwned` and `choices`; import accepts v1, v2 and v3. Rewards and choices carry no PII and are exported by default.\n\nUI.\n6. rewards/StickerBookView.tsx: a grid of every sticker with earned ones in colour and unearned ones as outlines labelled with their rule in plain words ('Master Counting to get this'), tap to place on a page (drag with keyboard alternative like Stage.tsx). No countdowns, no 'only X left'.\n7. rewards/ChooserView.tsx: tabs for Backgrounds, Themes, Companion; only earned items are selectable, locked ones show the rule. Choices apply immediately; theme sets `html[data-theme]`, next to the existing `html[data-calm]` mechanism in a11y/.\n8. rewards/CollectionView.tsx: keep, and add a link into the sticker book and chooser. worldmap/WorldMapView.tsx reads choices.backgroundId for the map scenery. shell/App.tsx: add views 'stickers' and 'choose'; where it currently surfaces newlyEarned after a session (the celebration banner), call newlyEarnedRewards instead and persist with putReward; rewards/FriendshipMoment.tsx is reused for character unlocks and a simple 'You got a new sticker!' card handles the rest, voiced by the guide.\n9. Process praise: reward copy names the effort ('You kept practising counting'), reusing PRACTICE in rewards/friends.ts, never ability praise ('you are smart').\n\nSYNC: allow-list sync from the name feature sends rewardsOwned ids only (no timestamps needed).\n\nTESTS: rewards/earn.test.ts: 'is deterministic for the same state', 'earns nothing for empty mastery', 'a sticker unlocks when its skill is mastered', 'a stamp, once earned, is never taken back (uses earned set)', 'never returns a reward whose rule is false'. rewards/rewardCatalog.test.ts: 'every id is unique', 'every skill and place id in a rule exists in SKILL_DAG and LANDS', 'every reward has art and a plain-words rule'. persistence/db.test.ts: 'v2 collection rows appear in rewardsOwned after upgrade', 'upgrade is idempotent'. persistence/transfer.test.ts: 'v2 snapshot imports and v3 round-trips rewards'. rewards/ChooserView.test.tsx: 'locked items cannot be selected', 'choice persists'. rewards/noVariableRatio.test.ts: asserts the catalog has no rule type containing random, timer or streak.",
     "non_negotiable_conflicts": "Avoid: random drops, daily-login bonuses, expiring rewards, 'streak' counters, currency or points to spend (a point shop turns learning into earning). 'firstTryRun' must be a quiet counter that never shows a lost streak. Rewards must also not be required to progress. Background and theme art must be authored (the licensing of any art needs the asset-audit flow), and Lucas & Friends style art follows the character-art-style memory (glossy 2.5D chibi).",
     "source_urls": [
      "repo: rewards/catalog.ts, rewards/award.ts, rewards/friends.ts, story/progress.ts",
@@ -938,7 +938,7 @@
    {
     "name": "Completion records and progress: richer attempt log, child and grown-up views",
     "what_it_does": "Saves what each attempt was (activity kind, CPA level, hints used, time in the session, whether it was first-try) and derives per-activity, per-skill and per-day records. The child sees a picture-first 'My jungle journey'; a grown-up sees a plain-words report with exact numbers and an export.",
-    "fit_for_mathlings": "adopt",
+    "fit_for_wonderlings": "adopt",
     "why_it_works": "Today the attempts store holds only `{ activityId, skills, correct, predicted, ts }` (core/types.ts Attempt, persistence/db.ts attempts with byTs and bySkill indexes). That is enough for Elo calibration and review scheduling but it cannot answer 'how many activities did my child finish this week', 'which hint level helps', or 'which misconception keeps showing up', although the player already computes those (hint ladder nudge/strategy/narrowed/worked, 16 misconception tags from player/diagnose, CPA effectiveLevel). Mastery rows hold pKnown and lastSeenAt. Facts hold DSR stability and due dates. Story/progress.ts derives places helped from mastery. Adding optional fields to Attempt is backward compatible because IndexedDB values are schemaless and the zod attemptSchema in persistence/transfer.ts can mark them optional, exactly as `lastSeenAt` was added in v2.",
     "how_to_build_it_here": "SCHEMA.\n1. core/types.ts: extend Attempt with optional fields: `kind?: Activity['type']`, `cpaLevel?: CpaLevel`, `hintsUsed?: number` (highest ladder rung reached, 0 to 3), `firstTry?: boolean`, `misconceptionTag?: string`, `sessionId?: string`. Time spent is deliberately not stored as a per-item stopwatch because the product has no timers (task: avoid timing pressure); keep only `ts`. Do not store the name.\n2. persistence/db.ts (the v3 block): add index `attempts.createIndex('byKind','kind')` and `attempts.createIndex('byDay','day')` where `day` is an ISO 8601 UTC date string (YYYY-MM-DD) written at append time (so queries by day need no timezone arithmetic). Bump the attemptSchema in persistence/transfer.ts with optional fields and `day`.\n3. Writers: shell/session.ts (the loop that does 'grade, persist, award, log-attempt, advance') passes the new fields from the player's final state. player/useActivityMachine.ts already owns the single onComplete, so extend its payload with { hintsUsed, firstTry, misconceptionTag, cpaLevel }.\n4. New progress/summaries.ts (pure functions over Attempt[] and MasteryState): `dailyCompletions(attempts)`, `skillSummary(attempts, mastery)` returning for each skill pKnown as a percentage, attempts, first-try percentage, the dominant misconception, and last practised; `weeklyActivitiesCompleted`; `hintUsage`. Percentages are whole numbers per the project's number style; the exact values are in the grown-up view.\n\nVIEWS.\n5. New progress/JourneyView.tsx (child): big picture-first, voiced by Newton: a trail of the places already helped (uses story/progress.ts and the journal stamps), the stickers and friends earned with hearts, and one gentle sentence 'You helped 3 places this week!' with a count and no comparison to other children or to a past day. No streak, no 'you missed a day', no leaderboard. Reuse story/JournalView.tsx instead of duplicating: add a tab to it.\n6. New parent/ProgressReport.tsx (grown-up, inside ParentArea, behind the existing gate): table of skills with mastery %, attempts, first-try %, most common misconception in plain words (diagnose tags mapped to sentences), last practised date; list of last 14 days with activities completed; a 'what to try at home' sentence per weak skill (reuse hint library wording). Each number has a hover/caption with how it is computed (project's transparency rule). A Download CSV button exports the attempts (no name) via a Blob; the JSON backup stays as it is.\n7. shell/App.tsx: add view 'journey'; the home map gets a journey button; parent/ParentArea.tsx gains a Progress section replacing nothing (LearningPath stays).\n8. The cloud sync (if the grown-up opts in) sends only daily counts and per-skill pKnown, never raw attempts.\n\nTESTS: core/types and persistence/transfer.test.ts: 'old attempts without new fields still import'. persistence/db.test.ts: 'v2 attempts survive upgrade and gain no required fields', 'byDay index returns a day's attempts'. progress/summaries.test.ts: 'dailyCompletions counts per UTC day', 'firstTry percentage ignores attempts without the field', 'skillSummary is deterministic', 'empty attempts give empty summaries not NaN'. shell/session.test.ts: 'logs hintsUsed and firstTry on completion'. progress/JourneyView.test.tsx: 'shows no streak or missed-day text' (asserts absence of the words streak, missed, behind). parent/ProgressReport.test.tsx: 'renders every skill row with computation caption', 'CSV has no name column'.",
     "non_negotiable_conflicts": "Per-attempt time stamps are fine, but a stopwatch per activity would feed timer pressure; avoid a visible timer anywhere. The grown-up view must not rank or compare children. UK Children's Code (already noted in ParentArea) says tell the child that grown-ups can see progress; keep that sentence on the child view.",

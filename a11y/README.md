@@ -1,6 +1,6 @@
 # a11y — accessibility foundation
 
-The accessibility primitives for Mathlings. Spec §11 makes these
+The accessibility primitives for Wonderlings. Spec §11 makes these
 **non-negotiable**: a dyslexia-friendly font, large readable type, honored
 `prefers-reduced-motion`, a calm/low-stim mode, and a correct/retry palette
 where **color is never the only signal** (always paired with an icon).

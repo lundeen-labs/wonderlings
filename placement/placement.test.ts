@@ -18,7 +18,7 @@ import {
 import { initBkt, updateBkt } from "../mastery/bkt";
 import { CPA_PROGRESS_MASTERY, MASTERY_THRESHOLD } from "../core/constants";
 import { SKILL_DAG } from "../mastery/dag";
-import { openMathlingsDB, putMastery } from "../persistence/db";
+import { openWonderlingsDB, putMastery } from "../persistence/db";
 import { exportSnapshot } from "../persistence/transfer";
 
 beforeEach(async () => {
@@ -167,7 +167,7 @@ describe("seeding", () => {
   });
 
   it("writes only mastery rows (no lastSeenAt, no attempts, nothing else) and never lowers pKnown", async () => {
-    const db = await openMathlingsDB();
+    const db = await openWonderlingsDB();
     await putMastery(db, "number_sense.count", { pKnown: 0.9 });
     const written = await seedPlacement(db, ["number_sense.count", "fluency.add_within_20"]);
     expect(written).toEqual({ "number_sense.cardinality": { pKnown: 0.6 }, "fluency.make_ten": { pKnown: 0.6 } });

@@ -1,4 +1,4 @@
-// Measures whether every Mathlings screen fits a phone without scrolling, in portrait and landscape.
+// Measures whether every Wonderlings screen fits a phone without scrolling, in portrait and landscape.
 //
 // Usage: node e2e/fit-probe.mjs [baseURL]   (default http://127.0.0.1:4173, a `vite preview` of dist/)
 // For each viewport it walks the map, the first activity of every place, the same activity after a

@@ -21,7 +21,7 @@ import { PaletteIcon } from "./rewardArt"; // the Choose tab picture
 export type MyJungleTab = "friends" | "stickers" | "choose"; // collection, sticker book, chooser
 
 export interface MyJungleViewProps {
-  /** Ids of the rewards the child owns (the `rewardsOwned` keys); Mathling ids here also grow friendships. */
+  /** Ids of the rewards the child owns (the `rewardsOwned` keys); Wonderling ids here also grow friendships. */
   owned: ReadonlySet<string>;
   /** The saved choices (the `choices` store): background, theme and buddy (stored under the key "companion"). */
   choices: Choices;

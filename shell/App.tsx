@@ -14,7 +14,7 @@ import MakeTen from "../manipulatives/MakeTen";
 import FactRecall from "../manipulatives/FactRecall";
 import { createSession, type Session } from "./session";
 import {
-  openMathlingsDB,
+  openWonderlingsDB,
   getCollection,
   getSetting,
   putSetting,
@@ -27,7 +27,7 @@ import {
   getOwnedRewards, // every sticker, character, background and theme earned
   getChoices, // the child's picks (background, theme, buddy)
   putChoice, // save one pick
-  type MathlingsDB,
+  type WonderlingsDB,
   type NameAudioRow,
 } from "../persistence/db";
 import { WELCOME_BACK } from "../profile/nameLines"; // the narrator's hello with the child's name
@@ -52,8 +52,8 @@ import { dueBeats, localDay, nextBeat, storyState } from "../story/progress";
 import { StoryMoment } from "../story/StoryMoment";
 import type { Beat } from "../story/types";
 import { regionUnlocked } from "../worldmap/WorldMapView";
-import type { Mathling } from "../rewards/index";
-import { MATHLINGS } from "../rewards/catalog";
+import type { Wonderling } from "../rewards/index";
+import { WONDERLINGS } from "../rewards/catalog";
 import { REGIONS } from "../rewards/catalog";
 import type { SkillId } from "../core/types";
 import { ALL_AREAS_OPEN, AUDIO_FEATURE_ENABLED } from "../core/constants";
@@ -125,7 +125,7 @@ const STORY_SEEN_KEY = "storySeen";
  * backlog of thank-yous: the moments already earned count as seen; the prologue still plays.
  */
 async function loadStoryMemory(
-  db: IDBPDatabase<MathlingsDB>,
+  db: IDBPDatabase<WonderlingsDB>,
   masteryRows: readonly { skill: SkillId; pKnown: number; lastSeenAt?: number }[],
   ownedIds: readonly string[],
 ): Promise<{ seen: Set<string>; due: Set<SkillId> }> {
@@ -136,7 +136,7 @@ async function loadStoryMemory(
   );
   if (Array.isArray(raw)) return { seen: new Set(raw.filter((k): k is string => typeof k === "string")), due };
   const pKnown = Object.fromEntries(masteryRows.map((r) => [r.skill, r.pKnown]));
-  const earned = new Set(MATHLINGS.filter((m) => ownedIds.includes(m.id)).map((m) => m.skill));
+  const earned = new Set(WONDERLINGS.filter((m) => ownedIds.includes(m.id)).map((m) => m.skill));
   const backlog = dueBeats({ pKnown, earned }).filter((b) => b.kind === "place_helped" || b.kind === "land_helped").map((b) => b.key);
   return { seen: new Set(backlog), due };
 }
@@ -193,7 +193,7 @@ function Screen({
  */
 export default function App() {
   const osReducedMotion = useReducedMotion();
-  const dbRef = useRef<IDBPDatabase<MathlingsDB> | null>(null);
+  const dbRef = useRef<IDBPDatabase<WonderlingsDB> | null>(null);
   const sessionRef = useRef<Session | null>(null);
 
   const [ready, setReady] = useState(false);
@@ -205,7 +205,7 @@ export default function App() {
   const [view, setView] = useState<View>("home");
   const [gateOpen, setGateOpen] = useState(false);
   const [activity, setActivity] = useState<Activity | null>(null);
-  const [celebration, setCelebration] = useState<Mathling[]>([]);
+  const [celebration, setCelebration] = useState<Wonderling[]>([]);
   const [regionId, setRegionId] = useState<string | null>(null);
   // The land the child is in (the Jungle until they travel), the trip being played, and whether the land page greets them.
   const [currentLandId, setCurrentLandId] = useState<string>(HOME_LAND); // the land the child is in, ringed on the World map
@@ -231,7 +231,7 @@ export default function App() {
   useEffect(() => {
     let live = true;
     (async () => {
-      const database = await openMathlingsDB();
+      const database = await openWonderlingsDB();
       const loadedSettings = await loadSettings(database);
       const masteryRows = await database.getAll("mastery");
       const m: MasteryState = {};
@@ -295,8 +295,8 @@ export default function App() {
   }, [reducedMotion, settings.playMotion]);
 
   const pKnown = useMemo(() => Object.fromEntries(Object.entries(mastery).map(([k, v]) => [k, v.pKnown])), [mastery]);
-  // Skills whose Mathling is collected count as helped for good, even after a review slip.
-  const earned = useMemo(() => new Set(MATHLINGS.filter((m) => owned.has(m.id)).map((m) => m.skill)), [owned]);
+  // Skills whose Wonderling is collected count as helped for good, even after a review slip.
+  const earned = useMemo(() => new Set(WONDERLINGS.filter((m) => owned.has(m.id)).map((m) => m.skill)), [owned]);
   const story = useMemo(() => storyState({ pKnown, earned, bypassLocks: openAllAreas }), [pKnown, earned, openAllAreas]);
   const beat = useMemo(
     () =>
@@ -320,7 +320,7 @@ export default function App() {
 
   // The answer is recorded as the celebration opens (so leaving mid-beat keeps it), and the next
   // item is shown when the beat ends. Whether it masters a skill is read before it is recorded.
-  const pendingRef = useRef<{ id: string; mastered: boolean; earned: Promise<Mathling[]> } | null>(null);
+  const pendingRef = useRef<{ id: string; mastered: boolean; earned: Promise<Wonderling[]> } | null>(null);
 
   const goHome = useCallback(() => {
     const s = sessionRef.current;
@@ -515,7 +515,7 @@ export default function App() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "mathlings-backup.json";
+    a.download = "wonderlings-backup.json";
     a.click();
     URL.revokeObjectURL(url);
   }, []);
@@ -627,7 +627,7 @@ export default function App() {
     return (
       <Screen view="collection" background={backgroundId} calm={calm} reducedMotion={reducedMotion}>
         <MyJungleView
-          owned={new Set([...owned, ...rewardIds])} // Mathlings collected plus every reward saved (the same ids for characters)
+          owned={new Set([...owned, ...rewardIds])} // Wonderlings collected plus every reward saved (the same ids for characters)
           choices={choices} // the picks in effect
           onChoose={chooseReward} // save a pick, apply a theme
           onBack={goHome}
@@ -819,7 +819,7 @@ export default function App() {
         onSignpost={(to) => openLand(to, "signpost")} // the Jungle's arrows lead to its neighbours
         audioEnabled={speechOn}
         greeting={personalise(MAP_GREETING, childName)} // "Tap a place to play, Mia!" (or without the name)
-        buddy={buddy} // the Mathling the child picked to keep them company, in the title
+        buddy={buddy} // the Wonderling the child picked to keep them company, in the title
       />
       </div>
       {tripLayer} {/* the fade into the Jungle when the child arrives from another land */}

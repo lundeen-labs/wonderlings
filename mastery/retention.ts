@@ -5,7 +5,7 @@ import { isMastered } from "./bkt";
 /**
  * Time-decay of retention — the forgetting model every leading adaptive app has
  * (Duolingo's Half-Life Regression, Anki/FSRS retrievability, BKT-with-forgetting)
- * and the one piece Mathlings lacked. BKT `pKnown` is the durable competence and
+ * and the one piece Wonderlings lacked. BKT `pKnown` is the durable competence and
  * is NEVER mutated by time; instead we compute, on the fly, how *retrievable* that
  * competence is right now given how long it's been since the skill was practised.
  *

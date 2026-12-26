@@ -36,7 +36,7 @@ const CONTENT_SECURITY_POLICY = [
 function contentSecurityPolicy(): Plugin {
   const tag = `<meta http-equiv="Content-Security-Policy" content="${CONTENT_SECURITY_POLICY}" />`;
   return {
-    name: "mathlings-content-security-policy",
+    name: "wonderlings-content-security-policy",
     apply: "build",
     transformIndexHtml: {
       order: "post",
@@ -57,7 +57,7 @@ function contentSecurityPolicy(): Plugin {
 function dropSilentAudio(): Plugin {
   let outDir = "dist";
   return {
-    name: "mathlings-drop-silent-audio",
+    name: "wonderlings-drop-silent-audio",
     apply: "build",
     configResolved(config) {
       outDir = resolve(config.root, config.build.outDir);
@@ -80,8 +80,8 @@ export default defineConfig({
       workbox: narrationWorkbox(AUDIO_FEATURE_ENABLED),
       includeAssets: ["favicon.ico", "apple-touch-icon.png"],
       manifest: {
-        name: "Mathlings",
-        short_name: "Mathlings",
+        name: "Wonderlings",
+        short_name: "Wonderlings",
         description: "Interactive K-2 math manipulatives and learning app",
         theme_color: "#fbf9f4",
         background_color: "#fbf9f4",
@@ -91,17 +91,17 @@ export default defineConfig({
         scope: "/",
         icons: [
           {
-            src: "mathlings-icon-192.png",
+            src: "wonderlings-icon-192.png",
             sizes: "192x192",
             type: "image/png"
           },
           {
-            src: "mathlings-icon-512.png",
+            src: "wonderlings-icon-512.png",
             sizes: "512x512",
             type: "image/png"
           },
           {
-            src: "mathlings-icon-512.png",
+            src: "wonderlings-icon-512.png",
             sizes: "512x512",
             type: "image/png",
             purpose: "maskable"

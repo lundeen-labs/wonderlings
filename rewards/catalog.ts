@@ -2,19 +2,19 @@ import type { SkillId } from "../core/types";
 import type { JungleId } from "../game/characters/types"; // a drawn jungle animal (the region guides and friends are all from the Jungle)
 
 /**
- * A collectible creature. Each Mathling is bound 1:1 to a skill in the DAG and
+ * A collectible creature. Each Wonderling is bound 1:1 to a skill in the DAG and
  * is earned when that skill is mastered — the reward is *contingent on genuine
- * progress*, never random. Gateway skills yield the rarer "guardian" Mathlings
+ * progress*, never random. Gateway skills yield the rarer "guardian" Wonderlings
  * that anchor each world-map region (spec §12). The collection is a currency
  * sink: deliberately the only persistent reward, with no variable-ratio
  * mechanics, to avoid the overjustification effect in children.
  */
-export interface Mathling {
+export interface Wonderling {
   /** Stable id (persisted in the `collection` store). */
   id: string;
   /** Display name. */
   name: string;
-  /** The skill whose mastery unlocks this Mathling. */
+  /** The skill whose mastery unlocks this Wonderling. */
   skill: SkillId;
   /** Short concept label for the card. */
   concept: string;
@@ -46,11 +46,11 @@ export const REGIONS: Region[] = [
 ];
 
 /**
- * One Mathling per skill node. Names are warm and concept-themed; `gateway`
+ * One Wonderling per skill node. Names are warm and concept-themed; `gateway`
  * mirrors the DAG's gateway flags so the catalog and the skill graph can't drift
  * (the catalog test asserts this).
  */
-export const MATHLINGS: Mathling[] = [
+export const WONDERLINGS: Wonderling[] = [
   { id: "tally", name: "Tally", skill: "number_sense.count", concept: "Counting", region: "number_meadow", gateway: true },
   { id: "nextdoor", name: "Nextdoor", skill: "number_sense.one_more_less", concept: "One more, one less", region: "number_meadow", gateway: false },
   { id: "howmany", name: "Howmany", skill: "number_sense.cardinality", concept: "How many in all", region: "number_meadow", gateway: false },
@@ -63,7 +63,7 @@ export const MATHLINGS: Mathling[] = [
   { id: "boxy", name: "Boxy", skill: "equality.unknown_position", concept: "The missing number", region: "balance_bay", gateway: false },
 ];
 
-/** Look up the Mathling bound to a skill, if any. */
-export function mathlingForSkill(skill: SkillId): Mathling | undefined {
-  return MATHLINGS.find((m) => m.skill === skill);
+/** Look up the Wonderling bound to a skill, if any. */
+export function wonderlingForSkill(skill: SkillId): Wonderling | undefined {
+  return WONDERLINGS.find((m) => m.skill === skill);
 }

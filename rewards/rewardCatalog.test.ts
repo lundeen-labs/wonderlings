@@ -11,11 +11,11 @@ import { SKILL_DAG } from "../mastery/dag"; // the skills that exist
 import { LANDS, livePlaces } from "../story/lands"; // the places and lands that exist
 import { frameUrl } from "../game/characters/sprites"; // the app's own sprite URL builder
 import { sceneUrl } from "../game/environment/JungleBackdrop"; // the app's own scene URL builder
-import { MATHLINGS } from "./catalog"; // the Mathlings the characters must mirror
+import { WONDERLINGS } from "./catalog"; // the Wonderlings the characters must mirror
 import {
   ALWAYS_OWNED_THEME_IDS, // the free themes
   BACKGROUNDS, // scenery items
-  CHARACTERS, // Mathling companions
+  CHARACTERS, // Wonderling companions
   REWARD_CATALOGUE, // every item
   STICKERS, // sticker items
   THEMES, // theme items
@@ -35,21 +35,21 @@ describe("rewards/rewardCatalog", () => {
     expect(new Set(ids).size).toBe(ids.length); // no id appears twice
   });
 
-  it("has the planned counts per kind (about 20 stickers, the 10 Mathlings)", () => {
+  it("has the planned counts per kind (about 20 stickers, the 10 Wonderlings)", () => {
     expect(STICKERS.length).toBe(19); // 10 skills + 4 places + 1 land + 4 milestones
-    expect(CHARACTERS.length).toBe(10); // the 10 Mathlings
+    expect(CHARACTERS.length).toBe(10); // the 10 Wonderlings
     expect(BACKGROUNDS.length).toBe(6); // jungle path + 4 places + whole map
     expect(THEMES.length).toBe(7); // default, calm, high contrast + 4 decorative
     expect(REWARD_CATALOGUE.length).toBe(42); // the sum
     for (const r of REWARD_CATALOGUE) expect(REWARD_KINDS).toContain(r.kind); // only the four kinds
   });
 
-  it("reuses the Mathlings as characters with the same ids, names and skills", () => {
-    expect(CHARACTERS.map((c) => c.id)).toEqual(MATHLINGS.map((m) => m.id)); // same ids, same order: old saves keep working
-    for (const m of MATHLINGS) {
-      const c = rewardById(m.id); // the character item for this Mathling
+  it("reuses the Wonderlings as characters with the same ids, names and skills", () => {
+    expect(CHARACTERS.map((c) => c.id)).toEqual(WONDERLINGS.map((m) => m.id)); // same ids, same order: old saves keep working
+    for (const m of WONDERLINGS) {
+      const c = rewardById(m.id); // the character item for this Wonderling
       expect(c?.kind).toBe("character"); // it is a character
-      expect(c?.name).toBe(m.name); // the name comes from the Mathling data, not a copy
+      expect(c?.name).toBe(m.name); // the name comes from the Wonderling data, not a copy
       expect(c?.rule).toEqual({ type: "skillMastered", skill: m.skill }); // earned as before: master its skill
     }
   });
@@ -105,7 +105,7 @@ describe("rewards/rewardCatalog", () => {
   it("writes rules in plain words", () => {
     expect(rewardById("sticker.skill.tenny")?.ruleText).toBe("Earned by mastering making ten"); // the plan's own example
     expect(rewardById("background.number_meadow")?.ruleText).toBe("Earned by helping Banana Grove (mastering all of its skills)"); // a place rule
-    expect(rewardById("sticker.land.jungle")?.ruleText).toBe("Earned by helping every place in Mathlings Jungle"); // a land rule
+    expect(rewardById("sticker.land.jungle")?.ruleText).toBe("Earned by helping every place in Wonderlings Jungle"); // a land rule
     expect(rewardById("sticker.milestone.1")?.ruleText).toBe("Earned by mastering 1 skill in all"); // singular
     expect(rewardById("theme.autumn")?.ruleText).toBe("Earned by mastering 8 skills in all"); // plural
   });

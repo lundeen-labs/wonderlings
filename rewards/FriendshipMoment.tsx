@@ -8,26 +8,26 @@
 import { useEffect, useState } from "react";
 import { ANIMALS, Character } from "../game/characters";
 import { HeartIcon } from "../game/environment/ui";
-import type { Mathling } from "./catalog";
-import { FRIENDS, friendshipHearts, guideForMathling, PRACTICE } from "./friends";
+import type { Wonderling } from "./catalog";
+import { FRIENDS, friendshipHearts, guideForWonderling, PRACTICE } from "./friends";
 
 export interface FriendshipMomentProps {
-  /** The Mathlings (one per skill) just earned; the first one's guide celebrates. */
-  earned: readonly Mathling[];
+  /** The Wonderlings (one per skill) just earned; the first one's guide celebrates. */
+  earned: readonly Wonderling[];
   /** Everything owned now, including `earned`. */
   owned: ReadonlySet<string>;
   reducedMotion?: boolean;
   calmMode?: boolean;
 }
 
-function concept(m: Mathling): string {
+function concept(m: Wonderling): string {
   return PRACTICE[m.id] ?? m.concept.toLowerCase();
 }
 
 /** The two sentences of the moment, also used by the tests. */
-export function friendshipWords(earned: readonly Mathling[], owned: ReadonlySet<string>): { headline: string; praise: string } {
+export function friendshipWords(earned: readonly Wonderling[], owned: ReadonlySet<string>): { headline: string; praise: string } {
   const first = earned[0];
-  const animal = guideForMathling(first);
+  const animal = guideForWonderling(first);
   const friend = FRIENDS.find((f) => f.animal === animal);
   const hearts = friend ? friendshipHearts(friend, owned) : 1;
   const name = ANIMALS[animal].name;
@@ -48,7 +48,7 @@ export function FriendshipMoment({ earned, owned, reducedMotion, calmMode }: Fri
     return () => clearTimeout(id);
   }, [earned]);
   if (earned.length === 0 || !shown) return null;
-  const animal = guideForMathling(earned[0]);
+  const animal = guideForWonderling(earned[0]);
   const { headline, praise } = friendshipWords(earned, owned);
   return (
     <output

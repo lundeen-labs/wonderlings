@@ -4,7 +4,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { deleteDB } from "idb";
 import App from "./App";
-import { openMathlingsDB, putChoice, putMastery } from "../persistence/db";
+import { openWonderlingsDB, putChoice, putMastery } from "../persistence/db";
 import { exportSnapshot } from "../persistence/transfer";
 import { loadSettings } from "../settings/settings";
 import { SANDBOX_BOARDS } from "../sandbox/boards";
@@ -33,7 +33,7 @@ async function skipWarmup(user: User) {
 
 /** Read the whole database through a second connection (the app keeps its own open). */
 async function snapshot() {
-  const db = await openMathlingsDB();
+  const db = await openWonderlingsDB();
   try {
     return await exportSnapshot(db);
   } finally {
@@ -119,7 +119,7 @@ describe("App shell", () => {
     await user.click(screen.getByRole("button", { name: /jungle friends/i })); // the map's My Jungle button
     expect(await screen.findByTestId("screen")).toHaveAttribute("data-view", "collection"); // My Jungle is open
     unmount();
-    const db = await openMathlingsDB();
+    const db = await openWonderlingsDB();
     await putChoice(db, "theme", "theme.calm"); // a saved pick, as the chooser writes it
     db.close();
     render(<App />); // the next launch
@@ -138,7 +138,7 @@ describe("App shell", () => {
     const snap = await snapshot();
     expect(snap.mastery).toEqual([]);
     expect(snap.attempts).toEqual([]);
-    const db = await openMathlingsDB();
+    const db = await openWonderlingsDB();
     expect((await loadSettings(db)).placementDone).toBe(true);
     db.close();
 
@@ -150,7 +150,7 @@ describe("App shell", () => {
 
   it("an existing learner (mastery rows, no placement flag) is asked for the name once but never sees the warm-up", async () => {
     const user = userEvent.setup();
-    const db = await openMathlingsDB();
+    const db = await openWonderlingsDB();
     await putMastery(db, "number_sense.count", { pKnown: 0.5 });
     db.close();
     render(<App />);
@@ -177,7 +177,7 @@ describe("App shell", () => {
     expect(snap.collection).toEqual([]);
     expect(snap.settings?.map((s) => s.key)).toEqual(["appSettings", "nameAsked"]); // the settings and the "name screen shown" flag, nothing else
     expect((snap.settings?.[0].value as { placementDone: boolean }).placementDone).toBe(true);
-    // Seeded, not mastered (pKnown 0.6 is below the 95% mastery line, and no Mathling was earned above);
+    // Seeded, not mastered (pKnown 0.6 is below the 95% mastery line, and no Wonderling was earned above);
     // the map shows the place's topic, not a counter.
     expect(screen.getByTestId("topic-number_meadow")).toHaveTextContent("Counting");
   });

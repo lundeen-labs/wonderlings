@@ -1,6 +1,6 @@
 # M3 Renderer Pattern (shared reference for all four manipulative agents)
 
-You are building one new activity renderer for the Mathlings K-2 math app. Every M3
+You are building one new activity renderer for the Wonderlings K-2 math app. Every M3
 renderer clones the **exact** pattern already shipped by `manipulatives/TenFrame.tsx`.
 Read these real files first — they are the canonical pattern, do not deviate from it:
 

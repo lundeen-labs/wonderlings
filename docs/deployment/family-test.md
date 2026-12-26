@@ -1,6 +1,6 @@
 # Family test build
 
-A private, temporary build for family to try Mathlings on their own phones and tablets, before any
+A private, temporary build for family to try Wonderlings on their own phones and tablets, before any
 store release. It is the same game as the web build; nothing is collected (no accounts, no analytics,
 CSP `connect-src 'self'`), and progress stays on each device.
 
@@ -9,7 +9,7 @@ CSP `connect-src 'self'`), and progress stays on each device.
 | Piece | For | How it installs |
 |---|---|---|
 | The web app (PWA) at the channel URL | iPhone, iPad, Android | Open the link, then **Add to Home Screen** (Safari: Share button; Chrome: menu). It then opens full screen and plays offline. |
-| The signed Android app (APK) from a Google Drive share link | Android phones and tablets | Open the link, download, allow the browser (or Files app) to install apps when Android asks, then open **Mathlings**. |
+| The signed Android app (APK) from a Google Drive share link | Android phones and tablets | Open the link, download, allow the browser (or Files app) to install apps when Android asks, then open **Wonderlings**. |
 
 Firebase's free Spark plan rejects executable files (`HTTP 400: Executable files are forbidden on the
 Spark billing plan`), so the APK is shared from Google Drive (`gdrive:Mathlings/`, uploaded with
@@ -25,8 +25,8 @@ npm run mobile:sync            # build the web app, copy it into android/ and io
 # signed release APK (key and password from Tools/dotfiles/secrets, never committed):
 cd android && MATHLINGS_ANDROID_KEYSTORE_PATH=<path to mathlings-upload.jks> MATHLINGS_ANDROID_KEYSTORE_PASSWORD=<from secrets.env> ./gradlew assembleRelease
 cd .. && npm run build && npm run deploy:family   # deploys dist/ to the "family" preview channel for 30 days
-rclone copyto android/app/build/outputs/apk/release/app-release.apk gdrive:Mathlings/Mathlings-family-test-<date>.apk
-rclone link gdrive:Mathlings/Mathlings-family-test-<date>.apk   # anyone-with-the-link download URL
+rclone copyto android/app/build/outputs/apk/release/app-release.apk gdrive:Mathlings/Wonderlings-family-test-<date>.apk
+rclone link gdrive:Mathlings/Wonderlings-family-test-<date>.apk   # anyone-with-the-link download URL
 ```
 
 Current build (2026-11-02 late, `main` at `7e02b50`: every land has its own animals and voices, all 13 lands painted
@@ -52,7 +52,7 @@ there only; `dist/` keeps both narration encodings for browsers.
   new deploy reaches devices on their next visit.
 - Header rule 2: the service worker `sw.js` is never cached by the browser's HTTP cache, so updates install.
 - Header rule 3: an APK under `/download/` would be served with Android's package type as a download
-  named `Mathlings.apk`. It only takes effect on the paid Blaze plan, which allows executables.
+  named `Wonderlings.apk`. It only takes effect on the paid Blaze plan, which allows executables.
 - `rewrites`: every path serves `index.html` (the app has one page and its own screens).
 
 `.firebaserc`: the default Firebase project is `lundeen-labs-mathlings` (created 2026-10-31, Spark plan,

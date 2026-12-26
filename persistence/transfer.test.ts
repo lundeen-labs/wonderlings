@@ -1,7 +1,7 @@
 import "fake-indexeddb/auto";
 import { describe, it, expect, beforeEach } from "vitest";
 import { deleteDB } from "idb";
-import { openMathlingsDB, putMastery, putFact, getMastery, getAllFacts, putSetting, getSetting, putAttempt, getAllAttempts, putProfile, getProfile, putNameAudio, getNameAudio } from "./db";
+import { openWonderlingsDB, putMastery, putFact, getMastery, getAllFacts, putSetting, getSetting, putAttempt, getAllAttempts, putProfile, getProfile, putNameAudio, getNameAudio } from "./db";
 import { exportSnapshot, importSnapshot } from "./transfer";
 
 beforeEach(async () => {
@@ -10,14 +10,14 @@ beforeEach(async () => {
 
 describe("persistence/transfer", () => {
   it("exports then restores state into a fresh database", async () => {
-    const db1 = await openMathlingsDB();
+    const db1 = await openWonderlingsDB();
     await putMastery(db1, "fluency.make_ten", { pKnown: 0.6 }, 5000);
     await putFact(db1, { factId: "fact:7+6", stability: 6, difficulty: 4, lastReviewedAt: 100, dueAt: 123, reps: 2 });
     const snap = await exportSnapshot(db1);
     db1.close();
 
     await deleteDB("mathlings");
-    const db2 = await openMathlingsDB();
+    const db2 = await openWonderlingsDB();
     await importSnapshot(db2, snap);
 
     expect(await getMastery(db2, "fluency.make_ten")).toEqual({ skill: "fluency.make_ten", pKnown: 0.6, lastSeenAt: 5000 });
@@ -28,14 +28,14 @@ describe("persistence/transfer", () => {
   });
 
   it("round-trips the attempts response log", async () => {
-    const db1 = await openMathlingsDB();
+    const db1 = await openWonderlingsDB();
     await putAttempt(db1, { activityId: "fact:7+6", skills: ["fluency.add_within_20"], correct: false, predicted: 0.5, ts: 111 });
     await putAttempt(db1, { activityId: "ten_frame_build:7", skills: ["number_sense.cardinality"], correct: true, predicted: 0.8, ts: 222 });
     const snap = await exportSnapshot(db1);
     db1.close();
 
     await deleteDB("mathlings");
-    const db2 = await openMathlingsDB();
+    const db2 = await openWonderlingsDB();
     await importSnapshot(db2, snap);
     const restored = await getAllAttempts(db2);
     expect(restored).toHaveLength(2);
@@ -44,7 +44,7 @@ describe("persistence/transfer", () => {
   });
 
   it("migrates a v1 (SM-2) snapshot into the DSR fact model", async () => {
-    const db = await openMathlingsDB();
+    const db = await openWonderlingsDB();
     const v1 = {
       version: 1,
       mastery: [{ skill: "fluency.make_ten", pKnown: 0.6 }],
@@ -61,13 +61,13 @@ describe("persistence/transfer", () => {
   });
 
   it("rejects an unsupported snapshot version", async () => {
-    const db = await openMathlingsDB();
+    const db = await openWonderlingsDB();
     await expect(importSnapshot(db, { version: 99 } as never)).rejects.toThrow();
     db.close();
   });
 
   it("rejects a malformed version:1 snapshot and leaves stores unchanged", async () => {
-    const db = await openMathlingsDB();
+    const db = await openWonderlingsDB();
     // seed pre-existing state that must survive a rejected import
     await putMastery(db, "number.count", { pKnown: 0.3 });
     await putFact(db, { factId: "fact:2+2", stability: 1, difficulty: 5, lastReviewedAt: 0, dueAt: 10, reps: 1 });
@@ -91,14 +91,14 @@ describe("persistence/transfer", () => {
   });
 
   it("round-trips settings through export and restore", async () => {
-    const db1 = await openMathlingsDB();
+    const db1 = await openWonderlingsDB();
     await putSetting(db1, "calmMode", true);
     await putSetting(db1, "narrationSpeed", 0.75);
     const snap = await exportSnapshot(db1);
     db1.close();
 
     await deleteDB("mathlings");
-    const db2 = await openMathlingsDB();
+    const db2 = await openWonderlingsDB();
     await importSnapshot(db2, snap);
 
     expect(await getSetting(db2, "calmMode")).toBe(true);
@@ -107,7 +107,7 @@ describe("persistence/transfer", () => {
   });
 
   it("imports an older snapshot that omits settings", async () => {
-    const db = await openMathlingsDB();
+    const db = await openWonderlingsDB();
     const legacy = { version: 1, mastery: [], facts: [], collection: [] };
     await importSnapshot(db, legacy as never);
     expect(await getSetting(db, "calmMode")).toBeUndefined();
@@ -115,7 +115,7 @@ describe("persistence/transfer", () => {
   });
 
   it("rejects a snapshot with a missing required field", async () => {
-    const db = await openMathlingsDB();
+    const db = await openWonderlingsDB();
     const missingField = {
       version: 1,
       mastery: [{ skill: "number.count" }], // pKnown missing
@@ -127,7 +127,7 @@ describe("persistence/transfer", () => {
   });
 
   it("puts the name in the backup by default and the recording only when asked", async () => {
-    const db1 = await openMathlingsDB(); // a device with a name and a recording
+    const db1 = await openWonderlingsDB(); // a device with a name and a recording
     await putProfile(db1, { name: "Mia", updatedAt: 1 }); // the name
     await putNameAudio(db1, { bytes: new Uint8Array([7, 8, 9]).buffer, mime: "audio/webm", durationMs: 800, recordedAt: 2 }); // the clip
     const plain = await exportSnapshot(db1); // default options
@@ -138,7 +138,7 @@ describe("persistence/transfer", () => {
     const full = await exportSnapshot(db1, { includeRecording: true }); // the box ticked
     db1.close(); // done reading
     await deleteDB("mathlings"); // a new device
-    const db2 = await openMathlingsDB(); // empty
+    const db2 = await openWonderlingsDB(); // empty
     await importSnapshot(db2, JSON.parse(JSON.stringify(full))); // through JSON, as a file would be
     expect(await getProfile(db2)).toEqual({ name: "Mia", updatedAt: 1 }); // name restored
     const clip = await getNameAudio(db2); // recording restored
@@ -147,7 +147,7 @@ describe("persistence/transfer", () => {
   });
 
   it("keeps the name on the device when the backup was made without it", async () => {
-    const db = await openMathlingsDB(); // a device with a name
+    const db = await openWonderlingsDB(); // a device with a name
     await putProfile(db, { name: "Leo", updatedAt: 5 }); // the name
     const snap = await exportSnapshot(db, { includeName: false }); // a backup without it
     await importSnapshot(db, snap); // restore it here
@@ -155,8 +155,8 @@ describe("persistence/transfer", () => {
     db.close(); // tidy up
   });
 
-  it("turns a v2 backup's Mathlings into owned characters", async () => {
-    const db = await openMathlingsDB(); // fresh
+  it("turns a v2 backup's Wonderlings into owned characters", async () => {
+    const db = await openWonderlingsDB(); // fresh
     await importSnapshot(db, { version: 2, mastery: [], facts: [], collection: [{ id: "tally", unlockedAt: 9 }], attempts: [] }); // an old file
     expect(await db.getAll("rewardsOwned")).toEqual([{ id: "tally", kind: "character", earnedAt: 9 }]); // rebuilt from the collection
     db.close(); // tidy up

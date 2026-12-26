@@ -71,7 +71,7 @@ describe("LandView", () => {
 
   it("takes a signpost: the arrow hands its destination to the shell", async () => {
     const { onGo } = renderLand("reef");
-    await userEvent.setup().click(screen.getByRole("button", { name: "Go east to Mathlings Jungle. Math. Nine places." })); // the Reef's east arrow
+    await userEvent.setup().click(screen.getByRole("button", { name: "Go east to Wonderlings Jungle. Math. Nine places." })); // the Reef's east arrow
     expect(onGo).toHaveBeenCalledWith("jungle"); // back to the Jungle
   });
 });

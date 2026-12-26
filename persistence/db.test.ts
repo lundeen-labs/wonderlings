@@ -2,8 +2,8 @@ import "fake-indexeddb/auto";
 import { describe, it, expect, beforeEach } from "vitest";
 import { openDB, deleteDB, type IDBPDatabase } from "idb";
 import {
-  openMathlingsDB,
-  upgradeMathlingsDB,
+  openWonderlingsDB,
+  upgradeWonderlingsDB,
   putMastery,
   getMastery,
   putFact,
@@ -23,7 +23,7 @@ import {
   deleteNameAudio,
   getChoices,
   putChoice,
-  type MathlingsDB,
+  type WonderlingsDB,
 } from "./db";
 
 beforeEach(async () => {
@@ -32,7 +32,7 @@ beforeEach(async () => {
 
 describe("persistence/db", () => {
   it("round-trips a mastery record", async () => {
-    const db = await openMathlingsDB();
+    const db = await openWonderlingsDB();
     await putMastery(db, "fluency.make_ten", { pKnown: 0.42 });
     const got = await getMastery(db, "fluency.make_ten");
     expect(got).toEqual({ skill: "fluency.make_ten", pKnown: 0.42 });
@@ -40,7 +40,7 @@ describe("persistence/db", () => {
   });
 
   it("stores and lists facts", async () => {
-    const db = await openMathlingsDB();
+    const db = await openWonderlingsDB();
     await putFact(db, { factId: "fact:7+6", stability: 1, difficulty: 5, lastReviewedAt: 0, dueAt: 0, reps: 1 });
     const all = await getAllFacts(db);
     expect(all).toHaveLength(1);
@@ -49,14 +49,14 @@ describe("persistence/db", () => {
   });
 
   it("stores settings under an explicit key", async () => {
-    const db = await openMathlingsDB();
+    const db = await openWonderlingsDB();
     await putSetting(db, "calmMode", true);
     expect(await getSetting(db, "calmMode")).toBe(true);
     db.close();
   });
 
-  it("collects Mathlings and lists them", async () => {
-    const db = await openMathlingsDB();
+  it("collects Wonderlings and lists them", async () => {
+    const db = await openWonderlingsDB();
     await putCollected(db, "tally", 1000);
     await putCollected(db, "sumo", 2000);
     // Re-collecting the same id is idempotent (keyPath id), not a duplicate.
@@ -69,7 +69,7 @@ describe("persistence/db", () => {
   });
 
   it("appends attempts and queries them by skill (multiEntry index)", async () => {
-    const db = await openMathlingsDB();
+    const db = await openWonderlingsDB();
     await putAttempt(db, {
       activityId: "ten_frame_build:7",
       skills: ["number_sense.cardinality"],
@@ -102,7 +102,7 @@ describe("persistence/db", () => {
   });
 
   it("opens at a higher version without ConstraintError and preserves data", async () => {
-    const db1 = await openMathlingsDB();
+    const db1 = await openWonderlingsDB();
     await putMastery(db1, "number.count", { pKnown: 0.5 });
     await putFact(db1, { factId: "fact:1+1", stability: 15, difficulty: 4, lastReviewedAt: 0, dueAt: 99, reps: 3 });
     db1.close();
@@ -110,8 +110,8 @@ describe("persistence/db", () => {
     // Re-open at a higher version via the same upgrade ladder. The
     // createObjectStore calls must be guarded so they do not re-run and throw
     // a ConstraintError ("object store already exists").
-    const db2: IDBPDatabase<MathlingsDB> = await openDB<MathlingsDB>("mathlings", 4, { // one past the current version: no block may re-run
-      upgrade: upgradeMathlingsDB,
+    const db2: IDBPDatabase<WonderlingsDB> = await openDB<WonderlingsDB>("mathlings", 4, { // one past the current version: no block may re-run
+      upgrade: upgradeWonderlingsDB,
     });
 
     expect(await getMastery(db2, "number.count")).toEqual({ skill: "number.count", pKnown: 0.5 });
@@ -121,26 +121,26 @@ describe("persistence/db", () => {
     db2.close();
   });
 
-  it("upgrades a v2 database to v3: keeps mastery, attempts and settings, copies Mathlings into rewards once", async () => {
-    const v2 = await openDB<MathlingsDB>("mathlings", 2, { upgrade: upgradeMathlingsDB }); // an install from before v3
+  it("upgrades a v2 database to v3: keeps mastery, attempts and settings, copies Wonderlings into rewards once", async () => {
+    const v2 = await openDB<WonderlingsDB>("mathlings", 2, { upgrade: upgradeWonderlingsDB }); // an install from before v3
     await putMastery(v2, "number_sense.count", { pKnown: 0.7 }); // learning state
     await putAttempt(v2, { activityId: "a", skills: ["number_sense.count"], correct: true, predicted: 0.5, ts: 5 }); // one answer
     await putSetting(v2, "calmMode", true); // a setting
-    await putCollected(v2, "tally", 1234); // a Mathling the child earned
+    await putCollected(v2, "tally", 1234); // a Wonderling the child earned
     v2.close(); // done writing at v2
-    const v3 = await openMathlingsDB(); // the upgrade runs here
+    const v3 = await openWonderlingsDB(); // the upgrade runs here
     expect(await getMastery(v3, "number_sense.count")).toMatchObject({ pKnown: 0.7 }); // mastery kept
     expect(await getAllAttempts(v3)).toHaveLength(1); // attempts kept
     expect(await getSetting(v3, "calmMode")).toBe(true); // settings kept
-    expect(await v3.getAll("rewardsOwned")).toEqual([{ id: "tally", kind: "character", earnedAt: 1234 }]); // the Mathling is now an owned character
+    expect(await v3.getAll("rewardsOwned")).toEqual([{ id: "tally", kind: "character", earnedAt: 1234 }]); // the Wonderling is now an owned character
     v3.close(); // reopen one version higher to prove nothing re-runs
-    const again = await openDB<MathlingsDB>("mathlings", 4, { upgrade: upgradeMathlingsDB }); // ladder runs with oldVersion 3
+    const again = await openDB<WonderlingsDB>("mathlings", 4, { upgrade: upgradeWonderlingsDB }); // ladder runs with oldVersion 3
     expect(await again.getAll("rewardsOwned")).toHaveLength(1); // no duplicate
     again.close(); // tidy up
   });
 
   it("stores the child's name and recording only in their own stores, and deletes both together", async () => {
-    const db = await openMathlingsDB(); // a fresh v3 database
+    const db = await openWonderlingsDB(); // a fresh v3 database
     await putProfile(db, { name: "Mia", updatedAt: 1 }); // a grown-up sets the name
     await putNameAudio(db, { bytes: new Uint8Array([1, 2, 3]).buffer, mime: "audio/webm", durationMs: 900, recordedAt: 2 }); // and records it
     expect(await getProfile(db)).toEqual({ name: "Mia", updatedAt: 1 }); // the name reads back
@@ -158,7 +158,7 @@ describe("persistence/db", () => {
   });
 
   it("saves and reads the child's picks", async () => {
-    const db = await openMathlingsDB(); // fresh v3 database
+    const db = await openWonderlingsDB(); // fresh v3 database
     expect(await getChoices(db)).toEqual({}); // nothing picked yet
     await putChoice(db, "theme", "theme.autumn"); // pick a theme
     await putChoice(db, "theme", "theme.calm"); // change it

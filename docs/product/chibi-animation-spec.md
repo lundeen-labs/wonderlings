@@ -10,7 +10,7 @@ How the previews are made (`scripts/sprites/preview.py`, runbook `docs/product/c
 
 ## Lands
 
-- [Mathlings Jungle](#jungle)
+- [Wonderlings Jungle](#jungle)
 - [Coral Reef](#reef)
 - [Sky Isles](#sky)
 - [Sunny Desert](#desert)
@@ -26,7 +26,7 @@ How the previews are made (`scripts/sprites/preview.py`, runbook `docs/product/c
 - [Rainy Wetlands](#wetlands)
 
 <a id="jungle"></a>
-## Mathlings Jungle
+## Wonderlings Jungle
 
 Chibi storybook jungle where everything is round and squashy: gumdrop-shaped trees with puffy leaf clumps, fat curling vines, bean-shaped boulders, a lily pond with pillow-soft pads in neat rows of five, chunky sandstone cliffs with rounded ledges, a log seesaw with rounded ends over a gentle river, banana bunches drawn as plump smiles, a hammock slung in a quiet hollow and a sunny rock on a soft rocky hill. Thick clean warm-brown outline on every shape, flat fills with one soft highlight and one soft shadow. Palette straight from lands.ts: leaf green, banana yellow, pond blue, warm sand, with small pops of toucan orange and flower pink. Mood: sunny, safe, cosy morning; soft god-rays, nothing dark or tangled, no thorns, no scary shadows.
 

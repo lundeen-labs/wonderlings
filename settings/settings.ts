@@ -1,6 +1,6 @@
 import { z } from "zod/mini";
 import type { IDBPDatabase } from "idb";
-import { getSetting, putSetting, type MathlingsDB } from "../persistence/db";
+import { getSetting, putSetting, type WonderlingsDB } from "../persistence/db";
 
 /**
  * App-level settings. `calmMode` and `reducedMotion` are overrides that sit on
@@ -59,7 +59,7 @@ export const settingsSchema = z.object({
  * `DEFAULT_SETTINGS`, with any valid persisted fields merged over the defaults
  * (so a partial/legacy record still yields a complete, valid `Settings`).
  */
-export async function loadSettings(db: IDBPDatabase<MathlingsDB>): Promise<Settings> {
+export async function loadSettings(db: IDBPDatabase<WonderlingsDB>): Promise<Settings> {
   const raw = await getSetting(db, SETTINGS_KEY);
   const parsed = settingsSchema.safeParse(raw);
   if (parsed.success) {
@@ -80,6 +80,6 @@ export async function loadSettings(db: IDBPDatabase<MathlingsDB>): Promise<Setti
   return { ...DEFAULT_SETTINGS };
 }
 
-export async function saveSettings(db: IDBPDatabase<MathlingsDB>, s: Settings): Promise<void> {
+export async function saveSettings(db: IDBPDatabase<WonderlingsDB>, s: Settings): Promise<void> {
   await putSetting(db, SETTINGS_KEY, s);
 }

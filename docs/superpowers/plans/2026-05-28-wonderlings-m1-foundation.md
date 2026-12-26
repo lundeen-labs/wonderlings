@@ -1,14 +1,14 @@
-# Mathlings — Milestone 1: Headless Foundation — Implementation Plan
+# Wonderlings — Milestone 1: Headless Foundation — Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Build the complete, fully unit-tested headless engine for Mathlings — content model + validation, skill graph, adaptive mastery (BKT), spaced-repetition fact scheduler, and local persistence — with no rendering layer.
+**Goal:** Build the complete, fully unit-tested headless engine for Wonderlings — content model + validation, skill graph, adaptive mastery (BKT), spaced-repetition fact scheduler, and local persistence — with no rendering layer.
 
-**Architecture:** Pure-TypeScript domains under `Applications/Mathlings/`, each with one responsibility and a Vitest suite. Content is typed data validated by Zod; mastery is a skill DAG with per-skill Bayesian Knowledge Tracing and an item selector targeting ~80% predicted success; fact fluency uses SM-2; state persists to IndexedDB with JSON export/restore. No PixiJS, no React components exercised — that is Milestone 2.
+**Architecture:** Pure-TypeScript domains under `Applications/Wonderlings/`, each with one responsibility and a Vitest suite. Content is typed data validated by Zod; mastery is a skill DAG with per-skill Bayesian Knowledge Tracing and an item selector targeting ~80% predicted success; fact fluency uses SM-2; state persists to IndexedDB with JSON export/restore. No PixiJS, no React components exercised — that is Milestone 2.
 
 **Tech Stack:** TypeScript (strict), Vite 7, React 19 (scaffolded, unused this milestone), Tailwind v4, Vitest 4, Zod, idb, fake-indexeddb (tests).
 
-**Spec:** `docs/superpowers/specs/2026-05-28-mathlings-design.md` (§7 content model, §8 mastery, §14 persistence, §16 structure, §18 testing).
+**Spec:** `docs/superpowers/specs/2026-05-28-wonderlings-design.md` (§7 content model, §8 mastery, §14 persistence, §16 structure, §18 testing).
 
 **Conventions for every task:** run commands from the project root `E:\source\repos\Apps\Mathlings`. Tests are colocated (`*.test.ts` next to source). Commit after each task with a conventional-commit message.
 
@@ -31,7 +31,7 @@
 
 ```json
 {
-  "name": "mathlings",
+  "name": "wonderlings",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -131,7 +131,7 @@ export default defineConfig({
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Mathlings</title>
+    <title>Wonderlings</title>
   </head>
   <body>
     <div id="root"></div>
@@ -150,7 +150,7 @@ export default defineConfig({
 
 ```tsx
 export default function App() {
-  return <main className="p-8 text-2xl">Mathlings — engine online</main>;
+  return <main className="p-8 text-2xl">Wonderlings — engine online</main>;
 }
 ```
 
@@ -1206,7 +1206,7 @@ import "fake-indexeddb/auto";
 import { describe, it, expect, beforeEach } from "vitest";
 import { deleteDB } from "idb";
 import {
-  openMathlingsDB,
+  openWonderlingsDB,
   putMastery,
   getMastery,
   putFact,
@@ -1221,7 +1221,7 @@ beforeEach(async () => {
 
 describe("persistence/db", () => {
   it("round-trips a mastery record", async () => {
-    const db = await openMathlingsDB();
+    const db = await openWonderlingsDB();
     await putMastery(db, "fluency.make_ten", { pKnown: 0.42 });
     const got = await getMastery(db, "fluency.make_ten");
     expect(got).toEqual({ skill: "fluency.make_ten", pKnown: 0.42 });
@@ -1229,7 +1229,7 @@ describe("persistence/db", () => {
   });
 
   it("stores and lists facts", async () => {
-    const db = await openMathlingsDB();
+    const db = await openWonderlingsDB();
     await putFact(db, { factId: "fact:7+6", repetitions: 1, intervalDays: 1, ease: 2.5, dueAt: 0 });
     const all = await getAllFacts(db);
     expect(all).toHaveLength(1);
@@ -1238,7 +1238,7 @@ describe("persistence/db", () => {
   });
 
   it("stores settings under an explicit key", async () => {
-    const db = await openMathlingsDB();
+    const db = await openWonderlingsDB();
     await putSetting(db, "calmMode", true);
     expect(await getSetting(db, "calmMode")).toBe(true);
     db.close();
@@ -1259,7 +1259,7 @@ import type { SkillId } from "../core/types";
 import type { BktState } from "../mastery/bkt";
 import type { FactState } from "../mastery/facts";
 
-export interface MathlingsDB extends DBSchema {
+export interface WonderlingsDB extends DBSchema {
   mastery: { key: SkillId; value: { skill: SkillId } & BktState };
   facts: { key: string; value: FactState };
   settings: { key: string; value: unknown };
@@ -1269,8 +1269,8 @@ export interface MathlingsDB extends DBSchema {
 const DB_NAME = "mathlings";
 const DB_VERSION = 1;
 
-export function openMathlingsDB(): Promise<IDBPDatabase<MathlingsDB>> {
-  return openDB<MathlingsDB>(DB_NAME, DB_VERSION, {
+export function openWonderlingsDB(): Promise<IDBPDatabase<WonderlingsDB>> {
+  return openDB<WonderlingsDB>(DB_NAME, DB_VERSION, {
     upgrade(db) {
       db.createObjectStore("mastery", { keyPath: "skill" });
       db.createObjectStore("facts", { keyPath: "factId" });
@@ -1280,27 +1280,27 @@ export function openMathlingsDB(): Promise<IDBPDatabase<MathlingsDB>> {
   });
 }
 
-export async function putMastery(db: IDBPDatabase<MathlingsDB>, skill: SkillId, state: BktState): Promise<void> {
+export async function putMastery(db: IDBPDatabase<WonderlingsDB>, skill: SkillId, state: BktState): Promise<void> {
   await db.put("mastery", { skill, ...state });
 }
 
-export function getMastery(db: IDBPDatabase<MathlingsDB>, skill: SkillId) {
+export function getMastery(db: IDBPDatabase<WonderlingsDB>, skill: SkillId) {
   return db.get("mastery", skill);
 }
 
-export async function putFact(db: IDBPDatabase<MathlingsDB>, fact: FactState): Promise<void> {
+export async function putFact(db: IDBPDatabase<WonderlingsDB>, fact: FactState): Promise<void> {
   await db.put("facts", fact);
 }
 
-export function getAllFacts(db: IDBPDatabase<MathlingsDB>): Promise<FactState[]> {
+export function getAllFacts(db: IDBPDatabase<WonderlingsDB>): Promise<FactState[]> {
   return db.getAll("facts");
 }
 
-export async function putSetting(db: IDBPDatabase<MathlingsDB>, key: string, value: unknown): Promise<void> {
+export async function putSetting(db: IDBPDatabase<WonderlingsDB>, key: string, value: unknown): Promise<void> {
   await db.put("settings", value, key);
 }
 
-export function getSetting(db: IDBPDatabase<MathlingsDB>, key: string) {
+export function getSetting(db: IDBPDatabase<WonderlingsDB>, key: string) {
   return db.get("settings", key);
 }
 ```
@@ -1331,7 +1331,7 @@ git commit -m "feat(persistence): IndexedDB store for mastery, facts, settings, 
 import "fake-indexeddb/auto";
 import { describe, it, expect, beforeEach } from "vitest";
 import { deleteDB } from "idb";
-import { openMathlingsDB, putMastery, putFact, getMastery } from "./db";
+import { openWonderlingsDB, putMastery, putFact, getMastery } from "./db";
 import { exportSnapshot, importSnapshot } from "./transfer";
 
 beforeEach(async () => {
@@ -1340,14 +1340,14 @@ beforeEach(async () => {
 
 describe("persistence/transfer", () => {
   it("exports then restores state into a fresh database", async () => {
-    const db1 = await openMathlingsDB();
+    const db1 = await openWonderlingsDB();
     await putMastery(db1, "fluency.make_ten", { pKnown: 0.6 });
     await putFact(db1, { factId: "fact:7+6", repetitions: 2, intervalDays: 6, ease: 2.6, dueAt: 123 });
     const snap = await exportSnapshot(db1);
     db1.close();
 
     await deleteDB("mathlings");
-    const db2 = await openMathlingsDB();
+    const db2 = await openWonderlingsDB();
     await importSnapshot(db2, snap);
 
     expect(await getMastery(db2, "fluency.make_ten")).toEqual({ skill: "fluency.make_ten", pKnown: 0.6 });
@@ -1355,7 +1355,7 @@ describe("persistence/transfer", () => {
   });
 
   it("rejects an unsupported snapshot version", async () => {
-    const db = await openMathlingsDB();
+    const db = await openWonderlingsDB();
     await expect(importSnapshot(db, { version: 2 } as never)).rejects.toThrow(/version/);
     db.close();
   });
@@ -1371,16 +1371,16 @@ Expected: FAIL — cannot resolve `./transfer`.
 
 ```ts
 import type { IDBPDatabase } from "idb";
-import type { MathlingsDB } from "./db";
+import type { WonderlingsDB } from "./db";
 
 export interface Snapshot {
   version: 1;
-  mastery: MathlingsDB["mastery"]["value"][];
-  facts: MathlingsDB["facts"]["value"][];
-  collection: MathlingsDB["collection"]["value"][];
+  mastery: WonderlingsDB["mastery"]["value"][];
+  facts: WonderlingsDB["facts"]["value"][];
+  collection: WonderlingsDB["collection"]["value"][];
 }
 
-export async function exportSnapshot(db: IDBPDatabase<MathlingsDB>): Promise<Snapshot> {
+export async function exportSnapshot(db: IDBPDatabase<WonderlingsDB>): Promise<Snapshot> {
   return {
     version: 1,
     mastery: await db.getAll("mastery"),
@@ -1389,7 +1389,7 @@ export async function exportSnapshot(db: IDBPDatabase<MathlingsDB>): Promise<Sna
   };
 }
 
-export async function importSnapshot(db: IDBPDatabase<MathlingsDB>, snap: Snapshot): Promise<void> {
+export async function importSnapshot(db: IDBPDatabase<WonderlingsDB>, snap: Snapshot): Promise<void> {
   if (snap.version !== 1) throw new Error(`Unsupported snapshot version: ${(snap as { version: number }).version}`);
   const tx = db.transaction(["mastery", "facts", "collection"], "readwrite");
   await Promise.all([
@@ -1432,7 +1432,7 @@ import { CONTENT } from "../content/index";
 import { SKILL_DAG } from "../mastery/dag";
 import { initBkt, updateBkt, isMastered } from "../mastery/bkt";
 import { selectNextItem, type MasteryState } from "../mastery/select";
-import { openMathlingsDB, putMastery, getMastery } from "../persistence/db";
+import { openWonderlingsDB, putMastery, getMastery } from "../persistence/db";
 
 beforeEach(async () => {
   await deleteDB("mathlings");
@@ -1464,11 +1464,11 @@ describe("engine integration", () => {
     }
     expect(isMastered(mastery[skill])).toBe(true);
 
-    const db1 = await openMathlingsDB();
+    const db1 = await openWonderlingsDB();
     await putMastery(db1, skill, mastery[skill]);
     db1.close();
 
-    const db2 = await openMathlingsDB();
+    const db2 = await openWonderlingsDB();
     const reloaded = await getMastery(db2, skill);
     expect(reloaded?.pKnown).toBeCloseTo(mastery[skill].pKnown, 10);
     db2.close();
@@ -1596,9 +1596,9 @@ git commit -m "docs: domain READMEs; close Milestone 1 (headless foundation)"
 - `Activity` (Task 2) is the single type used by `schema.ts`, `generators.ts`, `index.ts`, `select.ts`, `engine.test.ts`. ✓
 - `BktState { pKnown }` defined in `bkt.ts` (Task 7) and consumed unchanged by `select.ts` (Task 8), `db.ts` (Task 10), `transfer.ts` (Task 11), `engine.test.ts` (Task 12). ✓
 - `FactState` defined in `facts.ts` (Task 9), consumed by `db.ts` and `transfer.ts`. ✓
-- `MathlingsDB` (Task 10) drives `Snapshot` (Task 11). ✓
+- `WonderlingsDB` (Task 10) drives `Snapshot` (Task 11). ✓
 - Mastery store value is `{ skill } & BktState` everywhere (`putMastery`, `getMastery`, tests assert `{ skill, pKnown }`). ✓
-- Function names stable across tasks: `openMathlingsDB`, `putMastery`/`getMastery`, `putFact`/`getAllFacts`, `exportSnapshot`/`importSnapshot`, `initBkt`/`updateBkt`/`isMastered`, `selectNextItem`/`predictSuccess`, `initFact`/`reviewFact`/`dueFacts`. ✓
+- Function names stable across tasks: `openWonderlingsDB`, `putMastery`/`getMastery`, `putFact`/`getAllFacts`, `exportSnapshot`/`importSnapshot`, `initBkt`/`updateBkt`/`isMastered`, `selectNextItem`/`predictSuccess`, `initFact`/`reviewFact`/`dueFacts`. ✓
 
 No issues found.
 

@@ -1,4 +1,4 @@
-# The Mathlings jungle world: art brief
+# The Wonderlings jungle world: art brief
 
 Decided 2026-10-17 with Tyler: the game is a **storybook adventure map** (the Dora the Explorer /
 Adapted Mind model). Every activity is a *place* in one jungle, each guide lives *in* its place, and

@@ -43,3 +43,19 @@ Asked for: "I need to see the actual animations not just contextual ideas." The 
 - **Animals without art (53):** a code-drawn chibi stand-in in the animal's colours, labelled "Stand-in", moved through the same beats.
 - **Not real yet:** no animal's idle routine or signature action is painted. That needs new frames, which stay on hold until the list is approved.
 - Built by `scripts/docs/animation-review/build.py <out> --previews <dir>`; beat-to-motion map in `scripts/docs/animation-review/sketch.json` (build refuses to run if it drifts from `docs/product/chibi-spec.json`).
+
+## 2026-12-26 · MA1-T65 · Wonderlings rename
+
+Asked for: "Rename mathings to Wonderlings everywhere". Mathling(s) became Wonderling(s) in titles, on-screen text, narration text, docs, package and project names; the land is now "Wonderlings Jungle" and the world "The Wonderlings World".
+- Saved progress keeps working: the IndexedDB database stays named `mathlings`; the Godot save moves to `user://wonderlings_save.json` and the old save (old file name and the old `app_userdata/Mathlings/` folder) is copied over once and never deleted (GUT tests).
+- Kept on purpose, each with its reason in `docs/product/rename-wonderlings.md`: the app id `com.lundeenlabs.mathlings` and Android signing key alias, the Firebase project, the GitHub repo name and links, the PC folder `E:\source\repos\Apps\Mathlings`, the Drive folder, the Zoho project name.
+- Narration: 9 spoken lines changed (4 World signposts, 5 prologue variants). They play in the device voice until the next GPU narration render; guarded as one batch in `audio/lines.test.ts`.
+- Needs a separate step: e2e `world-map-*` screenshots need re-baselining (`npm run e2e:update`, Windows and Linux).
+
+## 2026-12-26 · MA1-T66 · Godot 4 plays every idle routine and signature action
+
+Engine decision: Godot 4. `godot/scripts/ui/animal_actor.gd` (`AnimalActor`) plays any of the 67 animals: painted frames from `godot/data/sprites.json` when they exist, else a code-drawn chibi stand-in moving through each beat. The idle routine plays every `every_s` seconds; the signature plays on a tap and in the celebration beat; reduced motion keeps it still. Data: `npm run godot:data` now writes `godot/data/animals.json`. Also fixed two Godot parity failures (Barrel of Monkeys, Leap Frog). GUT 61/61 (was 36/38).
+
+## 2026-12-26 · MA1-T65 · Sprite queue ready to run on the PC in one go
+
+The art hold is lifted. `scripts\sprites\repaint_chibi.ps1 -All` runs check, maps, bases, an automatic base choice per animal, frames (every sequence including the idle routine and signature), pack, and the Godot import (`scripts/sprites/godot_import.py`), resumable. 5,739 GPU jobs: maps 60, bases 268 (67 × 4), frames 5,411 (540 routine, 650 signature). Waits for the PC: every painting, the pack, the Godot import, looking over the automatic choices, choosing land maps by hand, adding the 53 new ids to `DRAWN_NATIVES`. Nothing has been painted yet.

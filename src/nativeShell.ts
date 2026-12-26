@@ -8,6 +8,6 @@ export async function startNativeShell(): Promise<void> {
     const { StatusBar } = await import("@capacitor/status-bar");
     await StatusBar.hide();
   } catch (error) {
-    console.error("Mathlings: could not hide the status bar", error);
+    console.error("Wonderlings: could not hide the status bar", error);
   }
 }

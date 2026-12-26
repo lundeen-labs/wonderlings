@@ -7,7 +7,7 @@
  *
  * "Silent" is the point: the warm-up never says right or wrong, never shows a
  * score, and its only output is a conservative nudge to the mastery model. It
- * never marks anything mastered, never unlocks a region, never awards a Mathling.
+ * never marks anything mastered, never unlocks a region, never awards a Wonderling.
  *
  * Shape of the run (the adaptive rule, step by step):
  *   gate 1  number_sense.count       3 items (also where the child learns the controls)
@@ -24,7 +24,7 @@ import type { Activity, SkillId } from "../core/types";
 import { CONTENT } from "../content/index";
 import { SKILL_DAG, prerequisitesOf } from "../mastery/dag";
 import type { MasteryState } from "../mastery/select";
-import { getMastery, putMastery, type MathlingsDB } from "../persistence/db";
+import { getMastery, putMastery, type WonderlingsDB } from "../persistence/db";
 
 /**
  * The pKnown a passed gate seeds into each of its prerequisite skills: 0.6.
@@ -37,7 +37,7 @@ import { getMastery, putMastery, type MathlingsDB } from "../persistence/db";
  * no stronger than what the engine would conclude from a single item. It stays
  * below CPA_PROGRESS_MASTERY (0.7), so the warm-up alone never moves a child off
  * the concrete presentation, and well below MASTERY_THRESHOLD (0.95), so nothing
- * is marked mastered, nothing unlocks and no Mathling is earned. What it does buy:
+ * is marked mastered, nothing unlocks and no Wonderling is earned. What it does buy:
  * a seeded skill reaches mastery after 2 correct answers instead of 3, so the
  * learner climbs to their real fringe one item sooner per known skill.
  */
@@ -168,7 +168,7 @@ export function placementSeeds(passedGates: SkillId[]): MasteryState {
  * skills actually written with their new state.
  */
 export async function seedPlacement(
-  db: IDBPDatabase<MathlingsDB>,
+  db: IDBPDatabase<WonderlingsDB>,
   passedGates: SkillId[],
 ): Promise<MasteryState> {
   const written: MasteryState = {};

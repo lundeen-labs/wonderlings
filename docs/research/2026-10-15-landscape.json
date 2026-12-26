@@ -10,7 +10,7 @@
   "privacy_risk": "None. It runs locally and in CI, and no data leaves the machine.",
   "status": "playwright 1.6x (verify); @axe-core/playwright not confirmed by search, check npm",
   "what_it_is": "Real-browser E2E runner plus the axe accessibility engine. Playwright is on the 1.6x line in 2026 (1.62.1 stable per one tracker; the exact current version is unconfirmed).",
-  "why_for_mathlings": "CLAUDE.md lists the formal Playwright + axe suite as the main open gap in M2-M5 and the game-engine rebuild. Drag-to-snap, keyboard placement, the celebration beat and the DomBackend mirror are only unit-tested through a testHarness. A real-browser suite closes that, and axe scans catch contrast and ARIA regressions on the SVG Stage buttons. Use the keyboard path (focus + Enter/Space) as the primary test route; use page.mouse for one drag test; run with emulated prefers-reduced-motion and the calm-mode attribute.",
+  "why_for_wonderlings": "CLAUDE.md lists the formal Playwright + axe suite as the main open gap in M2-M5 and the game-engine rebuild. Drag-to-snap, keyboard placement, the celebration beat and the DomBackend mirror are only unit-tested through a testHarness. A real-browser suite closes that, and axe scans catch contrast and ARIA regressions on the SVG Stage buttons. Use the keyboard path (focus + Enter/Space) as the primary test route; use page.mouse for one drag test; run with emulated prefers-reduced-motion and the calm-mode attribute.",
   "verifier_correction": "Add the Node 22, minSdk 24 and Otter requirements. Note that Play's extension form lapses 1 Nov 2026 (about 2 weeks away). Before choosing Capacitor, compare it with a TWA via PWABuilder/Bubblewrap and with the Godot Android export.",
   "sources": [
    "https://testdino.com/playwright-releases",
@@ -30,7 +30,7 @@
   "privacy_risk": "None",
   "status": "Ships with Playwright",
   "what_it_is": "Built-in screenshot comparison against committed baselines.",
-  "why_for_mathlings": "Covers the visual layer (Stage, Pip moods, map locks, ten-frames) at no extra cost, reusing the Playwright install. Pin one browser and one OS image in CI to avoid font-rendering drift. Use it instead of Chromatic or Lost Pixel, which are hosted services that upload screenshots to a third party and add a vendor for no benefit on a solo project.",
+  "why_for_wonderlings": "Covers the visual layer (Stage, Pip moods, map locks, ten-frames) at no extra cost, reusing the Playwright install. Pin one browser and one OS image in CI to avoid font-rendering drift. Use it instead of Chromatic or Lost Pixel, which are hosted services that upload screenshots to a third party and add a vendor for no benefit on a solo project.",
   "verifier_correction": "Add the Node 22, minSdk 24 and Otter requirements. Note that Play's extension form lapses 1 Nov 2026 (about 2 weeks away). Before choosing Capacitor, compare it with a TWA via PWABuilder/Bubblewrap and with the Godot Android export.",
   "sources": [
    "https://playwright.dev/docs/test-snapshots"
@@ -48,7 +48,7 @@
   "privacy_risk": "Low. Screenshots contain no child data, but it adds an unneeded third-party processor.",
   "status": "Not verified this session",
   "what_it_is": "Hosted visual regression services.",
-  "why_for_mathlings": "Duplicates Playwright snapshots, adds a SaaS dependency and a monthly cost at scale. Only worth revisiting if a second designer needs a review UI.",
+  "why_for_wonderlings": "Duplicates Playwright snapshots, adds a SaaS dependency and a monthly cost at scale. Only worth revisiting if a second designer needs a review UI.",
   "verifier_correction": "",
   "sources": [
    "https://www.chromatic.com/pricing"
@@ -66,7 +66,7 @@
   "privacy_risk": "None. Storybook telemetry is on by default, so set `STORYBOOK_DISABLE_TELEMETRY=1`.",
   "status": "Storybook 10.3 to 10.5",
   "what_it_is": "Component workbench. Storybook 10 (Nov 2025) is ESM-only; 10.3 (Mar 2026) added Vite 8 support and a simplified Vitest addon. 10.5 is the latest seen.",
-  "why_for_mathlings": "One story per Pip mood, per manipulative state and per CPA level lets you eyeball and a11y-test pieces without playing to the right skill. The Vitest addon needs Vitest 3 or later and the project already runs Vitest 4.1.7, so stories can double as tests. Note that the mentioned release notes say Vite 8 support arrived in 10.3; the project is on Vite 7.3.3, which Storybook 10 supports as well. Priority is below Playwright because the Stage is already reachable by URL.",
+  "why_for_wonderlings": "One story per Pip mood, per manipulative state and per CPA level lets you eyeball and a11y-test pieces without playing to the right skill. The Vitest addon needs Vitest 3 or later and the project already runs Vitest 4.1.7, so stories can double as tests. Note that the mentioned release notes say Vite 8 support arrived in 10.3; the project is on Vite 7.3.3, which Storybook 10 supports as well. Priority is below Playwright because the Stage is already reachable by URL.",
   "verifier_correction": "Raise to adopt-or-trial with the exact setup: add @vitest/browser-playwright. It can share the Playwright install, so it fits in the same CI job. | Keep as trial with the caveat 'confirm Vite 7.3.3 compatibility in the Storybook 10 docs before installing'.",
   "sources": [
    "https://storybook.js.org/releases/10.3",
@@ -85,7 +85,7 @@
   "privacy_risk": "None",
   "status": "Stable since Vitest 4.0 (22 Oct 2025); needs @vitest/browser-playwright",
   "what_it_is": "Runs tests in a real browser via Playwright provider instead of happy-dom.",
-  "why_for_mathlings": "happy-dom has no layout, no real pointer events and no SVG geometry, which is why the testHarness exists. Browser mode can run the pointer FSM, snap geometry and the Stage drag tests against real layout. Use it for a small interaction/ suite only; keep the 509 happy-dom tests as they are for speed.",
+  "why_for_wonderlings": "happy-dom has no layout, no real pointer events and no SVG geometry, which is why the testHarness exists. Browser mode can run the pointer FSM, snap geometry and the Stage drag tests against real layout. Use it for a small interaction/ suite only; keep the 509 happy-dom tests as they are for speed.",
   "verifier_correction": "Raise to adopt-or-trial with the exact setup: add @vitest/browser-playwright. It can share the Playwright install, so it fits in the same CI job.",
   "sources": [
    "https://vitest.dev/guide/browser/"
@@ -103,7 +103,7 @@
   "privacy_risk": "None",
   "status": "Current",
   "what_it_is": "A workflow on push/PR running npm ci, typecheck, vitest, build, then Playwright + axe against `vite preview`.",
-  "why_for_mathlings": "The repo has no CI in package.json or CLAUDE.md. The gates (509 tests, tsc, build) only run when someone runs them. A workflow makes them mandatory on every branch push, which matters with several Claude sessions editing the same tree. Cache node_modules and Playwright browsers. Add the Godot GUT job separately only if the godot/ build is kept in sync.",
+  "why_for_wonderlings": "The repo has no CI in package.json or CLAUDE.md. The gates (509 tests, tsc, build) only run when someone runs them. A workflow makes them mandatory on every branch push, which matters with several Claude sessions editing the same tree. Cache node_modules and Playwright browsers. Add the Godot GUT job separately only if the godot/ build is kept in sync.",
   "verifier_correction": "",
   "sources": [
    "https://docs.github.com/actions"
@@ -121,7 +121,7 @@
   "privacy_risk": "None when run against a local preview; do not use PageSpeed Insights upload storage for private builds.",
   "status": "Not version-checked",
   "what_it_is": "Lighthouse CI asserts performance/a11y/PWA scores in CI; size-limit fails the build when gzip size exceeds a budget.",
-  "why_for_mathlings": "Targets are tablets on weak hardware and offline PWA. PixiJS 8 plus @pixi/react plus firebase are the likely heavy parts. Set a budget on the initial chunk with Pixi lazy-loaded (it already is) and a Lighthouse a11y floor of 100. The chrome-devtools MCP already offers lighthouse_audit for local runs.",
+  "why_for_wonderlings": "Targets are tablets on weak hardware and offline PWA. PixiJS 8 plus @pixi/react plus firebase are the likely heavy parts. Set a budget on the initial chunk with Pixi lazy-loaded (it already is) and a Lighthouse a11y floor of 100. The chrome-devtools MCP already offers lighthouse_audit for local runs.",
   "verifier_correction": "",
   "sources": [
    "https://github.com/GoogleChrome/lighthouse-ci",
@@ -140,7 +140,7 @@
   "privacy_risk": "None",
   "status": "Biome 2.4.x (secondary source)",
   "what_it_is": "Single Rust tool for linting and formatting. Biome 2.x is current (2.4.x per one 2026 tracker).",
-  "why_for_mathlings": "The repo has no linter or formatter at all (package.json shows none). Biome is one dependency, one config file and fast enough to run in a pre-commit hook. Pick Biome over Oxlint because Oxlint only lints and would need a separate formatter. Turn on the a11y lint group, which catches missing button names and ARIA misuse in the Stage SVGs.",
+  "why_for_wonderlings": "The repo has no linter or formatter at all (package.json shows none). Biome is one dependency, one config file and fast enough to run in a pre-commit hook. Pick Biome over Oxlint because Oxlint only lints and would need a separate formatter. Turn on the a11y lint group, which catches missing button names and ARIA misuse in the Stage SVGs.",
   "verifier_correction": "",
   "sources": [
    "https://www.pkgpulse.com/guides/biome-vs-eslint-vs-oxlint-2026",
@@ -159,7 +159,7 @@
   "privacy_risk": "None",
   "status": "1.30.0 (listing dated May 2026)",
   "what_it_is": "Very fast linter from the Oxc project (1.30.0 seen in one listing).",
-  "why_for_mathlings": "Faster than Biome on large trees but lint-only and unnecessary at this repo size. Skip in favor of Biome.",
+  "why_for_wonderlings": "Faster than Biome on large trees but lint-only and unnecessary at this repo size. Skip in favor of Biome.",
   "verifier_correction": "",
   "sources": [
    "https://toolradar.com/compare/oxlint-vs-biome"
@@ -177,7 +177,7 @@
   "privacy_risk": "None",
   "status": "Not verified this session",
   "what_it_is": "Finds unused files, exports and dependencies in TS projects.",
-  "why_for_mathlings": "The tree has just been through a rebuild that deleted the legacy Pixi*.tsx files and has live items like `firebase` that may be unused. Knip would report dead exports in the 14 domains and unused dependencies (howler is installed for a switched-off audio path). Run it once now and as a CI warning, not a blocker. I did not verify Knip's current version.",
+  "why_for_wonderlings": "The tree has just been through a rebuild that deleted the legacy Pixi*.tsx files and has live items like `firebase` that may be unused. Knip would report dead exports in the 14 domains and unused dependencies (howler is installed for a switched-off audio path). Run it once now and as a CI warning, not a blocker. I did not verify Knip's current version.",
   "verifier_correction": "",
   "sources": [
    "https://knip.dev"
@@ -195,7 +195,7 @@
   "privacy_risk": "Low. The runtime does not phone home. Verify there is no telemetry in the package.",
   "status": "Runtime open source; pricing unconfirmed",
   "what_it_is": "State-machine-driven vector animation. Runtime is open source (@rive-app/webgl2, or react-canvas wrapper; lite wrapper lacks text and audio). The editor has a free tier with limited files; paid prices conflict between sources ($9 to $24 per editor per month).",
-  "why_for_mathlings": "Pip's moods (mood.ts) map directly onto a Rive state machine: inputs for mood, wiggle and celebrate, which removes hand-built SVG tweening. The artist-friendly editor also lets someone who is not writing React author Pip. The runtime draws to canvas or WebGL, so keep the accessible DOM name/live-region on the wrapper, and respect reduced-motion by pausing the artboard. A Rive animation is a single .riv file that works in Capacitor as well. Check the free plan's file limit before committing, and check that .riv assets can be committed to a public repo.",
+  "why_for_wonderlings": "Pip's moods (mood.ts) map directly onto a Rive state machine: inputs for mood, wiggle and celebrate, which removes hand-built SVG tweening. The artist-friendly editor also lets someone who is not writing React author Pip. The runtime draws to canvas or WebGL, so keep the accessible DOM name/live-region on the wrapper, and respect reduced-motion by pausing the artboard. A Rive animation is a single .riv file that works in Capacitor as well. Check the free plan's file limit before committing, and check that .riv assets can be committed to a public repo.",
   "verifier_correction": "Recurring cost: needs your OK. Zero-cost alternative: keep Pip as SVG and animate with the existing tween module or Motion.",
   "sources": [
    "https://rive.app/docs/runtimes",
@@ -215,7 +215,7 @@
   "privacy_risk": "None",
   "status": "Not verified this session",
   "what_it_is": "After Effects exported JSON animations.",
-  "why_for_mathlings": "Fine for one-shot particles but has no state machine for moods and needs After Effects. Rive covers Pip better; the existing particles.ts already handles the celebration burst.",
+  "why_for_wonderlings": "Fine for one-shot particles but has no state machine for moods and needs After Effects. Rive covers Pip better; the existing particles.ts already handles the celebration burst.",
   "verifier_correction": "",
   "sources": [
    "https://lottiefiles.com/"
@@ -233,7 +233,7 @@
   "privacy_risk": "None",
   "status": "motion 12.x (import from motion/react)",
   "what_it_is": "The independent Motion library (spun out in Nov 2024). Install `motion`, import from `motion/react`. Full import is about 34 KB gzipped; LazyMotion with `m` components starts near 4.6 KB and about 17 KB with domAnimation.",
-  "why_for_mathlings": "CLAUDE.md lists Framer Motion shell transitions as an open M5 item. Use it for screen transitions, map region unlocks and the celebration banner only, via LazyMotion, and gate everything through the existing useReducedMotion and calm-mode so it stays under one reduced-motion switch. Do not use it for the Stage drag, which already has its own tween module.",
+  "why_for_wonderlings": "CLAUDE.md lists Framer Motion shell transitions as an open M5 item. Use it for screen transitions, map region unlocks and the celebration banner only, via LazyMotion, and gate everything through the existing useReducedMotion and calm-mode so it stays under one reduced-motion switch. Do not use it for the Stage drag, which already has its own tween module.",
   "verifier_correction": "Say 'motion 12.x, import from motion/react; confirm with npm view motion version before pinning'. The rename and the LazyMotion approach are right.",
   "sources": [
    "https://motion.dev/docs/migration",
@@ -252,7 +252,7 @@
   "privacy_risk": "None",
   "status": "Not verified this session",
   "what_it_is": "General-purpose timeline animation.",
-  "why_for_mathlings": "The repo already has a single reduced-motion-gated tween module and Pixi's ticker. A second timeline engine would split the reduced-motion gate. Skip unless you need complex sequenced timelines.",
+  "why_for_wonderlings": "The repo already has a single reduced-motion-gated tween module and Pixi's ticker. A second timeline engine would split the reduced-motion gate. Skip unless you need complex sequenced timelines.",
   "verifier_correction": "",
   "sources": [
    "https://gsap.com/"
@@ -270,7 +270,7 @@
   "privacy_risk": "None",
   "status": "Not verified this session",
   "what_it_is": "2D skeletal animation with a proprietary editor and a runtime license.",
-  "why_for_mathlings": "Heavy for a single companion and needs a paid editor license. Rive does the same job with a cheaper entry point. Avoid for now.",
+  "why_for_wonderlings": "Heavy for a single companion and needs a paid editor license. Rive does the same job with a cheaper entry point. Avoid for now.",
   "verifier_correction": "",
   "sources": [
    "https://esotericsoftware.com/spine-purchase"
@@ -288,7 +288,7 @@
   "privacy_risk": "None",
   "status": "1.0 (2024), current status not checked",
   "what_it_is": "Official asset pipeline: texture packer (spritesheets via a {tps} folder tag), image compression to webp/avif, compressed textures (basis/ktx2/dds), audio conversion to mp3/ogg via FFmpeg. Reported gaps: Spine atlas and bitmap font issues and no sound-sprite support (2024 sources).",
-  "why_for_mathlings": "Only pays off if the Pixi layer carries many raster assets. The Stage is mostly SVG, so there is little to pack today. Use it later for Pip raster frames or story art. Check the repo for current status first.",
+  "why_for_wonderlings": "Only pays off if the Pixi layer carries many raster assets. The Stage is mostly SVG, so there is little to pack today. Use it later for Pip raster frames or story art. Check the repo for current status first.",
   "verifier_correction": "",
   "sources": [
    "https://github.com/pixijs/assetpack",
@@ -307,7 +307,7 @@
   "privacy_risk": "None. Generation is offline and no child audio is recorded.",
   "status": "Apache-2.0 per a comparison page; confirm on the model card",
   "what_it_is": "Open 82M-parameter TTS model, Apache-2.0, with fixed voices and no cloning. Run once at build time on this machine (RTX 5060 Ti), output to opus/mp3 and pack into a Howler sprite sheet.",
-  "why_for_mathlings": "Audio is switched off behind AUDIO_FEATURE_ENABLED partly because Web Speech voices differ per device, so pre-readers (voice-first requirement) get inconsistent narration. Pre-rendered files give one warm voice everywhere, work offline and avoid browser TTS variance. The prompts are generated from typed activity data, so the full line set is enumerable and can be regenerated in CI. Howler is already installed. Check each voice file's license before shipping, and listen to numbers 0 to 20 carefully since mispronounced numerals are the main risk.",
+  "why_for_wonderlings": "Audio is switched off behind AUDIO_FEATURE_ENABLED partly because Web Speech voices differ per device, so pre-readers (voice-first requirement) get inconsistent narration. Pre-rendered files give one warm voice everywhere, work offline and avoid browser TTS variance. The prompts are generated from typed activity data, so the full line set is enumerable and can be regenerated in CI. Howler is already installed. Check each voice file's license before shipping, and listen to numbers 0 to 20 carefully since mispronounced numerals are the main risk.",
   "verifier_correction": "",
   "sources": [
    "https://www.promptquorum.com/power-local-llm/piper-vs-kokoro-tts",
@@ -327,7 +327,7 @@
   "privacy_risk": "None",
   "status": "GPL-3.0-or-later (current repo)",
   "what_it_is": "Fast local TTS. The current repo is GPL-3.0-or-later (the archived original was MIT); it runs in real time on a Raspberry Pi.",
-  "why_for_mathlings": "A good fallback if Kokoro voices mispronounce. GPL applies to the distributed code, not to generated audio in general, but each voice model carries its own terms. That reading is my own and the search did not confirm it. Needs a license check per voice.",
+  "why_for_wonderlings": "A good fallback if Kokoro voices mispronounce. GPL applies to the distributed code, not to generated audio in general, but each voice model carries its own terms. That reading is my own and the search did not confirm it. Needs a license check per voice.",
   "verifier_correction": "",
   "sources": [
    "https://www.promptquorum.com/power-local-llm/piper-vs-kokoro-tts",
@@ -346,7 +346,7 @@
   "privacy_risk": "ElevenLabs: sends text only, not child data, but is a third party. Low.",
   "status": "Terms not verified",
   "what_it_is": "XTTS is a voice-cloning open model with a non-commercial Coqui Public Model License (from memory, unverified this session). ElevenLabs is a paid hosted TTS.",
-  "why_for_mathlings": "XTTS license terms are a risk for a distributed app. ElevenLabs output is usable only under its plan terms, which were not verified here, and a free no-ads app has no revenue to cover per-character cost. If an ElevenLabs voice is wanted, read the commercial-use and children's-content terms first. Avoid both until that check is done.",
+  "why_for_wonderlings": "XTTS license terms are a risk for a distributed app. ElevenLabs output is usable only under its plan terms, which were not verified here, and a free no-ads app has no revenue to cover per-character cost. If an ElevenLabs voice is wanted, read the commercial-use and children's-content terms first. Avoid both until that check is done.",
   "verifier_correction": "",
   "sources": [
    "https://elevenlabs.io/terms",
@@ -365,7 +365,7 @@
   "privacy_risk": "Medium. Store forms and plugin permissions are the risk. Use zero analytics plugins.",
   "status": "Capacitor 8; Ionic release notes not fetched",
   "what_it_is": "Native shell around the PWA. Capacitor 8 targets Android targetSdk 36 with the edge-to-edge model. Google Play requires new apps and updates to target API 36 from 2026-08-31, with an extension to 2026-11-01.",
-  "why_for_mathlings": "The roadmap plans stores post-v1. Because today is past the August deadline, any Play submission must already target API 36, so use Capacitor 8, not 7. Declare Play's Families / Designed for Children status and answer the Data safety form as no data collected. Apple Kids Category forbids third-party analytics and external links without a parental gate, which the grown-up gate covers. Remove firebase before wrapping unless its use is confirmed. Check the full Families policy text before submitting, since the search returned only summaries.",
+  "why_for_wonderlings": "The roadmap plans stores post-v1. Because today is past the August deadline, any Play submission must already target API 36, so use Capacitor 8, not 7. Declare Play's Families / Designed for Children status and answer the Data safety form as no data collected. Apple Kids Category forbids third-party analytics and external links without a parental gate, which the grown-up gate covers. Remove firebase before wrapping unless its use is confirmed. Check the full Families policy text before submitting, since the search returned only summaries.",
   "verifier_correction": "Add the Node 22, minSdk 24 and Otter requirements. Note that Play's extension form lapses 1 Nov 2026 (about 2 weeks away). Before choosing Capacitor, compare it with a TWA via PWABuilder/Bubblewrap and with the Godot Android export.",
   "sources": [
    "https://developer.android.com/google/play/requirements/target-sdk",
@@ -385,7 +385,7 @@
   "privacy_risk": "High for hosted SDKs; none for the local error log. The search found nothing specific on crash-reporting exemptions, so this is a conservative reading.",
   "status": "Not applicable",
   "what_it_is": "Hosted error tracking with a self-hostable option.",
-  "why_for_mathlings": "The amended COPPA Rule compliance date was 2026-04-22. Crash payloads can carry IP address and device identifiers, and the project's stated rule is no data collection. Ship without it. The cheap alternative is a local error ring buffer in IndexedDB that the grown-up area can export alongside the progress backup, so a parent can send a bug report on purpose.",
+  "why_for_wonderlings": "The amended COPPA Rule compliance date was 2026-04-22. Crash payloads can carry IP address and device identifiers, and the project's stated rule is no data collection. Ship without it. The cheap alternative is a local error ring buffer in IndexedDB that the grown-up area can export alongside the progress backup, so a parent can send a bug report on purpose.",
   "verifier_correction": "",
   "sources": [
    "https://bassberry.com/news/amendments-to-the-coppa-rule-now-in-effect/",
@@ -404,7 +404,7 @@
   "privacy_risk": "None",
   "status": "Not verified this session",
   "what_it_is": "Statechart library with typed actors.",
-  "why_for_mathlings": "The lifecycle is already a small pure reducer (presenting, awaitingAttempt, celebrating, advancing, hinting) with tests. Adding XState would rewrite working, tested code to gain a visualizer. Skip unless the chart grows past about 8 states or adds parallel regions. I did not verify the current XState version.",
+  "why_for_wonderlings": "The lifecycle is already a small pure reducer (presenting, awaitingAttempt, celebrating, advancing, hinting) with tests. Adding XState would rewrite working, tested code to gain a visualizer. Skip unless the chart grows past about 8 states or adds parallel regions. I did not verify the current XState version.",
   "verifier_correction": "",
   "sources": [
    "https://stately.ai/docs/xstate"
@@ -422,7 +422,7 @@
   "privacy_risk": "None",
   "status": "Not verified this session",
   "what_it_is": "Message catalogs with locale switching and plural rules.",
-  "why_for_mathlings": "Story copy, hints, praise and grown-up text live as strings, and with pre-rendered audio each language doubles the audio set. Do the extraction early because it gets harder as copy grows. Number words and plural rules differ in Spanish, and generated word problems need locale-aware templates. Pick the library that tree-shakes messages; I did not compare their current versions this session, so verify before choosing.",
+  "why_for_wonderlings": "Story copy, hints, praise and grown-up text live as strings, and with pre-rendered audio each language doubles the audio set. Do the extraction early because it gets harder as copy grows. Number words and plural rules differ in Spanish, and generated word problems need locale-aware templates. Pick the library that tree-shakes messages; I did not compare their current versions this session, so verify before choosing.",
   "verifier_correction": "",
   "sources": [
    "https://www.i18next.com/",
@@ -441,7 +441,7 @@
   "privacy_risk": "None",
   "status": "Not verified this session",
   "what_it_is": "Automated versioning and changelog generation.",
-  "why_for_mathlings": "A private single-package app that Tyler commits straight to with one-line messages gains little. Use a plain git tag per store release. Revisit when Capacitor builds need version-code bumps.",
+  "why_for_wonderlings": "A private single-package app that Tyler commits straight to with one-line messages gains little. Use a plain git tag per store release. Revisit when Capacitor builds need version-code bumps.",
   "verifier_correction": "",
   "sources": [
    "https://github.com/changesets/changesets"
@@ -459,7 +459,7 @@
   "privacy_risk": "None",
   "status": "See package.json",
   "what_it_is": "Already installed per package.json.",
-  "why_for_mathlings": "Listed so they are not recommended again. Vitest 4.1.7 is current for the Storybook addon (needs 3.0 or later).",
+  "why_for_wonderlings": "Listed so they are not recommended again. Vitest 4.1.7 is current for the Storybook addon (needs 3.0 or later).",
   "verifier_correction": "Raise to adopt-or-trial with the exact setup: add @vitest/browser-playwright. It can share the Playwright install, so it fits in the same CI job.",
   "sources": [
    "E:\\source\\repos\\Apps\\Mathlings\\package.json"
@@ -477,7 +477,7 @@
   "privacy_risk": "Reduces risk; none introduced. Allow 'self' only, with the service worker scope included.",
   "status": "Web standard; Playwright network events are stable",
   "what_it_is": "A CSP meta tag or host header limiting connect-src, script-src and img-src to 'self', plus one E2E test that records every network request across a full session and fails on any non-same-origin host.",
-  "why_for_mathlings": "The firebase hunk shows how a dependency can add data egress silently. A CSP makes any phone-home fail in the browser, and the test makes it fail in CI. It turns 'no data collection' from a claim into an enforced property, and it is the cheapest COPPA control available.",
+  "why_for_wonderlings": "The firebase hunk shows how a dependency can add data egress silently. A CSP makes any phone-home fail in the browser, and the test makes it fail in CI. It turns 'no data collection' from a claim into an enforced property, and it is the cheapest COPPA control available.",
   "verifier_correction": "",
   "sources": [
    "https://playwright.dev/docs/network",
@@ -496,7 +496,7 @@
   "privacy_risk": "None",
   "status": "Current",
   "what_it_is": "Automated update PRs and a vulnerability scan in CI. The repo already exact-pins most dependencies, so updates should arrive as reviewed PRs that run the 509 tests.",
-  "why_for_mathlings": "Exact pins stop drift but also stop security fixes. Two dependencies are caret ranges (vite-plugin-pwa, firebase). A kids app that ships a service worker is a high-trust target. The aikido and sonatype-guide MCPs are available locally (sonatype currently failing auth).",
+  "why_for_wonderlings": "Exact pins stop drift but also stop security fixes. Two dependencies are caret ranges (vite-plugin-pwa, firebase). A kids app that ships a service worker is a high-trust target. The aikido and sonatype-guide MCPs are available locally (sonatype currently failing auth).",
   "verifier_correction": "",
   "sources": [
    "https://docs.github.com/en/code-security/dependabot",
@@ -515,7 +515,7 @@
   "privacy_risk": "Low. Disable host analytics (e.g. Cloudflare Web Analytics) explicitly.",
   "status": "Current",
   "what_it_is": "Serve dist/ as static files only, with security headers (CSP, Permissions-Policy, no cookies), and test PWA offline behaviour in Playwright (context.setOffline).",
-  "why_for_mathlings": "The only hosting config in the repo is Firebase Hosting, which pulls in the Firebase footprint. A plain static host matches the local-first design, and an offline test protects the classroom/tablet use case that vite-plugin-pwa's autoUpdate could regress.",
+  "why_for_wonderlings": "The only hosting config in the repo is Firebase Hosting, which pulls in the Firebase footprint. A plain static host matches the local-first design, and an offline test protects the classroom/tablet use case that vite-plugin-pwa's autoUpdate could regress.",
   "verifier_correction": "",
   "sources": [
    "https://developers.cloudflare.com/pages/",
@@ -534,7 +534,7 @@
   "privacy_risk": "Low with TWA; Medium with Capacitor if any plugin is added",
   "status": "Not version-checked; verify Bubblewrap and PWABuilder current releases",
   "what_it_is": "Three routes to Google Play. TWA wraps the PWA with almost no native code. Capacitor adds a native shell and plugin surface. The Godot build already targets native export.",
-  "why_for_mathlings": "The strand presented Capacitor as the only store route. A TWA keeps one codebase and the React accessible build (TalkBack works), with the smallest plugin and permission surface for the Families policy and Data safety form. Capacitor only wins if native plugins are needed. Decide this before the 1 Nov 2026 Play extension window matters.",
+  "why_for_wonderlings": "The strand presented Capacitor as the only store route. A TWA keeps one codebase and the React accessible build (TalkBack works), with the smallest plugin and permission surface for the Families policy and Data safety form. Capacitor only wins if native plugins are needed. Decide this before the 1 Nov 2026 Play extension window matters.",
   "verifier_correction": "",
   "sources": [
    "https://developer.android.com/google/play/requirements/target-sdk",
@@ -554,7 +554,7 @@
   "privacy_risk": "None (dev-time only)",
   "status": "GUT 9.7.1 (4.7.x); GdUnit4 v7.0.0 on master (4.7/4.7.1/4.8.dev7), v6.2.x for 4.5 to 4.7.1",
   "what_it_is": "GUT is the GDScript test framework the Godot build already uses (29 tests). Its README lists 9.7.1 as the release for Godot 4.7.x (godot_4_7 branch), with JUnit XML output and a CLI. GdUnit4 is the alternative: MIT, a scene runner that simulates mouse, keyboard and touch input, mocking and spying, a GitHub Action, a CLI and JUnit/HTML reports. Its master line (v7.0.0) lists Godot 4.7, 4.7.1 and 4.8.dev7.",
-  "why_for_mathlings": "GUT already passes and targets 4.7.x. The one GdUnit4 feature worth having is the scene runner for simulating drag-to-snap and touch on the boards. Trial it only for input-level tests on one board; migrating 29 working tests gains little.",
+  "why_for_wonderlings": "GUT already passes and targets 4.7.x. The one GdUnit4 feature worth having is the scene runner for simulating drag-to-snap and touch on the boards. Trial it only for input-level tests on one board; migrating 29 working tests gains little.",
   "verifier_correction": "Rephrase to: no child audio is recorded, stored or sent off-device; text-to-speech narration is fine. Any speech-recognition feature needs on-device recognition and legal review. Verify against the FTC/Federal Register text before relying on this. Sources: https://bbbprograms.org/media/insights/blog/coppa-amended , https://www.federalregister.gov/documents/2025/04/22/2025-05904/childrens-online-privacy-protection-rule",
   "sources": [
    "https://github.com/bitwes/Gut",
@@ -573,7 +573,7 @@
   "privacy_risk": "None. Keep signing keystores in encrypted secrets and never commit them.",
   "status": "godot-ci 4.7.2-stable listed on Marketplace; setup-godot 4.7 support unconfirmed, pin version yourself",
   "what_it_is": "godot-ci is a Docker image plus reference workflow that imports, tests, and exports Godot projects (Web, Windows, Android) and can deploy to GitHub Pages or itch.io. Its Marketplace listing shows a 4.7.2-stable release. The repo README I fetched documents the Android keystore-secret flow and a GitLab Pages deploy, but does not state 4.7 support or cross-origin isolation handling. chickensoft-games/setup-godot installs a pinned x.y.z Godot with optional export templates.",
-  "why_for_mathlings": "The repo has no .github folder at all, so neither the 509 vitest tests nor the 29 GUT tests run on push, and the exports in godot/builds are built by hand. A workflow that runs npm test, tsc, godot import plus GUT, then exports Web and Windows would make verify.sh the single gate.",
+  "why_for_wonderlings": "The repo has no .github folder at all, so neither the 509 vitest tests nor the 29 GUT tests run on push, and the exports in godot/builds are built by hand. A workflow that runs npm test, tsc, godot import plus GUT, then exports Web and Windows would make verify.sh the single gate.",
   "verifier_correction": "Confirm which repo the Marketplace action comes from, or use chickensoft-games/setup-godot pinned to 4.7.2 plus the official export templates. Do not claim godot-ci 4.7 support from the repo README.",
   "sources": [
    "https://github.com/abarichello/godot-ci",
@@ -593,7 +593,7 @@
   "privacy_risk": "None; saves stay on device",
   "status": "Godot 4.7 docs",
   "what_it_is": "Per the official 4.7 docs, multithreaded export needs SharedArrayBuffer, a secure context, and Cross-Origin-Opener-Policy: same-origin plus Cross-Origin-Embedder-Policy: require-corp headers. Single-threaded export is the default since 4.3 and is slower. The PWA option adds offline load after first visit and can simulate the isolation headers via service worker. Web is WebGL 2.0 Compatibility renderer only. user:// persistence needs cookies/IndexedDB and fails in private browsing. Audio may need a first interaction.",
-  "why_for_mathlings": "This matches the current setup (single-threaded, PWA). Math boards do not need threads, so avoid the header burden. Saves can silently vanish in private browsing, so surface that in Grown-ups. No accessibility statement appears on the export page.",
+  "why_for_wonderlings": "This matches the current setup (single-threaded, PWA). Math boards do not need threads, so avoid the header burden. Saves can silently vanish in private browsing, so surface that in Grown-ups. No accessibility statement appears on the export page.",
   "verifier_correction": "Rephrase to: no child audio is recorded, stored or sent off-device; text-to-speech narration is fine. Any speech-recognition feature needs on-device recognition and legal review. Verify against the FTC/Federal Register text before relying on this. Sources: https://bbbprograms.org/media/insights/blog/coppa-amended , https://www.federalregister.gov/documents/2025/04/22/2025-05904/childrens-online-privacy-protection-rule | Confirm which repo the Marketplace action comes from, or use chickensoft-games/setup-godot pinned to 4.7.2 plus the official export templates. Do not claim godot-ci 4.7 support from the repo README.",
   "sources": [
    "https://docs.godotengine.org/en/4.7/tutorials/export/exporting_for_web.html"
@@ -611,7 +611,7 @@
   "privacy_risk": "None",
   "status": "Desktop AccessKit since 4.5; web/mobile unverified",
   "what_it_is": "AccessKit screen-reader support was merged for Godot 4.5. The 4.5 dev announcement said further work was needed to integrate with accessibility frameworks for mobile and web. I found no confirmation of web screen-reader support in 4.7 (the web export docs are silent; a forum thread on web accessibility has no confirmed answer). Android accessibility status is also unconfirmed from my sources.",
-  "why_for_mathlings": "The project's accessibility-first rule makes the React DOM build the only accessible browser surface. Before putting Godot on Android or iOS, test each target with TalkBack and VoiceOver directly rather than assuming desktop support carries over.",
+  "why_for_wonderlings": "The project's accessibility-first rule makes the React DOM build the only accessible browser surface. Before putting Godot on Android or iOS, test each target with TalkBack and VoiceOver directly rather than assuming desktop support carries over.",
   "verifier_correction": "Confirm which repo the Marketplace action comes from, or use chickensoft-games/setup-godot pinned to 4.7.2 plus the official export templates. Do not claim godot-ci 4.7 support from the repo README.",
   "sources": [
    "https://godotengine.org/article/dev-snapshot-godot-4-5-dev-3/",
@@ -631,7 +631,7 @@
   "privacy_risk": "None",
   "status": "Dialogic 2, needs Godot 4.5+",
   "what_it_is": "MIT dialogue/visual-novel addon for Godot 4 that requires at least Godot 4.5, with an editor timeline, character management, and tests run in gdUnit4. I could not confirm a current version number.",
-  "why_for_mathlings": "Pip's lines already come from story.gd and share copy with the web app. A timeline tool would fork the copy into a Godot-only format and break the single-source-of-truth for story text. Revisit only if story scenes become branching narrative.",
+  "why_for_wonderlings": "Pip's lines already come from story.gd and share copy with the web app. A timeline tool would fork the copy into a Godot-only format and break the single-source-of-truth for story text. Revisit only if story scenes become branching narrative.",
   "verifier_correction": "",
   "sources": [
    "https://github.com/Dialogic-Godot/dialogic"
@@ -649,7 +649,7 @@
   "privacy_risk": "Low, but native binary adds supply-chain surface",
   "status": "Community GDExtension, unverified",
   "what_it_is": "I found no official Rive runtime for Godot. The Rive forum mentions a community-maintained GDExtension, and a Godot forum thread describes a GDExtension wrapping rive-cpp. Maturity and 4.7/web compatibility are unverified.",
-  "why_for_mathlings": "Pip already animates with tweens and CPUParticles2D. Depending on an unofficial native extension would also complicate the web export. Skip unless Pip needs state-machine animation that tweens cannot give.",
+  "why_for_wonderlings": "Pip already animates with tweens and CPUParticles2D. Depending on an unofficial native extension would also complicate the web export. Skip unless Pip needs state-machine animation that tweens cannot give.",
   "verifier_correction": "Confirm which repo the Marketplace action comes from, or use chickensoft-games/setup-godot pinned to 4.7.2 plus the official export templates. Do not claim godot-ci 4.7 support from the repo README.",
   "sources": [
    "https://rive.app/community/forums/feature-requests/fsyCzA4A9Yar/godot-runtime/ftuSSFcZAlqR",
@@ -668,7 +668,7 @@
   "privacy_risk": "None",
   "status": "Not researched",
   "what_it_is": "Phantom Camera is a camera-control addon, Beehave and LimboAI are behaviour-tree/state-machine addons. I did not research or verify these in this pass.",
-  "why_for_mathlings": "The game is 2D boards with tap and drag, with no camera rig and no NPC AI. These addons solve problems it does not have. Pip's moods are handled by mood.gd.",
+  "why_for_wonderlings": "The game is 2D boards with tap and drag, with no camera rig and no NPC AI. These addons solve problems it does not have. Pip's moods are handled by mood.gd.",
   "verifier_correction": "",
   "sources": [],
   "origin": "researcher"
@@ -684,7 +684,7 @@
   "privacy_risk": "None",
   "status": "Recommendation",
   "what_it_is": "The React PWA has 509 vitest tests, an accessible DOM-backed Stage, and installs from a URL. The Godot build has 7 activities, 29 GUT tests, and Windows plus single-threaded web exports. Both share a skill graph and BKT model, but the logic is written twice (TypeScript and GDScript).",
-  "why_for_mathlings": "Make React the primary and the only browser build, because the browser is where screen-reader users and zero-install adoption are. Use Godot for installable store builds only where its richer feel is worth it. The cost is the duplicated mastery and content logic. Export the skill graph, item families and story copy from the TypeScript source to JSON that Godot loads, with a parity test, so content has one definition. If native store apps are not a near-term goal, freeze Godot at its current state and stop adding features to it. Counter-argument: Godot gives juice and feel that SVG struggles with, and one engine would halve maintenance; but that would require giving up the accessible DOM, which conflicts with accessibility-first.",
+  "why_for_wonderlings": "Make React the primary and the only browser build, because the browser is where screen-reader users and zero-install adoption are. Use Godot for installable store builds only where its richer feel is worth it. The cost is the duplicated mastery and content logic. Export the skill graph, item families and story copy from the TypeScript source to JSON that Godot loads, with a parity test, so content has one definition. If native store apps are not a near-term goal, freeze Godot at its current state and stop adding features to it. Counter-argument: Godot gives juice and feel that SVG struggles with, and one engine would halve maintenance; but that would require giving up the accessible DOM, which conflicts with accessibility-first.",
   "verifier_correction": "Confirm which repo the Marketplace action comes from, or use chickensoft-games/setup-godot pinned to 4.7.2 plus the official export templates. Do not claim godot-ci 4.7 support from the repo README.",
   "sources": [
    "https://docs.godotengine.org/en/4.7/tutorials/export/exporting_for_web.html",
@@ -703,7 +703,7 @@
   "privacy_risk": "Low if no SDKs are added; Google requires all SDKs be approved for child-directed use",
   "status": "Planned in CLAUDE.md",
   "what_it_is": "CLAUDE.md already plans a Capacitor wrap post-v1. It would put the accessible web UI into Android and iOS store apps with platform webview accessibility, instead of exporting Godot to mobile.",
-  "why_for_mathlings": "This keeps one accessible codebase for stores and avoids the unverified AccessKit status on mobile. Compare it against a Godot Android export on TalkBack before committing to either.",
+  "why_for_wonderlings": "This keeps one accessible codebase for stores and avoids the unverified AccessKit status on mobile. Compare it against a Godot Android export on TalkBack before committing to either.",
   "verifier_correction": "",
   "sources": [
    "https://support.google.com/googleplay/android-developer/answer/9893335?hl=en"
@@ -721,7 +721,7 @@
   "privacy_risk": "Primary compliance surface for the Android build",
   "status": "Current policy page; it lists no 2026 changes",
   "what_it_is": "Per Google's policy page: declare target age groups in Play Console; child-only apps must not transmit persistent identifiers (AAID, IMEI, MAC and others), must not request AD_ID on API 33+ and must not request location; all APIs/SDKs must be approved for child-directed use; Data safety and IARC answers must be accurate; the app cannot be just a webview of a website without owner permission; COPPA and GDPR compliance required.",
-  "why_for_mathlings": "The app collects nothing, so it passes by design. Two risks: a Godot or Capacitor export can add the AD_ID or other permissions by default (check the generated manifest), and a pure webview wrapper can be rejected, so the Capacitor build needs genuine native packaging and offline content.",
+  "why_for_wonderlings": "The app collects nothing, so it passes by design. Two risks: a Godot or Capacitor export can add the AD_ID or other permissions by default (check the generated manifest), and a pure webview wrapper can be rejected, so the Capacitor build needs genuine native packaging and offline content.",
   "verifier_correction": "Capacitor wrapping your own PWA is not blocked by that clause. Real Families risks are SDK approval for child-directed use, AD_ID and persistent identifiers (AAID etc.) in the generated manifest, and accurate Data safety / IARC answers. Source: https://support.google.com/googleplay/android-developer/answer/9893335?hl=en",
   "sources": [
    "https://support.google.com/googleplay/android-developer/answer/9893335?hl=en"
@@ -739,8 +739,8 @@
   "privacy_risk": "Low by design",
   "status": "Verify against official guidelines",
   "what_it_is": "Apple's kids page points to guidelines 1.3 and 5.1.4 and describes parental gates for purchases and external links. A 2019 Apple notice, as quoted by a search summary, said Kids Category apps cannot include third-party advertising or analytics and may not transmit data to third parties. I did not read Apple's current official guideline text.",
-  "why_for_mathlings": "No analytics, ads or outbound links means the app fits, and the existing math parental gate covers the Grown-ups area. Re-read the live guideline text before submission and test that the gate cannot be disabled, since forum reports describe rejections on that point.",
-  "verifier_correction": "Official text now verified: Mathlings (no analytics, no ads, no links out) fits. Links out and purchases must sit behind a parental gate, and the gate is not the same as parental consent. Source: https://developer.apple.com/app-store/review/guidelines/",
+  "why_for_wonderlings": "No analytics, ads or outbound links means the app fits, and the existing math parental gate covers the Grown-ups area. Re-read the live guideline text before submission and test that the gate cannot be disabled, since forum reports describe rejections on that point.",
+  "verifier_correction": "Official text now verified: Wonderlings (no analytics, no ads, no links out) fits. Links out and purchases must sit behind a parental gate, and the gate is not the same as parental consent. Source: https://developer.apple.com/app-store/review/guidelines/",
   "sources": [
    "https://developer-mdn.apple.com/kids/",
    "https://developer.apple.com/forums/thread/813791"
@@ -758,7 +758,7 @@
   "privacy_risk": "Directly relevant; do not add voice capture, accounts or cloud sync without legal review",
   "status": "In force; Federal Register 2025-04-22 notice",
   "what_it_is": "The FTC's amendments took effect June 23, 2025, with most compliance required by April 22, 2026 (that date has now passed). Coverage describes new data retention and security requirements, and personal information now includes biometric identifiers such as voiceprints. The final-rule details on verifiable parental consent were not confirmed in my search.",
-  "why_for_mathlings": "Mathlings collects no child data, so retention and consent duties are not triggered. But a voice-first feature that records a child's speech would collect voiceprint-class data. Keep voice input out of scope: narration (text-to-speech) is fine, speech recognition of the child is not.",
+  "why_for_wonderlings": "Wonderlings collects no child data, so retention and consent duties are not triggered. But a voice-first feature that records a child's speech would collect voiceprint-class data. Keep voice input out of scope: narration (text-to-speech) is fine, speech recognition of the child is not.",
   "verifier_correction": "",
   "sources": [
    "https://www.federalregister.gov/documents/2025/04/22/2025-05904/childrens-online-privacy-protection-rule",
@@ -778,7 +778,7 @@
   "privacy_risk": "None if dev-time only and no child data is used as prompt input",
   "status": "Recommendation",
   "what_it_is": "Generate candidate activity items and Pip story lines with an LLM, validate each against the existing Zod activitySchema and the build-failing misconceptionTags and hint-coverage invariants, check the numeric answer with the deterministic gradeAnswer path, then queue the survivors for human review before merging into content/. This is a workflow recommendation, not a tool I verified.",
-  "why_for_mathlings": "The Zod schema plus invariants already reject structurally wrong items, and a solver check rejects wrong math. A human pass catches tone and process-praise violations that no schema sees. Keep generation offline at dev time only: no LLM call in the shipped app, which preserves the no-network, COPPA-clean design.",
+  "why_for_wonderlings": "The Zod schema plus invariants already reject structurally wrong items, and a solver check rejects wrong math. A human pass catches tone and process-praise violations that no schema sees. Keep generation offline at dev time only: no LLM call in the shipped app, which preserves the no-network, COPPA-clean design.",
   "verifier_correction": "",
   "sources": [],
   "origin": "researcher"
@@ -793,8 +793,8 @@
   "cost": "Aseprite and Krita pricing unverified",
   "privacy_risk": "None; licensing risk only",
   "status": "Not verified",
-  "what_it_is": "Hand-authored pixel or vector art in Aseprite or Krita gives an owned, consistent Pip and Mathling set. Image generation can produce concept drafts, but I did not verify the licensing terms of any specific generator or Aseprite's current license.",
-  "why_for_mathlings": "The 8 Mathlings and Pip are core identity, so ownership and style consistency matter more than speed. Do not treat AI output as freely ownable until the generator's terms and the copyrightability position are checked. Prefer a human-finished, version-controlled source file per character, exported to SVG for React and PNG for Godot.",
+  "what_it_is": "Hand-authored pixel or vector art in Aseprite or Krita gives an owned, consistent Pip and Wonderling set. Image generation can produce concept drafts, but I did not verify the licensing terms of any specific generator or Aseprite's current license.",
+  "why_for_wonderlings": "The 8 Wonderlings and Pip are core identity, so ownership and style consistency matter more than speed. Do not treat AI output as freely ownable until the generator's terms and the copyrightability position are checked. Prefer a human-finished, version-controlled source file per character, exported to SVG for React and PNG for Godot.",
   "verifier_correction": "",
   "sources": [],
   "origin": "researcher"
@@ -810,7 +810,7 @@
   "privacy_risk": "None",
   "status": "Unverified",
   "what_it_is": "Small generators for retro sound effects. The jsfxr repo URL I tried returned 404, so I could not confirm its current location or license.",
-  "why_for_mathlings": "Audio is off behind AUDIO_FEATURE_ENABLED and chimes are already synthesized with Web Audio oscillators, so a new tool is not needed yet. If audio returns with assets for Godot, generate them once, commit the files with a license note, and verify the tool's license first.",
+  "why_for_wonderlings": "Audio is off behind AUDIO_FEATURE_ENABLED and chimes are already synthesized with Web Audio oscillators, so a new tool is not needed yet. If audio returns with assets for Godot, generate them once, commit the files with a license note, and verify the tool's license first.",
   "verifier_correction": "",
   "sources": [],
   "origin": "researcher"
@@ -826,7 +826,7 @@
   "privacy_risk": "Low; data never leaves the device unless an adult exports it",
   "status": "Recommendation; builds on existing attempts store",
   "what_it_is": "The app already appends every graded answer to an IndexedDB attempts log. Build a Grown-ups screen that shows mastery, misses and misconception tags from that log, and let the adult export the snapshot (already supported) and share it by hand with the developer during playtests.",
-  "why_for_mathlings": "This gives playtest data (item difficulty, hint usage, abandonment) without any network call or third-party SDK, which satisfies the COPPA, Google Families and Apple Kids rules found above. Reuse the Elo calibration data to flag items that nobody solves first try.",
+  "why_for_wonderlings": "This gives playtest data (item difficulty, hint usage, abandonment) without any network call or third-party SDK, which satisfies the COPPA, Google Families and Apple Kids rules found above. Reuse the Elo calibration data to flag items that nobody solves first try.",
   "verifier_correction": "",
   "sources": [
    "https://support.google.com/googleplay/android-developer/answer/9893335?hl=en",
@@ -845,8 +845,8 @@
   "privacy_risk": "Medium if recordings are made; low with note-taking only",
   "status": "Recommendation",
   "what_it_is": "A short protocol: sessions with a parent present, written consent from the parent, observe without prompting, note where the child hesitates or taps wrong, record only observations (no names, faces or audio), then fix and retest. This is a recommended process, not a verified standard.",
-  "why_for_mathlings": "The research in the project docs is desk research; none of the engine's thresholds (80% success band, hint ladder timing, celebration beat length) have been checked against real children. Five to eight sessions per age band will reveal more than more code. Avoid recording voices or faces, which also keeps you out of the COPPA biometric definition.",
-  "verifier_correction": "Capacitor wrapping your own PWA is not blocked by that clause. Real Families risks are SDK approval for child-directed use, AD_ID and persistent identifiers (AAID etc.) in the generated manifest, and accurate Data safety / IARC answers. Source: https://support.google.com/googleplay/android-developer/answer/9893335?hl=en | Official text now verified: Mathlings (no analytics, no ads, no links out) fits. Links out and purchases must sit behind a parental gate, and the gate is not the same as parental consent. Source: https://developer.apple.com/app-store/review/guidelines/",
+  "why_for_wonderlings": "The research in the project docs is desk research; none of the engine's thresholds (80% success band, hint ladder timing, celebration beat length) have been checked against real children. Five to eight sessions per age band will reveal more than more code. Avoid recording voices or faces, which also keeps you out of the COPPA biometric definition.",
+  "verifier_correction": "Capacitor wrapping your own PWA is not blocked by that clause. Real Families risks are SDK approval for child-directed use, AD_ID and persistent identifiers (AAID etc.) in the generated manifest, and accurate Data safety / IARC answers. Source: https://support.google.com/googleplay/android-developer/answer/9893335?hl=en | Official text now verified: Wonderlings (no analytics, no ads, no links out) fits. Links out and purchases must sit behind a parental gate, and the gate is not the same as parental consent. Source: https://developer.apple.com/app-store/review/guidelines/",
   "sources": [
    "https://www.federalregister.gov/documents/2025/04/22/2025-05904/childrens-online-privacy-protection-rule"
   ],
@@ -863,7 +863,7 @@
   "privacy_risk": "None",
   "status": "Not researched",
   "what_it_is": "Move all child-facing strings and Pip's story lines into keyed message files, translate with human review (an LLM draft is acceptable as a first pass), and render numbers and place-value words per locale. I did not research a specific library in this pass.",
-  "why_for_mathlings": "Voice-first and pre-reader requirements make wording quality more important than in most apps, and machine translation of math language can be wrong. Do this after the content freeze, so strings are not translated twice.",
+  "why_for_wonderlings": "Voice-first and pre-reader requirements make wording quality more important than in most apps, and machine translation of math language can be wrong. Do this after the content freeze, so strings are not translated twice.",
   "verifier_correction": "",
   "sources": [],
   "origin": "researcher"
@@ -879,7 +879,7 @@
   "privacy_risk": "Runtime capture runs targets with your user permissions per the README; use only on your own builds and never with real child data",
   "status": "rea-agents on npm; version not stated on the fetched page",
   "what_it_is": "An MIT-licensed MCP server and CLI, installed with npx rea-agents setup (Node 22.19+, 24.11+ or 26+). Per its README it analyses native binaries via Hopper, Ghidra or IDA, JavaScript/Electron apps, .NET, Android APKs, Flutter, websites, network and packet captures, firmware and SQLite databases, with analysis running locally. The fetched page showed about 271k stars and 68.2k forks and told users to install only from morluto/rea, rea.tools or the rea-agents npm package. The README limits use to lawful research, education, interoperability, software preservation and analysis of software you own or are authorized to examine, and says commercial tools like IDA must be licensed separately.",
-  "why_for_mathlings": "Legitimate uses here: inspect your own Godot web export (wasm, pck contents, request log) to find size or load-time problems; check the built APK or Windows exe for unexpected permissions, embedded SDKs or network endpoints before a Families or Kids submission; audit your own PWA bundle. Not a legitimate use: decompiling a competitor's app to copy its code, assets or content, which risks copyright and terms-of-service violations. Studying a competitor's published behaviour by playing it and reading its store listing and privacy label is fine. For the fork request: as a global setting for all Claude agents it should be installed as a user-scope MCP from the official source rather than a fork, since a fork only helps if you intend to modify it; I did not create one.",
+  "why_for_wonderlings": "Legitimate uses here: inspect your own Godot web export (wasm, pck contents, request log) to find size or load-time problems; check the built APK or Windows exe for unexpected permissions, embedded SDKs or network endpoints before a Families or Kids submission; audit your own PWA bundle. Not a legitimate use: decompiling a competitor's app to copy its code, assets or content, which risks copyright and terms-of-service violations. Studying a competitor's published behaviour by playing it and reading its store listing and privacy label is fine. For the fork request: as a global setting for all Claude agents it should be installed as a user-scope MCP from the official source rather than a fork, since a fork only helps if you intend to modify it; I did not create one.",
   "verifier_correction": "",
   "sources": [
    "https://github.com/morluto/rea"
@@ -897,7 +897,7 @@
   "privacy_risk": "None (dev-time only)",
   "status": "Not installed; pin exact versions per repo convention",
   "what_it_is": "Browser-level end-to-end tests plus automated accessibility scans. package.json has no playwright or axe dependency and there is no e2e/ folder, although CLAUDE.md lists this as the main pending item.",
-  "why_for_mathlings": "The accessibility-first non-negotiable currently rests on jsdom/happy-dom unit tests. Real-browser drag, keyboard and screen-reader-tree checks on Stage.tsx, run on every push via the same GitHub Actions workflow, close the biggest verification gap. Playwright MCP is already connected, so authoring is cheap.",
+  "why_for_wonderlings": "The accessibility-first non-negotiable currently rests on jsdom/happy-dom unit tests. Real-browser drag, keyboard and screen-reader-tree checks on Stage.tsx, run on every push via the same GitHub Actions workflow, close the biggest verification gap. Playwright MCP is already connected, so authoring is cheap.",
   "verifier_correction": "",
   "sources": [
    "E:/source/repos/Apps/Mathlings/CLAUDE.md",
@@ -917,7 +917,7 @@
   "privacy_risk": "None (run against local or preview build)",
   "status": "Not verified in this pass",
   "what_it_is": "Automated Lighthouse runs (PWA installability, accessibility, load size) as a CI gate; chrome-devtools MCP already offers lighthouse_audit locally.",
-  "why_for_mathlings": "Tablet-class devices and offline-first install are core; the Godot web export ships a large wasm, so a size and load budget catches regressions that unit tests cannot.",
+  "why_for_wonderlings": "Tablet-class devices and offline-first install are core; the Godot web export ships a large wasm, so a size and load budget catches regressions that unit tests cannot.",
   "verifier_correction": "",
   "sources": [
    "https://github.com/GoogleChrome/lighthouse-ci"
@@ -935,7 +935,7 @@
   "privacy_risk": "None at runtime (static assets); no child audio involved",
   "status": "",
   "what_it_is": "Generate Pip's prompts once at dev time with an offline open-source TTS, review them, and ship them as static audio files for both React and Godot. Candidate tools were not verified in this pass.",
-  "why_for_mathlings": "The voice-first, pre-reader requirement depends on narration that sounds the same on every tablet; Web Speech voices vary by OS and browser, and audio is currently off behind AUDIO_FEATURE_ENABLED in core/constants.ts. Static files also run in Godot, which cannot use Web Speech, and need no network or child data. Check each voice model's license before shipping.",
+  "why_for_wonderlings": "The voice-first, pre-reader requirement depends on narration that sounds the same on every tablet; Web Speech voices vary by OS and browser, and audio is currently off behind AUDIO_FEATURE_ENABLED in core/constants.ts. Static files also run in Godot, which cannot use Web Speech, and need no network or child data. Check each voice model's license before shipping.",
   "verifier_correction": "",
   "sources": [
    "E:/source/repos/Apps/Mathlings/core/constants.ts"
@@ -953,7 +953,7 @@
   "privacy_risk": "Low if no SDKs added; verify generated manifest",
   "status": "Capacitor version not verified; CLAUDE.md lists wrap as post-v1",
   "what_it_is": "A time-boxed trial that builds the same activity as a Capacitor app and a Godot Android export and tests both with TalkBack on a physical tablet, plus a manifest permission dump of each APK (AD_ID, identifiers).",
-  "why_for_mathlings": "This decides the store path with evidence instead of assumption, since Godot mobile screen-reader support is unconfirmed. The permission dump covers the Google Families AD_ID/identifier rule before submission.",
+  "why_for_wonderlings": "This decides the store path with evidence instead of assumption, since Godot mobile screen-reader support is unconfirmed. The permission dump covers the Google Families AD_ID/identifier rule before submission.",
   "verifier_correction": "",
   "sources": [
    "https://support.google.com/googleplay/android-developer/answer/9893335?hl=en",
@@ -972,7 +972,7 @@
   "privacy_risk": "High if shipped as is: persistent anonymous identifier plus learning data sent to a third party.",
   "status": "firebase ^12.15.0, uncommitted in working tree (git status)",
   "what_it_is": "The working tree adds firebase ^12.15.0, src/firebase.ts (signInAnonymously + Firestore) and firebase.json, imported in shell/App.tsx. It writes child progress to a cloud backend keyed by an anonymous uid.",
-  "why_for_mathlings": "Contradicts the 'no accounts, no data collection' non-negotiable. An anonymous uid tied to a child's learning record is a persistent identifier. Under the amended COPPA Rule it requires direct parental notice, a posted retention policy, a written security program with annual risk assessment, and written assurances from the third party. Apple Kids Category and Google Families also restrict transmitting child identifiers to third parties. Implementation: revert the App.tsx import and delete src/firebase.ts, or move cloud sync behind the parental gate, off by default, with verifiable parental consent and a deletion button. Keep Firebase Hosting only as static hosting, which collects no child data. Note the config holds PLACEHOLDER keys, so nothing ships today and the fix is cheap now.",
+  "why_for_wonderlings": "Contradicts the 'no accounts, no data collection' non-negotiable. An anonymous uid tied to a child's learning record is a persistent identifier. Under the amended COPPA Rule it requires direct parental notice, a posted retention policy, a written security program with annual risk assessment, and written assurances from the third party. Apple Kids Category and Google Families also restrict transmitting child identifiers to third parties. Implementation: revert the App.tsx import and delete src/firebase.ts, or move cloud sync behind the parental gate, off by default, with verifiable parental consent and a deletion button. Keep Firebase Hosting only as static hosting, which collects no child data. Note the config holds PLACEHOLDER keys, so nothing ships today and the fix is cheap now.",
   "verifier_correction": "The uncommitted diff signs every child in anonymously (a persistent uid) and writes mastery, collection and settings to Firestore. That breaks the no-accounts and COPPA-clean promise. It is your work in progress, not committed; see the decision in the report.",
   "sources": [
    "https://www.davispolk.com/insights/client-update/ftc-prioritizes-coppa-enforcement-new-compliance-obligations-take-effect",
@@ -991,7 +991,7 @@
   "privacy_risk": "Low while everything stays on-device; legal review advised before any server feature.",
   "status": "Rule in full effect since 2026-04-22",
   "what_it_is": "Final amendments published 22 April 2025, effective 23 June 2025, full compliance by 22 April 2026. New duties: separate parental consent for third-party disclosure (not for 'integral' disclosures; ads, monetary consideration and AI training never qualify), written information security program, written data retention policy posted on the service, expanded personal information (biometric and government identifiers), expanded parental notice, new consent methods (face match, text-plus).",
-  "why_for_mathlings": "Mathlings avoids most duties by design: IndexedDB only, no PII, no third parties. Keep it that way and say so in a plain-language privacy page in the grown-ups area: what is stored on the device, that nothing leaves it, how to delete it (add a delete-all-data button next to export/restore), and the retention rule (data stays until the parent deletes it). If a mic or camera feature is ever added, treat voice recordings and face data as biometric and process on-device only. The 25 February 2026 FTC policy statement on age-verification-only data is irrelevant unless you add age checks.",
+  "why_for_wonderlings": "Wonderlings avoids most duties by design: IndexedDB only, no PII, no third parties. Keep it that way and say so in a plain-language privacy page in the grown-ups area: what is stored on the device, that nothing leaves it, how to delete it (add a delete-all-data button next to export/restore), and the retention rule (data stays until the parent deletes it). If a mic or camera feature is ever added, treat voice recordings and face data as biometric and process on-device only. The 25 February 2026 FTC policy statement on age-verification-only data is irrelevant unless you add age checks.",
   "verifier_correction": "Keep it as low relevance and mark it 'secondary sources'. Sources: https://www.mayerbrown.com/en/insights/publications/2026/02/ftc-issues-policy-statement-on-age-verification-technologies-under-coppa",
   "sources": [
    "https://www.davispolk.com/insights/client-update/ftc-prioritizes-coppa-enforcement-new-compliance-obligations-take-effect",
@@ -1010,8 +1010,8 @@
   "cost": "Apple developer program $99/yr, Google Play one-off $25, both only at store submission",
   "privacy_risk": "Low with the current architecture.",
   "status": "Apple 1.3 and 5.1.4; Google Families (change effective 2026-08-26 on anonymous chat apps, not relevant here)",
-  "what_it_is": "Apple: choose an age band (5 and under, 6-8, 9-11), no third-party analytics or advertising, no transmission of identifiers, parental gate before purchases, links out or other-app navigation. Google Families: certified ad SDKs only, no personalised ads, no precise location, no device identifier transmission. Both matter only once Mathlings is wrapped with Capacitor.",
-  "why_for_mathlings": "Mathlings already has a parental math gate and no ads. Before the Capacitor wrap: audit every outbound link (the Grown-ups area, any help or privacy links) so each sits behind the gate; add no analytics SDK (including crash reporters that send device IDs); declare the 5-and-under or 6-8 band. Verify the text against Apple's and Google's primary pages, because my search returned only secondary summaries for Apple and one primary page for Google.",
+  "what_it_is": "Apple: choose an age band (5 and under, 6-8, 9-11), no third-party analytics or advertising, no transmission of identifiers, parental gate before purchases, links out or other-app navigation. Google Families: certified ad SDKs only, no personalised ads, no precise location, no device identifier transmission. Both matter only once Wonderlings is wrapped with Capacitor.",
+  "why_for_wonderlings": "Wonderlings already has a parental math gate and no ads. Before the Capacitor wrap: audit every outbound link (the Grown-ups area, any help or privacy links) so each sits behind the gate; add no analytics SDK (including crash reporters that send device IDs); declare the 5-and-under or 6-8 band. Verify the text against Apple's and Google's primary pages, because my search returned only secondary summaries for Apple and one primary page for Google.",
   "verifier_correction": "Say: no PII or device info to third parties; third-party analytics discouraged, narrowly permitted only if no IDFA or identifiers. The age bands (5 and under, 6-8, 9-11) did not appear in the guideline text I read, so cite them to App Store Connect age-rating docs, not 1.3. Source: https://developer.apple.com/app-store/review/guidelines/ | Keep it as low relevance and mark it 'secondary sources'. Sources: https://www.mayerbrown.com/en/insights/publications/2026/02/ftc-issues-policy-statement-on-age-verification-technologies-under-coppa",
   "sources": [
    "https://support.google.com/googleplay/android-developer/answer/9893335?hl=en",
@@ -1031,7 +1031,7 @@
   "privacy_risk": "Low.",
   "status": "In force since 2021-09-02",
   "what_it_is": "Statutory code under section 123 of the Data Protection Act 2018. Key standards: best interests of the child, data protection impact assessment, high-privacy defaults, data minimisation, child-friendly transparency, no nudge techniques that push children to weaken privacy, no detrimental use of data.",
-  "why_for_mathlings": "Fits the product ethos. Do a one-page DPIA (data inventory: settings, mastery state, attempts log; all local) and keep it in docs/. Its 'no nudge techniques' standard supports the existing no-streak rule. Audio narration, if re-enabled, uses the browser Web Speech API: confirm that voice is synthesised locally or by the OS and no text leaves the device, because some browsers route speech synthesis to a cloud service. I only confirmed the first few standards from secondary summaries, so read the ICO text for the rest.",
+  "why_for_wonderlings": "Fits the product ethos. Do a one-page DPIA (data inventory: settings, mastery state, attempts log; all local) and keep it in docs/. Its 'no nudge techniques' standard supports the existing no-streak rule. Audio narration, if re-enabled, uses the browser Web Speech API: confirm that voice is synthesised locally or by the OS and no text leaves the device, because some browsers route speech synthesis to a cloud service. I only confirmed the first few standards from secondary summaries, so read the ICO text for the rest.",
   "verifier_correction": "",
   "sources": [
    "https://tiga.org/?p=9917",
@@ -1051,7 +1051,7 @@
   "privacy_risk": "None.",
   "status": "WCAG 2.2 (W3C Recommendation); levels confirmed on the W3C page",
   "what_it_is": "2.5.7 Dragging Movements (AA): every drag must have a single-pointer non-drag alternative. 2.5.8 Target Size Minimum (AA): at least 24 by 24 CSS px (44 by 44 is the AAA target). 3.2.6 Consistent Help (A): help in the same relative place on each screen. 2.4.11 Focus Not Obscured (AA). 3.3.8 Accessible Authentication (AA): no cognitive test, which the parental math gate is, so offer an alternative.",
-  "why_for_mathlings": "Stage already has tap-to-place beside drag, which satisfies 2.5.7. Set a house minimum of 56 px for child targets (already used for the FactRecall number pad) and 24 px as the hard CI floor. Put Pip's hint button in the same screen position on all seven activities (3.2.6). The parental gate is a cognitive test under 3.3.8: add an alternative such as press-and-hold for 3 seconds or a typed word, so caregivers with dyscalculia are not locked out. Automate with the already planned @axe-core/playwright suite; axe checks 2.5.8 target size.",
+  "why_for_wonderlings": "Stage already has tap-to-place beside drag, which satisfies 2.5.7. Set a house minimum of 56 px for child targets (already used for the FactRecall number pad) and 24 px as the hard CI floor. Put Pip's hint button in the same screen position on all seven activities (3.2.6). The parental gate is a cognitive test under 3.3.8: add an alternative such as press-and-hold for 3 seconds or a typed word, so caregivers with dyscalculia are not locked out. Automate with the already planned @axe-core/playwright suite; axe checks 2.5.8 target size.",
   "verifier_correction": "Downgrade to optional. Offering a non-arithmetic gate (press-and-hold) is still good for caregivers with dyscalculia, but it is not a WCAG failure. Keep 2.5.7, 2.5.8 and 3.2.6 as the real AA items. Source: https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html",
   "sources": [
    "https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/"
@@ -1069,7 +1069,7 @@
   "privacy_risk": "None.",
   "status": "Guidance page current at fetch; research 2013",
   "what_it_is": "Google's building-for-kids guidance: large targets, because motor skills are still developing; simple gestures (tap, drag, swipe); avoid multi-finger, double-tap and pinch; account for unexpected hand and wrist placement (palm rejection). Anthony et al. found children miss small targets more often than adults, with the youngest group in the study worst. The study covers ages 7-10, not 3-8, so treat the exact size as an engineering judgement.",
-  "why_for_mathlings": "Stage pieces should use at least a 56 px hit area, with the visible art smaller if needed (invisible padding), and a 16 px gap between drop targets. Add palm rejection: ignore a pointer whose contact area is large or that arrives while another pointer is active on the arena. Make the drag start threshold bigger for K (about 12 px) than for grade 2, as young children's taps wobble. Test with a real tablet at the target age band before tuning.",
+  "why_for_wonderlings": "Stage pieces should use at least a 56 px hit area, with the visible art smaller if needed (invisible padding), and a 16 px gap between drop targets. Add palm rejection: ignore a pointer whose contact area is large or that arrives while another pointer is active on the arena. Make the drag start threshold bigger for K (about 12 px) than for grade 2, as young children's taps wobble. Test with a real tablet at the target age band before tuning.",
   "verifier_correction": "",
   "sources": [
    "https://developers.google.com/building-for-kids/designing-engaging-apps",
@@ -1086,9 +1086,9 @@
   "effort": "M",
   "cost": "Free (Web Speech) or voice-actor/TTS cost for recorded narration",
   "privacy_risk": "Low if audio is shipped as static files; check Web Speech does not send text to a cloud voice.",
-  "status": "Mathlings audio disabled by kill switch",
+  "status": "Wonderlings audio disabled by kill switch",
   "what_it_is": "Google guidance: icon navigation, always visible, familiar home and back glyphs, no text-only buttons; combine sound, visuals and text because under-5s often cannot read and may not know sound is on. Sago Mini's experience: narration can make children passive listeners, so use voice for instructions and keep play open.",
-  "why_for_mathlings": "Audio is off behind AUDIO_FEATURE_ENABLED, so today a pre-reader gets no spoken prompt. Re-enable a minimal path: a persistent speaker button (replay prompt) per screen, spoken instruction once, then silence during play. Pair every prompt with a picture of the task and a pulse or arrow on the target for the first hint rung. Pre-render narration with a high-quality offline voice (shipped audio files, loaded once) instead of the browser Web Speech API, whose voice quality and cloud routing vary by device. Check with a child that audio-off mode still works end to end.",
+  "why_for_wonderlings": "Audio is off behind AUDIO_FEATURE_ENABLED, so today a pre-reader gets no spoken prompt. Re-enable a minimal path: a persistent speaker button (replay prompt) per screen, spoken instruction once, then silence during play. Pair every prompt with a picture of the task and a pulse or arrow on the target for the first hint rung. Pre-render narration with a high-quality offline voice (shipped audio files, loaded once) instead of the browser Web Speech API, whose voice quality and cloud routing vary by device. Check with a child that audio-off mode still works end to end.",
   "verifier_correction": "",
   "sources": [
    "https://developers.google.com/building-for-kids/designing-engaging-apps",
@@ -1107,7 +1107,7 @@
   "privacy_risk": "None.",
   "status": "hintHighlight listed as pending in CLAUDE.md",
   "what_it_is": "Google guidance: reward completion with visuals, animation and sound; on a wrong answer use positive feedback that lets the child retry fast; point to the right answer with arrows, highlights or pulses, not text; keep sounds and visuals essential.",
-  "why_for_mathlings": "Mathlings has the hint ladder (nudge, strategy, narrowed, worked) and a held celebration beat. The documented gap is the unbuilt hintHighlight overlay in DomBackend: build it, so rung one is a gentle pulse on the relevant piece or slot rather than text. Keep wrong-answer feedback neutral and short ('Let's look again'), never a buzzer.",
+  "why_for_wonderlings": "Wonderlings has the hint ladder (nudge, strategy, narrowed, worked) and a held celebration beat. The documented gap is the unbuilt hintHighlight overlay in DomBackend: build it, so rung one is a gentle pulse on the relevant piece or slot rather than text. Keep wrong-answer feedback neutral and short ('Let's look again'), never a buzzer.",
   "verifier_correction": "",
   "sources": [
    "https://developers.google.com/building-for-kids/designing-engaging-apps"
@@ -1125,7 +1125,7 @@
   "privacy_risk": "None.",
   "status": "Company-reported design stance; no independent efficacy evidence found",
   "what_it_is": "Toca Boca and Sago Mini sell props, not scripts: no points, no levels, no wrong way to play, no third-party ads or in-app purchases (company claims; check current store listings). Sago Mini's release test: does it encourage exploration and imagination, is it intuitive and fun, does it meet quality and safety standards.",
-  "why_for_mathlings": "Add a sandbox 'free play' room per manipulative (ten-frame, number line, base-ten blocks, balance) with no task, no grading, no BKT update. Children explore the concept itself, which is the CPA concrete stage; it also relieves the pressure that every interaction is a quiz. Log nothing to the mastery model from it, so the engine's evidence stays clean. Expose it as a map-corner 'playground', not as a reward.",
+  "why_for_wonderlings": "Add a sandbox 'free play' room per manipulative (ten-frame, number line, base-ten blocks, balance) with no task, no grading, no BKT update. Children explore the concept itself, which is the CPA concrete stage; it also relieves the pressure that every interaction is a quiz. Log nothing to the mastery model from it, so the engine's evidence stays clean. Expose it as a map-corner 'playground', not as a reward.",
   "verifier_correction": "Cite Toca Boca Jr as the closed-ecosystem example, and cite the open-ended, no-score design as the borrowable idea. Do not imply the company is purchase-free. Source: https://apps.apple.com/US/app/id1208138685",
   "sources": [
    "https://www.mothermag.com/?p=68176",
@@ -1145,7 +1145,7 @@
   "privacy_risk": "None.",
   "status": "Partly in place (deterministic rewards, process praise); choice features not built",
   "what_it_is": "Deci, Koestner and Ryan (2001) argue that expected tangible rewards undermine intrinsic motivation, while unexpected rewards and informational praise do not; Lepper, Greene and Nisbett (1973) is the classic child study, with the effect strongest on activities children already enjoyed. The Cameron and Pierce camp disputes the size of the effect, so this is a live debate, not settled.",
-  "why_for_mathlings": "The collection of 8 Mathlings is earned deterministically on mastery, which is an informational competence signal and not a contingent per-task prize. Keep it that way. Do not add 'finish 5 problems to get a sticker' contracts. Add autonomy: let the child pick which region or activity to play next from 2-3 offered, and let them choose Pip's accessories (cosmetic choice, not earned). Describe mastery rewards in competence words ('you can make ten now'), never in ability words ('you're smart').",
+  "why_for_wonderlings": "The collection of 8 Wonderlings is earned deterministically on mastery, which is an informational competence signal and not a contingent per-task prize. Keep it that way. Do not add 'finish 5 problems to get a sticker' contracts. Add autonomy: let the child pick which region or activity to play next from 2-3 offered, and let them choose Pip's accessories (cosmetic choice, not earned). Describe mastery rewards in competence words ('you can make ten now'), never in ability words ('you're smart').",
   "verifier_correction": "",
   "sources": [
    "https://www.selfdeterminationtheory.org/SDT/documents/2001_DeciKoestnerRyan.pdf",
@@ -1164,7 +1164,7 @@
   "privacy_risk": "None.",
   "status": "Concrete-only today; pictorial and abstract variants pending",
   "what_it_is": "A 2025 meta-analysis of 30 single-case studies of CRA in math reports a very large Tau-BC (about 0.99), but that metric is not comparable to Cohen's d and the value looks near ceiling, so verify before citing. A 33-study early-numeracy meta-analysis (Nelson, 2017 dissertation, not peer reviewed) found average g = 0.63, with CRA among the stronger predictors of variance. No meta-analysis compares CRA with other sequences head to head.",
-  "why_for_mathlings": "Evidence supports using CPA but not any specific effect size, so don't quote one in marketing. The code has CPA effectiveLevel but concrete-only visuals (// TODO(cpa)). Finish the representational tier (drawn dots, tally marks, bar models) and the abstract tier (numerals and equations only), and let a child who misses at pictorial drop back to concrete, as the engine already does. Progress up only on mastery, not on a count of attempts.",
+  "why_for_wonderlings": "Evidence supports using CPA but not any specific effect size, so don't quote one in marketing. The code has CPA effectiveLevel but concrete-only visuals (// TODO(cpa)). Finish the representational tier (drawn dots, tally marks, bar models) and the abstract tier (numerals and equations only), and let a child who misses at pictorial drop back to concrete, as the engine already does. Progress up only on mastery, not on a count of attempts.",
   "verifier_correction": "",
   "sources": [
    "https://scholars.uky.edu/en/publications/a-meta-analytic-review-of-the-concrete-representational-abstract-/",
@@ -1183,7 +1183,7 @@
   "privacy_risk": "None.",
   "status": "Evidence base thin for ages 5-8; two sources are opinion pieces",
   "what_it_is": "Worked examples help novices; for learners with more knowledge, direct instruction can hurt (expertise reversal). One preschool science commentary reports the same pattern in very young children, but it is a commentary and not math. Laski argues productive struggle should mean tasks within reach, not just hard ones. I found no meta-analysis on young children for either claim.",
-  "why_for_mathlings": "The 'worked' rung of the hint ladder already shows the solution after a graduated sequence. Add a fading worked example at the start of a new skill (full demonstration, then a half-done task, then the child does it all) and skip it when BKT pKnown is already above about 60% to avoid the reversal. Keep the first miss from ever auto-solving, which is already the rule. Measure it: compare first-try success on the first 5 items of a skill with and without the example, using the attempts log, before making it the default.",
+  "why_for_wonderlings": "The 'worked' rung of the hint ladder already shows the solution after a graduated sequence. Add a fading worked example at the start of a new skill (full demonstration, then a half-done task, then the child does it all) and skip it when BKT pKnown is already above about 60% to avoid the reversal. Keep the first miss from ever auto-solving, which is already the rule. Measure it: compare first-try success on the first 5 items of a skill with and without the example, using the attempts log, before making it the default.",
   "verifier_correction": "",
   "sources": [
    "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2022.1032003/epub",
@@ -1203,7 +1203,7 @@
   "privacy_risk": "None.",
   "status": "Company-reported; grades 3-8, not K-2",
   "what_it_is": "Khan Academy's November 2024 efficacy report (about 350K students, grades 3-8, company analysis) links 30 or more minutes per week to roughly 20% greater-than-expected MAP Growth gains; a cited randomized trial of nearly 11,000 students (Oreopoulos et al., 2024) found gains of 0.12 to 0.22 SD from a year-long mastery learning intervention. No Khan Academy Kids efficacy study turned up. The self-reported company data is correlational.",
-  "why_for_mathlings": "Supports the mastery-gated, no-coverage-pressure design. It does not support a minutes-per-week target, and Mathlings has a no-pressure stance, so don't add a weekly-minutes goal. Use the finding only as a reason to keep short, regular sessions: add an optional 'short and sweet' end-of-session screen after about 10 minutes (a gentle suggestion to stop, not a timer or lockout).",
+  "why_for_wonderlings": "Supports the mastery-gated, no-coverage-pressure design. It does not support a minutes-per-week target, and Wonderlings has a no-pressure stance, so don't add a weekly-minutes goal. Use the finding only as a reason to keep short, regular sessions: add an optional 'short and sweet' end-of-session screen after about 10 minutes (a gentle suggestion to stop, not a timer or lockout).",
   "verifier_correction": "Cite as company-reported, grades 3-8, not K-2. Keep as 'trial' and never use as a minutes-per-week target. Sources: https://blog.khanacademy.org/multiple-studies-show-khan-academy-drives-learning-gains-evidence-for-our-platforms-effectiveness and https://blog.khanacademy.org/?p=18194",
   "sources": [
    "https://blog.khanacademy.org/multiple-studies-show-khan-academy-drives-learning-gains-evidence-for-our-platforms-effectiveness",
@@ -1221,8 +1221,8 @@
   "cost": "Free",
   "privacy_risk": "None.",
   "status": "game/Companion.tsx and game/mood.ts",
-  "what_it_is": "A companion that reflects the child's state (mood.ts), gives process praise and delivers hints is the standard device in Khan Kids and PBS KIDS style apps. I found no primary PBS KIDS design document in this search, so the claim rests on the product pattern and Mathlings' own implementation.",
-  "why_for_mathlings": "Pip already exists with mood and story framing. Keep Pip a helper that models strategy ('I count the tens first') rather than a judge; show Pip's mood only as a response to effort, not to correctness; never show Pip sad after a miss. Add a calm-mode that mutes Pip's idle animation. Test the pre-reader path by watching one child use the app with no adult help and noting where they ask 'what do I do?'.",
+  "what_it_is": "A companion that reflects the child's state (mood.ts), gives process praise and delivers hints is the standard device in Khan Kids and PBS KIDS style apps. I found no primary PBS KIDS design document in this search, so the claim rests on the product pattern and Wonderlings' own implementation.",
+  "why_for_wonderlings": "Pip already exists with mood and story framing. Keep Pip a helper that models strategy ('I count the tens first') rather than a judge; show Pip's mood only as a response to effort, not to correctness; never show Pip sad after a miss. Add a calm-mode that mutes Pip's idle animation. Test the pre-reader path by watching one child use the app with no adult help and noting where they ask 'what do I do?'.",
   "verifier_correction": "",
   "sources": [
    "https://developers.google.com/building-for-kids/designing-engaging-apps"
@@ -1240,7 +1240,7 @@
   "privacy_risk": "Low: all local; no transmission.",
   "status": "Grown-ups area exists with export/restore only",
   "what_it_is": "A grown-ups screen that summarises mastery by skill region, recent practice and spaced-review due dates, computed only from IndexedDB, behind the parental gate, with export/restore and delete-all-data. No accounts, no cloud, no emailed reports.",
-  "why_for_mathlings": "Gives parents the value that account-based apps sell, without collecting anything. Show: skills mastered, currently learning, next review due, and one plain-English suggestion ('Try making ten with 7 and 3 at home with coins'). Show percentages and counts, never a rank against other children. Add a one-tap 'delete all data' and print/PDF progress sheet for teachers, generated locally.",
+  "why_for_wonderlings": "Gives parents the value that account-based apps sell, without collecting anything. Show: skills mastered, currently learning, next review due, and one plain-English suggestion ('Try making ten with 7 and 3 at home with coins'). Show percentages and counts, never a rank against other children. Add a one-tap 'delete all data' and print/PDF progress sheet for teachers, generated locally.",
   "verifier_correction": "",
   "sources": [
    "https://www.davispolk.com/insights/client-update/ftc-prioritizes-coppa-enforcement-new-compliance-obligations-take-effect"
@@ -1258,7 +1258,7 @@
   "privacy_risk": "None.",
   "status": "Stage particles and tween gate in place",
   "what_it_is": "Short tweens, particles and sound on completion, respecting reduced motion. Google's guidance also warns to use only essential sounds and visuals to avoid distracting young children. I found no peer-reviewed study of juice for ages 4-8, so treat this as practice, not evidence.",
-  "why_for_mathlings": "Particles, tweens and a celebration beat exist, and tween() is already gated by reduced-motion and calm mode. Add one rule: only the correct action gets a big effect, and effects never play on exploration (dragging a piece, free play). Cap simultaneous particles and keep the beat under about 2 seconds, so the child's attention returns to the maths.",
+  "why_for_wonderlings": "Particles, tweens and a celebration beat exist, and tween() is already gated by reduced-motion and calm mode. Add one rule: only the correct action gets a big effect, and effects never play on exploration (dragging a piece, free play). Cap simultaneous particles and keep the beat under about 2 seconds, so the child's attention returns to the maths.",
   "verifier_correction": "",
   "sources": [
    "https://developers.google.com/building-for-kids/designing-engaging-apps"
@@ -1275,8 +1275,8 @@
   "cost": "Free",
   "privacy_risk": "None.",
   "status": "Not yet written",
-  "what_it_is": "The amended COPPA Rule requires a posted data retention policy where children's data is collected, and the ICO code requires child-friendly transparency. Even though Mathlings collects nothing, a short statement removes doubt for parents and store reviewers.",
-  "why_for_mathlings": "Add a Privacy page in the parent area and a docs/privacy.md: 'Everything stays on this device. We collect nothing. Delete everything with this button.' Include a parent-readable list of what is stored (settings, mastery numbers, attempt log) and where. App Store Connect and Play Console both ask for a privacy URL, so host the same text as a static page.",
+  "what_it_is": "The amended COPPA Rule requires a posted data retention policy where children's data is collected, and the ICO code requires child-friendly transparency. Even though Wonderlings collects nothing, a short statement removes doubt for parents and store reviewers.",
+  "why_for_wonderlings": "Add a Privacy page in the parent area and a docs/privacy.md: 'Everything stays on this device. We collect nothing. Delete everything with this button.' Include a parent-readable list of what is stored (settings, mastery numbers, attempt log) and where. App Store Connect and Play Console both ask for a privacy URL, so host the same text as a static page.",
   "verifier_correction": "Keep it as low relevance and mark it 'secondary sources'. Sources: https://www.mayerbrown.com/en/insights/publications/2026/02/ftc-issues-policy-statement-on-age-verification-technologies-under-coppa",
   "sources": [
    "https://www.davispolk.com/insights/client-update/ftc-prioritizes-coppa-enforcement-new-compliance-obligations-take-effect",
@@ -1294,8 +1294,8 @@
   "cost": "Free",
   "privacy_risk": "High if shipped (persistent anonymous uid plus learning record to a third party)",
   "status": "firebase ^12.15.0 in working tree; npm latest 13.0.0",
-  "what_it_is": "git status in the Mathlings repo confirms the strand's central finding: package.json, package-lock.json and shell/App.tsx are modified and firebase.json and src/firebase.ts are untracked. package.json pins firebase ^12.15.0; npm latest is now 13.0.0 (published about 6 Oct 2026), so ^12 will not auto-upgrade. Google Play Families requires child-only apps to use only SDKs approved for child-directed services and to disclose data collected through SDKs; the page does not name Firebase, so check Firebase's own child-directed terms before any use.",
-  "why_for_mathlings": "Fix is a revert of the three modified files plus deleting two untracked files, which removes the cause entirely. A gated opt-in sync is only worth building after a decision on verifiable parental consent. Firebase Hosting as static hosting stays acceptable.",
+  "what_it_is": "git status in the Wonderlings repo confirms the strand's central finding: package.json, package-lock.json and shell/App.tsx are modified and firebase.json and src/firebase.ts are untracked. package.json pins firebase ^12.15.0; npm latest is now 13.0.0 (published about 6 Oct 2026), so ^12 will not auto-upgrade. Google Play Families requires child-only apps to use only SDKs approved for child-directed services and to disclose data collected through SDKs; the page does not name Firebase, so check Firebase's own child-directed terms before any use.",
+  "why_for_wonderlings": "Fix is a revert of the three modified files plus deleting two untracked files, which removes the cause entirely. A gated opt-in sync is only worth building after a decision on verifiable parental consent. Firebase Hosting as static hosting stays acceptable.",
   "verifier_correction": "The uncommitted diff signs every child in anonymously (a persistent uid) and writes mastery, collection and settings to Firestore. That breaks the no-accounts and COPPA-clean promise. It is your work in progress, not committed; see the decision in the report.",
   "sources": [
    "https://support.google.com/googleplay/android-developer/answer/9893335?hl=en",
@@ -1314,7 +1314,7 @@
   "privacy_risk": "Low if no age data is requested",
   "status": "Enjoined as of Dec 2025; 2026 appeal status not verified",
   "what_it_is": "Texas SB 2420 (app store age verification and parental consent) was preliminarily enjoined on 23 Dec 2025 before its 1 Jan 2026 start; Texas said it would appeal and I found no appeal outcome. Similar Utah and Louisiana laws are affected. Apple and Google paused planned changes for Texas.",
-  "why_for_mathlings": "Matters only at the Capacitor store wrap. Mathlings never needs a user's age, so the right posture is to not consume age signals at all, avoid collecting birthdate, and re-check the legal status of these laws before submission.",
+  "why_for_wonderlings": "Matters only at the Capacitor store wrap. Wonderlings never needs a user's age, so the right posture is to not consume age signals at all, avoid collecting birthdate, and re-check the legal status of these laws before submission.",
   "verifier_correction": "",
   "sources": [
    "https://www.troutmanprivacy.com/2025/12/federal-district-court-grants-preliminary-injunction-of-texas-app-store-accountability-act/",
@@ -1333,7 +1333,7 @@
   "privacy_risk": "None, reduces risk",
   "status": "Not built",
   "what_it_is": "vite-plugin-pwa with autoUpdate caches the app shell; a real delete-all-data button must clear IndexedDB, localStorage, Cache Storage and unregister the service worker, and export/restore files must be described as parent-held copies.",
-  "why_for_mathlings": "The strand's delete-all-data button recommendation is incomplete without this, and the retention-policy claim ('data stays until the parent deletes it') is only true if delete really clears everything. Add a test that asserts all stores are empty after deletion.",
+  "why_for_wonderlings": "The strand's delete-all-data button recommendation is incomplete without this, and the retention-policy claim ('data stays until the parent deletes it') is only true if delete really clears everything. Add a test that asserts all stores are empty after deletion.",
   "verifier_correction": "",
   "sources": [
    "https://www.davispolk.com/insights/client-update/ftc-prioritizes-coppa-enforcement-new-compliance-obligations-take-effect"
@@ -1351,7 +1351,7 @@
   "privacy_risk": "Low with in-person parental consent and on-device logging only",
   "status": "Not started",
   "what_it_is": "Every efficacy source cited by the strand is company-reported, grades 3-8, or a single-case/dissertation source. None addresses K-2 digital manipulatives. The strand suggested observing one child, which is the right direction but too small to guide design.",
-  "why_for_mathlings": "Plan a small moderated usability session with 5 to 8 children aged 5-8 using the existing local attempts log (first-try success, hint-rung reached) as the measure. No data leaves the device, so it stays COPPA-clean if the family consents in person.",
+  "why_for_wonderlings": "Plan a small moderated usability session with 5 to 8 children aged 5-8 using the existing local attempts log (first-try success, hint-rung reached) as the measure. No data leaves the device, so it stays COPPA-clean if the family consents in person.",
   "verifier_correction": "",
   "sources": [
    "https://blog.khanacademy.org/?p=18194"
@@ -1369,7 +1369,7 @@
   "privacy_risk": "Medium-high: App Store label lists name, email, user ID linked to identity; Common Sense privacy 'Warning' on Big Numbers",
   "status": "Active; subscription via Kahoot! Kids (Kahoot owns DragonBox)",
   "what_it_is": "Kahoot!-owned number-sense apps. Numbers (ages 0-5 label, numbers 1-20): Sandbox, Puzzle (250 add/subtract puzzles revealing a picture), Ladder, Run with 'Nooms' (number characters as blocks). Big Numbers (Common Sense: ages 6+, 'some' educational value): group objects into ones/tens, harvest apples, deliver to Nooms, six worlds, multi-digit carry/borrow. App Store 4.6 stars / 4.4K ratings (Numbers). Requires Kahoot! Kids subscription ($5.99/mo, $35.99/yr family, or $19.99 one-time listed); 7-day trial. Privacy label: name, email, user ID, product interaction linked to identity. Efficacy: no K-2 RCT found; the 2023 AERA Open RCT (3,600+ grade 7) is for the algebra product DragonBox 12+/Algebra 2, and a CMU study called DragonBox 'more smoke than fire'.",
-  "why_for_mathlings": "COPY: discovery-by-play with Noom number-blocks that physically compose (a 'number is a block you build with' model matches Mathlings' ten-frame and base-ten CPA story) and a no-instructions sandbox mode. AVOID: Big Numbers' slow idle/resource-collecting loop and a subscription wall; data linked to identity violates COPPA-clean/no-accounts. Common Sense notes it is hard to start without an adult, so keep Pip's voice-first onboarding.",
+  "why_for_wonderlings": "COPY: discovery-by-play with Noom number-blocks that physically compose (a 'number is a block you build with' model matches Wonderlings' ten-frame and base-ten CPA story) and a no-instructions sandbox mode. AVOID: Big Numbers' slow idle/resource-collecting loop and a subscription wall; data linked to identity violates COPPA-clean/no-accounts. Common Sense notes it is hard to start without an adult, so keep Pip's voice-first onboarding.",
   "verifier_correction": "",
   "sources": [
    "https://apps.apple.com/us/app/kahoot-numbers-by-dragonbox/id1529174508",
@@ -1391,7 +1391,7 @@
   "privacy_risk": "High: data linked to identity, used for advertising; FTC complaint 2021",
   "status": "Active; Core/Plus/Ultra tiers",
   "what_it_is": "Wizard-RPG where answering adaptive math questions powers battles and zone unlocks (levels 1-100); App Store 4.8 stars / 250K ratings, free with IAP (Core $12.99/mo, Plus $19.99/mo, Ultra $25.99/mo; yearly $74.99-$154.99; Magicoin $9.99). Privacy label: contact info, user ID, usage linked to you, used for advertising/marketing. 2021 FTC complaint by 22 groups (Campaign for a Commercial-Free Childhood) over premium-membership marketing to kids; CEO said 95%+ never paid. Claims iKeepSafe COPPA/FERPA badges (vendor listing). No independent ESSA/RCT evidence found.",
-  "why_for_mathlings": "COPY: nothing structural; the only lesson is that a battle wrapper makes 250K parents rate it 4.8 so story framing and visible growth of Pip matter. MUST AVOID: the whole loop, which is variable-reward combat plus ads/upsell that violates no loot/no variable-ratio/no ads/COPPA-clean; math is a toll on the game rather than the game.",
+  "why_for_wonderlings": "COPY: nothing structural; the only lesson is that a battle wrapper makes 250K parents rate it 4.8 so story framing and visible growth of Pip matter. MUST AVOID: the whole loop, which is variable-reward combat plus ads/upsell that violates no loot/no variable-ratio/no ads/COPPA-clean; math is a toll on the game rather than the game.",
   "verifier_correction": "State: Strong (Tier 1) per Evidence for ESSA, 3 studies, avg ~+0.09, RAND RCT +0.11 on NWEA MAP (STAAR +0.07, not significant), grades 3-5, one Texas district. It is not K-2 evidence, so the claim that a CPA ladder is the 'single most evidence-backed improvement' overstates it. Zearn's curriculum is only one CPA-style programme and the trial did not isolate CPA. | Cite as Strong (Tier 1), 4 studies, 346,248 students, avg +0.07, grades 3-6 proven. Do not use it to justify K-2 design claims. | Say: RCT, 587 first graders, strongest effect for math-anxious parents, benefit held at 3 years (UChicago). Treat the 'three months' figure as secondary-source only until checked against the Science paper. | Say 'complaint filed Feb 2021, no outcome found' and 'label lists email, name and usage as linked data used for advertising or marketing; no tracking section'. Drop any wording that implies a finding against Prodigy. | Mark the item 'status unverified for 2026, low value' and drop it from the evidence table. The streaks/hearts lesson is already covered by the non-negotiables and needs no competitor citation.",
   "sources": [
    "https://apps.apple.com/us/app/prodigy-math-game/id950795722",
@@ -1412,8 +1412,8 @@
   "privacy_risk": "Low-medium: claims COPPA compliance; label shows email/name for functionality, not linked to identity for analytics",
   "status": "Active, free",
   "what_it_is": "Nonprofit, 'always 100% free, no ads, no subscriptions' app for ages 2-8: 5,000+ games, books and videos covering reading, math, phonics; four guide characters (Peck owns numbers/counting, Sandy owns puzzles/problem solving); Read To Me in English/Spanish; offline; Head Start and Common Core aligned; 4.8 stars / 132K ratings. Privacy label: identifiers and usage not linked, plus name/email for app functionality (parent account for progress). No independent efficacy study found for the Kids app.",
-  "why_for_mathlings": "COPY: one character per skill family, narrated read-aloud for pre-readers, offline-first and parental controls; Mathlings already shares the free/no-ads posture, so differentiate on manipulatives and BKT mastery. AVOID: optional email/name sign-in (Mathlings stays accountless) and breadth over depth: 5,000 items with no visible mastery gate.",
-  "verifier_correction": "State plainly that Khan Kids' label includes analytics identifiers (user ID, device ID). This strengthens Mathlings' no-analytics differentiator rather than aligning it with Khan Kids. 'Adopt' should be limited to structure ideas (guide character per skill, read-aloud), not data practices.",
+  "why_for_wonderlings": "COPY: one character per skill family, narrated read-aloud for pre-readers, offline-first and parental controls; Wonderlings already shares the free/no-ads posture, so differentiate on manipulatives and BKT mastery. AVOID: optional email/name sign-in (Wonderlings stays accountless) and breadth over depth: 5,000 items with no visible mastery gate.",
+  "verifier_correction": "State plainly that Khan Kids' label includes analytics identifiers (user ID, device ID). This strengthens Wonderlings' no-analytics differentiator rather than aligning it with Khan Kids. 'Adopt' should be limited to structure ideas (guide character per skill, read-aloud), not data practices.",
   "sources": [
    "https://apps.apple.com/us/app/khan-academy-kids/id1378467217",
    "https://terms.law/Privacy-Watchdog/childrens-apps/khan-kids/"
@@ -1431,7 +1431,7 @@
   "privacy_risk": "Medium: accounts and subscriptions; not verified here",
   "status": "Active; ESSA Level III per vendor",
   "what_it_is": "Games-based K-5 adaptive curriculum (ages 2-11), also Splash Jr; App Store about 4.4 stars (2,575 ratings Canadian store; Splash Jr 5,220 US). Subscription about $7.99-$11.99/mo with 7-day trial (third-party blog, unverified); billing complaints reported. Efficacy: vendor reports ESSA Level III (Promising, correlational NC district study 2023-24, in-platform outcomes) and Level IV (rationale); full study not found.",
-  "why_for_mathlings": "COPY: parent/teacher-visible skill report mapped to standards and a placement-style entry so a child starts at the right level (Mathlings has BKT but no exportable standards-mapped report). AVOID: trial-to-auto-renew paywalls and presenting a correlational Tier 3 as 'proven'; Mathlings should label its own evidence honestly.",
+  "why_for_wonderlings": "COPY: parent/teacher-visible skill report mapped to standards and a placement-style entry so a child starts at the right level (Wonderlings has BKT but no exportable standards-mapped report). AVOID: trial-to-auto-renew paywalls and presenting a correlational Tier 3 as 'proven'; Wonderlings should label its own evidence honestly.",
   "verifier_correction": "",
   "sources": [
    "https://www.splashlearn.com/blog/splashlearn-achieves-essa-level-three-certification/",
@@ -1452,7 +1452,7 @@
   "privacy_risk": "Low-medium: no third-party ads claimed; email collected",
   "status": "Active",
   "what_it_is": "Pre-K to grade 2 math app, levels A-H, placement test, parent progress page, mini-games, clocks/calendars; works offline; developer claims COPPA compliance and no third-party ads. Free with IAP; subscriptions about $49.99-$119.99 for 1-2 years. App Store 4.7 stars / 1.1K ratings. Privacy label: email, user ID, device ID, usage not linked to you. No independent efficacy evidence found.",
-  "why_for_mathlings": "COPY: a short placement test that seeds BKT priors (skip mastered content, avoid a first-session slog) and the offline-capable play. AVOID: subscription gating; a placement quiz must not feel like a test or timer.",
+  "why_for_wonderlings": "COPY: a short placement test that seeds BKT priors (skip mastered content, avoid a first-session slog) and the offline-capable play. AVOID: subscription gating; a placement quiz must not feel like a test or timer.",
   "verifier_correction": "State: Strong (Tier 1) per Evidence for ESSA, 3 studies, avg ~+0.09, RAND RCT +0.11 on NWEA MAP (STAAR +0.07, not significant), grades 3-5, one Texas district. It is not K-2 evidence, so the claim that a CPA ladder is the 'single most evidence-backed improvement' overstates it. Zearn's curriculum is only one CPA-style programme and the trial did not isolate CPA. | Cite as Strong (Tier 1), 4 studies, 346,248 students, avg +0.07, grades 3-6 proven. Do not use it to justify K-2 design claims. | Say: RCT, 587 first graders, strongest effect for math-anxious parents, benefit held at 3 years (UChicago). Treat the 'three months' figure as secondary-source only until checked against the Science paper. | Say 'complaint filed Feb 2021, no outcome found' and 'label lists email, name and usage as linked data used for advertising or marketing; no tracking section'. Drop any wording that implies a finding against Prodigy. | Mark the item 'status unverified for 2026, low value' and drop it from the evidence table. The streaks/hearts lesson is already covered by the non-negotiables and needs no competitor citation.",
   "sources": [
    "https://apps.apple.com/us/app/todo-math/id666465255",
@@ -1471,8 +1471,8 @@
   "privacy_risk": "Low: device ID and usage only, not linked",
   "status": "Active, free; last updated 2026-03-24 per tracker",
   "what_it_is": "Free, ad-free five-game K-2 app (Moose Juice, Paint Pet, Pet Bingo, Lost & Found, Dot to Dot) covering counting, addition/subtraction, shapes, with a shop-and-customize reward loop; owned by Khan Academy, all apps free; App Store 4.2 stars / 587 ratings; last updated March 2026. Privacy label: device ID and usage not linked, for functionality only.",
-  "why_for_mathlings": "COPY: the 'run a little shop' context in which counting has a purpose (Moose Juice) plus a non-competitive cosmetic reward; shows sustained free, accountless apps are viable. AVOID: its drill-to-reward structure with little manipulation and no feedback beat.",
-  "verifier_correction": "State: Strong (Tier 1) per Evidence for ESSA, 3 studies, avg ~+0.09, RAND RCT +0.11 on NWEA MAP (STAAR +0.07, not significant), grades 3-5, one Texas district. It is not K-2 evidence, so the claim that a CPA ladder is the 'single most evidence-backed improvement' overstates it. Zearn's curriculum is only one CPA-style programme and the trial did not isolate CPA. | Cite as Strong (Tier 1), 4 studies, 346,248 students, avg +0.07, grades 3-6 proven. Do not use it to justify K-2 design claims. | Say: RCT, 587 first graders, strongest effect for math-anxious parents, benefit held at 3 years (UChicago). Treat the 'three months' figure as secondary-source only until checked against the Science paper. | Say 'complaint filed Feb 2021, no outcome found' and 'label lists email, name and usage as linked data used for advertising or marketing; no tracking section'. Drop any wording that implies a finding against Prodigy. | State plainly that Khan Kids' label includes analytics identifiers (user ID, device ID). This strengthens Mathlings' no-analytics differentiator rather than aligning it with Khan Kids. 'Adopt' should be limited to structure ideas (guide character per skill, read-aloud), not data practices. | Mark the item 'status unverified for 2026, low value' and drop it from the evidence table. The streaks/hearts lesson is already covered by the non-negotiables and needs no competitor citation.",
+  "why_for_wonderlings": "COPY: the 'run a little shop' context in which counting has a purpose (Moose Juice) plus a non-competitive cosmetic reward; shows sustained free, accountless apps are viable. AVOID: its drill-to-reward structure with little manipulation and no feedback beat.",
+  "verifier_correction": "State: Strong (Tier 1) per Evidence for ESSA, 3 studies, avg ~+0.09, RAND RCT +0.11 on NWEA MAP (STAAR +0.07, not significant), grades 3-5, one Texas district. It is not K-2 evidence, so the claim that a CPA ladder is the 'single most evidence-backed improvement' overstates it. Zearn's curriculum is only one CPA-style programme and the trial did not isolate CPA. | Cite as Strong (Tier 1), 4 studies, 346,248 students, avg +0.07, grades 3-6 proven. Do not use it to justify K-2 design claims. | Say: RCT, 587 first graders, strongest effect for math-anxious parents, benefit held at 3 years (UChicago). Treat the 'three months' figure as secondary-source only until checked against the Science paper. | Say 'complaint filed Feb 2021, no outcome found' and 'label lists email, name and usage as linked data used for advertising or marketing; no tracking section'. Drop any wording that implies a finding against Prodigy. | State plainly that Khan Kids' label includes analytics identifiers (user ID, device ID). This strengthens Wonderlings' no-analytics differentiator rather than aligning it with Khan Kids. 'Adopt' should be limited to structure ideas (guide character per skill, read-aloud), not data practices. | Mark the item 'status unverified for 2026, low value' and drop it from the evidence table. The streaks/hearts lesson is already covered by the non-negotiables and needs no competitor citation.",
   "sources": [
    "https://apps.apple.com/us/app/moose-math-duck-duck-moose/id660345152",
    "https://hbook.com/story/moose-math-app-review"
@@ -1490,7 +1490,7 @@
   "privacy_risk": "Low for consumers: school-contracted, FERPA-style; not verified",
   "status": "Active; ESSA Strong (Tier 1) per Evidence for ESSA",
   "what_it_is": "Language-light, spatial-temporal visual puzzles where penguin JiJi crosses a screen when the learner manipulates a visual model; sold to schools. Evidence for ESSA rating Strong: 4 studies, 346,248 students, two cluster RCTs in Southern California (effect +0.09 year one, +0.03 year two; +0.04 grades 3-5), average +0.07. Earlier WestEd quasi-experimental reported effect .13 on scale scores (SRI: ESSA moderate). Mostly grades 3-6 evidence; K-2 content exists.",
-  "why_for_mathlings": "COPY: puzzle-first, text-free tasks where the manipulative IS the problem (feedback is the visual outcome, JiJi walking), which suits pre-readers and Mathlings' accessibility goal; also the most credible third-party-rated evidence base to cite when designing Mathlings' own evaluation. AVOID: school-only sales, no direct-to-child agency or reward layer, and small effects: do not over-claim.",
+  "why_for_wonderlings": "COPY: puzzle-first, text-free tasks where the manipulative IS the problem (feedback is the visual outcome, JiJi walking), which suits pre-readers and Wonderlings' accessibility goal; also the most credible third-party-rated evidence base to cite when designing Wonderlings' own evaluation. AVOID: school-only sales, no direct-to-child agency or reward layer, and small effects: do not over-claim.",
   "verifier_correction": "State: Strong (Tier 1) per Evidence for ESSA, 3 studies, avg ~+0.09, RAND RCT +0.11 on NWEA MAP (STAAR +0.07, not significant), grades 3-5, one Texas district. It is not K-2 evidence, so the claim that a CPA ladder is the 'single most evidence-backed improvement' overstates it. Zearn's curriculum is only one CPA-style programme and the trial did not isolate CPA. | Cite as Strong (Tier 1), 4 studies, 346,248 students, avg +0.07, grades 3-6 proven. Do not use it to justify K-2 design claims. | Say: RCT, 587 first graders, strongest effect for math-anxious parents, benefit held at 3 years (UChicago). Treat the 'three months' figure as secondary-source only until checked against the Science paper. | Say 'complaint filed Feb 2021, no outcome found' and 'label lists email, name and usage as linked data used for advertising or marketing; no tracking section'. Drop any wording that implies a finding against Prodigy. | Mark the item 'status unverified for 2026, low value' and drop it from the evidence table. The streaks/hearts lesson is already covered by the non-negotiables and needs no competitor citation.",
   "sources": [
    "https://evidenceforessa.org/program/st-math-spatial-temporal-math/",
@@ -1510,7 +1510,7 @@
   "privacy_risk": "Low-medium: school accounts; not verified here",
   "status": "Active; Tier 1 per vendor press release citing Evidence for ESSA",
   "what_it_is": "Nonprofit K-5 curriculum (Eureka-aligned) mixing teacher-led lessons with digital lessons featuring Kate and Zearn's concrete-to-pictorial-to-abstract (CPA) progression; free for teachers. Evidence for ESSA 'Strong' (Tier 1) per Zearn July 8, 2025 release, from a RAND RCT 2022-2024, about 10,000 students, 64 schools, grades 3-5, +0.11 SD on NWEA MAP (+0.13 below-proficient). Also vendor-published Tier 2 quasi-experimental district studies.",
-  "why_for_mathlings": "COPY: its explicit CPA lesson sequence (the same concrete-pictorial-abstract ladder Mathlings still stubs with TODO(cpa)) and badge-free, completion-oriented digital lessons. AVOID: a teacher-centred curriculum and assuming an adult runs each session; Mathlings must stand alone.",
+  "why_for_wonderlings": "COPY: its explicit CPA lesson sequence (the same concrete-pictorial-abstract ladder Wonderlings still stubs with TODO(cpa)) and badge-free, completion-oriented digital lessons. AVOID: a teacher-centred curriculum and assuming an adult runs each session; Wonderlings must stand alone.",
   "verifier_correction": "State: Strong (Tier 1) per Evidence for ESSA, 3 studies, avg ~+0.09, RAND RCT +0.11 on NWEA MAP (STAAR +0.07, not significant), grades 3-5, one Texas district. It is not K-2 evidence, so the claim that a CPA ladder is the 'single most evidence-backed improvement' overstates it. Zearn's curriculum is only one CPA-style programme and the trial did not isolate CPA. | Cite as Strong (Tier 1), 4 studies, 346,248 students, avg +0.07, grades 3-6 proven. Do not use it to justify K-2 design claims. | Say: RCT, 587 first graders, strongest effect for math-anxious parents, benefit held at 3 years (UChicago). Treat the 'three months' figure as secondary-source only until checked against the Science paper. | Say 'complaint filed Feb 2021, no outcome found' and 'label lists email, name and usage as linked data used for advertising or marketing; no tracking section'. Drop any wording that implies a finding against Prodigy. | Mark the item 'status unverified for 2026, low value' and drop it from the evidence table. The streaks/hearts lesson is already covered by the non-negotiables and needs no competitor citation.",
   "sources": [
    "https://about.zearn.org/press-releases/evidence-for-essa",
@@ -1530,7 +1530,7 @@
   "privacy_risk": "Medium: privacy label shows Advertising Data and Product Interaction; developer says ad-free",
   "status": "Active; subscription",
   "what_it_is": "Blue Zoo / Alphablocks Ltd apps built on the TV show where each number is a character built from blocks. Numberblocks World: free with IAP, $7.99/mo or $29.99/yr (App Store listing; another snapshot said $39.99/yr), 7-day trial, 4.1 stars / 330 ratings; 90 episodes, number songs, three subitising games, counting in 2s/5s/10s, a quiz by Numberblock 6. Privacy label lists Advertising Data despite 'ad-free' claim. Meet the Numberblobs free with no IAP. No RCT found.",
-  "why_for_mathlings": "COPY: numbers as characters composed of countable blocks, the strongest recognised K-2 'number as structure' metaphor and a model for Pip-adjacent character design; subitising games are a cheap new activity kind. AVOID: IP-dependent show lock-in and video-first passivity; and the ambiguity of a label that lists advertising data.",
+  "why_for_wonderlings": "COPY: numbers as characters composed of countable blocks, the strongest recognised K-2 'number as structure' metaphor and a model for Pip-adjacent character design; subitising games are a cheap new activity kind. AVOID: IP-dependent show lock-in and video-first passivity; and the ambiguity of a label that lists advertising data.",
   "verifier_correction": "",
   "sources": [
    "https://apps.apple.com/us/app/numberblocks-world/id1520827387",
@@ -1549,7 +1549,7 @@
   "privacy_risk": "Unknown for Math: main app permits under-13 accounts via parent email with private profiles per EU guide",
   "status": "2026 status unverified; low value",
   "what_it_is": "Duolingo's math course; announced Aug 2022 for elementary levels, beta on iPhone/iPad; 2026 current status, age rules, and kid-specific data not confirmed by this research. Duolingo's engagement engine is streaks (reported 17M DAUs in June 2023 largely credited to streaks), hearts and leaderboards; Sensor Tower Oct 2023 put churn at 28% (lowest among ed-tech peers). Duolingo ABC (reading, ages 3-6) is ad-free with no IAP. Efficacy for the math course: none found.",
-  "why_for_mathlings": "COPY: only the very short, bite-size session (about 5 min) and instant feedback tone. MUST AVOID: streaks, hearts, leaderboards and loss-aversion nudges, which are exactly Mathlings' banned punitive streak/leaderboard mechanics, and Duolingo's own streak-repair features show the pressure it creates.",
+  "why_for_wonderlings": "COPY: only the very short, bite-size session (about 5 min) and instant feedback tone. MUST AVOID: streaks, hearts, leaderboards and loss-aversion nudges, which are exactly Wonderlings' banned punitive streak/leaderboard mechanics, and Duolingo's own streak-repair features show the pressure it creates.",
   "verifier_correction": "State: Strong (Tier 1) per Evidence for ESSA, 3 studies, avg ~+0.09, RAND RCT +0.11 on NWEA MAP (STAAR +0.07, not significant), grades 3-5, one Texas district. It is not K-2 evidence, so the claim that a CPA ladder is the 'single most evidence-backed improvement' overstates it. Zearn's curriculum is only one CPA-style programme and the trial did not isolate CPA. | Cite as Strong (Tier 1), 4 studies, 346,248 students, avg +0.07, grades 3-6 proven. Do not use it to justify K-2 design claims. | Say: RCT, 587 first graders, strongest effect for math-anxious parents, benefit held at 3 years (UChicago). Treat the 'three months' figure as secondary-source only until checked against the Science paper. | Say 'complaint filed Feb 2021, no outcome found' and 'label lists email, name and usage as linked data used for advertising or marketing; no tracking section'. Drop any wording that implies a finding against Prodigy. | Mark the item 'status unverified for 2026, low value' and drop it from the evidence table. The streaks/hearts lesson is already covered by the non-negotiables and needs no competitor citation.",
   "sources": [
    "https://9to5mac.com/2022/08/26/duolingo-new-app-math-focused-on-kids/",
@@ -1570,7 +1570,7 @@
   "privacy_risk": "Low-medium: school-managed accounts; not verified",
   "status": "Active",
   "what_it_is": "Browser/tablet K-6 'episodes' of short interactive manipulative-style math activities sold to schools (Heinemann distributes in US). Evidence is vendor-promoted: SEG Measurement 2016-17 year-long study with 1,477 students (Matific classes improved more), Henrietta Szold Institute evaluation, Western Sydney University qualitative study, and a May 2026 claim of 25+ peer-reviewed studies. No ESSA tier found.",
-  "why_for_mathlings": "COPY: short, single-concept 'episodes' tagged to a curriculum standard so a teacher or parent can assign one concept. AVOID: classroom-licence model and 25+ studies claim without links; do not cite unverified evidence.",
+  "why_for_wonderlings": "COPY: short, single-concept 'episodes' tagged to a curriculum standard so a teacher or parent can assign one concept. AVOID: classroom-licence model and 25+ studies claim without links; do not cite unverified evidence.",
   "verifier_correction": "",
   "sources": [
    "https://www.matific.com/us/en-us/home/why-matific/validation/",
@@ -1590,7 +1590,7 @@
   "privacy_risk": "Unknown: not checked",
   "status": "Active; subscription",
   "what_it_is": "Online/app K-2 maths lessons paired with Reading Eggs: Mathseeds Monthly $6.99 and Yearly $49.99 on one listing; Reading Eggs + Mathseeds bundle $13.99/mo, $99.99/yr; NZ web price NZ$14.99-19.99/mo after 30-day trial; Reading Eggs app 4.7 stars / 6.4K ratings. Placement test, animated lessons, rewards via eggs/golden acorns. Efficacy and ESSA: not found.",
-  "why_for_mathlings": "COPY: bundled structured lesson-then-practice-then-reward sequence with placement. AVOID: reward currency (eggs/acorns) that drifts into loot dynamics and pricing that locks ordinary families out.",
+  "why_for_wonderlings": "COPY: bundled structured lesson-then-practice-then-reward sequence with placement. AVOID: reward currency (eggs/acorns) that drifts into loot dynamics and pricing that locks ordinary families out.",
   "verifier_correction": "State: Strong (Tier 1) per Evidence for ESSA, 3 studies, avg ~+0.09, RAND RCT +0.11 on NWEA MAP (STAAR +0.07, not significant), grades 3-5, one Texas district. It is not K-2 evidence, so the claim that a CPA ladder is the 'single most evidence-backed improvement' overstates it. Zearn's curriculum is only one CPA-style programme and the trial did not isolate CPA. | Cite as Strong (Tier 1), 4 studies, 346,248 students, avg +0.07, grades 3-6 proven. Do not use it to justify K-2 design claims. | Say: RCT, 587 first graders, strongest effect for math-anxious parents, benefit held at 3 years (UChicago). Treat the 'three months' figure as secondary-source only until checked against the Science paper. | Say 'complaint filed Feb 2021, no outcome found' and 'label lists email, name and usage as linked data used for advertising or marketing; no tracking section'. Drop any wording that implies a finding against Prodigy. | Mark the item 'status unverified for 2026, low value' and drop it from the evidence table. The streaks/hearts lesson is already covered by the non-negotiables and needs no competitor citation.",
   "sources": [
    "https://apps.apple.com/app/id1632175905",
@@ -1610,7 +1610,7 @@
   "privacy_risk": "Low-medium: school-managed accounts",
   "status": "Active; evidence per vendor, partly NCII-reviewed",
   "what_it_is": "School-sold fact-fluency (Reflex, grades 2+) and fraction (Frax) game products. Vendor claims: Tier 2 combined Reflex+Frax Florida district study (60% more likely to meet typical i-Ready growth, 2x aspirational), Digital Promise Tier 3 badges, NCII review of two studies, 2024 state-test study of 35,000+ students (correlational). Reflex is most relevant to K-2 only through grade 2 fact fluency.",
-  "why_for_mathlings": "COPY: adaptive fluency practice built on spaced, low-stakes retrieval, which Mathlings already does with FSRS-lite; adopt the 'fluency zone' idea of showing a child's own growth against their own past only. AVOID: speed-based goals and timed fluency framings, which breach no-timers.",
+  "why_for_wonderlings": "COPY: adaptive fluency practice built on spaced, low-stakes retrieval, which Wonderlings already does with FSRS-lite; adopt the 'fluency zone' idea of showing a child's own growth against their own past only. AVOID: speed-based goals and timed fluency framings, which breach no-timers.",
   "verifier_correction": "State: Strong (Tier 1) per Evidence for ESSA, 3 studies, avg ~+0.09, RAND RCT +0.11 on NWEA MAP (STAAR +0.07, not significant), grades 3-5, one Texas district. It is not K-2 evidence, so the claim that a CPA ladder is the 'single most evidence-backed improvement' overstates it. Zearn's curriculum is only one CPA-style programme and the trial did not isolate CPA. | Cite as Strong (Tier 1), 4 studies, 346,248 students, avg +0.07, grades 3-6 proven. Do not use it to justify K-2 design claims. | Say: RCT, 587 first graders, strongest effect for math-anxious parents, benefit held at 3 years (UChicago). Treat the 'three months' figure as secondary-source only until checked against the Science paper. | Say 'complaint filed Feb 2021, no outcome found' and 'label lists email, name and usage as linked data used for advertising or marketing; no tracking section'. Drop any wording that implies a finding against Prodigy. | Mark the item 'status unverified for 2026, low value' and drop it from the evidence table. The streaks/hearts lesson is already covered by the non-negotiables and needs no competitor citation.",
   "sources": [
    "https://explorelearning.com/research/",
@@ -1630,7 +1630,7 @@
   "privacy_risk": "Low: content delivery; not verified",
   "status": "Nonprofit; app current status not verified",
   "what_it_is": "Nonprofit that sends a daily short story with math problems at three difficulty levels (Wee ones, Little kids, Big kids) for parents and kids to read together. University of Chicago RCT (Science 2015): 40 Chicago-area classrooms; families using the app gained about three months of math achievement in a school year, with the biggest gains for children of math-anxious parents; effect persisted at 3-year follow-up (JEP 2018). Crazy 8s after-school club is separate; I did not verify the app's current store state.",
-  "why_for_mathlings": "COPY: a grown-up co-play mode (read-aloud story problem with a conversation prompt) in the existing gated Grown-ups area; it is the only product here whose parent-involvement mechanism has a peer-reviewed randomized result. AVOID: nothing material; dependency on an engaged parent cannot be the only path for solo play.",
+  "why_for_wonderlings": "COPY: a grown-up co-play mode (read-aloud story problem with a conversation prompt) in the existing gated Grown-ups area; it is the only product here whose parent-involvement mechanism has a peer-reviewed randomized result. AVOID: nothing material; dependency on an engaged parent cannot be the only path for solo play.",
   "verifier_correction": "State: Strong (Tier 1) per Evidence for ESSA, 3 studies, avg ~+0.09, RAND RCT +0.11 on NWEA MAP (STAAR +0.07, not significant), grades 3-5, one Texas district. It is not K-2 evidence, so the claim that a CPA ladder is the 'single most evidence-backed improvement' overstates it. Zearn's curriculum is only one CPA-style programme and the trial did not isolate CPA. | Cite as Strong (Tier 1), 4 studies, 346,248 students, avg +0.07, grades 3-6 proven. Do not use it to justify K-2 design claims. | Say: RCT, 587 first graders, strongest effect for math-anxious parents, benefit held at 3 years (UChicago). Treat the 'three months' figure as secondary-source only until checked against the Science paper. | Say 'complaint filed Feb 2021, no outcome found' and 'label lists email, name and usage as linked data used for advertising or marketing; no tracking section'. Drop any wording that implies a finding against Prodigy. | Mark the item 'status unverified for 2026, low value' and drop it from the evidence table. The streaks/hearts lesson is already covered by the non-negotiables and needs no competitor citation.",
   "sources": [
    "https://socialsciences.uchicago.edu/node/4472",
@@ -1650,8 +1650,8 @@
   "privacy_risk": "Low: app collects little; not verified",
   "status": "Active; Educational App Store reviewed Sept 2024",
   "what_it_is": "Animated-monster number app: ferris wheel picks 1-25, child drags the numeral to a slot and wakes the monster by touching its eye; animations show quantity and simple addition; tens/ones eyes explore multi-digit numbers; 'no high scores or failures'. Free with 1-5; 6-25 for $6.99; 6-100 for $14.99 (educationalappstore, 4.0 stars). Endless Learning Academy is a separate subscription ($7.99/mo or $89.99 lifetime per a review quote, 7-day trial). Montessori-style but not a verified Montessori product. No efficacy evidence found.",
-  "why_for_mathlings": "COPY: a fail-free explore mode where every numeral has a quantity animation and a tens/ones view, exactly what the CPA concrete tier needs; the 'no high scores' stance is the closest to Mathlings' non-negotiables. AVOID: selling numeric ranges as separate purchases, which fragments the mastery path.",
-  "verifier_correction": "State plainly that Khan Kids' label includes analytics identifiers (user ID, device ID). This strengthens Mathlings' no-analytics differentiator rather than aligning it with Khan Kids. 'Adopt' should be limited to structure ideas (guide character per skill, read-aloud), not data practices.",
+  "why_for_wonderlings": "COPY: a fail-free explore mode where every numeral has a quantity animation and a tens/ones view, exactly what the CPA concrete tier needs; the 'no high scores' stance is the closest to Wonderlings' non-negotiables. AVOID: selling numeric ranges as separate purchases, which fragments the mastery path.",
+  "verifier_correction": "State plainly that Khan Kids' label includes analytics identifiers (user ID, device ID). This strengthens Wonderlings' no-analytics differentiator rather than aligning it with Khan Kids. 'Adopt' should be limited to structure ideas (guide character per skill, read-aloud), not data practices.",
   "sources": [
    "https://www.educationalappstore.com/app/endless-numbers",
    "https://apps.apple.com/app/id1034523226"
@@ -1669,7 +1669,7 @@
   "privacy_risk": "High: data linked to identity incl. name and email for personalisation",
   "status": "Active; app count inconsistent across listings",
   "what_it_is": "Kahoot!'s family subscription bundling DragonBox Numbers, Big Numbers and other early-learning apps; listings disagree on count (Big Numbers says 3 apps, Numbers says 7). Kahoot! Kids Monthly $5.99, Plus for Family Annual $35.99, one-time $19.99 on Numbers listing; Big Numbers has a 7-day trial. Privacy label: name, email, user ID, product interaction linked to identity for analytics, personalisation and functionality. Common Sense privacy rating: Warning on Big Numbers (as snippet-reported).",
-  "why_for_mathlings": "COPY: the family-bundle idea does not apply (Mathlings is free). The takeaway is that Kahoot's trial-then-paywall plus identity-linked data is the model Mathlings explicitly positions against, which is a marketing contrast. AVOID: any identity-linked analytics and product personalisation based on child data.",
+  "why_for_wonderlings": "COPY: the family-bundle idea does not apply (Wonderlings is free). The takeaway is that Kahoot's trial-then-paywall plus identity-linked data is the model Wonderlings explicitly positions against, which is a marketing contrast. AVOID: any identity-linked analytics and product personalisation based on child data.",
   "verifier_correction": "",
   "sources": [
    "https://apps.apple.com/us/app/kahoot-numbers-by-dragonbox/id1529174508",
@@ -1680,7 +1680,7 @@
  },
  {
   "strand": "competitors",
-  "name": "Uncommitted Firebase anonymous auth + Firestore in Mathlings (internal conflict with COPPA-clean / no-accounts)",
+  "name": "Uncommitted Firebase anonymous auth + Firestore in Wonderlings (internal conflict with COPPA-clean / no-accounts)",
   "category": "internal compliance risk",
   "verdict": "avoid",
   "impact": 5,
@@ -1689,7 +1689,7 @@
   "privacy_risk": "",
   "status": "",
   "what_it_is": "package.json now has firebase ^12.15.0. A new untracked src/firebase.ts calls signInAnonymously and getFirestore with PLACEHOLDER config. shell/App.tsx imports auth, firestore, onAuthStateChanged and setDoc. firebase.json is also untracked. These changes are uncommitted in the working tree.",
-  "why_for_mathlings": "Anonymous auth assigns a persistent uid and Firestore writes progress to a Google-hosted backend. That contradicts the stated non-negotiables (no accounts, no data collection, local-first IndexedDB, COPPA-clean). The strand's whole competitive positioning ('free, no accounts, no data') would no longer be true. Fix: remove firebase from package.json, src/firebase.ts and shell/App.tsx, or keep it out of the shipped build and use the existing JSON export/restore for backup. If cloud sync is wanted, it needs a COPPA review (verifiable parental consent, data minimisation) first.",
+  "why_for_wonderlings": "Anonymous auth assigns a persistent uid and Firestore writes progress to a Google-hosted backend. That contradicts the stated non-negotiables (no accounts, no data collection, local-first IndexedDB, COPPA-clean). The strand's whole competitive positioning ('free, no accounts, no data') would no longer be true. Fix: remove firebase from package.json, src/firebase.ts and shell/App.tsx, or keep it out of the shipped build and use the existing JSON export/restore for backup. If cloud sync is wanted, it needs a COPPA review (verifiable parental consent, data minimisation) first.",
   "verifier_correction": "The uncommitted diff signs every child in anonymously (a persistent uid) and writes mastery, collection and settings to Firestore. That breaks the no-accounts and COPPA-clean promise. It is your work in progress, not committed; see the decision in the report.",
   "sources": [
    "E:/source/repos/Apps/Mathlings/src/firebase.ts",
@@ -1709,7 +1709,7 @@
   "privacy_risk": "",
   "status": "",
   "what_it_is": "TODO(cpa) remains in scenes/balanceScene.ts:141 and scenes/baseTenScene.ts:220 (pictorial variants render concrete only). The strand's 'build the CPA ladder' recommendation is valid, but the work is two scene builders plus player/cpa, not a new system. effectiveLevel and the drop-to-concrete fallback already exist.",
-  "why_for_mathlings": "Scopes the top recommendation as an S/M task and avoids duplicating cpa.ts.",
+  "why_for_wonderlings": "Scopes the top recommendation as an S/M task and avoids duplicating cpa.ts.",
   "verifier_correction": "",
   "sources": [
    "E:/source/repos/Apps/Mathlings/scenes/balanceScene.ts",
@@ -1728,7 +1728,7 @@
   "privacy_risk": "",
   "status": "",
   "what_it_is": "A search for subitis*, placement, sandbox and explore mode in the ts/tsx/gd source found only incidental matches (DomBackend, baseTenScene). So the strand's sandbox, subitising (8th kind) and placement recommendations are not already implemented. Placement seeding must be silent, untimed and stored only in IndexedDB.",
-  "why_for_mathlings": "Confirms these are genuine additions and not duplicates of existing work.",
+  "why_for_wonderlings": "Confirms these are genuine additions and not duplicates of existing work.",
   "verifier_correction": "",
   "sources": [
    "E:/source/repos/Apps/Mathlings/interaction/backends/DomBackend.tsx"
@@ -1746,7 +1746,7 @@
   "privacy_risk": "",
   "status": "",
   "what_it_is": "The strand lists many vendor-asserted tiers (SplashLearn Level III, Matific, Reflex) and several 'not verified' privacy items. Only the ST Math, Zearn, Khan Kids and Prodigy figures were re-checked here against primary pages. Everything else in the table is still unverified.",
-  "why_for_mathlings": "Mathlings' own claims must stay honest. Do not cite unverified competitor evidence or prices in any user-facing or marketing copy until each is checked against a primary source.",
+  "why_for_wonderlings": "Wonderlings' own claims must stay honest. Do not cite unverified competitor evidence or prices in any user-facing or marketing copy until each is checked against a primary source.",
   "verifier_correction": "",
   "sources": [
    "https://www.evidenceforessa.org/program/st-math-spatial-temporal-math/",

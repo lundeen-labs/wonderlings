@@ -5,7 +5,7 @@
 
 ## Who it is for
 
-- **The child (4-8, often a pre-reader):** plays Mathlings on the family phone or a tablet, in the
+- **The child (4-8, often a pre-reader):** plays Wonderlings on the family phone or a tablet, in the
   car or on the couch, with no Wi-Fi.
 - **The grown-up:** installs it, sets calm / reduce motion / sound, moves progress between devices,
   plays together using the co-play cards.

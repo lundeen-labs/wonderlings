@@ -1,11 +1,11 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { MATHLINGS } from "./catalog";
+import { WONDERLINGS } from "./catalog";
 import { FriendshipMoment } from "./FriendshipMoment";
 
 describe("FriendshipMoment", () => {
   it("shows only the mastered skill's own place animal: no butterfly flies in from elsewhere", () => {
-    for (const m of MATHLINGS) {
+    for (const m of WONDERLINGS) {
       const { unmount } = render(<FriendshipMoment earned={[m]} owned={new Set([m.id])} reducedMotion calmMode />);
       const card = screen.getByTestId("celebration");
       const drawn = [...card.querySelectorAll("[data-animal]")].map((el) => el.getAttribute("data-animal"));

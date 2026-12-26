@@ -21,9 +21,9 @@ def _():
 def _(mo):
     mo.md(
         """
-# Mathlings: tooling and competitor landscape (2026-10-15)
+# Wonderlings: tooling and competitor landscape (2026-10-15)
 
-**Problem.** Mathlings works and is well tested, but nobody has asked which tools, pipelines and
+**Problem.** Wonderlings works and is well tested, but nobody has asked which tools, pipelines and
 competitor ideas would most improve it next, or which ones would break its promises (no accounts,
 no data collection, no timers, no streaks).
 
@@ -82,7 +82,7 @@ def _(con, effort_weight, impact_weight, search_box, strand_pick, verdict_pick):
         """
         SELECT name, strand, category, verdict, impact, effort,
                impact * ? - effort_points * ? AS priority_score,
-               cost, privacy_risk, verifier_correction, why_for_mathlings, what_it_is, status,
+               cost, privacy_risk, verifier_correction, why_for_wonderlings, what_it_is, status,
                effort_points, origin, source_count,
                effort_points + (hash(name) % 100) / 250.0 - 0.2 AS effort_jittered,
                impact + (hash(name || 'y') % 100) / 300.0 - 0.17 AS impact_jittered
@@ -111,7 +111,7 @@ def _(alt, mo, ranked):
         .mark_point(size=160, filled=True, opacity=0.85)
         .encode(
             x=alt.X("effort_jittered:Q", title="Effort (1 = small, 2 = medium, 3 = large)", scale=alt.Scale(domain=[0.5, 3.5])),
-            y=alt.Y("impact_jittered:Q", title="Impact on Mathlings (1 to 5)", scale=alt.Scale(domain=[0.5, 5.5])),
+            y=alt.Y("impact_jittered:Q", title="Impact on Wonderlings (1 to 5)", scale=alt.Scale(domain=[0.5, 5.5])),
             color=alt.Color("verdict:N", scale=_palette, title="Verdict"),
             shape=alt.Shape("strand:N", scale=_shapes, title="Strand"),
             tooltip=["name", "verdict", "impact", "effort", "priority_score", "cost", "verifier_correction"],
@@ -165,7 +165,7 @@ def _(detail_pick, mo, ranked):
             f"**Verdict:** {_r['verdict']} · **Impact:** {_r['impact']} of 5 · **Effort:** {_r['effort']} · "
             f"**Cost:** {_r['cost'] or 'n/a'}\n\n"
             f"**What it is.** {_r['what_it_is']}\n\n"
-            f"**Why for Mathlings.** {_r['why_for_mathlings']}\n\n"
+            f"**Why for Wonderlings.** {_r['why_for_wonderlings']}\n\n"
             f"**Privacy risk.** {_r['privacy_risk'] or 'n/a'}\n\n"
             f"**Verifier correction.** {_r['verifier_correction'] or 'none: the verifier confirmed it or did not check it'}\n\n"
             f"**Status checked.** {_r['status'] or 'n/a'} · **Sources cited:** {_r['source_count']}"
@@ -234,7 +234,7 @@ def _(con, mo):
 def _(con, mo):
     _comp = con.execute(
         """
-        SELECT name, verdict, impact, cost, privacy_risk, why_for_mathlings, verifier_correction
+        SELECT name, verdict, impact, cost, privacy_risk, why_for_wonderlings, verifier_correction
         FROM landscape WHERE strand = 'competitors' ORDER BY impact DESC, name
         """
     ).df()

@@ -1,4 +1,4 @@
-# ADR: Mathlings mobile companion app
+# ADR: Wonderlings mobile companion app
 
 - **Status:** accepted, 2026-10-31; approved by the Product owner (Tyler Lundeen), 2026-10-31
 - **Zoho:** Mathlings (JE-25) · LG01 (this decision), M02 (device matrix), M01 (scaffold)
@@ -6,7 +6,7 @@
 
 ## Context
 
-Mathlings ships as a web PWA (React 19 + Vite) and a Godot 4 Windows build. It now needs a mobile
+Wonderlings ships as a web PWA (React 19 + Vite) and a Godot 4 Windows build. It now needs a mobile
 companion: the same K-2 game installable from the App Store and Google Play, so a child can play on a
 phone or tablet. The project's non-negotiables constrain the choice: accessibility-first (screen
 readers, dyslexia font, reduce motion), COPPA-clean (no accounts, no child data leaving the device),
@@ -49,9 +49,9 @@ parent-gated grown-up area; it is not a separate app.
 
 Build targets: Android compileSdk / targetSdk 36; iOS deployment target 15.0.
 
-## Not applicable to Mathlings
+## Not applicable to Wonderlings
 
-Mathlings is single-user and local-first: one child's progress lives in IndexedDB on one device, and
+Wonderlings is single-user and local-first: one child's progress lives in IndexedDB on one device, and
 moves between devices only as a grown-up's exported file. So:
 
 - **Realtime updates (Zoho C28):** not applicable. No shared or multi-device live editing exists.

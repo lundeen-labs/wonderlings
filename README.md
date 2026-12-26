@@ -1,6 +1,6 @@
-# Mathlings
+# Wonderlings
 
-A free, no-accounts, web + tablet PWA (Progressive Web App) that teaches **K-2 math** by letting kids manipulate the concept itself — ten-frames, number lines, base-ten blocks, balance scales — over an adaptive mastery engine, with a pet/avatar reward layer (the "Mathlings"). No timers, no streaks, no ads, no data collection.
+A free, no-accounts, web + tablet PWA (Progressive Web App) that teaches **K-2 math** by letting kids manipulate the concept itself — ten-frames, number lines, base-ten blocks, balance scales — over an adaptive mastery engine, with a pet/avatar reward layer (the "Wonderlings"). No timers, no streaks, no ads, no data collection.
 
 ## What it is
 
@@ -39,7 +39,7 @@ Domain-driven flat — each domain lives at the repo root (not under `src/`), ma
 | `interaction/` | Backend-agnostic direct-manipulation runtime — `geometry`, `pointer` FSM, `arena`, `scene` (Entity/SnapTarget), magnetic `snap`, gated `tween`, `useInteraction`, `backends/` (`DomBackend` mirror + lazy `PixiBackend`) |
 | `manipulatives/` | Seven renderers: `TenFrame`, `NumberLine`, `BaseTenBlocks`, `BalanceScale`, `MakeTen` (scene adapters), `Counters` + `FactRecall` (DOM-only) |
 | `scenes/` | Per-renderer scene builders for the runtime, each `(activity, cpaLevel) -> Scene` with a pure `deriveAnswer` |
-| `rewards/` | Mathling `catalog` (8 creatures + `REGIONS`), deterministic `award` (earn on mastery), `CollectionView` |
+| `rewards/` | Wonderling `catalog` (8 creatures + `REGIONS`), deterministic `award` (earn on mastery), `CollectionView` |
 | `settings/` | `Settings` model + Zod-validated load/save + `SettingsView` (calm / reduce-motion / sound) |
 | `worldmap/` | `WorldMapView` home — regions = skill clusters with per-region mastery progress |
 | `parent/` | Parental `gate` (a×b challenge) + `ParentalGate` + `ParentArea` (export / restore-from-file) |
@@ -48,7 +48,7 @@ Domain-driven flat — each domain lives at the repo root (not under `src/`), ma
 | `shell/` | View-state `App` (home/activity/collection/parent/settings, gate-guarded) + `session` loop (interleave new-learning + spaced-review, grade, persist, award, log) |
 | `src/` | Thin entry — `main.tsx` -> `App.tsx` re-export shim -> `shell/App`; `index.css` is the Tailwind + `@theme` token entry |
 | `docs/` | Spec, plans (M1-M5), research, deployment checklist |
-| `public/` | PWA icons + favicon (`favicon.ico`, `apple-touch-icon.png`, `mathlings-icon-{192,512}.png`) |
+| `public/` | PWA icons + favicon (`favicon.ico`, `apple-touch-icon.png`, `wonderlings-icon-{192,512}.png`) |
 
 ## Getting started
 
@@ -98,8 +98,8 @@ No timers, no punitive streaks, no leaderboards, no loot/variable-ratio rewards.
 
 ## Key docs
 
-- Design spec: `docs/superpowers/specs/2026-05-28-mathlings-design.md`
-- M1 plan: `docs/superpowers/plans/2026-05-28-mathlings-m1-foundation.md`
+- Design spec: `docs/superpowers/specs/2026-05-28-wonderlings-design.md`
+- M1 plan: `docs/superpowers/plans/2026-05-28-wonderlings-m1-foundation.md`
 - Research: `docs/research/{curriculum,competitors,engagement-ux,tech-stack}.md`
 - Deployment checklist: `docs/deployment-checklist.md`
 - Project guide (deep detail): `CLAUDE.md`

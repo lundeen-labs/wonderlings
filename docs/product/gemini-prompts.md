@@ -55,7 +55,7 @@ image generators paint a checkerboard instead of real transparency, and the kit'
 
 ## Land maps
 
-### Mathlings Jungle (`jungle`)
+### Wonderlings Jungle (`jungle`)
 
 ```text
 A chibi cartoon landscape of a sunny jungle for a preschool kids game, seen from above at a gentle tilt like a game's level map, filling the whole picture edge to edge: no paper, no page, no border, no frame. A wide winding sandy path enters at the bottom left, visits four big clearly separate places and leaves at the right edge. Bottom left: a sunny round clearing ringed by tall banana trees heavy with bright yellow banana bunches, with an empty round wooden platform stage in the middle of the clearing. Top left: a large round blue pond with one giant empty green lily pad in its centre, smaller lily pads, pink water lilies and cattails at the edge. Top right: tall stacked rounded sandstone cliffs with an empty flat grassy ledge halfway up, and tall green bamboo stalks beside them. Bottom right: a sparkling blue river with round grey stepping stones and an empty wooden log seesaw balanced on a mossy rock beside the water. The look of the whole land: Chibi jungle where everything is round and squashy: gumdrop-shaped trees with puffy leaf clumps, fat curling vines, bean-shaped boulders, a lily pond with pillow-soft pads in neat rows of five, chunky sandstone cliffs with rounded ledges, a log seesaw with rounded ends over a gentle river, banana bunches drawn as plump smiles, a hammock slung in a quiet hollow and a sunny rock on a soft rocky hill. Thick clean warm-brown outline on every shape, flat fills with one soft highlight and one soft shadow. Colours: leaf green, banana yellow, pond blue, warm sand, with small pops of toucan orange and flower pink. Mood: sunny, safe, cosy morning; soft god-rays, nothing dark or tangled, no thorns, no scary shadows. Chibi cartoon game art: everything round, soft and squashy with simplified chunky shapes, thick clean outlines on every shape (in the colour the look names, else warm brown), flat fills with one soft highlight and one soft shadow, bright saturated candy colours, warm gentle light. Absolutely no words, labels, letters or writing anywhere in the picture, no signs, no animals, no characters, no people. Wide landscape picture, 16:9. The painted land fills the whole picture to every edge. No text, letters, numbers, signs, logos or watermark anywhere.
@@ -141,55 +141,55 @@ A chibi cartoon landscape of rainy green wetlands for a preschool kids game, see
 
 ## Animal base pictures
 
-### Beaker the Monkey (Mathlings Jungle) (`beaker`)
+### Beaker the Monkey (Wonderlings Jungle) (`beaker`)
 
 ```text
 A chibi monkey. Little brown monkey with a giant round head, cream heart-shaped face, round ears and a long curly tail; oversized blue lab goggles pushed up on his forehead and a tiny white lab coat. cute chibi cartoon character in the style of a modern preschool kids YouTube cartoon, glossy airbrushed 2.5D look, smooth soft gradient shading with gentle highlights and a soft rim light, clean soft dark brown outline, oversized round head about as big as the body, small rounded body, huge shiny eyes with big white sparkle highlights, rosy cheeks, wide happy open smile, bright saturated candy colors, smooth simplified clean surfaces with no fur strands or hair texture, vector-clean shapes, full body visible, centered, facing the viewer, plain pure white background, no text, no frame. Square picture, 1:1. Exactly one character, standing, the whole body inside the picture with a clear margin on every side, no cast shadow, no ground, no scenery, no extra objects beyond what is described. Flat solid pure white background (#FFFFFF) everywhere around the character, no gradient, no vignette. No text, letters, numbers, logos or watermark.
 ```
 
-### Rhythm the Frog (Mathlings Jungle) (`rhythm`)
+### Rhythm the Frog (Wonderlings Jungle) (`rhythm`)
 
 ```text
 A chibi frog. Bright lime-green tree frog, a near-round head that is most of him, huge glossy orange-gold eyes on top, a wide happy mouth, a pale belly and little round toe pads; a tiny leaf drum on his hip. cute chibi cartoon character in the style of a modern preschool kids YouTube cartoon, glossy airbrushed 2.5D look, smooth soft gradient shading with gentle highlights and a soft rim light, clean soft dark brown outline, oversized round head about as big as the body, small rounded body, huge shiny eyes with big white sparkle highlights, rosy cheeks, wide happy open smile, bright saturated candy colors, smooth simplified clean surfaces with no fur strands or hair texture, vector-clean shapes, full body visible, centered, facing the viewer, plain pure white background, no text, no frame. Square picture, 1:1. Exactly one character, standing, the whole body inside the picture with a clear margin on every side, no cast shadow, no ground, no scenery, no extra objects beyond what is described. Flat solid pure white background (#FFFFFF) everywhere around the character, no gradient, no vignette. No text, letters, numbers, logos or watermark.
 ```
 
-### Atlas the Gorilla (Mathlings Jungle) (`atlas`)
+### Atlas the Gorilla (Wonderlings Jungle) (`atlas`)
 
 ```text
 A chibi gorilla. Big soft charcoal gorilla with a wide round head, a gentle rounded brow, small warm brown eyes, a silver-grey back and huge round mitten hands; even chibi he is the widest of the cast, all soft curves. cute chibi cartoon character in the style of a modern preschool kids YouTube cartoon, glossy airbrushed 2.5D look, smooth soft gradient shading with gentle highlights and a soft rim light, clean soft dark brown outline, oversized round head about as big as the body, small rounded body, huge shiny eyes with big white sparkle highlights, rosy cheeks, wide happy open smile, bright saturated candy colors, smooth simplified clean surfaces with no fur strands or hair texture, vector-clean shapes, full body visible, centered, facing the viewer, plain pure white background, no text, no frame. Square picture, 1:1. Exactly one character, standing, the whole body inside the picture with a clear margin on every side, no cast shadow, no ground, no scenery, no extra objects beyond what is described. Flat solid pure white background (#FFFFFF) everywhere around the character, no gradient, no vignette. No text, letters, numbers, logos or watermark.
 ```
 
-### Pixel the Chameleon (Mathlings Jungle) (`pixel`)
+### Pixel the Chameleon (Wonderlings Jungle) (`pixel`)
 
 ```text
 A chibi chameleon. Small round mint-green chameleon with a big domed head and a tiny crest, two huge round turret eyes that swivel separately, a curly spiral tail and soft stripes that shift colour. cute chibi cartoon character in the style of a modern preschool kids YouTube cartoon, glossy airbrushed 2.5D look, smooth soft gradient shading with gentle highlights and a soft rim light, clean soft dark brown outline, oversized round head about as big as the body, small rounded body, huge shiny eyes with big white sparkle highlights, rosy cheeks, wide happy open smile, bright saturated candy colors, smooth simplified clean surfaces with no fur strands or hair texture, vector-clean shapes, full body visible, centered, facing the viewer, plain pure white background, no text, no frame. Square picture, 1:1. Exactly one character, standing, the whole body inside the picture with a clear margin on every side, no cast shadow, no ground, no scenery, no extra objects beyond what is described. Flat solid pure white background (#FFFFFF) everywhere around the character, no gradient, no vignette. No text, letters, numbers, logos or watermark.
 ```
 
-### Palette the Toucan (Mathlings Jungle) (`palette`)
+### Palette the Toucan (Wonderlings Jungle) (`palette`)
 
 ```text
 A chibi toucan. Round black ball of a toucan with a white bib, a huge bright beak (orange, yellow and green) speckled with dots of paint, big sparkly eyes ringed in blue and tiny stubby wings. cute chibi cartoon character in the style of a modern preschool kids YouTube cartoon, glossy airbrushed 2.5D look, smooth soft gradient shading with gentle highlights and a soft rim light, clean soft dark brown outline, oversized round head about as big as the body, small rounded body, huge shiny eyes with big white sparkle highlights, rosy cheeks, wide happy open smile, bright saturated candy colors, smooth simplified clean surfaces with no fur strands or hair texture, vector-clean shapes, full body visible, centered, facing the viewer, plain pure white background, no text, no frame. Square picture, 1:1. Exactly one character, standing, the whole body inside the picture with a clear margin on every side, no cast shadow, no ground, no scenery, no extra objects beyond what is described. Flat solid pure white background (#FFFFFF) everywhere around the character, no gradient, no vignette. No text, letters, numbers, logos or watermark.
 ```
 
-### Zen the Sloth (Mathlings Jungle) (`zen`)
+### Zen the Sloth (Wonderlings Jungle) (`zen`)
 
 ```text
 A chibi sloth. Fluffy tan sloth with a big round head, a cream face, dark eye patches that make a permanent gentle smile, tiny sleepy eyes and long soft curved claws; a little leaf tucked behind one ear. cute chibi cartoon character in the style of a modern preschool kids YouTube cartoon, glossy airbrushed 2.5D look, smooth soft gradient shading with gentle highlights and a soft rim light, clean soft dark brown outline, oversized round head about as big as the body, small rounded body, huge shiny eyes with big white sparkle highlights, rosy cheeks, wide happy open smile, bright saturated candy colors, smooth simplified clean surfaces with no fur strands or hair texture, vector-clean shapes, full body visible, centered, facing the viewer, plain pure white background, no text, no frame. Square picture, 1:1. Exactly one character, standing, the whole body inside the picture with a clear margin on every side, no cast shadow, no ground, no scenery, no extra objects beyond what is described. Flat solid pure white background (#FFFFFF) everywhere around the character, no gradient, no vignette. No text, letters, numbers, logos or watermark.
 ```
 
-### Echo the Parrot (Mathlings Jungle) (`echo`)
+### Echo the Parrot (Wonderlings Jungle) (`echo`)
 
 ```text
 A chibi parrot. Round scarlet macaw with a giant head, blue-and-yellow wings like little mittens, a curved cream beak, cheeky big eyes in white face patches and a short perky crest. cute chibi cartoon character in the style of a modern preschool kids YouTube cartoon, glossy airbrushed 2.5D look, smooth soft gradient shading with gentle highlights and a soft rim light, clean soft dark brown outline, oversized round head about as big as the body, small rounded body, huge shiny eyes with big white sparkle highlights, rosy cheeks, wide happy open smile, bright saturated candy colors, smooth simplified clean surfaces with no fur strands or hair texture, vector-clean shapes, full body visible, centered, facing the viewer, plain pure white background, no text, no frame. Square picture, 1:1. Exactly one character, standing, the whole body inside the picture with a clear margin on every side, no cast shadow, no ground, no scenery, no extra objects beyond what is described. Flat solid pure white background (#FFFFFF) everywhere around the character, no gradient, no vignette. No text, letters, numbers, logos or watermark.
 ```
 
-### Sage the Jaguar (Mathlings Jungle) (`sage`)
+### Sage the Jaguar (Wonderlings Jungle) (`sage`)
 
 ```text
 A chibi jaguar. Golden jaguar cub with a big round head, round ears, soft rosette spots, round reading glasses on his nose, a fluffy cream muzzle and a long tail with a dark curled tip. cute chibi cartoon character in the style of a modern preschool kids YouTube cartoon, glossy airbrushed 2.5D look, smooth soft gradient shading with gentle highlights and a soft rim light, clean soft dark brown outline, oversized round head about as big as the body, small rounded body, huge shiny eyes with big white sparkle highlights, rosy cheeks, wide happy open smile, bright saturated candy colors, smooth simplified clean surfaces with no fur strands or hair texture, vector-clean shapes, full body visible, centered, facing the viewer, plain pure white background, no text, no frame. Square picture, 1:1. Exactly one character, standing, the whole body inside the picture with a clear margin on every side, no cast shadow, no ground, no scenery, no extra objects beyond what is described. Flat solid pure white background (#FFFFFF) everywhere around the character, no gradient, no vignette. No text, letters, numbers, logos or watermark.
 ```
 
-### Journey the Butterfly (Mathlings Jungle) (`journey`)
+### Journey the Butterfly (Wonderlings Jungle) (`journey`)
 
 ```text
 A chibi butterfly. Tiny round butterfly with a big round smiling face and body, curly antennae with star tips, and oversized rounded wings in a sunrise gradient (pink, gold, sky blue) with heart-shaped spots. cute chibi cartoon character in the style of a modern preschool kids YouTube cartoon, glossy airbrushed 2.5D look, smooth soft gradient shading with gentle highlights and a soft rim light, clean soft dark brown outline, oversized round head about as big as the body, small rounded body, huge shiny eyes with big white sparkle highlights, rosy cheeks, wide happy open smile, bright saturated candy colors, smooth simplified clean surfaces with no fur strands or hair texture, vector-clean shapes, full body visible, centered, facing the viewer, plain pure white background, no text, no frame. Square picture, 1:1. Exactly one character, standing, the whole body inside the picture with a clear margin on every side, no cast shadow, no ground, no scenery, no extra objects beyond what is described. Flat solid pure white background (#FFFFFF) everywhere around the character, no gradient, no vignette. No text, letters, numbers, logos or watermark.

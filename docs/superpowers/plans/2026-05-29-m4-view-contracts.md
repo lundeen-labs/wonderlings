@@ -1,7 +1,7 @@
 # M4 View Contracts (shared reference for the four M4 view agents)
 
-You are building one M4 surface for the Mathlings K-2 math app. M4 turns the engine into a product:
-home/world-map, settings, parental gate, export/restore, and the Mathlings collection.
+You are building one M4 surface for the Wonderlings K-2 math app. M4 turns the engine into a product:
+home/world-map, settings, parental gate, export/restore, and the Wonderlings collection.
 
 ## Architecture rule (binding)
 
@@ -13,7 +13,7 @@ testable with `@testing-library/react` + `vi.fn()` callbacks, exactly like the m
 Read these for context (do not edit them):
 - `core/types.ts` (`SkillId`), `mastery/select.ts` (`MasteryState = Record<SkillId, {pKnown}>`),
   `mastery/bkt.ts` (`isMastered`), `mastery/dag.ts` (`SKILL_DAG`), `core/constants.ts` (`MASTERY_THRESHOLD`)
-- `rewards/catalog.ts` (`MATHLINGS`, `REGIONS`, `Mathling`, `Region`) — already built
+- `rewards/catalog.ts` (`WONDERLINGS`, `REGIONS`, `Wonderling`, `Region`) — already built
 - `manipulatives/TenFrame.tsx` + `manipulatives/Counters.tsx` — the house style for an accessible component
 - `a11y/` `@theme` tokens: CSS vars `--color-ink`, `--color-bg`, `--color-correct`, `--color-retry`
 

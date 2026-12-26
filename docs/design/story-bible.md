@@ -1,4 +1,4 @@
-# The Mathlings story bible
+# The Wonderlings story bible
 
 Decided 2026-10-18. The story backend that every land, place, guide, activity and reward hangs on,
 and the research behind it. Code: `story/` (types, lands, skills, terms, progress, the story
@@ -7,7 +7,7 @@ moment card and the field journal). Data and copy live in `story/lands.ts` and `
 
 ## 1. Introduction
 
-**Problem.** Mathlings had one land (the Jungle, 8 skills, about the first half of Grade 1). Tyler
+**Problem.** Wonderlings had one land (the Jungle, 8 skills, about the first half of Grade 1). Tyler
 wants aquatic, flying, desert and mountain adventures to come, joined into one progressive
 storyline that teaches, rewards and is loved by both children and parents.
 
@@ -22,7 +22,7 @@ storyline that teaches, rewards and is loved by both children and parents.
 
 ## 2. The lore
 
-**Long ago, the Mathlings lived in the stars.** They are small creatures made of starlight, one for
+**Long ago, the Wonderlings lived in the stars.** They are small creatures made of starlight, one for
 every idea in math: counting, making ten, the equals sign, sharing fairly. At night they shone
 together and made the Star Map, which helps every animal find its way.
 
@@ -30,11 +30,11 @@ together and made the Star Map, which helps every animal find its way.
 jungle, the coral reef, the sky isles, the desert, the snowy mountains, the savanna and the polar
 ice. Lost and shy, they hid.
 
-**A Mathling comes out of hiding when someone truly understands its idea.** That is why the child
+**A Wonderling comes out of hiding when someone truly understands its idea.** That is why the child
 helps. In every land the animals who live there need help with something real: Beaker's baskets are
 empty, Rhythm needs ten on every lily pad row, Atlas is building a tower. Each favour is a math
 activity. When the child has mastered the idea a place needs (the engine is 95% sure), the friend
-says thank you, the place's stamp goes in the child's journal, and that idea's Mathling comes home.
+says thank you, the place's stamp goes in the child's journal, and that idea's Wonderling comes home.
 
 **No companion travels with the child (2026-12-10).** Each place's own animal asks, reacts and
 gives that place's hints (a consistent character per place; Calvert et al. 2019, n = 217 children
@@ -45,7 +45,7 @@ Beaker.
 
 **Every land gives a souvenir.** The jungle compass, a shell porthole, a balloon sail, a tiled star
 window, a brass bell, jeep wheels, rocket fins. In the last land the souvenirs become the **Star
-Rocket**, and the child flies every Mathling home. On the Star Bridge each friend from every land
+Rocket**, and the child flies every Wonderling home. On the Star Bridge each friend from every land
 fills one gap with one favour (an interleaved review of everything), and the stars spell a thank
 you. Gentle throughout: no villain, no danger, no loss. The storm is the reason, not an enemy.
 
@@ -60,13 +60,13 @@ Frozen in `story/terms.ts`. Child words are short and concrete; code words are s
 
 | Code | Child hears | Grown-up reads | Meaning |
 |---|---|---|---|
-| saga | Mathlings | The Mathlings story | The whole adventure |
+| saga | Wonderlings | The Wonderlings story | The whole adventure |
 | land | land | Land | A biome with its own painting, travel and souvenir |
 | place | the place's name | Place | A stop on a land's path with a guide on a painted stage |
 | adventure | adventure | Adventure | The story of helping one place |
 | favour | help ("Can you help?") | Activity | One activity |
 | guide | friend | Guide | The animal who lives in a place |
-| mathling | Mathling | Mathling | One per skill; comes home on mastery |
+| wonderling | Wonderling | Wonderling | One per skill; comes home on mastery |
 | stamp | stamp | Place stamp | A place whose skills are all mastered |
 | souvenir | souvenir | Land souvenir | A land fully helped; a part of the Star Rocket |
 | journal | journal | Field journal | Lands, stamps, souvenirs, animal facts |
@@ -94,7 +94,7 @@ flowchart LR
 
 | # | Land | Status | Grade | Places (guide) | Travel | Souvenir |
 |---|---|---|---|---|---|---|
-| 1 | Mathlings Jungle | open | K-1 | Banana Grove (Beaker, monkey), Lily Pond (Rhythm, frog), Tower Cliffs (Atlas, gorilla), Seesaw River (Pixel, chameleon) | on foot | the jungle compass |
+| 1 | Wonderlings Jungle | open | K-1 | Banana Grove (Beaker, monkey), Lily Pond (Rhythm, frog), Tower Cliffs (Atlas, gorilla), Seesaw River (Pixel, chameleon) | on foot | the jungle compass |
 | 2 | Coral Reef | charted | 1 | Shell Beach (Shelly, hermit crab), Kelp Forest (Otto, sea otter), Coral Garden (Clementine, clownfish), Octopus Cave (Inky, octopus) | bubble boat | shell porthole |
 | 3 | Sky Isles | charted | 1-2 | Cloud Meadow (Bluebell, bluebird), Kite Ridge (Albert, albatross), Balloon Port (Hummy, hummingbird), Sundial Peak (Gus, goose) | hot-air balloon | balloon sail |
 | 4 | Sunny Desert | charted | K-2 | Oasis (Cammie, camel), Cactus Garden (Rosie, roadrunner), Dune Ridge (Finn, fennec fox), Sunset Tent (Tilly, tortoise) | camel caravan | tiled star window |
@@ -131,7 +131,7 @@ clock, coins, shape tiles, array grid, fraction bars).
 
 The rules the engine already follows, and the evidence for each.
 
-| Rule | Mathlings | Evidence |
+| Rule | Wonderlings | Evidence |
 |---|---|---|
 | Gate on mastery, never time or coverage | A place opens when one of its skills has every prerequisite mastered at 95%; a land's finale waits on its gateways | Kulik, Kulik and Bangert-Drowns 1990: 108 controlled evaluations of mastery learning, positive effects, larger for weaker students |
 | Practise at about 80% success | Items chosen for a predicted 75 to 85% success | Wilson et al. 2019, the "85% rule" (a model result; a tunable target for children) |
@@ -197,13 +197,13 @@ Status: **built** is in the app now; **next** is designed and ordered.
 | 3 | Field journal: stamps, souvenirs, true animal facts | Both | built | Progress shown without numbers; doubles as a record a parent can read (Octonauts' "creature report" model) |
 | 4 | Learning path in the grown-up area: every land, what it teaches, how far the child is | Parent | built | Hirsh-Pasek et al. 2015, "meaningful" pillar; curriculum visibility |
 | 5 | Review visits framed as a friend missing you | Child | built | Spacing evidence; no guilt, no streak |
-| 6 | Collectible Mathlings earned on mastery, deterministic | Child | built | Informational rewards; no variable ratio |
+| 6 | Collectible Wonderlings earned on mastery, deterministic | Child | built | Informational rewards; no variable ratio |
 | 7 | Free play sandbox, play-together cards, calm mode, reduce motion, Play animations override | Both | built | Hirsh-Pasek "socially interactive"; accessibility |
 | 8 | Parent weekly summary in plain words ("this week: counting to 20; next: making ten") | Parent | next | Built from the attempts log on the device |
 | 9 | Goodnight ritual: the map dims, the narrator recalls one memory of the day; a parent-set daily limit ends after the current favour | Both | next | Natural stopping points; no autoplay |
 | 10 | Travel scene per land (balloon rises, boat dives), 3 to 5 seconds, skippable | Child | next, with land 2 | A ritual for entering a land |
-| 11 | Treehouse home base that fills with souvenirs and Mathlings | Child | next | Collection without loss (Animal Crossing model) |
-| 12 | Mathlings that grow (egg, baby, big) as their skill is reviewed, and never shrink | Child | next | Pets that grow, with no decay or hunger |
+| 11 | Treehouse home base that fills with souvenirs and Wonderlings | Child | next | Collection without loss (Animal Crossing model) |
+| 12 | Wonderlings that grow (egg, baby, big) as their skill is reviewed, and never shrink | Child | next | Pets that grow, with no decay or hunger |
 | 13 | Process stamps ("tried a new way", "kept going after a miss") | Child | next | Process praise as an object |
 | 14 | Several children on one device (an avatar and a first name) | Both | next | Siblings share tablets |
 | 15 | Two-player "you and a grown-up" turns | Both | next | Co-play |
@@ -224,7 +224,7 @@ a calm "you explored it all". Nothing decays, nothing is lost.
 4. Upsells or "ask a grown-up to buy", anywhere.
 5. Leaderboards, comparison with other children, open text, voice or photo entry from the child.
 
-**Compliance.** COPPA (2025 amendments in force; general compliance date 22 April 2026): Mathlings
+**Compliance.** COPPA (2025 amendments in force; general compliance date 22 April 2026): Wonderlings
 collects no personal information, so it stays clear of most duties; any network feature needs
 counsel first. UK Children's Code: high-privacy defaults, no nudges, and the child is told grown-ups
 can see progress (the journal says so). App store kids categories, if a native wrapper ships: no

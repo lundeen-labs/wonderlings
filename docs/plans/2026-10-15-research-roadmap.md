@@ -1,4 +1,4 @@
-# Mathlings research roadmap: build plan (2026-10-15)
+# Wonderlings research roadmap: build plan (2026-10-15)
 
 Source: `docs/research/2026-10-15-tooling-and-competitors.md` (93 verified items). This plan builds
 every item the research ranked "adopt" that can be built and verified on this machine. Branch:
@@ -6,7 +6,7 @@ every item the research ranked "adopt" that can be built and verified on this ma
 
 ## Introduction
 
-**Problem.** Mathlings promises no data collection, accessibility first, voice first and a
+**Problem.** Wonderlings promises no data collection, accessibility first, voice first and a
 concrete-to-abstract (CPA) progression. Today the first two are untested in a real browser, the
 voice is switched off, and the CPA ladder stops at "concrete" (`TODO(cpa)` in all five scenes).
 

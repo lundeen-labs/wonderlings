@@ -166,4 +166,4 @@ export function subjectOf(landId: string): Subject {
 export const HOME_LAND = "jungle";
 
 /** The World map's title, in one place so the product-name decision changes one line (world-design §7.7). */
-export const WORLD_TITLE = "The Mathlings World";
+export const WORLD_TITLE = "The Wonderlings World";

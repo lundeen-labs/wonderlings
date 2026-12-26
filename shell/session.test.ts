@@ -4,7 +4,7 @@ import { deleteDB } from "idb";
 import { bktParamsFor, createSession, type Session } from "./session";
 import { updateBkt, initBkt, isMastered } from "../mastery/bkt";
 import { CONTENT } from "../content/index";
-import { getOwnedRewards, getMastery, openMathlingsDB } from "../persistence/db"; // read saved rewards back
+import { getOwnedRewards, getMastery, openWonderlingsDB } from "../persistence/db"; // read saved rewards back
 import { importSnapshot } from "../persistence/transfer"; // restore an old backup
 import type { Activity } from "../core/types";
 
@@ -38,7 +38,7 @@ describe("session loop", () => {
     expect(second?.id).not.toBe(first?.id);
   });
 
-  it("awards (and persists) a Mathling once a skill is mastered", async () => {
+  it("awards (and persists) a Wonderling once a skill is mastered", async () => {
     const s = track(await createSession());
     const earnedIds = new Set<string>();
     // Repeated correct answers drive the root counting skill past the mastery
@@ -61,11 +61,11 @@ describe("session loop", () => {
     const s = track(await createSession()); // a new learner
     for (let i = 0; i < 40 && !s.owned().has("tally"); i += 1) await s.submit({ correct: true }); // master counting
     s.close(); // done playing
-    const db = await openMathlingsDB(); // read the store directly
+    const db = await openWonderlingsDB(); // read the store directly
     const owned = await getOwnedRewards(db); // every reward saved
     db.close(); // tidy up
     const ids = owned.map((r) => r.id); // their ids
-    expect(ids).toContain("tally"); // the Mathling, as an owned character
+    expect(ids).toContain("tally"); // the Wonderling, as an owned character
     expect(ids).toContain("sticker.skill.tally"); // the counting sticker
     expect(new Set(ids).size).toBe(ids.length); // nothing saved twice
   });
@@ -208,7 +208,7 @@ describe("each place serves only its own idea", () => {
   });
 
   it("loads a save made before the move: old skills, old item ids, old answers", async () => {
-    const db = await openMathlingsDB();
+    const db = await openWonderlingsDB();
     await importSnapshot(db, {
       version: 2,
       mastery: [
@@ -238,7 +238,7 @@ describe("each place serves only its own idea", () => {
     }
   });
   it("an old save's subtraction facts, logged under adding, are no evidence for adding's range", async () => {
-    const db = await openMathlingsDB();
+    const db = await openWonderlingsDB();
     await importSnapshot(db, {
       version: 2,
       mastery: [

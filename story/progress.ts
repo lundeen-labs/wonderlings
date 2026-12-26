@@ -8,7 +8,7 @@
  * live place in it is: a charted area (`Place.charted`) counts toward nothing until it ships.
  *
  * Story moments (beats), shown one at a time on the map, each once:
- *   prologue      the narrator tells why the Mathlings are hiding and points at the first place.
+ *   prologue      the narrator tells why the Wonderlings are hiding and points at the first place.
  *   arrive_land   the narrator, arriving in a newly opened land (after the Jungle).
  *   place_helped  the guide says thank you, a stamp goes in the journal, and points to the next friend.
  *   land_helped   the narrator: the souvenir, and a glimpse of the next land's vehicle.
@@ -32,7 +32,7 @@ export interface StoryInput {
   /** Mastered skills now due for review (mastery/retention.ts `isDueForReview`). */
   dueReview?: ReadonlySet<SkillId>;
   /**
-   * Skills mastered at some point (their Mathling is in the collection). P(known) can dip below the
+   * Skills mastered at some point (their Wonderling is in the collection). P(known) can dip below the
    * mastery bar after one review slip; a stamp, once earned, is never taken back.
    */
   earned?: ReadonlySet<SkillId>;
@@ -120,9 +120,9 @@ export function dueBeats(input: StoryInput, lands: readonly Land[] = LANDS): Bea
     speaker: NARRATOR, // the storyteller: no animal travels with the child
     lines: [
       "Hello, explorer!",
-      "A big storm blew the Mathlings out of the sky.",
+      "A big storm blew the Wonderlings out of the sky.",
       "They are hiding all over the jungle.",
-      firstPlace ? `${firstPlace.guide.name.split(" ")[0]} needs help. Then a Mathling can come home!` : "Every friend helps a Mathling come home!",
+      firstPlace ? `${firstPlace.guide.name.split(" ")[0]} needs help. Then a Wonderling can come home!` : "Every friend helps a Wonderling come home!",
     ],
     ...(firstPlace ? { ask: { say: `Tap ${firstPlace.name} to help!`, button: "Let's go!", placeId: firstPlace.id } } : {}),
   });

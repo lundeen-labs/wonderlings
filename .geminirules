@@ -1,12 +1,12 @@
-# Mathlings — Gemini Rules & Guidelines
+# Wonderlings — Gemini Rules & Guidelines
 
-You must strictly adhere to the following rules when working on the Mathlings project.
+You must strictly adhere to the following rules when working on the Wonderlings project.
 
 ---
 
 ## 1. System Architecture & Directory Structure
 
-Mathlings uses a **Domain-Driven Flat Architecture (DDFA)** with a maximum of 2 levels of folder depth. Always follow this registry:
+Wonderlings uses a **Domain-Driven Flat Architecture (DDFA)** with a maximum of 2 levels of folder depth. Always follow this registry:
 
 | Domain | Responsibility | Depends On |
 | :--- | :--- | :--- |
@@ -16,7 +16,7 @@ Mathlings uses a **Domain-Driven Flat Architecture (DDFA)** with a maximum of 2 
 | `persistence/` | Local IndexedDB store (`db.ts`), database migrations (versioned), JSON snapshot export/restore (`transfer.ts`). | `core`, `mastery` |
 | `player/` | Interaction kernel (`Answer`, `gradeAnswer`), renderer registry, `ActivityPlayer` (grade & visual feedback, first-try awareness). | `core`, `a11y` |
 | `manipulatives/` | Renderers: `TenFrame`, `NumberLine`, `BaseTenBlocks`, `BalanceScale` (PixiJS + DOM fallbacks), `Counters` (DOM-only). | `player`, `a11y` |
-| `rewards/` | Mathling catalog, deterministic rewards awarded upon mastery, collection views. | `core`, `mastery` |
+| `rewards/` | Wonderling catalog, deterministic rewards awarded upon mastery, collection views. | `core`, `mastery` |
 | `settings/` | User settings model, Zod validation, SettingsView (calm, reduce-motion, sound). | `persistence` |
 | `worldmap/` | `WorldMapView` homepage representing skill regions with visual progress tracking. | `rewards`, `mastery` |
 | `parent/` | parental gated area (a×b math challenge), JSON import/export triggers, ParentArea. | — |
@@ -49,7 +49,7 @@ Do not use speculative or out-of-date APIs. Verify details using libraries pinne
 
 ## 3. Product & Design Non-negotiables
 
-* **No Accounts & No PII**: Mathlings is entirely client-side. Never introduce remote API dependency or telemetry capturing student information (fully COPPA-compliant).
+* **No Accounts & No PII**: Wonderlings is entirely client-side. Never introduce remote API dependency or telemetry capturing student information (fully COPPA-compliant).
 * **No Extrinsic Retails Hooks**: Absolutely no streaks, timers, leaderboards, ads, or randomized loot boxes.
 * **CPA Progression**: All manipulative content must respect Concrete $\rightarrow$ Pictorial $\rightarrow$ Abstract stages.
 * **Accessibility First**:

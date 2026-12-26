@@ -17,7 +17,7 @@ import { PALETTE } from "../game/palette";
 import { FRIENDS, type Friend, friendshipHearts, PRACTICE } from "./friends";
 
 export interface CollectionViewProps {
-  /** Ids of the Mathlings (one per mastered skill) the child has collected. */
+  /** Ids of the Wonderlings (one per mastered skill) the child has collected. */
   owned: ReadonlySet<string>;
   /** Return to the previous surface (shell-owned navigation). */
   onBack: () => void;
@@ -42,7 +42,7 @@ function FriendCard({ friend, owned, index, reducedMotion, calm }: { friend: Fri
   const short = useShortScreen(); // a sideways phone, where a row of cards is short
   const info = ANIMALS[friend.animal];
   const hearts = friendshipHearts(friend, owned);
-  const max = friend.mathlingIds.length;
+  const max = friend.wonderlingIds.length;
   const met = hearts > 0;
   const [wave, setWave] = useState<{ state: CharacterState; pulse: number }>({ state: "idle", pulse: 0 });
 
@@ -77,12 +77,12 @@ function FriendCard({ friend, owned, index, reducedMotion, calm }: { friend: Fri
             <span className="sr-only">{info.fullName.slice(info.name.length)}</span>
           </strong>
           <span className="flex flex-wrap items-center justify-center gap-0.5" aria-hidden="true">
-            {friend.mathlingIds.map((id, i) => (
+            {friend.wonderlingIds.map((id, i) => (
               <HeartIcon key={id} filled={i < hearts} size={18} />
             ))}
           </span>
           <span className="sr-only">
-            {met ? `${hearts} of ${max} friendship ${max === 1 ? "heart" : "hearts"}. ${friend.grows}` : `Not met yet. Master ${PRACTICE[friend.mathlingIds[0]]} to meet ${info.name}.`}
+            {met ? `${hearts} of ${max} friendship ${max === 1 ? "heart" : "hearts"}. ${friend.grows}` : `Not met yet. Master ${PRACTICE[friend.wonderlingIds[0]]} to meet ${info.name}.`}
           </span>
         </span>
       </button>
