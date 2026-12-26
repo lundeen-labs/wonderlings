@@ -80,7 +80,7 @@ describe("allNarrationLines", () => {
     const byId = new Map(lines.map((line) => [line.id, line])); // every line by id
     expect(byId.get(narrationLineId("This way to Word Waterfall, for reading!", "beaker"))?.kinds).toContain("world"); // Beaker, the Jungle's host, at its east arrow
     expect(byId.get(narrationLineId("This land is still being painted!", "dash"))?.kinds).toContain("world"); // Dash on Word Waterfall's page
-    expect(byId.get(narrationLineId("This way to Mathlings Jungle, for math!", "shelly"))?.speaker).toBe("shelly"); // Shelly speaks at her own land's arrows, drawn or not
+    expect(byId.get(narrationLineId("This way to Wonderlings Jungle, for math!", "shelly"))?.speaker).toBe("shelly"); // Shelly speaks at her own land's arrows, drawn or not
     expect(byId.get(narrationLineId("Click, clack! I am Shelly the Hermit Crab. Let's look in the pools!", "shelly"))?.kinds).toContain("world"); // her hello on the Reef's page
     expect(lines.filter((line) => line.kinds.includes("world"))).toHaveLength(110); // 110 World lines (Clean-Up Creek's hello joined, 2026-12-10), all different now that every land has its own host and every guide its own hello
   });
@@ -145,6 +145,13 @@ describe("narration pipeline outputs", () => {
     line.kinds.every((k) => k === "hint" || k === "correction") ||
     (worldOnly(line) && revoicedWorld(line));
   const revoiceRendered = lines.some((line) => line.speaker === "narrator" && manifestIds.has(line.id)); // has the re-voice batch been rendered
+  // The rename (2026-12-26: Mathlings became Wonderlings) is one more batch for the GPU build: every line that says
+  // the new name (the four "This way to Wonderlings Jungle" signposts in Bluebell's, Dash's, Dottie's and Shelly's
+  // voices, and the narrator's prologue, already exempt above). Their old "Mathlings" clips left the manifest with the
+  // old text. Until the render runs, these play in the device voice; once any one of them is in the sprite, every one
+  // of them must be, so a partial render still fails here.
+  const renamed = (line: (typeof lines)[number]) => /\bWonderlings?\b/.test(line.text);
+  const renameRendered = lines.some((line) => renamed(line) && manifestIds.has(line.id)); // has the rename batch been rendered
   // Lines new on 2026-12-10 and waiting for the next GPU render (npm run narration:build): Seesaw River's asks and
   // praise (true-or-false equations, a box on either side, stones already on the pan) and Banana Grove's one more,
   // one less. Until it runs they play in the device voice, a known gap (docs/curriculum/land-alignment.md). They are
@@ -153,7 +160,11 @@ describe("narration pipeline outputs", () => {
   const pending = readJson<{ lines: { id: string; text: string }[] }>("scripts/narration/pending.json").lines;
   const pendingIds = new Set(pending.map((line) => line.id));
   const sprited = lines.filter(
-    (line) => (worldRendered || !worldOnly(line)) && (revoiceRendered || !revoiced(line)) && !pendingIds.has(line.id),
+    (line) =>
+      (worldRendered || !worldOnly(line)) &&
+      (revoiceRendered || !revoiced(line)) &&
+      (renameRendered || !renamed(line)) &&
+      !pendingIds.has(line.id),
   ); // the lines the sprite must hold now
 
   it("scripts/narration/pending.json lists only current Seesaw River and Banana Grove asks and praise the sprite lacks", () => {
@@ -168,6 +179,15 @@ describe("narration pipeline outputs", () => {
       expect(["pixel", "beaker"], entry.text).toContain(line.speaker); // Seesaw River's Pixel, Banana Grove's Beaker
     }
     expect(new Set(pending.map((line) => line.id)).size).toBe(pending.length);
+  });
+
+  it("the rename batch is only the Wonderlings signposts and the narrator's prologue", () => {
+    const batch = lines.filter(renamed);
+    expect(batch.filter((line) => line.speaker !== "narrator").map((line) => [line.speaker, line.text]).sort()).toEqual(
+      ["bluebell", "dash", "dottie", "shelly"].map((speaker) => [speaker, "This way to Wonderlings Jungle, for math!"]),
+    ); // the only non-narrator lines the rename touched
+    expect(batch.filter((line) => line.speaker === "narrator").every((line) => line.kinds.every((k) => k === "story"))).toBe(true);
+    expect(batch).toHaveLength(9); // 4 signposts + 5 prologue variants
   });
 
   it("scripts/narration/lines.json is the current line list", () => {
