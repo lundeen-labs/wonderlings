@@ -59,3 +59,7 @@ Engine decision: Godot 4. `godot/scripts/ui/animal_actor.gd` (`AnimalActor`) pla
 ## 2026-12-26 · MA1-T65 · Sprite queue ready to run on the PC in one go
 
 The art hold is lifted. `scripts\sprites\repaint_chibi.ps1 -All` runs check, maps, bases, an automatic base choice per animal, frames (every sequence including the idle routine and signature), pack, and the Godot import (`scripts/sprites/godot_import.py`), resumable. 5,739 GPU jobs: maps 60, bases 268 (67 × 4), frames 5,411 (540 routine, 650 signature). Waits for the PC: every painting, the pack, the Godot import, looking over the automatic choices, choosing land maps by hand, adding the 53 new ids to `DRAWN_NATIVES`. Nothing has been painted yet.
+
+## 2026-12-26 · MA1-T65 · K-5 groundwork report (read-only)
+
+Tyler widened the game to K-5. Before the grade-by-grade plan, a read-only report of how lands, skills, grades, difficulty, saves and the two engines work today, on this branch and on main: `docs/plans/2026-12-26-k5-current-state.md`. Nothing in the game changed. Building new grades waits for the plan.
