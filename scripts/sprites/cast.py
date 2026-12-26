@@ -365,7 +365,7 @@ WORLD_SCENE = {rid: ("A close-up storybook scene of one place in a jungle for a 
 
 
 # ---- Every land painted like the Jungle (Tyler, 2026-11-02: "every environment needs to have the same amount of
-# detail that Mathlings jungle has") -------------------------------------------------------------------------------
+# detail that Wonderlings jungle has") -------------------------------------------------------------------------------
 # One source of truth: each land's name, mood palette and ambience, and each place's name, stage and props, are read
 # from story/lands.ts, so the paintings show exactly the places the story describes. Each land gets the same set the
 # Jungle has: an adventure map with every place on one winding path, and a close-up scene per place with an empty

@@ -55,6 +55,16 @@ def sequences(animal: str) -> dict[str, list[str]]:
 def raw_for(stem: str) -> Path:
     """The raw folder a painting lives in: the repaint's for a chibi_ stem, so land-maps.json can name either kind."""
     return Path(os.environ.get("SPRITE_RAW") or CHIBI_RAW) if stem.startswith("chibi_") else RAW
+
+
+def chosen_number(src: Path) -> str:
+    """The chosen base's number: the first line of <animal>/chosen.txt (repaint.py's auto-choose adds a second line saying
+    the pick was automatic), or 0 when nothing is chosen."""
+    f = src / "chosen.txt"
+    lines = f.read_text(encoding="utf-8").strip().splitlines() if f.exists() else []
+    return lines[0].strip() if lines and lines[0].strip() else "0"
+
+
 SIZE = 264
 # The idle loop: the base stretched upward from its feet line by these amounts, one per frame.
 BREATH = (0.0, 0.012, 0.022, 0.012)
@@ -109,7 +119,7 @@ def head(im: Image.Image) -> tuple[float, float, float]:
 
 def pack_animal(animal: str) -> None:
     src = RAW / animal
-    chosen = (src / "chosen.txt").read_text().strip() if (src / "chosen.txt").exists() else "0"
+    chosen = chosen_number(src)
     base = clean(Image.open(src / f"base{chosen}.cut.png").convert("RGBA"))
     bcx, bfeet, bh = anchor(base)
     hx, htop, hw = head(base)
@@ -163,6 +173,10 @@ def pack_animal(animal: str) -> None:
                     problems.append(f"{f.name}: drawn at {tall(out):.0%} of the base's height")
             out.save(p, "WEBP", quality=82, method=6)
             total += p.stat().st_size
+        # Frames left over from an earlier, longer pack of this sequence (a shortened length_s) would be played on.
+        for old in dest.glob(f"{seq}_[0-9][0-9].webp"):
+            if int(old.stem.rsplit("_", 1)[1]) > len(phrases):
+                old.unlink()
     print(f"{animal}: {total // 1024} KB")
     for line in problems:
         print(f"  RE-ROLL {line}")
@@ -382,7 +396,7 @@ def pack_mouths(animal: str) -> None:
     from scipy import ndimage
 
     src = RAW / animal
-    chosen = (src / "chosen.txt").read_text().strip() if (src / "chosen.txt").exists() else "0"
+    chosen = chosen_number(src)
     base = clean(Image.open(src / f"base{chosen}.cut.png").convert("RGBA"))
     bcx, bfeet, bh = anchor(base)
     hx, htop, hw = head(base)

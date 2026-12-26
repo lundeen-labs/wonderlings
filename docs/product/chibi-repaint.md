@@ -5,28 +5,121 @@ expressions, gestures, a short idle routine that plays every so often, and one s
 Every land gets ambient loops and small background motion. Every animation gets a preview in the docs. The spec is
 `docs/product/chibi-spec.json`; `npm run docs:chibi` renders it as `docs/product/chibi-animation-spec.md`.
 
+Tyler (2026-12-26): *"Rename mathings to Wonderlings everywhere and again I all sprites to be being generated right
+now regarding all animals and their activities using godot 4".* So the hold on sprite art is lifted for all 67 animals,
+the engine is Godot 4, and the whole queue runs **in one go** on the PC: `repaint_chibi.ps1 -All` (below).
+
 This runbook covers the repaint on Tyler's PC, using the local ComfyUI. Nothing goes to a cloud service. A local Claude
 Code session can run it end to end from `docs/product/chibi-repaint-handoff.md`.
+
+## What waits for the PC
+
+Everything that draws or packs a picture. The cloud session that prepared the kit has no GPU, no ComfyUI and no
+`E:\tmp\sprites-chibi`, so it drew nothing: the 53 animals with no sprites yet still have none, the 14 drawn ones still
+show their old art, and `godot/data/sprites.json` is committed empty (`{"version":1,"animals":{},"lands":{}}`), so the
+Godot build draws every animal as a code stand-in until the PC run finishes. What is ready: the queue, the automatic
+base choice, the pack step, the Godot import and their tests (`npm run sprites:test`).
+
+## One go (the command to run)
+
+Prerequisites: everything in "Prerequisites" below (ComfyUI running with its six model files; the ComfyUI venv's Python
+with Pillow, numpy and scipy). Then, in PowerShell:
+
+```powershell
+cd E:\source\repos\Apps\Mathlings
+git pull --ff-only
+powershell -ExecutionPolicy Bypass -File scripts\sprites\repaint_chibi.ps1 -Check         # names anything missing
+powershell -ExecutionPolicy Bypass -File scripts\sprites\repaint_chibi.ps1 -All -DryRun   # every step and its job count
+powershell -ExecutionPolicy Bypass -File scripts\sprites\repaint_chibi.ps1 -All           # the whole thing
+```
+
+`-All` (that is, `repaint.py all`) runs these steps in order and stops at the first that fails:
+
+| # | Step | Jobs (dry run) | What it does |
+|---|---|---:|---|
+| 1 | check | | ComfyUI answers at `127.0.0.1:8188` with its 13 nodes and 6 model files; this Python has Pillow, numpy and scipy (the pack step needs them, so a missing one stops the run before the GPU work, not after it) |
+| 2 | maps | 60 | 13 land maps, the Jungle's 2 maps and 5 backgrounds, 3 candidates each. **Left raw** (see below) |
+| 3 | bases | 268 | 4 base candidates for each of the 67 animals, each cut out by BiRefNet in the same ComfyUI graph (`base<n>.cut.png`, which `pack.py` needs) |
+| 4 | choose | 67 animals | every animal without a chosen base gets its first finished candidate that is not in `rejected\`, written to `chosen.txt` with an `auto` line |
+| 5 | frames | 5,411 | every sequence from the chosen base: 63 frames of the existing sequences per animal (4,221), plus 540 idle-routine and 650 signature-action frames |
+| 6 | pack | 67 animals | `pack.py animal` and `pack.py mouths` with `--chibi`, into `public\sprites\<id>\` (`-PackOut <folder>` packs a review copy instead) |
+| 7 | godot | 67 animals | `godot_import.py`: copies the chibi-packed frames to `godot\assets\animals\<id>\` and the chibi land maps to `godot\assets\lands\<land>\map.webp`, and writes `godot\data\sprites.json`. Runs even when some animals failed; the run then ends non-zero with `RE-ROLL` lines |
+
+5,739 GPU jobs in all. **Resumable:** a rerun skips every finished render, keeps every choice, packs only animals whose
+raw frames are newer than their packed copy, and copies only changed files into the Godot project. Ctrl+C is always
+safe. One queue at a time: it refuses to start while another runs.
+
+**Land maps are left raw.** Packing a land map means choosing a candidate *and* measuring where each guide stands on
+it (`world/land-maps.json`), which needs a person; there is no automatic path, so the one-go run never touches
+`land-maps.json` or `public\sprites\lands`. The Godot import takes only chibi art: an animal once its `routine_01` and
+`signature_01` are packed (the shipped pre-chibi frames still in `public\sprites` stay out, so Godot never mixes the two
+looks), and a land map once `land-maps.json` names a `chibi_` painting for it. Choose and pack the chibi land maps by hand
+afterwards ("How to pack", step 2), then run `godot_import.py` again.
+
+**One bad animal does not stop the night.** A cut-out that comes out (nearly) empty (under 2% of the canvas opaque;
+BiRefNet can lose a white animal on the white background) is redrawn on two more seeds; if it stays empty the job is
+marked failed, logged as `EMPTY CUT-OUT` and the queue goes on. Auto-choose never picks an empty base. A pack that fails
+for one animal is logged and the others are packed and imported. The run then ends with `RE-ROLL` lines and exit code 1;
+fix those and run `-All` again (it resumes there).
+
+**Watch it** from a second window: `repaint_chibi.ps1 -Status` (counts per stage, the measured seconds a job and the
+time left, and the automatic base choices), or `Get-Content E:\tmp\sprites-chibi\repaint.log -Tail 20 -Wait`.
+
+**How long.** The repo holds no measured times yet; `-Status` measures each stage from its first drawn job and prints
+the time left from then on. Planning estimates for one desktop RTX GPU (Qwen-Image Lightning, 4 steps):
+
+| Step | Jobs | Assumed per job | Step total |
+|---|---:|---|---|
+| maps | 60 | 15-30 s | 15-30 min |
+| bases | 268 | 10-20 s | 45-90 min |
+| frames at 1024 px | 5,411 | 15-30 s | 23-45 h |
+| frames at 768 px (`$env:SPRITE_SIDE = "768"` before starting) | 5,411 | 8-15 s | 12-23 h |
+| pack | 67 animals | 20-40 s an animal (CPU) | 20-45 min |
+| godot | about 5,000 files | copies | under a minute |
+
+So about one to two days at 1024 px, or most of a day at 768 px. These are estimates, not measurements.
+
+**After it finishes:**
+
+1. **Look over the automatic choices.** `-Status` lists them (`automatic base choices to look over (67): beaker 0, ...`),
+   and the contact sheets are in `E:\tmp\sprites-chibi\sheets\`. Keep a good one with `-Choose <animal> -Base <n>` (same
+   number: nothing is redrawn, it is just no longer listed as automatic). A different number moves that animal's frames
+   to `v2\stale\` and the next `-All` redraws them from the new base, then packs and imports again. If no candidate is
+   good, `-Reroll bases/<animal>`: the four pictures move to `rejected\`, a re-rolled chosen base voids the choice and
+   retires its frames, and the next `-All` draws four new ones, picks the first, and redraws the frames.
+2. **Re-roll bad frames** (`-Reroll beaker_signature_04`; `pack.py`'s `RE-ROLL` lines in `repaint.log` name frames that
+   are cut off or have a white remnant), then `-All` again.
+3. **Tell the app about the new animals.** The pack step writes 53 new folders under `public\sprites`; add those ids to
+   `DRAWN_NATIVES` in `game/characters/types.ts`, or `game/characters/roster.test.ts` fails (it checks the folders and
+   `DRAWN` agree).
+4. **Open the Godot project once** (Godot 4.7.2: open `godot\project.godot`, or
+   `godot --headless --path godot --import`) so it imports the new `.webp` files. The copies in `godot\assets` are
+   generated and ignored by git; after a fresh clone, rebuild them with
+   `python scripts\sprites\godot_import.py` (no GPU, seconds). `godot/data/sprites.json` is tracked: commit it.
+5. **Test:** `npm run sprites:test`, `npm test`, `npm run verify`, `bash godot/tools/verify.sh`. Then choose and pack the
+   land maps by hand, make the previews and commit in small pieces ("How to pack", "How to verify").
 
 ## What the kit is
 
 | File | What it does |
 |---|---|
 | `scripts/sprites/chibi.py` | Builds every prompt from `chibi-spec.json`. Each land's map uses its `look`. Each animal's base uses its `chibi_look`. Frames use the cast's "Same &lt;animal&gt; ..." edit method. Each animal also gets two new sequences: `routine` (its idle routine) and `signature` (its signature action, holding its home prop). The code is plain text processing: no GPU and no Pillow. |
-| `scripts/sprites/repaint.py` | The queue. It plans every job up front and writes `manifest.json` / `manifest.csv`. It draws the jobs in order and resumes after a stop. It refuses to start while another queue runs, and it checks ComfyUI first. |
+| `scripts/sprites/repaint.py` | The queue. It plans every job up front and writes `manifest.json` / `manifest.csv`. It draws the jobs in order and resumes after a stop. It refuses to start while another queue runs, and it checks ComfyUI first. `all` runs every step in one go; `run --auto-choose` picks bases itself. |
+| `scripts/sprites/godot_import.py` | Copies the packed frames and land maps into `godot/assets` and writes `godot/data/sprites.json` for the Godot 4 build. `--dry-run` prints what it would do. No GPU. |
 | `scripts/sprites/repaint_chibi.ps1` | The single Windows command, a wrapper around `repaint.py`. `repaint_chibi.sh` does the same from Git Bash. |
 | `scripts/sprites/generate.py` | Draws one job. It takes the old commands as before. With `--chibi` it uses the repaint's prompts and folder. `--dry-run` prints jobs without drawing them. |
 | `scripts/sprites/contact_sheet.py` | Makes labelled grids for choosing candidates (maps, bases, an animal's frames). It can also overlay a 100 px grid on a painting, for measuring stages. |
 | `scripts/sprites/pack.py` | Exports the WebP files to `public/sprites`, as before. It writes only when you run it. `--chibi` reads the repaint's frames, including `routine_NN` and `signature_NN`. `--out` writes a review copy somewhere else. |
 | `scripts/sprites/preview.py` | Writes an animated WebP preview of every animation to `docs/product/previews/` for the spec. |
 | `scripts/sprites/gemini_prompts.py` | Writes `docs/product/gemini-prompts.md`: the base-picture and land-map prompts with the size and background the kit expects, for pasting into Gemini by hand. Calls nothing and needs no key. |
-| `scripts/sprites/test_repaint.py` | Tests that need no GPU. Run them with `npm run sprites:test`. |
+| `scripts/sprites/test_repaint.py`, `test_one_go.py` | Tests that need no GPU. Run them with `npm run sprites:test`. |
 
 **Separate folders.** Raw repaint renders go to `SPRITE_RAW`, which defaults to `E:\tmp\sprites-chibi`. Two things are
-never written to:
+protected:
 
-- `E:\tmp\sprites-raw`, which holds the raw renders behind the shipped art;
-- `public\sprites`, which holds the shipped art. Only `pack.py`, run on purpose, writes there.
+- `E:\tmp\sprites-raw`, which holds the raw renders behind the shipped art, is never written to;
+- `public\sprites`, which holds the shipped art, is written only by `pack.py`: run on purpose, or as the pack step of
+  `-All`.
 
 Repaint paintings have stems that start with `chibi_`, such as `chibi_land_reef_1`, so `pack.py` always reads them from
 the repaint folder.
@@ -40,7 +133,8 @@ the repaint folder.
   - `models/text_encoders`: `qwen_2.5_vl_7b_fp8_scaled.safetensors`
   - `models/vae`: `qwen_image_vae.safetensors`
   - BiRefNet: `birefnet.safetensors`, in the folder `LoadBackgroundRemovalModel` lists
-- Python: `E:\ComfyUI\.venv\Scripts\python.exe`, which has Pillow and numpy. `pack.py` also needs scipy.
+- Python: `E:\ComfyUI\.venv\Scripts\python.exe`, which has Pillow and numpy. `pack.py` also needs scipy
+  (`-Check` says so; install it with `E:\ComfyUI\.venv\Scripts\python.exe -m pip install scipy` if missing).
 - About 15 GB free on `E:` for raw renders, and as much again for ComfyUI's own copies in `E:\ComfyUI\output\chibi\`.
   You can empty that folder once the renders are packed. This is an estimate: about 2 MB for each raw and cut-out PNG
   pair, times about 5,700 jobs.
@@ -57,7 +151,7 @@ powershell -ExecutionPolicy Bypass -File scripts\sprites\repaint_chibi.ps1 -Chec
 
 The check names any missing node or model file and the folder it belongs in.
 
-## The commands, in order
+## The commands, step by step (instead of `-All`)
 
 ```powershell
 # 0. See the whole plan: every prompt, seed and output path. Writes manifest.json, prompts.txt and jobs.json to the raw folder.
@@ -70,7 +164,7 @@ powershell -ExecutionPolicy Bypass -File scripts\sprites\repaint_chibi.ps1
 # Progress and an ETA from the measured times, at any moment (also from a second window):
 powershell -ExecutionPolicy Bypass -File scripts\sprites\repaint_chibi.ps1 -Status
 
-# STOP: choose (see "How to choose" below), then record each choice:
+# STOP: choose (see "How to choose" below), then record each choice (or run with -AutoChoose to skip the stop):
 powershell -ExecutionPolicy Bypass -File scripts\sprites\repaint_chibi.ps1 -Choose beaker -Base 2     # once per animal
 
 # 3. Draw the frames of every animal with a chosen base: all existing sequences, plus routine and signature.
@@ -114,6 +208,8 @@ the queue skips updating it (with a note) until it is closed. To read it safely,
 | bases | 268 | 67 animals, 4 candidates each |
 | frames | 5,411 | 67 animals × 63 frames of the existing sequences (4,221), plus 540 idle-routine frames and 650 signature-action frames |
 | scenes (optional) | 174 | 58 places beyond the Jungle, 3 candidates each |
+
+`-All -DryRun` adds the steps that draw nothing: check, choose (67 animals), pack (67 animals) and godot (67 animals).
 
 Frame counts follow the cast's rule of two frames a second, rounded up. For example, a 3 s routine has 6 frames, 4 s
 has 8, and 5 s has 10. The breathing idle loop is made from the base picture by `pack.py`, so it costs no GPU time.
@@ -165,9 +261,15 @@ Each picture's label is exactly what to type.
 - has a clean cut-out on the checkerboard.
 
 Record each base choice with `repaint_chibi.ps1 -Choose <animal> -Base <n>` (or `repaint.py choose <animal> <n>`). This
-writes `chosen.txt`, which `pack.py` also reads. If no candidate is good, re-roll them (`-Reroll bases/<animal>`) and run
-the queue again: four new pictures, the old ones kept in `rejected\`. A re-rolled base that was already chosen needs
-`-Choose` again, and its frames re-rolled (`-Reroll frames/<animal>`) if any were drawn from it.
+writes `chosen.txt`, which `pack.py` also reads (its first line is the number; an automatic pick adds an `auto` line).
+If no candidate is good, re-roll them (`-Reroll bases/<animal>`) and run the queue again: four new pictures, the old
+ones kept in `rejected\`.
+
+**Frames follow their base.** Each animal's frame folder records the base (number and seed) its frames were drawn from
+(`<animal>\v2\drawn_from.txt`), also when drawn by hand with `generate.py --chibi frames <animal> --base <n>` (it records
+base `n` and first moves aside frames from any other base). A different choice, a hand-edited `chosen.txt` or a re-rolled chosen base moves the old
+frames to `v2\stale\<base>\` (kept, never read by a pack or a sheet) and queues them again from the new base. A
+re-rolled chosen base also voids the choice: choose again, or let `-All` / `-AutoChoose` pick.
 
 **Frames.** After the frames are drawn, check each animal's frames sheet. Re-roll any frame that changes the animal's
 look, adds lettering or loses a prop (`-Reroll beaker_signature_04`), then run the queue again. `pack.py` also prints `RE-ROLL` lines for
@@ -189,7 +291,8 @@ The `--dest` keeps review previews out of the repo; without it they would land i
 
 When it looks right, pack into the app:
 
-1. **Animals.** Run `pack.py animal <id> --chibi` and `pack.py mouths <id> --chibi`. These write to
+1. **Animals.** `-All` does this step for every animal whose frames are all drawn. By hand: run
+   `pack.py animal <id> --chibi` and `pack.py mouths <id> --chibi`. These write to
    `public\sprites\<id>\`. For a native animal that is not in `DRAWN_NATIVES` (`game/characters/types.ts`), add its id
    there; `roster.test.ts` checks that the sprite folders and `DRAWN` agree. The new `routine_NN.webp` and
    `signature_NN.webp` frames ship next to the old sequences. The app does not play them yet; see "Open points".
@@ -211,6 +314,11 @@ When it looks right, pack into the app:
 
    Leave it for last. Skip it if the time runs out: the old map still matches the old stations.
 5. **Previews and spec.** Run `preview.py animals` and `preview.py lands` (from `public\sprites`), then `npm run docs:chibi`.
+6. **Godot 4.** Run `python scripts\sprites\godot_import.py` (`-All` does it as its last step) and open the Godot project
+   once so it imports the files. It lists every packed animal and land map in `godot/data/sprites.json`; an animal with
+   no packed frames is left out and drawn as a code stand-in. Each sequence's `fps` is its frame count over the app's
+   timing (`STATE_DURATION_MS`, `IDLE_LOOP_MS`, `GESTURE_MS`, `BLINK_MS`; the spec's `length_s` for `routine` and
+   `signature`; 120 ms a mouth shape), and only `idle` loops. The mouth sequence lists `mouth_A.webp` to `mouth_F.webp`.
 
 ## How to verify
 
@@ -220,6 +328,7 @@ npm test                 # the full suite, including game/characters/roster.test
 npm run check:fit        # every guide and card still fits on the six phone sizes with the new stages
 npm run verify           # typecheck, tests, lint, build and bundle budget
 npm run docs:chibi       # the spec, with its previews
+bash godot/tools/verify.sh   # the Godot 4 build: import, GUT tests, autoplay screenshots
 ```
 
 Then look at the app (`npm run dev`):
@@ -234,7 +343,7 @@ The e2e screenshot baselines (`npm run e2e:update`) need re-baselining once the 
 
 - **Before packing:** nothing in the repo has changed. Delete `E:\tmp\sprites-chibi` if you no longer want the renders.
   The old raw art in `E:\tmp\sprites-raw` was never touched.
-- **After packing, before a commit:** run `git restore public/sprites world/land-maps.json worldmap/journey.ts game/characters/types.ts docs/product/previews docs/product/chibi-animation-spec.md`
+- **After packing, before a commit:** run `git restore public/sprites world/land-maps.json worldmap/journey.ts game/characters/types.ts docs/product/previews docs/product/chibi-animation-spec.md godot/data/sprites.json`
   and remove any new sprite folders with `git clean -fd public/sprites docs/product/previews`.
 - **After a commit:** `git revert <commit>`. Pack in small commits (one per land, or one per few animals), so one bad
   land can be reverted alone.

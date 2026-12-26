@@ -186,6 +186,28 @@ def black(path: Path) -> bool:
     return max(Image.open(path).convert("L").getextrema()) < 8
 
 
+CUTOUT_FLOOR = 0.02  # a cut-out must keep at least this share of its canvas opaque, or it is drawn again
+
+
+class EmptyCutout(RuntimeError):
+    """A cut job whose cut-out stayed (nearly) empty on every seed: BiRefNet removed the figure (a white animal on the
+    white background is the likely case). The queue records it and carries on with the other jobs."""
+
+
+def cutout_ok(path: Path, floor: float = CUTOUT_FLOOR) -> bool:
+    """True when the cut-out at `path` is a readable picture with at least `floor` of its pixels opaque (alpha over
+    half). An empty or nearly empty cut-out would crash pack.py (its anchor and head read the opaque rows) and stop
+    the one-go run for every animal."""
+    from PIL import Image
+    try:
+        alpha = Image.open(path).convert("RGBA").getchannel("A")
+    except (OSError, ValueError):
+        return False
+    hist = alpha.histogram()
+    total = sum(hist)
+    return total > 0 and sum(hist[128:]) / total >= floor
+
+
 def keep(files: list[Path], dest_dir: Path, stem: str) -> None:
     dest_dir.mkdir(parents=True, exist_ok=True)
     for f in files:
@@ -272,25 +294,36 @@ def legacy_jobs(a: argparse.Namespace) -> list[Job]:
 
 
 def execute(job: Job, raw: Path) -> str:
-    """Draw one job into the raw root: "skipped" when it is already done (and may be skipped), else "drawn". A cut job
-    that comes back all black is drawn again on a new seed, up to three times, then removed and reported."""
+    """Draw one job into the raw root: "skipped" when it is already done (and may be skipped), else "drawn". A job that
+    comes back all black (when it checks for that) or a cut job whose cut-out is (nearly) empty is drawn again on a new
+    seed, up to three times, then removed and reported: black as a sick GPU (RuntimeError, the queue stops), an empty
+    cut-out as EmptyCutout (the queue notes it and goes on)."""
     if job.waiting:
         raise RuntimeError(f"{job.key} cannot run yet: {job.waiting}")
     if job.skip and (raw / job.done).exists():
         return "skipped"
     dest = raw / job.dest
-    for retry in range(3 if job.retry_black else 1):
+    empty = 0
+    for retry in range(3 if job.retry_black or job.cutout else 1):
         seed = job.seed + 1000 * retry
         if job.mode == "t2i":
             files = text_to_image(job.prompt, seed, job.size[0], job.size[1], job.prefix, job.cutout)
         else:
             files = edit_image(raw / job.ref, job.prompt, seed, job.prefix, job.cutout, job.edit_size)
         keep(files, dest, job.stem)
-        if not (job.retry_black and black(dest / f"{job.stem}.raw.png")):
-            return "drawn"
-        print(f"{job.stem}: black frame, redrawing on a new seed", flush=True)
+        if job.retry_black and black(dest / f"{job.stem}.raw.png"):
+            print(f"{job.stem}: black frame, redrawing on a new seed", flush=True)
+            continue
+        if job.cutout and not cutout_ok(dest / f"{job.stem}.cut.png"):
+            empty += 1
+            print(f"{job.stem}: the cut-out is (nearly) empty, redrawing on a new seed", flush=True)
+            continue
+        return "drawn"
     for kind in ("raw", "cut"):
         (dest / f"{job.stem}.{kind}.png").unlink(missing_ok=True)
+    if empty:
+        raise EmptyCutout(f"{job.stem}: the cut-out came out (nearly) empty on 3 seeds; re-word its prompt or "
+                          f"`repaint.py reroll {job.key}`")
     raise RuntimeError(f"{job.stem} came out black 3 times; the GPU or model is unhealthy")
 
 
@@ -323,6 +356,13 @@ def main(argv: list[str] | None = None) -> None:
         stuck = [j for j in jobs if j.waiting]
         if stuck and not a.dry_run:
             raise SystemExit(f"{stuck[0].waiting}, or pass --base <n>")
+        if a.what == "frames" and not a.dry_run:
+            # Frames from another base than the folder's record are moved aside first, and every drawn frame records
+            # the base it was actually drawn from (job.ref), so the queue never packs frames from the wrong base.
+            for animal in sorted({j.subject for j in jobs}):
+                n = repaint.frames_base(jobs, animal)
+                if n is not None:
+                    repaint.retire_stale_frames(raw, animal, current=repaint.base_stamp(raw, animal, n))
     else:
         jobs = legacy_jobs(a)
     if a.dry_run:
@@ -334,6 +374,8 @@ def main(argv: list[str] | None = None) -> None:
         t = time.time()
         if execute(job, raw) == "drawn":
             print(f"{job.stem}: {time.time() - t:.0f}s", flush=True)
+            if a.chibi and job.stage == "frames":
+                repaint.record_frames_base(raw, job.subject, repaint.ref_base(job))
 
 
 if __name__ == "__main__":

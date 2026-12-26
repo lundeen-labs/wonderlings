@@ -4,13 +4,21 @@
 
 .DESCRIPTION
   Runs scripts/sprites/repaint.py with the ComfyUI venv's Python. Order: land maps and the Jungle's maps and backgrounds,
-  then four base candidates per animal, then a STOP for choosing bases, then the frames of every animal whose base is
-  chosen. Every finished job is skipped, so it is safe to stop (Ctrl+C) and start again. It refuses to start while
-  another sprite queue runs, and checks ComfyUI and its models before drawing anything.
+  then four base candidates per animal, then choosing bases, then the frames of every animal whose base is chosen.
+  Every finished job is skipped, so it is safe to stop (Ctrl+C) and start again. It refuses to start while another
+  sprite queue runs, and checks ComfyUI and its models before drawing anything.
 
-  Raw renders go to $env:SPRITE_RAW (default E:\tmp\sprites-chibi). Nothing is written to public\sprites.
+  -All runs everything in one go (Tyler, 2026-12-26): check, maps, bases, an automatic base choice for every animal
+  without one (the first finished candidate, listed by -Status for a look-over), frames, pack into public\sprites, and
+  the Godot 4 import (godot\assets, godot\data\sprites.json). Land maps are drawn but left raw (their stages are
+  measured by hand). Without -All, the queue stops for choosing bases by hand (or pass -AutoChoose), and nothing is
+  written to public\sprites.
+
+  Raw renders go to $env:SPRITE_RAW (default E:\tmp\sprites-chibi).
 
 .EXAMPLE
+  powershell -ExecutionPolicy Bypass -File scripts\sprites\repaint_chibi.ps1 -All -DryRun   # every step and job count, no GPU
+  powershell -ExecutionPolicy Bypass -File scripts\sprites\repaint_chibi.ps1 -All           # everything in one go (resumable)
   powershell -ExecutionPolicy Bypass -File scripts\sprites\repaint_chibi.ps1            # run (or resume) the queue
   powershell -ExecutionPolicy Bypass -File scripts\sprites\repaint_chibi.ps1 -DryRun    # every prompt and path, no GPU
   powershell -ExecutionPolicy Bypass -File scripts\sprites\repaint_chibi.ps1 -Status    # progress and an ETA
@@ -22,6 +30,9 @@
   -Stages and -Only take a comma list, both as `-Only beaker,rhythm` inside a PowerShell window and through -File.
 #>
 param(
+  [switch]$All,
+  [switch]$AutoChoose,
+  [string]$PackOut = "",
   [switch]$DryRun,
   [switch]$Status,
   [switch]$Check,
@@ -53,7 +64,7 @@ if (-not (Test-Path $Python)) {
 $queue = -not ($DryRun -or $Status -or $Check -or $Reroll.Count -or $Choose)
 if ($queue) {
   $others = Get-CimInstance Win32_Process |
-    Where-Object { $_.ProcessId -ne $PID -and $_.CommandLine -match 'repaint\.py\s+run|sprites[\\/]generate\.py|queue_natives\.sh' }
+    Where-Object { $_.ProcessId -ne $PID -and $_.CommandLine -match 'repaint\.py\s+(run|all)|sprites[\\/]generate\.py|queue_natives\.sh' }
   if ($others) {
     Write-Host "REFUSED: another sprite queue is running:" -ForegroundColor Red
     $others | ForEach-Object { Write-Host ("  process {0}: {1}" -f $_.ProcessId, $_.CommandLine) }
@@ -70,8 +81,15 @@ elseif ($Choose) {
   if ($Base -lt 0) { Write-Host "-Choose needs -Base <n>, e.g. -Choose beaker -Base 2" -ForegroundColor Red; exit 2 }
   $argsList += @("choose", $Choose, "$Base")
 }
+elseif ($All) {
+  $argsList += "all"
+  if ($Only.Count) { $argsList += @("--only", ($Only -join ",")) }
+  if ($PackOut) { $argsList += @("--pack-out", $PackOut) }
+  if ($DryRun) { $argsList += "--dry-run" }
+}
 else {
   $argsList += @("run", "--stages", ($Stages -join ","))
+  if ($AutoChoose) { $argsList += "--auto-choose" }
   if ($Only.Count) { $argsList += @("--only", ($Only -join ",")) }
   if ($Limit -gt 0) { $argsList += @("--limit", "$Limit") }
   if ($DryRun) { $argsList += "--dry-run" }
@@ -91,5 +109,6 @@ try {
 }
 if ($code -eq 0 -and $queue) {
   Write-Host "Log: $Raw\repaint.log   Manifest: $Raw\manifest.csv   Contact sheets: $Raw\sheets"
+  if ($All) { Write-Host "Next: -Status lists the automatic base choices to look over; open the Godot project once to import the new sprites; npm test." }
 }
 exit $code

@@ -1,26 +1,41 @@
 """The chibi repaint's queue: every render planned up front, written to a manifest, drawn in order, resumable.
 
-Tyler (2026-12-11): "set up the chibi repaint on my PC". Runbook: docs/product/chibi-repaint.md.
+Tyler (2026-12-11): "set up the chibi repaint on my PC". Tyler (2026-12-26): every animal's sprites generated now, in
+one go, for the Godot 4 build. Runbook: docs/product/chibi-repaint.md.
 
 Order (each stage skips what is already drawn, so the queue can be stopped and started again at any time):
   1. maps    every land's map (3 candidates each), the Jungle's two maps and five backgrounds (3 each): few, big impact
-  2. bases   four base-picture candidates for each of the 67 animals
-  -- STOP: choose a base for each animal (contact sheets in <raw>/sheets/, then `repaint.py choose <animal> <n>`) --
+  2. bases   four base-picture candidates for each of the 67 animals, each cut out by BiRefNet (base<n>.cut.png)
+  -- choose: a base for each animal. By hand (contact sheets in <raw>/sheets/, then `repaint.py choose <animal> <n>`),
+     or automatically with `--auto-choose` / `repaint.py all`: the first finished candidate not in rejected/, marked
+     "auto" in chosen.txt so `status` lists it for a look-over; `choose` overrides it later --
   3. frames  every sequence of each animal whose base is chosen: the existing ones plus its idle routine and signature
   (scenes)   optional, not in the default run: a close-up scene for every place beyond the Jungle (3 each)
 
+`repaint.py all` runs everything in one go, with a check between the steps: ComfyUI and models -> maps -> bases ->
+auto-choose -> frames -> pack (chibi, into public/sprites) -> Godot import (godot/assets, godot/data/sprites.json).
+Land maps are drawn but left raw: choosing one needs its stages measured by hand (world/land-maps.json).
+
 Usage (ComfyUI running; on Windows use scripts/sprites/repaint_chibi.ps1, which wraps these):
+  python scripts/sprites/repaint.py all --dry-run               # every step in order with its job count; no GPU
+  python scripts/sprites/repaint.py all                         # the whole thing, resumable
   python scripts/sprites/repaint.py plan --dry-run              # every job, prompt and path; no GPU, no ComfyUI
   python scripts/sprites/repaint.py run                         # maps, bases, then frames for chosen bases
+  python scripts/sprites/repaint.py run --auto-choose           # the same, choosing bases automatically
   python scripts/sprites/repaint.py run --stages frames --only beaker,rhythm
-  python scripts/sprites/repaint.py status                      # counts and an ETA from the measured times
+  python scripts/sprites/repaint.py status                      # counts, an ETA and the automatic choices
   python scripts/sprites/repaint.py choose beaker 2             # the chosen base (writes <raw>/beaker/chosen.txt)
   python scripts/sprites/repaint.py reroll bases/beaker/base2   # move a bad render aside; the next run redraws it on a new seed
   python scripts/sprites/repaint.py check                       # is ComfyUI up, with every model it needs?
 
 Everything lands under SPRITE_RAW (default E:/tmp/sprites-chibi), never in the repo and never over the shipped art or
 the old raw art (E:/tmp/sprites-raw). The manifest is <raw>/manifest.json (and .csv): one row per job with its status
-(pending, waiting, done, failed), seconds and error. Only pack.py, run on purpose, writes to public/sprites.
+(pending, waiting, done, failed), seconds and error. Only pack.py (run on purpose, or as `all`'s pack step) writes to
+public/sprites, and only godot_import.py writes to godot/assets.
+
+Frames follow their base: the folder of an animal's frames records the base (number and seed) they were drawn from
+(<raw>/<animal>/v2/drawn_from.txt). When the choice changes, or the chosen base is re-rolled, the old frames are moved
+to v2/stale/<base>/ and drawn again; they are never kept silently.
 """
 
 import argparse
@@ -28,6 +43,7 @@ import csv
 import json
 import os
 import re
+import subprocess
 import sys
 import tempfile
 import time
@@ -87,13 +103,159 @@ def base_jobs(animals: list[str] | None = None, seeds: int = BASE_SEEDS) -> list
             for a in animals or ANIMAL_IDS for s in range(seeds)]
 
 
-def chosen_base(raw: Path, animal: str) -> int | None:
-    """The base chosen for an animal (<raw>/<animal>/chosen.txt, the file pack.py reads), or None."""
+AUTO = "auto"  # the second line of chosen.txt when repaint.py picked the base itself
+
+
+def _chosen_lines(raw: Path, animal: str) -> list[str]:
     f = raw / animal / "chosen.txt"
-    if not f.exists():
-        return None
-    text = f.read_text(encoding="utf-8").strip()
+    return f.read_text(encoding="utf-8").strip().splitlines() if f.exists() else []
+
+
+def chosen_base(raw: Path, animal: str) -> int | None:
+    """The base chosen for an animal (<raw>/<animal>/chosen.txt, the file pack.py reads: its first line is the number),
+    or None."""
+    lines = _chosen_lines(raw, animal)
+    text = lines[0].strip() if lines else ""
     return int(text) if text.isdigit() else None
+
+
+def chosen_automatically(raw: Path, animal: str) -> bool:
+    """Whether the animal's base was picked by auto-choose (and not yet looked over and chosen by hand)."""
+    lines = _chosen_lines(raw, animal)
+    return chosen_base(raw, animal) is not None and len(lines) > 1 and lines[1].strip().startswith(AUTO)
+
+
+def auto_chosen(raw: Path, animals: list[str] | None = None) -> list[tuple[str, int]]:
+    """(animal, base) for every animal whose base was picked automatically, in spec order."""
+    return [(a, chosen_base(raw, a)) for a in animals or ANIMAL_IDS if chosen_automatically(raw, a)]
+
+
+def first_finished_base(raw: Path, animal: str, seeds: int = BASE_SEEDS) -> int | None:
+    """The first base candidate that is drawn and cut out, with a cut-out that holds a figure (generate.cutout_ok: an
+    empty one would crash the pack step). A re-rolled candidate sits in rejected/, so it is never picked; its redraw on
+    a new seed counts once it is finished."""
+    from generate import cutout_ok
+
+    for s in range(seeds):
+        cut = raw / animal / f"base{s}.cut.png"
+        if cut.exists() and (raw / animal / f"base{s}.raw.png").exists() and cutout_ok(cut):
+            return s
+    return None
+
+
+def auto_choose(raw: Path, animals: list[str] | None = None) -> dict[str, int]:
+    """Pick a base for every animal with none chosen: its first finished candidate, marked automatic so `status` lists it
+    for a look-over and `choose` can override it. Animals already chosen (by hand or automatically) keep their choice.
+    Returns the new picks."""
+    picks = {}
+    for a in animals or ANIMAL_IDS:
+        if chosen_base(raw, a) is not None:
+            continue
+        n = first_finished_base(raw, a)
+        if n is None:
+            continue
+        _write_choice(raw, a, n, auto=True)
+        picks[a] = n
+    return picks
+
+
+def _write_choice(raw: Path, animal: str, n: int, auto: bool) -> None:
+    """chosen.txt: the number on the first line (all pack.py reads), and for an automatic pick a second line saying so.
+    A changed choice moves the frames drawn from the old base aside, so they are drawn again from the new one."""
+    before = frames_stamp(raw, animal)
+    (raw / animal).mkdir(parents=True, exist_ok=True)
+    text = f"{n}\n"
+    if auto:
+        text += f"{AUTO}: the first finished candidate, picked by repaint.py on {time.strftime('%Y-%m-%d %H:%M')}. " \
+                f"Look it over; `repaint.py choose {animal} <n>` replaces it.\n"
+    (raw / animal / "chosen.txt").write_text(text, encoding="utf-8")
+    if before is not None and before != frames_stamp(raw, animal):
+        retire_stale_frames(raw, animal, previous=before)
+
+
+# ---- Frames follow their base: a changed or redrawn base retires the frames drawn from the old one -------------------
+
+DRAWN_FROM = "drawn_from.txt"  # <raw>/<animal>/v2/drawn_from.txt: "base<n> seed<s>" of the base the frames were drawn from
+_STALE = "stale"  # <raw>/<animal>/v2/stale/<stamp>/: retired frames, a subfolder so no pack or sheet glob reads them
+
+
+def base_stamp(raw: Path, animal: str, n: int) -> str:
+    """Base candidate n as a picture: its number and the seed it is drawn on now (a re-rolled base keeps its number but
+    is drawn on a new seed, so it is a different picture)."""
+    seed = with_rerolls(base_jobs([animal], max(BASE_SEEDS, n + 1)), raw)[n].seed
+    return f"base{n} seed{seed}"
+
+
+def frames_stamp(raw: Path, animal: str) -> str | None:
+    """Which picture the animal's frames must be drawn from now: the chosen base (base_stamp). None while no base is
+    chosen."""
+    n = chosen_base(raw, animal)
+    return None if n is None else base_stamp(raw, animal, n)
+
+
+def ref_base(job: Job) -> int | None:
+    """The base number a frame job edits (its ref is <animal>/base<n>.raw.png), or None."""
+    m = re.search(r"/base(\d+)\.raw\.png$", job.ref or "")
+    return int(m.group(1)) if m else None
+
+
+def frames_base(jobs: list[Job], animal: str) -> int | None:
+    """The base the animal's frame jobs in `jobs` edit (they all edit the same one), or None."""
+    return next((n for j in jobs if j.stage == "frames" and j.subject == animal and (n := ref_base(j)) is not None), None)
+
+
+def _frame_files(raw: Path, animal: str) -> list[Path]:
+    folder = raw / animal / FRAMES
+    return sorted(folder.glob(f"{animal}_*.png")) if folder.is_dir() else []
+
+
+_CHOSEN = object()  # retire_stale_frames' default: compare with the chosen base
+
+
+def retire_stale_frames(raw: Path, animal: str, previous: str | None = None, current=_CHOSEN) -> int:
+    """Move the animal's frames aside when they were drawn from another base than the one chosen now (or when no base is
+    chosen any more). `previous` is the stamp to assume when the folder has no record (frames drawn before records were
+    kept, by the choice that `choose` is replacing). `current` is the stamp the frames must match (default: the chosen
+    base's; generate.py --chibi frames --base N passes base N's). Returns how many files were moved."""
+    folder = raw / animal / FRAMES
+    files = _frame_files(raw, animal)
+    record = folder / DRAWN_FROM
+    recorded = record.read_text(encoding="utf-8").strip() if record.exists() else previous
+    if current is _CHOSEN:
+        current = frames_stamp(raw, animal)
+    if not files:
+        if record.exists() and recorded != current:
+            record.unlink()
+        return 0
+    if recorded is None:  # frames with no record and no earlier choice to compare with: adopt them
+        if current is not None:
+            record.write_text(current + "\n", encoding="utf-8")
+        return 0
+    if recorded == current:
+        return 0
+    name = re.sub(r"\W+", "_", recorded)
+    dest, k = folder / _STALE / name, 1
+    while dest.exists():
+        k += 1
+        dest = folder / _STALE / f"{name}_{k}"
+    dest.mkdir(parents=True)
+    for f in files:
+        os.replace(f, dest / f.name)
+    record.unlink(missing_ok=True)
+    print(f"{animal}: {len(files)} frame files drawn from {recorded} moved to {dest} (the base is now "
+          f"{current or 'not chosen'}); they are drawn again", flush=True)
+    return len(files)
+
+
+def record_frames_base(raw: Path, animal: str, base: int | None = None) -> None:
+    """Note which base the animal's frames are being drawn from (called as each frame is drawn): `base`, the one the
+    frame actually edited (ref_base), else the chosen one."""
+    stamp = base_stamp(raw, animal, base) if base is not None else frames_stamp(raw, animal)
+    folder = raw / animal / FRAMES
+    if stamp is not None and folder.is_dir():
+        record = folder / DRAWN_FROM
+        if not record.exists() or record.read_text(encoding="utf-8").strip() != stamp:
+            record.write_text(stamp + "\n", encoding="utf-8")
 
 
 def frame_jobs(raw: Path, animals: list[str] | None = None, base: int | None = None, only: str = "",
@@ -200,10 +362,11 @@ def with_rerolls(jobs: list[Job], raw: Path) -> list[Job]:
     return jobs
 
 
-def reroll(raw: Path, targets: list[str]) -> list[str]:
+def reroll(raw: Path, targets: list[str], voided: list[str] | None = None) -> list[str]:
     """Move the renders of the jobs named by `targets` into <dest>/rejected/ so the next run draws them again on a new
     seed. A target is a job key ("bases/beaker/base2"), a key prefix ("bases/beaker" = all four candidates,
-    "frames/beaker" = every frame), or an output stem ("beaker_routine_03", "chibi_land_reef_1"). Returns the keys moved."""
+    "frames/beaker" = every frame), or an output stem ("beaker_routine_03", "chibi_land_reef_1"). Returns the keys moved;
+    `voided`, when given, collects the animals whose chosen base was among them (their choice is void now)."""
     jobs = plan(raw, STAGES)
     moved = []
     for t in targets:
@@ -219,10 +382,18 @@ def reroll(raw: Path, targets: list[str]) -> list[str]:
             n = 1 + max([0] + [int(m.group(1)) for f in (raw / job.dest / _REJECTED).glob(f"{job.stem}.r*.png")
                                if (m := re.match(rf"^{re.escape(job.stem)}\.r(\d+)\.", f.name))])
             (raw / job.dest / _REJECTED).mkdir(parents=True, exist_ok=True)
+            before = frames_stamp(raw, job.subject) if job.stage == "bases" else None
             for f, kind in zip(files, ("raw", "cut")):
                 if f.exists():
                     os.replace(f, raw / job.dest / _REJECTED / f"{job.stem}.r{n}.{kind}.png")
             moved.append(job.key)
+            if job.stage == "bases" and job.stem == f"base{chosen_base(raw, job.subject)}":
+                # The chosen picture is gone: the choice is void (auto-choose or `choose` makes a new one) and the
+                # frames drawn from it are moved aside, so none drawn from the rejected picture is ever packed.
+                (raw / job.subject / "chosen.txt").unlink()
+                retire_stale_frames(raw, job.subject, previous=before)
+                if voided is not None:
+                    voided.append(job.subject)
     return moved
 
 
@@ -504,21 +675,46 @@ def log(raw: Path, text: str) -> None:
         pass
 
 
+PARTIAL = 4  # run(): every job was tried, but some came out with an empty cut-out (re-roll targets)
+
+
 def run(raw: Path, stages: tuple[str, ...], only: list[str] | None = None, limit: int = 0, executor=None,
-        sheets: bool = True) -> int:
+        sheets: bool = True, auto: bool = False) -> int:
     """Draw every pending job in order (failed ones are retried once per run), saving the manifest after each. Stops at
-    the first failure (a sick GPU never burns the night) and returns 1; returns 0 when nothing runnable is left. `executor`
-    draws one job (generate.execute unless a test passes its own)."""
+    the first failure (a sick GPU never burns the night) and returns 1; returns 0 when nothing runnable is left. A job
+    whose cut-out stays empty (generate.EmptyCutout) is recorded as failed and the queue goes on; the run then returns
+    PARTIAL and lists those jobs as re-roll targets. `executor` draws one job (generate.execute unless a test passes its
+    own). With `auto`, the stages before frames run first, then every animal without a chosen base gets its first
+    finished candidate (auto_choose), then the frames."""
+    from generate import EmptyCutout
+
+    partial = False
+    if auto and "frames" in stages and len(stages) > 1:
+        before = tuple(s for s in stages if s != "frames")
+        code = run(raw, before, only, limit, executor, sheets)
+        if code and code != PARTIAL:
+            return code
+        partial = code == PARTIAL
+        stages = ("frames",)
+    if auto and "frames" in stages:
+        picks = auto_choose(raw, [x for x in only if x in chibi.ANIMALS] if only else None)
+        if picks:
+            log(raw, f"auto-choose: a base for {len(picks)} animals ({', '.join(f'{a} {n}' for a, n in list(picks.items())[:8])}"
+                     f"{' ...' if len(picks) > 8 else ''}); `repaint.py status` lists them to look over")
     if executor is None:
         import generate
 
         executor = generate.execute
+    if "frames" in stages:
+        for a in [x for x in only if x in chibi.ANIMALS] if only else ANIMAL_IDS:
+            retire_stale_frames(raw, a)
     jobs = plan(raw, stages, only)
     manifest = refresh(jobs, raw, load_manifest(raw))
     save_manifest(raw, manifest)
     todo = [j for j in jobs if manifest["jobs"][j.key]["status"] in ("pending", "failed")]
     log(raw, f"repaint: {len(todo)} to draw now, {sum(1 for j in jobs if j.waiting and not (raw / j.done).exists())} waiting for a choice")
     drawn = 0
+    empty: list[str] = []
     for n, job in enumerate(todo, 1):
         if limit and drawn >= limit:
             log(raw, f"stopped after {limit} jobs (--limit)")
@@ -529,12 +725,20 @@ def run(raw: Path, stages: tuple[str, ...], only: list[str] | None = None, limit
         except KeyboardInterrupt:
             log(raw, f"stopped by hand during {job.key}; run again to resume")
             raise
+        except EmptyCutout as e:  # one figure the cut-out lost: note it, go on with the rest
+            manifest["jobs"][job.key].update(status="failed", error=str(e)[:500])
+            save_manifest(raw, manifest)
+            log(raw, f"EMPTY CUT-OUT {job.key}: {e}")
+            empty.append(job.key)
+            continue
         except Exception as e:  # noqa: BLE001 - every failure is recorded, then the queue stops
             manifest["jobs"][job.key].update(status="failed", error=str(e)[:500])
             save_manifest(raw, manifest)
             log(raw, f"FAILED {job.key}: {e}\nThe queue stopped. Fix the cause and run again: it resumes here.")
             return 1
         secs = round(time.time() - t, 1)
+        if job.stage == "frames":
+            record_frames_base(raw, job.subject, ref_base(job))
         manifest["jobs"][job.key].update(status="done", seconds=secs, error="")
         save_manifest(raw, manifest)
         drawn += 1
@@ -546,12 +750,19 @@ def run(raw: Path, stages: tuple[str, ...], only: list[str] | None = None, limit
             make_sheets(raw, job.stage)
     manifest = refresh(jobs, raw, load_manifest(raw))
     save_manifest(raw, manifest)
-    waiting = sorted({r["subject"] for r in manifest["jobs"].values() if r["status"] == "waiting"})
-    if waiting:
+    waiting = sorted({j.subject for j in jobs if manifest["jobs"][j.key]["status"] == "waiting"})
+    if waiting and auto:
+        log(raw, f"no finished base to pick for {len(waiting)} animals ({', '.join(waiting[:8])}"
+                 f"{' ...' if len(waiting) > 8 else ''}): run the bases stage for them, then again.")
+    elif waiting:
         log(raw, f"STOP: choose a base for {len(waiting)} animals ({', '.join(waiting[:8])}{' ...' if len(waiting) > 8 else ''}). "
-                 f"Look at {raw / 'sheets'}, run `repaint.py choose <animal> <n>` for each, then run the queue again.")
+                 f"Look at {raw / 'sheets'}, run `repaint.py choose <animal> <n>` for each (or run with --auto-choose), "
+                 "then run the queue again.")
     log(raw, status_text(only_stages(manifest, stages)))
-    return 0
+    if empty:
+        log(raw, f"RE-ROLL: {len(empty)} jobs came out with an empty cut-out on every seed: {', '.join(empty)}. "
+                 "`repaint.py reroll <key>` after a look, or re-word the animal's prompt; the next run tries them again.")
+    return PARTIAL if empty or partial else 0
 
 
 def make_sheets(raw: Path, stage: str) -> None:
@@ -590,9 +801,175 @@ def choose(raw: Path, animal: str, n: int, force: bool = False) -> None:
         raise SystemExit(f"no animal {animal}")
     if not force and not (raw / animal / f"base{n}.raw.png").exists():
         raise SystemExit(f"{raw / animal / f'base{n}.raw.png'} does not exist (draw the bases first, or pass --force)")
-    (raw / animal).mkdir(parents=True, exist_ok=True)
-    (raw / animal / "chosen.txt").write_text(f"{n}\n", encoding="utf-8")
+    _write_choice(raw, animal, n, auto=False)
     print(f"{animal}: base {n} chosen; its frames are queued on the next run")
+
+
+# ---- `all`: every step in one go, with a check between them ------------------------------------------------------
+
+ROOT = Path(__file__).resolve().parents[2]
+PUBLIC_SPRITES = ROOT / "public" / "sprites"
+ALL_STEPS = ("check", "maps", "bases", "choose", "frames", "pack", "godot")
+PYTHON_MODULES = (("PIL", "Pillow"), ("numpy", "numpy"), ("scipy", "scipy"))  # what pack.py needs; checked before hours of drawing
+
+
+def python_problems() -> list[str]:
+    """The Python packages the pack step needs that this Python lacks (found before the GPU work, not after it)."""
+    import importlib.util
+
+    return [f"Python package missing: {name} (install it into this Python: {sys.executable} -m pip install {name})"
+            for mod, name in PYTHON_MODULES if importlib.util.find_spec(mod) is None]
+
+
+MOUTHS = ("A", "B", "C", "D", "E", "F")  # pack.py's MOUTHS: the lip-sync shapes, packed as mouth_<shape>.webp
+
+
+def packed_files(animal: str) -> list[str]:
+    """Every file pack.py writes for an animal: <sequence>_NN.webp for each sequence (idle_01..04 made from the base) and
+    mouth_A..F.webp for the talking frames."""
+    out = []
+    for seq, phrases in chibi.sequences(animal).items():
+        out += [f"mouth_{m}.webp" for m in MOUTHS] if seq == "mouth" else [f"{seq}_{i:02d}.webp" for i in range(1, len(phrases) + 1)]
+    return out
+
+
+def animal_frames_done(raw: Path, animal: str) -> bool:
+    """Whether an animal can be packed: a chosen base cut out, and every frame drawn from it."""
+    n = chosen_base(raw, animal)
+    if n is None or not (raw / animal / f"base{n}.cut.png").exists():
+        return False
+    return all((raw / j.done).exists() for j in frame_jobs(raw, [animal]))
+
+
+def pack_needed(raw: Path, out: Path, animal: str) -> bool:
+    """Whether the animal's packed frames are missing or older than its raw base, choice or frames (so a rerun of `all`
+    packs only what changed)."""
+    outs = [out / animal / f for f in packed_files(animal)]
+    if not all(f.exists() for f in outs):
+        return True
+    n = chosen_base(raw, animal)
+    ins = [raw / animal / "chosen.txt", raw / animal / f"base{n}.cut.png"] + [raw / j.done for j in frame_jobs(raw, [animal])]
+    return min(f.stat().st_mtime for f in outs) < max(f.stat().st_mtime for f in ins if f.exists())
+
+
+def pack_animals(raw: Path, out: Path, animals: list[str], packer=None) -> tuple[list[str], list[str], list[str], list[str]]:
+    """The pack step: pack.py animal and mouths --chibi for every animal whose frames are all drawn and whose packed copy
+    is out of date. `packer(animal, out)` packs one (pack.py in a child Python unless a test passes its own). Returns
+    (packed, up to date, not ready, failed as "<animal>: <error>"); one failed pack never stops the others."""
+    if packer is None:
+        def packer(animal: str, dest: Path) -> None:
+            for what in ("animal", "mouths"):
+                cmd = [sys.executable, str(Path(__file__).parent / "pack.py"), what, animal, "--chibi"]
+                if dest.resolve() != PUBLIC_SPRITES.resolve():
+                    cmd += ["--out", str(dest)]
+                res = subprocess.run(cmd, capture_output=True, text=True, env=dict(os.environ, SPRITE_RAW=str(raw)))
+                for line in (res.stdout + res.stderr).strip().splitlines():
+                    log(raw, f"  pack {line}")
+                if res.returncode:
+                    raise RuntimeError(f"pack.py {what} {animal} failed (exit {res.returncode})")
+    packed, fresh, waiting, failed = [], [], [], []
+    for a in animals:
+        if not animal_frames_done(raw, a):
+            waiting.append(a)
+            continue
+        if not pack_needed(raw, out, a):
+            fresh.append(a)
+            continue
+        try:
+            packer(a, out)
+            packed.append(a)
+        except Exception as e:  # noqa: BLE001 - one bad animal must not stop the others; reported below
+            failed.append(f"{a}: {e}")
+            log(raw, f"PACK FAILED {a}: {e}")
+    return packed, fresh, waiting, failed
+
+
+def all_steps(raw: Path, only: list[str] | None = None, pack_out: Path | None = None) -> list[dict]:
+    """The steps of `all`, in order, each with its job count and what is left: what `all --dry-run` prints."""
+    import generate
+
+    jobs = plan(raw, DEFAULT_STAGES, only)
+    animals = [x for x in only if x in chibi.ANIMALS] if only else ANIMAL_IDS
+    by = Counter(j.stage for j in jobs)
+    left = Counter(j.stage for j in jobs if not (raw / j.done).exists())
+    unchosen = [a for a in animals if chosen_base(raw, a) is None]
+    dest = pack_out or PUBLIC_SPRITES
+    return [
+        {"step": "check", "jobs": 0, "left": 0, "what": f"ComfyUI at {generate.HOST}: {len(NODES)} nodes and {len(MODELS)} "
+                                                       "model files; Pillow, numpy and scipy in this Python"},
+        {"step": "maps", "jobs": by["maps"], "left": left["maps"], "what": "land maps and the Jungle's maps and backgrounds "
+                                                                          f"({MAP_SEEDS} candidates each); left raw, see the runbook"},
+        {"step": "bases", "jobs": by["bases"], "left": left["bases"], "what": f"{BASE_SEEDS} base candidates per animal, cut out by BiRefNet"},
+        {"step": "choose", "jobs": len(animals), "left": len(unchosen),
+         "what": "a base for every animal without one: its first finished candidate, marked auto"},
+        {"step": "frames", "jobs": by["frames"], "left": left["frames"],
+         "what": "every sequence from the chosen base, with the idle routine and the signature action"},
+        {"step": "pack", "jobs": len(animals), "left": len(animals), "what": f"pack.py animal + mouths --chibi into {dest}"},
+        {"step": "godot", "jobs": len(animals), "left": len(animals),
+         "what": f"godot_import.py: {dest} -> godot/assets, godot/data/sprites.json"},
+    ]
+
+
+def all_dry_run(raw: Path, only: list[str] | None = None, pack_out: Path | None = None) -> list[dict]:
+    steps = all_steps(raw, only, pack_out)
+    print("repaint all, dry run: nothing drawn, ComfyUI not contacted. The steps, in order:")
+    for i, st in enumerate(steps, 1):
+        count = f"{st['jobs']:>5} jobs, {st['left']:>5} left" if st["step"] in ("maps", "bases", "frames") else \
+            (f"{st['jobs']:>5} animals" if st["jobs"] else " " * 11)
+        print(f"  {i}. {st['step']:7s} {count:24s} {st['what']}")
+    gpu = sum(st["jobs"] for st in steps if st["step"] in ("maps", "bases", "frames"))
+    print(f"  GPU jobs in all: {gpu} ({sum(st['left'] for st in steps if st['step'] in ('maps', 'bases', 'frames'))} left)")
+    print("  Land maps stay raw: choosing one means measuring its stages (world/land-maps.json), so the one-go run never packs them.")
+    return steps
+
+
+def run_all(raw: Path, only: list[str] | None = None, pack_out: Path | None = None, check: bool = True, executor=None,
+            packer=None, importer=None, sheets: bool = True) -> int:
+    """Every step in order, stopping at the first that fails; a rerun skips finished work. Returns 0 when all ran."""
+    log(raw, "repaint all: " + " -> ".join(ALL_STEPS))
+    if check:
+        import generate
+
+        problems = python_problems() + preflight(generate.HOST, generate.COMFY_DIR)
+        if problems:
+            for line in problems:
+                log(raw, f"NOT READY: {line}")
+            return 2
+        log(raw, "step check: ComfyUI, its models and the pack step's Python packages are ready")
+    log(raw, "step maps + bases + choose + frames")
+    code = run(raw, DEFAULT_STAGES, only, executor=executor, sheets=sheets, auto=True)
+    if code and code != PARTIAL:
+        log(raw, "repaint all stopped in the drawing steps; run it again to resume.")
+        return code
+    partial = code == PARTIAL  # some cut-outs came out empty: the rest goes on, and the run ends non-zero
+    animals = [x for x in only if x in chibi.ANIMALS] if only else ANIMAL_IDS
+    dest = pack_out or PUBLIC_SPRITES
+    log(raw, f"step pack: into {dest}")
+    packed, fresh, waiting, failed = pack_animals(raw, dest, animals, packer)
+    log(raw, f"packed {len(packed)}, already up to date {len(fresh)}, frames not finished {len(waiting)}"
+             + (f" ({', '.join(waiting[:8])}{' ...' if len(waiting) > 8 else ''})" if waiting else "")
+             + (f", failed {len(failed)}" if failed else ""))
+    if failed:
+        log(raw, "RE-ROLL: the pack failed for " + "; ".join(failed) + ". Look at those animals' frames "
+                 "(`repaint.py reroll frames/<animal>` or one frame's stem); the other animals are imported now.")
+    log(raw, "land maps left raw: choose each land's map and measure its stages by hand (docs/product/chibi-repaint.md, "
+             "'How to pack' step 2); world/land-maps.json is not touched")
+    log(raw, "step godot: copy into godot/assets and write godot/data/sprites.json")
+    if importer is None:
+        import godot_import
+
+        importer = godot_import.run_import
+    summary = importer(src=dest, only=only)
+    log(raw, summary if isinstance(summary, str) else "godot import done")
+    auto = auto_chosen(raw, animals)
+    if auto:
+        log(raw, f"Look over the {len(auto)} automatic base choices (`repaint.py status` lists them).")
+    log(raw, "Next: open the Godot project once (or `godot --headless --path godot --import`) so it imports the new files; "
+             "then npm test.")
+    if failed or partial:
+        log(raw, "repaint all finished with re-roll targets (listed above); fix them and run it again: it resumes there.")
+        return 1
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -606,6 +983,13 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--out", default="", help="dry run: where to write the plan")
         p.add_argument("--limit", type=int, default=0, help="run: stop after this many drawn jobs")
         p.add_argument("--no-check", action="store_true", help="run: skip the ComfyUI check")
+        p.add_argument("--auto-choose", action="store_true",
+                       help="run: give every animal without a chosen base its first finished candidate, then draw its frames")
+    p = sub.add_parser("all", help="check, maps, bases, auto-choose, frames, pack, Godot import: everything in one go")
+    p.add_argument("--only", default="", help="comma list of lands or animals")
+    p.add_argument("--dry-run", action="store_true", help="list every step and its job count; no GPU, no ComfyUI")
+    p.add_argument("--pack-out", default="", help="pack into this folder instead of public/sprites (a review copy)")
+    p.add_argument("--no-check", action="store_true", help="skip the ComfyUI and Python check")
     sub.add_parser("status")
     sub.add_parser("check")
     p = sub.add_parser("reroll", help="move renders aside so the next run draws them again on a new seed")
@@ -621,12 +1005,14 @@ def main(argv: list[str] | None = None) -> int:
         choose(raw, a.animal, a.base, a.force)
         return 0
     if a.cmd == "reroll":
-        moved = reroll(raw, a.targets)
+        voided: list[str] = []
+        moved = reroll(raw, a.targets, voided)
         print(f"{len(moved)} renders moved to their folder's rejected/ subfolder; the next run draws them again on new seeds"
               + (":\n  " + "\n  ".join(moved) if moved else " (none had been drawn yet)"))
-        if any(k.startswith("bases/") for k in moved):
-            print("A rejected base that was chosen: run `repaint.py choose` again, and reroll that animal's frames "
-                  "(frames/<animal>) if any were drawn from it.")
+        if voided:
+            print(f"The chosen base of {', '.join(voided)} was rejected: its choice is void and the frames drawn from it "
+                  f"were moved to {FRAMES}/{_STALE}/. `repaint.py all` (or run --auto-choose) picks a base again, or "
+                  "`repaint.py choose <animal> <n>` picks one by hand; the frames are then drawn from it.")
         if (raw / "repaint.lock").exists():
             print("A queue holds the lock: it draws these on its next start, not in the run going on now.")
         return 0
@@ -634,12 +1020,29 @@ def main(argv: list[str] | None = None) -> int:
         stages = status_stages(load_manifest(raw))
         manifest = only_stages(refresh(plan(raw, stages), raw, load_manifest(raw)), stages)
         print(status_text(manifest))
+        auto = auto_chosen(raw)
+        if auto:
+            print(f"  automatic base choices to look over ({len(auto)}): " + ", ".join(f"{a} {n}" for a, n in auto))
+            print("  keep one by choosing it (repaint.py choose <animal> <n>); a different number redraws its frames")
         return 0
+    if a.cmd == "all":
+        only = [x for x in a.only.replace(" ", ",").split(",") if x] or None
+        if only and unknown_ids(only):
+            raise SystemExit(f"--only: no land, animal or place called {', '.join(unknown_ids(only))}")
+        pack_out = Path(a.pack_out) if a.pack_out else None
+        if a.dry_run:
+            all_dry_run(raw, only, pack_out)
+            return 0
+        if not raw.is_absolute():
+            raise SystemExit(f"{raw} is not a folder on this machine (a Windows path elsewhere?); set SPRITE_RAW")
+        with Lock(raw):
+            return run_all(raw, only, pack_out, check=not a.no_check)
     import generate
 
     if a.cmd == "check":
-        problems = preflight(generate.HOST, generate.COMFY_DIR)
-        print("\n".join(problems) if problems else f"ComfyUI at {generate.HOST} is ready: every node and model is there.")
+        problems = preflight(generate.HOST, generate.COMFY_DIR) + python_problems()
+        print("\n".join(problems) if problems else f"ComfyUI at {generate.HOST} is ready: every node and model is there, "
+                                                    "and this Python has Pillow, numpy and scipy for the pack step.")
         return 1 if problems else 0
     stages = tuple(s for s in a.stages.split(",") if s)
     bad = [s for s in stages if s not in STAGES]
@@ -660,7 +1063,7 @@ def main(argv: list[str] | None = None) -> int:
                 for line in problems:
                     log(raw, f"NOT READY: {line}")
                 return 2
-        return run(raw, stages, only, a.limit)
+        return run(raw, stages, only, a.limit, auto=a.auto_choose)
 
 
 if __name__ == "__main__":
