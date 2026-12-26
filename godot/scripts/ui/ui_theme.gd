@@ -10,8 +10,8 @@ const PRIMARY := Color("#0072B2")
 const PRIMARY_DARK := Color("#00456b")
 const BUBBLE := Color("#fffbea")
 const BUBBLE_EDGE := Color("#f2c94c")
-## Mathling earned per mastered skill (web: rewards/catalog.ts).
-const MATHLINGS := {
+## Wonderling earned per mastered skill (web: rewards/catalog.ts).
+const WONDERLINGS := {
 	"number_sense.count": "Tally", "number_sense.cardinality": "Howmany",
 	"number_sense.compare": "Moreless", "fluency.make_ten": "Tenny",
 	"fluency.add_within_20": "Sumo", "place_value.teen": "Teenie",

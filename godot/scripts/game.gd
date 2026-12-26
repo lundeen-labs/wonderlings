@@ -3,14 +3,20 @@ extends Node
 ## (user://, no accounts, nothing leaves the device — COPPA-clean, like the web
 ## build's IndexedDB), plus the single motion gate every animation asks.
 
-const SAVE_PATH := "user://mathlings_save.json"
+const SAVE_PATH := "user://wonderlings_save.json"
 const SAVE_VERSION := 1
+## Before the Wonderlings rename (2026-12-26) the save was user://mathlings_save.json. Godot names
+## user:// after config/name, so the rename also moved the folder (app_userdata/Mathlings ->
+## app_userdata/Wonderlings). load_game copies the first legacy save it finds to SAVE_PATH, once,
+## and never deletes the old file.
+const LEGACY_SAVE_NAME := "mathlings_save.json"
+const LEGACY_USER_DIR := "Mathlings"
 
 signal settings_changed
 
 ## skill -> P(known)
 var mastery: Dictionary = {}
-## Ids of Mathlings earned (one per mastered skill — deterministic, never random).
+## Ids of Wonderlings earned (one per mastered skill — deterministic, never random).
 var earned: Array = []
 var reduced_motion := false
 var calm_mode := false
@@ -75,7 +81,7 @@ func save_game() -> void:
 		return
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f == null:
-		push_warning("Mathlings: could not write save (%s)" % FileAccess.get_open_error())
+		push_warning("Wonderlings: could not write save (%s)" % FileAccess.get_open_error())
 		return
 	f.store_string(JSON.stringify({
 		"version": SAVE_VERSION, "mastery": mastery, "earned": earned,
@@ -83,10 +89,52 @@ func save_game() -> void:
 	}))
 
 
+## Where a pre-rename save may be, most likely first: the old file name in the new user:// folder,
+## then the old file in the old project folder beside it.
+static func legacy_save_paths() -> Array:
+	return [
+		"user://" + LEGACY_SAVE_NAME,
+		OS.get_user_data_dir().get_base_dir().path_join(LEGACY_USER_DIR).path_join(LEGACY_SAVE_NAME),
+	]
+
+
+## One-time move to the renamed save. If `save_path` is missing, copies the first legacy file that
+## holds a JSON object into it and returns that legacy path ("" when nothing was copied). The legacy
+## file is left where it was. Paths are parameters so tests use a temp folder, never real saves.
+static func migrate_legacy_save(save_path: String, legacy_paths: Array) -> String:
+	if FileAccess.file_exists(save_path):
+		return ""
+	for legacy in legacy_paths:
+		var path := str(legacy)
+		if path == save_path or not FileAccess.file_exists(path):
+			continue
+		var text := FileAccess.get_file_as_string(path)
+		var json := JSON.new()  # parse() reports a broken file quietly; parse_string() logs an error
+		if json.parse(text) != OK or typeof(json.data) != TYPE_DICTIONARY:
+			continue
+		DirAccess.make_dir_recursive_absolute(save_path.get_base_dir())
+		var out := FileAccess.open(save_path, FileAccess.WRITE)
+		if out == null:
+			push_warning("Wonderlings: could not copy the old save (%s)" % FileAccess.get_open_error())
+			return ""
+		out.store_string(text)
+		out.close()
+		return path
+	return ""
+
+
 func load_game() -> void:
-	if not persist or not FileAccess.file_exists(SAVE_PATH):
+	if not persist:
 		return
-	var data = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
+	migrate_legacy_save(SAVE_PATH, legacy_save_paths())
+	load_from(SAVE_PATH)
+
+
+## Read a save file into the live state (unknown skills dropped, values clamped).
+func load_from(path: String) -> void:
+	if not FileAccess.file_exists(path):
+		return
+	var data = JSON.parse_string(FileAccess.get_file_as_string(path))
 	if typeof(data) != TYPE_DICTIONARY:
 		return
 	var m = data.get("mastery", {})

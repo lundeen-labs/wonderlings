@@ -5,7 +5,8 @@ import { describe, expect, it } from "vitest";
 import { CONTENT } from "../content";
 import { SKILL_DAG } from "../mastery/dag";
 import { FIRST_TRY_CHEER } from "../game/story";
-import { buildGodotData, buildSkillsExport, buildStoryExport, serializeGodotData } from "./godot-data";
+import { buildAnimalsExport, buildGodotData, buildSkillsExport, buildStoryExport, parseEverySeconds, serializeGodotData } from "./godot-data";
+import chibiSpec from "../docs/product/chibi-spec.json";
 
 const dataDirectory = join(dirname(fileURLToPath(import.meta.url)), "..", "godot", "data");
 
@@ -74,6 +75,58 @@ describe("godot data export", () => {
         expect(record.parameters).not.toHaveProperty(shared);
       }
     }
+  });
+});
+
+/** The motions godot/scripts/ui/animal_actor.gd knows how to play (its MOTIONS list). */
+const ACTOR_MOTIONS = [
+  "idle", "bounce", "hop", "jump", "squash", "stretch", "tilt_left", "tilt_right", "lean_forward", "lean_back",
+  "spin", "wiggle", "nod", "shake_head", "sway", "crouch", "peek", "shrink", "flip", "dash_left", "dash_right",
+  "wobble", "puff", "sleepy", "freeze",
+];
+
+describe("godot animals export (AnimalActor, MA1-T66)", () => {
+  const animals = buildAnimalsExport();
+  const specIds = (chibiSpec as { animals: { id: string }[] }[]).flatMap((land) => land.animals.map((a) => a.id));
+
+  it("exports all 67 animals of the chibi spec, once each, in spec order", () => {
+    expect(Object.keys(animals)).toEqual(specIds);
+    expect(Object.keys(animals)).toHaveLength(67);
+  });
+
+  it("gives every beat one step, every step a motion the actor plays, and every_s as [min, max]", () => {
+    for (const [id, animal] of Object.entries(animals)) {
+      for (const routine of [animal.idle_routine, animal.signature]) {
+        expect(routine.steps, id).toHaveLength(routine.beats.length);
+        expect(routine.length_s, id).toBeGreaterThan(0);
+        for (const step of routine.steps) expect(ACTOR_MOTIONS, `${id} ${step.motion}`).toContain(step.motion);
+      }
+      const [low, high] = animal.idle_routine.every_s;
+      expect(low, id).toBeGreaterThan(0);
+      expect(high, id).toBeGreaterThanOrEqual(low);
+      expect(animal.body.color, id).toMatch(/^#[0-9A-Fa-f]{6}$/);
+    }
+    expect(animals.beaker.idle_routine.every_s).toEqual([10, 16]);
+  });
+
+  it("parses every_s and rejects text that is not a range", () => {
+    expect(parseEverySeconds("10-16")).toEqual([10, 16]);
+    expect(parseEverySeconds(" 12 - 18 ")).toEqual([12, 18]);
+    expect(() => parseEverySeconds("often")).toThrow();
+    expect(() => parseEverySeconds("16-10")).toThrow();
+  });
+
+  it("refuses a sketch whose beats do not match the spec", () => {
+    const spec = [{ land: "jungle", animals: [{ id: "x", name: "X", species: "Fox", home: "h",
+      idle_routine: { beats: ["a", "b"], length_s: 2, every_s: "10-16" },
+      signature_action: { name: "s", home_prop: "p", beats: ["c"], length_s: 1 } }] }];
+    const step = { motion: "nod", prop: "none", effect: "none" };
+    const body = { color: "#000000", belly: "#ffffff", accent: "#ff0000", shape: "round" };
+    const prop = { label: "Stick", color: "#00ff00", shape: "stick" };
+    expect(() => buildAnimalsExport(spec, [{ id: "x", body, prop, idle: [{ beat: "a", ...step }], signature: [{ beat: "c", ...step }] }])).toThrow();
+    expect(() => buildAnimalsExport(spec, [])).toThrow();
+    const ok = buildAnimalsExport(spec, [{ id: "x", body, prop, idle: [{ beat: "a", ...step }, { beat: "b", ...step }], signature: [{ beat: "c", ...step }] }]);
+    expect(ok.x.idle_routine.steps).toHaveLength(2);
   });
 });
 

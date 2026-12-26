@@ -44,14 +44,16 @@ func test_content_is_complete_and_unique() -> void:
 			assert_true(Skills.DAG.has(s), "unknown skill %s" % s)
 		assert_ne(Story.answer_key(it), null, "every item has an answer key")
 		assert_ne(Story.ask(it), "", "every item has a story")
-	assert_eq(Content.ten_frame_items().size(), 20)
+	assert_eq(Content.ten_frame_items().size(), 28, "20 baskets and crates plus 8 Barrel of Monkeys chains (3-10)")
 	assert_eq(Content.make_ten_items().size(), 9)
 	assert_eq(Content.base_ten_items().size(), 89)
 	for it in items:
 		if it.type == "fact_recall":
 			assert_eq(it.op, "+", "Lily Pond serves addition facts only (%s)" % it.id)
-		if it.type == "number_line_jump" and it.start != 0:
+		if it.type == "number_line_jump" and it.start != 0 and not Story.is_leap(it):
 			assert_eq(absi(it.target - it.start), 1, "Banana Grove hops from 0 or by one (%s)" % it.id)
+		if Story.is_leap(it):
+			assert_true(it.target > 10 and it.target <= 17, "Leap Frog crosses ten at Lily Pond (%s)" % it.id)
 		if it.type == "balance_equation" and it.missing == "right" and not it.has("unknown"):
 			assert_true(false, "Seesaw River serves no plain a + b = ? (%s)" % it.id)
 	for it in Content.waiting_items():
@@ -106,7 +108,7 @@ func test_grading() -> void:
 	assert_true(Story.grade({"type": "compare_quantity", "a": 4, "b": 4}, "same"))
 
 
-func test_game_record_earns_a_mathling_on_mastery() -> void:
+func test_game_record_earns_a_wonderling_on_mastery() -> void:
 	var a := {"id": "t", "type": "ten_frame_build", "target": 2, "frames": 1, "skills": ["number_sense.count"]}
 	var newly := []
 	for i in 30:

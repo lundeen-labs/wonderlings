@@ -3,7 +3,7 @@ extends RefCounted
 ## Every activity as plain data — the same item families, ids and skill tags as the
 ## web build (content/generators.ts). An activity is a Dictionary:
 ##   {id, type, skills: Array[String], ...type fields}
-## Types: ten_frame_build {target, frames}, make_ten {addend},
+## Types: ten_frame_build {target, frames, layout?: "chain"}, make_ten {addend},
 ##        number_line_jump {start, target}, base_ten_compose {value},
 ##        balance_equation {left: {a, op, b} | int, right: {a, op, b} | int,
 ##                          missing: "left"|"right"|"neither", unknown?: "left"|"right"},
@@ -15,7 +15,7 @@ static var _waiting: Array = []
 
 static func all_items() -> Array:
 	if _cache.is_empty():
-		_cache = ten_frame_items() + make_ten_items() + number_line_items() \
+		_cache = ten_frame_items() + make_ten_items() + number_line_items() + leap_frog_items() \
 			+ compare_items() + fact_items() + base_ten_items() + balance_items()
 	return _cache
 
@@ -37,6 +37,12 @@ static func ten_frame_items() -> Array:
 			else ("number_sense.cardinality" if target <= 10 else "place_value.teen")
 		out.append({"id": "ten_frame_build:%d" % target, "type": "ten_frame_build",
 			"target": target, "frames": 2 if target > 10 else 1, "skills": [skill]})
+		# Barrel of Monkeys beside the basket at the same size: the same count, built as two
+		# chains of five monkeys hooked from a branch (Banana Grove's own game, same grading).
+		if target >= 3 and target <= 10:
+			out.append({"id": "ten_frame_build:chain-%d" % target, "type": "ten_frame_build",
+				"target": target, "frames": 1, "layout": "chain",
+				"skills": ["number_sense.count" if target <= 5 else "number_sense.cardinality"]})
 	return out
 
 
@@ -67,6 +73,20 @@ static func number_line_items(waiting := false) -> Array:
 	for start in range(5, 11):
 		for jump in range(2, 5):
 			out.append(_jump(start, start - jump, "operations.join_separate_10"))
+	return out
+
+
+## Leap Frog at Lily Pond (web leapFrogItems): Rhythm starts on lily pad 5-9 and leaps on past 10
+## (totals 11-17), counting on across the ten: the bridge-through-ten strategy for adding within 20.
+static func leap_frog_items() -> Array:
+	var out := []
+	for start in range(5, 10):
+		for step in range(3, 9):
+			var target := start + step
+			if target <= 10 or target > 17:
+				continue
+			out.append({"id": "number_line_jump:leap-%d-%d" % [start, target], "type": "number_line_jump",
+				"start": start, "target": target, "skills": ["fluency.add_within_20"]})
 	return out
 
 

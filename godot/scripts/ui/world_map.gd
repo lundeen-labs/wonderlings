@@ -27,7 +27,7 @@ func _ready() -> void:
 	add_child(v)
 
 	var title := Label.new()
-	title.text = "Mathlings World"
+	title.text = "Wonderlings World"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 56)
 	title.add_theme_color_override("font_color", Color("#8a5a00"))
@@ -73,7 +73,7 @@ func _ready() -> void:
 func refresh() -> void:
 	for id in cards:
 		cards[id].refresh()
-	found_label.text = "Mathlings found: %d of %d" % [Game.earned.size(), UiTheme.MATHLINGS.size()]
+	found_label.text = "Wonderlings found: %d of %d" % [Game.earned.size(), UiTheme.WONDERLINGS.size()]
 	notice.text = ""
 
 

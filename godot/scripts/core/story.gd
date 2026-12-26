@@ -20,7 +20,10 @@ static func region_by_type(a: Dictionary) -> String:
 	match a.type:
 		"ten_frame_build":
 			return "place_valley" if a.target > 10 else "number_meadow"
-		"number_line_jump", "compare_quantity":
+		"number_line_jump":
+			# Leap Frog crosses ten at Lily Pond; the grove's vines stay within 10.
+			return "fact_forest" if a.target > 10 else "number_meadow"
+		"compare_quantity":
 			return "number_meadow"
 		"make_ten", "fact_recall":
 			return "fact_forest"
@@ -45,12 +48,20 @@ static func ask(a: Dictionary) -> String:
 		"ten_frame_build":
 			if a.target > 10:
 				return "Let's fill my crates with %d nuts together. Ten nuts fill one crate." % a.target
+			if is_chain(a):
+				return "Ooh! A barrel of monkeys! Hook %d %s onto the branch!" % [a.target, _plural(a.target, "monkey", "monkeys")]
 			return "Ooh, bananas! Put %d %s in my basket!" % [a.target, _plural(a.target, "banana", "bananas")]
 		"make_ten":
 			return "Plip, plop! %d %s on my raft. Add more to fill it up to 10!" % [a.addend, _plural(a.addend, "coconut is", "coconuts are")]
 		"number_line_jump":
+			if is_leap(a):
+				if a.target == 10 and a.start > 0:
+					return "Plip, plop! I'm on lily pad %d. Leap frog to lily pad 10!" % a.start
+				return "Leap frog! I'm on lily pad %d. Leap %d more! Where do I land?" % [a.start, a.target - a.start]
 			if is_one_more_less(a):
 				return "Ooh! I'm on vine %d. Swing me to one %s!" % [a.start, _more_or_less(a)]
+			if a.start != 0 and a.target > a.start:
+				return "Ooh! I'm on vine %d. Swing %d more! Where do I land?" % [a.start, a.target - a.start]
 			return "Wheee! Swing me to %d! Drag me along the vines." % a.target
 		"base_ten_compose":
 			return "Let's build %d together. Bamboo sticks are tens and nuts are ones." % a.value
@@ -73,10 +84,14 @@ static func praise(a: Dictionary, first_try: bool) -> String:
 		"ten_frame_build":
 			if a.target > 10:
 				return lead + "You filled the crates with %d nuts, one at a time!" % a.target
+			if is_chain(a):
+				return lead + "You hooked %d %s, one at a time!" % [a.target, _plural(a.target, "monkey", "monkeys")]
 			return lead + "You put in %d %s, one at a time!" % [a.target, _plural(a.target, "banana", "bananas")]
 		"make_ten":
 			return lead + "%d and %d make 10!" % [a.addend, 10 - a.addend]
 		"number_line_jump":
+			if is_leap(a):
+				return lead + "You leaped Rhythm to lily pad %d!" % a.target
 			if is_one_more_less(a):
 				return lead + "One %s than %d is %d!" % [_more_or_less(a), a.start, a.target]
 			return lead + "You swung me to %d, one vine at a time!" % a.target
@@ -91,6 +106,16 @@ static func praise(a: Dictionary, first_try: bool) -> String:
 		"fact_recall":
 			return lead + "%d %s %d = %d!" % [a.a, a.op, a.b, fact_value(a)]
 	return lead + "You did it!"
+
+
+## Leap Frog (web numberLineTheme "pond"): a hop that lives at Lily Pond, past 10.
+static func is_leap(a: Dictionary) -> bool:
+	return a.type == "number_line_jump" and region_by_type(a) == "fact_forest"
+
+
+## Barrel of Monkeys (web layout "chain"): a Banana Grove ten-frame built as chains of monkeys.
+static func is_chain(a: Dictionary) -> bool:
+	return a.type == "ten_frame_build" and str(a.get("layout", "")) == "chain"
 
 
 static func fact_value(a: Dictionary) -> int:

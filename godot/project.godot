@@ -1,11 +1,11 @@
-; Mathlings — Godot 4.7 build of the K-2 math game.
+; Wonderlings — Godot 4.7 build of the K-2 math game.
 ; Engine configuration file. Edited by hand; the Godot editor rewrites it on save.
 
 config_version=5
 
 [application]
 
-config/name="Mathlings"
+config/name="Wonderlings"
 config/description="Learn K-2 math by moving the math itself."
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")

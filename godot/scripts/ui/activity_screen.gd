@@ -308,8 +308,8 @@ func celebrate() -> void:
 	var newly := Game.record(activity, first_try)
 	reward_label.text = ""
 	if not newly.is_empty():
-		var names := newly.map(func(s): return UiTheme.MATHLINGS.get(s, s))
-		reward_label.text = "You found a new Mathling: %s!" % ", ".join(names)
+		var names := newly.map(func(s): return UiTheme.WONDERLINGS.get(s, s))
+		reward_label.text = "You found a new Wonderling: %s!" % ", ".join(names)
 	overlay.visible = true
 	overlay.reset_size()
 	overlay.position = Vector2((size.x - overlay.size.x) / 2.0, size.y * 0.22)
