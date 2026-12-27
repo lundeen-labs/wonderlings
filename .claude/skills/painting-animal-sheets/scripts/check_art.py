@@ -5,8 +5,9 @@
   python3 check_art.py movement moves/beaker/beaker.json [tap jump ...] [--out DIR]
       Finished movements: a JSON with, per movement, sheet, columns, w, h, count, play, fps and loop.
 
-It prints one line per finding and saves <name>-check.jpg, with numbered drawings and flagged ones framed in red.
-Exit code 1 means something was flagged. It can't judge a face, a hand or a beak: always look at the picture too.
+It prints one line per finding and saves pictures to look at, numbered, with flagged drawings framed in red:
+<name>-sheet.jpg and <name>-heads.jpg (every head enlarged, the reference first as 0), or <name>-movement.jpg.
+Exit code 1 means something was flagged. It can't judge a face, a hand or a beak: always look at the pictures too.
 Needs numpy, pillow and scipy.
 """
 
@@ -26,6 +27,8 @@ except ImportError as missing:
 GRID = 5
 WORK = 1280  # sheets are measured at this width: 256 px a cell finds every fault below and takes about a second
 SOLID = 60  # alpha above this counts as drawn; lower is the soft edge
+HEAD = 0.62  # share of a drawing's height, from the top, that holds the whole head in every chibi animal
+PAINTED_CAST = Path(__file__).resolve().parents[4] / "public/sprites"  # the look Tyler approved, one folder an animal
 GROUND = (196, 222, 240)  # pale blue: no animal is this colour, so holes and halos show
 
 # Limits, from the 60 resting sheets accepted by eye on Dec 27 2026 (the most any good drawing had, plus a margin)
@@ -126,12 +129,43 @@ def check_sheet(path: str, out: str) -> tuple[str, list[str]]:
             if overlap(shape[:, ::-1], first) - overlap(shape, first) > MIRRORED:
                 flag(number, "looks mirrored (check which side the tail is on)")
 
-    save_picture([sheet.crop(cell_box(sheet.width, i)) for i in range(GRID * GRID)], GRID, set(flags), f"{out}/{name}-check.jpg")
+    drawings = [sheet.crop(cell_box(sheet.width, i)) for i in range(GRID * GRID)]
+    save_picture(drawings, GRID, set(flags), f"{out}/{name}-sheet.jpg")
+    reference = reference_for(path)
+    save_picture(heads(([reference] if reference else []) + drawings), GRID, set(flags), f"{out}/{name}-heads.jpg", 0 if reference else 1)
     by_text: dict[str, list[int]] = {}
     for number in sorted(flags):
         for text in dict.fromkeys(flags[number]):
             by_text.setdefault(text, []).append(number)
     return name, [f"{name}: {text}: drawing {', '.join(map(str, numbers))}" for text, numbers in by_text.items()]
+
+
+def reference_for(path: str) -> Image.Image | None:
+    """The finished resting picture for a movement's sheet; the approved painting for a resting sheet."""
+    animal, _, kind = Path(path).stem.partition("-")
+    resting = Path(path).with_name(f"{animal}-rest.webp")
+    if kind != "rest" and resting.exists():
+        sheet = Image.open(resting).convert("RGBA")
+        return sheet.crop(cell_box(sheet.width, 0))
+    approved = PAINTED_CAST / animal / "idle_01.webp"
+    return Image.open(approved).convert("RGBA") if approved.exists() else None
+
+
+def heads(drawings: list[Image.Image]) -> list[Image.Image]:
+    """The top of every drawing, all one width: beaks, mouths and eyes are too small to judge on the whole sheet."""
+    tops = []
+    for drawing in drawings:
+        box = drawing.getchannel("A").point(lambda a: 255 * (a > SOLID)).getbbox() or (0, 0, *drawing.size)
+        left, top, right, bottom = box
+        part = drawing.crop((left, top, right, top + max(1, round((bottom - top) * HEAD))))
+        tops.append(part.resize((400, max(1, round(400 * part.height / part.width))), Image.LANCZOS))
+    tall = min(600, max(t.height for t in tops))
+    framed = []
+    for part in tops:
+        tile = Image.new("RGBA", (400, tall))
+        tile.paste(part, (0, 0))
+        framed.append(tile)
+    return framed
 
 
 def cell_box(width: int, index: int) -> tuple[int, int, int, int]:
@@ -140,7 +174,7 @@ def cell_box(width: int, index: int) -> tuple[int, int, int, int]:
     return tuple(int(round(v)) for v in (column * side, row * side, (column + 1) * side, (row + 1) * side))
 
 
-def save_picture(drawings: list[Image.Image], across: int, red: set[int], path: str) -> None:
+def save_picture(drawings: list[Image.Image], across: int, red: set[int], path: str, first: int = 1) -> None:
     """Numbered drawings on one picture, at most 1900 px wide so nothing is lost when it's viewed."""
     width = 1900 // across
     height = round(width * drawings[0].height / drawings[0].width)
@@ -150,9 +184,9 @@ def save_picture(drawings: list[Image.Image], across: int, red: set[int], path: 
     for index, drawing in enumerate(drawings):
         x, y = index % across * width, index // across * height
         page.paste(on_ground(drawing.resize((width, height), Image.LANCZOS)), (x, y))
-        if index + 1 in red:
+        if index + first in red:
             pen.rectangle((x + 2, y + 2, x + width - 3, y + height - 3), outline=(200, 30, 30), width=4)
-        pen.text((x + 8, y + 6), str(index + 1), fill=(20, 20, 20), font_size=20)
+        pen.text((x + 8, y + 6), str(index + first), fill=(20, 20, 20), font_size=20)
     page.save(path, quality=88)
 
 
@@ -182,7 +216,7 @@ def check_movement(path: str, movement: str, out: str) -> tuple[str, list[str]]:
         step, a, b = max(hops)
         red = {n for hop in hops for n in hop[1:]}
         found.append(f"{name}: {len(hops)} hops, the biggest from picture {a} to {b} ({step / usual:.1f} times the usual step)")
-    save_picture(frames, max(4, min(10, columns + 2)), red, f"{out}/{name}-check.jpg")
+    save_picture(frames, max(4, min(10, columns + 2)), red, f"{out}/{name}-movement.jpg")
     print(f"{name}: {seen} pictures, {seconds:.1f} s, biggest step {max(steps, default=0) / (usual or 1):.1f} times the usual")
     return name, found
 
@@ -209,7 +243,7 @@ def main() -> int:
         name, found = result.result()
         flagged += bool(found)
         print("\n".join(found) if found else f"{name}: nothing flagged")
-    print(f"{len(jobs)} checked, {flagged} flagged. Now look at the -check.jpg pictures in {given.out}")
+    print(f"{len(jobs)} checked, {flagged} flagged. Now look at the pictures in {given.out}")
     return 1 if flagged else 0
 
 

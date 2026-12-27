@@ -50,8 +50,8 @@ Decisions that old code, old docs or a fresh idea could make you break. The date
   app: Godot's web export has no screen-reader support.
 - **Sound is off for families** (`AUDIO_FEATURE_ENABLED`, `SOUNDSCAPE_FEATURE_ENABLED`) until Tyler has listened to
   every land. Voices are cartoon voices (Tyler: *"way more animated and cute, not actual human like"*), slowed down when
-  rendered: a new `NARRATION_RATE` needs a re-render, and never call `howl.rate()` on the sprite. New spoken lines join
-  the pending batch in `audio/lines.test.ts`.
+  rendered: a new `NARRATION_RATE` needs a re-render, and never call `howl.rate()` on the sprite. New spoken lines
+  join the batch in `scripts/narration/pending.json`.
 - **Short screens** (a sideways phone, 500 px tall or less) have one definition: `SHORT_SCREEN_QUERY` and the `short:`
   Tailwind variant.
 - **Every board is its own lazy chunk** (`RENDERER_LOADERS`), so the first download stays in its budget.

@@ -3,12 +3,15 @@ extends Node
 ## In every place it opens one question of each kind, answers it, presses Done with a real touch, waits for the
 ## cheer, then gets the next one wrong to see the hint. It also opens every land's page. Prints what went wrong
 ## (a touch that did nothing, a right answer not accepted, a button off the screen) and exits 1 if anything did.
-## Options after `--`: --out=<folder> --only=<place or land ids, comma separated>
+## Options after `--`: --out=<folder> --only=<place or land ids, comma separated> --item=<part of a question's id>
+## --tap (every animal of a land, twice, then calm mode) --film (draw every frame)
 
 const LANDS_SCRIPT := "res://scripts/world/lands.gd" # joins the game with the moving lands
 const SETTLE := 20 # frames for a screen to lay itself out and its entrance to end
 const CHEER := 20 # frames into the celebration, when the card and confetti are out
 const WATCH := 300 # frames a film stays on each map and land: 10 seconds of its movement
+const TAP_STEP := 12 # frames between the three pictures of an answer: its hop is over in about 40
+const CALM_SETTLE := 60 # frames for the last hop to end once calm mode is on
 const TILE := Vector2i(384, 264)
 const TILES_ACROSS := 5
 const TILES_A_PAGE := 35 # 1920 x 1848: as big as a picture can be and still be read whole
@@ -17,8 +20,10 @@ var tree: SceneTree
 var main: Control
 var out := ""
 var only: PackedStringArray = []
+var wanted_item := ""
 var shots: Array[Dictionary] = []
 var problems: Array[String] = []
+var tapping := OS.get_cmdline_user_args().has("--tap")
 var filming := OS.get_cmdline_user_args().has("--film") # play.sh --movie: every frame is wanted
 
 
@@ -28,6 +33,8 @@ func _ready() -> void:
 			out = option.trim_prefix("--out=")
 		elif option.begins_with("--only="):
 			only = option.trim_prefix("--only=").split(",", false)
+		elif option.begins_with("--item="):
+			wanted_item = option.trim_prefix("--item=")
 	tree = get_tree()
 	Game.reset_for_tests() # never touches a real save, and picks the same questions every time
 	Game.reduced_motion = false
@@ -55,6 +62,11 @@ func _run() -> void:
 		if _wanted(id):
 			main.show_land(id)
 			await _watch("land_" + id)
+			if tapping:
+				await _tap_animals(id)
+	if not lands.is_empty() and only.is_empty():
+		main.show_lands()
+		await _see("all_lands")
 	if shots.is_empty():
 		problems.append("no pictures were taken")
 	else:
@@ -100,15 +112,52 @@ func _play_place(id: String) -> void:
 		await _shoot(name + "_4_hint")
 
 
-## The middle question of each kind the place offers, so it is neither the emptiest board nor the fullest.
+## Taps each animal of the open land twice, like a child who wants to see it again, then once more in calm mode.
+func _tap_animals(id: String) -> void:
+	var scene: Control = main.current
+	for place: Dictionary in scene.land.places:
+		var name := "%s_%s" % [id, place.guide_id]
+		for turn: String in ["tap", "again"]:
+			await _touch(scene.stations[place.place_id])
+			for step in 3:
+				await _frames(TAP_STEP)
+				await _shoot("%s_%s_%d" % [name, turn, step + 1])
+				_check_hello(scene, place, "%s, %s" % [name, turn])
+	Game.calm_mode = true
+	await _frames(CALM_SETTLE)
+	await _touch(scene.stations[scene.land.places[0].place_id])
+	await _frames(SETTLE)
+	await _shoot(id + "_calm")
+	var before: Image = shots[-1].picture
+	await _frames(45)
+	await RenderingServer.frame_post_draw
+	if before.get_data() != tree.root.get_texture().get_image().get_data():
+		problems.append("%s: something still moves in calm mode" % id)
+	_check_hello(scene, scene.land.places[0], id + ", calm mode")
+	Game.calm_mode = false
+
+
+func _check_hello(scene: Control, place: Dictionary, moment: String) -> void:
+	if not scene._hello_card.visible or scene._speaker != place.place_id:
+		problems.append("%s: the animal was touched and its hello isn't there" % moment)
+		return
+	var card: Rect2 = scene._hello_card.get_global_rect()
+	for other: Dictionary in scene.land.places:
+		for box: Rect2 in scene.boxes_of(other.place_id):
+			if box.intersects(card):
+				problems.append("%s: the hello card covers %s or its place card" % [moment, other.guide_id])
+
+
+## The middle question of each kind the place offers, so it is neither the emptiest board nor the fullest. With
+## --item, only among the questions whose id holds that text.
 func _one_of_each_kind(region_id: String) -> Array:
 	var skills: Array = Skills.region(region_id).skills
 	var kinds := {}
 	for item: Dictionary in Content.all_items():
-		if item.skills.any(func(s: String) -> bool: return s in skills):
+		if (wanted_item == "" or wanted_item in item.id) and item.skills.any(func(s: String) -> bool: return s in skills):
 			kinds.get_or_add(item.type, []).append(item)
 	if kinds.is_empty():
-		problems.append("%s has no questions" % region_id)
+		problems.append("%s has no questions%s" % [region_id, "" if wanted_item == "" else " with '%s' in their id" % wanted_item])
 	return kinds.values().map(func(items: Array) -> Dictionary: return items[items.size() / 2])
 
 

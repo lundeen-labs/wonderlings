@@ -10,9 +10,11 @@ its data from an export and its board in GDScript.
 
 ## 1. Read the row, fresh
 
-Find the row by its skill id in the activity list the game reads: `git grep -l '<skill id>'`. If the repository has
-no such list yet, open the K-5 plan, https://claude.ai/artifact/5GJrDVDJMJ7JowNq4jVhf5, tabs "Build brief" and "Build
-brief: activities". Read them from the link each time. Earlier copies have old wording.
+The K-5 plan is the Claude Doc https://claude.ai/artifact/5GJrDVDJMJ7JowNq4jVhf5, tabs "Build brief" and "Build brief:
+activities". Read it from the link each time, because the wording was rewritten after the first copies. A session that
+can't open it reads the export in the Wonderlings chat's shared folder, `/mnt/project-files/k5-plan/` (`build-brief.md`,
+`acts.md`), and says so. Search it by skill id and grade: one id can have a row in two grades. A place has an id of its
+own in the code, like `fact_forest` for Lily Pond (`game/guides.ts`).
 
 Write down before any code: land, place, animal, grade, skill id, standards, board, what the animal does, the "child
 thinks" question, and what the research says to change. Then check:
@@ -25,16 +27,20 @@ thinks" question, and what the research says to change. Then check:
 
 ## 2. Copy the footprint of a finished one
 
-`number_bond` (Zen, Hammock Hollow) is a complete example. List everywhere a kind has to be known:
+**New questions on a board that exists** (most rows): follow `number_line_jump` with ids starting `leap-`, which works in
+both games. List its files with `git grep -l 'leap-'`. You need the item generator in its own `content/` module, listed
+in `content/index.ts`; the animal's words and hints (in that module too, because `game/story.ts` is at its size limit);
+the skill and its place; and for a new field also `core/types.ts`, `content/schema.ts` and `to_godot` in
+`godot/test/test_parity.gd`.
 
-```bash
-git grep -l number_bond -- '*.ts' '*.tsx'
-```
+**A new kind of activity:** `number_bond` (Zen, Hammock Hollow) is a complete example for the web app only.
+`git grep -l number_bond -- '*.ts' '*.tsx'` lists everywhere a kind has to be known. Do the same files in this order:
+type and schema, item generator, answer key and grading, scene or board, wrong-answer tags with their corrections and
+hints, the animal's words, the skill and its place, the loader in `RENDERER_LOADERS`. The type checker and the content
+tests name most of what you forgot. They don't notice a missing Godot board: an unknown kind quietly opens the fact board.
 
-For a new kind, do the same files in this order: type and schema, item generator, answer key and grading, scene or
-board, wrong-answer tags with their corrections and hints, the animal's words, the skill and its place, the loader in
-`RENDERER_LOADERS`. For new items on an old board, only the generator, words, skill and place change. The type checker
-and the content tests name most of what you forgot. They don't notice a missing Godot board.
+**Places without Godot data:** `scripts/godot-data.ts` leaves out every item that carries a `place` (Hammock Hollow,
+Jaguar Rocks, Toucan Treetops and the other lands). Until that changes, an activity there is web only: say so.
 
 Then Godot: `npm run godot:data`, items in `godot/scripts/core/content.gd`, words, answer key and grading in
 `story.gd`, a board in `godot/scripts/board/`, its case in `ActivityScreen.make_board`, and how to solve it in
@@ -46,7 +52,8 @@ Then Godot: `npm run godot:data`, items in `godot/scripts/core/content.gd`, word
 - No timers, streaks, leaderboards, random or counted rewards. Praise what the child did.
 - Three tiers for each idea: objects, then pictures, then numbers.
 - Every piece and button works by touch, drag and keyboard, is at least 56 px, and never relies on colour alone.
-- Everything on the screen is spoken. New lines join the pending narration batch (`audio/lines.test.ts`).
+- Everything on the screen is spoken. Run `npm run narration:lines`, then add the new lines to
+  `scripts/narration/pending.json` until they are rendered; `audio/lines.test.ts` names the ones you missed.
 - The animal and its words never cover a piece, an answer or a button.
 - What the board shows matches the words: if the animal asks for coconuts, the pieces are coconuts.
 
@@ -56,11 +63,12 @@ Copy this list and finish it:
 
 ```
 - [ ] Answer key: every generated item has one right answer, checked by a second method, not by the generator
-- [ ] Wrong answers: each tag the items declare can happen, and has its own correction
-- [ ] npm test -- content/ mastery/ player/ game/ manipulatives/ scenes/     then npm run verify before the last push
+- [ ] Wrong answers: each mistake a child can make here has its own correction, and the Godot hints say the same (no test compares hints)
+- [ ] npm test -- content/ mastery/ player/ game/ manipulatives/ scenes/ audio/ scripts/     npm run verify before the last push
 - [ ] bash godot/tools/verify.sh --tests-only
-- [ ] bash godot/tools/play.sh --only <place>              looked at every picture
-- [ ] bash godot/tools/play.sh --only <place> --size 844x390    and 1024x768: nothing cut off or covered
+- [ ] bash godot/tools/play.sh --only <place> --item <part of your item ids>     looked at every picture; without --item it plays older questions
+- [ ] the same with --size 844x390 and --size 1024x768: nothing cut off or covered
+- [ ] npm run dev: looked at the web board too, where a browser is available
 - [ ] Grade fits: the numbers, words and steps match the row's standard, and nothing asks for a later grade's skill
 - [ ] READMEs of the folders you changed, docs/history.md, and the art the activity still needs
 ```

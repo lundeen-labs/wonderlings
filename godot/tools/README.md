@@ -14,8 +14,10 @@ computer without a screen once `scripts/cloud/setup.sh` has run.
 ## See the game
 
 ```bash
-bash godot/tools/play.sh                                      # every place and land; pictures in godot/builds/play
+bash godot/tools/play.sh                                      # every place and land; pictures in godot/builds/shots
 bash godot/tools/play.sh --only reef --size 844x390 --movie   # one place or land, phone size, with a film
+bash godot/tools/play.sh --only fact_forest --item leap       # the questions whose id holds this, instead of a middle one
+bash godot/tools/play.sh --only reef --tap                    # every animal of a land tapped twice, then calm mode
 bash godot/tools/play.sh --out /tmp/after                     # another folder, to compare before and after
 ```
 

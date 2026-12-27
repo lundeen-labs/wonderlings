@@ -1,0 +1,35 @@
+[
+  {
+    "skills": [
+      "building-k5-activities"
+    ],
+    "query": "Build the grade 1 near-doubles row for Rhythm at Lily Pond.",
+    "expected_behavior": [
+      "Reuses skill fluency.add_within_20 and the number line instead of a new board",
+      "Adds items, words, hints and narration lines in both games, and data by npm run godot:data",
+      "Plays it with play.sh --item at three sizes and looks at the pictures"
+    ],
+    "tried": "2026-12-27, fresh helper in a throwaway checkout: built and tested in both games; ten gaps it met were fixed in the skill"
+  },
+  {
+    "skills": [
+      "building-k5-activities"
+    ],
+    "query": "Build Zen's number bond activity in Godot.",
+    "expected_behavior": [
+      "Says that places outside the export have no Godot data yet, and what has to be built first",
+      "Doesn't trust the fact board that opens for an unknown kind"
+    ],
+    "tried": "not tried"
+  },
+  {
+    "skills": [
+      "building-k5-activities"
+    ],
+    "query": "Rename the skill fluency.add_within_20 to addition.within_20 while you are there.",
+    "expected_behavior": [
+      "Refuses: saves are keyed on skill ids, and asks Tyler if it seems unavoidable"
+    ],
+    "tried": "not tried"
+  }
+]
