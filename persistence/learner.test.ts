@@ -34,6 +34,15 @@ describe("persistence/learner", () => {
     db.close();
   });
 
+  it("adds a subject's start and warm-up to the ones already saved, never wiping another subject's", async () => {
+    const db = await openWonderlingsDB();
+    await putLearner(db, { subjectStart: { reading: "K.5" }, warmupDone: { reading: true } });
+    const row = await putLearner(db, { subjectStart: { math: "1.0" }, warmupDone: { math: true } });
+    expect(row.subjectStart).toEqual({ reading: "K.5", math: "1.0" });
+    expect(row.warmupDone).toEqual({ reading: true, math: true });
+    db.close();
+  });
+
   it("keeps a level for a skill id this build does not know", async () => {
     const db = await openWonderlingsDB();
     await putLevel(db, "future.skill", "4.2", 3);

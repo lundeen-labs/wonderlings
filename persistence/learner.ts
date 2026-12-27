@@ -26,14 +26,19 @@ export async function getLearner(db: IDBPDatabase<WonderlingsDB>): Promise<Learn
   return { ...DEFAULT_LEARNER, ...(row ?? {}) };
 }
 
+/** The per-subject and per-skill maps a patch adds to rather than replaces (one subject never wipes another). */
+const MERGED_MAPS = ["subjectStart", "warmupDone", "lastRoundCount"] as const;
+
 /**
  * Change part of a child's learner row. Inputs: the child's database, the fields to change, the time. Keeps every
- * other field already saved, including ones this build does not know. Returns the saved row.
+ * other field already saved, including ones this build does not know; the per-subject maps (`MERGED_MAPS`) gain
+ * the patch's keys and keep the rest. Returns the saved row.
  */
 export async function putLearner(db: IDBPDatabase<WonderlingsDB>, patch: Partial<LearnerRow>, now: number = Date.now()): Promise<LearnerRow> {
   const tx = db.transaction("learner", "readwrite");
-  const saved = (await tx.store.get(LEARNER_KEY)) ?? {};
-  const row = { ...DEFAULT_LEARNER, ...saved, ...patch, updatedAt: now };
+  const saved: Partial<LearnerRow> = (await tx.store.get(LEARNER_KEY)) ?? {};
+  const maps = Object.fromEntries(MERGED_MAPS.filter((k) => patch[k] !== undefined).map((k) => [k, { ...saved[k], ...patch[k] }]));
+  const row = { ...DEFAULT_LEARNER, ...saved, ...patch, ...maps, updatedAt: now };
   await tx.store.put(row, LEARNER_KEY);
   await tx.done;
   return row;
