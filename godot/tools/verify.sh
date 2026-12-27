@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # One command to verify the Godot build: import, unit tests (GUT, headless), then a
-# windowed autoplay of every region that saves screenshots to $1 (default ./builds/shots).
+# windowed autoplay of every region and a visit to every land that save screenshots to $1 (default ./builds/shots).
 # `--tests-only` stops after the headless tests (what CI runs: .github/workflows/godot.yml,
 # with GODOT pointing at the binary setup-godot put on PATH).
 set -euo pipefail
@@ -22,4 +22,5 @@ mkdir -p "$OUT"
 for r in number_meadow fact_forest place_valley balance_bay; do
   "$GODOT" --path . --rendering-driver opengl3 --resolution 1280x800 -- --autoplay="$r" --shot="$(realpath "$OUT")/$r"
 done
+"$GODOT" --path . --rendering-driver opengl3 --resolution 1280x800 -- --lands --shot="$(realpath "$OUT")/land"
 echo "verify: tests passed; screenshots in $OUT"

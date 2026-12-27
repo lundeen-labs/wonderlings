@@ -6,6 +6,7 @@ extends Control
 
 signal region_chosen(region_id: String)
 signal grown_ups_requested
+signal lands_requested
 
 const CANOPY_FALLBACK_REGION := {
 	"jaguar_rocks": "number_meadow",
@@ -105,6 +106,12 @@ func _build_bottom_bar() -> void:
 	zone_button.custom_minimum_size = Vector2(220, 54)
 	zone_button.pressed.connect(toggle_zone)
 	bar.add_child(zone_button)
+
+	var lands := Button.new()
+	lands.text = "All lands"
+	lands.custom_minimum_size = Vector2(160, 54)
+	lands.pressed.connect(func(): lands_requested.emit())
+	bar.add_child(lands)
 
 	var progress_pill := PanelContainer.new()
 	progress_pill.add_theme_stylebox_override(

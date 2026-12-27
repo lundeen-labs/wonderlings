@@ -10,6 +10,7 @@ var region: Dictionary = {}
 var stage_uv := Vector2(0.5, 0.5)
 var guide_id := "beaker"
 var topic_title := ""
+var subject := "Math"
 var dot_color := Color("#E69F00")
 var ground_tint := Color(0.38, 0.62, 0.34)
 var guide_size := 148.0
@@ -88,7 +89,7 @@ func _build_banner() -> void:
 	_banner_row.add_child(_dot)
 
 	var tag := Label.new()
-	tag.text = "MATH"
+	tag.text = subject.to_upper()
 	tag.add_theme_font_size_override("font_size", 11)
 	tag.add_theme_color_override("font_color", Color.WHITE)
 	var tag_box := PanelContainer.new()
@@ -155,9 +156,9 @@ func refresh() -> void:
 		if not Skills.region(id).is_empty():
 			var done := Skills.region_progress(id, Game.mastery)
 			var total: int = region.get("skills", []).size()
-			set("accessibility_name", "%s: Math, %s (%d of %d)" % [name_str, topic_title, done, total])
+			set("accessibility_name", "%s: %s, %s (%d of %d)" % [name_str, subject, topic_title, done, total])
 		else:
-			set("accessibility_name", "%s: Math, %s" % [name_str, topic_title])
+			set("accessibility_name", "%s: %s, %s" % [name_str, subject, topic_title])
 	else:
 		var waiter := Skills.blocking_region_name(id, Game.mastery)
 		_lock_sub.text = "After %s" % waiter if waiter != "" else "Locked"

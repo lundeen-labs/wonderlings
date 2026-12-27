@@ -1,7 +1,9 @@
 extends Control
-## App shell: home (world map) → a region's play session → back; home → grown-ups.
+## App shell: home (world map) → a region's play session → back; home → grown-ups;
+## home → all lands → one land.
 ## Optional automation for verification: `-- --autoplay=<region> --shot=<path>`
 ## plays one item by tapping and saves screenshots (used by tools/verify.sh).
+## `-- --lands --shot=<path>` saves a picture of the lands page and of every land.
 
 var current: Control
 
@@ -13,6 +15,8 @@ func _ready() -> void:
 	var args := _user_args()
 	if args.has("autoplay"):
 		_autoplay(args.get("autoplay"), args.get("shot", "user://shot"))
+	elif args.has("lands"):
+		_tour_lands(args.get("shot", "user://shot"))
 
 
 func _swap(next: Control) -> void:
@@ -26,6 +30,7 @@ func show_map() -> void:
 	var m := WorldMap.new()
 	m.region_chosen.connect(show_region)
 	m.grown_ups_requested.connect(show_grown_ups)
+	m.lands_requested.connect(show_lands)
 	_swap(m)
 	m.focus_first.call_deferred()
 
@@ -35,6 +40,25 @@ func show_region(id: String) -> void:
 	s.exit_requested.connect(show_map)
 	_swap(s)
 	s.start(id)
+
+
+func show_lands() -> void:
+	var p := LandsPage.new()
+	p.land_chosen.connect(show_land)
+	_swap(p)
+	p.focus_first.call_deferred()
+
+
+## The Jungle has its own playable map; every other land opens as a LandScene.
+func show_land(id: String) -> void:
+	if id == "jungle":
+		show_map()
+		return
+	var l := LandScene.new().setup(id)
+	l.back_requested.connect(show_lands)
+	l.land_requested.connect(show_land)
+	_swap(l)
+	l.focus_first.call_deferred()
 
 
 func show_grown_ups() -> void:
@@ -82,6 +106,21 @@ func _autoplay(region: String, shot: String) -> void:
 	screen.submit()  # empty / wrong on purpose
 	await _frames(20)
 	await _shot(shot + "_hint.png")
+	get_tree().quit()
+
+
+## Verification driver: the lands page, then every land with its animals.
+func _tour_lands(shot: String) -> void:
+	Game.persist = false
+	Game.reduced_motion = false
+	Game.play_motion = true
+	show_lands()
+	await _frames(10)
+	await _shot(shot + "_all.png")
+	for land: Dictionary in Lands.all():
+		show_land(land.land_id)
+		await _frames(30)
+		await _shot("%s_%s.png" % [shot, land.land_id])
 	get_tree().quit()
 
 

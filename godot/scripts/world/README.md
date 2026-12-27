@@ -8,8 +8,15 @@
 - `living_jungle.gd`, `living_jungle.gd.uid` — Multi-layer 2.5D Jungle engine switching cleanly between **Jungle Trail** (`number_meadow`, `fact_forest`, `place_valley`, `balance_bay`) and **Canopy & Glade** (`jaguar_rocks`, `toucan_treetops`, `hammock_hollow`) with calm GPU shaders, stationary foreground rims, subtle sparse pollen motes, and interactive shimmer ripples.
 - `jungle_station.gd`, `jungle_station.gd.uid` — Interactive station button holding a translucent edge-safe `MATH` topic pill, animated `JungleCharacter`, lock explanation pill, and focus/hover wave triggers.
 - `jungle_character.gd`, `jungle_character.gd.uid` — Cached WebP sprite frame player (`idle`, `blink`, lively `mouth_B/E`, states) grounded solidly at neutral transforms (`0,0`, no wobble), grounded contact shadow, `AnimalAI`, and terrain-tinted shader material.
+- `land_motion.gd`, `land_motion.gd.uid` — `LandMotion`: draws one moving land from `assets/lands/<id>/` (`load_land(id)`, `still`, `edge_fade`, `set_loop`, `tap`).
+- `land_scene.gd`, `land_scene.gd.uid` — `LandScene`: a land outside the Jungle, its moving map with each place's animal on its stage, a hello on tap, and arrows to the next land.
+- `lands.gd`, `lands.gd.uid` — `Lands`: the 14 lands' names, places, guides and stages from `data/lands.json`.
 
 ## Progress Log
+
+### 2026-12-26
+- Added `LandMotion`, `LandScene` and `Lands`, and put the moving Jungle map under the trail stations in `living_jungle.gd` (the canopy has no motion data and keeps `living_environment.gdshader`). `JungleStation.subject` replaces the fixed "MATH" tag.
+- See `docs/product/moving-lands.md` for hooking a land up.
 
 ### 2026-12-25
 - Lowered `_lock_pill` in `jungle_station.gd` (`size.y * 0.80 -> 0.98`) so `"After Banana Grove"` / `"After Lily Pond"` pills sit neatly below character feet without overlapping Atlas or Pixel.

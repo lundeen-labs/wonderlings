@@ -207,6 +207,16 @@ func _apply_frame_texture(frame_name: String) -> bool:
 	return false
 
 
+## Drops one animal's frames from memory. The Jungle's own cast stays: its maps share them.
+static func forget_animal(p_animal: String) -> void:
+	if AnimalAI.PROFILES.has(p_animal):
+		return
+	var prefix := "%s/%s/" % [FRAME_DIR, p_animal]
+	for path: String in _tex_cache.keys():
+		if path.begins_with(prefix):
+			_tex_cache.erase(path)
+
+
 static func load_sprite_texture(res_path: String) -> Texture2D:
 	if _tex_cache.has(res_path):
 		return _tex_cache[res_path]

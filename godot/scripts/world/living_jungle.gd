@@ -14,6 +14,12 @@ const PAD_X := 576.0
 const PAD_Y := 144.0
 const FULL_W := PAINT_W + PAD_X * 2.0
 const FULL_H := PAINT_H + PAD_Y * 2.0
+## The part of the wide backdrop that LandMotion hides completely (its 40 px border melts, so that stays drawn).
+const LAND_EDGE := 40.0
+const UNDER_LAND := Vector4(
+	(PAD_X + LAND_EDGE) / FULL_W, (PAD_Y + LAND_EDGE) / FULL_H,
+	(PAD_X + PAINT_W - LAND_EDGE) / FULL_W, (PAD_Y + PAINT_H - LAND_EDGE) / FULL_H,
+)
 
 const TRAIL_STATIONS := [
 	{
@@ -90,6 +96,7 @@ var active_stations: Array = []
 
 var _paint_root: Control
 var _backdrop: TextureRect
+var _land: LandMotion # the moving trail map, over the inner 1664 x 928 of the wide backdrop
 var _stations_layer: Control
 var _foreground: TextureRect
 var _pollen: CPUParticles2D
@@ -116,6 +123,10 @@ func _ready() -> void:
 	_backdrop.mouse_filter = Control.MOUSE_FILTER_PASS
 	_backdrop.gui_input.connect(_on_backdrop_input)
 	_paint_root.add_child(_backdrop)
+
+	_land = LandMotion.new()
+	_land.edge_fade = LAND_EDGE
+	_paint_root.add_child(_land)
 
 	_stations_layer = Control.new()
 	_stations_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -174,6 +185,7 @@ func emit_disturbance(u: float, v: float, animal_id := "") -> void:
 	_ripples.append(Vector4(clampf(u, 0.0, 1.0), clampf(v, 0.0, 1.0), 0.0, 0.95))
 	if _ripples.size() > 4:
 		_ripples.pop_front()
+	_land.tap(Vector2(u * FULL_W - PAD_X, v * FULL_H - PAD_Y))
 	if Game.motion_allowed():
 		_tap_gust = minf(0.65, _tap_gust + 0.18)
 	if animal_id != "":
@@ -200,6 +212,11 @@ func _rebuild_zone() -> void:
 	var mask_tex := JungleCharacter.load_sprite_texture("res://assets/sprites/jungle/" + mask_name)
 	if _env_mat != null and mask_tex != null:
 		_env_mat.set_shader_parameter("mask_tex", mask_tex)
+
+	# Only the trail map has motion data; the canopy keeps living_environment.gdshader
+	_land.visible = not is_canopy and (_land.land_id == "jungle" or _land.load_land("jungle"))
+	if _env_mat != null:
+		_env_mat.set_shader_parameter("covered", UNDER_LAND if _land.visible else Vector4(2.0, 2.0, -1.0, -1.0))
 
 	var defs := CANOPY_STATIONS if is_canopy else TRAIL_STATIONS
 	# Y-sort stations so characters lower on screen sit in front naturally
@@ -242,6 +259,8 @@ func _layout_canvas() -> void:
 	var center_y_offset := 8.0
 	_paint_root.position = Vector2((vw - full_draw.x) * 0.5, (vh - full_draw.y) * 0.5 + center_y_offset)
 	_paint_root.size = full_draw
+	_land.position = Vector2(PAD_X, PAD_Y) * inner_scale
+	_land.size = LandMotion.MAP_SIZE * inner_scale
 
 	for st in active_stations:
 		var pt: Vector2 = st.get_meta("stage_px", Vector2(PAINT_W * 0.5, PAINT_H * 0.5))
@@ -300,6 +319,7 @@ func step_motion(delta: float) -> void:
 		_tap_gust = 0.0
 		_ripples.clear()
 
+	_land.still = still
 	if _env_mat != null:
 		_env_mat.set_shader_parameter("time_sec", _phase_s)
 		_env_mat.set_shader_parameter("wind_gust", _wind_gust)
