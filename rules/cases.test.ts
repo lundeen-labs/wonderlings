@@ -11,7 +11,8 @@ import { type Counted, landLevels, levelAfterAnswer, levelCost, levelIndex, leve
 import { levelRecord, windowFromAttempts } from "./levelRecord";
 import { offerAfterMiss, underneathSkill } from "./miss";
 import { mixSlot } from "./mix";
-import { roundEnds, roundOffered } from "./rounds";
+import { roundEnds, roundOffered, workedRoundsFor } from "./rounds";
+import { feedsFor } from "./feeds";
 import { levelTrace, type Script } from "./sim";
 import { answerMode, buildPreferred, implicitReview, reviewAllowed, type ServedKind } from "./share";
 import { thinkingForm, thinkingSlot, thinkingStep, type ThinkStep } from "./thinking";
@@ -76,6 +77,8 @@ export const DISPATCH: Record<string, (input: Json) => unknown> = {
   thinkingForm: (i) => ({ form: thinkingForm(i.grade as ActivityGrade) }),
   roundEnds: (i) => ({ ends: roundEnds(i.elapsedMs, i.answered) }),
   roundOffered: (i) => ({ offered: roundOffered("any", i.kind, i.held, i.offered) }),
+  feeds: (i) => ({ ...feedsFor(i.kind) }),
+  workedRoundsFor: (i) => ({ rounds: workedRoundsFor(i.metBefore, i.stage) }),
   levelTrace: (i) => levelTrace(i as Script),
   ladderStep: (i) => ({ step: ladderStep(i.misses) }),
   levelCost: (i) => ({ cost: Number(levelCost(i.grade, i.target === null ? null : idx(i.target)).toFixed(6)) }),

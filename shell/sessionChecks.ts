@@ -7,6 +7,7 @@ import type { WonderlingsDB } from "../persistence/db";
 import { getChecks, putCheck } from "../persistence/learner";
 import { checkAfterAnswer, checkFromLegacy, dueChecks, onHeld, pKnownAfterFailedCheck } from "../rules/checks";
 import { implicitReview } from "../rules/share";
+import { feedsFor } from "../rules/feeds"; // what each kind of answer feeds
 
 /** The check schedule of one child, live in a session (rules in `rules/checks.ts`, design section 3.7). */
 export interface CheckBook {
@@ -24,8 +25,6 @@ export interface CheckBook {
 }
 
 /** Kinds whose answers move the check schedule at all (design section 3.13: never thinking, twins, rounds, warm-up). */
-const MOVES_CHECKS: ReadonlySet<AttemptKind> = new Set(["practice", "review", "check"]);
-
 /**
  * Open the check book: every saved row, plus a row written once for each skill an older save mastered that has
  * none (`checkFromLegacy`), due no later than the retired 14-day half-life would have reviewed it, so no old
@@ -54,7 +53,7 @@ export async function openCheckBook(
     row: (skill) => rows.get(skill),
     due: (now) => dueChecks([...rows.values()], now),
     async record(item, kind, correct, now, mastery) {
-      if (!MOVES_CHECKS.has(kind)) return [];
+      if (!feedsFor(kind).checks) return []; // rules/feeds.ts
       const failed: SkillId[] = [];
       const dueNow = dueChecks([...rows.values()], now);
       if (kind === "check") {

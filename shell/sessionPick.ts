@@ -11,6 +11,7 @@ import { isNoMix, lookAlikesOf } from "../rules/lookAlikes";
 import { mixSlot } from "../rules/mix";
 import { answerMode, buildPreferred, reviewAllowed, type AnswerMode, type ServedKind } from "../rules/share";
 import { type ThinkStep, thinkingForm, thinkingLine, thinkingSlot, thinkingStep } from "../rules/thinking";
+import { workedRoundsFor } from "../rules/rounds"; // how many worked rounds a skill opens with
 import type { CheckBook } from "./sessionChecks";
 import type { LevelBook, PlaceRow } from "./sessionLevels";
 
@@ -134,8 +135,10 @@ export function createPicker(ctx: PickContext): Picker {
   function workedFor(item: Activity): Activity | undefined {
     if (!ctx.workedRounds) return undefined;
     const skill = item.skills[0];
-    const fresh = !ctx.attempts.some((a) => a.skills.includes(skill)) && !worked.has(skill);
-    if (fresh && ctx.checks.row(skill)?.stage !== "probably") worked.set(skill, R.NEW_SKILL_WORKED_ROUNDS);
+    if (!worked.has(skill)) {
+      const metBefore = ctx.attempts.some((a) => a.skills.includes(skill));
+      worked.set(skill, workedRoundsFor(metBefore, ctx.checks.row(skill)?.stage ?? null)); // rules/rounds.ts
+    }
     return (worked.get(skill) ?? 0) > 0 ? item : undefined;
   }
 

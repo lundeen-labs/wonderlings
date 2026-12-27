@@ -83,6 +83,8 @@ func _dispatchers() -> Dictionary:
 		"thinkingForm": func(i): return {"form": ThinkRules.thinking_form(i.grade)},
 		"roundEnds": func(i): return {"ends": ShareRules.round_ends(int(i.elapsed_ms), int(i.answered))},
 		"roundOffered": func(i): return {"offered": ShareRules.round_offered(i.kind, i.held, i.offered)},
+		"feeds": func(i): return PlayBook.feeds_for(i.kind).duplicate(),
+		"workedRoundsFor": func(i): return {"rounds": ShareRules.worked_rounds_for(i.met_before, i.stage)},
 		"levelTrace": func(i): return WarmupRules.level_trace(i),
 		"ladderStep": func(i): return {"step": MissRules.ladder_step(int(i.misses))},
 		"levelCost": func(i):

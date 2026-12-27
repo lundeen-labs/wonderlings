@@ -6,6 +6,7 @@ import { getAllAttempts, openWonderlingsDB, putMastery } from "../persistence/db
 import { getChecks, getLevels, putCheck, putLearner, putLevelRow } from "../persistence/learner";
 import { legacyReviewDueAt } from "../rules/checks";
 import { R } from "../rules/constants";
+import { initBkt } from "../mastery/bkt";
 import type { AttemptKind } from "../core/types";
 import { openLevelBook } from "./sessionLevels";
 
@@ -73,7 +74,7 @@ describe("the session plays by the step 3 rules", () => {
     expect(kinds.every((k) => k !== undefined)).toBe(true);
   });
 
-  it("a thinking answer, right or wrong, never touches level, mastery or checks", async () => {
+  it("a thinking answer never moves the level, and its board answer still counts as practice", async () => {
     const db = await openWonderlingsDB();
     await putLearner(db, { gradePicked: "K" });
     db.close();
@@ -81,11 +82,13 @@ describe("the session plays by the step 3 rules", () => {
     expect(await until(s, "thinking")).toBe(true);
     expect(s.served()?.thinking?.line).toMatch(/^(Guess first|Show why|Compare two|Change one thing|Find the mistake): ./);
     const peek = await openWonderlingsDB();
-    const before = { levels: await getLevels(peek), checks: await getChecks(peek), mastery: JSON.stringify(s.mastery()) };
+    const skill = s.current()!.skills[0];
+    const levels = await getLevels(peek);
+    const pBefore = s.mastery()[skill]?.pKnown ?? initBkt().pKnown;
     await s.submit({ correct: false });
-    const after = { levels: await getLevels(peek), checks: await getChecks(peek), mastery: JSON.stringify(s.mastery()) };
+    expect(await getLevels(peek)).toEqual(levels); // the level never moves
     peek.close();
-    expect(after).toEqual(before);
+    expect(s.mastery()[skill]?.pKnown).toBeLessThan(pBefore); // the miss still teaches the engine
   });
 
   it("a skill that reaches step one gets its 3-question check in 7 days, and the check comes back then", async () => {

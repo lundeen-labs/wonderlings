@@ -61,6 +61,12 @@ static func round_offered(kind: String, held: bool, offered_this_session: bool) 
 	return kind != "other" and held and not offered_this_session
 
 
+## The worked rounds a skill's first question opens with (web workedRoundsFor): NEW_SKILL_WORKED_ROUNDS when the
+## child never met the skill, none when met before or probably known. Godot serves no worked rounds yet.
+static func worked_rounds_for(met_before: bool, stage: Variant) -> int:
+	return 0 if met_before or stage == "probably" else Rules.num("NEW_SKILL_WORKED_ROUNDS")
+
+
 ## Whether a round is over: about a minute inside (never shown), or 15 questions.
 static func round_ends(elapsed_ms: int, answered: int) -> bool:
 	return elapsed_ms >= Rules.num("ROUND_MAX_MS") or answered >= Rules.num("ROUND_MAX_QUESTIONS")

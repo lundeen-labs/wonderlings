@@ -39,6 +39,8 @@
     "thinkingForm",
     "roundEnds",
     "roundOffered",
+    "feeds",
+    "workedRoundsFor",
     "levelTrace",
     "ladderStep",
     "levelCost"
@@ -1919,6 +1921,30 @@
       }
     },
     {
+      "id": "56-day miss brings back the check",
+      "fn": "checkAfterAnswer",
+      "in": {
+        "row": {
+          "skill": "s",
+          "stage": "spot56",
+          "dueAt": 86400000000,
+          "right": 0,
+          "wrong": 0,
+          "everHeld": true
+        },
+        "right": false,
+        "now": 86400000000
+      },
+      "out": {
+        "skill": "s",
+        "stage": "check3",
+        "dueAt": 86400000000,
+        "right": 0,
+        "wrong": 0,
+        "everHeld": true
+      }
+    },
+    {
       "id": "check 7 days after held",
       "fn": "onHeld",
       "in": {
@@ -3089,6 +3115,143 @@
       },
       "out": {
         "offered": false
+      }
+    },
+    {
+      "id": "a practice answer",
+      "fn": "feeds",
+      "in": {
+        "kind": "practice"
+      },
+      "out": {
+        "level": true,
+        "bkt": true,
+        "range": true,
+        "checks": true
+      }
+    },
+    {
+      "id": "a review answer",
+      "fn": "feeds",
+      "in": {
+        "kind": "review"
+      },
+      "out": {
+        "level": false,
+        "bkt": true,
+        "range": true,
+        "checks": true
+      }
+    },
+    {
+      "id": "a check answer",
+      "fn": "feeds",
+      "in": {
+        "kind": "check"
+      },
+      "out": {
+        "level": false,
+        "bkt": true,
+        "range": false,
+        "checks": true
+      }
+    },
+    {
+      "id": "a twin answer",
+      "fn": "feeds",
+      "in": {
+        "kind": "twin"
+      },
+      "out": {
+        "level": false,
+        "bkt": true,
+        "range": false,
+        "checks": false
+      }
+    },
+    {
+      "id": "a thinking answer",
+      "fn": "feeds",
+      "in": {
+        "kind": "thinking"
+      },
+      "out": {
+        "level": false,
+        "bkt": true,
+        "range": true,
+        "checks": true
+      }
+    },
+    {
+      "id": "a round answer",
+      "fn": "feeds",
+      "in": {
+        "kind": "round"
+      },
+      "out": {
+        "level": false,
+        "bkt": true,
+        "range": false,
+        "checks": false
+      }
+    },
+    {
+      "id": "a warmup answer",
+      "fn": "feeds",
+      "in": {
+        "kind": "warmup"
+      },
+      "out": {
+        "level": false,
+        "bkt": false,
+        "range": false,
+        "checks": false
+      }
+    },
+    {
+      "id": "a something new answer feeds as practice",
+      "fn": "feeds",
+      "in": {
+        "kind": "something new"
+      },
+      "out": {
+        "level": true,
+        "bkt": true,
+        "range": true,
+        "checks": true
+      }
+    },
+    {
+      "id": "a skill never met opens with two worked rounds",
+      "fn": "workedRoundsFor",
+      "in": {
+        "metBefore": false,
+        "stage": null
+      },
+      "out": {
+        "rounds": 2
+      }
+    },
+    {
+      "id": "a skill met before opens with none",
+      "fn": "workedRoundsFor",
+      "in": {
+        "metBefore": true,
+        "stage": null
+      },
+      "out": {
+        "rounds": 0
+      }
+    },
+    {
+      "id": "a probably known skill opens with none",
+      "fn": "workedRoundsFor",
+      "in": {
+        "metBefore": false,
+        "stage": "probably"
+      },
+      "out": {
+        "rounds": 0
       }
     },
     {

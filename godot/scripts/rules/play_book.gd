@@ -6,13 +6,23 @@ extends RefCounted
 ## (never the first question when the place has new work; a finished place fills the gaps with stretch practice), then practice by the band plus the place's level
 ## cost and the build share, with about 1 question in 5 a thinking question. Records each answer by its kind.
 
-## What each kind of answer feeds (web design section 3.13). The attempt log takes every kind.
+## What each kind of answer feeds (web rules/feeds.ts, design section 3.13): the level window, BKT, the
+## step-one range, the check schedule. The attempt log takes every kind. A thinking question's board answer
+## still teaches the engine; it only never moves the level.
 const FEEDS := {
-	"practice": {"level": true, "bkt": true, "checks": true},
-	"check": {"level": false, "bkt": true, "checks": true},
-	"thinking": {"level": false, "bkt": false, "checks": false},
-	"warmup": {"level": false, "bkt": false, "checks": false},
+	"practice": {"level": true, "bkt": true, "range": true, "checks": true},
+	"review": {"level": false, "bkt": true, "range": true, "checks": true},
+	"check": {"level": false, "bkt": true, "range": false, "checks": true},
+	"twin": {"level": false, "bkt": true, "range": false, "checks": false},
+	"thinking": {"level": false, "bkt": true, "range": true, "checks": true},
+	"round": {"level": false, "bkt": true, "range": false, "checks": false},
+	"warmup": {"level": false, "bkt": false, "range": false, "checks": false},
 }
+
+
+## The feeds of one kind of answer; an unknown kind feeds as practice (web feedsFor).
+static func feeds_for(kind: String) -> Dictionary:
+	return FEEDS.get(kind, FEEDS.practice)
 const SUBJECT := "math"
 
 var profile: Dictionary
@@ -193,7 +203,7 @@ func _note(served: Dictionary) -> Dictionary:
 ## Record one answer (first try) by the kind it was served as; returns the skills that just became mastered.
 func record(item: Dictionary, correct: bool, now: int) -> Array:
 	var kind := kind_of(item)
-	var feeds: Dictionary = FEEDS.get(kind, FEEDS.practice)
+	var feeds := feeds_for(kind)
 	level_up = false
 	if kind == "warmup" and warmup != null:
 		warmup.answer(item, correct, now)
@@ -207,7 +217,7 @@ func record(item: Dictionary, correct: bool, now: int) -> Array:
 		before[s] = Mastery.p_known(mastery, s)
 	var newly: Array = Mastery.record(mastery, item, correct) if feeds.bkt else []
 	if feeds.bkt:
-		newly = _gate_step_one(item, correct, kind, before, log)
+		newly = _gate_step_one(item, correct and feeds.range, before, log)
 	log.append({"id": item.id, "skills": item.skills, "correct": correct, "ts": now, "kind": kind})
 	if feeds.checks:
 		_record_checks(item, kind, correct, now)
@@ -218,8 +228,8 @@ func record(item: Dictionary, correct: bool, now: int) -> Array:
 
 ## Learned step one, the web rule (rules/checks.ts stepOneHeld): a skill crossing 95% without 4 different
 ## first-try rights (one from the hardest third) is held just under it. After a failed check only right answers
-## since the failure count. A check answer is no range evidence. Returns the skills newly held.
-func _gate_step_one(item: Dictionary, correct: bool, kind: String, before: Dictionary, log: Array) -> Array:
+## since the failure count. Only kinds with `range` are range evidence. Returns the skills newly held.
+func _gate_step_one(item: Dictionary, counts: bool, before: Dictionary, log: Array) -> Array:
 	var newly := []
 	var bar := Rules.real("MASTERY_THRESHOLD")
 	var checks := SaveFile.profile_table(profile, "checks")
@@ -227,7 +237,7 @@ func _gate_step_one(item: Dictionary, correct: bool, kind: String, before: Dicti
 		var row: Variant = checks.get(s)
 		var since: Variant = row.get("failed_at") if row is Dictionary else null
 		var evidence := log.duplicate()
-		if correct and kind != "check":
+		if counts:  # a right answer of a kind that is range evidence (feeds_for(kind).range)
 			evidence.append({"id": item.id, "skills": item.skills, "correct": true, "ts": INF})
 		var shown := CheckRules.range_shown(_ladder(s), CheckRules.solved_since(s, evidence, since))
 		mastery[s] = CheckRules.gated_p_known(float(before[s]), float(mastery[s]), shown)

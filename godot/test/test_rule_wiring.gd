@@ -265,25 +265,24 @@ func test_a_level_this_build_cannot_read_is_left_as_it_is() -> void:
 	assert_eq(p.levels["number_sense.count"], {"level": "9.9", "set_at": 11, "peak": "9.9"})
 
 
-func test_thinking_answers_touch_no_level_mastery_or_check() -> void:
+func test_thinking_answers_never_move_the_level_and_still_count_as_practice() -> void:
 	_skip_warmup()
 	Game.next_activity("number_meadow")
 	var book: PlayBook = Game.book
-	var before_mastery := Game.mastery.duplicate()
+	var before := Mastery.p_known(Game.mastery, "number_sense.count")
 	var a := {"id": "ten_frame_build:4", "type": "ten_frame_build", "target": 4, "frames": 1, "skills": ["number_sense.count"]}
 	for right in [false, false, true, false]:
 		book.current = {"item": a, "kind": "thinking", "thinking": {}}
 		Game.record(a, right)
-	assert_eq(Game.mastery, before_mastery)
-	assert_eq(Game.active_profile().levels, {})
-	assert_eq(Game.active_profile().checks, {})
+	assert_lt(float(Game.mastery["number_sense.count"]), before, "the board answers still teach the engine")
+	assert_eq(Game.active_profile().levels, {}, "the level never moves")
 	assert_eq(Game.active_profile().attempts.size(), 4, "logged as kind thinking")
 
 
 func test_about_one_practice_question_in_five_is_a_thinking_one() -> void:
 	_skip_warmup()
 	var kinds := []
-	for i in 10:
+	for i in 15:
 		var a := Game.next_activity("number_meadow")
 		assert_false(a.is_empty(), "question %d" % (i + 1))
 		if a.is_empty():
@@ -292,9 +291,14 @@ func test_about_one_practice_question_in_five_is_a_thinking_one() -> void:
 		if Game.served().kind == "thinking":
 			assert_string_starts_with(str(Game.served().thinking.line), ThinkRules.THINK_NAMES[Game.served().thinking.step])
 		Game.record(a, true)
-	assert_eq(kinds.count("thinking"), 2, "10 questions: every 5th")
-	assert_eq(kinds[4], "thinking")
-	assert_eq(kinds[9], "thinking")
+	assert_eq(kinds[4], "thinking", "the 5th practice question")
+	assert_gt(kinds.count("thinking"), 1, "and again later (a question with no grade row waits for the next)")
+	var last := -1
+	for i in kinds.size():
+		if kinds[i] == "thinking":
+			if last >= 0:
+				assert_gt(i - last, 4, "never closer than every 5th")
+			last = i
 
 
 func test_a_second_miss_works_a_similar_question_then_back() -> void:

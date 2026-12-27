@@ -20,6 +20,14 @@ export function roundEnds(elapsedMs: number, answered: number): boolean {
   return elapsedMs >= R.ROUND_MAX_MS || answered >= R.ROUND_MAX_QUESTIONS;
 }
 
+/**
+ * The worked rounds a skill's first question opens with (design section 3.5): NEW_SKILL_WORKED_ROUNDS when the
+ * child never met the skill, none when it was met before or is probably known (its check row says "probably").
+ */
+export function workedRoundsFor(metBefore: boolean, stage: string | null): number {
+  return metBefore || stage === "probably" ? 0 : R.NEW_SKILL_WORKED_ROUNDS;
+}
+
 /** What the child sees at the end: their own count, nothing else. */
 export function roundSummary(count: number): { count: number } {
   return { count };

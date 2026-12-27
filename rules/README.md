@@ -15,7 +15,8 @@ with Godot through `npm run godot:data` (`godot/data/rules.json` and `godot/data
 - `boardModes.ts` — build or pick for every board of the activity list.
 - `mix.ts`, `lookAlikes.ts` — a new skill alone for 6, then every 3rd question a held look-alike; no-mix groups (new letter sounds, new words).
 - `thinking.ts` — 1 in 5 thinking questions: the slot, the five steps in order, the answer form by grade, the line.
-- `rounds.ts` — practice rounds: facts and words once held, about a minute inside or 15 questions, the child's own count.
+- `rounds.ts` — practice rounds: facts and words once held, about a minute inside or 15 questions, the child's own count; `workedRoundsFor` (a new skill's worked rounds).
+- `feeds.ts` — what each kind of answer feeds (level window, BKT, step-one range, checks); a thinking answer feeds all but the level. Godot mirrors it in `PlayBook.FEEDS`.
 - `sim.ts`, `sim.test.ts` — simulated children (seeded): 2,000 made-up children through the real warm-up (questions only at the levels that have them, capped like the app's) and level rules; of K-2 children at least 90% settle within 6 warm-up + 15 play questions at model steepness 1.0-1.6, at most 10% end under 70% first try (K-5 too), and at least half of play sits at the exact target; `levelTrace` and the 20 scripted children shared as rule cases.
 - `cases.test.ts` — runs every case of `cases.json` through the web rules (the dispatcher table Godot mirrors in `godot/test/test_rule_cases.gd`) and fails if any case did not run.
 - `hooks.test.ts` — the helpers the session and later steps call (halves, peaks, step one, spot checks, round count, thinking line).

@@ -27,6 +27,7 @@ import {
 import { REGIONS, newlyEarned, type Wonderling } from "../rewards/index";
 import { openPlaceById } from "../story/lands"; // the skills of a place outside the Jungle
 import { earnedItems } from "../rewards/earn"; // the reward catalogue's deterministic earning rules
+import { feedsFor } from "../rules/feeds"; // what each kind of answer feeds (level, BKT, range, checks)
 
 /** A tie-break that never swaps: among equally good candidates the first in content order stays. */
 const KEEP_FIRST_TIE = (): number => 1;
@@ -53,20 +54,6 @@ export interface ServedInfo {
   /** The answer before this question moved the child's level up (a drop is never reported). */
   levelUp?: true;
 }
-
-/**
- * What each kind of answer feeds (design section 3.13): the level window, BKT, the step-one range. Elo and the
- * attempt log take every kind; the check schedule is `sessionChecks.ts`.
- */
-const FEEDS: Readonly<Record<AttemptKind, { level: boolean; bkt: boolean; range: boolean }>> = {
-  practice: { level: true, bkt: true, range: true },
-  review: { level: false, bkt: true, range: true },
-  check: { level: false, bkt: true, range: false },
-  twin: { level: false, bkt: true, range: false },
-  thinking: { level: false, bkt: false, range: false },
-  round: { level: false, bkt: true, range: false },
-  warmup: { level: false, bkt: false, range: false },
-};
 
 /** Session switches. `workedRounds`: a new skill opens with two worked rounds (design section 4, slot 1). Off in
  * the app for now: the worked example on the opening screen pushed a sideways phone's board controls off screen
@@ -238,7 +225,7 @@ export async function createSession(
     owned: () => owned,
     close: () => database.close(),
     wouldMaster(correct) {
-      const feeds = FEEDS[servedNow?.kind ?? "practice"];
+      const feeds = feedsFor(servedNow?.kind ?? "practice");
       if (!current || !correct || !feeds.bkt) return false;
       const item = current;
       const after = feeds.range ? solvedAfter(item, true) : solved;
@@ -248,7 +235,7 @@ export async function createSession(
       if (!current) return [];
       const answered = current;
       const kind: AttemptKind = servedNow?.kind ?? "practice";
-      const feeds = FEEDS[kind];
+      const feeds = feedsFor(kind);
       const nowMs = now();
 
       // Predicted success at serve time (mean over the item's skills) — logged so
