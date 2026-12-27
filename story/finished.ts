@@ -5,7 +5,7 @@
  * so their skills are taken out of every place before the rule runs. Once held, a land stays held: the saved list
  * only grows, so a review slip never takes a finished land away and the child never sees a loss.
  *
- * Pure: the caller reads the child's skills and saves the result (`persistence/heldLands.ts`).
+ * Pure: the caller reads the child's skills and saves the result (`shell/heldLands.ts`).
  */
 
 import type { SkillId } from "../core/types";

@@ -5,7 +5,7 @@ test.describe("first launch warm-up", () => {
   test("skipping it lands on the map, and it does not come back on the next launch", async ({ page }) => {
     await openWorldMap(page);
     await page.reload();
-    await expect(page.getByTestId("world-map")).toBeVisible();
+    await expect(page.getByTestId("world-map")).toBeVisible({ timeout: 15_000 }); // a cold boot, like the profiles spec's reload waits
     await expect(page.getByTestId("placement")).toHaveCount(0);
   });
 
@@ -67,7 +67,7 @@ test.describe("the story", () => {
     await page.getByTestId("story-go").press("Enter");
     await expect(page.getByTestId("board")).toBeVisible();
     await page.reload();
-    await expect(page.getByTestId("world-map")).toBeVisible();
+    await expect(page.getByTestId("world-map")).toBeVisible({ timeout: 15_000 }); // a cold boot, like the profiles spec's reload waits
     await expect(page.getByTestId("story-moment")).toHaveCount(0);
   });
 
