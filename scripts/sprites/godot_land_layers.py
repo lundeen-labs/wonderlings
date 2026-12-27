@@ -93,7 +93,7 @@ LANDS = {
     "town": Layers(patch=True, patch_at=(660, 40), trim=("sail",)),
     "canyon": Layers(still=[((1493, 636), (1550, 620), (1550, 850), (1478, 850))]),
     "reef": Layers(widen=5.0),
-    "waterfall": Layers(fades=[((770, 535), (800, 518), (850, 524), (930, 536), (1000, 505), (1045, 512))]),
+    "waterfall": Layers(fades=[((770, 535), (800, 518), (850, 524), (930, 536), (1000, 505), (1045, 512)), ((652, 868), (668, 876), (680, 896), (682, 928))]),
     **{name: Layers() for name in ("wetlands", "orchard", "savanna", "desert")},
     **{name: Layers() for name in ("jungle", "canopy")},
 }
@@ -187,11 +187,29 @@ def soften(mask, paint, reach=26):
     return out
 
 
+def without_slivers(mask, reach=7):
+    """Takes thin slivers off a fall's outline: splashes in the painting that were taken for falling water."""
+    fall = mask[..., 1] > 127
+    wet = np.pad(mask[..., :2].max(-1) > 127, 30, mode="edge").astype(np.float32)
+    smooth = nd.gaussian_filter(wet, reach)[30:-30, 30:-30] > 0.5
+    gone = fall & ~smooth
+    if not gone.any():
+        return mask
+    k = 1 - np.clip(nd.gaussian_filter((~nd.binary_dilation(gone, iterations=2) | smooth).astype(np.float32), 0.8), 0, 1)
+    return np.dstack([mask[..., 0], mask[..., 1] * (1 - k), mask[..., 2]])
+
+
 def pour(mask, plate, paint, reach=26):
     """Melts a pool into the fall it runs over, where the two met in a torn line with a shore along it."""
     wet = nd.binary_closing(np.pad(mask[..., :2].max(-1) > 127, 8, mode="edge"), iterations=3)[8:-8, 8:-8]
     lip = (nd.binary_dilation(mask[..., 0] > 127, iterations=3) & nd.binary_dilation(mask[..., 1] > 127, iterations=3)) & wet
     lip = big_parts(nd.binary_dilation(lip, iterations=3), 150)
+    parts, n = nd.label(lip)
+    rows = np.mgrid[0:H, 0:W][0]
+    for i in range(1, n + 1):  # only the tops of falls: foam hides where they land
+        here = parts == i
+        pool, fall = (rows[here & (mask[..., c] > 127)].mean() for c in (0, 1))
+        lip &= ~here | (fall - pool > 2)
     if not lip.any():
         return mask, plate
     near = np.clip(1.6 - nd.distance_transform_edt(~lip) / reach, 0, 1) * wet
@@ -357,7 +375,7 @@ def mend(land_id):
         k = nd.gaussian_filter(wet.astype(np.float32), 1.5)[..., None]
         plate = plate * k + without_flakes(paint, wet) * (1 - k)
         done.append("snow")
-    softer = fade_in(soften(mask, paint), look.fades)
+    softer = without_slivers(fade_in(soften(mask, paint), look.fades))
     softer, poured = pour(softer, plate, paint)
     pours = poured is not plate
     plate = poured
