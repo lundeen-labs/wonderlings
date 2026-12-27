@@ -63,3 +63,30 @@ The art hold is lifted. `scripts\sprites\repaint_chibi.ps1 -All` runs check, map
 ## 2026-12-26 · MA1-T65 · K-5 groundwork report (read-only)
 
 Tyler widened the game to K-5. Before the grade-by-grade plan, a read-only report of how lands, skills, grades, difficulty, saves and the two engines work today, on this branch and on main: `docs/plans/2026-12-26-k5-current-state.md`. Nothing in the game changed. Building new grades waits for the plan.
+
+## 2026-12-27 · MA1-T65 · Step 0: the join (`claude/wonderlings-integration`)
+
+Branch `claude/wonderlings-integration`, made from main 39bc31cc. It holds main, the Dec 10 commits main had dropped, `claude/cool-mayer-anbxg7`, the curriculum waves, the moving lands (949639c) and the answer-key test (b6d5cd7d).
+
+- **Restored:**
+  - Dec 10 (5074c9e3 132dc184 46115650 7a41fa11 5ad91b2f): no companion, Clean-Up Creek, one idea per place, Butterfly Meadow, Parrot Perch, Zod 4.
+  - Waves aec42123 41cf21ba 6f5d2651 eaaadd12 b5c8dee4 acf9defc: vine swing, reading/science groundwork (not wired in), a right board answers by itself, answer keys and on-ramp, the 24-item floor, endless levels.
+  - Dropped extras 9f392cb6, abf8bf80, the pre-push gate, chibi preview slot, frame-manifest builder.
+- **Settled:**
+  - Main's live skills are kept.
+  - Main's 176 subtraction facts serve again at Kelp Forest under their old ids.
+  - 38 number-line hops are waiting and 50 plain-sum seesaw ids are retired. Their ids still load, and old right answers still count toward the skill.
+  - Godot merges both legacy saves (highest mastery, all earned items, newer settings) and deletes neither.
+  - `.github` is removed (Nov 3 "Yes, delete them").
+  - Packed lines are undone by splits: `story/castGuides.ts`, `story/scienceLands.ts`, `game/useStageFit.ts`, `game/physics/tuning.ts`, `game/poseStyle.ts`. Ceilings were only lowered.
+- **Checks:**
+  - verify (typecheck, 2009 vitest / 193 files, Biome, knip, standards, build, budget) passes.
+  - sprites:test 69 and GUT 83/83 pass.
+  - godot:data and narration drift: none.
+  - e2e: 11 failures. Each one was re-run on main 39bc31cc or on the branch before the fixes and failed there too, or is a known gap (stale activity snapshot, phone Reef land page, phone seesaw stones, painting-moves threshold, flaky sound timing).
+  - check:fit timed out.
+- **Waits on Tyler:**
+  - win32 world-map snapshots;
+  - whether Godot maps may show one picture per animal until the repaint;
+  - Beaker's hanging pose (art still in git at acf9defc);
+  - Reef/Waterfall land pages on sideways phones.
