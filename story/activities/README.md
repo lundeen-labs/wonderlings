@@ -6,7 +6,7 @@ Step 1 only lists the activities. Nothing here plays yet: live play still reads 
 
 ## Inventory
 
-- `types.ts` — `LandSubject`, `BoardUse`: the shapes the list is made of.
+- `types.ts` — `ActivityRow` (one activity), `BoardUse`, `Evidence`, `EvidenceRating`, `LandSubject`.
 - `boards.ts`, `boards.test.ts` — `BOARDS`: every board id (the 14 that play today and the 15 new ones), its words, its subject, the `Activity["type"]` it plays as today (null until built) and its modes; `BOARD_NAMES` maps the table's board words to a board and mode.
 - `findings.ts`, `findings.test.ts` — `FINDINGS`: the 78 research findings the table's evidence field names, each in the brief's words with its source.
 - `standards.ts`, `standards.test.ts` — `STANDARDS` (the three lists merged), `StandardEntry`, and how to read a code: `isStandardCode`, `standardGrade` (a grade or the bands `K-2`, `3-5`), `standardSubject`, `standardFitsGrade`.
