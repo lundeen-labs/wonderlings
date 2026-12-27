@@ -49,6 +49,12 @@ words for what he wants, and how it will be checked. Two specialists never get t
 Give jobs that run side by side their own worktrees. Keep three or fewer running unless the parts
 truly don't touch.
 
+## Settle build choices
+
+Decide how something gets built yourself. Ask the specialist for the real ways to do it, weigh them as
+`team.md` says, pick one, write down why, and carry on. When two are close, take the one that's kinder
+to the child and easier to undo.
+
 ## Finish
 
 - Look at the pictures or play the screen yourself. If you can see a problem, it isn't finished.
