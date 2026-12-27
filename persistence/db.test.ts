@@ -110,7 +110,7 @@ describe("persistence/db", () => {
     // Re-open at a higher version via the same upgrade ladder. The
     // createObjectStore calls must be guarded so they do not re-run and throw
     // a ConstraintError ("object store already exists").
-    const db2: IDBPDatabase<WonderlingsDB> = await openDB<WonderlingsDB>("mathlings", 4, { // one past the current version: no block may re-run
+    const db2: IDBPDatabase<WonderlingsDB> = await openDB<WonderlingsDB>("mathlings", 5, { // one past the current version: no block may re-run
       upgrade: upgradeWonderlingsDB,
     });
 
@@ -134,7 +134,7 @@ describe("persistence/db", () => {
     expect(await getSetting(v3, "calmMode")).toBe(true); // settings kept
     expect(await v3.getAll("rewardsOwned")).toEqual([{ id: "tally", kind: "character", earnedAt: 1234 }]); // the Wonderling is now an owned character
     v3.close(); // reopen one version higher to prove nothing re-runs
-    const again = await openDB<WonderlingsDB>("mathlings", 4, { upgrade: upgradeWonderlingsDB }); // ladder runs with oldVersion 3
+    const again = await openDB<WonderlingsDB>("mathlings", 5, { upgrade: upgradeWonderlingsDB }); // ladder runs with oldVersion 4
     expect(await again.getAll("rewardsOwned")).toHaveLength(1); // no duplicate
     again.close(); // tidy up
   });

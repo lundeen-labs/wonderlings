@@ -2,6 +2,7 @@ import { openDB, type DBSchema, type IDBPDatabase, type IDBPTransaction } from "
 import type { SkillId, Attempt } from "../core/types";
 import type { BktState } from "../mastery/bkt";
 import type { FactState } from "../mastery/facts";
+import type { ChildRow, LearnerRow, LevelRow } from "./learnerTypes";
 
 /** A persisted mastery row: the BKT state plus when the skill was last practised
  *  (drives time-decay of retention). `lastSeenAt` is optional for back-compat
@@ -24,6 +25,14 @@ export interface WonderlingsDB extends DBSchema {
   rewardsOwned: { key: string; value: OwnedReward };
   /** The child's picks (v3): which background, theme and companion are in use. */
   choices: { key: string; value: unknown };
+  /** The child's learner row (v4): grade picked, read-aloud preference and held lands, under LEARNER_KEY. */
+  learner: { key: string; value: LearnerRow };
+  /** The child's level per skill (v4): stored only, empty until a later step sets the rules. Any skill id is kept. */
+  levels: { key: string; value: LevelRow };
+  /** The device's list of children (v4), used only in the device database "mathlings". Holds no name. */
+  children: { key: string; value: ChildRow };
+  /** Device-wide values (v4), used only in the device database: "activeChild" and "deviceSettings". */
+  device: { key: string; value: unknown };
 }
 
 /** The one profile row: the child's name and when a grown-up last set it. */
@@ -47,10 +56,12 @@ export interface OwnedReward {
   earnedAt: number; // epoch ms it was earned
 }
 
-type StoreName = "mastery" | "facts" | "settings" | "collection" | "attempts" | "profile" | "nameAudio" | "rewardsOwned" | "choices";
+type StoreName = "mastery" | "facts" | "settings" | "collection" | "attempts" | "profile" | "nameAudio" | "rewardsOwned" | "choices" | "learner" | "levels" | "children" | "device";
 
-const DB_NAME = "mathlings"; // kept from before the Wonderlings rename (2026-12-26): renaming the database would leave every saved game behind
-const DB_VERSION = 3; // v3 adds profile, nameAudio, rewardsOwned and choices
+/** The device database, which is also child 1's database. Kept from before the Wonderlings rename (2026-12-26):
+ *  renaming it would leave every saved game behind. */
+export const DB_NAME = "mathlings";
+const DB_VERSION = 4; // v3 adds profile, nameAudio, rewardsOwned and choices; v4 adds learner, levels, children and device
 
 /** The single key the profile and name-recording stores use (one child per device). */
 export const PROFILE_KEY = "child";
@@ -93,6 +104,15 @@ export function upgradeWonderlingsDB(
     db.createObjectStore("choices"); // out-of-line keys: "background", "theme", "companion"
     if (oldVersion >= 1) void copyCollectionToRewards(tx); // an existing install keeps its Wonderlings as owned characters
   }
+  if (step(4)) {
+    // Child profiles. Every database (the device's "mathlings" and each later child's own) gets all four stores, so
+    // there is one schema; children and device are used only in "mathlings". No row is written or moved here:
+    // child 1's progress stays where every shipped build put it, and the first children row is made at boot.
+    db.createObjectStore("learner"); // out-of-line key: one row under LEARNER_KEY
+    db.createObjectStore("levels", { keyPath: "skill" }); // one row per skill, any skill id
+    db.createObjectStore("children", { keyPath: "id" }); // one row per child, no names
+    db.createObjectStore("device"); // out-of-line keys: "activeChild", "deviceSettings"
+  }
 }
 
 /**
@@ -107,8 +127,9 @@ async function copyCollectionToRewards(tx: IDBPTransaction<WonderlingsDB, ArrayL
   }
 }
 
-export function openWonderlingsDB(): Promise<IDBPDatabase<WonderlingsDB>> {
-  return openDB<WonderlingsDB>(DB_NAME, DB_VERSION, {
+/** Open a database by name (the device's "mathlings" by default, or a later child's own), upgrading it to today's schema. */
+export function openWonderlingsDB(name: string = DB_NAME): Promise<IDBPDatabase<WonderlingsDB>> {
+  return openDB<WonderlingsDB>(name, DB_VERSION, {
     upgrade: upgradeWonderlingsDB,
   });
 }

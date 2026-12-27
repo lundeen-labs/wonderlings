@@ -1,7 +1,7 @@
 import "fake-indexeddb/auto";
 import { describe, it, expect, beforeEach } from "vitest";
 import { deleteDB } from "idb";
-import { openWonderlingsDB, getAllFacts, getMastery, getProfile, getNameAudio } from "./db";
+import { openWonderlingsDB, getAllFacts, getMastery, getProfile, getNameAudio, DB_NAME } from "./db";
 import { importSnapshot } from "./transfer";
 import { buildDbV1, buildDbV2, buildDbV3, dumpStores, FUTURE_SKILL, openAsIs } from "./fixtures/oldDatabases";
 import snapshotV1 from "./fixtures/snapshot-v1.json";
@@ -29,9 +29,15 @@ describe("persistence migration from real old databases", () => {
       const now = await dumpStores(db as never);
       for (const [store, rows] of Object.entries(old)) expect(now[store]).toEqual(rows); // byte for byte
       expect(await getMastery(db, FUTURE_SKILL)).toEqual({ skill: FUTURE_SKILL, pKnown: 0.4 }); // the unknown skill stays
+      for (const store of ["learner", "levels", "children", "device"]) expect(now[store]).toEqual([]); // the v4 stores exist, empty
+      expect(db.version).toBe(4);
       db.close();
     });
   }
+
+  it("keeps the database name mathlings, so every shipped save is found", () => {
+    expect(DB_NAME).toBe("mathlings");
+  });
 
   it("copies a v1 or v2 install's Wonderlings into owned characters on the v3 step", async () => {
     await buildDbV2("mathlings");

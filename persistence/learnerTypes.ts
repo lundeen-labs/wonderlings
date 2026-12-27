@@ -1,0 +1,35 @@
+import type { Grade } from "../core/grade";
+
+/**
+ * Row shapes for the child-profile stores added in IndexedDB v4. A child's own rows (learner, levels) live in that
+ * child's database; the children list lives only in the device database "mathlings" and never holds a name.
+ */
+
+/** What a grown-up picked for a child's grade: a school grade, "not sure" (played as 1st grade), or null when never asked. */
+export type GradePick = Grade | "not_sure" | null;
+
+/** How prompts are read aloud: "auto" by grade (a later step decides what auto means), always, or only on a tap. */
+export type ReadAloud = "auto" | "always" | "tap";
+
+/** The one learner row per child (out-of-line key LEARNER_KEY). */
+export interface LearnerRow {
+  gradePicked: GradePick; // null = never asked (the existing child until a grown-up picks)
+  readAloud: ReadAloud; // read-aloud preference
+  heldLands: string[]; // land ids; what "held" means is still Tyler's decision
+  updatedAt: number; // epoch ms of the last change
+}
+
+/** A child's level for one skill. Stored only; the scale (e.g. "K.0" to "5.5") is set by a later step. */
+export interface LevelRow {
+  skill: string; // any skill id, including ones this build does not know
+  level: string; // the level, as text, so the scale can change without a migration
+  setAt: number; // epoch ms it was set
+}
+
+/** One child on the device. No name: each child's name stays in that child's own `profile` store. */
+export interface ChildRow {
+  id: string; // "child-1" for the first child
+  order: number; // 0-based order in the picker
+  dbName: string; // the child's database: "mathlings" for child 1, "mathlings.child.<id>" for the rest
+  createdAt: number; // epoch ms it was added
+}
