@@ -141,7 +141,7 @@ Levels, the warm-up, the check schedule and the 1-in-5 shares run in both engine
   - `putLearner` merges the per-subject maps.
   - Shared cases now cover step one, the failed-check P(known), `solvedSince`, the feeds table, worked rounds and a 56-day miss.
 - **Simulated children** (`rules/sim.test.ts`, the capped warm-up, steepness 1.0-1.6): K-2 92.75% settle within 15 questions after the warm-up, 4.0% under 70% first try, 56.5% at their exact level. K-5: 70.7% settle, 2.2% under 70%. No warm-up or math content exists above 2nd grade, so the 9-in-10 gate covers K-2.
-- **Checks:** `npm run verify` passes (2371 vitest / 221 files, types, Biome, knip, standards, build, budget); GUT 133/133 (14 scripts); `godot:data` and `narration:lines`: no drift; e2e play/a11y/profiles/features: see the hand-off.
+- **Checks:** `npm run verify` passes (2371 vitest / 221 files, types, Biome, knip, standards, build, budget); GUT 133/133 (14 scripts); `godot:data` and `narration:lines`: no drift; e2e play, a11y, profiles and features (the warm-up runs inside them): 70 passed, 8 skipped, 0 failed.
 - **Waits on Tyler:**
   - The web does not yet use offers after a miss, CPA stage order, the closest activity, the underneath skill, practice rounds, the land's level display or the 2nd-5th thinking forms; worked rounds are off.
   - Check spacing: 21 and 56 days after the last check, or after step one.
