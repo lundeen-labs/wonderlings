@@ -4,9 +4,12 @@ import type { SkillId } from "../core/types";
 import type { StoryState } from "../story/progress";
 import ChildrenCard, { type CardChild } from "../parent/ChildrenCard";
 import type { GradePick } from "../persistence/learnerTypes";
+import type { OneChildTarget } from "../persistence/transferDevice";
+import { useRestoreFlow } from "./useRestoreFlow";
 
 const ParentArea = lazy(() => import("../parent/ParentArea")); // backup, restore, World key
 const CoPlayCards = lazy(() => import("../parent/CoPlayCards")); // play-together cards
+const RestoreChooser = lazy(() => import("../parent/RestoreChooser")); // an older backup: which child, then confirm
 
 export interface ParentHubProps {
   reducedMotion: boolean;
@@ -22,7 +25,8 @@ export interface ParentHubProps {
   onPlayAs: (id: string) => void;
   onChangeGrade: (id: string, grade: Exclude<GradePick, null>) => void;
   onExport: () => void;
-  onRestoreFile: (file: File) => void;
+  /** Restore a read backup: every child (v4, v5), or an older file into the child the grown-up chose. */
+  onRestore: (raw: unknown, into?: OneChildTarget) => Promise<void>;
   onBack: () => void;
   story: StoryState;
   mastered: ReadonlySet<SkillId>;
@@ -31,12 +35,22 @@ export interface ParentHubProps {
 
 /**
  * The grown-ups' hub, behind the parental gate: settings, the playing child's name, the Children card (add a child,
- * play as another, change a grade), play-together cards, and backup and restore. A restore of an older one-child file
- * goes into the child playing now, which the restore line names.
+ * play as another, change a grade), play-together cards, and backup and restore. An older one-child file asks which
+ * child it is for (or a new child), then asks the grown-up to confirm, before anything is replaced.
  */
 export default function ParentHub(props: ParentHubProps) {
   const { reducedMotion, calm, childName, kids, activeId } = props;
-  const playing = kids.find((k) => k.id === activeId);
+  const restore = useRestoreFlow(props.onRestore);
+  if (restore.pending) {
+    return (
+      <section data-testid="parent-hub" className="mx-auto flex max-w-3xl flex-col items-stretch gap-6">
+        <h1 className="jg-plaque m-0 self-center px-8 py-2 text-3xl font-black">Grown-ups</h1>
+        <Suspense fallback={null}>
+          <RestoreChooser kids={kids} onConfirm={(into) => void restore.confirm(into)} onCancel={restore.cancel} />
+        </Suspense>
+      </section>
+    );
+  }
   return (
     <section data-testid="parent-hub" className="mx-auto flex max-w-3xl flex-col items-stretch gap-6">
       <h1 className="jg-plaque m-0 self-center px-8 py-2 text-3xl font-black">Grown-ups</h1>
@@ -54,12 +68,15 @@ export default function ParentHub(props: ParentHubProps) {
       <ChildrenCard kids={kids} activeId={activeId} onAdd={props.onAddChild} onPlayAs={props.onPlayAs} onChangeGrade={props.onChangeGrade} />
       <Suspense fallback={null}>
         <CoPlayCards />
-        {kids.length > 1 && (
-          <p data-testid="restore-into" className="jg-plaque m-0 px-4 py-2 text-lg font-bold">
-            A backup from before child profiles restores into {playing?.name ?? "the child playing now"}. A newer backup restores every child.
-          </p>
+        <p data-testid="restore-into" className="jg-plaque m-0 px-4 py-2 text-lg font-bold">
+          A newer backup restores every child. A backup from before child profiles asks which child it is for first.
+        </p>
+        {restore.message && (
+          <output data-testid="restore-message" aria-live="polite" className="jg-plaque m-0 block px-4 py-2 text-lg font-bold">
+            {restore.message}
+          </output>
         )}
-        <ParentArea onExport={props.onExport} onRestoreFile={props.onRestoreFile} onBack={props.onBack} story={props.story} mastered={props.mastered} pickReason={props.pickReason} />
+        <ParentArea onExport={props.onExport} onRestoreFile={(file) => void restore.pickFile(file)} onBack={props.onBack} story={props.story} mastered={props.mastered} pickReason={props.pickReason} />
       </Suspense>
     </section>
   );

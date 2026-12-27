@@ -4,7 +4,7 @@ import { DB_NAME, putNameAudio, putProfile, putSetting, type WonderlingsDB } fro
 import { addChild as addChildRow, FIRST_CHILD_ID, getActiveChild, listChildren, openChildDB, setActiveChild } from "../persistence/children";
 import { putLearner } from "../persistence/learner";
 import type { ChildRow, GradePick } from "../persistence/learnerTypes";
-import { exportBackup, importBackup } from "../persistence/transferDevice";
+import { exportBackup, importBackup, type OneChildTarget } from "../persistence/transferDevice";
 import { adoptRestoredSound, loadChildSettings, saveChildSettings } from "../settings/deviceSettings";
 import type { Settings } from "../settings/settings";
 import type { NewChild } from "../profile/AddChildView";
@@ -129,15 +129,15 @@ export function useChildren(dbRef: RefObject<IDBPDatabase<WonderlingsDB> | null>
     URL.revokeObjectURL(url);
   }, []);
 
-  /** Restore a backup file; returns the playing child's state, re-read. */
+  /** Restore a backup file (an older one into the child the grown-up chose); returns the playing child's state, re-read. */
   const restore = useCallback(
-    async (raw: unknown): Promise<ChildState | null> => {
+    async (raw: unknown, into?: OneChildTarget): Promise<ChildState | null> => {
       const device = deviceRef.current;
       const db = dbRef.current;
       const row = activeRef.current;
       if (!device || !db || !row) return null;
-      const result = await importBackup(device, { row, db }, raw);
-      if (result.kind === "one") await adoptRestoredSound(device, db); // an older file's volume comes back with it
+      const result = await importBackup(device, { row, db }, raw, Date.now(), into);
+      if (result.kind === "one" && result.childId === row.id) await adoptRestoredSound(device, db); // an older file's volume comes back with the playing child
       await refreshKids();
       return loadChildState(db, await loadChildSettings(device, db)); // the playing child, through the connection already open
     },

@@ -14,6 +14,7 @@ snapshot read/write (`persistence/transfer.ts`).
 | `ParentalGate.tsx` | Default export `ParentalGate`. "Ask a grown-up" framing + the challenge, a numeric input, Submit (correct → `onPass`) and Cancel (`onCancel`). A wrong answer shows an `aria-live="polite"` retry message and keeps the same challenge. Challenge is generated once via lazy `useState`. Props: `{ onPass: () => void; onCancel: () => void }`. |
 | `ParentArea.tsx` | Default export `ParentArea`. Export button (→ `onExport`), file input (`.json,application/json`, → `onRestoreFile(file)`), backup-reminder copy, Back button (→ `onBack`), and the map suggestion's reason when given (`pickReason`, `data-testid="pick-reason"`). Props: `{ onExport, onRestoreFile, onBack, story?, mastered?, pickReason? }`. |
 | `ChildrenCard.tsx`, `ChildrenCard.test.tsx` | The hub's Children card: every child with their grade ("Not picked yet" for the existing child), "Play as {name}", "Change grade" (the grade buttons from `profile/GradeView`) and "Add a child". No delete control. Props: `{ kids, activeId, onAdd, onPlayAs, onChangeGrade }`. |
+| `RestoreChooser.tsx`, `RestoreChooser.test.tsx` | An older one-child backup's two questions: which child it is for (each child by name or "Child N", or "A new child"), then a confirm step naming that child; nothing is replaced until "Yes". Props: `{ kids, onConfirm, onCancel }`. |
 | `coplay.ts`, `CoPlayCards.tsx`, `coplay.test.tsx` | Printable/guided off-screen co-play prompt cards for grown-ups and children (`coplay.test.tsx` tests rendering). |
 
 ## Why a gate (spec §203)

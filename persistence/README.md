@@ -10,7 +10,7 @@ Local-first storage. No accounts, no PII.
 - `migration.test.ts` — opens real v1, v2 and v3 databases and imports real v1, v2 and v3 backups (`fixtures/`), checking every old row is kept.
 - `fixtures/` — those real old saves (see its README).
 - `transferSchemas.ts` — the Zod (`zod/mini`) schemas for every snapshot version the restore reads (v1 to v5; v5 adds checks, attempt `kind` and level `peak`; v4's learner row is loose so later fields pass).
-- `transferDevice.ts`, `transferDevice.test.ts` — the whole device's backup, snapshot v5 (v4 still restores): `exportBackup` (every child, the device's sound, who was playing) and `importBackup` (v4 matches children by `uid`: a known uid replaces that child, an unknown one is added as a new child, so another tablet's child-2 never overwrites this one's; a blank new-install child may take the file's child with its id; never deleting one; v1-v3 go into the playing child only).
+- `transferDevice.ts`, `transferDevice.test.ts` — the whole device's backup, snapshot v5 (v4 still restores): `exportBackup` (every child, the device's sound, who was playing) and `importBackup` (v4 matches children by `uid`: a known uid replaces that child, an unknown one is added as a new child, so another tablet's child-2 never overwrites this one's; a blank new-install child may take the file's child with its id; never deleting one; v1-v3 go into the one child the grown-up picks, or a new child (`OneChildTarget`; the playing child when none is given), listed only after its database is written); `backupKind` reads a file as "one" or "all" before anything is written.
 
 Depends on: `core`, `mastery` (types only).
 

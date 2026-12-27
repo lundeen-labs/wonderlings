@@ -421,8 +421,8 @@ export default function App() {
     if (view === "who" || view === "parent") void kids.refreshKids();
   }, [view, kids.refreshKids]);
 
-  const handleRestoreFile = useCallback(async (file: File) => {
-    const state = await kids.restore(JSON.parse(await file.text())); // v4: every child; older files: the playing child
+  const handleRestore = useCallback(async (...args: Parameters<typeof kids.restore>) => {
+    const state = await kids.restore(...args); // v4, v5: every child; older files: the child the grown-up chose
     if (state) applyChildState(state); // re-read everything the restore replaced
   }, [applyChildState, kids.restore]);
 
@@ -567,7 +567,7 @@ export default function App() {
           onPlayAs={(id) => void playAs(id)}
           onChangeGrade={(id, grade) => void kids.setGrade(id, grade)}
           onExport={() => void kids.downloadBackup()}
-          onRestoreFile={handleRestoreFile}
+          onRestore={handleRestore}
           onBack={goHome}
           story={story}
           mastered={masteredNow}

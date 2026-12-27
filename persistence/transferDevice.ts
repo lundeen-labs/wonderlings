@@ -9,8 +9,9 @@ import { type ChildSnapshotV5, type SnapshotV5, snapshotSchema } from "./transfe
 /**
  * The whole device's backup (snapshot v5 since step 3; v4 still reads): every child, the device's sound settings and who was playing. Names
  * travel only inside each child's `profile`, as in v3, and never in a file name. Older files (v1 to v3) hold one
- * child and restore into the child who is playing, through today's one-child path. Each child carries its random
- * `uid`, which is how a restore tells this device's children from another device's.
+ * child and restore, through today's one-child path, into the child the grown-up picks or a new child (`backupKind`
+ * tells the shell to ask). Each child carries its random `uid`, which is how a restore tells this device's children
+ * from another device's.
  */
 
 /** The device-store key of the sound settings (settings/deviceSettings.ts writes it). */
@@ -64,13 +65,57 @@ export async function exportBackup(device: IDBPDatabase<WonderlingsDB>, options:
   };
 }
 
-/** What a restore did: one child replaced from an older file, or every child in a v4 or v5 file. */
+/** What a restore did: one child replaced (or added) from an older file, or every child in a v4 or v5 file. */
 export type RestoreResult = { kind: "one"; childId: string } | { kind: "all"; childIds: string[] };
 
+/** Where an older one-child file (v1 to v3) goes: a child on this device, by id, or a new child. */
+export type OneChildTarget = { kind: "child"; id: string } | { kind: "new" };
+
 /**
- * Restore a backup file. Inputs: the device database, the child who is playing (row and open database) and the
- * parsed file. The whole file is validated before anything is written.
- * - v1, v2, v3: replaces the playing child only; every other child is untouched.
+ * What a backup file holds, read before anything is written: "one" child (v1 to v3, from before child profiles:
+ * the grown-up is asked which child it is for) or "all" the device's children (v4, v5). Throws on a file that is
+ * not a valid backup. Input: the parsed file.
+ */
+export function backupKind(raw: unknown): "one" | "all" {
+  const snap = snapshotSchema.parse(raw);
+  return snap.version === 4 || snap.version === 5 ? "all" : "one";
+}
+
+/**
+ * Write an older one-child file into the child the grown-up chose: the playing child through its open connection,
+ * another child through its own, or a new child (next free id), whose list row is written only after its database
+ * is, so a failed restore never lists an empty child. No other child is touched. Returns the child's id.
+ */
+async function importOne(
+  device: IDBPDatabase<WonderlingsDB>,
+  active: { row: ChildRow; db: IDBPDatabase<WonderlingsDB> },
+  snap: unknown,
+  into: OneChildTarget,
+  now: number,
+): Promise<string> {
+  if (into.kind === "child" && into.id === active.row.id) {
+    await importSnapshot(active.db, snap);
+    return active.row.id;
+  }
+  const rows = await ensureFirstChild(device, now);
+  if (into.kind === "child") {
+    const row = rows.find((r) => r.id === into.id);
+    if (!row) throw new Error("That child is not on this device any more");
+    await withChildDb(device, row, (db) => importSnapshot(db, snap));
+    return row.id;
+  }
+  const id = nextChildId(rows);
+  const row: ChildRow = { id, order: nextChildOrder(rows), dbName: childDbName(id), createdAt: now, uid: newChildUid() };
+  await withChildDb(device, row, (db) => importSnapshot(db, snap)); // opening it creates it with today's stores
+  await putChildRow(device, row);
+  return id;
+}
+
+/**
+ * Restore a backup file. Inputs: the device database, the child who is playing (row and open database), the
+ * parsed file and, for an older file, the child the grown-up chose (`into`; the playing child when not given).
+ * The whole file is validated before anything is written.
+ * - v1, v2, v3: replaces the chosen child only, or adds it as a new child; every other child is untouched.
  * - v4, v5: children are matched by `uid`, never by `id` (ids count up on every device, so another tablet's child-2 is
  *   a different child). A file child whose uid is on this device replaces that child's database; any other file child
  *   (an unknown uid, or a file written before uids) is added as a new child with the next free id, unless this
@@ -87,12 +132,10 @@ export async function importBackup(
   active: { row: ChildRow; db: IDBPDatabase<WonderlingsDB> },
   raw: unknown,
   now: number = Date.now(),
+  into: OneChildTarget = { kind: "child", id: active.row.id },
 ): Promise<RestoreResult> {
   const snap = snapshotSchema.parse(raw); // throws before any write
-  if (snap.version !== 4 && snap.version !== 5) {
-    await importSnapshot(active.db, snap);
-    return { kind: "one", childId: active.row.id };
-  }
+  if (snap.version !== 4 && snap.version !== 5) return { kind: "one", childId: await importOne(device, active, snap, into, now) };
   const rows = await ensureFirstChild(device, now);
   const added: ChildRow[] = []; // new or re-labelled list rows, written after every child's database
   const childIds: string[] = [];

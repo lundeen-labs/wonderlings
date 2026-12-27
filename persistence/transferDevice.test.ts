@@ -5,7 +5,7 @@ import { openWonderlingsDB, getMastery, getProfile, putMastery, putProfile, type
 import { addChild, ensureFirstChild, listChildren, openChildDB, setActiveChild } from "./children";
 import { getLearner, getLevels, putLearner, putLevel } from "./learner";
 import type { ChildRow } from "./learnerTypes";
-import { exportBackup, importBackup } from "./transferDevice";
+import { backupKind, exportBackup, importBackup } from "./transferDevice";
 import { dumpStores, FUTURE_SKILL } from "./fixtures/oldDatabases";
 import snapshotV1 from "./fixtures/snapshot-v1.json";
 import snapshotV2 from "./fixtures/snapshot-v2.json";
@@ -42,6 +42,55 @@ async function twoChildren(): Promise<{ device: IDBPDatabase<WonderlingsDB>; two
   await putLevel(db2, FUTURE_SKILL, "3.1", 6);
   return { device, two, db2 };
 }
+
+describe("persistence/transferDevice: an older file goes to the child the grown-up picks", () => {
+  it("tells a one-child file from an every-child file before anything is written, and refuses a broken one", async () => {
+    expect(backupKind(snapshotV1)).toBe("one");
+    expect(backupKind(snapshotV3)).toBe("one");
+    const { device } = await twoChildren();
+    expect(backupKind(await exportBackup(device))).toBe("all");
+    expect(() => backupKind({ version: 3 })).toThrow();
+    device.close();
+  });
+
+  it("restores into a child who is not playing, through that child's own database, and leaves the playing child alone", async () => {
+    const { device, two, db2 } = await twoChildren();
+    const one = (await listChildren(device))[0];
+    const before = await dumpStores(db2 as never);
+    expect(await importBackup(device, { row: two, db: db2 }, snapshotV2, 9, { kind: "child", id: one.id })).toEqual({ kind: "one", childId: "child-1" });
+    expect(await getMastery(device, FUTURE_SKILL)).toEqual({ skill: FUTURE_SKILL, pKnown: 0.4 }); // child 1 has the file's value
+    expect(await dumpStores(db2 as never)).toEqual(before); // child 2, who is playing: byte for byte
+    db2.close();
+    device.close();
+  });
+
+  it("adds a new child with the file's progress and name, listed only after its database is written", async () => {
+    const { device, two, db2 } = await twoChildren();
+    const before1 = await dumpStores(device as never);
+    const before2 = await dumpStores(db2 as never);
+    expect(await importBackup(device, { row: two, db: db2 }, snapshotV3, 9, { kind: "new" })).toEqual({ kind: "one", childId: "child-3" });
+    const rows = await listChildren(device);
+    expect(rows.map((r) => r.id)).toEqual(["child-1", "child-2", "child-3"]);
+    expect(rows[2].uid).toBeTruthy();
+    const db3 = track(await openChildDB(rows[2]));
+    expect(await getMastery(db3, FUTURE_SKILL)).toEqual({ skill: FUTURE_SKILL, pKnown: 0.4 });
+    expect((await getProfile(db3))?.name).toBe("Mia"); // the name the v3 file carries
+    expect(await dumpStores(db2 as never)).toEqual(before2); // the other children are untouched
+    const after1 = await dumpStores(device as never);
+    expect({ ...after1, children: undefined }).toEqual({ ...before1, children: undefined }); // only the list gained a row
+    db2.close();
+    device.close();
+  });
+
+  it("writes nothing when the chosen child is no longer on the device", async () => {
+    const { device, two, db2 } = await twoChildren();
+    const before = await dumpStores(device as never);
+    await expect(importBackup(device, { row: two, db: db2 }, snapshotV1, 9, { kind: "child", id: "child-9" })).rejects.toThrow();
+    expect(await dumpStores(device as never)).toEqual(before);
+    db2.close();
+    device.close();
+  });
+});
 
 describe("persistence/transferDevice: older files restore into the playing child only", () => {
   for (const [label, file] of [["v1", snapshotV1], ["v2", snapshotV2], ["v3", snapshotV3]] as const) {
