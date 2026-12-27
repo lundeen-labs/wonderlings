@@ -25,6 +25,7 @@ import { CONTENT } from "../content/index";
 import { SKILL_DAG, prerequisitesOf } from "../mastery/dag";
 import { REGIONS } from "../rewards/catalog"; // the Jungle's skills: the warm-up probes the starting land only
 import type { MasteryState } from "../mastery/select";
+import { R } from "../rules/constants"; // the probably-known seed
 import { getMastery, putMastery, type WonderlingsDB } from "../persistence/db";
 
 /**
@@ -42,7 +43,7 @@ import { getMastery, putMastery, type WonderlingsDB } from "../persistence/db";
  * a seeded skill reaches mastery after 2 correct answers instead of 3, so the
  * learner climbs to their real fringe one item sooner per known skill.
  */
-export const PLACEMENT_SEED_PKNOWN = 0.6;
+export const PLACEMENT_SEED_PKNOWN = R.PROBABLY_KNOWN_PKNOWN; // 0.6, from rules/constants.ts
 
 /** Items probing each gateway checkpoint (ids from CONTENT; a test asserts each
  *  exists and exercises its gate's skill). Gate 1 is three gentle items so the

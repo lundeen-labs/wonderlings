@@ -1,0 +1,289 @@
+{
+  "version": 1,
+  "rules": {
+    "LEVEL_NAMES": {
+      "value": [
+        "K.0",
+        "K.5",
+        "1.0",
+        "1.5",
+        "2.0",
+        "2.5",
+        "3.0",
+        "3.5",
+        "4.0",
+        "4.5",
+        "5.0",
+        "5.5"
+      ],
+      "tag": "O",
+      "why": "half-grade steps from the start of kindergarten to the second half of 5th grade; index 0..11, stored as text"
+    },
+    "LEVEL_STEP": {
+      "value": 1,
+      "tag": "O",
+      "why": "one index is half a grade"
+    },
+    "NOT_SURE_GRADE": {
+      "value": "1",
+      "tag": "O",
+      "why": "a grown-up who is not sure plays as 1st grade, like playedGrade"
+    },
+    "WARMUP_QUESTIONS": {
+      "value": 6,
+      "tag": "O",
+      "why": "six warm-up questions per subject"
+    },
+    "WARMUP_START_OFFSET": {
+      "value": -1,
+      "tag": "O",
+      "why": "the warm-up starts half a grade below the grade picked"
+    },
+    "WARMUP_STEP_BEFORE_TURN": {
+      "value": 2,
+      "tag": "O",
+      "why": "a whole grade per answer until the first change of direction"
+    },
+    "WARMUP_STEP_AFTER_TURN": {
+      "value": 1,
+      "tag": "O",
+      "why": "half a grade per answer after the first change of direction"
+    },
+    "PLAY_START_OFFSET": {
+      "value": -1,
+      "tag": "O",
+      "why": "play begins one half-grade notch easier than where the warm-up ended"
+    },
+    "SUCCESS_BAND": {
+      "value": {
+        "min": 0.75,
+        "max": 0.85
+      },
+      "tag": "E+O",
+      "why": "items picked so a child gets about 4 in 5 right first try"
+    },
+    "LEVEL_UP_RIGHT": {
+      "value": 8,
+      "tag": "O",
+      "why": "at least 8 first-try right answers since the last level change to move up"
+    },
+    "LEVEL_UP_ACCURACY": {
+      "value": 0.85,
+      "tag": "O",
+      "why": "and at least 85% of them right"
+    },
+    "LEVEL_DOWN_MISSES_IN_ROW": {
+      "value": 2,
+      "tag": "O",
+      "why": "two different questions missed in a row move down"
+    },
+    "LEVEL_DOWN_ACCURACY": {
+      "value": 0.6,
+      "tag": "O",
+      "why": "or under 60% right once there are enough answers"
+    },
+    "LEVEL_DOWN_AFTER": {
+      "value": 6,
+      "tag": "O",
+      "why": "the accuracy rule for moving down waits for 6 counted answers"
+    },
+    "NEW_SKILL_WORKED_ROUNDS": {
+      "value": 2,
+      "tag": "E+O",
+      "why": "a new skill opens with a worked example and a near twin, twice; right examples only"
+    },
+    "WORKED_EXAMPLE_THRESHOLD": {
+      "value": 2,
+      "tag": "E+O",
+      "why": "the second miss on a question shows a different, similar question worked step by step"
+    },
+    "OFFER_AFTER_DIFFERENT_MISSES": {
+      "value": 2,
+      "tag": "O",
+      "why": "first-try misses on two different questions offer the picture version or the skill underneath"
+    },
+    "CPA_ORDER": {
+      "value": [
+        "concrete",
+        "pictorial",
+        "abstract"
+      ],
+      "tag": "E",
+      "why": "objects, then pictures, then numbers"
+    },
+    "CPA_STEP_AFTER_RIGHT": {
+      "value": 3,
+      "tag": "O",
+      "why": "first-try right answers in a skill before the next stage of objects, pictures, numbers"
+    },
+    "CPA_FALLBACK_MISSES": {
+      "value": 2,
+      "tag": "kept",
+      "why": "misses on one question before stepping one stage toward objects"
+    },
+    "MIX_ALONE_QUESTIONS": {
+      "value": 6,
+      "tag": "E+O",
+      "why": "a new skill plays alone for its first 6 counted questions"
+    },
+    "MIX_EVERY": {
+      "value": 3,
+      "tag": "O",
+      "why": "after that every 3rd practice question is a held look-alike"
+    },
+    "MASTERY_THRESHOLD": {
+      "value": 0.95,
+      "tag": "kept",
+      "why": "learned step one: chance known at or above 95%"
+    },
+    "MASTERY_MIN_ITEMS": {
+      "value": 4,
+      "tag": "kept",
+      "why": "learned step one: 4 different questions right first try, one from the hardest third"
+    },
+    "CHECK_FIRST_DAYS": {
+      "value": 7,
+      "tag": "E+O",
+      "why": "the first check comes 7 days after step one"
+    },
+    "CHECK_QUESTIONS": {
+      "value": 3,
+      "tag": "O",
+      "why": "the first check asks up to 3 questions"
+    },
+    "CHECK_PASS": {
+      "value": 2,
+      "tag": "O",
+      "why": "2 right pass it, 2 wrong end it"
+    },
+    "CHECK_SPOT_DAYS": {
+      "value": [
+        21,
+        56
+      ],
+      "tag": "E+O",
+      "why": "then one question at 21 days and one at 56 days"
+    },
+    "REVIEW_WINDOW": {
+      "value": 5,
+      "tag": "O",
+      "why": "review share counted over windows of 5 questions"
+    },
+    "REVIEW_MAX_IN_WINDOW": {
+      "value": 1,
+      "tag": "O",
+      "why": "at most 1 review or check in any 5"
+    },
+    "IMPLICIT_REVIEW": {
+      "value": "right-only",
+      "tag": "O",
+      "why": "a right answer on work that uses an older skill passes its due question; a miss there is not held against it"
+    },
+    "PROBABLY_KNOWN_PKNOWN": {
+      "value": 0.6,
+      "tag": "kept",
+      "why": "skills below the warm-up's start are seeded at 60%, never marked held"
+    },
+    "BUILD_MIN_SHARE": {
+      "value": 0.5,
+      "tag": "E+O",
+      "why": "at least half of the questions are answered by building, not picking"
+    },
+    "BUILD_WINDOW": {
+      "value": 10,
+      "tag": "O",
+      "why": "the build share is counted over the last 10 questions"
+    },
+    "ROUND_MAX_MS": {
+      "value": 60000,
+      "tag": "E",
+      "why": "a practice round lasts about a minute, measured inside and never shown"
+    },
+    "ROUND_MAX_QUESTIONS": {
+      "value": 15,
+      "tag": "O",
+      "why": "or 15 questions, whichever comes first"
+    },
+    "THINK_EVERY": {
+      "value": 5,
+      "tag": "E+O",
+      "why": "about 1 question in 5 is a thinking question"
+    },
+    "THINK_STEPS": {
+      "value": [
+        "guess_first",
+        "show_why",
+        "compare_two",
+        "change_one",
+        "find_mistake"
+      ],
+      "tag": "E",
+      "why": "the five thinking steps, the same words in every land"
+    },
+    "THINK_FORMS": {
+      "value": {
+        "1": "tap_or_move",
+        "2": "pick_reason",
+        "3": "pick_reason",
+        "4": "build_reason",
+        "5": "build_reason",
+        "K": "tap_or_move"
+      },
+      "tag": "E+O",
+      "why": "K-1 answer by tapping or moving, 2-3 pick a reason, 4-5 build the reason"
+    },
+    "THINK_REASON_CHOICES": {
+      "value": [
+        2,
+        3
+      ],
+      "tag": "O",
+      "why": "2nd and 3rd grade pick from 2 or 3 reasons"
+    },
+    "FIND_MISTAKE_GRADES": {
+      "value": [
+        "4",
+        "5"
+      ],
+      "tag": "E+O",
+      "why": "find the mistake only in 4th and 5th grade, once the skill is held"
+    },
+    "BKT_DEFAULTS": {
+      "value": {
+        "pInit": 0.2,
+        "pTransit": 0.15,
+        "pSlip": 0.1,
+        "pGuess": 0.2
+      },
+      "tag": "kept",
+      "why": "Bayesian Knowledge Tracing priors"
+    },
+    "RECENT_ITEM_WINDOW": {
+      "value": 6,
+      "tag": "kept",
+      "why": "a question is not served again until 6 others have come between"
+    },
+    "DAY_MS": {
+      "value": 86400000,
+      "tag": "kept",
+      "why": "one day in milliseconds"
+    },
+    "SIM": {
+      "value": {
+        "children": 2000,
+        "seed": 20261227,
+        "steepness": 1.2,
+        "spread": 1.5,
+        "settleWithin": 15,
+        "settleTolerance": 1,
+        "settleHold": 15,
+        "settleShare": 0.9,
+        "accWindow": 60,
+        "under70": 0.7,
+        "under70MaxShare": 0.1
+      },
+      "tag": "O",
+      "why": "the simulated children: 9 in 10 settle within 15 questions, at most 1 in 10 under 70% first try"
+    }
+  }
+}

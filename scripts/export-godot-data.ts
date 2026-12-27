@@ -1,7 +1,7 @@
 /**
  * npm run godot:data — regenerate godot/data/*.json from the TypeScript source of truth
  * (skill DAG, regions, content, story copy). Run it after changing any of those; the
- * vitest drift guards (scripts/godot-data.test.ts, scripts/godot-lands.test.ts, scripts/godot-activities.test.ts) fail until
+ * vitest drift guards (scripts/godot-data.test.ts, scripts/godot-lands.test.ts, scripts/godot-activities.test.ts, scripts/godot-rules.test.ts) fail until
  * the committed files match.
  */
 
@@ -11,6 +11,7 @@ import { fileURLToPath } from "node:url";
 import { buildActivitiesExport } from "./godot-activities";
 import { buildGodotData, serializeGodotData } from "./godot-data";
 import { buildLandsExport } from "./godot-lands";
+import { buildRuleCasesExport, buildRulesExport } from "./godot-rules";
 
 const outputDirectory = join(dirname(fileURLToPath(import.meta.url)), "..", "godot", "data");
 mkdirSync(outputDirectory, { recursive: true });
@@ -19,6 +20,8 @@ for (const [fileName, data] of Object.entries({
   ...buildGodotData(),
   "lands.json": buildLandsExport(),
   "activities.json": buildActivitiesExport(),
+  "rules.json": buildRulesExport(),
+  "rule_cases.json": buildRuleCasesExport(),
 })) {
   const text = serializeGodotData(data);
   writeFileSync(join(outputDirectory, fileName), text, "utf8");

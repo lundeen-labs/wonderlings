@@ -1,3 +1,5 @@
+import { R } from "../rules/constants"; // the level and practice rules' one constants file (step 3)
+
 /**
  * Product-level audio kill switch. Off from 2026-10-14 ("get rid of the audio for now"); back on
  * 2026-10-18 (Tyler: "we need add audio for these animals ... when the animals talk the audio lines
@@ -18,9 +20,14 @@ export const AUDIO_FEATURE_ENABLED = true;
  */
 export const SOUNDSCAPE_FEATURE_ENABLED: boolean = false; // false: music and effects only with the ?soundscape=1 preview
 
-export const MASTERY_THRESHOLD = 0.95;
+/** Learned step one: chance known at or above this (moved to rules/constants.ts, re-exported here). */
+export const MASTERY_THRESHOLD = R.MASTERY_THRESHOLD;
 
-export const SUCCESS_BAND = { min: 0.75, max: 0.85 } as const;
+/** The predicted first-try success items are picked for (moved to rules/constants.ts). */
+export const SUCCESS_BAND = R.SUCCESS_BAND;
+
+/** Learned step one also needs this many different questions right first try (rules/constants.ts). */
+export const MASTERY_MIN_ITEMS = R.MASTERY_MIN_ITEMS;
 
 /**
  * Miss count at which the hint ladder is allowed to escalate to a fully worked
@@ -43,12 +50,8 @@ export const CELEBRATE_MS_CALM = 900;
  * for a piece to land and for a child counting past the target to keep going, short enough to feel instant. */
 export const AUTO_COMMIT_SETTLE_MS = 900; // milliseconds of no change on a correct board before it commits
 
-export const BKT_DEFAULTS = {
-  pInit: 0.2,
-  pTransit: 0.15,
-  pSlip: 0.1,
-  pGuess: 0.2,
-} as const;
+/** Bayesian Knowledge Tracing priors (moved to rules/constants.ts, re-exported here). */
+export const BKT_DEFAULTS = R.BKT_DEFAULTS;
 
 /**
  * DSR (Difficulty / Stability / Retrievability) fact scheduler — the FSRS-lite
@@ -131,7 +134,7 @@ export const SHOW_PLAY_GUIDES: boolean = false; // false: no character figures o
  */
 export const NARRATION_RATE = 0.7; // 70% speed: slow and clear for little kids, still natural
 
-export const CPA_FALLBACK_MISSES = 2 as const; // misses before stepping one level toward concrete
+export const CPA_FALLBACK_MISSES = R.CPA_FALLBACK_MISSES; // misses before stepping one level toward concrete (rules/constants.ts)
 export const CPA_PROGRESS_MASTERY = 0.7 as const; // pKnown above which to present one step more abstract
 
 /*
@@ -175,4 +178,4 @@ export const ENDLESS_DEFAULTS = {
 export const SELECT_TIE_EPS = 0.001;
 
 /** Curriculum items not repeated while anything else is playable (no-repeat window). */
-export const RECENT_ITEM_WINDOW = 6;
+export const RECENT_ITEM_WINDOW = R.RECENT_ITEM_WINDOW; // rules/constants.ts

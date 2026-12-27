@@ -9,12 +9,15 @@ JSON snapshots flattened directly from the TypeScript curriculum and skill graph
 - `animals.json` — All 67 animals from `docs/product/chibi-spec.json` plus the motion sketch (`scripts/docs/animation-review/sketch.json`), read by `AnimalActor`.
 - `lands.json` — The World's 14 lands: subject, places, guides, hello words and stage positions (`scripts/godot-lands.ts`), read at run time by `scripts/world/lands.gd`.
 - `activities.json` — The K-5 activity list (`scripts/godot-activities.ts`, from `story/activities/`): 204 activities with their grades, subjects, boards and standards, read by `scripts/world/activities.gd`.
+- `rules.json` — The level and practice rules' constants (`scripts/godot-rules.ts`, from `rules/constants.ts`): every value with its `E`/`O` tag and reason, read by `scripts/rules/rules.gd` once Godot's rules land.
+- `rule_cases.json` — The shared rule cases, copied from `rules/cases.json`: both engines run every case through their own rules.
 - `sprites.json` — Painted-frame manifest written by `scripts/sprites/godot_import.py` (committed with no animals until the PC run packs them).
 
 ## Progress Log
 
 ### 2026-12-27
 - Added `activities.json`.
+- Added `rules.json` and `rule_cases.json` (step 3).
 
 ### 2026-12-26
 - Added `lands.json`.

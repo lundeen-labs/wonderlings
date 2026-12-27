@@ -34,6 +34,7 @@ Domain-driven flat — each domain lives at the repo root (not under `src/`), ma
 | `core/` | `Activity` discriminated union, `SkillId`/`Op`/`Expr`/`CpaLevel`, engine constants |
 | `content/` | Zod `activitySchema`, item generators, assembled + validated `CONTENT` |
 | `mastery/` | Skill DAG, Bayesian Knowledge Tracing, item selection (Elo-difficulty-aware), `retention` (forgetting/decay), DSR/FSRS-lite `facts` scheduler, online Elo `calibration` |
+| `rules/` | the level and practice rules (step 3): one tagged constants file exported to Godot, pure level, warm-up, check, share, mix, thinking and round rules, shared JSON rule cases, simulated children |
 | `persistence/` | IndexedDB store (`db.ts`, guarded migration ladder, v2, `attempts` log) + versioned JSON export/restore (`transfer.ts`) |
 | `player/` | Activity engine spine — `gradeAnswer`, renderer registry, pure lifecycle reducer, `useActivityMachine` (celebration beat + chimes), `diagnose` (misconception tags), graduated `hints`, `cpa`, `feedback/`, `ActivityPlayer` |
 | `interaction/` | Backend-agnostic direct-manipulation runtime — `geometry`, `pointer` FSM, `arena`, `scene` (Entity/SnapTarget), magnetic `snap`, gated `tween`, `useInteraction`, `backends/` (`DomBackend` mirror + lazy `PixiBackend`) |

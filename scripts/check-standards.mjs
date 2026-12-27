@@ -25,6 +25,7 @@ export const APP_DOMAINS = new Set([
   "player",
   "profile",
   "rewards",
+  "rules",
   "sandbox",
   "scenes",
   "settings",
@@ -36,7 +37,10 @@ export const APP_DOMAINS = new Set([
 ]);
 
 /** Pure / headless / engine domains that must never pull top-level UI view domains in via DIP. */
-const LAYER_RESTRICTED = new Set(["core", "a11y", "mastery", "persistence", "content", "interaction", "scenes"]);
+const LAYER_RESTRICTED = new Set(["core", "a11y", "mastery", "persistence", "content", "interaction", "scenes", "rules"]);
+
+/** The one file of another domain the foundation may read: the rules' constants, which import nothing. */
+const FOUNDATION_MAY_READ = new Set(["rules/constants"]);
 const TOP_UI_DOMAINS = new Set(["shell", "worldmap", "world", "parent", "settings", "sandbox", "placement", "profile"]);
 
 /** Default single-responsibility line limit for non-test `.ts`/`.tsx` modules. */
@@ -171,7 +175,10 @@ export function validateDomainBoundaries(sourceFiles) {
       const targetDomain = resolved.split("/")[0];
       if (!APP_DOMAINS.has(targetDomain) || targetDomain === domain) continue;
 
-      if (domain === "core" || domain === "a11y") {
+      if ((domain === "core" || domain === "a11y") && FOUNDATION_MAY_READ.has(resolved.replace(/\.tsx?$/, ""))) continue;
+      if (domain === "rules" && relPath === "rules/constants.ts") {
+        errors.push(`${relPath}: the rules' constants must import nothing (core reads them)`);
+      } else if (domain === "core" || domain === "a11y") {
         errors.push(`${relPath}: foundation domain '${domain}' must not import from '${targetDomain}'`);
       } else if (domain === "mastery" && targetDomain !== "core") {
         errors.push(`${relPath}: 'mastery' may only import from 'core' (found '${targetDomain}')`);

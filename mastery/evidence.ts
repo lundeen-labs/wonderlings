@@ -1,5 +1,5 @@
 import type { Activity, SkillId } from "../core/types";
-import { MASTERY_THRESHOLD } from "../core/constants";
+import { MASTERY_MIN_ITEMS as MIN_ITEMS, MASTERY_THRESHOLD } from "../core/constants";
 
 /**
  * Evidence of range behind a mastery claim. BKT keeps one probability per skill, so three right
@@ -9,7 +9,7 @@ import { MASTERY_THRESHOLD } from "../core/constants";
  * on the first try, one of them from the hardest third of its items (authored order, easiest first).
  * Until then its P(known) is held just under the threshold.
  */
-export const MASTERY_MIN_ITEMS = 4;
+export const MASTERY_MIN_ITEMS = MIN_ITEMS; // 4, from rules/constants.ts
 
 /** Ranking weight of the ladder position and of an already-solved item against the success band. */
 const RUNG_WEIGHT = 0.3;

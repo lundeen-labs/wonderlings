@@ -12,10 +12,10 @@ import {
 } from "./check-standards.mjs";
 
 describe("standards guards", () => {
-  it("recognises all 22 DDFA application domains", () => {
+  it("recognises all 23 DDFA application domains", () => {
     expect(APP_DOMAINS.has("core")).toBe(true);
     expect(APP_DOMAINS.has("shell")).toBe(true);
-    expect(APP_DOMAINS.size).toBe(22);
+    expect(APP_DOMAINS.size).toBe(23);
   });
 
   it("enforces folder README presence, title heading, and file/subfolder inventories", () => {
@@ -43,6 +43,13 @@ describe("standards guards", () => {
 
     const goodMastery = validateDomainBoundaries([{ path: "mastery/ok.ts", content: 'import type { SkillId } from "../core/types";' }]);
     expect(goodMastery).toEqual([]);
+
+    const coreReadsRules = validateDomainBoundaries([{ path: "core/constants.ts", content: 'import { R } from "../rules/constants";' }]);
+    expect(coreReadsRules).toEqual([]); // the one file the foundation may read
+    const coreReadsLevel = validateDomainBoundaries([{ path: "core/x.ts", content: 'import { y } from "../rules/level";' }]);
+    expect(coreReadsLevel[0]).toMatch(/foundation domain 'core' must not import from 'rules'/);
+    const rulesConstantsImport = validateDomainBoundaries([{ path: "rules/constants.ts", content: 'import { y } from "../core/types";' }]);
+    expect(rulesConstantsImport[0]).toMatch(/must import nothing/);
   });
 
   it("enforces DDFA depth limit except grandfathered backstories", () => {
