@@ -86,9 +86,13 @@ celebration beat plays the signature.
 Saves stay on the device in `user://wonderlings_save.json`. Godot names `user://` after
 `config/name`, so renaming the project from Mathlings moved the folder
 (`app_userdata/Mathlings/` to `app_userdata/Wonderlings/`). On load, if the new save is missing,
-`Game.migrate_legacy_save` copies the first readable legacy save (`user://mathlings_save.json`,
-then `app_userdata/Mathlings/mathlings_save.json`) to the new path, once, and never deletes the old
-file. `test/test_save_migration.gd` checks it in a throwaway folder.
+`Game.migrate_legacy_save` reads every readable legacy save (`user://mathlings_save.json`, then
+`app_userdata/Mathlings/mathlings_save.json`) and writes them to the new path once, never deleting
+an old file. One is copied as it is. Two are merged (`Game.merge_saves`): main's build renamed the
+app on 2026-12-08 without moving the save, so a player can hold a nearly empty new-folder save
+beside the real one in the old folder. The merge keeps each skill's highest mastery and every
+Wonderling earned, and takes settings from the newer file. `test/test_save_migration.gd` checks it
+in a throwaway folder.
 
 ## Progress Log
 
