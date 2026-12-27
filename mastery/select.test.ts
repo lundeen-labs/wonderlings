@@ -90,4 +90,22 @@ describe("item selection", () => {
     };
     expect(selectNextItem(candidates, mastery)).toBeNull();
   });
+
+  it("breaks equal-cost ties uniformly across candidates rather than sticking to index 0", () => {
+    const candidates = [item("a", "number_sense.count"), item("b", "number_sense.count"), item("c", "number_sense.count")];
+    const counts = new Map<string, number>();
+    let seed = 7;
+    const lcg = () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+    for (let i = 0; i < 90; i++) {
+      const picked = selectNextItem(candidates, {}, undefined, undefined, undefined, undefined, lcg);
+      expect(picked).not.toBeNull();
+      counts.set(picked!.id, (counts.get(picked!.id) ?? 0) + 1);
+    }
+    expect(counts.get("a") ?? 0).toBeGreaterThan(15);
+    expect(counts.get("b") ?? 0).toBeGreaterThan(15);
+    expect(counts.get("c") ?? 0).toBeGreaterThan(15);
+  });
 });

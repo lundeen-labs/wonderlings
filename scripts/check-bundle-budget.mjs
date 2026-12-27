@@ -3,6 +3,10 @@
 //
 // Budgets are measured sizes plus 15% headroom (rounded to the nearest 10 B), so a new dependency or an
 // accidental import of a heavy library fails here instead of reaching a child's tablet.
+// Re-baselined 2026-12-27 (app entry and unnamed chunks only) for the restored curriculum-wave commit acf9defc:
+// endless adaptive play (content/endless*.ts, mastery/ladder.ts, the Bonus play cue), painting video loops and
+// the board and piece craft, with no new dependency. The entry measured 190,177 B before and 193,798 B after,
+// over its 191,350 B budget, so it is re-baselined to measured + 15%: 222,870 B. The total stays inside its budget.
 // Re-baselined 2026-11-29, a second time (total JS only, plus a named budget for the sound engine) for music and
 // sound effects in every land (docs/plans/specs/audio-music-sfx.md): the lazy sound engine (audio/soundEngine.ts:
 // mixer, music loader, scheduler, tap and board sounds, diagnostics) is fetched on the first tap only and measured
@@ -70,7 +74,7 @@ const BOARD_NAMES = [
 
 /** Per-chunk gzip budgets, matched by file-name pattern. First match wins. */
 const CHUNK_BUDGETS = [
-  { pattern: /^index-.*\.js$/, budget: 191_350, label: "app entry" },
+  { pattern: /^index-.*\.js$/, budget: 222_870, label: "app entry" },
   { pattern: /^howler-.*\.js$/, budget: 11_480, label: "narration player" },
   { pattern: /^workbox-window.*\.js$/, budget: 2_710, label: "service-worker registration" },
   { pattern: /^soundEngine-.*\.js$/, budget: 11_410, label: "sound engine" }, // 9,924 B measured 2026-11-29, +15% (the spec's cap is 25 KB)
@@ -80,7 +84,7 @@ const CHUNK_BUDGETS = [
 ];
 
 /** A chunk with no named budget (a new lazy chunk) may not be larger than the app entry. */
-const UNNAMED_JS_BUDGET = 191_350;
+const UNNAMED_JS_BUDGET = 222_870;
 
 function formatBytes(bytes) {
   return `${bytes.toLocaleString("en-US")} B`;

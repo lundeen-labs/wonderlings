@@ -17,6 +17,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import type { SkillId } from "../core/types";
 import { CONTENT } from "../content/index"; // every served item, to find the place of a logged attempt
 import { placeOf } from "../game/guides"; // the place an activity belongs to
+import { parseEndlessId } from "../mastery/ladder"; // the place inside an endless item's id
 import { ONRAMP_MISSES, onRampPlace, type Pick, suggestPlace } from "../mastery/pick";
 import { SKILL_DAG } from "../mastery/dag"; // each skill's label, for the grown-ups' reason
 import type { WonderlingsDB } from "../persistence/db";
@@ -57,7 +58,7 @@ async function lastPlaces(db: IDBPDatabase<WonderlingsDB>): Promise<string[]> {
   let cursor = await db.transaction("attempts").store.index("byTs").openCursor(null, "prev"); // newest attempt first
   for (let scanned = 0; cursor && places.length < 2 && scanned < RECENT_SCAN; scanned++) {
     const item = byId.get(cursor.value.activityId); // the activity this attempt played
-    const place = item ? placeOf(item).place : undefined; // and its place
+    const place = item ? placeOf(item).place : parseEndlessId(cursor.value.activityId)?.regionId; // and its place (an endless item names its own)
     if (place !== undefined && !places.includes(place)) places.push(place); // keep each place once
     cursor = await cursor.continue(); // the next older attempt
   }

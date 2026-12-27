@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { initElo, updateElo, expectedSuccess, fromAttempts } from "./calibration";
+import { initElo, updateElo, expectedSuccess, fromAttempts, calibrationKey, eloTierNudge } from "./calibration";
 import type { Attempt } from "../core/types";
 
 const attempt = (activityId: string, correct: boolean, ts: number): Attempt => ({
@@ -53,5 +53,15 @@ describe("mastery/calibration (Elo)", () => {
     for (let i = 0; i < 50; i++) m = updateElo(m, "a", true);
     expect(expectedSuccess(m, "a")).toBeGreaterThan(0);
     expect(expectedSuccess(m, "a")).toBeLessThan(1);
+  });
+
+  it("buckets endless procedural ids into region/kind/tier keys and computes tier nudges", () => {
+    expect(calibrationKey("ten_frame_build:5")).toBe("ten_frame_build:5");
+    expect(calibrationKey("endless:fact_forest/fact_recall:t4:24+15")).toBe("endless:fact_forest/fact_recall:t4");
+    let m = initElo();
+    for (let i = 0; i < 6; i++) m = updateElo(m, `endless:fact_forest/fact_recall:t4:${i}+${i + 1}`, false);
+    expect(m.difficulty.size).toBe(1);
+    expect(eloTierNudge(m, "fact_forest/fact_recall", 4)).toBe(-1);
+    expect(eloTierNudge(m, "fact_forest/fact_recall", 7)).toBe(0);
   });
 });

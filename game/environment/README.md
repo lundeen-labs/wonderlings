@@ -8,7 +8,9 @@ Renders parallax land backdrops, interactive living scenes, and sprite-loop sunb
 - `animalBehavior.ts`, `animalBehavior.test.ts` — Independent per-animal autonomous AI scheduler (`ANIMAL_PROFILES`, `createAnimalBrain`, `stepAnimalBrain`, `acknowledgePlayer`).
 - `habitat.ts`, `useHabitatInteraction.ts`, `habitat.test.ts`, `useHabitatInteraction.test.ts` — 67-animal grounded ecological habitat profiles and autonomous per-resident ecosystem coordinator.
 - `JungleBackdrop.tsx` — Parallax jungle background canvas and layer composition.
-- `LivingPainting.tsx` — Interactive biome-aware animated painting backdrop renderer.
+- `LivingPainting.tsx` — Interactive biome-aware animated painting backdrop renderer; draws a painting's video loop inside its motion mask when one ships.
+- `loops.ts`, `loops.test.ts` — which paintings ship a seamless video loop and where its two files are (none yet; restored from acf9defc).
+- `loopVideo.ts` — the hidden muted player that decodes a painting's loop and the GPU texture its frames are uploaded to.
 - `SpriteLoop.tsx` — Synchronized frame-loop sprite playback (`useLoopSrc`, `sequenceFrame`, `useSequenceFrame`) backed by `characters/registry.ts`.
 - `parallax.ts` — Parallax depth/scroll helpers.
 - `ui.tsx` — Environment UI overlays and scenery controls.
@@ -22,6 +24,9 @@ Renders parallax land backdrops, interactive living scenes, and sprite-loop sunb
 - **Hardcoded Single-Biome Jungle Shader (Superseded 2026-12-10)**: Replaced static sunbeam/pollen GLSL inside `LivingPainting.tsx` with data-driven `biomes.ts` + `biomeShader.ts` (14 biomes, caustics, aurora, rain/snow/petals/stardust/bubbles/mist, live ripples, and habitat anchors) paired with `habitat.ts` / `useHabitatInteraction.ts`.
 
 ## Progress Log
+
+### 2026-12-27
+- Restored painting video loops from acf9defc onto the biome shader: `loops.ts` (empty registry), `loopVideo.ts`, `uLoop`/`uLoopOn` in `biomeShader.ts`, and the `loop` prop on `LivingPainting` passed by the Jungle backdrop, the journey map and the land pages.
 
 ### 2026-12-25
 - Removed `clamp(uv + offset, vec2(0.001), vec2(0.999))` from `uPaint` sampling in `biomeShader.ts` and added progressive mipmap soft-focus outer bleed (`textureLod`) outside `[0, 1]` so `MIRRORED_REPEAT` margins neither smear edge pixels into stripes nor reflect sharp upside-down landmarks; updated regression assertion in `biomes.test.ts`.

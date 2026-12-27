@@ -26,6 +26,8 @@ import type { BoardTheme } from "./guides";
 import { PALETTE } from "./palette";
 import type { PieceSkin } from "./story";
 import { type NumberLook, NumberStop } from "./padArt"; // the reef's numbers: clams and bubbles
+import { Gloss } from "./gloss"; // the white shine on a piece
+import { LittleMonkey } from "./littleMonkey"; // Five Little Monkeys' and the chain's monkey
 // Coral Garden's fish and anemone rooms load with the garden's boards (a lazy chunk), not with the app entry.
 const FishArt = lazy(() => import("./gardenArt").then((m) => ({ default: m.FishArt })));
 const GardenSnapArt = lazy(() => import("./gardenArt").then((m) => ({ default: m.GardenSnapArt })));
@@ -56,10 +58,6 @@ const BANANA_TIP = "#5B3A1E";
 /** The darker husk fibres on a coconut. */
 const HUSK = "#5A3A20";
 
-function Gloss({ cx, cy, rx, ry, rotate = -30 }: { cx: number; cy: number; rx: number; ry: number; rotate?: number }) {
-  return <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="#FFFFFF" opacity={0.55} transform={`rotate(${rotate} ${cx} ${cy})`} />;
-}
-
 function Banana({ locked }: { locked: boolean }) {
   return (
     <g strokeLinejoin="round" strokeLinecap="round">
@@ -71,8 +69,9 @@ function Banana({ locked }: { locked: boolean }) {
         strokeWidth={OUT}
         strokeDasharray={locked ? "9 6" : undefined}
       />
-      {/* the shaded ridge along the outer curve */}
+      {/* the shaded ridge along the outer curve and warm concave highlight */}
       <path d="M 22 74 C 42 84, 70 78, 84 60" fill="none" stroke={PALETTE.golden} strokeWidth={7} opacity={locked ? 0.5 : 1} />
+      <path d="M 24 62 C 44 63, 66 56, 80 40" fill="none" stroke="#FFFBE0" strokeWidth={2.5} opacity={locked ? 0.35 : 0.75} />
       {/* stem and tip */}
       <path d="M 86 28 L 89 12 L 97 14 L 94 30 Z" fill={PALETTE.bark} stroke={INK} strokeWidth={OUT * 0.8} />
       <circle cx={13} cy={61} r={4.5} fill={BANANA_TIP} />
@@ -102,6 +101,7 @@ function Coconut({ locked }: { locked: boolean }) {
         <path d="M 76 56 l -8 2" />
         <path d="M 70 34 l -6 6" />
       </g>
+      <path d="M 23 70 C 37 86, 65 88, 79 68" fill="none" stroke={HUSK} strokeWidth={6} opacity={locked ? 0.25 : 0.45} />
       {/* the three "eyes" that make a coconut a coconut */}
       <g fill={INK} opacity={locked ? 0.55 : 1}>
         <ellipse cx={42} cy={30} rx={4.6} ry={3.6} />
@@ -118,7 +118,9 @@ function Nut() {
     <g strokeLinejoin="round" strokeLinecap="round">
       {/* an acorn: a round nut under a hatched cap with a little stem */}
       <path d="M 20 46 C 20 76, 40 94, 50 96 C 60 94, 80 76, 80 46 Z" fill={PALETTE.orange} stroke={INK} strokeWidth={OUT} />
+      <path d="M 32 76 C 40 88, 60 88, 69 75" fill="none" stroke={PALETTE.bark} strokeWidth={4.5} opacity={0.28} />
       <path d="M 10 46 C 10 18, 90 18, 90 46 C 90 54, 10 54, 10 46 Z" fill={PALETTE.bark} stroke={INK} strokeWidth={OUT} />
+      <path d="M 18 46 Q 50 51 82 46" fill="none" stroke={HUSK} strokeWidth={2.6} opacity={0.55} />
       <g stroke={PALETTE.peach} strokeWidth={3} opacity={0.75}>
         <path d="M 28 28 L 36 46" />
         <path d="M 46 24 L 52 46" />
@@ -182,6 +184,7 @@ function Stone() {
         strokeWidth={OUT * 1.2}
       />
       <path d="M 18 68 C 30 84, 66 88, 86 66" fill="none" stroke={STONE_SHADE} strokeWidth={8} strokeLinecap="round" />
+      <path d="M 24 27 C 38 19, 64 20, 76 28" fill="none" stroke="#DDE4EC" strokeWidth={3.5} strokeLinecap="round" opacity={0.75} />
       <g fill={STONE_SHADE}>
         <circle cx={64} cy={42} r={3.6} />
         <circle cx={72} cy={54} r={2.6} />
@@ -238,39 +241,6 @@ function starPath(cx: number, cy: number, outer: number, inner: number): string 
     pts.push(`${(cx + r * Math.cos(a)).toFixed(1)} ${(cy + r * Math.sin(a)).toFixed(1)}`);
   }
   return `M ${pts.join(" L ")} Z`;
-}
-
-/** Monkey fur and face, matching Beaker's warm orange-brown. */
-const FUR = "#D9772F";
-const FACE = "#FCE0BE";
-
-/**
- * A little barrel monkey (the toy: monkeys hooked arm in arm). Both arms reach up into a hook over
- * the head, so a column of them reads as a chain; a round head, big shiny eyes, a smile.
- */
-export function LittleMonkey({ locked = false }: { locked?: boolean }) {
-  return (
-    <g opacity={locked ? 0.6 : 1}>
-      {/* arms up, meeting in a hook */}
-      <path d="M 30 50 C 22 30, 30 8, 50 8 C 70 8, 78 30, 70 50" fill="none" stroke={INK} strokeWidth={13} strokeLinecap="round" />
-      <path d="M 30 50 C 22 30, 30 8, 50 8 C 70 8, 78 30, 70 50" fill="none" stroke={FUR} strokeWidth={8} strokeLinecap="round" />
-      {/* body */}
-      <ellipse cx={50} cy={78} rx={17} ry={16} fill={FUR} stroke={INK} strokeWidth={OUT} />
-      <ellipse cx={50} cy={81} rx={9} ry={9} fill={FACE} />
-      {/* ears */}
-      <circle cx={30} cy={50} r={8} fill={FACE} stroke={INK} strokeWidth={OUT} />
-      <circle cx={70} cy={50} r={8} fill={FACE} stroke={INK} strokeWidth={OUT} />
-      {/* head and face */}
-      <circle cx={50} cy={52} r={18} fill={FUR} stroke={INK} strokeWidth={OUT} />
-      <ellipse cx={50} cy={57} rx={13} ry={11} fill={FACE} />
-      <circle cx={44} cy={50} r={4.2} fill={INK} />
-      <circle cx={56} cy={50} r={4.2} fill={INK} />
-      <circle cx={45.4} cy={48.6} r={1.5} fill="#FFFFFF" />
-      <circle cx={57.4} cy={48.6} r={1.5} fill="#FFFFFF" />
-      <path d="M 44 60 Q 50 65 56 60" fill="none" stroke={INK} strokeWidth={2.4} strokeLinecap="round" />
-      <Gloss cx={43} cy={40} rx={7} ry={3.5} rotate={-25} />
-    </g>
-  );
 }
 
 export function PieceArt({
@@ -454,7 +424,8 @@ interface SnapArtProps {
 function HotRing({ x, y, w, h, rx }: { x: number; y: number; w: number; h: number; rx: number }) {
   return (
     <g data-hot-ring="">
-      <rect x={x - 5} y={y - 5} width={w + 10} height={h + 10} rx={rx + 5} fill={PALETTE.lemon} opacity={0.7} />
+      <rect x={x - 5} y={y - 5} width={w + 10} height={h + 10} rx={rx + 5} fill={PALETTE.lemon} opacity={0.72} />
+      <rect x={x + 1} y={y + 1} width={Math.max(2, w - 2)} height={Math.max(2, h - 2)} rx={Math.max(2, rx - 1)} fill={PALETTE.lemon} fillOpacity={0.16} />
       <rect x={x - 3} y={y - 3} width={w + 6} height={h + 6} rx={rx + 3} fill="none" stroke={INK} strokeWidth={2.4} strokeDasharray="6 4" />
     </g>
   );
@@ -691,8 +662,9 @@ export function SnapArt({ snap, box, hot, caption, pictorial = false, theme = "b
         strokeWidth={2.6}
         strokeDasharray={filled ? undefined : "6 5"}
       />
-      {/* a soft inner shadow so the pocket reads as a hollow */}
-      <rect x={cx + 5} y={cy + ch * 0.58} width={cw - 10} height={ch * 0.28} rx={Math.min(cell.rx, 10)} fill={PALETTE.bark} opacity={0.08} />
+      {/* top inner specular lip and soft bottom shadow so the pocket reads as a tactile hollow */}
+      <rect x={cx + 6} y={cy + 3} width={Math.max(4, cw - 12)} height={3} rx={1.5} fill="#FFFFFF" opacity={filled ? 0.82 : 0.45} />
+      <rect x={cx + 5} y={cy + ch * 0.58} width={cw - 10} height={ch * 0.28} rx={Math.min(cell.rx, 10)} fill={PALETTE.bark} opacity={0.09} />
       {caption !== undefined && (
         <text x={x} y={y + box.h / 2 + 16} textAnchor="middle" style={{ fontSize: readable(14) }} fontWeight={800} fill={INK}>
           {caption}

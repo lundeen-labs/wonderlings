@@ -1,8 +1,8 @@
 import type { Activity, SkillId } from "../core/types";
-import { BKT_DEFAULTS, SUCCESS_BAND } from "../core/constants";
+import { BKT_DEFAULTS, SELECT_TIE_EPS, SUCCESS_BAND } from "../core/constants";
 import type { BktParams, BktState } from "./bkt";
 import { isMastered } from "./bkt";
-import { isUnlocked } from "./dag";
+import { isUnlocked, prerequisitesOf } from "./dag";
 
 export type MasteryState = Record<SkillId, BktState>;
 
@@ -33,6 +33,8 @@ export function selectNextItem(
   bypassLocks?: boolean,
   /** Optional extra distance per item (the ladder rung, see `mastery/evidence.ts`). */
   cost?: (a: Activity) => number,
+  /** Random source for uniform tie-breaking among equal-band candidates. */
+  rand: () => number = Math.random,
 ): Activity | null {
   if (candidates.length === 0) return null;
   const target = (SUCCESS_BAND.min + SUCCESS_BAND.max) / 2;
@@ -50,6 +52,8 @@ export function selectNextItem(
 
   let best: Activity | null = null;
   let bestDist = Infinity;
+  let bestPrereqs = Infinity;
+  let ties = 0;
   for (const candidate of playable) {
     const preds = candidate.skills.map((s) =>
       predictSuccess(mastery[s] ?? { pKnown: params.pInit }, params),
@@ -60,9 +64,19 @@ export function selectNextItem(
     const elo = eloSuccess?.(candidate);
     const mean = elo === undefined ? skillMean : (skillMean + elo) / 2;
     const dist = Math.abs(mean - target) + (cost?.(candidate) ?? 0);
-    if (dist < bestDist) {
+    const missingPrereqs = candidate.skills.reduce(
+      (sum, s) => sum + prerequisitesOf(s).filter((p) => !mastered.has(p)).length,
+      0,
+    );
+    if (dist < bestDist - SELECT_TIE_EPS || (Math.abs(dist - bestDist) <= SELECT_TIE_EPS && missingPrereqs < bestPrereqs)) {
       bestDist = dist;
+      bestPrereqs = missingPrereqs;
       best = candidate;
+      ties = 1;
+    } else if (Math.abs(dist - bestDist) <= SELECT_TIE_EPS && missingPrereqs === bestPrereqs) {
+      ties += 1;
+      if (rand() < 1 / ties) best = candidate;
+      bestDist = Math.min(bestDist, dist);
     }
   }
   return best;

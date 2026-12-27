@@ -131,39 +131,57 @@ export function burst(e: Emitter, x: number, y: number, opts: BurstOpts): void {
   }
 }
 
-/** Advance every particle by `dtMs`; dead ones are dropped. Returns live count. */
+/** Advance every particle by `dtMs` in-place (zero per-frame heap allocation); dead ones are dropped. Returns live count. */
 export function stepEmitter(e: Emitter, dtMs: number): number {
   const dt = Math.min(dtMs, 50) / 1000; // clamp: a backgrounded tab must not teleport
-  const next: Particle[] = [];
-  for (const p of e.particles) {
+  const arr = e.particles;
+  let write = 0;
+  for (let i = 0; i < arr.length; i++) {
+    const p = arr[i];
     const life = p.life - dtMs;
     if (life <= 0) continue;
     // Paper strips feel the air: they fall slower than stars, so confetti flutters.
     const drag = p.shape === "strip" ? 0.965 : 0.99;
     const vy = Math.min(p.vy + GRAVITY * dt, p.shape === "strip" ? 220 : 900);
-    next.push({ ...p, life, vx: p.vx * drag, vy, x: p.x + p.vx * dt, y: p.y + vy * dt, angle: p.angle + p.spin * dt });
+    p.life = life;
+    p.vx *= drag;
+    p.vy = vy;
+    p.x += p.vx * dt;
+    p.y += vy * dt;
+    p.angle += p.spin * dt;
+    arr[write++] = p;
   }
-  e.particles = next;
-  return next.length;
+  arr.length = write;
+  return write;
 }
 
 /** Draw the live particles onto a 2D context (scene px; caller handles scale). */
 export function drawParticles(ctx: CanvasRenderingContext2D, e: Emitter): void {
   for (const p of e.particles) {
-    ctx.globalAlpha = Math.max(0, Math.min(1, p.life / p.maxLife));
+    const alpha = Math.max(0, Math.min(1, p.life / p.maxLife));
+    ctx.globalAlpha = alpha;
     ctx.fillStyle = p.color;
     ctx.beginPath();
     if (p.shape === "strip") {
-      // A paper strip: a short rectangle that turns as it falls (the cosine makes it flip).
+      // A paper strip: a short ribbon that turns as it falls and catches a glint on its front face.
       const w = p.size * 1.6;
-      const h = p.size * 0.7 * Math.abs(Math.cos(p.angle * 1.3)) + 1;
+      const flip = Math.cos(p.angle * 1.3);
+      const h = p.size * 0.7 * Math.abs(flip) + 1;
       ctx.save();
       ctx.translate(p.x, p.y);
       ctx.rotate(p.angle);
       ctx.rect(-w / 2, -h / 2, w, h);
+      ctx.fill();
+      if (flip > 0.25 && h > 2.2) {
+        ctx.fillStyle = "rgba(255,255,255,0.3)";
+        ctx.beginPath();
+        ctx.rect(-w / 2, -h / 2, w, h * 0.42);
+        ctx.fill();
+      }
       ctx.restore();
+      continue;
     } else if (p.shape === "sparkle") {
-      // A four-point twinkle.
+      // A four-point twinkle with a warm bright core.
       const r = p.size;
       for (let k = 0; k < 8; k++) {
         const rr = k % 2 === 0 ? r : r * 0.3;
@@ -174,6 +192,12 @@ export function drawParticles(ctx: CanvasRenderingContext2D, e: Emitter): void {
         else ctx.lineTo(px, py);
       }
       ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, Math.max(1, r * 0.22), 0, Math.PI * 2);
+      ctx.fill();
+      continue;
     } else if (p.shape === "star") {
       const r = p.size;
       for (let k = 0; k < 10; k++) {

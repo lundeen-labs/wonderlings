@@ -236,7 +236,13 @@ function countZones(s: Scene): { tens: number; ones: number } {
   return { tens: occupied(TENS_ZONE) + occupied(BREAK_ZONE) + Math.floor(ones / 10), ones: ones % 10 };
 }
 
-let brokenSeq = 0;
+// Scoped per Scene instance via WeakMap so sequential scenes and unit tests remain isolated and deterministic.
+const splitSeqByScene = new WeakMap<Scene, number>();
+function nextSplitSeq(s: Scene): number {
+  const n = splitSeqByScene.get(s) ?? 0;
+  splitSeqByScene.set(s, n + 1);
+  return n;
+}
 
 /**
  * Act on a ten dropped on the Ones zone (it sits in {@link BREAK_ZONE}). With the Ones
@@ -270,7 +276,7 @@ export function settleBreakZone(s: Scene, tier: SceneTier): "broken" | "returned
   s.entities.delete(rodId);
   const side = markSize(UNIT, tier);
   let tab = Math.max(0, ...[...s.entities.values()].map((e) => e.tabIndexOrder)) + 1;
-  const batch = brokenSeq++;
+  const batch = nextSplitSeq(s);
   for (let i = 0; i < 10; i++) {
     const id = `unit-split-${batch}-${i}`;
     s.entities.set(id, {

@@ -47,6 +47,7 @@ import { StoryMoment } from "../story/StoryMoment";
 import type { Beat } from "../story/types";
 import { regionUnlocked } from "../worldmap/WorldMapView";
 import { usePlaceSuggestion } from "./usePlaceSuggestion"; // the suggested place and the on-ramp offer
+import { LevelBanner } from "./LevelBanner"; // the endless-play cue on the play screen
 import { OnRampOffer } from "./OnRampOffer"; // the on-ramp offer card
 import type { Wonderling } from "../rewards/index";
 import { WONDERLINGS } from "../rewards/catalog";
@@ -778,6 +779,7 @@ export default function App() {
         >
           <span aria-hidden="true">← </span>Map
         </button>
+        <LevelBanner ladder={sessionRef.current?.ladder() ?? null} /> {/* endless play past mastery: a calm cue, never a count */}
         <FriendshipMoment earned={celebration} owned={owned} reducedMotion={reducedMotion} calmMode={calm} />
         <OnRampOffer offer={onRamp} speak={AUDIO_FEATURE_ENABLED && settings.audio} onGo={(id) => void startRegion(id)} onStay={stay} />
         <ActivityPlayer

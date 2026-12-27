@@ -15,6 +15,8 @@ precision highp float;
 
 uniform sampler2D uPaint;
 uniform sampler2D uMask;
+uniform sampler2D uLoop;     // a seamless video loop's current frame (game/environment/loops.ts)
+uniform float uLoopOn;       // 1 while a loop frame is ready, else 0
 uniform vec2 uView;
 uniform vec4 uRect;
 uniform float uTime;
@@ -149,10 +151,14 @@ void main() {
 
   // Both uPaint and uMask use MIRRORED_REPEAT; outside [0, 1] feather smoothly into a soft-focus
   // mipmap bleed so margins never show clamped barcode stripes or sharp upside-down landmarks.
+  offset *= 1.0 - 0.75 * uLoopOn; // where a real loop moves the water and leaves, the shader's ripple steps back
   vec2 sampleUv = uv + offset;
   vec2 outDist = max(vec2(0.0) - uv, uv - vec2(1.0));
   float outside = max(outDist.x, outDist.y);
   vec3 col = texture(uPaint, sampleUv).rgb;
+  // The video loop, mirrored past the painting's edge like the painting itself, only where something may move.
+  vec2 loopUv = 1.0 - abs(mod(uv, 2.0) - 1.0);
+  col = mix(col, texture(uLoop, loopUv).rgb, clamp(max(m.r, m.g * 0.85), 0.0, 1.0) * uLoopOn);
   if (outside > 0.0) {
     float lod = clamp(outside * 36.0, 0.0, 5.0);
     vec3 soft = textureLod(uPaint, sampleUv, lod).rgb;

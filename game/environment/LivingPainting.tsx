@@ -8,6 +8,10 @@
  * no guide ever floats). Past the painting's edge it continues as its mirror image, so the screen has
  * no empty or blurred margin whatever its shape.
  *
+ * With a `loop` (Tyler, 2026-11-05: "water flowing, the animals moving"), a seamless video of the painting made by
+ * `scripts/sprites/loop.py` (first frame = last frame) is played muted and drawn INSIDE the motion mask only
+ * (game/environment/loopVideo.ts). No painting ships a loop yet (`LOOPED_PAINTINGS` in loops.ts is empty).
+ *
  * Motion off (reduced motion, calm mode) draws one still frame. Until the first frame is on screen,
  * and wherever WebGL2 is unavailable (and in tests), the `fallback` is shown instead. Purely
  * decorative (`aria-hidden`).
@@ -17,6 +21,7 @@ import { type ReactNode, type RefObject, useEffect, useLayoutEffect, useRef, use
 import { type BiomeId, biomeFor, computeAmbientGust } from "./biomes";
 import { LIVING_FRAG, LIVING_VERT } from "./biomeShader";
 import type { HabitatAnchor, WorldRipple } from "./habitat";
+import { LOOP_UNIT, makeLoopVideo, type PaintingLoop, uploadLoopFrame, videoTexture } from "./loopVideo"; // a painting's seamless video loop, when one ships
 
 /** Where a painting is drawn, in CSS pixels of the box it fills. */
 export interface PaintRect {
@@ -45,6 +50,8 @@ export interface LivingPaintingProps {
   gustRef?: RefObject<number>;
   habitats?: readonly HabitatAnchor[];
   fallback: ReactNode;
+  /** A seamless loop of the painting (game/environment/loops.ts), drawn inside the motion mask; none by default. */
+  loop?: PaintingLoop | null;
 }
 
 /** Ambient motion runs at 30 frames a second: every movement in it is slow, and a tablet's battery lasts. */
@@ -104,6 +111,7 @@ export function LivingPainting({
   gustRef,
   habitats,
   fallback,
+  loop = null,
 }: LivingPaintingProps) {
   const boxRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -164,6 +172,12 @@ export function LivingPainting({
     const uHabitats = u("uHabitats");
     g.uniform1i(u("uPaint"), 0);
     g.uniform1i(u("uMask"), 1);
+    g.uniform1i(u("uLoop"), LOOP_UNIT); // the video loop's texture unit
+    const uLoopOn = u("uLoopOn"); // whether a loop frame is drawn
+    // The video loop: muted, inline and looping (so it may autoplay on every phone), never while motion is off.
+    const video = loop !== null && !still ? makeLoopVideo(loop, box) : null;
+    let loopTex: WebGLTexture | null = null; // its texture, made on its first frame
+    let lastVideoTime = -1; // the media time last uploaded
 
     const rippleBuf = new Float32Array(16);
     const habitatBuf = new Float32Array(32);
@@ -242,6 +256,15 @@ export function LivingPainting({
             g.uniform4fv(uHabitats, habitatBuf);
           }
 
+          if (video !== null && video.readyState >= 2 && !s.still) {
+            if (loopTex === null) {
+              loopTex = videoTexture(g);
+              textures.push(loopTex);
+            }
+            lastVideoTime = uploadLoopFrame(g, loopTex, video, lastVideoTime);
+            g.uniform1f(uLoopOn, 1); // blend the loop in
+          } else g.uniform1f(uLoopOn, 0); // the still painting only
+
           g.drawArrays(g.TRIANGLES, 0, 3);
         };
         const loop = (now: number) => {
@@ -263,7 +286,11 @@ export function LivingPainting({
       .catch(() => {});
 
     const onVisible = () => {
-      if (!document.hidden) redraw.current();
+      if (document.hidden) video?.pause(); // a hidden page plays nothing (battery)
+      else {
+        video?.play().catch(() => {}); // back on screen: the loop plays again
+        redraw.current();
+      }
     };
     document.addEventListener("visibilitychange", onVisible);
     const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(() => redraw.current());
@@ -285,8 +312,12 @@ export function LivingPainting({
       g.deleteProgram(prog);
       g.deleteBuffer(buf);
       for (const tex of textures) g.deleteTexture(tex);
+      if (video !== null) {
+        video.pause(); // stop the loop player
+        video.remove(); // and drop it
+      }
     };
-  }, [src, maskSrc]);
+  }, [src, maskSrc, loop?.webm, loop?.mp4, still]);
 
   // A new placement, biome, or motion change redraws at once (and restarts the loop).
   useLayoutEffect(() => {

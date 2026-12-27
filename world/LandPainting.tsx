@@ -18,6 +18,7 @@ import { SUBJECT_LOOK, type Subject } from "./graph";
 import { type LandMap, landMapUrl, landMaskUrl } from "./landMaps";
 import { AreaDot, HostFace, SubjectIcon } from "./pieces";
 import type { AreaDot as AreaDotState } from "./state";
+import { loopFor } from "../game/environment/loops"; // the painting's video loop, if one ships
 
 /**
  * The painting behind a land's page, filling its box. Inputs: the land's id, the map, where the painting goes (null
@@ -62,6 +63,7 @@ export function LandBackdrop({
       <LivingPainting
         src={src}
         maskSrc={landMaskUrl(map.landId)}
+        loop={loopFor(src)} // its water and leaves really move, when a loop ships
         rect={placed}
         aspect={map.width / map.height}
         still={still}
@@ -163,7 +165,7 @@ export function LandStation({
       {/* The card over the guide's head: the place's name, then the subject and topic, and the dot in its corner. */}
       <span
         aria-hidden="true" // the button's label says all of this aloud
-        className={`absolute bottom-full mb-1 flex flex-col ${edge === "right" ? "items-end" : edge === "left" ? "items-start" : "items-center"}`}
+        className={`pointer-events-none absolute bottom-full mb-1 flex flex-col ${edge === "right" ? "items-end" : edge === "left" ? "items-start" : "items-center"}`}
         style={edge === "right" ? { right: -6 } : edge === "left" ? { left: -6 } : { left: "50%", transform: "translateX(-50%)" }} // anchored to the inner side near an edge
       >
         <span className="relative flex flex-col items-start whitespace-nowrap rounded-2xl border-2 border-jg-ink/60 bg-white/80 px-2 py-0.5 pr-5 leading-tight text-jg-ink shadow-[0_2px_0_rgba(43,35,64,0.25)] backdrop-blur-sm">

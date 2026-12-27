@@ -18,6 +18,7 @@ import { type HabitatAnchor, isAquaticHabitat, type WorldRipple } from "../game/
 import { LivingPainting } from "../game/environment/LivingPainting";
 import { type HabitatResident, useHabitatInteraction } from "../game/environment/useHabitatInteraction";
 import type { JourneyLayout, PaintRect } from "./journey";
+import { loopFor } from "../game/environment/loops"; // the painting's video loop, if one ships
 
 const NO_RESIDENTS: readonly HabitatResident[] = [];
 
@@ -153,6 +154,7 @@ export function MapBackdrop({
       <LivingPainting
         src={mapUrl(layout)}
         maskSrc={mapMaskUrl(layout)}
+        loop={loopFor(mapUrl(layout))} // its water and leaves really move, when a loop ships
         rect={rect}
         pad={pad}
         aspect={layout.width / layout.height}

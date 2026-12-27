@@ -4,6 +4,7 @@ import { deleteDB } from "idb";
 import { bktParamsFor, createSession, type Session } from "./session";
 import { updateBkt, initBkt, isMastered } from "../mastery/bkt";
 import { CONTENT } from "../content/index";
+import { prerequisitesOf } from "../mastery/dag"; // a root skill has none
 import { getOwnedRewards, getMastery, openWonderlingsDB } from "../persistence/db"; // read saved rewards back
 import { importSnapshot } from "../persistence/transfer"; // restore an old backup
 import type { Activity } from "../core/types";
@@ -25,7 +26,8 @@ describe("session loop", () => {
     const first = s.current();
     expect(first).not.toBeNull();
     // A cold-start learner can only be served a root (no-prerequisite) skill.
-    expect(first?.skills).toContain("number_sense.count");
+    // Equal candidates are drawn at random (mastery/select.ts), so any root will do: counting or repeating patterns.
+    for (const skill of first?.skills ?? []) expect(prerequisitesOf(skill), skill).toEqual([]);
   });
 
   it("advances to a different item after a correct answer", async () => {
@@ -141,6 +143,28 @@ describe("session loop", () => {
     clock = T0 + 60 * DAY;
     const s2 = track(await createSession(undefined, "number_meadow", now));
     expect(s2.current()).not.toBeNull();
+  });
+
+  it("plays endless adaptive items across a finished place's kinds of board, with a level that never drops", async () => {
+    let seed = 11;
+    const rand = () => ((seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296);
+    const s = track(await createSession(undefined, "jaguar_rocks", undefined, true, rand));
+    expect(s.ladder()).toBeNull(); // a place's own items first
+    for (let i = 0; i < 150 && !s.current()?.id.startsWith("endless:"); i += 1) await s.submit({ correct: true });
+    expect(s.current()?.id.startsWith("endless:jaguar_rocks/"), "endless play begins once the place is mastered").toBe(true);
+    const kinds = new Set<string>();
+    for (let i = 0; i < 12; i += 1) {
+      const item = s.current();
+      expect(item?.id.startsWith("endless:jaguar_rocks/"), item?.id).toBe(true);
+      expect(item?.place).toBe("jaguar_rocks"); // still Sage's rock, with its own guide and board
+      kinds.add(item!.id.split(":")[1]);
+      await s.submit({ correct: true });
+    }
+    expect(kinds.size).toBeGreaterThanOrEqual(3); // its kinds of board take turns
+    const level = s.ladder()?.level ?? 0;
+    expect(level).toBeGreaterThanOrEqual(3);
+    for (let i = 0; i < 3; i += 1) await s.submit({ correct: false }); // misses lower the hidden tier only
+    expect(s.ladder()?.level).toBe(level);
   });
 
   it("raises mastery on the answered skill and persists across reload", async () => {
@@ -266,7 +290,7 @@ describe("each place serves only its own idea", () => {
     expect(await getMastery(db, "equality.relation")).toMatchObject({ pKnown: 0.4 }); // the old skill ids keep their progress
     db.close();
     for (const region of ["number_meadow", "fact_forest", "balance_bay"]) {
-      const s = track(await createSession(undefined, region, () => 1_000_000, true));
+      const s = track(await createSession(undefined, region, () => 1_000_000, true, () => 0.999)); // ties keep the first item, as before ties were drawn
       const item = s.current();
       expect(item, region).not.toBeNull();
       expect(s.mastery()["number_sense.one_more_less"], "a new skill starts at the prior").toBeUndefined();

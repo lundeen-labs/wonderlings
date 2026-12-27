@@ -46,7 +46,7 @@ function Bunch({ side, label, count, mat, banana, onChoose }: { side: "a" | "b";
       aria-label={`bunch ${label} has ${count} ${noun}. Bunch ${label} has more`}
       onClick={onChoose}
       className="m-0 flex min-w-0 flex-1 cursor-pointer flex-col items-center gap-1 rounded-[24px] border-[3px] border-jg-ink px-2 pb-2 pt-1 text-jg-ink transition-transform duration-100 hover:scale-[1.03] focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-jg-ink active:translate-y-1 sm:max-w-64 sm:px-4"
-      style={{ background: mat, boxShadow: "0 5px 0 var(--color-jg-ink)" }}
+      style={{ background: mat, boxShadow: "0 5px 0 var(--color-jg-ink), inset 0 3px 0 rgba(255,255,255,0.72)" }}
     >
       <span aria-hidden="true" className="text-lg font-black">
         Bunch {label}
@@ -87,7 +87,7 @@ function Bunch({ side, label, count, mat, banana, onChoose }: { side: "a" | "b";
 }
 
 const choiceClass =
-  "min-h-14 min-w-0 cursor-pointer rounded-[18px] border-[3px] border-jg-ink bg-white px-3 py-2 text-lg font-black text-jg-ink shadow-[0_5px_0_var(--color-jg-ink)] transition-transform duration-100 hover:scale-105 active:translate-y-1 active:shadow-[0_2px_0_var(--color-jg-ink)] sm:min-w-24 sm:px-5 sm:text-xl";
+  "min-h-14 min-w-0 cursor-pointer rounded-[18px] border-[3px] border-jg-ink bg-white px-3 py-2 text-lg font-black text-jg-ink shadow-[0_5px_0_var(--color-jg-ink),inset_0_2px_0_rgba(255,255,255,0.85)] transition-transform duration-100 hover:scale-105 active:translate-y-1 active:shadow-[0_2px_0_var(--color-jg-ink)] sm:min-w-24 sm:px-5 sm:text-xl";
 
 export interface CountersProps extends RendererProps {
   /** Accepted for prop-shape parity with other renderers; Counters has no scene. */

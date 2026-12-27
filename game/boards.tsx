@@ -7,7 +7,7 @@
  */
 
 import { PALETTE } from "./palette";
-import { LittleMonkey } from "./art";
+import { LittleMonkey } from "./littleMonkey";
 
 const INK = PALETTE.ink;
 /** Wicker and wood tones between the palette's peach and bark. */
@@ -41,7 +41,8 @@ export function BasketFrame({ x, y, w, h }: Box) {
           <line key={i} x1={x + 8} y1={y + 12 + i * 18} x2={x + w - 8} y2={y + 12 + i * 18} />
         ))}
       </g>
-      {/* the rope rim */}
+      {/* the rope rim and top specular highlight */}
+      <rect x={x + 6} y={y + 6} width={w - 12} height={4} rx={2} fill="#FFF8E6" opacity={0.5} />
       <rect x={x + 3} y={y + 3} width={w - 6} height={h - 6} rx={19} fill="none" stroke={PALETTE.bark} strokeWidth={4} strokeDasharray="6 3" />
     </g>
   );
@@ -60,6 +61,7 @@ export function CrateFrame({ x, y, w, h }: Box) {
           return <line key={i} x1={x + 4} y1={py} x2={x + w - 4} y2={py} />;
         })}
       </g>
+      <path d={`M ${x + 12} ${y + 6} h ${w - 24}`} stroke="#FFF0D4" strokeWidth={2.4} strokeLinecap="round" opacity={0.55} />
       <g fill={INK}>
         {[
           [x + 9, y + 9],
@@ -80,9 +82,10 @@ export function RaftFrame({ x, y, w, h }: Box) {
   const pole = (h - 8) / poles;
   return (
     <g data-board="raft">
-      <ellipse cx={x + w / 2} cy={y + h / 2 + 6} rx={w / 2 + 22} ry={h / 2 + 18} fill={PALETTE.sky} opacity={0.55} />
+      <ellipse cx={x + w / 2} cy={y + h / 2 + 6} rx={w / 2 + 10} ry={h / 2 + 14} fill={PALETTE.aqua} opacity={0.28} />
+      <ellipse cx={x + w / 2} cy={y + h / 2 + 6} rx={w / 2 + 6} ry={h / 2 + 10} fill={PALETTE.sky} opacity={0.55} />
       <path
-        d={`M ${x - 10} ${y + h + 12} q 24 -8 48 0 t 48 0 M ${x + w - 80} ${y + h + 14} q 24 -8 48 0 t 48 0`}
+        d={`M ${x - 4} ${y + h + 10} q 20 -7 40 0 t 40 0 M ${x + w - 84} ${y + h + 12} q 20 -7 40 0 t 40 0`}
         stroke="#FFFFFF"
         strokeWidth={3}
         fill="none"

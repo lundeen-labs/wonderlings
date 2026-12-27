@@ -143,3 +143,36 @@ export const CPA_PROGRESS_MASTERY = 0.7 as const; // pKnown above which to prese
 export const NUDGE_FIRST_MS = 12000; // quiet time on a task before the offer to explain again
 export const NUDGE_REPEAT_MS = 20000; // and again after this much more quiet time
 export const NUDGE_SHOW_MS = 4000; // how long the button glows for the offer
+
+/**
+ * Endless-level ladder (Kaernbach 1991 weighted up-down staircase). The rating
+ * climbs by `hitStep` on a first-try success and falls by `missStep` on a miss;
+ * the staircase settles where p·hitStep = (1 − p)·missStep, i.e. at
+ * p = missStep / (hitStep + missStep) = 1 / (0.25 + 1) = 0.8 — the centre of
+ * SUCCESS_BAND. One tier = four clean answers in a row; one miss = one tier back.
+ *
+ * Levels are a separate, MONOTONE counter (one level per `roundSize` finished
+ * items) so the child's visible progress never goes backwards — only the hidden
+ * difficulty adapts (non-punitive by design, see Non-negotiables).
+ */
+export const ENDLESS_DEFAULTS = {
+  targetSuccess: 0.8,
+  hitStep: 0.25,
+  missStep: 1.0,
+  /** Finished items per level. */
+  roundSize: 5,
+  /** Every Nth level is a "challenge level": items one tier harder. */
+  challengeEvery: 5,
+  /** Tier offset on challenge levels (tension). */
+  challengeOffset: 1,
+  /** Tier offset on the first item of an ordinary level (release / warm-up). */
+  warmupOffset: -1,
+  /** Recent problems (ids or signatures) the generator refuses to repeat. */
+  recentWindow: 6,
+} as const;
+
+/** Selector tie tolerance: candidates this close to the best distance tie. */
+export const SELECT_TIE_EPS = 0.001;
+
+/** Curriculum items not repeated while anything else is playable (no-repeat window). */
+export const RECENT_ITEM_WINDOW = 6;

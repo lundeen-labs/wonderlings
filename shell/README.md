@@ -36,8 +36,14 @@ Transitioned to active multi-land shell (`App.tsx`, `App.test.tsx`, `session.ts`
 
 - **`usePlaceSuggestion.ts`**, `usePlaceSuggestion.test.tsx` — the map's suggested place and the on-ramp offer (`mastery/pick.ts`); reads the two places played last from the attempt log once.
 - **`OnRampOffer.tsx`**, `OnRampOffer.test.tsx` — the offer card in play, said by the animal of the place being played.
+- **`LevelBanner.tsx`**, `LevelBanner.test.tsx` — the endless-play cue ("Bonus play", a "Tricky one" tag on a stretch level) over the play screen; never a level number, count, score, streak or timer.
+
+Past a place's mastery the session serves endless adaptive items (`content/endless.ts`, `mastery/ladder.ts`); `Session.ladder()` reads the place's staircase while an endless item is on screen.
 
 ## Progress Log
+
+### 2026-12-27
+- Restored endless adaptive play from acf9defc: `session.ts` serves `content/endless.ts` items once every skill a place's items teach is mastered, keeps the live attempt trace for the staircase, draws ties at random (`rand`, injectable); `LevelBanner.tsx` shows the cue without numbers.
 
 ### 2026-12-10
 - Synced `shell/README.md` inventory (`App.test.tsx`, `session.test.ts`, `treetopsSession.test.ts`).

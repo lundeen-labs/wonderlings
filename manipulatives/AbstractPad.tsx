@@ -44,7 +44,7 @@ const keyStyle: React.CSSProperties = {
   borderRadius: 16,
   border: `3px solid ${INK}`,
   background: KEY_FACE,
-  boxShadow: `0 4px 0 ${INK}`,
+  boxShadow: `0 4px 0 ${INK}, inset 0 2px 0 rgba(255,255,255,0.85)`,
   color: INK,
   cursor: "pointer",
   display: "flex",

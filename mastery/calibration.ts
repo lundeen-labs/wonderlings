@@ -23,9 +23,38 @@ export function initElo(): EloModel {
 
 const logistic = (x: number): number => 1 / (1 + Math.exp(-x));
 
+/**
+ * Collapse procedural endless ids (`endless:<slot>:t<tier>:<sig>`) into their
+ * difficulty bucket (`endless:<slot>:t<tier>`) so per-tier difficulty estimates
+ * accumulate meaningfully instead of leaking across unique signatures. Static
+ * curriculum ids are returned unchanged.
+ */
+export function calibrationKey(activityId: string): string {
+  if (!activityId.startsWith("endless:")) return activityId;
+  const parts = activityId.split(":");
+  if (parts.length < 4) return activityId;
+  return `${parts[0]}:${parts[1]}:${parts[2]}`;
+}
+
+/**
+ * Discrete tier adjustment (-1, 0, +1) from the live Elo difficulty estimate of
+ * a procedural endless bucket: if the item tier has measured harder than the
+ * learner's ability by >= 0.45 logits, step down; if easier by >= 0.45 logits, step up.
+ */
+export function eloTierNudge(model: EloModel, slotKey: string, tier: number): -1 | 0 | 1 {
+  const bucket = `endless:${slotKey}:t${tier}`;
+  const d = model.difficulty.get(bucket);
+  if (d === undefined) return 0;
+  const gap = model.ability - d;
+  if (gap <= -0.45) return -1;
+  if (gap >= 0.45) return 1;
+  return 0;
+}
+
 /** Predicted P(success) of `activityId` for the current ability. */
 export function expectedSuccess(model: EloModel, activityId: string): number {
-  const d = model.difficulty.get(activityId) ?? CALIBRATION_DEFAULTS.initDifficulty;
+  const key = calibrationKey(activityId);
+  const d = model.difficulty.get(key) ?? CALIBRATION_DEFAULTS.initDifficulty;
   return logistic(model.ability - d);
 }
 
@@ -37,13 +66,14 @@ export function expectedSuccess(model: EloModel, activityId: string): number {
  */
 export function updateElo(model: EloModel, activityId: string, correct: boolean): EloModel {
   const k = CALIBRATION_DEFAULTS.learningRate;
-  const d = model.difficulty.get(activityId) ?? CALIBRATION_DEFAULTS.initDifficulty;
+  const key = calibrationKey(activityId);
+  const d = model.difficulty.get(key) ?? CALIBRATION_DEFAULTS.initDifficulty;
   const expected = logistic(model.ability - d);
   const outcome = correct ? 1 : 0;
   const error = outcome - expected;
 
   const difficulty = new Map(model.difficulty);
-  difficulty.set(activityId, d - k * error); // item gets easier when answered right
+  difficulty.set(key, d - k * error); // item gets easier when answered right
   return { ability: model.ability + k * error, difficulty };
 }
 

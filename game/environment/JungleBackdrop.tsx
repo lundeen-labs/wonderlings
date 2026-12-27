@@ -20,6 +20,7 @@ import { PALETTE } from "../palette";
 import { LivingPainting } from "./LivingPainting";
 import { useParallaxCamera } from "./parallax";
 import { useLoopSrc, useSequenceFrame } from "./SpriteLoop";
+import { loopFor } from "./loops"; // the scene's video loop, if one ships
 
 /** The scenes: the journey map's open jungle, and one per map station. */
 export type JungleVariant = "journey" | "grove" | "pond" | "cliffs" | "river";
@@ -115,6 +116,7 @@ export function JungleBackdrop({ variant = "journey", calm = false, reducedMotio
       <Layer depth={0.2}>
         <LivingPainting
           src={sceneUrl(variant, 1)}
+          loop={loopFor(sceneUrl(variant, 1))} // its water and leaves really move, when a loop ships
           maskSrc={`${import.meta.env.BASE_URL}sprites/jungle/mask_${variant}.webp`}
           aspect={1664 / 928}
           still={still}
