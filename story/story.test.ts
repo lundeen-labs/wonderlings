@@ -7,7 +7,7 @@ import { REGIONS } from "../rewards/catalog";
 import { WORLD_LANDS } from "../world/graph"; // the World map's 14 lands, to match against the story's
 import { LANDS, livePlaces } from "./lands"; // the story's lands, and the filter that skips charted areas
 import { allStoryBeats, dueBeats, localDay, nextBeat, storyState } from "./progress"; // allStoryBeats: what the narration renders
-import { CHARTED_SKILLS } from "./skills";
+import { CHARTED_SKILLS, RETIRED_SKILL_IDS } from "./skills";
 import { BANNED_CHILD_WORDS, TERMS } from "./terms"; // the banned words, and the frozen terminology table (story bible §3)
 
 describe("the story's terminology table", () => {
@@ -200,7 +200,7 @@ describe("the charted curriculum fixes (2026-12-25, docs/curriculum/land-alignme
   const charted = new Map(CHARTED_SKILLS.map((s) => [s.id, s] as const));
   const placeOf = (skill: string) => LANDS.flatMap((l) => l.places.filter((p) => p.skills.includes(skill)).map((p) => p.id));
   const place = (id: string) => LANDS.flatMap((l) => l.places).find((p) => p.id === id);
-  const REMOVED = ["base_ten.add_subtract_1000"]; // split into add_1000 and subtract_1000 (charted only, no save holds it)
+  const REMOVED = RETIRED_SKILL_IDS; // split into add_1000 and subtract_1000 (charted only, no save holds it)
   // The audit also dropped take_away_10 and patterns.growing, but both are live on main (a shipped save can hold them),
   // so the joined graph keeps them, each in the one place that plays it (merged 2026-12-27).
   const KEPT_LIVE: Record<string, string> = { "subtraction.take_away_10": "shell_beach", "patterns.growing": "toucan_treetops" };

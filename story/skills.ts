@@ -202,3 +202,10 @@ export const CHARTED_SKILLS: readonly ChartedSkill[] = [
   // water maps, erosion and science.life.habitats (K-ESS3-1).
   s("science.earth.care", "Ways to care for land, water and air", "K", [], "sorting bins"),
 ];
+
+/**
+ * Ids that were skills once and were retired: never given again, not even with a new meaning (a save from that
+ * time could still hold one). `base_ten.add_subtract_1000` was split into `add_1000` and `subtract_1000` on
+ * 2026-12-25 (charted only).
+ */
+export const RETIRED_SKILL_IDS: readonly string[] = ["base_ten.add_subtract_1000"];
