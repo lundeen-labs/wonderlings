@@ -11,12 +11,17 @@ GUT (`GutTest`) automated test suite verifying core BKT logic, every manipulativ
 - `test_living_world.gd`, `test_living_world.gd.uid` — Living 2.5D Jungle zones, GL shaders, foreground rims, zero-motion-sickness grounded transforms, `AnimalAI` independent loops, lively micro-expressions, and `play_motion` tests.
 - `test_lands.gd`, `test_lands.gd.uid` — All 14 moving lands load, every animal stays on screen at four screen shapes, taps get a hello, calm mode holds the land still.
 - `test_parity.gd`, `test_parity.gd.uid` — Verifies `godot/data/*.json` parity with TypeScript exports, `activities.json` included (version 1, 204 rows).
+- `test_rule_cases.gd`, `test_rule_cases.gd.uid` — Every shared rule case (`data/rule_cases.json`, from the web's `rules/cases.json`) through Godot's rules; fails when a function has no dispatcher or a case did not run (`scripts/godot-rules.test.ts` checks both runners' tables).
+- `test_rules_constants.gd`, `test_rules_constants.gd.uid` — `rules.json` loads with every rule tagged; Godot's kept constants (BKT priors, success band, no-repeat window, mastery bar) equal it; the level scale; an answer mode for every question kind.
 - `test_save_migration.gd`, `test_save_migration.gd.uid` — The one-time copy of the legacy Mathlings save to `user://wonderlings_save.json`.
 - `test_save_v2.gd`, `test_save_v2.gd.uid` — Save v2 child profiles: v1 becomes profile 1 keeping unknown skills and keys, the `.v1.json` copy, both legacy files, a newer version never written, profiles kept apart, the picker.
 - `fixtures/` — real old saves (v1 Wonderlings, both legacy Mathlings files, one with unknown keys); see `fixtures/README.md`.
 - `test_screens.gd`, `test_screens.gd.uid` — Activity flow, hint display, the place guide's reaction, and UI contract tests.
 
 ## Progress Log
+
+### 2026-12-27 (step 3)
+- Added `test_rule_cases.gd` (all 158 shared rule cases) and `test_rules_constants.gd`.
 
 ### 2026-12-27
 - Added `test_activities.gd` (7 tests) and an activity-list check in `test_parity.gd`; the suite is 91.

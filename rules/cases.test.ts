@@ -86,9 +86,15 @@ describe("shared rule cases (rules/cases.json, also run by Godot)", () => {
     expect(new Set(fixture.cases.map((c) => `${c.fn}/${c.id}`)).size).toBe(fixture.cases.length);
   });
 
+  const ran = new Set<string>(); // every case that ran, so a skipped one fails the last test
   for (const c of fixture.cases) {
     it(`${c.fn}: ${c.id}`, () => {
       expect(DISPATCH[c.fn](c.in)).toEqual(c.out);
+      ran.add(`${c.fn}/${c.id}`);
     });
   }
+
+  it("ran every case, none skipped (Godot's runner counts the same: godot/test/test_rule_cases.gd)", () => {
+    expect(ran.size).toBe(fixture.cases.length);
+  });
 });

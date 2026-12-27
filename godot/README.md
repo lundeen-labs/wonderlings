@@ -26,6 +26,7 @@ with `winget install GodotEngine.GodotEngine`.
 | `scenes/` | Root `main.tscn` Godot scene. |
 | `scripts/world/` | `living_jungle.gd`, `jungle_station.gd`, `jungle_character.gd` — 2.5D layered Jungle Trail & Canopy Glade engine with terrain shaders, lively facial micro-expressions, and round-robin invitations. |
 | `scripts/core/` | `skills.gd` (skill graph, regions, locks), `content.gd` (every item family), `mastery.gd` (BKT + item selection, no-repeat), `story.gd` (each place's animal asks, process praise, answer keys, hints) |
+| `scripts/rules/` | the level and practice rules (step 3), read from `data/rules.json` and checked by every shared rule case: `rules.gd`, `level_rules.gd`, `warmup_rules.gd`, `check_rules.gd`, `share_rules.gd`, `think_rules.gd`, `miss_rules.gd` |
 | `scripts/board/` | the play engine: `board.gd` (rules: tap-to-place, drag-to-snap, send home, drawn == counted), `piece.gd`, `slot.gd`, `art.gd`, and one board per activity |
 | `scripts/ui/` | `main.gd` (shell + autoplay driver), `world_map.gd`, `region_card.gd`, `activity_screen.gd` (celebration beat, hints), `place_guide.gd` (the place's own animal and its reactions), `animal_actor.gd` (any animal's idle routine and signature action), `grown_ups.gd` (gated settings), `ui_theme.gd` |
 | `data/` | JSON exported from the web app's TypeScript (`npm run godot:data`): `skills.json`, `story.json`, `animals.json`; plus `sprites.json`, the painted-frame manifest written by `scripts/sprites/godot_import.py` |

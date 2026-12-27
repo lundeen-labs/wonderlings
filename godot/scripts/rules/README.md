@@ -1,0 +1,22 @@
+# Godot level and practice rules
+
+The level and practice rules of step 3 (2026-12-27), ported from the web's `rules/` folder as pure static
+GDScript. Every number comes from `res://data/rules.json` (exported from `rules/constants.ts` by
+`npm run godot:data`), so both engines play by the same numbers, and `test/test_rule_cases.gd` runs every
+shared rule case (`res://data/rule_cases.json`, copied from `rules/cases.json`) through these functions.
+Snake_case here; the fixture keeps the web's camelCase and the test's dispatchers translate.
+
+## Inventory
+
+- `rules.gd`, `rules.gd.uid` — `Rules`: reads `rules.json` once; `value`, `num`, `real`, `tag`, `days`.
+- `level_rules.gd`, `level_rules.gd.uid` — `LevelRules` (web `rules/level.ts`): the half-grade scale K.0-5.5, the up and down moves, the shown peak, a land's levels, a place's target level, the level cost of a question.
+- `warmup_rules.gd`, `warmup_rules.gd.uid` — `WarmupRules` (web `rules/warmup.ts`, `rules/sim.ts` `levelTrace`): the start level from the grade picked, the six-question staircase, play starting one notch easier, probably-known skills, the start of a child with progress and no grade, the scripted-child replay.
+- `check_rules.gd`, `check_rules.gd.uid` — `CheckRules` (web `rules/checks.ts`): the checks at 7, 21 and 56 days, the failed-check P(known), due checks oldest first, an old save's first check from the retired half-life.
+- `share_rules.gd`, `share_rules.gd.uid` — `ShareRules` (web `rules/share.ts`, `mix.ts`, `rounds.ts`): at most 1 review in 5, implicit review, build or pick, mixing a held look-alike, practice rounds.
+- `think_rules.gd`, `think_rules.gd.uid` — `ThinkRules` (web `rules/thinking.ts`): about 1 question in 5 is a thinking question, its step, form and line.
+- `miss_rules.gd`, `miss_rules.gd.uid` — `MissRules` (web `player/lifecycle.ts` `ladderStep`, `rules/miss.ts`, `closest.ts`, `cpa.ts`): nudge, worked twin, narrowed; the offers; the skill underneath; objects, pictures, numbers; the closest row.
+
+## Progress Log
+
+### 2026-12-27
+- Added the folder: Godot runs all 158 shared rule cases (`test/test_rule_cases.gd`).

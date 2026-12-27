@@ -5,7 +5,7 @@ Autoload game state and domain script directories implementing the Godot 4.7 bui
 ## Inventory
 
 - `game.gd`, `game.gd.uid` — Autoload `Game` node managing learner mastery/settings (`play_motion`, `reduced_motion`, `calm_mode`) and local JSON saves.
-- **Subfolders**: `core/`, `board/`, `ui/`, `world/`.
+- **Subfolders**: `core/`, `board/`, `rules/`, `ui/`, `world/`.
 
 ## Progress Log
 
