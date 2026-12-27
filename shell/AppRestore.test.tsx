@@ -9,6 +9,7 @@ import { addChild, ensureFirstChild, listChildren, openChildDB } from "../persis
 import { FUTURE_SKILL } from "../persistence/fixtures/oldDatabases";
 import snapshotV1 from "../persistence/fixtures/snapshot-v1.json";
 import snapshotV3 from "../persistence/fixtures/snapshot-v3.json";
+import { putLearner } from "../persistence/learner";
 import { DEFAULT_SETTINGS, SETTINGS_KEY } from "../settings/settings";
 import { NAME_ASKED_KEY } from "./boot";
 
@@ -36,6 +37,7 @@ async function seedChild(db: Db, name: string) {
   await putSetting(db, NAME_ASKED_KEY, true);
   await putSetting(db, SETTINGS_KEY, { ...DEFAULT_SETTINGS, placementDone: true });
   await putMastery(db, "number_sense.count", { pKnown: 0.9 });
+  await putLearner(db, { gradePicked: "1" });
 }
 
 /** Child 1 "Mia" (playing) and child 2 "Leo". */

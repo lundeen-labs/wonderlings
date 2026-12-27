@@ -590,7 +590,7 @@ export default function App() {
         onAddChild={kids.addChild}
         onBackToGrownUps={() => setView("parent")}
         onPickGrade={(g) => void kids.setGrade(kids.activeId, g).then(() => setView(afterNameRef.current))}
-        onSkipGrade={() => setView(afterNameRef.current)}
+        onSkipGrade={() => void kids.setGrade(kids.activeId, null).then(() => setView(afterNameRef.current))} // asked, left unpicked
       />
     );
   }

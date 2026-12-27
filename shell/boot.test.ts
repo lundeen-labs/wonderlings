@@ -3,7 +3,7 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { deleteDB } from "idb";
 import { openWonderlingsDB, putMastery, putProfile, putSetting } from "../persistence/db";
 import { saveSettings, DEFAULT_SETTINGS } from "../settings/settings";
-import { bootDevice, loadChildState, loadChildSummaries, NAME_ASKED_KEY } from "./boot";
+import { bootDevice, gradeQuestionFor, loadChildState, loadChildSummaries, NAME_ASKED_KEY } from "./boot";
 import { addChild, listChildren, openChildDB, setActiveChild } from "../persistence/children";
 import { putCheck, putLearner } from "../persistence/learner";
 
@@ -91,5 +91,19 @@ describe("shell/boot bootDevice", () => {
     const again = await bootDevice();
     expect(again.active.id).toBe("child-1");
     again.device.close();
+  });
+});
+
+describe("shell/boot gradeQuestionFor", () => {
+  it("asks only for a child who plays, has no grade and was never asked", async () => {
+    const db = await openWonderlingsDB();
+    expect(await gradeQuestionFor(db), "a fresh child is asked on first launch instead").toBe(false);
+    await putMastery(db, "number_sense.count", { pKnown: 0.4 });
+    expect(await gradeQuestionFor(db)).toBe(true);
+    await putLearner(db, { gradeAsked: true });
+    expect(await gradeQuestionFor(db), "asked once").toBe(false);
+    await putLearner(db, { gradeAsked: false, gradePicked: "K" });
+    expect(await gradeQuestionFor(db), "a grade is picked").toBe(false);
+    db.close();
   });
 });

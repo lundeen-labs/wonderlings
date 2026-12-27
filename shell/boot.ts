@@ -123,6 +123,19 @@ export interface ChildSummary {
   name: string | null; // the name, when given
   nameAudio: NameAudioRow | undefined; // its recording
   grade: GradePick; // the grade picked, or null
+  /** A child who already plays and has no grade, never asked: the grown-ups' hub asks once (`gradeQuestionFor`). */
+  askGrade: boolean;
+}
+
+/**
+ * Whether the grown-ups' hub should ask a child's grade: none picked, never asked (first launch's question,
+ * answered or skipped, counts), and the child already plays (some mastery or an attempt). A new child is asked when
+ * added, and a fresh install on first launch, so neither is asked here.
+ */
+export async function gradeQuestionFor(db: IDBPDatabase<WonderlingsDB>): Promise<boolean> {
+  const learner = await getLearner(db);
+  if (learner.gradePicked !== null || learner.gradeAsked === true) return false;
+  return (await db.count("mastery")) > 0 || (await db.count("attempts")) > 0;
 }
 
 /** Run `use` on a child's database: the device connection for child 1, else one opened and closed here. */
@@ -146,6 +159,7 @@ export async function loadChildSummaries(device: IDBPDatabase<WonderlingsDB>, ro
         name: (await getProfile(db))?.name ?? null,
         nameAudio: await getNameAudio(db),
         grade: (await getLearner(db)).gradePicked,
+        askGrade: await gradeQuestionFor(db),
       })),
     );
   }

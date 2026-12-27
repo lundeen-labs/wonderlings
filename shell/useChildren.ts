@@ -92,18 +92,23 @@ export function useChildren(dbRef: RefObject<IDBPDatabase<WonderlingsDB> | null>
     [refreshKids],
   );
 
-  /** Set a child's grade (the grown-ups' card, or the first-launch question for the playing child). */
+  /**
+   * Answer a child's grade question (the grown-ups' card, the hub's one-time question, or first launch for the
+   * playing child): a grade is saved; null ("not now") keeps the grade unpicked. Either way the question is marked
+   * asked, so the hub never asks it again. No progress is touched.
+   */
   const setGrade = useCallback(
     async (id: string, grade: GradePick) => {
       const device = deviceRef.current;
       if (!device) return;
       const row = (await listChildren(device)).find((c) => c.id === id);
       if (!row) return;
-      if (dbRef.current && row.id === activeRef.current?.id) await putLearner(dbRef.current, { gradePicked: grade });
-      else if (row.dbName === DB_NAME) await putLearner(device, { gradePicked: grade });
+      const patch = grade === null ? { gradeAsked: true } : { gradePicked: grade, gradeAsked: true };
+      if (dbRef.current && row.id === activeRef.current?.id) await putLearner(dbRef.current, patch);
+      else if (row.dbName === DB_NAME) await putLearner(device, patch);
       else {
         const db = await openChildDB(row);
-        await putLearner(db, { gradePicked: grade });
+        await putLearner(db, patch);
         db.close();
       }
       await refreshKids();

@@ -13,6 +13,7 @@ export interface CardChild {
   id: string; // the child's id
   name: string | null; // the name, when given
   grade: GradePick; // the grade picked, or null
+  askGrade?: boolean; // plays and has no grade, never asked: the hub asks once (parent/GradeQuestion)
 }
 
 export interface ChildrenCardProps {
