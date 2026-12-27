@@ -13,6 +13,7 @@ between the DOM app and the engine.
   `Session` exposes `current` / `submit` / `mastery` / `owned` / `close`. **Note:** when given a shared
   `db`, the session reuses that connection, so the shell does **not** call `close()` on it (that would
   close the shared db) — the shell closes the db once on unmount.
+- **`sessionPick.ts`** — the session's picker, split from `session.ts` (step 3, no change in behaviour): new learning, then due reviews interleaved, then stretch and endless play past mastery.
 - **`App.tsx`** — a dep-free **view-state machine** over one shared IndexedDB connection. Views:
   `home` (world map), `activity` (region session through `<ActivityPlayer>`), `collection`
   (kid-facing, ungated), and a grown-up area (`parent` hub → `settings` / export-restore) **guarded by

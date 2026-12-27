@@ -1,16 +1,15 @@
 import type { IDBPDatabase } from "idb";
 import type { Activity, Attempt, SkillId } from "../core/types";
 import { CONTENT, RETIRED_CONTENT, WAITING_CONTENT } from "../content/index";
-import { generateEndlessActivity } from "../content/endless"; // endless adaptive play past a place's mastery
 import { BKT_DEFAULTS, RECENT_ITEM_WINDOW } from "../core/constants";
 import { type BktParams, initBkt, isMastered, updateBkt } from "../mastery/bkt";
-import { gatedPKnown, rangeShown, recordSolved, rungCost, skillLadders, solvedFromAttempts } from "../mastery/evidence";
-import { computeLadderState, isEndlessId, type LadderState } from "../mastery/ladder"; // the endless staircase and its level
+import { gatedPKnown, rangeShown, recordSolved, skillLadders, solvedFromAttempts } from "../mastery/evidence";
+import { isEndlessId, type LadderState } from "../mastery/ladder"; // the endless staircase and its level
 import { evidenceFor } from "../mastery/strategy"; // strategy skills learn only from efficient routes
-import { selectNextItem, predictSuccess, masteredSet, type MasteryState } from "../mastery/select";
-import { retrievability, isDueForReview } from "../mastery/retention";
-import { initFact, reviewFact, factRetrievability, type FactState } from "../mastery/facts";
-import { fromAttempts, updateElo, expectedSuccess, type EloModel } from "../mastery/calibration";
+import { predictSuccess, type MasteryState } from "../mastery/select";
+import { initFact, reviewFact, type FactState } from "../mastery/facts";
+import { fromAttempts, updateElo, type EloModel } from "../mastery/calibration";
+import { createPicker } from "./sessionPick"; // the slot order: new learning, reviews, stretch
 import {
   openWonderlingsDB,
   putMastery,
@@ -26,11 +25,6 @@ import {
 import { REGIONS, newlyEarned, type Wonderling } from "../rewards/index";
 import { openPlaceById } from "../story/lands"; // the skills of a place outside the Jungle
 import { earnedItems } from "../rewards/earn"; // the reward catalogue's deterministic earning rules
-
-/** Serve a spaced review roughly every Nth new-learning item while reviews are
- *  due, so practice interleaves old and new (the spacing/interleaving that makes
- *  review effective) instead of front-loading or starving either. */
-const REVIEW_CADENCE = 4;
 
 /** A tie-break that never swaps: among equally good candidates the first in content order stays. */
 const KEEP_FIRST_TIE = (): number => 1;
@@ -136,7 +130,6 @@ export async function createSession(
   // toward their skill's range, so no player loses headway when an item stops being served.
   const keptLadders = skillLadders([...WAITING_CONTENT, ...RETIRED_CONTENT]);
   const recent: string[] = [];
-  let sinceReview = 0;
 
   /** BKT's update for one skill, held under the threshold until its range is shown. */
   function nextState(skill: SkillId, item: Activity, correct: boolean, solvedNow: typeof solved) {
@@ -153,92 +146,25 @@ export async function createSession(
     return copy;
   }
 
-  /** Staleness of a candidate as a review item (lower = more urgent), or null if
-   *  it is not review-eligible right now. Facts are due by their DSR schedule;
-   *  non-fact items are due when a mastered skill they exercise has decayed. */
-  function reviewScore(c: Activity, nowMs: number): number | null {
-    if (recent.includes(c.id)) return null;
-    if (c.type === "fact_recall") {
-      const fs = factStates.get(c.id);
-      if (fs && fs.reps > 0 && fs.dueAt <= nowMs) return factRetrievability(fs, nowMs);
-      return null;
-    }
-    let best: number | null = null;
-    for (const s of c.skills) {
-      const st = mastery[s];
-      if (!st) continue;
-      const elapsed = nowMs - (lastSeen[s] ?? nowMs);
-      if (isDueForReview(st, elapsed)) {
-        const r = retrievability(st, elapsed);
-        best = best === null ? r : Math.min(best, r);
-      }
-    }
-    return best;
-  }
-
-  function pickReview(nowMs: number): Activity | null {
-    let best: Activity | null = null;
-    let bestScore = Infinity;
-    for (const c of basePool) {
-      const score = reviewScore(c, nowMs);
-      if (score === null) continue;
-      // Most-forgotten first; ties broken by id so selection is deterministic.
-      if (score < bestScore || (score === bestScore && best !== null && c.id < best.id)) {
-        bestScore = score;
-        best = c;
-      }
-    }
-    return best;
-  }
-
-  /** The endless staircase of the place being played, or null with no place (`mastery/ladder.ts`). */
-  function ladderState(): LadderState | null {
-    return regionId && placeSkills.length > 0 ? computeLadderState(regionId, placeSkills, attempts, mastery) : null;
-  }
-
-  /**
-   * Practice past mastery, so a finished place never dead-ends: once every skill its items teach is
-   * mastered, endless adaptive items across all of its kinds of board (`content/endless.ts`); before
-   * that, the items of its mastered skills not yet answered right, then the rest in turn. It never gates
-   * or unlocks anything.
-   */
-  function pickStretch(): Activity | null {
-    const mastered = masteredSet(mastery);
-    const state = placeSkills.every((s) => mastered.has(s)) ? ladderState() : null;
-    const endless = state ? generateEndlessActivity(state, elo, rand) : null;
-    if (endless) return endless;
-    const open = basePool.filter((c) => !recent.includes(c.id) && c.skills.every((s) => mastered.has(s)));
-    return open.find((c) => !c.skills.every((s) => solved.get(s)?.has(c.id))) ?? open[0] ?? null;
-  }
-
-  /** Pick the next item; `tieBreak` draws among equally good candidates (`mastery/select.ts`). */
-  function pick(tieBreak: () => number = rand): Activity | null {
-    const nowMs = now();
-    const pool = basePool.filter((c) => !recent.includes(c.id));
-    const newItem = selectNextItem(
-      pool,
-      mastery,
-      undefined,
-      (a) => expectedSuccess(elo, a.id),
-      bypassLocks,
-      (a) => rungCost(a, solved, ladders, keptLadders),
-      tieBreak,
-    );
-    const reviewItem = pickReview(nowMs);
-
-    // Inject a review when one is due and either new learning is exhausted or the
-    // interleave cadence has come round; otherwise keep teaching new material.
-    if (reviewItem && (newItem === null || sinceReview >= REVIEW_CADENCE)) {
-      sinceReview = 0;
-      return reviewItem;
-    }
-    if (newItem) {
-      sinceReview += 1;
-      return newItem;
-    }
-    // Nothing learnable or due: keep practising the region's mastered skills.
-    return reviewItem ?? pickStretch();
-  }
+  const picker = createPicker({
+    basePool,
+    placeSkills,
+    regionId,
+    mastery,
+    lastSeen,
+    factStates,
+    attempts,
+    solved,
+    ladders,
+    keptLadders,
+    recent,
+    bypassLocks,
+    now,
+    rand,
+    elo: () => elo,
+  });
+  const pick = picker.pick;
+  const ladderState = picker.ladderState;
 
   // A place opens on its first board as authored (the same opening every visit); ties are drawn only after that.
   let current = pick(KEEP_FIRST_TIE);
