@@ -15,7 +15,7 @@
  */
 
 // the word bank: letter keywords, order and sounds, the words, and the word tests
-import { LETTER_KEYWORD, LETTER_ORDER, WORDS, isCvc, isDecodable, phonemesOf, rhymesWith, wordOf } from "./wordBank";
+import { LETTER_KEYWORD, LETTER_ORDER, LETTER_SOUND, WORDS, isCvc, isDecodable, phonemesOf, rhymesWith, wordOf } from "./wordBank";
 
 /** One reading item: its id, skill, kind, and the data its board needs. */
 export type ReadingItem =
@@ -102,11 +102,29 @@ export function soundBoxItems(): ReadingItem[] {
   return CVC.map((word) => ({ id: `sound_boxes:${word}`, skill: "reading.pa.segment", type: "sound_boxes", word }) as ReadingItem); // one item per word
 }
 
-/** Letter Garden: every letter, its keyword picture among two others' keywords. */
+/** The sound a picture's word starts with: its first letter's sound, with /kw/ (queen) and /ks/ heard as /k/ first. */
+function openingSound(word: string): string {
+  const sound = LETTER_SOUND[word[0]]; // the first letter's most common sound
+  return sound === "/kw/" || sound === "/ks/" ? "/k/" : sound; // q and x both start with /k/
+}
+
+/**
+ * Letter Garden: every letter, its keyword picture among two others' keywords. A distractor never starts with
+ * the keyword's sound (c's cat beside k's kangaroo would make two right answers), so each is found by walking
+ * on from its place in the teaching order past any letter whose keyword sounds the same at the start.
+ */
 export function letterItems(): ReadingItem[] {
   return LETTER_ORDER.map((letter, i) => { // one letter-match item per letter, in teaching order
-    const next = LETTER_ORDER[(i + 1) % LETTER_ORDER.length]; // a neighbour letter
-    const far = LETTER_ORDER[(i + 13) % LETTER_ORDER.length]; // a letter far away in the order
+    const heard = openingSound(LETTER_KEYWORD[letter]); // the sound the right picture starts with
+    /** The first letter from `from` on whose keyword starts with another sound and is not already used. */
+    const otherFrom = (from: number, used: readonly string[]) => {
+      for (let step = 0; ; step++) { // the order has letters of many sounds, so this ends
+        const other = LETTER_ORDER[(from + step) % LETTER_ORDER.length]; // the next letter to try
+        if (other !== letter && !used.includes(other) && openingSound(LETTER_KEYWORD[other]) !== heard) return other; // a fair distractor
+      }
+    };
+    const next = otherFrom(i + 1, []); // a neighbour letter
+    const far = otherFrom(i + 13, [next]); // a letter far away in the order
     return { id: `letter_match:${letter}`, skill: "reading.phon.letter_sound", type: "letter_match", letter, options: [LETTER_KEYWORD[letter], LETTER_KEYWORD[next], LETTER_KEYWORD[far]] } as ReadingItem; // the keyword first; the board shuffles
   });
 }
