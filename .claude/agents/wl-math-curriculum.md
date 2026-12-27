@@ -18,7 +18,8 @@ bug it can have.
 - `mastery/` is the skill order, the learned-or-not model, and spaced review. `placement/` is the first
   warm-up.
 - An answer is graded in `player/kernel.ts` (`gradeAnswer`), with helpers in `core/garden.ts` and
-  `core/treetops.ts`. What the child is told is in the `game/*Story.ts` files.
+  `core/treetops.ts`. What the child is told is in `game/story.ts`, `game/gardenStory.ts` and `game/treetopsStory.ts`, which
+  `wl-story-teachers` owns.
 - `docs/curriculum/standards.md`, `land-alignment.json` and `architecture.md` map skills to grade
   standards.
 

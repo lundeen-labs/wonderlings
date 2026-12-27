@@ -12,8 +12,8 @@ project's main version: "Yes, every project".
 
 1. Work on a branch with a draft pull request that says what changed and how it was checked.
 2. Bring `main` into the branch, commit everything, and run the checks on that commit.
-3. A fresh reviewer that took no part in the work judges that exact commit. Any code, content or
-   settings need `wl-reviewer`. Anything a child sees also needs `wl-art-reviewer`. A change to these
+3. A fresh reviewer that took no part in the work judges that exact commit. Any code, content,
+   settings or documents need `wl-reviewer`. Anything a child sees also needs `wl-art-reviewer`. A change to these
    role files is reviewed with `main`'s copy of them. Copy each verdict into the pull request.
 4. FAIL: fix what it names and have the new commit reviewed. If the author and a second reviewer
    still disagree, Tyler decides.
@@ -25,6 +25,9 @@ pushes. Tyler wants no GitHub Actions used on any repository, so every commit me
 included, contains `[skip ci]`. Don't edit the workflow files. GitHub's own
 update bot, Dependabot, still uses Actions on its own schedule. Merging doesn't publish the game.
 `npm run deploy:family` does, and that needs Tyler's yes.
+
+**This repository is public.** Anyone can read the files, commit messages and pull requests. Keep out
+anything about Tyler's family, a real child, money, accounts, keys or his other projects.
 
 **Always Tyler's:** spending money, publishing or store submissions, messages to other people, new
 accounts, terms and signatures, installs or settings on his PC.

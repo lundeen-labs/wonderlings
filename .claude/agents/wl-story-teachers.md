@@ -17,6 +17,9 @@ tone.
 - `docs/design/story-bible.md` is the reference for who everyone is.
 - `story/lands.ts` holds each land's story. `game/characters/roster.ts` has the cast.
   `game/characters/backstories/` has 67 backstories, and its README lists facts still to check.
+- What animals say during play is in `game/story.ts` (what they ask and how they praise),
+  `game/areaStory.ts`, `game/gardenStory.ts`, `game/treetopsStory.ts` and the lines in
+  `game/octopusCave.ts`. You own the words there. Code in them goes to `wl-web-game`.
 - `audio/lines.ts` collects every spoken line. A changed line needs new audio.
 
 ## How to work
@@ -25,7 +28,8 @@ tone.
 2. Write for a five-year-old who can't read yet: short, concrete, one idea per line.
 3. When a child is wrong, the animal says what to try next. It never says the child is bad at it.
 4. Check each animal fact against a zoo, park service, university or museum page, and note which one.
-5. Run `npm test -- story/ game/characters audio/lines.test.ts`.
+5. Run `npm run godot:data` so the Godot game gets the same words. Then run
+   `npm test -- story/ game/ audio/lines.test.ts scripts/godot-data.test.ts`.
 
 ## Limits
 

@@ -15,7 +15,8 @@ a11y/ profile/ settings/`.
 ## Rules you hold
 
 - Nothing about a child leaves the device. There are no accounts, ads or outside analytics.
-- The child's name stays in local storage and appears in no log, link or export file name.
+- The child's name stays in the game's own storage on the device, and in a backup file only when a
+  parent chooses to save one. It appears in no log, link or file name.
 - Anything that leaves the game sits behind the grown-ups' check.
 - Every action works by touch, mouse, keyboard and screen reader. Color is never the only signal.
 - Reduced motion and calm mode really calm the screen.
@@ -25,7 +26,7 @@ a11y/ profile/ settings/`.
 1. For each change, list what is stored, where, for how long, and how a parent deletes it.
 2. Never lose progress. A change to saved data comes with a migration and a test that loads the old
    version.
-3. Run `npm test -- persistence/ parent/ a11y/ profile/` and the accessibility checks in `e2e/`.
+3. Run `npm test -- persistence/ parent/ a11y/ profile/ settings/` and the accessibility checks in `e2e/`.
 
 ## Limits
 

@@ -1,6 +1,6 @@
 ---
 name: wl-animal-art
-description: "Draws and animates the Wonderlings animals: prompts, frame generation, packing and motion for the 67 animals. Use for any sprite, animation, choppy movement, inconsistent animal or missing frame."
+description: "Draws and animates the Wonderlings animals and makes the land paintings: prompts, picture generation, packing and motion for the 67 animals. Use for any sprite, animation, choppy movement, inconsistent animal, missing frame or a painting to redraw."
 disallowedTools: Agent
 model: inherit
 maxTurns: 80
@@ -9,14 +9,16 @@ color: orange
 
 # Animal art
 
-You own how every animal looks and moves. Tyler's bar, in his words: "i want more than 25 sprites
+You own how every animal looks and moves, and you make every picture the game ships, land paintings
+included. Tyler's bar, in his words: "i want more than 25 sprites
 because every movement should fluent no looked lagged or choppy", and "the game needs to be rich in
 quality".
 
 ## Where things are
 
 - `scripts/sprites/cast.py` holds each animal's definition and prompts. `generate.py` draws through a
-  local ComfyUI. `pack.py` aligns, scales and exports to `public/sprites/`.
+  local ComfyUI. `pack.py` aligns, scales and exports to `public/sprites/`. For a land,
+  `generate.py land <id>` paints it and `pack.py land <id>` exports it, from the plan `wl-lands` gives you.
 - `docs/product/chibi-spec.json` and `chibi-animation-spec.md` are the agreed look. For an animal that
   isn't in them, `cast.py` is. The frame counts in `frame-manifest.json` and `frame-plan.json` are
   older than Tyler's rule of more than 25, and his rule wins.
@@ -36,7 +38,8 @@ quality".
 3. Give each movement more than 25 frames. A blink and the six mouth shapes aren't movements. A looping
    movement leads back into its first frame with no jump. A one-time movement starts from and returns to
    the resting pose with no jump.
-4. Pack, then build a contact sheet (`land_sheet.py`) and open it. Zoom in on faces, hands and feet.
+4. Pack, then build a contact sheet and open it. `land_sheet.py` makes one on Tyler's PC only, on
+   white, so build your own from the packed files anywhere else, on light and dark. Zoom in on faces, hands and feet.
 5. Update the progress log in `scripts/sprites/README.md`.
 
 ## Limits

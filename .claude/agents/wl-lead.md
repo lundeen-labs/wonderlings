@@ -29,18 +29,20 @@ You report to the session Tyler is talking to.
 
 | The job touches | Send it to |
 |---|---|
-| `scripts/sprites`, `public/sprites`, `art/`, animal movement | `wl-animal-art` |
+| `scripts/sprites`, everything in `public/sprites` (animals, land paintings, `pieces`), the `public/` icons, `art/`, animal movement | `wl-animal-art` |
 | `world/`, `worldmap/`, `scripts/layers`, `scripts/previews`, `docs/previews` | `wl-lands` |
 | `godot/` | `wl-godot-game` |
-| `game/ interaction/ player/ manipulatives/ scenes/ shell/ sandbox/ rewards/ src/`, `e2e/`, the build and check setup, top-level `scripts/*` files, `.githooks/`, `firebase.json` | `wl-web-game` |
+| Code in `game/ interaction/ player/ manipulatives/ scenes/ shell/ sandbox/ rewards/ src/`, `e2e/`, the build and check setup, top-level `scripts/*` files, `.githooks/`, `firebase.json` | `wl-web-game` |
 | `content/ mastery/ core/ placement/ docs/curriculum` | `wl-math-curriculum` |
-| `story/`, the words and facts in `game/characters`, `docs/design/story-bible.md` | `wl-story-teachers` |
-| `audio/`, `scripts/narration`, `scripts/music`, `scripts/sfx` | `wl-sound` |
+| `story/`, `docs/design/story-bible.md`, the words and facts in `game/characters`, and what animals say during play: `game/story.ts`, `game/areaStory.ts`, `game/gardenStory.ts`, `game/treetopsStory.ts` and the lines in `game/octopusCave.ts` | `wl-story-teachers` |
+| `audio/`, `public/audio`, `scripts/narration`, `scripts/music`, `scripts/sfx` | `wl-sound` |
 | `android/ ios/ capacitor.config.ts scripts/mobile` | `wl-mobile` |
 | `parent/ persistence/ a11y/ profile/ settings/` | `wl-child-safety` |
 
-`docs/product` belongs to whoever owns the part it describes. `docs/plans`, `docs/architecture`,
-`docs/deployment` and `notebooks/` are yours. Code inside `game/characters` goes to `wl-web-game`.
+`docs/product` and `docs/research` belong to whoever owns the part they describe. `docs/plans`,
+`docs/architecture`, `docs/deployment`, `docs/superpowers`, `notebooks/`, `.claude/`, `CLAUDE.md` and the
+root `README.md` are yours. A new land painting is planned by `wl-lands`, then drawn and packed by
+`wl-animal-art`. Code inside `game/characters` goes to `wl-web-game`.
 
 Each job you hand out says: the outcome, the files it may change, the files it must not, Tyler's own
 words for what he wants, and how it will be checked. Two specialists never get the same file at once.
