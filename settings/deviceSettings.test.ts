@@ -4,7 +4,8 @@ import { deleteDB } from "idb";
 import { openWonderlingsDB, getSetting, putSetting } from "../persistence/db";
 import { addChild, openChildDB } from "../persistence/children";
 import { DEFAULT_SETTINGS, SETTINGS_KEY } from "./settings";
-import { DEVICE_KEYS, loadChildSettings, loadDeviceSettings, saveChildSettings } from "./deviceSettings";
+import { importSnapshot } from "../persistence/transfer";
+import { adoptRestoredSound, DEVICE_KEYS, loadChildSettings, loadDeviceSettings, saveChildSettings } from "./deviceSettings";
 
 beforeEach(async () => {
   for (const name of ["mathlings", "mathlings.child.child-2"]) await deleteDB(name);
@@ -47,6 +48,19 @@ describe("settings/deviceSettings", () => {
     await putSetting(device, SETTINGS_KEY, { ...DEFAULT_SETTINGS, laterKey: 1 });
     await saveChildSettings(device, device, { ...DEFAULT_SETTINGS, calmMode: true });
     expect(await getSetting(device, SETTINGS_KEY)).toMatchObject({ laterKey: 1, calmMode: true });
+    device.close();
+  });
+  it("brings an older backup's volume back on restore, and keeps the device's when the file has none", async () => {
+    const device = await openWonderlingsDB();
+    await putSetting(device, SETTINGS_KEY, { ...DEFAULT_SETTINGS, volume: 0.3 });
+    await loadDeviceSettings(device); // first boot copies 0.3 to the device
+    const file = { version: 3, mastery: [], facts: [], collection: [], attempts: [], rewardsOwned: [], choices: [], settings: [{ key: SETTINGS_KEY, value: { ...DEFAULT_SETTINGS, volume: 0.9 } }] };
+    await importSnapshot(device, file);
+    await adoptRestoredSound(device, device);
+    expect((await loadChildSettings(device, device)).volume).toBe(0.9);
+    await importSnapshot(device, { ...file, settings: [] }); // a file with no settings
+    await adoptRestoredSound(device, device);
+    expect((await loadChildSettings(device, device)).volume).toBe(0.9); // the device's sound stays
     device.close();
   });
 });

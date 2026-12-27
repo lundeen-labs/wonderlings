@@ -7,7 +7,7 @@ App-level preferences and their persistence.
 | File | Responsibility |
 |---|---|
 | `settings.ts`, `settings.test.ts` | `Settings` model + `DEFAULT_SETTINGS`, Zod `settingsSchema`, and `loadSettings`/`saveSettings` against the `settings` object store (key `appSettings`). |
-| `deviceSettings.ts`, `deviceSettings.test.ts` | Device-wide sound (`DEVICE_KEYS`: audio, volume, music, musicVolume, effects, effectsVolume) in the device database's `device/"deviceSettings"`, copied once from child 1's `appSettings` (left unchanged); `loadChildSettings` / `saveChildSettings` merge a child's own record with the device's sound. Everything else stays per child. |
+| `deviceSettings.ts`, `deviceSettings.test.ts` | Device-wide sound (`DEVICE_KEYS`: audio, volume, music, musicVolume, effects, effectsVolume) in the device database's `device/"deviceSettings"`, copied once from child 1's `appSettings` (left unchanged); `loadChildSettings` / `saveChildSettings` merge a child's own record with the device's sound.  `adoptRestoredSound` brings an older (v1-v3) backup's sound back after a restore. Everything else stays per child. |
 | `SettingsView.tsx`, `SettingsView.test.tsx` | Presentational panel: three `role="switch"` toggles + a Done button. Owns no state/persistence; the shell passes `settings` and handles `onChange`/`onBack`. |
 
 ## Model

@@ -1,6 +1,7 @@
 import type { IDBPDatabase } from "idb";
 import type { WonderlingsDB } from "../persistence/db";
-import { loadSettings, parseSettings, saveSettings, type Settings } from "./settings";
+import { getSetting } from "../persistence/db";
+import { loadSettings, parseSettings, SETTINGS_KEY, saveSettings, type Settings } from "./settings";
 
 /**
  * Sound is the device's, the rest is the child's. Two children on one tablet share its volume, while calm mode,
@@ -48,4 +49,16 @@ export async function loadChildSettings(device: IDBPDatabase<WonderlingsDB>, chi
 export async function saveChildSettings(device: IDBPDatabase<WonderlingsDB>, child: IDBPDatabase<WonderlingsDB>, s: Settings): Promise<void> {
   await device.put("device", pickDevice(s), DEVICE_SETTINGS_KEY);
   await saveSettings(child, s);
+}
+
+/**
+ * After a one-child backup (v1 to v3) is restored into a child, bring the file's sound settings back too: they landed
+ * in that child's `appSettings`, which the device's sound would otherwise outrank. Does nothing when the restored
+ * record has no sound key, so a file without settings keeps the device's sound. Input: the device database and the
+ * restored child's database.
+ */
+export async function adoptRestoredSound(device: IDBPDatabase<WonderlingsDB>, child: IDBPDatabase<WonderlingsDB>): Promise<void> {
+  const raw = await getSetting(child, SETTINGS_KEY);
+  if (!raw || typeof raw !== "object" || !DEVICE_KEYS.some((k) => k in raw)) return;
+  await device.put("device", pickDevice(parseSettings(raw)), DEVICE_SETTINGS_KEY);
 }

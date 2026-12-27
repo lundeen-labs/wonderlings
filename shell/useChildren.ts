@@ -5,7 +5,7 @@ import { addChild as addChildRow, FIRST_CHILD_ID, getActiveChild, listChildren, 
 import { putLearner } from "../persistence/learner";
 import type { ChildRow, GradePick } from "../persistence/learnerTypes";
 import { exportBackup, importBackup } from "../persistence/transferDevice";
-import { loadChildSettings, saveChildSettings } from "../settings/deviceSettings";
+import { adoptRestoredSound, loadChildSettings, saveChildSettings } from "../settings/deviceSettings";
 import type { Settings } from "../settings/settings";
 import type { NewChild } from "../profile/AddChildView";
 import { bootDevice, type ChildState, type ChildSummary, loadChildState, loadChildSummaries, NAME_ASKED_KEY, openChild } from "./boot";
@@ -136,7 +136,8 @@ export function useChildren(dbRef: RefObject<IDBPDatabase<WonderlingsDB> | null>
       const db = dbRef.current;
       const row = activeRef.current;
       if (!device || !db || !row) return null;
-      await importBackup(device, { row, db }, raw);
+      const result = await importBackup(device, { row, db }, raw);
+      if (result.kind === "one") await adoptRestoredSound(device, db); // an older file's volume comes back with it
       await refreshKids();
       return loadChildState(db, await loadChildSettings(device, db)); // the playing child, through the connection already open
     },
