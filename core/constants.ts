@@ -50,6 +50,10 @@ export const CELEBRATE_MS_CALM = 900;
  * for a piece to land and for a child counting past the target to keep going, short enough to feel instant. */
 export const AUTO_COMMIT_SETTLE_MS = 900; // milliseconds of no change on a correct board before it commits
 
+/** The retired 14-day forgetting half-life and its review bar, kept only to date old saves' first checks (rules/constants.ts). */
+export const LEGACY_HALF_LIFE_MS = R.LEGACY_HALF_LIFE_DAYS * R.DAY_MS;
+export const LEGACY_REVIEW_THRESHOLD = R.LEGACY_REVIEW_THRESHOLD;
+
 /** Bayesian Knowledge Tracing priors (moved to rules/constants.ts, re-exported here). */
 export const BKT_DEFAULTS = R.BKT_DEFAULTS;
 

@@ -189,6 +189,26 @@
       "tag": "kept",
       "why": "skills below the warm-up's start are seeded at 60%, never marked held"
     },
+    "ANSWER_BY_TYPE": {
+      "value": {
+        "ten_frame_build": "build",
+        "number_line_jump": "build",
+        "make_ten": "build",
+        "base_ten_compose": "build",
+        "balance_equation": "build",
+        "compare_quantity": "pick",
+        "fact_recall": "build",
+        "number_path": "build",
+        "bar_model": "build",
+        "add_three": "build",
+        "pattern_strip": "build",
+        "sort_bins": "build",
+        "number_bond": "build",
+        "quick_look": "pick"
+      },
+      "tag": "E+O",
+      "why": "how each kind of question is answered, by building or by picking; the true-or-false seesaw is picked"
+    },
     "BUILD_MIN_SHARE": {
       "value": 0.5,
       "tag": "E+O",
@@ -277,6 +297,16 @@
       "value": 6,
       "tag": "kept",
       "why": "a question is not served again until 6 others have come between"
+    },
+    "LEGACY_HALF_LIFE_DAYS": {
+      "value": 14,
+      "tag": "kept",
+      "why": "the retired forgetting half-life; only old saves' first check date reads it"
+    },
+    "LEGACY_REVIEW_THRESHOLD": {
+      "value": 0.8,
+      "tag": "kept",
+      "why": "the retired review bar of the half-life; only old saves' first check date reads it"
     },
     "DAY_MS": {
       "value": 86400000,

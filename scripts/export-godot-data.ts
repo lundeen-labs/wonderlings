@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 import { buildActivitiesExport } from "./godot-activities";
 import { buildGodotData, serializeGodotData } from "./godot-data";
 import { buildLandsExport } from "./godot-lands";
-import { buildPlaceRowsExport, buildRuleCasesExport, buildRulesExport } from "./godot-rules";
+import { buildPlaceRowsExport, buildRuleCasesExport, buildRulesExport, buildWarmupExport } from "./godot-rules";
 
 const outputDirectory = join(dirname(fileURLToPath(import.meta.url)), "..", "godot", "data");
 mkdirSync(outputDirectory, { recursive: true });
@@ -21,6 +21,7 @@ for (const [fileName, data] of Object.entries({
   "lands.json": buildLandsExport(),
   "activities.json": buildActivitiesExport(),
   "rules.json": buildRulesExport(),
+  "warmup.json": buildWarmupExport(),
   "rule_cases.json": buildRuleCasesExport(),
 })) {
   const text = serializeGodotData(data);

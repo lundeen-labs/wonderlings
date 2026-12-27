@@ -44,23 +44,8 @@ export function implicitReview(
 /** How a question is answered: by building (placing, moving, typing) or by picking among choices. */
 export type AnswerMode = "build" | "pick";
 
-/** Each kind of activity's answer mode; the true-or-false seesaw is decided per item. */
-const MODE_BY_TYPE: Readonly<Record<Activity["type"], AnswerMode>> = {
-  ten_frame_build: "build",
-  number_line_jump: "build",
-  make_ten: "build",
-  base_ten_compose: "build",
-  balance_equation: "build",
-  compare_quantity: "pick",
-  fact_recall: "build",
-  number_path: "build",
-  bar_model: "build",
-  add_three: "build",
-  pattern_strip: "build",
-  sort_bins: "build",
-  number_bond: "build",
-  quick_look: "pick",
-};
+/** Each kind of activity's answer mode (`rules/constants.ts`, shared with Godot); the true-or-false seesaw is decided per item. */
+const MODE_BY_TYPE: Readonly<Record<Activity["type"], AnswerMode>> = R.ANSWER_BY_TYPE;
 
 /** The answer mode of one question. */
 export function answerMode(item: Activity): AnswerMode {

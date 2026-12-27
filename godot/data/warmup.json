@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "items": {
+    "K.0": [
+      "ten_frame_build:3",
+      "number_line_jump:0-4",
+      "ten_frame_build:5",
+      "ten_frame_build:2",
+      "number_line_jump:0-3",
+      "ten_frame_build:4"
+    ],
+    "K.5": [
+      "ten_frame_build:7",
+      "ten_frame_build:13",
+      "make_ten:6",
+      "ten_frame_build:8",
+      "ten_frame_build:15",
+      "make_ten:3"
+    ],
+    "1.0": [
+      "fact:5+3",
+      "fact:4+2",
+      "fact:6+3",
+      "fact:3+4",
+      "fact:2+5",
+      "fact:7+2"
+    ],
+    "1.5": [
+      "base_ten:23",
+      "balance:tf:8=5+3",
+      "base_ten:31",
+      "balance:tf:5=2+3",
+      "base_ten:42",
+      "balance:tf:3+4=4+3"
+    ]
+  },
+  "acks": [
+    "Thank you for showing me!",
+    "I liked watching you move those!",
+    "You gave it a go. Thank you!",
+    "Thanks for trying that with me!",
+    "You moved every piece yourself!",
+    "You took your time with that one!"
+  ]
+}

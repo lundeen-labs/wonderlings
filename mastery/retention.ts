@@ -1,4 +1,4 @@
-import { BKT_DEFAULTS, MASTERY_THRESHOLD } from "../core/constants";
+import { BKT_DEFAULTS, LEGACY_HALF_LIFE_MS, LEGACY_REVIEW_THRESHOLD, MASTERY_THRESHOLD } from "../core/constants";
 import type { BktState } from "./bkt";
 import { isMastered } from "./bkt";
 
@@ -24,7 +24,7 @@ import { isMastered } from "./bkt";
  */
 
 /** Elapsed time after which retrievability falls to the midpoint of (pKnown, prior). */
-export const RETENTION_HALF_LIFE_MS = 14 * 86_400_000; // 14 days
+export const RETENTION_HALF_LIFE_MS = LEGACY_HALF_LIFE_MS; // 14 days, shared with Godot (rules/constants.ts)
 
 /**
  * A mastered skill is due for spaced review once its retrievable estimate drops
@@ -32,7 +32,7 @@ export const RETENTION_HALF_LIFE_MS = 14 * 86_400_000; // 14 days
  * mastery — you revisit before you've truly forgotten, which is the whole point
  * of spaced repetition (review at the edge of recall, not after a lapse).
  */
-export const REVIEW_THRESHOLD = 0.8;
+export const REVIEW_THRESHOLD = LEGACY_REVIEW_THRESHOLD; // 0.8, shared with Godot
 
 /** Retrievable estimate of `state.pKnown` after `elapsedMs` since last practice. */
 export function retrievability(
