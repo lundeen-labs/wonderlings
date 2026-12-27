@@ -13,11 +13,13 @@
 - `land_scene.gd`, `land_scene.gd.uid` — `LandScene`: a land outside the Jungle, its moving map with each place's animal on its stage, a hello on tap beside the animal (never over one, always on the screen), and arrows to the next land.
 - `map_fit.gd`, `map_fit.gd.uid` — `MapFit`: where a painted map goes on a screen so every animal, its card and the buttons fit (`place`), how much bigger the cards get on a phone (`card_scale`), and a free spot for a hello (`beside`).
 - `patch_picture.gd`, `patch_picture.gd.uid` — `PatchPicture`: a stretched picture that draws only the patches you name.
+- `activities.gd`, `activities.gd.uid` — `ActivityData`: the K-5 activity list from `data/activities.json` (`rows`, `by_id`, `for_place`, `for_grade`, `for_place_grade`, `required` without the extras, `land_subject`, `GRADE_RANK`). Read only; nothing plays from it yet.
 - `lands.gd`, `lands.gd.uid` — `Lands`: the 14 lands' names, places, guides and stages from `data/lands.json`.
 
 ## Progress Log
 
 ### 2026-12-27
+- Added `activities.gd` (`ActivityData`), the reader of the K-5 activity list.
 - An animal stays the same animal when it is tapped. The painted move, blink and mouth frames differ from the standing picture in colour and sometimes in body, so `JungleCharacter` no longer plays them; `AnimalMoves` moves the one picture instead, and the closed eyes come from `scripts/sprites/godot_blinks.py`.
 - The hello card points at its animal and keeps clear of every animal, place card and button. Place cards are 1.5 times as big on a phone.
 - Both Jungle maps move, draw faster and fit every screen shape: `map_fit.gd` (`MapFit`, shared with `LandScene`) places the map, `patch_picture.gd` (`PatchPicture`) draws only what can be seen, and cards and lock notes stand in front of the foreground leaves (`JungleStation.lift_labels`). Zen's stage moved to (1226, 737), so Zen's back no longer shows under the hammock; `worldmap/journey.ts` keeps (1212, 752).

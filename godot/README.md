@@ -44,6 +44,12 @@ from the skill graph, content and story copy, and `data/animals.json` from
 file is stale; `test/test_parity.gd` fails when the GDScript skill graph, item families or story
 copy drift from the export (TypeScript is authoritative).
 
+`data/activities.json` is the K-5 activity list (`story/activities/` on the web, exported by
+`scripts/godot-activities.ts`; drift guard `scripts/godot-activities.test.ts`): `{version: 1, grades,
+grade_rank, subjects, boards, standards, activities}`, one activity per place and grade with its animal,
+skill, Washington standards, boards, `animal_does` and `child_thinks`. `scripts/world/activities.gd`
+(`ActivityData`) reads it; nothing plays from it yet (each land's build step wires its rows).
+
 `animals.json` holds all 67 animals, keyed by id:
 `{name, species, land, home, body: {color, belly, accent, shape}, prop: {label, color, shape},
 idle_routine: {beats, length_s, every_s: [min, max], steps}, signature: {name, home_prop, beats,
@@ -95,6 +101,9 @@ Wonderling earned, and takes settings from the newer file. `test/test_save_migra
 in a throwaway folder.
 
 ## Progress Log
+
+### 2026-12-27
+- `data/activities.json` and `ActivityData`: the 204 activities of the K-5 list, the same list the web reads (step 1 of the K-5 build). GUT 91.
 
 ### 2026-12-26
 - All 14 lands move in the game: the Jungle trail map under its stations, and the other 13 behind an "All lands" button, each with its animals on their stages. Those 13 have no activities here yet. The Web pack grows from 36 MB to 51 MB. Not timed on a tablet or phone.

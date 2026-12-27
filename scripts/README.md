@@ -5,7 +5,7 @@ Automation utilities for bundle budgeting, coding standards & SOLID verification
 ## Inventory
 
 - **Quality & Standards**: `check-bundle-budget.mjs`, `check-standards.mjs`, `check-standards.d.mts`, `check-standards.test.ts`, `check-commit-msg.mjs`, `check-commit-msg.d.mts`, `setup-hooks.mjs`, `setup-hooks.d.mts`, `verify-fast.mjs`
-- **Cross-Engine Data & Asset Export**: `export-godot-data.ts`, `godot-data.ts`, `godot-data.test.ts`, `godot-lands.ts`, `godot-lands.test.ts` (the art copier is `sprites/godot_import.py`, `npm run godot:assets`)
+- **Cross-Engine Data & Asset Export**: `export-godot-data.ts`, `godot-data.ts`, `godot-data.test.ts`, `godot-lands.ts`, `godot-lands.test.ts`, `godot-activities.ts`, `godot-activities.test.ts` (the art copier is `sprites/godot_import.py`, `npm run godot:assets`)
 - **Curriculum**: `curriculum/` (the K-5 activity table importer)
 - **Pipeline Subfolders**: `curriculum/`, `docs/`, `layers/`, `mobile/`, `music/`, `narration/`, `previews/`, `sfx/`, `sprites/`
 
@@ -16,6 +16,7 @@ Automation utilities for bundle budgeting, coding standards & SOLID verification
 ## Progress Log
 
 ### 2026-12-27
+- `npm run godot:data` also writes `godot/data/activities.json` (`godot-activities.ts`), the K-5 activity list.
 - Added `curriculum/`: `import-activities.ts` writes `story/activities/` from `docs/curriculum/k5-activities.psv`.
 - One art copier into Godot: `sync-godot-assets.mjs` is gone; `npm run godot:assets` runs `sprites/godot_import.py` (through `sprites/run-python.mjs`), which copies the same Jungle maps, Jungle cast frames and guides' standing pictures into `godot/assets/sprites/`, plus the chibi pack. It never deletes a file.
 

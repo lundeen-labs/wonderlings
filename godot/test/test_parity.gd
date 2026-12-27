@@ -96,6 +96,15 @@ func _report(mismatches: Array) -> String:
 	return text
 
 
+# ---- Activity list ----
+
+func test_activity_list_is_the_exported_one() -> void:
+	var exported := _load_json(ActivityData.DATA_PATH)
+	assert_eq(int(exported.get("version", 0)), ActivityData.VERSION, "activities.json is the version ActivityData reads")
+	assert_eq(exported.get("activities", []).size(), 204, "activities.json holds the 204 activities")
+	assert_eq(ActivityData.rows().size(), 204, "ActivityData reads all of them")
+
+
 # ---- Skill graph ----
 
 func test_skill_ids_are_identical() -> void:
