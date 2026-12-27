@@ -145,7 +145,7 @@ describe("the session plays by the step 3 rules", () => {
     expect(s.mastery()["number_sense.count"].pKnown).toBe(0.97);
   });
 
-  it("serves at most one due check in any five questions while there is new work", async () => {
+  it("serves at most one due check in any five questions when there is new work", async () => {
     const db = await openWonderlingsDB();
     for (const skill of ["number_sense.count", "number_sense.cardinality"]) await putMastery(db, skill, { pKnown: 0.97 }, T0 - 60 * DAY);
     db.close();
@@ -154,6 +154,25 @@ describe("the session plays by the step 3 rules", () => {
     for (let i = 0; i < 20 && s.current(); i += 1) {
       kinds.push(s.served()!.kind);
       await s.submit({ correct: i % 2 === 0 });
+    }
+    expect(kinds).toContain("check");
+    for (let i = 0; i + 5 <= kinds.length; i += 1) {
+      expect(kinds.slice(i, i + 5).filter((k) => k === "check" || k === "review").length).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it("keeps due checks to one in five at a finished place too, filling the gaps with stretch practice", async () => {
+    const db = await openWonderlingsDB();
+    for (const skill of ["number_sense.count", "number_sense.one_more_less", "number_sense.cardinality"]) {
+      await putMastery(db, skill, { pKnown: 0.99 }, T0 - 30 * DAY);
+      await putCheck(db, { skill, stage: "check3", dueAt: T0 - DAY, right: 0, wrong: 0, heldAt: T0 - 30 * DAY, everHeld: true });
+    }
+    db.close();
+    const s = track(await createSession(undefined, "number_meadow", () => T0, true));
+    const kinds: AttemptKind[] = [];
+    for (let i = 0; i < 15 && s.current(); i += 1) {
+      kinds.push(s.served()!.kind);
+      await s.submit({ correct: true });
     }
     expect(kinds).toContain("check");
     for (let i = 0; i + 5 <= kinds.length; i += 1) {

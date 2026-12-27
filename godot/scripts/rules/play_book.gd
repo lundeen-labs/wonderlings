@@ -3,7 +3,7 @@ extends RefCounted
 ## One child's play at one place, by the step 3 rules (web shell/session.ts, sessionPick.ts, sessionLevels.ts,
 ## sessionChecks.ts). Writes straight into the active profile's tables (SaveFile.profile_table), so the next
 ## save keeps them. Picks: the warm-up while it is owed, then a due check at most once in any 5 questions
-## (never the first question when the place has new work), then practice by the band plus the place's level
+## (never the first question when the place has new work; a finished place fills the gaps with stretch practice), then practice by the band plus the place's level
 ## cost and the build share, with about 1 question in 5 a thinking question. Records each answer by its kind.
 
 ## What each kind of answer feeds (web design section 3.13). The attempt log takes every kind.
@@ -125,14 +125,27 @@ func pick(recent: Array, rng: RandomNumberGenerator, bypass: bool, now: int) -> 
 			return _note({"item": w, "kind": "warmup"})
 	var practice := Mastery.select_next(region_id, mastery, recent, rng, bypass, cost)
 	var review := _pick_check(recent, now)
-	if not review.is_empty() and (practice.is_empty() or (not _served.is_empty() and ShareRules.review_allowed(_served))):
+	var allowed := ShareRules.review_allowed(_served)
+	if not review.is_empty() and allowed and (practice.is_empty() or not _served.is_empty()):
 		return _note({"item": review, "kind": "check"})
 	if practice.is_empty():
-		return _note({})
+		# A finished place: stretch practice between checks, a check only when there is nothing else at all.
+		var stretch := _pick_stretch(recent)
+		if not stretch.is_empty():
+			return _note({"item": stretch, "kind": "practice"})
+		return _note({} if review.is_empty() else {"item": review, "kind": "check"})
 	var thinking := _thinking_for(practice)
 	if thinking.is_empty():
 		return _note({"item": practice, "kind": "practice"})
 	return _note({"item": practice, "kind": "thinking", "thinking": thinking})
+
+
+## Stretch practice at a finished place (web sessionPick.ts pickStretch, without the endless staircase): the
+## cheapest of the place's items not played recently, then by id; {} when every item was just played.
+func _pick_stretch(recent: Array) -> Dictionary:
+	var items := Mastery.region_items(region_id).filter(func(c): return not (c.id in recent))
+	items.sort_custom(func(a, b): return cost(a) < cost(b) or (cost(a) == cost(b) and str(a.id) < str(b.id)))
+	return {} if items.is_empty() else items[0]
 
 
 ## A question for the oldest due check among the place's items (cheapest first, then by id), or {}.

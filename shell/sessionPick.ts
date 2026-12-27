@@ -164,9 +164,9 @@ export function createPicker(ctx: PickContext): Picker {
     const nowMs = ctx.now();
     const newItem = pickPractice(tieBreak);
     const review = pickReview(nowMs);
-    // A due check or fact at most once in any 5 questions, or whenever there is nothing new to learn; a place
-    // still opens on its own first board when it has new work (the same opening every visit).
-    if (review && (newItem === null || (served.length > 0 && reviewAllowed(served)))) return note(review);
+    // A due check or fact at most once in any 5 questions, even when there is nothing new to learn (stretch
+    // practice fills the gaps); a place still opens on its own first board when it has new work.
+    if (review && reviewAllowed(served) && (newItem === null || served.length > 0)) return note(review);
     if (newItem) {
       const example = workedFor(newItem);
       const twin = example ? nearTwin(example, ctx.basePool.filter((c) => !ctx.recent.includes(c.id)), ctx.rand) : null; // never one just played
@@ -177,9 +177,11 @@ export function createPicker(ctx: PickContext): Picker {
       const thinking = thinkingFor(newItem);
       return note({ item: newItem, kind: thinking ? "thinking" : "practice", ...(thinking ? { thinking } : {}) });
     }
-    // Nothing learnable or due: keep practising the region's mastered skills.
+    // Nothing new to learn: keep practising the region's mastered skills between reviews (a review only when
+    // there is nothing else at all).
     const stretch = pickStretch();
-    return stretch ? note({ item: stretch, kind: "practice" }) : null;
+    if (stretch) return note({ item: stretch, kind: "practice" });
+    return review ? note(review) : null;
   }
 
   return { pick, ladderState };

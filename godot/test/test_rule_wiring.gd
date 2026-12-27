@@ -108,6 +108,23 @@ func test_a_due_check_waits_for_the_second_question_and_comes_at_most_once_in_fi
 				assert_ne(kinds[j], "check", "at most one check in any 5")
 
 
+func test_a_finished_place_keeps_checks_to_one_in_five_with_stretch_practice_between() -> void:
+	_skip_warmup()
+	for s in ["number_sense.count", "number_sense.one_more_less", "number_sense.cardinality"]:
+		Game.mastery[s] = 0.99
+	var kinds := []
+	for i in 12:
+		var a := Game.next_activity("number_meadow")
+		assert_false(a.is_empty(), "a finished place still plays")
+		kinds.append(Game.served().kind)
+		Game.record(a, true)
+	assert_true("check" in kinds, "the due checks are asked")
+	for i in kinds.size():
+		if kinds[i] == "check":
+			for j in range(maxi(0, i - 4), i):
+				assert_ne(kinds[j], "check", "at most one check in any 5, even with nothing new to learn")
+
+
 func test_checks_move_by_the_schedule_and_a_failed_check_keeps_rewards() -> void:
 	_skip_warmup()
 	Game.mastery["number_sense.count"] = 0.97
