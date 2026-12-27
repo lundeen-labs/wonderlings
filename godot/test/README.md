@@ -14,6 +14,7 @@ GUT (`GutTest`) automated test suite verifying core BKT logic, every manipulativ
 - `test_rule_cases.gd`, `test_rule_cases.gd.uid` — Every shared rule case (`data/rule_cases.json`, from the web's `rules/cases.json`) through Godot's rules; fails when a function has no dispatcher or a case did not run (`scripts/godot-rules.test.ts` checks both runners' tables).
 - `test_rules_constants.gd`, `test_rules_constants.gd.uid` — `rules.json` loads with every rule tagged; Godot's kept constants (BKT priors, success band, no-repeat window, mastery bar) equal it; the level scale; an answer mode for every question kind.
 - `test_save_migration.gd`, `test_save_migration.gd.uid` — The one-time copy of the legacy Mathlings save to `user://wonderlings_save.json`.
+- `test_save_rules.gd`, `test_save_rules.gd.uid` — Step 3's profile tables (`levels`, `checks`, `subject_start`, `warmup_done`, typed `attempts`) with no version bump: a step 2 profile loads with every key kept, the tables round-trip, a table of another shape moves into `extra`.
 - `test_save_v2.gd`, `test_save_v2.gd.uid` — Save v2 child profiles: v1 becomes profile 1 keeping unknown skills and keys, the `.v1.json` copy, both legacy files, a newer version never written, profiles kept apart, the picker.
 - `fixtures/` — real old saves (v1 Wonderlings, both legacy Mathlings files, one with unknown keys); see `fixtures/README.md`.
 - `test_screens.gd`, `test_screens.gd.uid` — Activity flow, hint display, the place guide's reaction, and UI contract tests.
@@ -21,7 +22,7 @@ GUT (`GutTest`) automated test suite verifying core BKT logic, every manipulativ
 ## Progress Log
 
 ### 2026-12-27 (step 3)
-- Added `test_rule_cases.gd` (all 158 shared rule cases) and `test_rules_constants.gd`.
+- Added `test_rule_cases.gd` (all 158 shared rule cases), `test_rules_constants.gd` and `test_save_rules.gd`.
 
 ### 2026-12-27
 - Added `test_activities.gd` (7 tests) and an activity-list check in `test_parity.gd`; the suite is 91.

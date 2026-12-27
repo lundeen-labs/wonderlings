@@ -6,7 +6,11 @@ extends RefCounted
 ## v1 (2026-10 to 2026-12): one learner, {version, mastery, earned, reduced_motion, play_motion,
 ## calm_mode, bypass_locks}. v2 (2026-12-27, child profiles): {version: 2, active_profile, device,
 ## profiles: [{id, order, grade_picked, read_aloud, levels, held_lands, attempts, mastery, earned,
-## settings, extra}], extra}. A v1 file becomes profile 1 with every key kept: skills this build does
+## settings, extra}], extra}. Step 3 (2026-12-27) adds, inside each profile and with no version bump (an
+## older v2 profile is filled in, every key it holds kept): `levels` {skill: {level, set_at, peak}} (level
+## text, "K.0".."5.5"), `checks` {skill: {stage, due_at, right, wrong, held_at?, ever_held, from?}},
+## `subject_start` {subject: level text}, `warmup_done` {subject: true}, and `attempts` entries
+## {id, skills, correct, ts, kind}. A v1 file becomes profile 1 with every key kept: skills this build does
 ## not know stay in `mastery` and `earned`, and any other top-level key goes into the profile's
 ## `extra`. Nothing here deletes a file.
 
@@ -99,6 +103,7 @@ static func new_profile(id: String, order: int) -> Dictionary:
 	return {
 		"id": id, "order": order, "grade_picked": null, "read_aloud": "auto", "levels": {},
 		"held_lands": [], "attempts": [], "mastery": {}, "earned": [],
+		"checks": {}, "subject_start": {}, "warmup_done": {},
 		"settings": SETTING_DEFAULTS.duplicate(), "extra": {},
 	}
 
@@ -169,6 +174,36 @@ static func _fill_profile(p: Dictionary, index: int) -> Dictionary:
 		if typeof(out.settings) == TYPE_DICTIONARY and not out.settings.has(k):
 			out.settings[k] = SETTING_DEFAULTS[k]
 	return out
+
+
+## One of a profile's tables (levels, checks, subject_start, warmup_done) as a Dictionary the rules can
+## write into. A value of another shape (from a later build) is never dropped: it moves into the
+## profile's `extra` under the same key, and a fresh table takes its place.
+static func profile_table(profile: Dictionary, key: String) -> Dictionary:
+	var v: Variant = profile.get(key)
+	if typeof(v) == TYPE_DICTIONARY:
+		return v
+	if v != null:
+		if typeof(profile.get("extra")) != TYPE_DICTIONARY:
+			profile["extra"] = {}
+		if not profile.extra.has(key):
+			profile.extra[key] = v
+	profile[key] = {}
+	return profile[key]
+
+
+## A profile's attempt log as an Array to append to; another shape moves into `extra`, like profile_table.
+static func profile_attempts(profile: Dictionary) -> Array:
+	var v: Variant = profile.get("attempts")
+	if typeof(v) == TYPE_ARRAY:
+		return v
+	if v != null:
+		if typeof(profile.get("extra")) != TYPE_DICTIONARY:
+			profile["extra"] = {}
+		if not profile.extra.has("attempts"):
+			profile.extra["attempts"] = v
+	profile["attempts"] = []
+	return profile["attempts"]
 
 
 static func _has_profile(profiles: Array, id: String) -> bool:
