@@ -13,14 +13,12 @@ uniform sampler2D uWave1 : filter_linear, repeat_disable;
 uniform sampler2D uWave2 : filter_linear, repeat_disable;
 uniform sampler2D uSway : filter_linear, repeat_disable;
 uniform vec4 uPer = vec4(3.5, 2.4, 1.5, 1.0);
-uniform vec4 uLook = vec4(0.26, 0.12, 0.3, 0.18);
+uniform vec4 uFlow = vec4(3.5, 1.1, 0.07, 0.14); // seconds water and falls take to slide once, and how much light runs along each
 uniform vec4 uHeat = vec4(0.0, 0.0, 0.0, 1.0);
 uniform vec4 uShade = vec4(0.0, 1.0, 1.0, 0.0);
 uniform vec4 uCaus = vec4(0.0, 1.0, 0.0, 1.0);
 uniform vec4 uRings[12];
 uniform vec4 uSwayP = vec4(5.0, 8.0, 900.0, 2.0);
-uniform vec3 uHi = vec3(0.86, 0.96, 0.95);
-uniform vec3 uFallC = vec3(0.9, 0.34, 0.62);
 uniform vec3 uGlowC = vec3(1.0, 0.9, 0.6);
 uniform vec2 uGlow = vec2(6.0, 0.3);
 uniform vec4 uTaps[4]; // a child's taps: x, y in map px, age in seconds, strength (0 = none). Only in the game, not on the review page
@@ -51,21 +49,26 @@ vec2 swayAt(vec2 uv) {
 	float g = 0.72 + 0.28 * sin(b - px.x * 0.0045);
 	return v * (g * sin(a - ph) + 0.22 * sin(2.0 * a + ph * 1.7 + px.y * 0.02));
 }
+// The painted water slides along its stream: two copies half a slide apart, each clear while it jumps back.
+vec3 stream(vec2 uv, vec2 slide, float per, float late) {
+	float u = fract(uT / per + late);
+	float v = fract(u + 0.5);
+	vec3 a = textureLod(uPlate, uv - slide * (2.0 * u - 1.0) / MAPSZ, 0.0).rgb;
+	vec3 b = textureLod(uPlate, uv - slide * (2.0 * v - 1.0) / MAPSZ, 0.0).rgb;
+	return mix(b, a, 1.0 - abs(2.0 * u - 1.0));
+}
 vec3 landColor(vec2 uv) {
 	vec2 px = uv * MAPSZ;
-	vec3 m = texture(uMask, uv).rgb;
+	vec2 m = texture(uMask, uv).rg;
 	float wat = m.r, fall = m.g;
 	vec3 g2 = texture(uWave2, uv).rgb;
 	vec2 d = swayAt(uv);
-	vec4 w = vec4(0.0);
-	float r1 = 0.0, h = 0.0, ring = 0.0;
+	vec3 w = vec3(0.0);
+	float ring = 0.0;
 	if (wat + fall > 0.0) {
-		w = vec4(textureLod(uWave1, uv, 0.0).rgb, g2.r) * 2.0 - 1.0;
+		w = textureLod(uWave1, uv, 0.0).rgb;
 	}
 	if (wat > 0.0) {
-		r1 = w.x * turn_cos.x - w.y * turn_sin.x;
-		float r2 = w.z * turn_cos.y - w.w * turn_sin.y;
-		h = r1 * 0.62 + r2 * 0.38;
 		// rings that spread and fade
 		for (int i = 0; i < 12; i++) {
 			vec4 q = uRings[i];
@@ -75,12 +78,11 @@ vec3 landColor(vec2 uv) {
 			if (dist > q.z + 14.0) { continue; }
 			for (int k = 0; k < 2; k++) {
 				float u = fract(uT / q.w + float(i) * 0.37 + float(k) * 0.5);
-				float x = (dist - u * q.z) / (2.2 + 2.6 * u);
-				ring += exp(-x * x) * (1.0 - u) * smoothstep(0.0, 0.12, u);
+				float x = (dist - u * q.z) / (3.0 + 3.0 * u);
+				ring += exp(-x * x) * (1.0 - u) * smoothstep(0.0, 0.2, u);
 			}
 		}
 		ring = min(ring, 1.0) * wat;
-		d += vec2(r1 * 1.6 + ring * 1.5, r2 * 0.9) * wat;
 	}
 	// heat shimmer in a band of the map
 	if (uHeat.z > 0.0) {
@@ -89,22 +91,21 @@ vec3 landColor(vec2 uv) {
 		d.x += uHeat.z * band * g2.b * (sin(px.y * 0.115 - ha * 2.0) * 0.7 + sin(px.y * 0.052 + px.x * 0.010 - ha) * 0.6) * (1.0 - wat);
 	}
 	vec3 c = texture(uPlate, uv - d / MAPSZ).rgb;
-	// flowing water: soft swells, bright dashes that travel with the stream, a breathing line at the bank
-	if (wat > 0.0) {
-		float dash = smoothstep(uLook.x, uLook.x + 0.24, h) * (1.0 - 0.55 * smoothstep(uLook.x + 0.26, uLook.x + 0.6, h));
-		float bankd = m.b * 32.0;
-		float edge = (1.0 - smoothstep(0.8, 3.2, abs(bankd - 5.0 - 2.4 * r1))) * smoothstep(-0.45, 0.35, h);
-		vec3 wc = c * (1.0 + uLook.y * h) + uHi * (dash * uLook.z + edge * uLook.w + ring * 0.55) * (1.15 - 0.35 * dot(c, vec3(0.333)));
-		c = mix(c, wc, wat);
-	}
-	// falling water: long streaks running down the sheet
-	if (fall > 0.0) {
-		float f1 = w.x * turn_cos.z - w.y * turn_sin.z;
-		float f2 = w.z * turn_cos.w - w.w * turn_sin.w;
-		float fh = f1 * 0.60 + f2 * 0.55;
-		vec3 fc = mix(c * uFallC.x, mix(c, vec3(1.0), uFallC.y), smoothstep(-0.55, 0.15, fh));
-		fc = mix(fc, vec3(1.0), smoothstep(0.18, 0.62, fh) * uFallC.z);
-		c = mix(c, fc, fall);
+	if (wat + fall > 0.0) {
+		vec2 slide = (vec2(w.b, g2.r) - vec2(0.50196)) * 64.0;
+		vec2 wave = (w.rg * 2.0 - 1.0) * min(1.0, length(slide) / 6.0); // no light runs where the water holds still
+		if (wat > 0.0) {
+			float late = 0.5 + 0.25 * sin(px.x * 0.021 + px.y * 0.013) + 0.25 * sin(px.y * 0.031 - px.x * 0.009);
+			float h = wave.x * turn_cos.x - wave.y * turn_sin.x;
+			vec3 wc = stream(uv, slide, uFlow.x, late) * (1.0 + uFlow.z * h + 0.16 * ring);
+			c = mix(c, wc, wat);
+		}
+		if (fall > 0.0) {
+			float late = 0.5 + 0.5 * sin(px.x * 0.017 + 0.6 * sin(px.y * 0.011));
+			float h = wave.x * turn_cos.z - wave.y * turn_sin.z;
+			vec3 fc = stream(uv, slide, uFlow.y, late) * (1.0 + uFlow.w * h);
+			c = mix(c, fc, fall);
+		}
 	}
 	// big soft cloud shadows
 	if (uShade.x > 0.001) {

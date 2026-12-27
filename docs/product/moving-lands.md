@@ -17,9 +17,21 @@ The 14 land maps Tyler approved on 2026-12-26, moving inside the Godot 4.7.2 bui
 
 ## What shows today
 
-- **Wonderlings Jungle:** both maps move under their stations: the trail (`assets/lands/jungle/`) and the treetops (`assets/lands/canopy/`: river, waterfall and mist, leaves and orchids, vines, sun rays, dragonflies). The canopy is the Jungle's second map, so it is not in `lands.json` or on the "All lands" page.
+- **Wonderlings Jungle:** both maps move under their stations: the trail (`assets/lands/jungle/`) and the treetops (`assets/lands/canopy/`: river, waterfall and mist, leaves and orchids, vines, sun rays, butterflies). The canopy is the Jungle's second map, so it is not in `lands.json` or on the "All lands" page.
 - **The other 13 lands:** each opens from "All lands" with its animals on their stages. A tap makes the animal hop and say hello on a card beside it. They have no activities in Godot yet.
 - **Every animal is one picture.** The painted move, blink and mouth frames change an animal's colours and sometimes its body, so none are played, the Jungle's included. The Jungle's painted frames stay in `godot/assets/sprites/` until the animals are painted again.
+
+## What may move
+
+The painting comes first. Anything drawn by code beside it looks stuck on, so a thing moves in a land only when it is one of these:
+
+- **The painting's own pixels.** Water and falls slide along their stream as painted, two copies melting into each other (`stream` in `land.gdshader`), so every ripple, splash and reflection is the painter's. Leaves, flags and smoke bend. No spot of water slides further than the water it is in, so stems, buds, pads and rocks stay whole.
+- **A cut-out of a painting**: stars, petals, leaves, bees, butterflies, books, the mill's sails, one bubble and one sparkle.
+- **Soft light, mist, rain, snow or specks** with no outline.
+
+Taken out on 2026-12-27 because they were drawn: the canyon's gears (the painted ones stand still and glint), foam clouds, drop icons, dragonflies and ladybugs (painted butterflies fly instead), water striders, snowflake icons, page cards, the lantern's second flame, the white line along every bank. `test_land_art.gd` fails on a moving picture with a name nobody has looked at.
+
+To check a land, put every piece beside the painting at the start, middle and end of its run and ask four things: is it in the painting's style, is its edge clean, does it cover anything it should be behind, and is the painting behind it whole? The list for all 15 maps is in the project files, `land-motion/in-game/after-fourth-review/piece-list.md`.
 
 ## Hooking a land up
 
@@ -56,9 +68,11 @@ Ids: canopy (the Jungle's treetops), waterfall, reef, desert, wetlands, jungle, 
 - Changed a place, guide or stage: `npm run godot:data`, then `npm run godot:assets`.
 - Repainted an animal: `npm run godot:assets`, then `python3 scripts/sprites/godot_blinks.py <animal>`, then `python3 scripts/sprites/godot_edges.py` (Albert and Sal, whose frame cuts them off), and look at the result.
 - A mark left behind a moving piece, or a piece that was cut wrong: add or change its row in `LANDS` in `scripts/sprites/godot_land_pieces.py`, run it for that land, and look at the land running.
-- Anything else that looks wrong in motion (a plant that tears, a cloud with a hole or a hard edge, water that stops in a line, a blur in the painting, a fall that meets its pool in a torn edge): a row in `LANDS` in `scripts/sprites/godot_land_layers.py`. Fix the method there, run it for every land, then compare each land with `public/sprites/lands/<id>/map.webp` at full size, at several moments.
+- A small moving picture that looks drawn, or a light that washes the painting out: a row in `LANDS` in `scripts/sprites/godot_land_bits.py`.
+- Water that drags something along or moves where it should not: a row in `LANDS` in `scripts/sprites/godot_land_water.py` (`dry`, `calm`, or the colours that are no water's).
+- Anything else that looks wrong in motion (a plant that tears, a cloud with a hole or a hard edge, a blur in the painting): a row in `LANDS` in `scripts/sprites/godot_land_layers.py`. Fix the method there, run it for every land, then compare each land with `public/sprites/lands/<id>/map.webp` at full size, at several moments.
 - When a land looks right, run `python3 scripts/sprites/godot_land_layers.py --note <id>`: `godot/test/test_land_art.gd` then fails if anything that was taken out comes back or the painting gets smudged.
-- Both scripts expect a land's first files: `git show 949639c:godot/assets/lands/<id>/...` for `plate.webp`, `atlas.webp`, `land.json`, `mask.png`, `sway.png` and `wave2.png`, then `godot_land_pieces.py`, then `godot_land_layers.py`.
+- The four scripts run in this order, from a land's first files (`git show 949639c:godot/assets/lands/<id>/...` for `plate.webp`, `atlas.webp`, `land.json`, `mask.png`, `sway.png`, `wave1.png` and `wave2.png`): `godot_land_pieces.py` (only the lands in its list), `godot_land_bits.py`, `godot_land_layers.py`, `godot_land_water.py` (only the lands in its list). Do `grove` first: the butterflies are cut there.
 - Changed a land's files: run `godot/tools/land_thumbs.gd` (the command is at the top of the file).
 - Then `godot --headless --path godot --import`, and commit the `.import` files.
 
@@ -84,7 +98,7 @@ Middle frame of 60, 1280 x 800, on a cloud computer with no graphics card, middl
 
 What cost the time, and what changed:
 
-- `land.gdshader` did its water, ring and waterfall sums for every pixel, dry land too. It now skips them where they do nothing. In all 14 lands the picture is the same to 1 step in 255 (2 pixels in one land differ by 2).
+- `land.gdshader` did its water, ring and waterfall sums for every pixel, dry land too. It now skips them where they do nothing. (The water was rewritten later the same day, see "What may move".)
 - The wide painting was drawn in full under the moving map that hides it. Only its border is drawn now.
 - The foreground picture was blended over the whole screen for leaves that fill 0.2% of it. Only those patches are drawn now (`LivingJungle.ZONES`, `front`; a test checks that no painted pixel is left out).
 
@@ -94,5 +108,6 @@ What cost the time, and what changed:
 - The finished Web and Windows builds were not made. An exported Web pack runs in the desktop engine and shows all 14 lands.
 - Starlit Space still says Math, because `world/graph.ts` does. Tyler picked Science for it on 2026-12-26; change it there and run `npm run godot:data`.
 - `LandScene.NUDGE` moves 22 animals off railings, posts, steps, water and edges onto something solid; each row says why. `godot/test/data/solid_ground.json` outlines the ground at all 57 places, and a test fails when an animal or its shadow leaves it. The web app still has them where they were.
-- Kept still on purpose: the clouds of Rainy Wetlands and the Apple Orchard. Their moving copies carried a patch of sky, or crossed a tree.
+- Kept still on purpose: Tinker Canyon's gears, and the clouds of Sky Isles, Rainy Wetlands and the Apple Orchard. The gears' moving copies looked flat; the clouds' carried a patch of sky, crossed a tree or ran into an island.
+- The rainbow of Word Waterfall, and the water under it, stand still: water sliding there would smear the colours.
 - Moss the turtle and Shelly the hermit crab do not blink (see `scripts/sprites/README.md`).

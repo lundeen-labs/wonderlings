@@ -49,6 +49,7 @@ class Cut:
     keep: bool = False  # its first picture was whole: only the ground is done again
     fill: bool = True  # False: the ground behind it is already painted
     stays: bool = False  # it moves on the spot, so it goes back where it was painted
+    rim: int = 0  # map px of rim coloured from further in: petals and leaves bring a little of their old ground along. -1: the rim is as painted
 
 
 @dataclass
@@ -64,10 +65,6 @@ class Land:
     reset: bool = True  # start from the painting wherever the old fill was
 
 
-LEAF_AND_DROP = (
-    (1427, 148), (1436, 162), (1440, 174), (1438, 179), (1443, 190), (1440, 199), (1434, 201), (1430, 195),
-    (1431, 190), (1424, 187), (1417, 175), (1416, 162),
-)
 SAIL = (
     (711, 56), (824, 181), (804, 206), (829, 233), (830, 246), (818, 239), (795, 216), (673, 99), (674, 92),
     (684, 95),
@@ -90,20 +87,12 @@ SMALL_BEE = (
     (1057, 421), (1060, 420), (1065, 424), (1070, 421), (1075, 426), (1075, 430), (1073, 434), (1069, 437),
     (1064, 438), (1059, 436), (1058, 432), (1060, 428),
 )
-# A stray wisp in the painting, and what the first cut left of the old gears
-WIND_SCRAP = ((150, 228), (196, 218), (200, 228), (176, 244), (172, 264), (164, 280), (152, 268))
-HALF_A_GEAR = ((1142, 530), (1168, 522), (1190, 530), (1204, 552), (1198, 572), (1182, 588), (1172, 606), (1150, 606), (1146, 580))
-GEAR_RIMS = (
-    ((1000, 484), (1016, 484), (1012, 530), (1000, 530)),
-    ((1014, 486), (1012, 472), (1034, 466), (1038, 478)),
-    ((1174, 492), (1190, 492), (1188, 528), (1172, 526)),
-    ((1070, 330), (1088, 330), (1088, 344), (1070, 344)),
-    ((1086, 602), (1108, 602), (1108, 616), (1086, 616)),
-)
+WIND_SCRAP = ((150, 228), (196, 218), (200, 228), (176, 244), (172, 264), (164, 280), (152, 268))  # a stray wisp in the painting
+# Every part of the gears that were drawn by code. The painted ones are worn metal, sunk in dust and grass: they stay
+DRAWN_GEARS = ("gdisc", "gshade", "gfog", *(f"g{one}{part}" for one in "ABCDEFGH" for part in ("", "b", "s", "h")))
 
-
-def star(name, x, y, r, glow, ground="night"):
-    return Cut(name, x, y, r, differs=105, glow=glow, yellow=True, stays=True, ground=ground)
+def star(name, x, y, r, glow, ground="night", rim=-1):
+    return Cut(name, x, y, r, differs=105, glow=glow, yellow=True, stays=True, ground=ground, rim=rim)
 
 
 LANDS = {
@@ -118,7 +107,7 @@ LANDS = {
             star("star6", 640, 476, 14, 20),
             star("star7", 1596, 514, 16, 24),
             star("star12", 1096, 894, 14, 22),
-            star("star13", 1433, 778, 30, 40, ground="smooth"),
+            star("star13", 1433, 778, 30, 40, ground="smooth", rim=1),
             star("star14", 1391, 479, 28, 36),
             star("star15", 1329, 476, 12, 16),
             star("star16", 1351, 517, 16, 22),
@@ -128,16 +117,9 @@ LANDS = {
         drop=("star8", "star9", "star10", "star11", "star18"),
     ),
     "sky": Land(
-        clear=[WIND_SCRAP],
-        moves=[
-            ("cl", (-220, 360), (-220, 74)),
-            ("cl", (-220, 430), (-220, 745)),
-            ("cl", (-220, 130), (-220, 80)),
-        ],
-        lose=[("cl", -220, 250)],
-        drifts=[(490, 760, 722, 866)],
+        clear=[WIND_SCRAP],  # the drifting copies of a cloud ran into the islands: the clouds stand still
         cuts=[
-            Cut(f"petal{n}", x, y, r)
+            Cut(f"petal{n}", x, y, r, rim=2)
             for n, x, y, r in (
                 (7, 77, 256, 36), (22, 773, 855, 34), (20, 183, 514, 35), (12, 1616, 671, 24),
                 (1, 773, 134, 25), (17, 1421, 209, 23), (6, 347, 475, 22), (9, 1440, 264, 22),
@@ -146,24 +128,24 @@ LANDS = {
                 (19, 714, 720, 14), (15, 437, 490, 15),
             )
         ],
-        drop=("petal0", "petal5", "petal11", "petal18", "petal21", "petal23"),
+        drop=("cl", "petal0", "petal5", "petal11", "petal18", "petal21", "petal23"),
         restore=[(517, 890, 30, 30)],
     ),
     "grove": Land(
+        drop=("leaf4",),  # it carried its dew drop with it, sideways: both stay on the plant
         drifts=[(950, 0, 1268, 124), (618, 60, 812, 142)],
         cuts=[
             Cut("bfA", 1112, 164, 52, keep=True),
             Cut("bfB", 940, 533, 48, keep=True),
             Cut("bfC", 896, 739, 50, ground="grow", keep=True),
             Cut("leaf0", 864, 254, 48),
-            Cut("leaf1", 977, 190, 36),
-            Cut("leaf2", 962, 140, 32),
-            Cut("leaf3", 1215, 128, 24),
-            Cut("leaf4", 1429, 174, 28, outline=LEAF_AND_DROP, ground="smooth"),
-            Cut("petal0", 189, 166, 28),
-            Cut("petal1", 622, 179, 22),
-            Cut("petal2", 799, 194, 28),
-            Cut("petal3", 722, 224, 36),
+            Cut("leaf1", 977, 190, 36, rim=2),
+            Cut("leaf2", 962, 140, 32, rim=2),
+            Cut("leaf3", 1215, 128, 24, rim=2),
+            Cut("petal0", 189, 166, 28, rim=2),
+            Cut("petal1", 622, 179, 22, rim=2),
+            Cut("petal2", 799, 194, 28, rim=2),
+            Cut("petal3", 722, 224, 36, rim=2),
         ],
     ),
     "town": Land(
@@ -176,7 +158,11 @@ LANDS = {
         ropes=[((906, 729), (965, 755), (1023, 763))],
         reset=False,
     ),
-    "canyon": Land(clear=[HALF_A_GEAR, *GEAR_RIMS], reset=False),
+    "canyon": Land(
+        drop=DRAWN_GEARS,
+        restore=[(1070, 300, 110, 90), (1100, 530, 140, 150), (645, 478, 60, 60)],
+        reset=False,
+    ),
     "wetlands": Land(
         restore=[(787, 119, 105, 72), (680, 116, 60, 46), (494, 73, 22, 22)],
         drop=("cloud",),  # it carried blue sky with it, so the painted cloud stays still
@@ -392,20 +378,25 @@ def lift(painting, cut):
         raise SystemExit(f"nothing found for {cut.name} at {cut.x}, {cut.y}")
     sizes = nd.sum(far, labels, range(1, n + 1))
     keep = nd.binary_fill_holes(nd.binary_closing(np.isin(labels, np.nonzero(sizes > 0.12 * sizes.max())[0] + 1)))
+    if cut.yellow:  # a star's edge is round, and its orange rim is part of it
+        keep = nd.binary_dilation(nd.gaussian_filter(keep.astype(np.float32), 1.8) > 0.48)
     full = np.zeros((H, W), np.float32)
     full[box] = nd.gaussian_filter(keep.astype(np.float32), 0.7)
     return full
 
 
-def picture(painting, alpha):
+def picture(painting, alpha, rim=0):
     """The piece on its own, its rim coloured from just inside so no ground shows round it."""
     box = window(alpha > 0.02, 1)
     a = alpha[box]
     core = nd.binary_erosion(a > 0.6, iterations=1)
+    if rim > 0:
+        core = nd.binary_erosion(core, iterations=rim) if nd.binary_erosion(core, iterations=rim).sum() > 0.2 * core.sum() else core
+        a = nd.gaussian_filter(nd.binary_erosion(a > 0.5).astype(np.float32), 0.7)
     near = nd.distance_transform_edt(~core, return_distances=False, return_indices=True)
     rgb = painting[box][near[0], near[1]]
     even = np.stack([nd.gaussian_filter(rgb[..., c], 1) for c in range(3)], -1)
-    rgb = np.where(core[..., None], rgb, even)
+    rgb = painting[box] if rim < 0 else np.where(core[..., None], rgb, even)
     out = np.dstack([rgb, a * 255])
     return Image.fromarray((np.clip(out, 0, 255) + 0.5).astype(np.uint8), "RGBA"), box
 
@@ -474,7 +465,7 @@ def redo(land_id):
     for c in spec.cuts:
         if c.keep:
             continue
-        image, box = picture(painting, alphas[c.name])
+        image, box = picture(painting, alphas[c.name], c.rim)
         middle = ((box[1].start + box[1].stop) / 2, (box[0].start + box[0].stop) / 2)
         if c.name in pinned:  # it turns about a pin: keep the pin on the same spot of the picture
             for p in data["pieces"]:

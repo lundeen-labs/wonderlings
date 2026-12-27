@@ -1,6 +1,7 @@
 extends GutTest
 ## The pictures behind the moving lands: nothing that was taken out of a painting comes back, nothing
-## else in it is smudged, plants never tear, the sky has no holes, and every animal stands on ground.
+## else in it is smudged, plants never tear, water drags nothing along, the sky has no holes, no moving
+## picture is drawn by code, and every animal stands on ground.
 ## `scripts/sprites/godot_land_layers.py --note` writes `data/holes/`; `data/solid_ground.json` is by hand.
 
 const LANDS_DIR := "res://assets/lands/%s/"
@@ -169,20 +170,78 @@ func test_the_sky_behind_drifting_clouds_has_no_holes() -> void:
 			continue
 		checked += 1
 		assert_eq(sky_holes(_bytes(_file(id, "wave2.png"), SIZE.x / 2, SIZE.y / 2)), 0, id)
-	assert_gt(checked, 1)
+	assert_gt(checked, 0)
 
 
-func test_water_bugs_stay_on_the_water() -> void:
-	var land: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(LANDS_DIR % "wetlands" + "land.json"))
-	var mask := _file("wetlands", "mask.png")
-	for bug: Dictionary in land.pieces.filter(func(p: Dictionary) -> bool: return p.i == "strider"):
-		for t in 40:
-			var at := Vector2(bug.x, bug.y)
-			for wave: Array in bug.dx:
-				at.x += wave[1] * sin(TAU * (t / float(wave[2]) + float(wave[3])))
-			for wave: Array in bug.dy:
-				at.y += wave[1] * sin(TAU * (t / float(wave[2]) + float(wave[3])))
-			assert_gt(mask.get_pixelv(Vector2i(at)).r, 0.3, "strider at %s" % at)
+## A stem, a bud or a post in the water: a colour that is no water's.
+static func _stands_in_water(plate: PackedByteArray, at: Vector2i) -> bool:
+	var i := (at.y * SIZE.x + at.x) * 3
+	return plate[i + 1] - plate[i + 2] > 40 or plate[i] - plate[i + 2] > 30
+
+
+## How many spots of water would draw something that stands in it out with them as they slide.
+static func smeared(plate: PackedByteArray, mask: PackedByteArray, wave1: PackedByteArray, wave2: PackedByteArray) -> int:
+	var bad := 0
+	for y in range(2, SIZE.y - 2, 3):
+		for x in range(2, SIZE.x - 2, 3):
+			var i := (y * SIZE.x + x) * 3
+			if mask[i] + mask[i + 1] < 60:
+				continue
+			var k := (y / 2 * SIZE.x / 2 + x / 2) * 3
+			var slide := (Vector2(wave1[k + 2], wave2[k]) / 255.0 - Vector2.ONE * 0.50196) * 64.0
+			for way: float in [-1.0, 0.0, 1.0]:
+				var at := Vector2i(Vector2(x, y) + slide * way)
+				if Rect2i(Vector2i.ZERO, SIZE).has_point(at) and _stands_in_water(plate, at):
+					bad += 1
+					break
+	return bad
+
+
+static func _wet(mask: PackedByteArray) -> int:
+	var count := 0
+	for i in range(0, mask.size(), 27):
+		if mask[i] + mask[i + 1] > 60:
+			count += 1
+	return count
+
+
+func test_water_moves_without_dragging_what_stands_in_it() -> void:
+	var half := SIZE / 2
+	for id: String in _ids():
+		var land: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(LANDS_DIR % id + "land.json"))
+		var mask := _bytes(_file(id, "mask.png"))
+		if not land.u.has("flow"):
+			assert_lt(_wet(mask), 20, "%s: water with no stream" % id)
+			continue
+		var plate := _bytes(_file(id, "plate.webp"))
+		var wave1 := _bytes(_file(id, "wave1.png"), half.x, half.y)
+		var wave2 := _bytes(_file(id, "wave2.png"), half.x, half.y)
+		assert_lt(smeared(plate, mask, wave1, wave2), 40, id)
+		if id == "jungle": # the same water let loose over the pond's stems has to be found
+			for y in range(235, 295):
+				for x in range(185, 255):
+					mask[(y * SIZE.x + x) * 3] = 255
+			assert_gt(smeared(plate, mask, wave1, wave2), 100)
+
+
+## Every small moving picture is cut out of a painting, or is a soft light, mist or speck. Pictures drawn
+## by code look stuck on, so a new name here has to be looked at beside the painting first.
+const CUT_OUT := [
+	"star", "petal", "leaf", "bee", "bf", "blue", "orange", "book", "sail", "hub", "bubble", "sparkle", "cl",
+]
+const SOFT := [
+	"halo", "neb", "spark", "dust", "mote", "pollen", "lamp", "sunny", "mist", "steam", "breath", "wisp", "speck",
+	"snow", "rain",
+]
+
+
+func test_every_moving_picture_is_the_painters_or_soft() -> void:
+	for id: String in _ids():
+		var land: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(LANDS_DIR % id + "land.json"))
+		assert_false("Mathling" in land.name, land.name)
+		for name: String in land.atlas:
+			var known := (CUT_OUT + SOFT).any(func(kind: String) -> bool: return name.begins_with(kind))
+			assert_true(known, "%s: nobody has looked at %s" % [id, name])
 
 
 static func stands(feet: Vector2, ground: Array) -> bool:

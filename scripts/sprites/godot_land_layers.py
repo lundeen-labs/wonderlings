@@ -5,15 +5,14 @@ A few causes made the lands look wrong in motion, and each has one mend here:
 
 - `snow`: painted snowflakes were smudged out over roofs and trees. The painting comes back, and only
   round flakes on smooth ground are taken out, because loose snow falls in the game.
-- `dry`, `soften`, `fades` and `pour`: water that ran over trees, stopped at a straight line in the
-  open sea, or met its fall in a torn line.
+- `dry`: water that ran over trees. `godot_land_water.py` does the rest of the water.
 - `settle`: plants that bent further than they are wide, so they tore. The bend spreads to the ground
   round them and shrinks until nothing folds or stretches more than `STRETCH` allows.
 - `patch`: what a big piece hides, painted again by hand: the mill behind its sails (`patches/town.png`).
 - `trim`: a fringe of sky left round a cut-out.
 - `sky`: holes in the sky that clouds drift through. The sky is found again by its colour.
 
-Run it after `godot_land_pieces.py`. A second run looks the same. Needs numpy, Pillow and scipy.
+Run it after `godot_land_pieces.py` and `godot_land_bits.py`, then `godot_land_water.py`. A second run looks the same. Needs numpy, Pillow and scipy.
 
     python3 scripts/sprites/godot_land_layers.py [land ...]
     python3 scripts/sprites/godot_land_layers.py --check   # changes nothing, fails when a land needs mending
@@ -27,8 +26,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
-from godot_land_pieces import DST, H, SRC, W, membrane, polygon
-from PIL import Image, ImageDraw
+from godot_land_pieces import DST, SRC, H, W, lift, membrane, polygon
+from godot_land_pieces import LANDS as PIECES
+from PIL import Image
 from scipy import ndimage as nd
 
 HOLES = DST.parents[1] / "test" / "data" / "holes"
@@ -54,7 +54,6 @@ class Sky:
 class Layers:
     snow: bool = False
     dry: list = field(default_factory=list)  # outlines where nothing is water
-    fades: list = field(default_factory=list)  # lines where moving water starts gradually
     widen: float = 0.0  # spread the bend this many times its own length into the ground round a plant
     still: list = field(default_factory=list)  # outlines that never sway, such as a post beside an awning
     sky: Sky | None = None
@@ -79,7 +78,6 @@ NIGHT_SKY = (
 
 LANDS = {
     "space": Layers(glow=NIGHT_SKY),
-    "sky": Layers(trim=("cl",), sky=Sky(hue=(180, 218), sat=0.33, val=0.4)),
     "grove": Layers(sky=Sky(sat=0.12, val=0.55, below=200, fade=(640, 730), hole=3000)),
     "polar": Layers(
         snow=True,
@@ -93,8 +91,7 @@ LANDS = {
     "town": Layers(patch=True, patch_at=(660, 40), trim=("sail",)),
     "canyon": Layers(still=[((1493, 636), (1550, 620), (1550, 850), (1478, 850))]),
     "reef": Layers(widen=5.0),
-    "waterfall": Layers(fades=[((770, 535), (800, 518), (850, 524), (930, 536), (1000, 505), (1045, 512)), ((652, 868), (668, 876), (680, 896), (682, 928))]),
-    **{name: Layers() for name in ("wetlands", "orchard", "savanna", "desert")},
+    **{name: Layers() for name in ("sky", "wetlands", "orchard", "savanna", "desert", "waterfall")},
     **{name: Layers() for name in ("jungle", "canopy")},
 }
 
@@ -155,84 +152,6 @@ def without_flakes(paint, wet):
     soft = nd.gaussian_filter(hole.astype(np.float32), 0.8)[..., None]
     smooth = membrane(paint, hole)
     return np.where(hole[..., None], smooth, paint * (1 - soft) + smooth * soft)
-
-
-# ---------- water
-
-
-def soften(mask, paint, reach=26):
-    """Fades the moving water out where it stops in open water, so no line shows."""
-    out = mask.copy()
-    wet = mask[..., 0] > 127
-    rim = wet & ~nd.binary_erosion(wet, iterations=2, border_value=1)
-    steep = nd.gaussian_gradient_magnitude(mask[..., 0], 1.0) > 40
-    blur = np.stack([nd.uniform_filter(paint[..., k], 5) for k in range(3)], -1)
-    deep = nd.distance_transform_edt(wet)
-    gy, gx = np.gradient(nd.gaussian_filter(np.where(wet, deep, -nd.distance_transform_edt(~wet)), 3))
-    size = np.maximum(np.hypot(gy, gx), 1e-3)
-    yy, xx = np.mgrid[0:H, 0:W]
-
-    def at(step):
-        y = np.clip(yy + gy / size * step, 0, H - 1).astype(int)
-        x = np.clip(xx + gx / size * step, 0, W - 1).astype(int)
-        return blur[y, x]
-
-    same = np.abs(at(7) - at(-7)).max(-1) < 26
-    edge = (yy > 4) & (yy < H - 5) & (xx > 4) & (xx < W - 5)
-    open_rim = big_parts(nd.binary_closing(rim & same & steep & edge, np.ones((5, 5))), 40)
-    if not open_rim.any():
-        return out
-    k = np.clip(nd.distance_transform_edt(~open_rim) / reach, 0, 1)
-    out[..., 0] = mask[..., 0] * k * k * (3 - 2 * k)
-    return out
-
-
-def without_slivers(mask, reach=7):
-    """Takes thin slivers off a fall's outline: splashes in the painting that were taken for falling water."""
-    fall = mask[..., 1] > 127
-    wet = np.pad(mask[..., :2].max(-1) > 127, 30, mode="edge").astype(np.float32)
-    smooth = nd.gaussian_filter(wet, reach)[30:-30, 30:-30] > 0.5
-    gone = fall & ~smooth
-    if not gone.any():
-        return mask
-    k = 1 - np.clip(nd.gaussian_filter((~nd.binary_dilation(gone, iterations=2) | smooth).astype(np.float32), 0.8), 0, 1)
-    return np.dstack([mask[..., 0], mask[..., 1] * (1 - k), mask[..., 2]])
-
-
-def pour(mask, plate, paint, reach=26):
-    """Melts a pool into the fall it runs over, where the two met in a torn line with a shore along it."""
-    wet = nd.binary_closing(np.pad(mask[..., :2].max(-1) > 127, 8, mode="edge"), iterations=3)[8:-8, 8:-8]
-    lip = (nd.binary_dilation(mask[..., 0] > 127, iterations=3) & nd.binary_dilation(mask[..., 1] > 127, iterations=3)) & wet
-    lip = big_parts(nd.binary_dilation(lip, iterations=3), 150)
-    parts, n = nd.label(lip)
-    rows = np.mgrid[0:H, 0:W][0]
-    for i in range(1, n + 1):  # only the tops of falls: foam hides where they land
-        here = parts == i
-        pool, fall = (rows[here & (mask[..., c] > 127)].mean() for c in (0, 1))
-        lip &= ~here | (fall - pool > 2)
-    if not lip.any():
-        return mask, plate
-    near = np.clip(1.6 - nd.distance_transform_edt(~lip) / reach, 0, 1) * wet
-    near = near * near * (3 - 2 * near)
-    total = nd.gaussian_filter(mask[..., :2].sum(-1), 9) + 1e-3
-    fall = nd.gaussian_filter(mask[..., 1], 9) / total
-    body = nd.gaussian_filter(wet.astype(np.float32), 1.0) * 255
-    shore = np.clip(nd.distance_transform_edt(np.pad(wet, 1, mode="edge"))[1:-1, 1:-1] / 32, 0, 1) * 255
-    # Less of both on the lip itself: the painting's own water shows the bend
-    calm = 1 - 0.45 * np.exp(-((nd.distance_transform_edt(~lip) / 12) ** 2))
-    new = np.stack([body * (1 - fall) * calm, body * fall * calm, shore], -1)
-    near = near[..., None]
-    return mask * (1 - near) + new * near, plate * (1 - near) + paint * near
-
-
-def fade_in(mask, lines, reach=46):
-    """The water starts moving gradually along these lines, where mist or a bridge hides its edge."""
-    for line in lines:
-        drawn = Image.new("L", (W, H))
-        ImageDraw.Draw(drawn).line(line, fill=255, width=3)
-        k = np.clip((nd.distance_transform_edt(np.asarray(drawn) == 0) - 6) / reach, 0, 1)
-        mask = np.dstack([mask[..., 0] * k * k * (3 - 2 * k), mask[..., 1:]])
-    return mask
 
 
 # ---------- sway
@@ -369,19 +288,13 @@ def mend(land_id):
         gone = np.max([polygon(p) for p in look.dry], axis=0)[..., None]
         mask = mask * (1 - gone)
         plate = plate * (1 - gone) + paint * gone
+        save(folder / "mask.png", mask)
         done.append("dry land")
     if look.snow:
         wet = nd.binary_dilation(mask[..., :2].max(-1) > 4, iterations=3)
         k = nd.gaussian_filter(wet.astype(np.float32), 1.5)[..., None]
         plate = plate * k + without_flakes(paint, wet) * (1 - k)
         done.append("snow")
-    softer = without_slivers(fade_in(soften(mask, paint), look.fades))
-    softer, poured = pour(softer, plate, paint)
-    pours = poured is not plate
-    plate = poured
-    if np.abs(softer - mask).max() > 1 or look.dry:
-        save(folder / "mask.png", softer)
-        done.append("water's edge")
     if look.patch:
         patch = Image.open(Path(__file__).parent / "patches" / f"{land_id}.png")
         x, y = look.patch_at
@@ -398,7 +311,7 @@ def mend(land_id):
             atlas.paste(trim(atlas.crop((x, y, x + w, y + h))), (x, y))
         atlas.save(folder / "atlas.webp", quality=92, method=6, exact=True)
         done.append("rims")
-    if look.dry or look.snow or look.patch or pours:
+    if look.dry or look.snow or look.patch:
         save(folder / "plate.webp", plate)
     for outline in look.still:
         v, b = unpack(sway)
@@ -427,7 +340,11 @@ def note(land_id):
     """
     folder = DST / land_id
     plate, wet = read(folder / "plate.webp"), read(folder / "mask.png")[..., :2].max(-1) > 4
-    far = np.abs(plate - painting(land_id)).max(-1)
+    paint = painting(land_id)
+    far = np.abs(plate - paint).max(-1)
+    for cut in PIECES[land_id].cuts if land_id in PIECES else ():
+        if (far[lift(paint, cut) > 0.6] > 16).mean() < 0.8:
+            raise SystemExit(f"{land_id}: {cut.name} is still in the painting behind its moving copy")
     out = np.where(nd.binary_dilation(big_parts(far > 24, 6), iterations=5) | wet, 128, 0)
     out[big_parts(far > 40, 12) & ~nd.binary_dilation(wet, iterations=2)] = 255
     HOLES.mkdir(parents=True, exist_ok=True)

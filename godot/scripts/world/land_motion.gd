@@ -198,9 +198,12 @@ func _apply_numbers() -> void:
 	_base_mat.set_shader_parameter("uSwayP", sway)
 	_base_mat.set_shader_parameter("uGlow", glow)
 	_base_mat.set_shader_parameter("uRings", rings)
-	_base_mat.set_shader_parameter("uLook", _v4(u["look"]))
-	_base_mat.set_shader_parameter("uHi", _v3(u["hi"]))
-	_base_mat.set_shader_parameter("uFallC", _v3(u["fallc"]))
+	var flow := _v4(u.get("flow", [STOP, STOP, 0.0, 0.0]))
+	if _is_held("water"):
+		flow.x = STOP
+	if _is_held("fall"):
+		flow.y = STOP
+	_base_mat.set_shader_parameter("uFlow", flow)
 	_base_mat.set_shader_parameter("uGlowC", _v3(u["glowc"]))
 	var none := Vector4(0.0, 1.0, 1.0, 0.0)
 	_base_mat.set_shader_parameter(
