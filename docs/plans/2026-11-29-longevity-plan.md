@@ -198,6 +198,7 @@ Tick each item before that platform goes public. **[B]** = launch blocker today.
 - [ ] Privacy e2e on a WebKit project plus Chromium, including a narration-playing path, `framenavigated` and `popup` checks (*stores* G16).
 - [ ] Gate report for the release tag saved with the release (*engineering* §3.1).
 - [ ] Version visible in the grown-ups' area; CHANGELOG entry (*stores* G17).
+- [ ] **[B]** Delete a child: in the grown-ups' area, behind the grown-ups' gate, with a confirm step that names the child, removing that child's database and device-list row only (web; Godot too if it ever ships). Today a child can be added but not removed, so a family cannot take a child's data off the device without clearing the whole site (Tyler, 2026-12-27; *agent-work-log* 2026-12-27 profile answers).
 
 ### 4.2 Google Play (Android and ChromeOS)
 
