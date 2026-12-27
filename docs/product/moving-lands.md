@@ -25,11 +25,13 @@ The 14 land maps Tyler approved on 2026-12-26, moving inside the Godot 4.7.2 bui
 
 The painting comes first. Anything drawn by code beside it looks stuck on, so a thing moves in a land only when it is one of these:
 
-- **The painting's own pixels.** Water and falls slide along their stream as painted, two copies melting into each other (`stream` in `land.gdshader`), so every ripple, splash and reflection is the painter's. Leaves, flags and smoke bend. No spot of water slides further than the water it is in, so stems, buds, pads and rocks stay whole.
+- **The painting's own pixels.** Water and falls slide along their stream as painted, two copies melting into each other (`stream` in `land.gdshader`), so every ripple, splash and reflection is the painter's. Leaves, flags and smoke bend. No spot of water slides further than the water it is in, so stems, buds, pads and rocks stay whole. Rivers and streams run at about 12 map pixels a second and ponds at 10 at the most, slower beside a bank (`slide`, `POND` and `PACE` in `godot_land_water.py`); falls run at 40. Soft light comes and goes on the painted ripples (`glitter`), never in bands. `test_land_art.gd` fails when a land's water gets too slow to see.
 - **A cut-out of a painting**: stars, petals, leaves, bees, butterflies, books, the mill's sails, one bubble and one sparkle.
 - **Soft light, mist, rain, snow or specks** with no outline.
 
-Taken out on 2026-12-27 because they were drawn: the canyon's gears (the painted ones stand still and glint), foam clouds, drop icons, dragonflies and ladybugs (painted butterflies fly instead), water striders, snowflake icons, page cards, the lantern's second flame, the white line along every bank. `test_land_art.gd` fails on a moving picture with a name nobody has looked at.
+**Tinker Canyon's gears** are seen from the side and half hidden by each other, by grass and by dust, so a flat cut-out would tear as it turns. `godot_land_gears.py` measures the eight painted gears, and `land_gears.gdshader` turns those shapes with their thickness. The colour and light on the metal, the hubs, and the grass, dust and rock in front of them are the painting's own pixels and stay where they were painted. Only the teeth and spokes are worked out by the shader, so look at them beside the painting after any change.
+
+Taken out on 2026-12-27 because they were drawn: flat gears in the canyon (see below), foam clouds, drop icons, dragonflies and ladybugs (painted butterflies fly instead), water striders, snowflake icons, page cards, the lantern's second flame, the white line along every bank. `test_land_art.gd` fails on a moving picture with a name nobody has looked at.
 
 To check a land, put every piece beside the painting at the start, middle and end of its run and ask four things: is it in the painting's style, is its edge clean, does it cover anything it should be behind, and is the painting behind it whole? The list for all 15 maps is in the project files, `land-motion/in-game/after-fourth-review/piece-list.md`.
 
@@ -108,6 +110,7 @@ What cost the time, and what changed:
 - The finished Web and Windows builds were not made. An exported Web pack runs in the desktop engine and shows all 14 lands.
 - Starlit Space still says Math, because `world/graph.ts` does. Tyler picked Science for it on 2026-12-26; change it there and run `npm run godot:data`.
 - `LandScene.NUDGE` moves 22 animals off railings, posts, steps, water and edges onto something solid; each row says why. `godot/test/data/solid_ground.json` outlines the ground at all 57 places, and a test fails when an animal or its shadow leaves it. The web app still has them where they were.
-- Kept still on purpose: Tinker Canyon's gears, and the clouds of Sky Isles, Rainy Wetlands and the Apple Orchard. The gears' moving copies looked flat; the clouds' carried a patch of sky, crossed a tree or ran into an island.
+- Kept still on purpose: the clouds of Sky Isles, Rainy Wetlands and the Apple Orchard. The moving copies carried a patch of sky, crossed a tree or ran into an island. The three far gears in the canyon's dust stand still too.
+- The painted splash halfway down Word Waterfall's left middle fall slides a little and fades back; only seen zoomed in.
 - The rainbow of Word Waterfall, and the water under it, stand still: water sliding there would smear the colours.
 - Moss the turtle and Shelly the hermit crab do not blink (see `scripts/sprites/README.md`).

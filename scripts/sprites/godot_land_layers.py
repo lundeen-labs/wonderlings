@@ -26,7 +26,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
-from godot_land_pieces import DST, SRC, H, W, lift, membrane, polygon
+from godot_land_pieces import DST, SRC, H, W, ellipse, lift, membrane, polygon
 from godot_land_pieces import LANDS as PIECES
 from PIL import Image
 from scipy import ndimage as nd
@@ -59,6 +59,7 @@ class Layers:
     sky: Sky | None = None
     patch: bool = False  # lay `patches/<land>.png` over the painting
     patch_at: tuple = (0, 0)
+    keep: tuple = ()  # x, y, radius: snow on a tree or the grass, not a flake, so it stays as painted
     trim: tuple = ()  # pieces whose rim still shows the sky behind them
     glow: tuple = ()  # outlines of the sky that soft glows drift through
 
@@ -81,6 +82,7 @@ LANDS = {
     "grove": Layers(sky=Sky(sat=0.12, val=0.55, below=200, fade=(640, 730), hole=3000)),
     "polar": Layers(
         snow=True,
+        keep=((779, 740, 21), (1631, 421, 15), (184, 814, 13)),
         dry=[
             ((895, 176), (1078, 176), (1078, 232), (1056, 262), (900, 272)),  # a wooded hill
             *(tip(x, y) for x, y in ((969, 440), (1016, 444), (1242, 456), (1326, 422), (1360, 424), (1395, 420))),
@@ -295,6 +297,9 @@ def mend(land_id):
         k = nd.gaussian_filter(wet.astype(np.float32), 1.5)[..., None]
         plate = plate * k + without_flakes(paint, wet) * (1 - k)
         done.append("snow")
+    for x, y, r in look.keep:
+        k = nd.gaussian_filter(ellipse(x, y, r, r), 1.0)[..., None]
+        plate = plate * (1 - k) + paint * k
     if look.patch:
         patch = Image.open(Path(__file__).parent / "patches" / f"{land_id}.png")
         x, y = look.patch_at

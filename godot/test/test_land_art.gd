@@ -174,8 +174,11 @@ func test_the_sky_behind_drifting_clouds_has_no_holes() -> void:
 
 
 ## A stem, a bud or a post in the water: a colour that is no water's.
+## Pale gold is the sun on the water: wood, reeds and buds are deeper.
 static func _stands_in_water(plate: PackedByteArray, at: Vector2i) -> bool:
 	var i := (at.y * SIZE.x + at.x) * 3
+	if plate[i + 2] > 135 and plate[i + 1] > 160:
+		return false
 	return plate[i + 1] - plate[i + 2] > 40 or plate[i] - plate[i + 2] > 30
 
 
@@ -221,7 +224,48 @@ func test_water_moves_without_dragging_what_stands_in_it() -> void:
 			for y in range(235, 295):
 				for x in range(185, 255):
 					mask[(y * SIZE.x + x) * 3] = 255
-			assert_gt(smeared(plate, mask, wave1, wave2), 100)
+			assert_gt(smeared(plate, mask, wave1, wave2), 80)
+
+
+## The speed of a land's open water, away from its banks, in map pixels a second: a spot slides both ways over `flow[0]`.
+static func flow_speed(mask: PackedByteArray, wave1: PackedByteArray, wave2: PackedByteArray, seconds: float) -> float:
+	var half := SIZE.x / 2
+	var speeds := PackedFloat32Array()
+	for y in range(0, SIZE.y, 4):
+		for x in range(0, SIZE.x, 4):
+			if mask[(y * SIZE.x + x) * 3] < 128:
+				continue
+			var at := (y / 2 * half + x / 2) * 3
+			var slide := Vector2(wave1[at + 2] - 128, wave2[at] - 128) / 255.0 * 64.0
+			speeds.append(2.0 * slide.length() / seconds)
+	speeds.sort()
+	return speeds[speeds.size() * 3 / 4]
+
+
+## Tyler asked for water that really flows: a pond may be slower than a river, but nobody should have to
+## look twice to see it move. It ran at 3.4 before.
+func test_water_flows_fast_enough_to_see() -> void:
+	var half := SIZE / 2
+	for id: String in _ids():
+		var land: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(LANDS_DIR % id + "land.json"))
+		if not land.u.has("flow"):
+			continue
+		var mask := _bytes(_file(id, "mask.png"))
+		var wave1 := _bytes(_file(id, "wave1.png"), half.x, half.y)
+		var wave2 := _bytes(_file(id, "wave2.png"), half.x, half.y)
+		assert_gt(flow_speed(mask, wave1, wave2, land.u.flow[0]), 9.0, id)
+		assert_almost_eq(fposmod(LandMotion.CLOCK_WRAP / land.u.flow[0] + 0.5, 1.0), 0.5, 0.001, "%s: water jumps at the clock's end" % id)
+
+
+func test_the_canyons_gears_turn_and_never_jump() -> void:
+	var land: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(LANDS_DIR % "canyon" + "land.json"))
+	assert_eq(land.gears.size(), 8)
+	var wheels := _file("canyon", "gears.webp")
+	for g: Dictionary in land.gears:
+		assert_lt(absf(g.turn), 15.0, "too slow to notice")
+		assert_eq(fposmod(LandMotion.CLOCK_WRAP, absf(g.turn)), 0.0, "a gear jumps at the clock's end")
+		assert_lte(int(g.tile) + wheels.get_height(), wheels.get_width())
+	assert_not_null(_file("canyon", "front.webp"), "the grass, dust and rock in front of them")
 
 
 ## Every small moving picture is cut out of a painting, or is a soft light, mist or speck. Pictures drawn

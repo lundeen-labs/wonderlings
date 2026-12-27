@@ -83,7 +83,7 @@ LANDS = {
     "sky": Bits(swap={"fluff": ("speck", 0.3)}),
     "grove": Bits(swap=GLINT),
     "town": Bits(drop=("page", "leafpage", "steam0", "steam1", "steam2"), dim={"lamp": 0.6}, names={"pages": "Drifting books", "smoke": "Chimney smoke"}),
-    "canyon": Bits(drop=("flame",), swap=GLINT, dim={"lamp": 0.65}, names={"gears": "Glinting copper gears"}),
+    "canyon": Bits(drop=("flame",), swap=GLINT, dim={"lamp": 0.65}),
     "wetlands": Bits(drop=("strider",), swap={**GLINT, "drop": ("speck", 5), "fluff": ("speck", 0.4)}),
     "reef": Bits(swap={**GLINT, "bub": ("bubble", 1.0)}, numbers={"glow": [8, 0.17], "caus": [0.06, 6, 250, 520]}),
     "polar": Bits(drop=("flake",), swap=GLINT, soften=("breath0", "breath1", "breath2"), numbers={"glow": [14, 0.2]}),

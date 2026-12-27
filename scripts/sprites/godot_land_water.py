@@ -23,25 +23,33 @@ from dataclasses import dataclass, field
 
 import numpy as np
 from godot_land_layers import big_parts, half, painting, read, save
-from godot_land_pieces import DST, H, W, ellipse, lift, polygon
+from godot_land_pieces import DST, H, W, ellipse, lift, membrane, polygon
 from godot_land_pieces import LANDS as PIECES
 from PIL import Image
 from scipy import ndimage as nd
 
 FLOW_PX = 64.0  # the two flow channels hold -32..32 map px
+PACE = 1.8  # seconds one slide takes; it has to divide the land's clock (5040 s)
+LIGHT = 0.24  # how much the light on the water comes and goes
+POND = 9.0  # still water slides this far instead: 10 px a second at the most, less near its banks
+STRETCH = 0.5  # the slide may grow by this much for each px away from a bank; at 1 the ripples there smear
 
 
 @dataclass
 class Water:
-    slide: float = 6.0  # how far still or slow water slides each way, in map px
+    slide: float = 11.0  # how far running water slides each way, in map px: 2 x 11 px in PACE seconds is 12 px a second
     fall: float = 18.0  # and falling water
     green: float = 24.0  # greener than blue by this much is a plant, not water
     red: float = 10.0  # redder than blue by this much is ground, wood or a flower
     blue: float = 8.0  # and rock is the grey that is no bluer than this, unless it is as bright as foam
     foam: float = 165.0
     dry: list = field(default_factory=list)  # outlines that stay still, as painted
+    lit: list = field(default_factory=list)  # outlines of water that the low sun paints gold: it flows from side to side
+    pond: list = field(default_factory=list)  # outlines of still water in a land that also has a river
     calm: list = field(default_factory=list)  # outlines where water only breathes, and does not slide
     rain: bool = False  # painted streaks of rain hang in front of the water
+    flakes: bool = False  # painted snowflakes hang over the water: real ones fall there, so these go
+    wipe: tuple = ()  # x, y, radius: the last of a painted bubble that was lifted
     whole: bool = False  # nothing was cut out of this painting: all of it comes back
 
 
@@ -54,6 +62,16 @@ RAINBOW = (
 # Rain rings with the drops still over them: they would be seen twice if they slid
 RAIN_POND = ((440, 460), (520, 415), (740, 405), (760, 470), (840, 560), (790, 690), (520, 680), (440, 560))
 
+# Between the banks, the pier and its posts
+SUNLIT_LAKE = (
+    (1170, 203), (1255, 199), (1275, 187), (1300, 180), (1400, 184), (1478, 198), (1440, 208), (1413, 219), (1440, 229),
+    (1520, 240), (1518, 246), (1497, 245), (1494, 255), (1515, 262), (1500, 275), (1475, 287), (1446, 290), (1440, 270),
+    (1414, 270), (1410, 296), (1368, 286), (1366, 252), (1340, 248), (1338, 266), (1318, 274), (1300, 270), (1291, 280),
+    (1262, 291), (1240, 292), (1180, 305),
+)
+LILY_POND = ((100, 0), (800, 0), (800, 420), (100, 420))
+
+
 def ring(x, y, r):
     return tuple((x + r * np.cos(a), y + r * np.sin(a)) for a in np.linspace(0, 2 * np.pi, 24, endpoint=False))
 
@@ -65,10 +83,13 @@ SWIMMERS = [
 ]
 
 LANDS = {
-    **{name: Water() for name in ("space", "sky", "polar", "orchard", "savanna", "desert")},
-    **{name: Water(whole=True) for name in ("jungle", "canopy")},
-    "wetlands": Water(whole=True, rain=True, calm=[RAIN_POND]),
-    "reef": Water(dry=SWIMMERS),
+    **{name: Water() for name in ("space", "sky", "savanna")},
+    "polar": Water(flakes=True),
+    **{name: Water(slide=POND) for name in ("orchard", "desert")},
+    "canopy": Water(whole=True),
+    "jungle": Water(whole=True, pond=[LILY_POND]),
+    "wetlands": Water(whole=True, rain=True, calm=[RAIN_POND], lit=[SUNLIT_LAKE]),
+    "reef": Water(dry=SWIMMERS, wipe=((147, 98, 23), (792, 284, 11))),
     "waterfall": Water(whole=True, dry=[RAINBOW]),
 }
 
@@ -100,6 +121,18 @@ def own_colour(paint, look):
     r, g, b = (paint[..., k] for k in range(3))
     seen = (g - b > look.green) | (r - b > look.red) | ((b - r < look.blue) & (paint.max(-1) < look.foam))
     return big_parts(seen, 5)
+
+
+def dots(paint):
+    """Snowflakes over the water: small, pale and round, where a ripple is long."""
+    light = paint.mean(-1)
+    parts, _ = nd.label(light - nd.grey_opening(light, (13, 13)) > 24)
+    out = np.zeros((H, W), bool)
+    for n, at in enumerate(nd.find_objects(parts), 1):
+        dot = parts[at] == n
+        if max(dot.shape) <= 13 and max(dot.shape) <= 1.5 * min(dot.shape) + 1 and dot.mean() > 0.55:
+            out[at] |= dot
+    return nd.binary_dilation(out, iterations=2)
 
 
 def streaks(paint):
@@ -164,6 +197,11 @@ def flow(land_id):
     k = nd.gaussian_filter(back.astype(np.float32), 2.0)[..., None]
     plate = plate * (1 - k) + paint * k
 
+    if look.flakes:
+        plate = membrane(plate, dots(plate) & old)
+    for x, y, r in look.wipe:
+        plate = membrane(plate, ellipse(x, y, r, r) > 0.5)
+
     dry = own_colour(plate, look)
     for outline in look.dry:
         dry |= polygon(outline) > 0.5
@@ -172,20 +210,29 @@ def flow(land_id):
     # a pool turns into the fall it runs over little by little
     share = nd.gaussian_filter(mask[..., 1], 7) / (nd.gaussian_filter(mask[..., :2].sum(-1), 7) + 1e-3)
     # further from what stands in a fall: its shadow would be drawn out with the water
-    wet = old & ~nd.binary_dilation(dry, iterations=2) & ~(nd.binary_dilation(big_parts(dry, 60), iterations=6) & (share > 0.3))
+    lit = np.logical_or.reduce([polygon(outline) > 0.5 for outline in look.lit] or [np.zeros((H, W), bool)])
+    run[lit] = (-1.0, 0.0)
+    dry &= ~lit
+    if look.rain:
+        dry |= lit & streaks(plate)
+    wet = (old | lit) & ~nd.binary_dilation(dry, iterations=2) & ~(nd.binary_dilation(big_parts(dry, 60), iterations=6) & (share > 0.3))
     wet = big_parts(nd.binary_opening(wet), 60)
     soft = np.clip(nd.gaussian_filter(nd.binary_erosion(wet, border_value=1).astype(np.float32), 1.0) * 1.15, 0, 1) * wet
     out = np.dstack([soft * (1 - share), soft * share, np.zeros((H, W))]) * 255
 
-    far = reach(wet, run, look.fall)
-    size = np.minimum(far, look.slide * (1 - share) + look.fall * share)
+    far = reach(wet, run, max(look.fall, look.slide / STRETCH))
+    pace = np.full((H, W), look.slide, np.float32)
+    for outline in look.pond:
+        pace += (POND - pace) * nd.gaussian_filter(polygon(outline), 6)
+    # falls may stretch as they speed up; still and running water may not
+    size = np.minimum(far * (STRETCH + (1 - STRETCH) * share), pace * (1 - share) + look.fall * share)
     for outline in look.calm:
         size *= 1 - nd.gaussian_filter(polygon(outline), 6)
     v = run * size[..., None]
     wave1[..., 2] = np.round(half(v[..., 0]) / FLOW_PX * 255 + 128)
     wave2[..., 0] = np.round(half(v[..., 1]) / FLOW_PX * 255 + 128)
 
-    data["u"]["flow"] = [3.5, 0.9, 0.07, 0.12]
+    data["u"]["flow"] = [PACE, 0.9, LIGHT, 0.12]
     for name, pixels in (("plate.webp", plate), ("mask.png", out), ("wave1.png", wave1), ("wave2.png", wave2)):
         save(folder / name, pixels)
     (folder / "land.json").write_text(json.dumps(data, separators=(",", ":")))

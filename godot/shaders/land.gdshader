@@ -57,6 +57,14 @@ vec3 stream(vec2 uv, vec2 slide, float per, float late) {
 	vec3 b = textureLod(uPlate, uv - slide * (2.0 * v - 1.0) / MAPSZ, 0.0).rgb;
 	return mix(b, a, 1.0 - abs(2.0 * u - 1.0));
 }
+// Light on open water: wide soft patches that come and go, strongest on the painter's own bright ripples.
+// The two clocks are the land's own, so it loops.
+float glitter(vec2 px) {
+	vec2 q = px * vec2(0.034, 0.083);
+	q += 0.9 * vec2(sin(q.y * 1.3 + 2.1) + 0.6 * turn_cos.x, sin(q.x * 1.7 + 0.4) + 0.6 * turn_sin.x);
+	float n = 0.5 + 0.5 * sin(q.x + 1.3 * sin(q.y * 0.61)) * cos(q.y + 1.1 * sin(q.x * 0.73));
+	return n * n - 0.2; // mostly light, hardly any shade: a dark patch on foam looks like dirt
+}
 vec3 landColor(vec2 uv) {
 	vec2 px = uv * MAPSZ;
 	vec2 m = texture(uMask, uv).rg;
@@ -93,11 +101,12 @@ vec3 landColor(vec2 uv) {
 	vec3 c = texture(uPlate, uv - d / MAPSZ).rgb;
 	if (wat + fall > 0.0) {
 		vec2 slide = (vec2(w.b, g2.r) - vec2(0.50196)) * 64.0;
-		vec2 wave = (w.rg * 2.0 - 1.0) * min(1.0, length(slide) / 6.0); // no light runs where the water holds still
+		vec3 wave = vec3(w.rg * 2.0 - 1.0, 1.0) * min(1.0, length(slide) / 6.0); // no light runs where the water holds still
 		if (wat > 0.0) {
 			float late = 0.5 + 0.25 * sin(px.x * 0.021 + px.y * 0.013) + 0.25 * sin(px.y * 0.031 - px.x * 0.009);
-			float h = wave.x * turn_cos.x - wave.y * turn_sin.x;
-			vec3 wc = stream(uv, slide, uFlow.x, late) * (1.0 + uFlow.z * h + 0.16 * ring);
+			vec3 wc = stream(uv, slide, uFlow.x, late);
+			wc *= 1.0 + 0.16 * ring;
+			wc += wc * (1.0 - wc) * 2.0 * uFlow.z * wave.z * glitter(px) * (0.9 + 1.1 * smoothstep(0.35, 0.8, wc.g)); // never burns out
 			c = mix(c, wc, wat);
 		}
 		if (fall > 0.0) {
