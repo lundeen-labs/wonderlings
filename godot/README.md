@@ -21,7 +21,8 @@ with `winget install GodotEngine.GodotEngine`.
 |---|---|
 | `.gitignore`, `icon.svg`, `icon.svg.import` | Godot project ignores and launcher icon (`project.godot`, `export_presets.cfg`). |
 | `assets/` | Shared painted environments and prop-free animated Jungle cast sprites (`npm run godot:assets`). |
-| `shaders/` | Unified GL Compatibility shaders (`living_environment.gdshader`, `unified_character.gdshader`). |
+| `assets/lands/` | The 14 moving land maps, 8 files each (`docs/product/moving-lands.md`). |
+| `shaders/` | Moving-land shaders and unified GL Compatibility shaders (`living_environment.gdshader`, `unified_character.gdshader`). |
 | `scenes/` | Root `main.tscn` Godot scene. |
 | `scripts/world/` | `living_jungle.gd`, `jungle_station.gd`, `jungle_character.gd` — 2.5D layered Jungle Trail & Canopy Glade engine with terrain shaders, lively facial micro-expressions, and round-robin invitations. |
 | `scripts/core/` | `skills.gd` (skill graph, regions, locks), `content.gd` (every item family), `mastery.gd` (BKT + item selection, no-repeat), `story.gd` (each place's animal asks, process praise, answer keys, hints) |
@@ -31,6 +32,8 @@ with `winget install GodotEngine.GodotEngine`.
 | `assets/` | painted frames and land maps copied in by `godot_import.py` (`assets/animals/` and `assets/lands/` are git-ignored; the living-world `assets/sprites/` are tracked; see `assets/README.md`) |
 | `test/` | GUT 9.7.1 tests: core logic, every board, the activity flow, map locks, web parity, the save migration, AnimalActor, and the living 2.5D world engine |
 | `tools/verify.sh` | import + all tests + a windowed autoplay of every region with screenshots |
+| `tools/time_jungle.gd` | frame time of both Jungle maps (windowed, vsync off) |
+| `tools/land_thumbs.gd` | takes the "All lands" pictures from the moving maps |
 
 ## Data from the web app
 
@@ -86,6 +89,9 @@ then `app_userdata/Mathlings/mathlings_save.json`) to the new path, once, and ne
 file. `test/test_save_migration.gd` checks it in a throwaway folder.
 
 ## Progress Log
+
+### 2026-12-26
+- All 14 lands move in the game: the Jungle trail map under its stations, and the other 13 behind an "All lands" button, each with its animals on their stages. Those 13 have no activities here yet. The Web pack grows from 36 MB to 51 MB. Not timed on a tablet or phone.
 
 ### 2026-12-10
 - Upgraded `godot/` into a unified 2.5D engine (`shaders/`, `scripts/world/`, `assets/`) combining painted Jungle Trail & Canopy Glade habitats, animated prop-free sprites, terrain-tinted rim/bounce shaders, foreground foliage occlusion, pollen particles, default-live motion (`Game.play_motion = true`), and full `test_parity.gd` / `test_living_world.gd` coverage.

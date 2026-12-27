@@ -1,0 +1,893 @@
+{
+  "lands": [
+    {
+      "land_id": "jungle",
+      "name": "Wonderlings Jungle",
+      "subject": "Math",
+      "subject_colour": "#0072B2",
+      "places": [
+        {
+          "place_id": "number_meadow",
+          "name": "Banana Grove",
+          "topic": "Counting",
+          "guide_id": "beaker",
+          "guide_name": "Beaker the Monkey",
+          "hello": "Ooh! I am Beaker the Monkey. Wow, let's count!",
+          "stage": null
+        },
+        {
+          "place_id": "fact_forest",
+          "name": "Lily Pond",
+          "topic": "Adding to 20",
+          "guide_id": "rhythm",
+          "guide_name": "Rhythm the Frog",
+          "hello": "Plip, plop! I am Rhythm the Frog. Hop, hop, hooray!",
+          "stage": null
+        },
+        {
+          "place_id": "place_valley",
+          "name": "Tower Cliffs",
+          "topic": "Tens & Ones",
+          "guide_id": "atlas",
+          "guide_name": "Atlas the Gorilla",
+          "hello": "Hmm-hmm. I am Atlas the Gorilla. Let's build it together.",
+          "stage": null
+        },
+        {
+          "place_id": "balance_bay",
+          "name": "Seesaw River",
+          "topic": "Equal Sides",
+          "guide_id": "pixel",
+          "guide_name": "Pixel the Chameleon",
+          "hello": "Blink, blink! I am Pixel the Chameleon. A puzzle for us!",
+          "stage": null
+        },
+        {
+          "place_id": "jaguar_rocks",
+          "name": "Jaguar Rocks",
+          "topic": "Quick Looks",
+          "guide_id": "sage",
+          "guide_name": "Sage the Jaguar",
+          "hello": "Mrrr. I am Sage the Jaguar. One quick look!",
+          "stage": null
+        },
+        {
+          "place_id": "toucan_treetops",
+          "name": "Toucan Treetops",
+          "topic": "Patterns & Sorting",
+          "guide_id": "palette",
+          "guide_name": "Palette the Toucan",
+          "hello": "Kraa! I am Palette the Toucan. What comes next?",
+          "stage": null
+        },
+        {
+          "place_id": "hammock_hollow",
+          "name": "Hammock Hollow",
+          "topic": "Adding & Taking Away",
+          "guide_id": "zen",
+          "guide_name": "Zen the Sloth",
+          "hello": "Mmm, slowly. I am Zen the Sloth. Slowly, one at a time.",
+          "stage": null
+        },
+        {
+          "place_id": "butterfly_meadow",
+          "name": "Butterfly Meadow",
+          "topic": "Heavier & Lighter",
+          "guide_id": "journey",
+          "guide_name": "Journey the Butterfly",
+          "hello": "Flutter, flutter! I am Journey the Butterfly. Which one is heavier?",
+          "stage": null
+        },
+        {
+          "place_id": "parrot_perch",
+          "name": "Parrot Perch",
+          "topic": "Above & Below",
+          "guide_id": "echo",
+          "guide_name": "Echo the Parrot",
+          "hello": "Squawk! Squawk! I am Echo the Parrot. Where does it go? Where does it go?",
+          "stage": null
+        }
+      ]
+    },
+    {
+      "land_id": "reef",
+      "name": "Coral Reef",
+      "subject": "Math",
+      "subject_colour": "#0072B2",
+      "places": [
+        {
+          "place_id": "shell_beach",
+          "name": "Shell Beach",
+          "topic": "Taking Away",
+          "guide_id": "shelly",
+          "guide_name": "Shelly the Hermit Crab",
+          "hello": "Click, clack! I am Shelly the Hermit Crab. Let's look in the pools!",
+          "stage": {
+            "x": 310,
+            "y": 735
+          }
+        },
+        {
+          "place_id": "kelp_forest",
+          "name": "Kelp Forest",
+          "topic": "Subtracting to 20",
+          "guide_id": "otto",
+          "guide_name": "Otto the Sea Otter",
+          "hello": "Splish! I am Otto the Sea Otter. Hold on, float together!",
+          "stage": {
+            "x": 465,
+            "y": 315
+          }
+        },
+        {
+          "place_id": "coral_garden",
+          "name": "Coral Garden",
+          "topic": "Story Problems",
+          "guide_id": "clementine",
+          "guide_name": "Clementine the Clownfish",
+          "hello": "Bloop! I am Clementine the Clownfish. Swim with me!",
+          "stage": {
+            "x": 1210,
+            "y": 300
+          }
+        },
+        {
+          "place_id": "octopus_cave",
+          "name": "Octopus Cave",
+          "topic": "Counting to 120",
+          "guide_id": "inky",
+          "guide_name": "Inky the Octopus",
+          "hello": "Wiggle, wiggle! I am Inky the Octopus. Eight arms, lots of counting!",
+          "stage": {
+            "x": 1330,
+            "y": 745
+          }
+        }
+      ]
+    },
+    {
+      "land_id": "sky",
+      "name": "Sky Isles",
+      "subject": "Math",
+      "subject_colour": "#0072B2",
+      "places": [
+        {
+          "place_id": "cloud_meadow",
+          "name": "Cloud Meadow",
+          "topic": "Graphs",
+          "guide_id": "bluebell",
+          "guide_name": "Bluebell the Bluebird",
+          "hello": "Tweet, tweet! I am Bluebell the Bluebird. Let's sort them out!",
+          "stage": {
+            "x": 380,
+            "y": 640
+          }
+        },
+        {
+          "place_id": "kite_ridge",
+          "name": "Kite Ridge",
+          "topic": "Measuring Length",
+          "guide_id": "albert",
+          "guide_name": "Albert the Albatross",
+          "hello": "Whoosh! I am Albert the Albatross. Let's measure it!",
+          "stage": {
+            "x": 470,
+            "y": 255
+          }
+        },
+        {
+          "place_id": "balloon_port",
+          "name": "Balloon Port",
+          "topic": "Skip Counting",
+          "guide_id": "hummy",
+          "guide_name": "Hummy the Hummingbird",
+          "hello": "Hmmmmm! I am Hummy the Hummingbird. Quick count, by fives!",
+          "stage": {
+            "x": 1130,
+            "y": 330
+          }
+        },
+        {
+          "place_id": "sundial_peak",
+          "name": "Sundial Peak",
+          "topic": "Telling Time",
+          "guide_id": "gus",
+          "guide_name": "Gus the Goose",
+          "hello": "Honk! I am Gus the Goose. Right on time!",
+          "stage": {
+            "x": 1250,
+            "y": 690
+          }
+        }
+      ]
+    },
+    {
+      "land_id": "desert",
+      "name": "Sunny Desert",
+      "subject": "Math",
+      "subject_colour": "#0072B2",
+      "places": [
+        {
+          "place_id": "oasis",
+          "name": "Oasis",
+          "topic": "Shapes",
+          "guide_id": "cammie",
+          "guide_name": "Cammie the Camel",
+          "hello": "Hrrumph! I am Cammie the Camel. Find the shape!",
+          "stage": {
+            "x": 330,
+            "y": 730
+          }
+        },
+        {
+          "place_id": "cactus_garden",
+          "name": "Cactus Garden",
+          "topic": "Shape Sides & Corners",
+          "guide_id": "rosie",
+          "guide_name": "Rosie the Roadrunner",
+          "hello": "Beep, beep! I am Rosie the Roadrunner. Count the sides!",
+          "stage": {
+            "x": 470,
+            "y": 360
+          }
+        },
+        {
+          "place_id": "dune_ridge",
+          "name": "Dune Ridge",
+          "topic": "Building Shapes",
+          "guide_id": "finn",
+          "guide_name": "Finn the Fennec Fox",
+          "hello": "Yip! I am Finn the Fennec Fox. Let's fit them together!",
+          "stage": {
+            "x": 1200,
+            "y": 360
+          }
+        },
+        {
+          "place_id": "sunset_tent",
+          "name": "Sunset Tent",
+          "topic": "Equal Shares",
+          "guide_id": "tilly",
+          "guide_name": "Tilly the Tortoise",
+          "hello": "Slow and steady. I am Tilly the Tortoise. Fair shares for all!",
+          "stage": {
+            "x": 1270,
+            "y": 760
+          }
+        }
+      ]
+    },
+    {
+      "land_id": "mountains",
+      "name": "Snowy Mountains",
+      "subject": "Math",
+      "subject_colour": "#0072B2",
+      "places": [
+        {
+          "place_id": "switchback_trail",
+          "name": "Switchback Trail",
+          "topic": "Hundreds",
+          "guide_id": "gracie",
+          "guide_name": "Gracie the Mountain Goat",
+          "hello": "Maa! I am Gracie the Mountain Goat. One big step at a time!",
+          "stage": {
+            "x": 350,
+            "y": 650
+          }
+        },
+        {
+          "place_id": "pine_hollow",
+          "name": "Pine Hollow",
+          "topic": "Adding to 1000",
+          "guide_id": "marty",
+          "guide_name": "Marty the Marmot",
+          "hello": "Wheep! I am Marty the Marmot. Stack them up!",
+          "stage": {
+            "x": 540,
+            "y": 380
+          }
+        },
+        {
+          "place_id": "snow_lodge",
+          "name": "Snow Lodge",
+          "topic": "Subtracting to 1000",
+          "guide_id": "luna",
+          "guide_name": "Luna the Snow Leopard",
+          "hello": "Prrr. I am Luna the Snow Leopard. Let's work it out.",
+          "stage": {
+            "x": 1110,
+            "y": 380
+          }
+        },
+        {
+          "place_id": "summit_market",
+          "name": "Summit Market",
+          "topic": "Money",
+          "guide_id": "yuki",
+          "guide_name": "Yuki the Yak",
+          "hello": "Mmmrr. I am Yuki the Yak. Count your coins!",
+          "stage": {
+            "x": 1250,
+            "y": 690
+          }
+        }
+      ]
+    },
+    {
+      "land_id": "savanna",
+      "name": "Sunny Savanna",
+      "subject": "Math",
+      "subject_colour": "#0072B2",
+      "places": [
+        {
+          "place_id": "acacia_shade",
+          "name": "Acacia Shade",
+          "topic": "Odd, Even & Arrays",
+          "guide_id": "mo",
+          "guide_name": "Mo the Meerkat",
+          "hello": "Peep! I am Mo the Meerkat. Rows and rows!",
+          "stage": {
+            "x": 420,
+            "y": 720
+          }
+        },
+        {
+          "place_id": "waterhole",
+          "name": "Waterhole",
+          "topic": "Equal Groups",
+          "guide_id": "gigi",
+          "guide_name": "Gigi the Giraffe",
+          "hello": "Hmm-mmm. I am Gigi the Giraffe. Groups of the same!",
+          "stage": {
+            "x": 520,
+            "y": 380
+          }
+        },
+        {
+          "place_id": "termite_towers",
+          "name": "Termite Towers",
+          "topic": "Sharing & Grouping",
+          "guide_id": "ziggy",
+          "guide_name": "Ziggy the Zebra",
+          "hello": "Neigh! I am Ziggy the Zebra. Share it out!",
+          "stage": {
+            "x": 1080,
+            "y": 360
+          }
+        },
+        {
+          "place_id": "baobab_bridge",
+          "name": "Baobab Bridge",
+          "topic": "Times Facts",
+          "guide_id": "leo",
+          "guide_name": "Leo the Lion Cub",
+          "hello": "Rrroar! I am Leo the Lion Cub. Break it into easy parts!",
+          "stage": {
+            "x": 1150,
+            "y": 790
+          }
+        }
+      ]
+    },
+    {
+      "land_id": "polar",
+      "name": "Polar Ice",
+      "subject": "Math",
+      "subject_colour": "#0072B2",
+      "places": [
+        {
+          "place_id": "igloo_village",
+          "name": "Igloo Village",
+          "topic": "Area & Perimeter",
+          "guide_id": "frost",
+          "guide_name": "Frost the Arctic Fox",
+          "hello": "Yip, yip! I am Frost the Arctic Fox. Cover every square!",
+          "stage": {
+            "x": 560,
+            "y": 775
+          }
+        },
+        {
+          "place_id": "puffin_cliffs",
+          "name": "Puffin Cliffs",
+          "topic": "Unit Fractions",
+          "guide_id": "poppy",
+          "guide_name": "Poppy the Puffin",
+          "hello": "Purr-uh! I am Poppy the Puffin. One equal part!",
+          "stage": {
+            "x": 400,
+            "y": 280
+          }
+        },
+        {
+          "place_id": "aurora_pond",
+          "name": "Aurora Pond",
+          "topic": "Fractions on a Line",
+          "guide_id": "bo",
+          "guide_name": "Bo the Polar Bear Cub",
+          "hello": "Hruff! I am Bo the Polar Bear Cub. Hop along the floes!",
+          "stage": {
+            "x": 1230,
+            "y": 310
+          }
+        },
+        {
+          "place_id": "whale_bay",
+          "name": "Whale Bay",
+          "topic": "Equal Fractions",
+          "guide_id": "bella",
+          "guide_name": "Bella the Beluga",
+          "hello": "Wheee-oo! I am Bella the Beluga. Same size, new name!",
+          "stage": {
+            "x": 1220,
+            "y": 680
+          }
+        }
+      ]
+    },
+    {
+      "land_id": "space",
+      "name": "Starlit Space",
+      "subject": "Math",
+      "subject_colour": "#0072B2",
+      "places": [
+        {
+          "place_id": "moon_garden",
+          "name": "Moon Garden",
+          "topic": "Rounding",
+          "guide_id": "lumi",
+          "guide_name": "Lumi the Luna Moth",
+          "hello": "Flit, flit! I am Lumi the Luna Moth. Which is closer?",
+          "stage": {
+            "x": 460,
+            "y": 790
+          }
+        },
+        {
+          "place_id": "planet_parade",
+          "name": "Planet Parade",
+          "topic": "Elapsed Time",
+          "guide_id": "orbit",
+          "guide_name": "Orbit the Owl",
+          "hello": "Hoo-hoo! I am Orbit the Owl. How long did it take?",
+          "stage": {
+            "x": 590,
+            "y": 360
+          }
+        },
+        {
+          "place_id": "comet_slide",
+          "name": "Comet Slide",
+          "topic": "Line Plots",
+          "guide_id": "nova",
+          "guide_name": "Nova the Bat",
+          "hello": "Eep, eep! I am Nova the Bat. Mark it on the line!",
+          "stage": {
+            "x": 1150,
+            "y": 370
+          }
+        },
+        {
+          "place_id": "star_bridge",
+          "name": "Star Bridge",
+          "topic": "Number Patterns",
+          "guide_id": "twinkle",
+          "guide_name": "Twinkle the Firefly",
+          "hello": "Glow, glow! I am Twinkle the Firefly. Find the rule!",
+          "stage": {
+            "x": 1180,
+            "y": 700
+          }
+        }
+      ]
+    },
+    {
+      "land_id": "waterfall",
+      "name": "Word Waterfall",
+      "subject": "Reading",
+      "subject_colour": "#E69F00",
+      "places": [
+        {
+          "place_id": "rhyme_rocks",
+          "name": "Rhyme Rocks",
+          "topic": "Rhymes",
+          "guide_id": "dash",
+          "guide_name": "Dash the Dipper",
+          "hello": "Bob, bob! I am Dash the Dipper. Say it back to me!",
+          "stage": {
+            "x": 310,
+            "y": 710
+          }
+        },
+        {
+          "place_id": "drum_ledge",
+          "name": "Drum Ledge",
+          "topic": "Word Beats",
+          "guide_id": "kip",
+          "guide_name": "Kip the Kingfisher",
+          "hello": "Rattle-tat! I am Kip the Kingfisher. Clap the beats with me!",
+          "stage": {
+            "x": 300,
+            "y": 255
+          }
+        },
+        {
+          "place_id": "sound_pools",
+          "name": "Sound Pools",
+          "topic": "First, Last & Middle Sounds",
+          "guide_id": "paddle",
+          "guide_name": "Paddle the Platypus",
+          "hello": "Paddle, paddle! I am Paddle the Platypus. Listen slowly, one sound at a time.",
+          "stage": {
+            "x": 850,
+            "y": 230
+          }
+        },
+        {
+          "place_id": "box_bridge",
+          "name": "Box Bridge",
+          "topic": "Sounds in a Word",
+          "guide_id": "sal",
+          "guide_name": "Sal the Salmon",
+          "hello": "Swish! I am Sal the Salmon. One sound in each box!",
+          "stage": {
+            "x": 850,
+            "y": 700
+          }
+        },
+        {
+          "place_id": "slide_rapids",
+          "name": "Slide Rapids",
+          "topic": "Blending Sounds",
+          "guide_id": "ripple",
+          "guide_name": "Ripple the River Otter",
+          "hello": "Wheee! I am Ripple the River Otter. Slide the sounds together!",
+          "stage": {
+            "x": 1300,
+            "y": 710
+          }
+        },
+        {
+          "place_id": "swap_spring",
+          "name": "Swap Spring",
+          "topic": "Swapping Sounds",
+          "guide_id": "nell",
+          "guide_name": "Nell the Newt",
+          "hello": "Blip! I am Nell the Newt. Change one sound, make a new word!",
+          "stage": {
+            "x": 1390,
+            "y": 320
+          }
+        }
+      ]
+    },
+    {
+      "land_id": "orchard",
+      "name": "Alphabet Orchard",
+      "subject": "Reading",
+      "subject_colour": "#E69F00",
+      "places": [
+        {
+          "place_id": "letter_garden",
+          "name": "Letter Garden",
+          "topic": "Letters",
+          "guide_id": "bea",
+          "guide_name": "Bea the Honeybee",
+          "hello": "Buzz, buzz! I am Bea the Honeybee. Trace it with me!",
+          "stage": {
+            "x": 290,
+            "y": 725
+          }
+        },
+        {
+          "place_id": "tile_workshop",
+          "name": "Tile Workshop",
+          "topic": "Building Words",
+          "guide_id": "nutmeg",
+          "guide_name": "Nutmeg the Squirrel",
+          "hello": "Chitter-chatter! I am Nutmeg the Squirrel. Let's build a word!",
+          "stage": {
+            "x": 420,
+            "y": 325
+          }
+        },
+        {
+          "place_id": "word_ladder",
+          "name": "Word Ladder",
+          "topic": "Word Chains",
+          "guide_id": "inchy",
+          "guide_name": "Inchy the Inchworm",
+          "hello": "Inch, inch! I am Inchy the Inchworm. One step, one new word.",
+          "stage": {
+            "x": 900,
+            "y": 575
+          }
+        },
+        {
+          "place_id": "vowel_switch",
+          "name": "Vowel Switch",
+          "topic": "Long & Short Vowels",
+          "guide_id": "hazel",
+          "guide_name": "Hazel the Hedgehog",
+          "hello": "Snuffle, snuffle! I am Hazel the Hedgehog. Listen to the middle sound!",
+          "stage": {
+            "x": 1200,
+            "y": 370
+          }
+        },
+        {
+          "place_id": "digraph_docks",
+          "name": "Digraph Docks",
+          "topic": "Two Letters, One Sound",
+          "guide_id": "dabble",
+          "guide_name": "Dabble the Duck",
+          "hello": "Quack, quack! I am Dabble the Duck. Two letters, one sound!",
+          "stage": {
+            "x": 1370,
+            "y": 745
+          }
+        }
+      ]
+    },
+    {
+      "land_id": "town",
+      "name": "Storybook Town",
+      "subject": "Reading",
+      "subject_colour": "#E69F00",
+      "places": [
+        {
+          "place_id": "sight_word_stones",
+          "name": "Sight Word Stones",
+          "topic": "Sight Words",
+          "guide_id": "penny",
+          "guide_name": "Penny the Pigeon",
+          "hello": "Coo, coo! I am Penny the Pigeon. Look, say, and remember.",
+          "stage": {
+            "x": 330,
+            "y": 650
+          }
+        },
+        {
+          "place_id": "picture_match_market",
+          "name": "Picture Match Market",
+          "topic": "Read & Match",
+          "guide_id": "roxie",
+          "guide_name": "Roxie the Raccoon",
+          "hello": "Chirr, chirr! I am Roxie the Raccoon. Read it, then find it!",
+          "stage": {
+            "x": 380,
+            "y": 335
+          }
+        },
+        {
+          "place_id": "syllable_mill",
+          "name": "Syllable Mill",
+          "topic": "Big Words",
+          "guide_id": "millie",
+          "guide_name": "Millie the Dormouse",
+          "hello": "Squeak! I am Millie the Dormouse. Big words, small parts!",
+          "stage": {
+            "x": 830,
+            "y": 555
+          }
+        },
+        {
+          "place_id": "act_it_out_stage",
+          "name": "Act-It-Out Stage",
+          "topic": "Sentences",
+          "guide_id": "ollie",
+          "guide_name": "Ollie the Opossum",
+          "hello": "Ta-da! I am Ollie the Opossum. Read it, then act it!",
+          "stage": {
+            "x": 1250,
+            "y": 360
+          }
+        },
+        {
+          "place_id": "echo_library",
+          "name": "Echo Library",
+          "topic": "Read It Again",
+          "guide_id": "mimi",
+          "guide_name": "Mimi the Mockingbird",
+          "hello": "Tweedle-dee! I am Mimi the Mockingbird. Read it again, with me!",
+          "stage": {
+            "x": 1350,
+            "y": 775
+          }
+        }
+      ]
+    },
+    {
+      "land_id": "grove",
+      "name": "Discovery Grove",
+      "subject": "Science",
+      "subject_colour": "#009E73",
+      "places": [
+        {
+          "place_id": "needs_garden",
+          "name": "Needs Garden",
+          "topic": "What Living Things Need",
+          "guide_id": "dottie",
+          "guide_name": "Dottie the Ladybug",
+          "hello": "Tip, tap! I am Dottie the Ladybug. What does it need to grow?",
+          "stage": {
+            "x": 350,
+            "y": 680
+          }
+        },
+        {
+          "place_id": "habitat_hills",
+          "name": "Habitat Hills",
+          "topic": "Homes for Animals",
+          "guide_id": "clover",
+          "guide_name": "Clover the Rabbit",
+          "hello": "Thump, thump! I am Clover the Rabbit. Who lives here?",
+          "stage": {
+            "x": 420,
+            "y": 330
+          }
+        },
+        {
+          "place_id": "seed_trail",
+          "name": "Seed Trail",
+          "topic": "How Plants Grow",
+          "guide_id": "chip",
+          "guide_name": "Chip the Chipmunk",
+          "hello": "Chip, chip! I am Chip the Chipmunk. Let's test it!",
+          "stage": {
+            "x": 1220,
+            "y": 380
+          }
+        },
+        {
+          "place_id": "family_nest",
+          "name": "Family Nest",
+          "topic": "Parents & Babies",
+          "guide_id": "rory",
+          "guide_name": "Rory the Robin",
+          "hello": "Cheer-up! I am Rory the Robin. Let's find the families.",
+          "stage": {
+            "x": 1420,
+            "y": 755
+          }
+        }
+      ]
+    },
+    {
+      "land_id": "canyon",
+      "name": "Tinker Canyon",
+      "subject": "Science",
+      "subject_colour": "#009E73",
+      "places": [
+        {
+          "place_id": "push_park",
+          "name": "Push Park",
+          "topic": "Pushes & Pulls",
+          "guide_id": "bruno",
+          "guide_name": "Bruno the Bighorn",
+          "hello": "Baa-bump! I am Bruno the Bighorn. Push it, or pull it?",
+          "stage": {
+            "x": 300,
+            "y": 740
+          }
+        },
+        {
+          "place_id": "warm_ledge",
+          "name": "Warm Ledge",
+          "topic": "Sun & Heat",
+          "guide_id": "sunny",
+          "guide_name": "Sunny the Lizard",
+          "hello": "Ahh, sunshine! I am Sunny the Lizard. Feel the sun, slowly.",
+          "stage": {
+            "x": 380,
+            "y": 320
+          }
+        },
+        {
+          "place_id": "glow_cave",
+          "name": "Glow Cave",
+          "topic": "Light",
+          "guide_id": "ringo",
+          "guide_name": "Ringo the Ringtail",
+          "hello": "Peep, peep! I am Ringo the Ringtail. Let the light shine in!",
+          "stage": {
+            "x": 830,
+            "y": 530
+          }
+        },
+        {
+          "place_id": "drum_hollow",
+          "name": "Drum Hollow",
+          "topic": "Sound & Signals",
+          "guide_id": "tucker",
+          "guide_name": "Tucker the Woodpecker",
+          "hello": "Rat-a-tat! I am Tucker the Woodpecker. Feel the drum shake!",
+          "stage": {
+            "x": 1360,
+            "y": 400
+          }
+        },
+        {
+          "place_id": "materials_market",
+          "name": "Materials Market",
+          "topic": "Materials",
+          "guide_id": "patch",
+          "guide_name": "Patch the Pack Rat",
+          "hello": "Ooh, shiny! I am Patch the Pack Rat. What is it made of?",
+          "stage": {
+            "x": 1300,
+            "y": 760
+          }
+        }
+      ]
+    },
+    {
+      "land_id": "wetlands",
+      "name": "Rainy Wetlands",
+      "subject": "Science",
+      "subject_colour": "#009E73",
+      "places": [
+        {
+          "place_id": "weather_tower",
+          "name": "Weather Tower",
+          "topic": "Weather",
+          "guide_id": "hattie",
+          "guide_name": "Hattie the Heron",
+          "hello": "Frahnk! I am Hattie the Heron. Rain or shine, let's count!",
+          "stage": {
+            "x": 215,
+            "y": 545
+          }
+        },
+        {
+          "place_id": "sun_moon_hill",
+          "name": "Sun & Moon Hill",
+          "topic": "Sun, Moon & Seasons",
+          "guide_id": "moss",
+          "guide_name": "Moss the Turtle",
+          "hello": "Plunk! I am Moss the Turtle. Watch the sky, slowly.",
+          "stage": {
+            "x": 450,
+            "y": 290
+          }
+        },
+        {
+          "place_id": "water_map_bay",
+          "name": "Water Map Bay",
+          "topic": "Land & Water",
+          "guide_id": "zip",
+          "guide_name": "Zip the Dragonfly",
+          "hello": "Zzzip! I am Zip the Dragonfly. Where is the water?",
+          "stage": {
+            "x": 1300,
+            "y": 360
+          }
+        },
+        {
+          "place_id": "washaway_banks",
+          "name": "Washaway Banks",
+          "topic": "Wind & Water Change Land",
+          "guide_id": "benny",
+          "guide_name": "Benny the Beaver",
+          "hello": "Slap, slap! I am Benny the Beaver. Let's build it strong.",
+          "stage": {
+            "x": 1350,
+            "y": 770
+          }
+        },
+        {
+          "place_id": "cleanup_creek",
+          "name": "Clean-Up Creek",
+          "topic": "Taking Care of the Earth",
+          "guide_id": "newton",
+          "guide_name": "Newton the Elephant",
+          "hello": "Pfoo-woo! I am Newton the Elephant. Use it again!",
+          "stage": {
+            "x": 900,
+            "y": 700
+          }
+        }
+      ]
+    }
+  ]
+}

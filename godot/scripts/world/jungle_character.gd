@@ -1,30 +1,16 @@
 class_name JungleCharacter
 extends Control
-## Animated, shader-unified animal rig driven by sprite frames, lively facial
-## micro-expressions, blinking, and cartoon squash-and-stretch habitat physics.
+## One animal on its stage: its own standing picture, lit like the painting around it, that breathes,
+## blinks, and moves by `AnimalMoves`. It shows no other pictures, so it is the same animal all the time.
 
 const FRAME_DIR := "res://assets/sprites"
-const IDLE_STEP_S := 0.32
-const STATE_FRAMES := {
-	"idle": 4,
-	"blink": 1,
-	"gesture": 4,
-	"demonstrate": 6,
-	"welcome": 6,
-	"attention": 4,
-	"encourage": 4,
-	"hint": 6,
-	"celebrate1": 4,
-}
-const STATE_DURATION := {
-	"demonstrate": 2.2,
-	"welcome": 1.65,
-	"attention": 1.45,
-	"encourage": 1.45,
-	"hint": 1.75,
-	"celebrate1": 1.55,
-	"gesture": 1.45,
-}
+const STILL := "idle_01"
+## The standing picture with its eyes shut (`scripts/sprites/godot_blinks.py`). Moss and Shelly have none and don't blink.
+const SHUT := "shut_01"
+const BLINK_EVERY_S := 3.4
+const BLINK_S := 0.16
+## Where the feet are, as a share of the picture's height.
+const FEET := 0.93
 
 static var _tex_cache: Dictionary = {}
 static var _shader: Shader
@@ -36,12 +22,12 @@ var inviting := false
 var ground_tint := Color(0.38, 0.62, 0.34)
 var age_s := 0.0
 var state_elapsed_s := 0.0
-var face_mode := "core"
-var current_frame_name := "idle_01"
+var current_frame_name := STILL
 
 var _sprite: TextureRect
 var _shader_mat: ShaderMaterial
 var _stagger_s := 0.0
+var _lift := 0.0
 var ai: AnimalAI
 
 
@@ -79,7 +65,7 @@ func react_to_player() -> void:
 
 
 func play_state(next_state: String, is_inviting := true) -> void:
-	if not STATE_FRAMES.has(next_state):
+	if not AnimalMoves.SECONDS.has(next_state):
 		next_state = "idle"
 	state = next_state
 	inviting = is_inviting and next_state != "idle"
@@ -95,17 +81,14 @@ func step_animation(delta: float, _phase_s: float, _wind_gust: float, still: boo
 	if still:
 		state = "idle"
 		inviting = false
-		face_mode = "core"
-		current_frame_name = "idle_01"
-		_apply_frame_texture(current_frame_name)
-		_reset_pose()
+		_refresh_frame(true)
+		_apply_pose(0.0, 0.0, 0.0)
 		return
 
 	age_s += delta
 	if state != "idle":
 		state_elapsed_s += delta
-		var dur: float = STATE_DURATION.get(state, 1.5)
-		if state_elapsed_s >= dur:
+		if state_elapsed_s >= AnimalMoves.SECONDS[state]:
 			state = "idle"
 			inviting = false
 			state_elapsed_s = 0.0
@@ -115,61 +98,37 @@ func step_animation(delta: float, _phase_s: float, _wind_gust: float, still: boo
 			play_state(next_action, false)
 
 	_refresh_frame()
-	# Solidly grounded pose (zero continuous rocking/bobbing/scaling to prevent motion sickness)
-	_reset_pose()
+	var tall := AnimalMoves.breath(age_s + _stagger_s) if lively else 0.0
+	if state == "idle":
+		_apply_pose(0.0, 0.0, tall)
+	else:
+		var p := AnimalMoves.pose(state, state_elapsed_s / AnimalMoves.SECONDS[state], animal)
+		_apply_pose(p.lift, p.lean, p.stretch + tall)
 
 
-func _reset_pose() -> void:
+func _apply_pose(lift: float, lean: float, stretch: float) -> void:
 	if _sprite == null:
 		return
-	_sprite.position = Vector2.ZERO
-	_sprite.scale = Vector2.ONE
-	_sprite.rotation = 0.0
+	_sprite.pivot_offset = Vector2(size.x * 0.5, size.y * FEET)
+	_sprite.position = Vector2(0.0, -lift * size.y)
+	_sprite.rotation = lean
+	# The breath only makes an animal taller; a bigger stretch slims it too, so it keeps its bulk
+	var slim := maxf(0.0, absf(stretch) - AnimalMoves.BREATH) * signf(stretch)
+	_sprite.scale = Vector2(1.0 - slim * 0.7, 1.0 + stretch)
+	if not is_equal_approx(lift, _lift):
+		_lift = lift
+		queue_redraw() # the shadow shrinks under a hop
 
 
-func _refresh_frame() -> void:
-	var next_name := "idle_01"
-	if state != "idle":
-		var n: int = STATE_FRAMES.get(state, 4)
-		var dur: float = STATE_DURATION.get(state, 1.5)
-		var idx := clampi(int(floor((state_elapsed_s / maxf(0.1, dur)) * n)) + 1, 1, n)
-		next_name = "%s_%02d" % [state, idx]
-		face_mode = "core"
-	else:
-		var c := fmod(maxf(0.0, age_s + _stagger_s), 3.4)
-		if c >= 3.18:
-			next_name = "blink_01"
-			face_mode = "core"
-		elif lively and Game.motion_allowed():
-			var m := _lively_mouth(c)
-			if m != "":
-				next_name = "mouth_%s" % m
-				face_mode = "lively"
-			else:
-				var fidx := (int(floor(age_s / IDLE_STEP_S)) % 4) + 1
-				next_name = "idle_%02d" % fidx
-				face_mode = "core"
-		else:
-			var fidx := (int(floor(age_s / IDLE_STEP_S)) % 4) + 1
-			next_name = "idle_%02d" % fidx
-			face_mode = "core"
-
-	if next_name != current_frame_name or (_sprite != null and _sprite.texture == null):
-		if not _apply_frame_texture(next_name):
-			_apply_frame_texture("idle_01")
-			current_frame_name = "idle_01"
-		else:
-			current_frame_name = next_name
-
-
-func _lively_mouth(c: float) -> String:
-	if c >= 0.90 and c < 1.35:
-		return "B"
-	if c >= 1.65 and c < 2.05:
-		return "E"
-	if c >= 2.60 and c < 2.85:
-		return "B"
-	return ""
+func _refresh_frame(eyes_open := false) -> void:
+	var since := fmod(age_s + _stagger_s, BLINK_EVERY_S)
+	var next_name := STILL if eyes_open or since < BLINK_EVERY_S - BLINK_S else SHUT
+	if next_name == current_frame_name and _sprite != null and _sprite.texture != null:
+		return
+	if not _apply_frame_texture(next_name):
+		next_name = STILL
+		_apply_frame_texture(STILL)
+	current_frame_name = next_name
 
 
 func _ensure_sprite() -> void:
@@ -207,6 +166,16 @@ func _apply_frame_texture(frame_name: String) -> bool:
 	return false
 
 
+## Drops one animal's frames from memory. The Jungle's own cast stays: its maps share them.
+static func forget_animal(p_animal: String) -> void:
+	if AnimalAI.PROFILES.has(p_animal):
+		return
+	var prefix := "%s/%s/" % [FRAME_DIR, p_animal]
+	for path: String in _tex_cache.keys():
+		if path.begins_with(prefix):
+			_tex_cache.erase(path)
+
+
 static func load_sprite_texture(res_path: String) -> Texture2D:
 	if _tex_cache.has(res_path):
 		return _tex_cache[res_path]
@@ -225,11 +194,12 @@ static func load_sprite_texture(res_path: String) -> Texture2D:
 
 func _draw() -> void:
 	# Grounded soft elliptical biome shadow directly beneath feet
+	var near := 1.0 - _lift * 2.5
 	Art.draw_ellipse(
 		self,
 		Vector2(size.x * 0.5, size.y * 0.955),
-		size.x * 0.28,
-		maxf(5.0, size.y * 0.055),
+		size.x * 0.28 * near,
+		maxf(5.0, size.y * 0.055) * near,
 		Color(0.06, 0.16, 0.09, 0.34),
 		Color(0, 0, 0, 0),
 		0.0,

@@ -7,9 +7,13 @@ JSON snapshots flattened directly from the TypeScript curriculum and skill graph
 - `skills.json` — Exported skill DAG nodes, labels, and prerequisites.
 - `story.json` — Exported activity items validated against the TypeScript schema.
 - `animals.json` — All 67 animals from `docs/product/chibi-spec.json` plus the motion sketch (`scripts/docs/animation-review/sketch.json`), read by `AnimalActor`.
+- `lands.json` — The World's 14 lands: subject, places, guides, hello words and stage positions (`scripts/godot-lands.ts`), read at run time by `scripts/world/lands.gd`.
 - `sprites.json` — Painted-frame manifest written by `scripts/sprites/godot_import.py` (committed with no animals until the PC run packs them).
 
 ## Progress Log
+
+### 2026-12-26
+- Added `lands.json`.
 
 ### 2026-12-10
 - Added `godot/data/README.md`.

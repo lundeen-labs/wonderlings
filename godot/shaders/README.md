@@ -6,8 +6,13 @@ Unified 2D shaders so painted scenes, moving foliage/water, interactive tap ripp
 
 - `living_environment.gdshader`, `living_environment.gdshader.uid` — Biome `CanvasItem` shader animating water ripples/caustics (`mask.r`), breeze-driven foliage sway (`mask.g`), up to 4 interactive disturbance waves, and sunlit atmospheric wash while honoring `still_mode`.
 - `unified_character.gdshader`, `unified_character.gdshader.uid` — Character `CanvasItem` shader computing upper-left sun rim highlights, terrain-matched upward foot bounce tint (`ground_tint`), and scene-wide color grading (`atmosphere_tint`).
+- `land.gdshader`, `land.gdshader.uid` — One shader for all 14 moving lands: flowing and falling water, sway, light, heat, cloud shadows, and a ring from each tap (`uTaps`).
+- `land_pieces.gdshader`, `land_pieces.gdshader.uid` — The lands' small moving pieces (petals, sails, gears, clouds), drawn as one batch.
 
 ## Progress Log
+
+### 2026-12-26
+- Added the two moving-land shaders. `land.gdshader` skips the water, ring and waterfall sums where they do nothing.
 
 ### 2026-12-25
 - Zeroed residual calm-air foliage sway floor in `living_environment.gdshader` so leaves hold completely still between periodic breezes and tap gusts.

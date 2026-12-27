@@ -10,6 +10,7 @@ Active local ComfyUI character animation, world map extension, extended gesture 
 - **Chibi Queue** (`docs/product/chibi-repaint.md`): `chibi.py` (prompts from `docs/product/chibi-spec.json`), `repaint.py` (the resumable queue; by default only routine and signature over the shipped art, `--full` repaints all), `repaint_chibi.ps1` / `repaint_chibi.sh` (wrappers), `contact_sheet.py` (choosing sheets), `preview.py` (animated WebP previews), `godot_import.py` (copies packed frames into the Godot project), `gemini_prompts.py` (Gemini prompt pack).
 - **Tests (no GPU)**: `run-python-tests.mjs` (`npm run sprites:test`), `test_repaint.py`, `test_one_go.py`.
 - **Science Props & Word Pictures**: `cutouts.json` (the candidate chosen for each `public/sprites/props/*` and `public/sprites/words/*` picture, packed by `pack.py prop|word <id> <N>`).
+- **Godot**: `godot_blinks.py` (an animal's standing picture with only its eyes shut, `shut_01.webp`; needs scipy).
 - **Runner Scripts**: `queue_natives.sh`, `repack.ps1`, `reroll.ps1`, `ship_animal.sh`, `ship_extras.ps1`, `ship_natives.ps1`.
 
 ## Tried, Superseded & Do-Not-Duplicate
@@ -17,6 +18,9 @@ Active local ComfyUI character animation, world map extension, extended gesture 
 - **Baked-In Orphan Branches in Prompts (Superseded 2026-12-10)**: Replaced floating branch clauses for `palette`, `zen`, `pixel`, and `echo` in `cast.py` with prop-free feet/seated descriptions (and explicit single curled tail for `pixel`) so perches come from world scenery rather than floating sprite cutouts.
 
 ## Progress Log
+
+### 2026-12-27
+- Added `godot_blinks.py`. The painted blink frames change most animals' colours and some bodies. Moss and Shelly get no closed eyes: their blink frames show another body.
 
 ### 2026-12-25
 - Hardened fish prompts (`clementine`, `sal`, `bella`) in `cast.py` (added `KEEP["clementine"]`, `VIEW["clementine"]`, species-neutral `support_heart`, fish-safe `idle`/`support`/`frame_prompt`, and fin-only `_BODY["fin"]` replacing `wave`/`point` cues), regenerated and packed 56 swimming clownfish action frames for `clementine` from `base0` (61/67 clean fish; 6 action frames `welcome_03/04`, `demonstrate_04`, `encourage_03`, `hint_05`, `support_06` still show fingered hands and await regeneration when ComfyUI is running), and cleared the blurry grass patch over Atlas in `fg_map_landscape_wide.webp`.

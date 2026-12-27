@@ -4,7 +4,7 @@
  * the exact same illustrated world assets without drifting duplicates.
  */
 
-import { copyFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -28,6 +28,16 @@ const JUNGLE_FILES = [
 const JUNGLE_CAST = ["beaker", "rhythm", "atlas", "pixel", "sage", "palette", "zen", "newton"];
 const FRAME_PREFIX = /^(?:idle|blink|mouth|gesture|demonstrate|welcome|attention|encourage|hint|celebrate1)_/;
 
+/**
+ * The other lands' guides, read from the exported `godot/data/lands.json` (run `npm run godot:data` first).
+ * `AnimalMoves` moves them from their one standing picture; `scripts/sprites/godot_blinks.py` adds the shut eyes.
+ */
+const LANDS = JSON.parse(readFileSync(join(ROOT, "godot", "data", "lands.json"), "utf8")).lands;
+const LAND_CAST = [...new Set(LANDS.flatMap((land) => land.places.map((place) => place.guide_id)))].filter(
+  (animal) => !JUNGLE_CAST.includes(animal),
+);
+const LAND_FRAMES = /^idle_01\.webp$/;
+
 let copied = 0;
 
 function copyIfPresent(srcFile, dstFile) {
@@ -48,6 +58,14 @@ for (const animal of JUNGLE_CAST) {
     if (entry.endsWith(".webp") && FRAME_PREFIX.test(entry)) {
       copyIfPresent(join(dir, entry), join(DST, animal, entry));
     }
+  }
+}
+
+for (const animal of LAND_CAST) {
+  const dir = join(SRC, animal);
+  if (!existsSync(dir)) throw new Error(`godot:assets: no frames for ${animal} in public/sprites/`);
+  for (const entry of readdirSync(dir)) {
+    if (LAND_FRAMES.test(entry)) copyIfPresent(join(dir, entry), join(DST, animal, entry));
   }
 }
 

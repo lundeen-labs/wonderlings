@@ -1,7 +1,7 @@
 extends GutTest
 ## Living 2.5D world engine: verifies Jungle Trail + Canopy & Glade zones,
 ## calm zero-motion-sickness shaders/rigs, independent AnimalAI behavior loops,
-## foreground occlusion textures, lively facial micro-expressions, and play_motion gating.
+## foreground occlusion textures, one picture for each animal with smooth moves, and play_motion gating.
 
 
 func before_each() -> void:
@@ -29,34 +29,52 @@ func test_living_jungle_zones_shaders_and_foregrounds() -> void:
 	assert_not_null(lj._foreground.texture, "Canopy 2.5D foreground rim loaded")
 
 
-func test_lively_faces_and_grounded_non_wobbling_transforms() -> void:
-	Game.reduced_motion = false
-	Game.calm_mode = false
+func test_an_animal_breathes_and_blinks_with_its_feet_still() -> void:
 	Game.play_motion = true
-
-	var lj := LivingJungle.new()
-	lj.size = Vector2(1280, 800)
-	add_child_autofree(lj)
-	await wait_process_frames(2)
-
-	var rig: JungleCharacter = lj.cards["number_meadow"].rig
-	var saw_lively := false
-	for _i in 45:
-		lj.step_motion(0.1)
-		if rig.face_mode == "lively":
-			saw_lively = true
-		# Zero motion sickness: grounded sprite transforms & foreground stay rock solid
+	var rig := JungleCharacter.new().setup("beaker", 136.0, Color.GREEN)
+	add_child_autofree(rig)
+	rig.ai.cooldown_s = INF
+	var blinked := false
+	for _i in 200:
+		rig.step_animation(0.03, 0.0, 0.0, false)
 		assert_eq(rig._sprite.position, Vector2.ZERO)
 		assert_eq(rig._sprite.rotation, 0.0)
-		assert_eq(rig._sprite.scale, Vector2.ONE)
-		assert_eq(lj._foreground.position.x, 0.0)
-	assert_true(saw_lively, "Idle animal cycles lively facial micro-expressions")
+		assert_eq(rig._sprite.scale.x, 1.0)
+		assert_between(rig._sprite.scale.y, 1.0, 1.0 + AnimalMoves.BREATH)
+		blinked = blinked or rig.current_frame_name == JungleCharacter.SHUT
+	assert_true(blinked)
+	rig.step_animation(0.2, 0.0, 0.0, true)
+	assert_eq(rig._sprite.scale, Vector2.ONE, "calm mode holds the pose")
+	assert_eq(rig.current_frame_name, JungleCharacter.STILL)
 
-	# When calm_mode / reduced_motion is active, step_animation locks pose & core face
-	Game.calm_mode = true
-	lj.step_motion(0.2)
-	assert_eq(rig.face_mode, "core")
-	assert_eq(rig.current_frame_name, "idle_01")
+
+func test_a_tap_or_an_idle_action_never_changes_the_picture() -> void:
+	var rig := JungleCharacter.new().setup("leo", 136.0, Color.GREEN)
+	add_child_autofree(rig)
+	for move: String in AnimalMoves.SECONDS:
+		rig.play_state(move)
+		var moved := false
+		while rig.state == move:
+			rig.step_animation(1.0 / 60.0, 0.0, 0.0, false)
+			assert_has([JungleCharacter.STILL, JungleCharacter.SHUT], rig.current_frame_name)
+			moved = moved or rig._sprite.rotation != 0.0 or rig._sprite.scale.x != 1.0
+		assert_true(moved, "%s is a movement you can see" % move)
+
+
+func test_every_move_is_smooth_and_ends_where_it_began() -> void:
+	for animal: String in ["leo", "zen"]:
+		for move: String in AnimalMoves.SECONDS:
+			var steps := int(AnimalMoves.SECONDS[move] * 60.0)
+			var before := AnimalMoves.pose(move, 0.0, animal)
+			for i in range(1, steps + 2):
+				var now := AnimalMoves.pose(move, float(i) / steps, animal)
+				# At 60 pictures a second no step is more than 5 px of a 136 px animal
+				assert_lt(absf(now.lift - before.lift), 0.036, move)
+				assert_lt(absf(now.lean - before.lean), 0.02, move)
+				assert_lt(absf(now.stretch - before.stretch), 0.02, move)
+				before = now
+			assert_eq(before, {"lift": 0.0, "lean": 0.0, "stretch": 0.0})
+	assert_eq(AnimalMoves.pose("welcome", 0.28, "zen").lift, 0.0, "a sloth in a hammock does not hop")
 
 
 func test_intermittent_breeze_rests_at_zero_then_swells_softly() -> void:

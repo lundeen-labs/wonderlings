@@ -6,6 +6,9 @@ extends Control
 
 signal region_chosen(region_id: String)
 signal grown_ups_requested
+signal lands_requested
+
+const CHROME_Z := 2 # above the animals' cards, which stand in front of the painted leaves
 
 const CANOPY_FALLBACK_REGION := {
 	"jaguar_rocks": "number_meadow",
@@ -38,6 +41,7 @@ func _ready() -> void:
 func _build_header() -> void:
 	var header := PanelContainer.new()
 	header.position = Vector2(18, 14)
+	header.z_index = CHROME_Z
 	header.add_theme_stylebox_override(
 		"panel",
 		UiTheme.box(Color(1, 1, 1, 0.84), Color("#2b2340", 0.55), 18, 2, 10),
@@ -66,6 +70,7 @@ func _build_notice_pill() -> void:
 	wrap.offset_top = -152
 	wrap.offset_bottom = -90
 	wrap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	wrap.z_index = CHROME_Z
 	add_child(wrap)
 
 	_notice_card = PanelContainer.new()
@@ -90,6 +95,7 @@ func _build_bottom_bar() -> void:
 	wrap.offset_top = -82
 	wrap.offset_bottom = -14
 	wrap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	wrap.z_index = CHROME_Z
 	add_child(wrap)
 
 	var bar := HBoxContainer.new()
@@ -101,6 +107,12 @@ func _build_bottom_bar() -> void:
 	zone_button.custom_minimum_size = Vector2(220, 54)
 	zone_button.pressed.connect(toggle_zone)
 	bar.add_child(zone_button)
+
+	var lands := Button.new()
+	lands.text = "All lands"
+	lands.custom_minimum_size = Vector2(160, 54)
+	lands.pressed.connect(func(): lands_requested.emit())
+	bar.add_child(lands)
 
 	var progress_pill := PanelContainer.new()
 	progress_pill.add_theme_stylebox_override(
