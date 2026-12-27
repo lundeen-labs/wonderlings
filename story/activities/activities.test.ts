@@ -19,6 +19,9 @@ const TABLE = parseTable(psv);
 const PLACES = LANDS.flatMap((land) => land.places.map((place) => ({ land, place })));
 const placeByName = (land: string, name: string) => PLACES.find((p) => p.land.id === land && p.place.name === name);
 const SHIPPED = new Set([...Object.keys(SKILL_DAG), ...CHARTED_SKILLS.map((s) => s.id)]);
+/** A table id as the list names it: the id of the row the table proposed it for, else the id itself (a shipped id). */
+const finalId = (proposed: string | null | undefined) =>
+  proposed ? (ACTIVITIES.find((r) => (r.proposedSkill ?? r.skill) === proposed)?.skill ?? proposed) : proposed;
 const EXTRAS = ["ready.turn_flip", "ready.day_night", "ready.moon_shapes", "ready.round_earth", "ready.shadows", "ready.sun_path"];
 
 describe("the K-5 activity list against the plan's table", () => {
@@ -50,6 +53,7 @@ describe("the K-5 activity list against the plan's table", () => {
       expect(row.childThinks, row.id).toBe(line.childThinks);
       expect(row.researchChange, row.id).toBe(line.researchChange);
       expect(row.evidence, row.id).toEqual(line.evidence);
+      expect(row.buildsOn, row.id).toBe(finalId(buildsOnOf(line.researchChange)));
     }
   });
 

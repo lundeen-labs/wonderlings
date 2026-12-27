@@ -87,10 +87,10 @@ export const BOARDS: Readonly<Record<BoardId, Board>> = {
   picture_story: built("Picture story", "bar_model"),
   add_three: built("Add three", "add_three"),
   area_grid: added("Area grid", "math"),
-  fraction_bars: added("Fraction bars and fraction line", "math", ["bars", "line"]),
+  fraction_bars: added("Fraction bars and fraction line", "math", ["line"]), // bars are the board as it opens; line: "Fraction line"
   place_value_columns: added("Place-value columns with a number pad for big numbers", "math"),
   graph_board: added("Graph board", "math"),
-  clock_ruler_scale: added("Clock, ruler and scale", "math", ["clock", "ruler", "scale"]),
+  clock_ruler_scale: added("Clock, ruler and scale", "math"), // the table names the three tools together; which one a row uses is chosen when the board is built
   shape_angle_board: added("Shape and angle board", "math"),
   map_grid: added("Map grid", "math"),
   ice_cube_stack: added("Ice-cube stack", "math"),

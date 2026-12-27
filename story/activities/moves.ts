@@ -49,3 +49,14 @@ export const PENDING_SUBJECT: Readonly<Record<string, { from: LandSubject; to: L
   space: { from: "math", to: "science" },
 };
 
+/**
+ * Roster roles (`game/characters/roster.ts`) that still name a land's old content while its subject change is
+ * pending: the four Starlit Space animals teach science in the table, but their roles name math places. The land's
+ * build step rewrites them with the subject flip and deletes these entries (`consistency.test.ts` checks both).
+ */
+export const PENDING_ROLES: Readonly<Record<string, { land: string; role: string }>> = {
+  lumi: { land: "space", role: "Rounding in the Moon Garden" },
+  orbit: { land: "space", role: "Elapsed time at the Planet Parade" },
+  nova: { land: "space", role: "Line plots on Comet Slide" },
+  twinkle: { land: "space", role: "Number patterns on the Star Bridge" },
+};

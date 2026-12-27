@@ -5,7 +5,8 @@ import { WORLD_LANDS } from "../../world/graph";
 import { LANDS } from "../lands";
 import { CHARTED_SKILLS, RETIRED_SKILL_IDS } from "../skills";
 import { ACTIVITIES, LAND_SUBJECT } from "./index";
-import { PENDING_MOVES, PENDING_SUBJECT } from "./moves";
+import { NATIVES } from "../../game/characters/roster";
+import { PENDING_MOVES, PENDING_ROLES, PENDING_SUBJECT } from "./moves";
 
 const CHARTED = new Map(CHARTED_SKILLS.map((s) => [s.id, s]));
 
@@ -57,6 +58,17 @@ describe("the activity list's promises to the code", () => {
       const pending = PENDING_SUBJECT[land.id];
       expect(land.subject, land.id).toBe(pending ? pending.from : LAND_SUBJECT[land.id]);
       if (pending) expect(LAND_SUBJECT[land.id], land.id).toBe(pending.to);
+    }
+  });
+
+  it("lists the roles that still name a pending land's old content, for every animal of that land", () => {
+    for (const [id, pending] of Object.entries(PENDING_ROLES)) {
+      expect(PENDING_SUBJECT[pending.land], id).toBeDefined(); // the subject flip and the roles go together
+      expect(NATIVES[id as keyof typeof NATIVES]?.role, id).toBe(pending.role); // rewritten: delete the entry
+    }
+    for (const land of Object.keys(PENDING_SUBJECT)) {
+      const natives = Object.values(NATIVES).filter((n) => n.land === land).map((n) => n.id);
+      expect(natives.filter((id) => !(id in PENDING_ROLES)), land).toEqual([]);
     }
   });
 });
