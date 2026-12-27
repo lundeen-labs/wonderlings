@@ -8,6 +8,8 @@ import type { Activity, ActivityType } from "../core/types";
 import type { Answer, RendererProps } from "../player/kernel";
 import TenFrame from "../manipulatives/TenFrame";
 import { balanceHolds, balanceKey } from "../content/balance";
+import { missingPart } from "../core/answerKey";
+import type { GradePick } from "../rules/warmup";
 
 /** The answer that grades correct for each probe item, and one that grades wrong. */
 function answerFor(a: Activity, right: boolean): Answer {
@@ -21,6 +23,8 @@ function answerFor(a: Activity, right: boolean): Answer {
       return { kind: "count", value: (a.fact[1] === "+" ? a.fact[0] + a.fact[2] : a.fact[0] - a.fact[2]) + off };
     case "base_ten_compose":
       return { kind: "compose", tens: Math.floor(a.value / 10), ones: (a.value % 10) + off };
+    case "make_ten":
+      return { kind: "count", value: missingPart(a) + off };
     case "balance_equation":
       if (a.missing === "neither") return { kind: "truth", value: right === balanceHolds(a) }; // a true-or-false seesaw
       return { kind: "count", value: balanceKey(a) + off }; // the number in the box
@@ -43,17 +47,17 @@ function Stub({ activity, onAnswer, cpaLevel }: RendererProps) {
   );
 }
 
-const TYPES: ActivityType[] = ["ten_frame_build", "number_line_jump", "fact_recall", "base_ten_compose", "balance_equation"];
+const TYPES: ActivityType[] = ["ten_frame_build", "number_line_jump", "fact_recall", "base_ten_compose", "balance_equation", "make_ten"];
 
 beforeEach(() => {
   for (const t of TYPES) registerRenderer(t, Stub);
 });
 afterEach(() => clearRenderers());
 
-function setup() {
+function setup(gradePicked: GradePick = "K") {
   const onFinish = vi.fn();
   const onSkip = vi.fn();
-  render(<PlacementView reducedMotion calmMode={false} onFinish={onFinish} onSkip={onSkip} />);
+  render(<PlacementView reducedMotion calmMode={false} gradePicked={gradePicked} onFinish={onFinish} onSkip={onSkip} />);
   return { onFinish, onSkip, user: userEvent.setup() };
 }
 
@@ -96,7 +100,7 @@ describe("PlacementView — the silent warm-up", () => {
     expect(onFinish).not.toHaveBeenCalled();
   });
 
-  it("all right: six items at the concrete level, then the end screen reports every gate", async () => {
+  it("all right from kindergarten: six questions climbing the staircase at the concrete level, then the end state and answers", async () => {
     const { onFinish, user } = setup();
     await user.click(screen.getByTestId("placement-start"));
     const seen: string[] = [];
@@ -106,31 +110,24 @@ describe("PlacementView — the silent warm-up", () => {
       expect(stub).toHaveAttribute("data-cpa", "concrete");
       await answer(user, true);
     }
-    expect(seen).toEqual([
-      "ten_frame_build:3",
-      "number_line_jump:0-4",
-      "ten_frame_build:5",
-      "fact:5+3",
-      "base_ten:23",
-      "balance:tf:8=5+3",
-    ]);
+    expect(seen).toEqual(["ten_frame_build:3", "fact:5+3", "base_ten:23", "balance:tf:8=5+3", "base_ten:31", "balance:tf:5=2+3"]);
     expect(screen.getByTestId("placement-end")).toBeInTheDocument();
     await user.click(screen.getByTestId("placement-finish"));
-    expect(onFinish).toHaveBeenCalledWith([
-      "number_sense.count",
-      "fluency.add_within_20",
-      "place_value.two_digit",
-      "equality.relation",
-    ]);
+    const [state, answers] = onFinish.mock.calls[0];
+    expect(state).toMatchObject({ done: true, asked: 6, level: 11 });
+    expect(answers.map((a: { item: Activity; correct: boolean }) => [a.item.id, a.correct])).toEqual(seen.map((id) => [id, true]));
   });
 
-  it("a first-try miss on adding ends the warm-up after that gate: 4 items, counting passed", async () => {
-    const { onFinish, user } = setup();
+  it("misses step down: \"not sure\" starts at K.5 and a miss there asks a counting board next", async () => {
+    const { onFinish, user } = setup("not_sure");
     await user.click(screen.getByTestId("placement-start"));
-    for (const ok of [true, true, true, false]) await answer(user, ok);
+    expect(screen.getByTestId("stub-renderer")).toHaveAttribute("data-activity", "ten_frame_build:7");
+    await answer(user, false);
+    expect(screen.getByTestId("stub-renderer")).toHaveAttribute("data-activity", "ten_frame_build:3");
+    for (let i = 0; i < 5; i++) await answer(user, false);
     expect(screen.queryByTestId("stub-renderer")).not.toBeInTheDocument();
     await user.click(screen.getByTestId("placement-finish"));
-    expect(onFinish).toHaveBeenCalledWith(["number_sense.count"]);
+    expect(onFinish.mock.calls[0][0]).toMatchObject({ done: true, level: 0 });
   });
 
   it("is silent about scores: the same warm words after a right and a wrong answer, no hints, no stars", async () => {
@@ -166,7 +163,7 @@ describe("PlacementView — the silent warm-up", () => {
     // A stray second commit while acknowledging does not advance the warm-up.
     within(board).getByRole("button", { name: "answer wrong", hidden: true }).click();
     await user.click(screen.getByTestId("placement-next"));
-    expect(screen.getByTestId("stub-renderer")).toHaveAttribute("data-activity", "number_line_jump:0-4");
+    expect(screen.getByTestId("stub-renderer")).toHaveAttribute("data-activity", "fact:5+3"); // the right answer climbed a grade
     expect(onFinish).not.toHaveBeenCalled();
   });
 

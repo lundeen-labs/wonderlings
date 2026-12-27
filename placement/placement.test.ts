@@ -1,108 +1,69 @@
 import "fake-indexeddb/auto";
 import { describe, it, expect, beforeEach } from "vitest";
 import { deleteDB } from "idb";
-import {
-  INITIAL_PLACEMENT,
-  PLACEMENT_SEED_PKNOWN,
-  WARMUP_ACKS,
-  advancePlacement,
-  currentPlacementItem,
-  gatewayOrder,
-  needsPlacement,
-  placementPlan,
-  placementSeeds,
-  prerequisiteClosure,
-  seedPlacement,
-  type PlacementState,
-} from "./placement";
+import { PLACEMENT_SEED_PKNOWN, WARMUP_ACKS, WARMUP_ITEMS, answerWarmup, finishWarmup, jungleSkills, placementSeeds, startWarmup, warmupItem } from "./placement";
+import { needsPlacement } from "./firstLaunch";
 import { initBkt, updateBkt } from "../mastery/bkt";
 import { CPA_PROGRESS_MASTERY, MASTERY_THRESHOLD } from "../core/constants";
-import { SKILL_DAG } from "../mastery/dag";
-import { openWonderlingsDB, putMastery } from "../persistence/db";
-import { exportSnapshot } from "../persistence/transfer";
+import { CONTENT } from "../content/index";
+import { REGIONS } from "../rewards/catalog";
+import { getAllAttempts, openWonderlingsDB, putMastery } from "../persistence/db";
+import { getChecks, getLearner } from "../persistence/learner";
+import { gradeOfLevel, levelText } from "../rules/level";
+import { R } from "../rules/constants";
+import type { GradePick, WarmupState } from "../rules/warmup";
 
 beforeEach(async () => {
   await deleteDB("mathlings");
 });
 
-/** Run the warm-up with a scripted list of first-try outcomes; returns items shown + final state. */
-function run(outcomes: boolean[]): { shown: string[]; state: PlacementState } {
-  const plan = placementPlan();
-  let state = INITIAL_PLACEMENT;
+/** Run the warm-up with scripted first-try outcomes; returns the items shown and the final state. */
+function run(pick: GradePick, outcomes: boolean[]): { shown: string[]; state: WarmupState } {
+  let state = startWarmup(pick);
   const shown: string[] = [];
   for (const ok of outcomes) {
-    const item = currentPlacementItem(state, plan);
+    const item = warmupItem(state, shown);
     if (!item) break;
     shown.push(item.id);
-    state = advancePlacement(state, ok, plan);
+    state = answerWarmup(state, ok);
   }
   return { shown, state };
 }
 
-describe("placement plan", () => {
-  it("visits the gateway checkpoints in DAG order", () => {
-    expect(gatewayOrder()).toEqual([
-      "number_sense.count",
-      "fluency.add_within_20",
-      "place_value.two_digit",
-      "equality.relation",
-    ]);
-    // every Jungle gateway in the DAG is a placement gate (a later land's gateway, like the reef's, is not probed)
-    const gateways = Object.values(SKILL_DAG).filter((n) => n.gateway && n.id !== "subtraction.within_20").map((n) => n.id);
-    expect([...gatewayOrder()].sort()).toEqual([...gateways].sort());
-  });
-
-  it("every probe item exists in CONTENT and exercises its gate's skill", () => {
-    for (const gate of placementPlan()) {
-      expect(gate.items.length).toBeGreaterThan(0);
-      for (const item of gate.items) expect(item.skills).toContain(gate.skill);
+describe("the math warm-up", () => {
+  it("every question exists, is a Jungle item, and sits at its skill's grade", () => {
+    const jungle = new Set(REGIONS.flatMap((r) => r.skills));
+    const grade = new Map(jungleSkills().map((s) => [s.skill, s.grade]));
+    for (const [level, ids] of Object.entries(WARMUP_ITEMS)) {
+      for (const id of ids) {
+        const item = CONTENT.find((c) => c.id === id);
+        expect(item, id).toBeDefined();
+        expect(item!.skills.every((s) => jungle.has(s)), id).toBe(true);
+        expect(grade.get(item!.skills[0]), id).toBe(gradeOfLevel(Number(level)));
+      }
     }
   });
 
-  it("is 3 items at the shortest and 6 at the longest", () => {
-    const sizes = placementPlan().map((g) => g.items.length);
-    expect(sizes[0]).toBe(3);
-    expect(sizes.reduce((a, b) => a + b, 0)).toBe(6);
-  });
-});
-
-describe("advancePlacement — the adaptive rule", () => {
-  it("all right on the first try: 6 items, every gate passed", () => {
-    const { shown, state } = run([true, true, true, true, true, true]);
-    expect(shown).toEqual([
-      "ten_frame_build:3",
-      "number_line_jump:0-4",
-      "ten_frame_build:5",
-      "fact:5+3",
-      "base_ten:23",
-      "balance:tf:8=5+3",
-    ]);
-    expect(state.done).toBe(true);
-    expect(state.passed).toEqual(gatewayOrder());
+  it("asks six questions, never the same one twice, whatever the answers", () => {
+    for (const outcomes of [[true, true, true, true, true, true], [false, false, false, false, false, false], [true, false, true, false, true, false]]) {
+      const { shown, state } = run("K", [...outcomes, true]);
+      expect(shown).toHaveLength(R.WARMUP_QUESTIONS);
+      expect(new Set(shown).size).toBe(shown.length);
+      expect(state.done).toBe(true);
+      expect(warmupItem(state, shown)).toBeNull();
+    }
   });
 
-  it("a miss on the very first item still finishes gate 1 (3 items), then stops with nothing passed", () => {
-    const { shown, state } = run([false, true, true, true, true, true]);
-    expect(shown).toHaveLength(3);
-    expect(state).toMatchObject({ done: true, passed: [] });
+  it("starts half a grade below the grade picked, with the gentle counting boards for a kindergartner", () => {
+    expect(run("K", [true]).shown).toEqual(["ten_frame_build:3"]);
+    expect(startWarmup("1").level).toBe(1); // K.5
+    expect(startWarmup("not_sure").level).toBe(1); // not sure plays as 1st
+    expect(startWarmup(null).level).toBe(1);
   });
 
-  it("stops at the first gate missed: counting passed, adding missed → 4 items", () => {
-    const { shown, state } = run([true, true, true, false, true, true]);
-    expect(shown).toHaveLength(4);
-    expect(state).toMatchObject({ done: true, passed: ["number_sense.count"] });
-  });
-
-  it("missing only the last gate passes the first three", () => {
-    const { shown, state } = run([true, true, true, true, true, false]);
-    expect(shown).toHaveLength(6);
-    expect(state.passed).toEqual(["number_sense.count", "fluency.add_within_20", "place_value.two_digit"]);
-  });
-
-  it("a finished warm-up ignores further outcomes and shows no item", () => {
-    const { state } = run([false, false, false]);
-    expect(advancePlacement(state, true)).toBe(state);
-    expect(currentPlacementItem(state)).toBeNull();
+  it("climbs a grade per right answer until the first turn, then half a grade", () => {
+    const { state } = run("K", [true, true, false, true, false, true]);
+    expect(state.level).toBe(4); // 0 -> 2 -> 4 -> (turn) 3 -> 4 -> 3 -> 4
   });
 });
 
@@ -121,9 +82,13 @@ describe("needsPlacement — the first-launch decision table", () => {
   it.each(rows)("placementDone=%s, mastery=%i, attempts=%i → %s", (placementDone, masteryRows, attempts, want) => {
     expect(needsPlacement({ placementDone, masteryRows, attempts })).toBe(want);
   });
+
+  it("a finished math warm-up counts as placed", () => {
+    expect(needsPlacement({ placementDone: false, warmupDone: true, masteryRows: 0, attempts: 0 })).toBe(false);
+  });
 });
 
-describe("seeding", () => {
+describe("saving a finished warm-up", () => {
   it("the seed is exactly one correct BKT observation from the prior, below the CPA and mastery bars", () => {
     expect(PLACEMENT_SEED_PKNOWN).toBe(0.6);
     expect(updateBkt(initBkt(), true).pKnown).toBeCloseTo(PLACEMENT_SEED_PKNOWN, 10);
@@ -131,56 +96,32 @@ describe("seeding", () => {
     expect(PLACEMENT_SEED_PKNOWN).toBeLessThan(MASTERY_THRESHOLD - 0.3);
   });
 
-  it("prerequisiteClosure walks the whole DAG below a skill", () => {
-    expect(prerequisiteClosure("number_sense.count")).toEqual([]);
-    expect(prerequisiteClosure("equality.relation")).toEqual([
-      "number_sense.count",
-      "number_sense.cardinality",
-      "fluency.make_ten",
-      "fluency.add_within_20",
-    ]);
-  });
-
-  it("exact seeds for each possible outcome of the warm-up", () => {
+  it("seeds exactly the Jungle skills wholly below the start", () => {
     const s = { pKnown: 0.6 };
-    expect(placementSeeds([])).toEqual({});
-    // counting is a root: passing it alone seeds nothing
-    expect(placementSeeds(["number_sense.count"])).toEqual({});
-    expect(placementSeeds(["number_sense.count", "fluency.add_within_20"])).toEqual({
-      "number_sense.count": s,
-      "number_sense.cardinality": s,
-      "fluency.make_ten": s,
-    });
-    expect(placementSeeds(["number_sense.count", "fluency.add_within_20", "place_value.two_digit"])).toEqual({
-      "number_sense.count": s,
-      "number_sense.cardinality": s,
-      "fluency.make_ten": s,
-      "place_value.teen": s,
-    });
-    expect(placementSeeds(gatewayOrder())).toEqual({
-      "number_sense.count": s,
-      "number_sense.cardinality": s,
-      "fluency.make_ten": s,
-      "fluency.add_within_20": s,
-      "place_value.teen": s,
-    });
+    expect(placementSeeds(0)).toEqual({});
+    expect(placementSeeds(1)).toEqual({});
+    const k = Object.fromEntries(jungleSkills().filter((j) => j.grade === "K").map((j) => [j.skill, s]));
+    expect(Object.keys(k)).toContain("number_sense.count");
+    expect(placementSeeds(2)).toEqual(k);
   });
 
-  it("writes only mastery rows (no lastSeenAt, no attempts, nothing else) and never lowers pKnown", async () => {
+  it("saves math's start, the answers as warm-up attempts, the seeds with spot questions, and never lowers P(known)", async () => {
     const db = await openWonderlingsDB();
     await putMastery(db, "number_sense.count", { pKnown: 0.9 });
-    const written = await seedPlacement(db, ["number_sense.count", "fluency.add_within_20"]);
-    expect(written).toEqual({ "number_sense.cardinality": { pKnown: 0.6 }, "fluency.make_ten": { pKnown: 0.6 } });
-    const snap = await exportSnapshot(db);
-    expect(snap.mastery).toEqual([
-      { skill: "fluency.make_ten", pKnown: 0.6 },
-      { skill: "number_sense.cardinality", pKnown: 0.6 },
-      { skill: "number_sense.count", pKnown: 0.9 },
-    ]);
-    expect(snap.attempts).toEqual([]);
-    expect(snap.facts).toEqual([]);
-    expect(snap.collection).toEqual([]);
-    expect(snap.settings).toEqual([]);
+    const { state } = run("1", [true, true, true, true, true, true]);
+    const item = CONTENT.find((c) => c.id === "fact:5+3")!;
+    const written = await finishWarmup(db, state, [{ item, correct: true }], 5_000);
+    const learner = await getLearner(db);
+    expect(learner.subjectStart?.math).toBe(levelText(state.level - 1));
+    expect(learner.warmupDone?.math).toBe(true);
+    expect((await getAllAttempts(db)).map((a) => [a.activityId, a.kind])).toEqual([["fact:5+3", "warmup"]]);
+    expect(written["number_sense.count"]).toBeUndefined(); // 0.9 already: never lowered
+    expect((await db.get("mastery", "number_sense.count"))?.pKnown).toBe(0.9);
+    expect(Object.keys(written).length).toBeGreaterThan(0);
+    for (const skill of Object.keys(written)) expect((await db.get("mastery", skill))?.lastSeenAt).toBeUndefined();
+    const checks = await getChecks(db);
+    expect(checks.length).toBe(Object.keys(placementSeeds(state.level - 1)).length);
+    for (const c of checks) expect(c).toMatchObject({ stage: "probably", dueAt: 5_000, from: "warmup", everHeld: false });
     db.close();
   });
 });

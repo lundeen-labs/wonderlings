@@ -9,36 +9,33 @@
  * Every answer — right or wrong — gets the same warm acknowledgement and a Next
  * button the child presses when ready (no timer moves them on).
  *
- * The view only reports first-try outcomes up through {@link advancePlacement};
- * what to seed is the shell's job (`onFinish(passedGates)`). "Skip warm-up" is a
- * big button on every screen and seeds nothing.
+ * The view runs the six-question staircase (`placement.ts`, `rules/warmup.ts`) and reports where it ended
+ * and the first-try answers; what to save is the shell's job (`onFinish(state, answers)`). "Skip warm-up" is a
+ * big button on every screen and saves nothing.
  */
 
 import { SHOW_PLAY_GUIDES } from "../core/constants";
 import { type ReactNode, useMemo, useRef, useState } from "react";
 import { BoardFitContext } from "../game/boardFit"; // the warm-up board scales into the room left on screen
 import { useShortScreen } from "../game/viewport"; // sideways-phone detection
-import type { Activity, SkillId } from "../core/types";
+import type { Activity } from "../core/types";
+import type { WarmupState } from "../rules/warmup";
 import { getRenderer } from "../player/registry";
 import { gradeAnswer, type Answer } from "../player/kernel";
 import type { CharacterState } from "../game/characters";
 import { BookIcon, HostSpeech, jungleButton } from "../game/environment/ui"; // the narrator's card carries a storybook, not an animal
 import { guideFor } from "../game/guides"; // the animal of the place a warm-up game belongs to
 import { storyFor } from "../game/story";
-import {
-  INITIAL_PLACEMENT,
-  advancePlacement,
-  currentPlacementItem,
-  placementPlan,
-  warmupAck,
-  type PlacementState,
-} from "./placement";
+import { answerWarmup, startWarmup, warmupAck, type WarmupAnswer, warmupItem } from "./placement";
+import type { GradePick } from "../rules/warmup";
 
 export interface PlacementViewProps {
   reducedMotion: boolean;
   calmMode: boolean;
-  /** The warm-up ran to its end; `passedGates` is the clean prefix of the gate order. */
-  onFinish: (passedGates: SkillId[]) => void;
+  /** The grade the grown-up picked ("not sure" or none plays as 1st): where the staircase starts. */
+  gradePicked?: GradePick;
+  /** The warm-up ran to its end: where the staircase ended, and each first-try answer. */
+  onFinish: (state: WarmupState, answers: WarmupAnswer[]) => void;
   /** The grown-up or child chose to skip: placement is done, nothing is seeded. */
   onSkip: () => void;
 }
@@ -59,16 +56,17 @@ function NarratorCard({ children, size }: { children: ReactNode; size: number })
   );
 }
 
-export default function PlacementView({ reducedMotion, calmMode, onFinish, onSkip }: PlacementViewProps) {
-  const plan = useMemo(() => placementPlan(), []);
-  const [state, setState] = useState<PlacementState>(INITIAL_PLACEMENT);
+export default function PlacementView({ reducedMotion, calmMode, gradePicked = null, onFinish, onSkip }: PlacementViewProps) {
+  const first = useMemo(() => startWarmup(gradePicked), [gradePicked]);
+  const [state, setState] = useState<WarmupState>(first);
+  const [answers, setAnswers] = useState<WarmupAnswer[]>([]); // first-try answers so far
   const [stage, setStage] = useState<Stage>("intro");
   const [shown, setShown] = useState(0); // items answered so far (rotates the acknowledgement)
   // The item just answered stays on screen (inert) through its acknowledgement, even
   // when that answer ended the warm-up and there is no next item.
   const [answered, setAnswered] = useState<Activity | null>(null);
 
-  const upcoming = currentPlacementItem(state, plan);
+  const upcoming = warmupItem(state, answers.map((a) => a.item.id));
   const item = stage === "ack" ? answered : upcoming;
   const Renderer = item ? getRenderer(item.type) : null;
 
@@ -76,7 +74,8 @@ export default function PlacementView({ reducedMotion, calmMode, onFinish, onSki
     if (stage !== "item" || !upcoming) return; // one answer per item; the board is inert after it
     const grade = gradeAnswer(upcoming, answer);
     setAnswered(upcoming);
-    setState((s) => advancePlacement(s, grade.correct, plan));
+    setAnswers((list) => [...list, { item: upcoming, correct: grade.correct }]);
+    setState((s) => answerWarmup(s, grade.correct));
     setStage("ack");
   };
 
@@ -131,7 +130,7 @@ export default function PlacementView({ reducedMotion, calmMode, onFinish, onSki
             type="button"
             data-testid="placement-finish"
             data-wiggle=""
-            onClick={() => onFinish(state.passed)}
+            onClick={() => onFinish(state, answers)}
             className={primaryButton}
           >
             <span aria-hidden="true">🗺️</span>

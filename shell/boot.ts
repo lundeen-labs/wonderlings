@@ -20,7 +20,7 @@ import type { MasteryState } from "../mastery/select";
 import { checkFromLegacy, dueChecks } from "../rules/checks"; // reviews are due by the check schedule (step 3)
 import { dueBeats } from "../story/progress";
 import { WONDERLINGS } from "../rewards/catalog";
-import { needsPlacement } from "../placement/placement";
+import { needsPlacement } from "../placement/firstLaunch";
 import type { Choices } from "../rewards/ChooserView";
 
 /** The settings-store key saying the name screen has been shown once (true even when the grown-up skipped it). */
@@ -85,7 +85,8 @@ export async function loadChildState(db: IDBPDatabase<WonderlingsDB>, settings?:
   const attempts = await db.count("attempts");
   const profile = await getProfile(db); // the child's name, when given
   const nameAsked = (await getSetting(db, NAME_ASKED_KEY)) === true; // the name screen has been shown before
-  const placement = needsPlacement({ placementDone: loadedSettings.placementDone, masteryRows: masteryRows.length, attempts }); // a first launch still owes the warm-up
+  const warmupDone = (await getLearner(db)).warmupDone?.math === true; // math's warm-up has run (step 3)
+  const placement = needsPlacement({ placementDone: loadedSettings.placementDone, warmupDone, masteryRows: masteryRows.length, attempts }); // a first launch still owes the warm-up
   return {
     settings: loadedSettings,
     mastery,

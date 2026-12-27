@@ -5,7 +5,7 @@ import type { Activity } from "../core/types";
 import { CONTENT } from "../content/index";
 import { hintsFor } from "../content/hintLibrary";
 import { SKILL_DAG } from "../mastery/dag";
-import { gatewayOrder } from "../placement/placement";
+import { WARMUP_ITEMS } from "../placement/placement";
 import { buildStoryExport } from "../scripts/godot-data";
 import { boardThemeFor, guideFor } from "./guides";
 import { numberLookFor } from "./padArt";
@@ -114,7 +114,8 @@ describe("Hammock Hollow and Jaguar Rocks", () => {
   });
 
   it("keep the warm-up on the Jungle's first gateways and the Godot export on the original Jungle", () => {
-    expect(gatewayOrder()).not.toContain("number_sense.subitize");
+    const warmup = Object.values(WARMUP_ITEMS).flat();
+    for (const item of [...hollow, ...rocks]) expect(warmup).not.toContain(item.id);
     const exported = new Set(buildStoryExport().activities.map((a) => a.activity_id));
     for (const item of [...hollow, ...rocks]) expect(exported.has(item.id), item.id).toBe(false);
   });

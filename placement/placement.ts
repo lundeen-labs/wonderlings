@@ -1,204 +1,123 @@
 /**
- * Silent placement — the first-launch warm-up's pure logic (no React, one tiny
- * IndexedDB write). A brand-new learner starts every skill at the BKT prior, so a
- * child who can already count and add would otherwise grind through items they
- * know. Before the world map, a short warm-up runs, probing the DAG's gateway
- * checkpoints in order; the first gate the child misses on a first try ends it.
+ * The math warm-up (step 3, design section 3.3) — the first-launch probe's pure logic and its one save. It is a
+ * six-question staircase over `rules/warmup.ts`: it starts half a grade below the grade the grown-up picked ("not
+ * sure" plays as 1st), goes up a grade on a right answer and down on a wrong one until the first turn, then half
+ * a grade at a time. Play starts one notch below where it ends.
  *
- * "Silent" is the point: the warm-up never says right or wrong, never shows a
- * score, and its only output is a conservative nudge to the mastery model. It
- * never marks anything mastered, never unlocks a region, never awards a Wonderling.
- *
- * Shape of the run (the adaptive rule, step by step):
- *   gate 1  number_sense.count       3 items (also where the child learns the controls)
- *   gate 2  fluency.add_within_20    1 item
- *   gate 3  place_value.two_digit    1 item
- *   gate 4  equality.relation        1 item
- * A gate passes only when every one of its items is right on the first try. The
- * run always finishes the gate it is on, then stops at the first gate that did
- * not pass, so it is 3 items at the shortest (gate 1 missed) and 6 at the longest.
+ * "Silent" is still the point: the warm-up never says right or wrong, never shows a score or a level, and its
+ * output is a start level for math and a conservative nudge for the skills wholly below it (probably known:
+ * P(known) 0.6 and one spot question due now). It never marks anything mastered, never unlocks a region, never
+ * awards a Wonderling. Reading and science have no warm-up items yet, so their start comes from the grade.
  */
 
 import type { IDBPDatabase } from "idb";
 import type { Activity, SkillId } from "../core/types";
+import type { ActivityGrade } from "../core/grade";
 import { CONTENT } from "../content/index";
-import { SKILL_DAG, prerequisitesOf } from "../mastery/dag";
 import { REGIONS } from "../rewards/catalog"; // the Jungle's skills: the warm-up probes the starting land only
 import type { MasteryState } from "../mastery/select";
 import { R } from "../rules/constants"; // the probably-known seed
-import { getMastery, putMastery, type WonderlingsDB } from "../persistence/db";
+import { type LevelIndex, levelText } from "../rules/level";
+import { probablyRow } from "../rules/checks";
+import { type GradePick, playStart, probablyKnown, type SubjectSkill, type WarmupState, warmupItemLevel, warmupStart, warmupStep } from "../rules/warmup";
+import { getMastery, putAttempt, putMastery, type WonderlingsDB } from "../persistence/db";
+import { getChecks, putCheck, putLearner } from "../persistence/learner";
+import placeRows from "../story/activities/placeRows.json"; // each place's rows: the grade of every Jungle skill
 
 /**
- * The pKnown a passed gate seeds into each of its prerequisite skills: 0.6.
- *
- * Why 0.6: it is exactly the BKT posterior after ONE correct first-try answer from
- * the 0.2 prior with the engine's own parameters (slip 0.1, guess 0.2, transit 0.15):
- *   P(known | correct) = 0.2·0.9 / (0.2·0.9 + 0.8·0.2) = 0.529…, then
- *   + (1 − 0.529…)·0.15 = 0.600.
- * So a passed gate counts as one correct observation on each skill beneath it —
- * no stronger than what the engine would conclude from a single item. It stays
- * below CPA_PROGRESS_MASTERY (0.7), so the warm-up alone never moves a child off
- * the concrete presentation, and well below MASTERY_THRESHOLD (0.95), so nothing
- * is marked mastered, nothing unlocks and no Wonderling is earned. What it does buy:
- * a seeded skill reaches mastery after 2 correct answers instead of 3, so the
- * learner climbs to their real fringe one item sooner per known skill.
+ * The pKnown a probably-known skill is seeded with: 0.6, the BKT posterior after ONE correct first-try answer
+ * from the 0.2 prior with the engine's own parameters (slip 0.1, guess 0.2, transit 0.15). It stays below
+ * CPA_PROGRESS_MASTERY (0.7) and well below MASTERY_THRESHOLD (0.95), so nothing is marked mastered, nothing
+ * unlocks and no Wonderling is earned; the skill's spot question confirms it (`rules/checks.ts` probablyRow).
  */
 export const PLACEMENT_SEED_PKNOWN = R.PROBABLY_KNOWN_PKNOWN; // 0.6, from rules/constants.ts
 
-/** Items probing each gateway checkpoint (ids from CONTENT; a test asserts each
- *  exists and exercises its gate's skill). Gate 1 is three gentle items so the
- *  child also meets the ten-frame and the number line before anything harder. */
-const GATE_ITEMS: Record<SkillId, string[]> = {
-  "number_sense.count": ["ten_frame_build:3", "number_line_jump:0-4", "ten_frame_build:5"],
-  "fluency.add_within_20": ["fact:5+3"],
-  "place_value.two_digit": ["base_ten:23"],
-  "equality.relation": ["balance:tf:8=5+3"],
+/**
+ * The warm-up's questions by level (a test checks each id exists, is a Jungle item and sits at its skill's grade).
+ * K.0 opens with gentle counting boards, so the child also meets the ten-frame and the number line first. Six
+ * per level, so six questions at one level never repeat one.
+ */
+export const WARMUP_ITEMS: Readonly<Record<LevelIndex, readonly string[]>> = {
+  0: ["ten_frame_build:3", "number_line_jump:0-4", "ten_frame_build:5", "ten_frame_build:2", "number_line_jump:0-3", "ten_frame_build:4"], // K.0 counting
+  1: ["ten_frame_build:7", "ten_frame_build:13", "make_ten:6", "ten_frame_build:8", "ten_frame_build:15", "make_ten:3"], // K.5 how many, teens, make ten
+  2: ["fact:5+3", "fact:4+2", "fact:6+3", "fact:3+4", "fact:2+5", "fact:7+2"], // 1.0 adding within 20
+  3: ["base_ten:23", "balance:tf:8=5+3", "base_ten:31", "balance:tf:5=2+3", "base_ten:42", "balance:tf:3+4=4+3"], // 1.5 two-digit numbers, the equal sign
 };
 
-export interface PlacementGate {
-  skill: SkillId;
-  items: Activity[];
-}
+/** The levels the warm-up has questions at. */
+const LEVELS: readonly LevelIndex[] = Object.keys(WARMUP_ITEMS).map(Number);
 
-/** Depth of a skill in the DAG: 0 for a root, else 1 + the deepest prerequisite. */
-function depthOf(skill: SkillId): number {
-  const pres = prerequisitesOf(skill);
-  return pres.length === 0 ? 0 : 1 + Math.max(...pres.map(depthOf));
-}
-
-/**
- * The gateway checkpoints in DAG order: shallower gates first, ties broken by the
- * DAG's own declaration order, the Jungle's gates only. For the K-2 graph this is count →
- * add within 20 → two-digit place value → equality.
- */
-export function gatewayOrder(): SkillId[] {
-  const ids = Object.keys(SKILL_DAG);
-  const jungle = new Set(REGIONS.flatMap((r) => r.skills)); // a later land's gateway is not probed on first launch
-  return ids
-    .filter((id) => SKILL_DAG[id].gateway === true && jungle.has(id))
-    .map((id) => ({ id, depth: depthOf(id), at: ids.indexOf(id) }))
-    .sort((a, b) => a.depth - b.depth || a.at - b.at)
-    .map((g) => g.id);
-}
-
-/** The full warm-up plan: each gate in order with its probe items resolved from CONTENT. */
-export function placementPlan(): PlacementGate[] {
-  return gatewayOrder().map((skill) => ({
-    skill,
-    items: (GATE_ITEMS[skill] ?? []).map((id) => {
-      const item = CONTENT.find((c) => c.id === id);
-      if (!item) throw new Error(`Placement item ${id} is not in CONTENT`);
-      return item;
-    }),
-  }));
-}
-
-/** Where the warm-up is. `passed` is always a prefix of the gate order. */
-export interface PlacementState {
-  gate: number;
-  item: number;
-  /** True while the current gate has had no first-try miss yet. */
-  gateClean: boolean;
-  passed: SkillId[];
-  done: boolean;
-}
-
-export const INITIAL_PLACEMENT: PlacementState = { gate: 0, item: 0, gateClean: true, passed: [], done: false };
-
-/**
- * Record the first-try outcome of the current item and move on. Finishing a gate
- * that stayed clean adds it to `passed` and opens the next gate; finishing a gate
- * with any miss (or the last gate) ends the warm-up.
- */
-export function advancePlacement(
-  state: PlacementState,
-  firstTryCorrect: boolean,
-  plan: PlacementGate[] = placementPlan(),
-): PlacementState {
-  if (state.done) return state;
-  const gate = plan[state.gate];
-  const clean = state.gateClean && firstTryCorrect;
-  if (state.item + 1 < gate.items.length) {
-    return { ...state, item: state.item + 1, gateClean: clean };
+/** The Jungle's skills with the grade of the row that teaches each (the lowest grade among its places' rows). */
+export function jungleSkills(): SubjectSkill[] {
+  const places = new Set(REGIONS.map((r) => r.id));
+  const grade = new Map<SkillId, ActivityGrade>();
+  for (const [place, rows] of Object.entries(placeRows as Record<string, { grade: ActivityGrade; skill: SkillId; covers?: SkillId[] }[]>)) {
+    if (!places.has(place)) continue;
+    for (const row of rows) for (const s of [row.skill, ...(row.covers ?? [])]) if (!grade.has(s) || grade.get(s)! > row.grade) grade.set(s, row.grade);
   }
-  if (!clean) return { ...state, gateClean: false, done: true };
-  const passed = [...state.passed, gate.skill];
-  if (state.gate + 1 >= plan.length) return { gate: state.gate, item: state.item, gateClean: true, passed, done: true };
-  return { gate: state.gate + 1, item: 0, gateClean: true, passed, done: false };
+  return [...new Set(REGIONS.flatMap((r) => r.skills))].flatMap((skill) => (grade.has(skill) ? [{ skill, grade: grade.get(skill)! }] : []));
 }
 
-/** The item to show now, or null once the warm-up is over. */
-export function currentPlacementItem(
-  state: PlacementState,
-  plan: PlacementGate[] = placementPlan(),
-): Activity | null {
+/** The warm-up's first state for the grade the grown-up picked (none picked: "not sure"). */
+export function startWarmup(pick: GradePick): WarmupState {
+  return warmupStart(pick);
+}
+
+/** The question to ask now: one not asked yet at the nearest level with questions (easier first on a tie), or null when done. */
+export function warmupItem(state: WarmupState, asked: readonly string[]): Activity | null {
   if (state.done) return null;
-  return plan[state.gate]?.items[state.item] ?? null;
+  const level = warmupItemLevel(state, LEVELS);
+  if (level === null) return null;
+  const ids = WARMUP_ITEMS[level];
+  const id = ids.find((i) => !asked.includes(i)) ?? ids[asked.length % ids.length];
+  return CONTENT.find((c) => c.id === id) ?? null;
 }
 
-/** Every skill strictly beneath `skill` in the DAG (its transitive prerequisites). */
-export function prerequisiteClosure(skill: SkillId): SkillId[] {
-  const seen = new Set<SkillId>();
-  const walk = (s: SkillId) => {
-    for (const pre of prerequisitesOf(s)) {
-      if (seen.has(pre)) continue;
-      seen.add(pre);
-      walk(pre);
-    }
-  };
-  walk(skill);
-  return Object.keys(SKILL_DAG).filter((id) => seen.has(id));
+/** One warm-up answer (the first try): the staircase's next state. */
+export function answerWarmup(state: WarmupState, firstTryCorrect: boolean): WarmupState {
+  return warmupStep(state, firstTryCorrect);
 }
 
-/**
- * The seeds a set of passed gates implies: every prerequisite skill of a passed
- * gate gets {@link PLACEMENT_SEED_PKNOWN}. Gates themselves are not seeded (one
- * item is not evidence enough for the gate skill), and a root gate (counting) has
- * no prerequisites, so passing it alone seeds nothing.
- */
-export function placementSeeds(passedGates: SkillId[]): MasteryState {
+/** The seeds a math start implies: every Jungle skill wholly below it gets {@link PLACEMENT_SEED_PKNOWN}. */
+export function placementSeeds(start: LevelIndex): MasteryState {
   const out: MasteryState = {};
-  for (const gate of passedGates) {
-    for (const skill of prerequisiteClosure(gate)) out[skill] = { pKnown: PLACEMENT_SEED_PKNOWN };
-  }
+  for (const skill of probablyKnown(jungleSkills(), start)) out[skill] = { pKnown: PLACEMENT_SEED_PKNOWN };
   return out;
 }
 
+/** One warm-up answer, as logged (kind `warmup`: it feeds item difficulty only). */
+export interface WarmupAnswer {
+  item: Activity;
+  correct: boolean;
+}
+
 /**
- * Write the seeds to the `mastery` store — the warm-up's ONLY write besides the
- * settings flag. A seed only ever raises pKnown (an existing higher value wins), and
- * no `lastSeenAt` is stamped, so the spaced-review clock is untouched. Returns the
- * skills actually written with their new state.
+ * Save a finished warm-up: math's start level (`learner.subjectStart.math`, one notch below where it ended) and
+ * `warmupDone.math`; each answer to the attempt log as kind `warmup`; each probably-known skill seeded (a seed
+ * only raises P(known), no last-seen time is stamped) with a spot question due now (a skill that already has a
+ * check row keeps it). Returns the mastery written.
  */
-export async function seedPlacement(
+export async function finishWarmup(
   db: IDBPDatabase<WonderlingsDB>,
-  passedGates: SkillId[],
+  state: WarmupState,
+  answers: readonly WarmupAnswer[],
+  now: number = Date.now(),
 ): Promise<MasteryState> {
+  const start = playStart(state.level);
+  await putLearner(db, { subjectStart: { math: levelText(start) }, warmupDone: { math: true } }, now);
+  for (const [i, a] of answers.entries()) {
+    await putAttempt(db, { activityId: a.item.id, skills: a.item.skills, correct: a.correct, predicted: 0.5, ts: now - answers.length + i, kind: "warmup" });
+  }
+  const checked = new Set((await getChecks(db)).map((r) => r.skill));
   const written: MasteryState = {};
-  for (const [skill, seed] of Object.entries(placementSeeds(passedGates))) {
+  for (const [skill, seed] of Object.entries(placementSeeds(start))) {
+    if (!checked.has(skill)) await putCheck(db, probablyRow(skill, now));
     const existing = await getMastery(db, skill);
     if (existing && existing.pKnown >= seed.pKnown) continue;
     await putMastery(db, skill, seed);
     written[skill] = seed;
   }
   return written;
-}
-
-/** What the shell knows at boot when deciding whether to run the warm-up. */
-export interface FirstLaunchFacts {
-  placementDone: boolean;
-  masteryRows: number;
-  attempts: number;
-}
-
-/**
- * First launch only: run the warm-up when placement has not been done AND the
- * learner has no mastery rows AND no attempts. Any mastery row or attempt means an
- * existing learner (including one from before the warm-up existed), who counts as
- * placed whatever the stored flag says.
- */
-export function needsPlacement(f: FirstLaunchFacts): boolean {
-  return !f.placementDone && f.masteryRows === 0 && f.attempts === 0;
 }
 
 /**

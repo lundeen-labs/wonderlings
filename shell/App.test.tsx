@@ -4,9 +4,9 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { deleteDB } from "idb";
 import App from "./App";
+import { getChecks, getLearner } from "../persistence/learner";
 import { openWonderlingsDB, putChoice, putMastery } from "../persistence/db";
 import { exportSnapshot } from "../persistence/transfer";
-import { getLearner } from "../persistence/learner";
 import { loadSettings } from "../settings/settings";
 import { SANDBOX_BOARDS } from "../sandbox/boards";
 import { playSfx, setAudioView, setSoundPrefs } from "../audio/sound";
@@ -59,36 +59,33 @@ function piece(id: string) {
  * Play the warm-up from its intro: gates 1 (counting) and 2 (adding) all right,
  * then a miss on gate 3 (place value), which ends it. Leaves the end screen up.
  */
-async function passTwoGatesThenMiss(user: User) {
-  await skipName(user); // past the grown-up's name screen
+/**
+ * A kindergartner's warm-up (the grade picked, then six questions on the staircase): 3 berries right (up a grade),
+ * 5 + 3 right (up a grade), 23 in blocks missed (the turn: down half a grade), 8 = 5 + 3 judged true (up half),
+ * 31 in blocks missed (down half), 5 = 2 + 3 judged true (up half). It ends at 2.0, so play starts at 1.5.
+ */
+async function warmUpAsKindergartner(user: User) {
+  await user.click(await screen.findByTestId("name-skip"));
+  await user.click(await screen.findByTestId("grade-K"));
   await user.click(await screen.findByTestId("placement-start"));
-
   const next = async () => user.click(await screen.findByTestId("placement-next"));
-  const berries = async (n: number) => {
-    await screen.findByTestId("tenframe-done"); // each board loads as its own chunk: wait for it
-    for (let i = 0; i < n; i++) {
-      piece(`counter-${i}`).focus();
-      await user.keyboard("{Enter}{Enter}");
-    }
-    await user.click(screen.getByTestId("tenframe-done"));
-  };
-
-  // Gate 1 (counting): 3 berries, hop the frog to 4, 5 berries — all right.
-  await berries(3);
+  await screen.findByTestId("tenframe-done"); // each board loads as its own chunk: wait for it
+  for (let i = 0; i < 3; i++) {
+    piece(`counter-${i}`).focus();
+    await user.keyboard("{Enter}{Enter}");
+  }
+  await user.click(screen.getByTestId("tenframe-done"));
   await next();
-  await screen.findByTestId("numberline-done"); // the number line's chunk
-  piece("marker").focus();
-  await user.keyboard("{Enter}{ArrowRight}{ArrowRight}{ArrowRight}{ArrowRight}{Enter}");
-  await user.click(screen.getByTestId("numberline-done"));
-  await next();
-  await berries(5);
-  await next();
-  // Gate 2 (adding): 5 + 3 = 8 — right.
   await user.click(await screen.findByTestId("pad-8")); // the number pad's chunk
   await user.click(screen.getByTestId("fact-done"));
   await next();
-  // Gate 3 (place value): build 23 — Done with an empty board, a miss. The warm-up ends.
-  await user.click(await screen.findByTestId("baseten-done")); // the base-ten board's chunk
+  await user.click(await screen.findByTestId("baseten-done")); // an empty board: a miss
+  await next();
+  await user.click(await screen.findByTestId("judge-true"));
+  await next();
+  await user.click(await screen.findByTestId("baseten-done"));
+  await next();
+  await user.click(await screen.findByTestId("judge-true"));
   await next();
 }
 
@@ -175,34 +172,39 @@ describe("App shell", () => {
     expect(screen.queryByTestId("placement")).not.toBeInTheDocument();
   });
 
-  it("finishing the warm-up seeds the passed gates' prerequisites at 0.6 and writes nothing else", async () => {
+  it("finishing the warm-up saves math's start, its answers and the probably-known seeds, and nothing else", async () => {
     const user = userEvent.setup();
     render(<App />);
-    await passTwoGatesThenMiss(user);
+    await warmUpAsKindergartner(user);
     await user.click(await screen.findByTestId("placement-finish"));
     await screen.findByTestId("world-map");
 
     const snap = await snapshot();
-    expect(snap.mastery).toEqual([
-      { skill: "fluency.make_ten", pKnown: 0.6 },
-      { skill: "number_sense.cardinality", pKnown: 0.6 },
-      { skill: "number_sense.count", pKnown: 0.6 },
-    ]);
-    expect(snap.attempts).toEqual([]);
+    const db = await openWonderlingsDB();
+    const learner = await getLearner(db);
+    const checks = await getChecks(db);
+    db.close();
+    expect(learner.subjectStart?.math).toBe("1.5");
+    expect(learner.warmupDone?.math).toBe(true);
+    const seeded = snap.mastery.map((m) => m.skill);
+    expect(seeded).toContain("number_sense.count");
+    expect(snap.mastery.every((m) => m.pKnown === 0.6 && m.lastSeenAt === undefined)).toBe(true);
+    expect(checks.map((c) => c.skill).sort()).toEqual([...seeded].sort());
+    expect(snap.attempts.map((a) => a.kind)).toEqual(Array(6).fill("warmup"));
     expect(snap.facts).toEqual([]);
     expect(snap.collection).toEqual([]);
     expect(snap.settings?.map((s) => s.key)).toEqual(["appSettings", "nameAsked"]); // the settings and the "name screen shown" flag, nothing else
     expect((snap.settings?.[0].value as { placementDone: boolean }).placementDone).toBe(true);
-    // Seeded, not mastered (pKnown 0.6 is below the 95% mastery line, and no Wonderling was earned above);
+    // Seeded, not mastered (pKnown 0.6 is below the 95% mastery line, and no Wonderling was earned);
     // the map shows the place's topic, not a counter.
     expect(screen.getByTestId("topic-number_meadow")).toHaveTextContent("Counting");
   });
 
-  it("a seeding failure never traps the child: Go to the map still reaches the map", async () => {
+  it("a saving failure never traps the child: Go to the map still reaches the map", async () => {
     const user = userEvent.setup();
     render(<App />);
-    await passTwoGatesThenMiss(user);
-    // Every mastery read inside seedPlacement now fails (as a broken or full store would).
+    await warmUpAsKindergartner(user);
+    // Every read inside the warm-up's save now fails (as a broken or full store would).
     const error = vi.spyOn(console, "error").mockImplementation(() => {});
     vi.spyOn(globalThis.IDBObjectStore.prototype, "get").mockImplementation(() => {
       throw new DOMException("store unavailable", "UnknownError");

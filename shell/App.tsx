@@ -33,7 +33,8 @@ import { Screen } from "./Screen"; // every screen's frame and backdrop
 import { EmptyPlace } from "./EmptyPlace"; // a place with nothing to play right now
 import { ProfileScreens, SwitchChildButton } from "./ProfileScreens"; // who is playing, adding a child, the grade question
 import { jungleButton, useTapWiggle } from "../game/environment/ui";
-import { seedPlacement } from "../placement/placement";
+import type { WarmupState } from "../rules/warmup";
+import type { WarmupAnswer } from "../placement/placement"; // the warm-up's saving is loaded with its screen
 import type { MasteryState } from "../mastery/select";
 import { localDay, nextBeat, storyState } from "../story/progress";
 import { StoryMoment } from "../story/StoryMoment";
@@ -364,16 +365,15 @@ export default function App() {
     />
   ) : null;
 
-  // The warm-up ran to its end: seed the passed gates' prerequisites (the only
-  // mastery write it makes), mark placement done, go to the map. A failed seed is
-  // logged and skipped, never a dead "Go to the map" button: the child always
-  // reaches the map, and an unseeded learner just starts at the prior.
+  // The warm-up ran to its end: save math's start level, the answers and the probably-known seeds (its only
+  // mastery write), mark placement done, go to the map. A failed save is logged and skipped, never a dead
+  // "Go to the map" button: the child always reaches the map, and an unsaved learner starts from the grade.
   const finishPlacement = useCallback(
-    async (passedGates: SkillId[]) => {
+    async (state: WarmupState, answers: WarmupAnswer[]) => {
       const db = dbRef.current;
       if (db) {
         try {
-          const seeded = await seedPlacement(db, passedGates);
+          const seeded = await (await import("../placement/placement")).finishWarmup(db, state, answers);
           setMastery((m) => ({ ...m, ...seeded }));
         } catch (err) {
           console.error("Placement seeding failed; continuing to the map unseeded:", err);
@@ -498,7 +498,7 @@ export default function App() {
   if (view === "placement") {
     return (
       <Screen background={backgroundId} view="placement" calm={calm} reducedMotion={reducedMotion}>
-        <PlacementView reducedMotion={reducedMotion} calmMode={calm} onFinish={finishPlacement} onSkip={skipPlacement} />
+        <PlacementView reducedMotion={reducedMotion} calmMode={calm} gradePicked={kids.kids.find((k) => k.id === kids.activeId)?.grade ?? null} onFinish={finishPlacement} onSkip={skipPlacement} />
       </Screen>
     );
   }
