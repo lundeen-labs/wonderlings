@@ -3,10 +3,12 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { deleteDB } from "idb";
 import { openWonderlingsDB, putMastery, putProfile, putSetting } from "../persistence/db";
 import { saveSettings, DEFAULT_SETTINGS } from "../settings/settings";
-import { loadChildState, NAME_ASKED_KEY } from "./boot";
+import { bootDevice, loadChildState, loadChildSummaries, NAME_ASKED_KEY } from "./boot";
+import { addChild, listChildren, openChildDB, setActiveChild } from "../persistence/children";
+import { putLearner } from "../persistence/learner";
 
 beforeEach(async () => {
-  await deleteDB("mathlings");
+  for (const name of ["mathlings", "mathlings.child.child-2"]) await deleteDB(name);
 });
 
 describe("shell/boot loadChildState", () => {
@@ -38,5 +40,45 @@ describe("shell/boot loadChildState", () => {
     expect(state.mastery["number_sense.count"]).toEqual({ pKnown: 0.9 });
     expect(state.firstView).toBe("home"); // a learner with mastery rows counts as placed
     db.close();
+  });
+});
+
+describe("shell/boot bootDevice", () => {
+  it("puts child 1 on the list of an install from before child profiles and opens it on the device connection", async () => {
+    const old = await openWonderlingsDB();
+    await putMastery(old, "number_sense.count", { pKnown: 0.8 });
+    old.close();
+    const booted = await bootDevice();
+    expect(booted.active.id).toBe("child-1");
+    expect(booted.db).toBe(booted.device); // child 1 is the device database itself
+    expect(booted.children.map((c) => c.id)).toEqual(["child-1"]);
+    expect(booted.state.mastery["number_sense.count"]).toEqual({ pKnown: 0.8 });
+    booted.device.close();
+  });
+
+  it("opens the saved active child, and child 1 when that id is gone", async () => {
+    const device = await openWonderlingsDB();
+    const two = await addChild(device);
+    const db2 = await openChildDB(two);
+    await putProfile(db2, { name: "Leo", updatedAt: 1 });
+    await putLearner(db2, { gradePicked: "not_sure" });
+    db2.close();
+    await setActiveChild(device, "child-2");
+    expect(await loadChildSummaries(device, await listChildren(device))).toMatchObject([
+      { id: "child-1", name: null, grade: null },
+      { id: "child-2", name: "Leo", grade: "not_sure" },
+    ]);
+    device.close();
+
+    const booted = await bootDevice();
+    expect(booted.active.id).toBe("child-2");
+    expect(booted.state.childName).toBe("Leo");
+    booted.db.close();
+    await setActiveChild(booted.device, "child-7");
+    booted.device.close();
+
+    const again = await bootDevice();
+    expect(again.active.id).toBe("child-1");
+    again.device.close();
   });
 });

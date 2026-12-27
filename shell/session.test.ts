@@ -7,6 +7,7 @@ import { CONTENT } from "../content/index";
 import { prerequisitesOf } from "../mastery/dag"; // a root skill has none
 import { getOwnedRewards, getMastery, openWonderlingsDB } from "../persistence/db"; // read saved rewards back
 import { importSnapshot } from "../persistence/transfer"; // restore an old backup
+import { addChild, openChildDB } from "../persistence/children"; // a second child on the device
 import type { Activity } from "../core/types";
 
 const open: Session[] = [];
@@ -358,5 +359,24 @@ describe("each place serves only its own idea", () => {
     expect(item?.skills).toEqual(["fluency.add_within_20"]); // making ten is mastered, so adding is the fringe
     // One more right adding fact would be two current items of adding, not the four the range needs.
     expect(s.wouldMaster(true)).toBe(false);
+  });
+});
+
+describe("session loop with two children", () => {
+  it("writes child 2's answers to child 2's database only, never child 1's mastery or attempts", async () => {
+    await deleteDB("mathlings.child.child-2");
+    const device = await openWonderlingsDB();
+    await device.put("mastery", { skill: "number_sense.count", pKnown: 0.9 });
+    const db2 = await openChildDB(await addChild(device));
+    const s = await createSession(db2);
+    const item = s.current();
+    expect(item).not.toBeNull();
+    await s.submit({ correct: true });
+    expect(await db2.count("attempts")).toBe(1);
+    expect(await device.count("attempts")).toBe(0);
+    expect(await device.getAll("mastery")).toEqual([{ skill: "number_sense.count", pKnown: 0.9 }]);
+    db2.close();
+    device.close();
+    await deleteDB("mathlings.child.child-2");
   });
 });

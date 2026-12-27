@@ -11,6 +11,11 @@ import {
   type WonderlingsDB,
 } from "../persistence/db";
 import { loadSettings, type Settings } from "../settings/settings";
+import { loadChildSettings } from "../settings/deviceSettings";
+import { DB_NAME, openWonderlingsDB } from "../persistence/db";
+import { ensureFirstChild, getActiveChild, openChildDB } from "../persistence/children";
+import { getLearner } from "../persistence/learner";
+import type { ChildRow, GradePick } from "../persistence/learnerTypes";
 import type { MasteryState } from "../mastery/select";
 import { isDueForReview } from "../mastery/retention";
 import { dueBeats } from "../story/progress";
@@ -91,4 +96,69 @@ export async function loadChildState(db: IDBPDatabase<WonderlingsDB>, settings?:
     afterName: placement ? "placement" : "home",
     firstView: !profile && !nameAsked ? "name" : placement ? "placement" : "home", // the grown-up is asked for the name once, before anything else
   };
+}
+
+/** One child as the picker and the grown-ups' card show them: name, recording and grade, never progress. */
+export interface ChildSummary {
+  id: string; // the child's id
+  name: string | null; // the name, when given
+  nameAudio: NameAudioRow | undefined; // its recording
+  grade: GradePick; // the grade picked, or null
+}
+
+/** Run `use` on a child's database: the device connection for child 1, else one opened and closed here. */
+async function readChild<T>(device: IDBPDatabase<WonderlingsDB>, row: ChildRow, use: (db: IDBPDatabase<WonderlingsDB>) => Promise<T>): Promise<T> {
+  if (row.dbName === DB_NAME) return use(device);
+  const db = await openChildDB(row);
+  try {
+    return await use(db);
+  } finally {
+    db.close();
+  }
+}
+
+/** Every child's name, recording and grade, in picker order. Input: the device database and the list. */
+export async function loadChildSummaries(device: IDBPDatabase<WonderlingsDB>, rows: readonly ChildRow[]): Promise<ChildSummary[]> {
+  const out: ChildSummary[] = [];
+  for (const row of rows) {
+    out.push(
+      await readChild(device, row, async (db) => ({
+        id: row.id,
+        name: (await getProfile(db))?.name ?? null,
+        nameAudio: await getNameAudio(db),
+        grade: (await getLearner(db)).gradePicked,
+      })),
+    );
+  }
+  return out;
+}
+
+/**
+ * Open a child for play: the child's database (the device connection itself for child 1) and the child's state,
+ * with the device's sound settings. The caller closes the database when it is not the device's.
+ */
+export async function openChild(device: IDBPDatabase<WonderlingsDB>, row: ChildRow): Promise<{ db: IDBPDatabase<WonderlingsDB>; state: ChildState }> {
+  const db = row.dbName === DB_NAME ? device : await openChildDB(row);
+  return { db, state: await loadChildState(db, await loadChildSettings(device, db)) };
+}
+
+/** What the app has after booting: the device database, the children, the one playing, and that child's state. */
+export interface DeviceBoot {
+  device: IDBPDatabase<WonderlingsDB>;
+  children: ChildSummary[];
+  active: ChildRow;
+  db: IDBPDatabase<WonderlingsDB>;
+  state: ChildState;
+}
+
+/**
+ * Boot the app: open the device database ("mathlings", which is child 1's), make sure child 1 is on the list, read
+ * who was playing (child 1 when that id is gone), open that child and read the children for the picker.
+ */
+export async function bootDevice(): Promise<DeviceBoot> {
+  const device = await openWonderlingsDB();
+  const rows = await ensureFirstChild(device);
+  const active = await getActiveChild(device, rows);
+  const { db, state } = await openChild(device, active);
+  return { device, children: await loadChildSummaries(device, rows), active, db, state };
 }

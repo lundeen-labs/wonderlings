@@ -6,6 +6,7 @@ import { deleteDB } from "idb";
 import App from "./App";
 import { openWonderlingsDB, putChoice, putMastery } from "../persistence/db";
 import { exportSnapshot } from "../persistence/transfer";
+import { getLearner } from "../persistence/learner";
 import { loadSettings } from "../settings/settings";
 import { SANDBOX_BOARDS } from "../sandbox/boards";
 import { playSfx, setAudioView, setSoundPrefs } from "../audio/sound";
@@ -110,9 +111,13 @@ describe("App shell", () => {
     const { unmount } = render(<App />);
     await user.type(await screen.findByTestId("name-input"), "Mia"); // the grown-up types it
     await user.click(screen.getByTestId("name-save")); // and saves it
+    await user.click(await screen.findByTestId("grade-2")); // then the child's grade (asked once, after a saved name)
     await user.click(await screen.findByTestId("placement-skip")); // the child skips the warm-up
     expect(await screen.findByTestId("map-greeting")).toHaveTextContent("Tap a place to play, Mia!"); // the name on the map
     unmount();
+    const device = await openWonderlingsDB();
+    expect((await getLearner(device)).gradePicked).toBe("2"); // the grade is child 1's, in the learner store
+    device.close();
 
     const snap = await snapshot();
     expect(snap.profile?.name).toBe("Mia"); // kept in the profile store

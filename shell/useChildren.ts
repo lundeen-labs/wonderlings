@@ -1,0 +1,137 @@
+import { type RefObject, useCallback, useRef, useState } from "react";
+import type { IDBPDatabase } from "idb";
+import { DB_NAME, putNameAudio, putProfile, putSetting, type WonderlingsDB } from "../persistence/db";
+import { addChild as addChildRow, ensureFirstChild, FIRST_CHILD_ID, getActiveChild, listChildren, openChildDB, setActiveChild } from "../persistence/children";
+import { putLearner } from "../persistence/learner";
+import type { ChildRow, GradePick } from "../persistence/learnerTypes";
+import { exportBackup, importBackup } from "../persistence/transferDevice";
+import { loadChildSettings, saveChildSettings } from "../settings/deviceSettings";
+import type { Settings } from "../settings/settings";
+import type { NewChild } from "../profile/AddChildView";
+import { bootDevice, type ChildState, type ChildSummary, loadChildState, loadChildSummaries, NAME_ASKED_KEY, openChild } from "./boot";
+
+/**
+ * The children on this device, for the shell: the device database, the playing child's database (the shell's `dbRef`,
+ * which every session and save uses, kept up to date here), the picker's list, and the actions that change who is playing. Child 1's database
+ * is the device database itself, so it is closed only once.
+ */
+export function useChildren(dbRef: RefObject<IDBPDatabase<WonderlingsDB> | null>) {
+  const deviceRef = useRef<IDBPDatabase<WonderlingsDB> | null>(null); // "mathlings": the list, the device settings, child 1
+  const activeRef = useRef<ChildRow | null>(null); // the playing child's row
+  const [kids, setKids] = useState<ChildSummary[]>([]); // every child's name, recording and grade
+  const [activeId, setActiveId] = useState<string>(FIRST_CHILD_ID); // who is playing
+
+  /** Close the playing child's database unless it is the device's own. */
+  const closeChild = useCallback(() => {
+    if (dbRef.current && dbRef.current !== deviceRef.current) dbRef.current.close();
+    dbRef.current = null;
+  }, [dbRef]);
+
+  /** Re-read the picker's list (after adding a child, a restore or a name or grade change). */
+  const refreshKids = useCallback(async () => {
+    const device = deviceRef.current;
+    if (device) setKids(await loadChildSummaries(device, await listChildren(device)));
+  }, []);
+
+  /** Boot: open everything. Returns the playing child's state and whether to ask who is playing (2+ children). */
+  const boot = useCallback(async (): Promise<{ state: ChildState; ask: boolean; close: () => void }> => {
+    const booted = await bootDevice();
+    const close = () => {
+      closeChild(); // whichever child is playing by then
+      booted.device.close();
+      deviceRef.current = null;
+    };
+    deviceRef.current = booted.device;
+    dbRef.current = booted.db;
+    activeRef.current = booted.active;
+    setKids(booted.children);
+    setActiveId(booted.active.id);
+    return { state: booted.state, ask: booted.children.length >= 2, close };
+  }, [dbRef, closeChild]);
+
+  /** Play as another child: closes the old child's database, opens the new one and remembers the choice. */
+  const switchTo = useCallback(
+    async (id: string): Promise<ChildState | null> => {
+      const device = deviceRef.current;
+      if (!device) return null;
+      const row = await getActiveChild(device, (await listChildren(device)).filter((c) => c.id === id));
+      closeChild();
+      const { db, state } = await openChild(device, row);
+      dbRef.current = db;
+      activeRef.current = row;
+      setActiveId(row.id);
+      await setActiveChild(device, row.id);
+      return state;
+    },
+    [dbRef, closeChild],
+  );
+
+  /** Add a child with a name, recording and grade, in a new database of the child's own. Returns the new id. */
+  const addChild = useCallback(
+    async (child: NewChild): Promise<string | null> => {
+      const device = deviceRef.current;
+      if (!device) return null;
+      const row = await addChildRow(device);
+      const db = await openChildDB(row);
+      try {
+        await putProfile(db, { name: child.name, updatedAt: Date.now() });
+        if (child.audio) await putNameAudio(db, child.audio);
+        await putSetting(db, NAME_ASKED_KEY, true); // the name was asked when the child was added
+        await putLearner(db, { gradePicked: child.grade });
+      } finally {
+        db.close();
+      }
+      await refreshKids();
+      return row.id;
+    },
+    [refreshKids],
+  );
+
+  /** Set a child's grade (the grown-ups' card, or the first-launch question for the playing child). */
+  const setGrade = useCallback(
+    async (id: string, grade: GradePick) => {
+      const device = deviceRef.current;
+      if (!device) return;
+      const row = (await listChildren(device)).find((c) => c.id === id);
+      if (!row) return;
+      if (dbRef.current && row.id === activeRef.current?.id) await putLearner(dbRef.current, { gradePicked: grade });
+      else if (row.dbName === DB_NAME) await putLearner(device, { gradePicked: grade });
+      else {
+        const db = await openChildDB(row);
+        await putLearner(db, { gradePicked: grade });
+        db.close();
+      }
+      await refreshKids();
+    },
+    [dbRef, refreshKids],
+  );
+
+  /** Save the settings: sound for the device, the rest for the playing child. */
+  const saveSettings = useCallback(async (s: Settings) => {
+    if (deviceRef.current && dbRef.current) await saveChildSettings(deviceRef.current, dbRef.current, s);
+  }, [dbRef]);
+
+  /** The whole device's backup file (every child), as JSON text. */
+  const exportText = useCallback(async (): Promise<string | null> => {
+    const device = deviceRef.current;
+    if (!device) return null;
+    await ensureFirstChild(device);
+    return JSON.stringify(await exportBackup(device), null, 2);
+  }, []);
+
+  /** Restore a backup file; returns the playing child's state, re-read. */
+  const restore = useCallback(
+    async (raw: unknown): Promise<ChildState | null> => {
+      const device = deviceRef.current;
+      const db = dbRef.current;
+      const row = activeRef.current;
+      if (!device || !db || !row) return null;
+      await importBackup(device, { row, db }, raw);
+      await refreshKids();
+      return loadChildState(db, await loadChildSettings(device, db)); // the playing child, through the connection already open
+    },
+    [dbRef, refreshKids],
+  );
+
+  return { kids, activeId, boot, switchTo, addChild, setGrade, saveSettings, exportText, restore, refreshKids };
+}

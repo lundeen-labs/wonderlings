@@ -1,4 +1,4 @@
-import { type ComponentType, lazy, type ReactNode, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { type ComponentType, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { IDBPDatabase } from "idb";
 import type { Activity } from "../core/types";
 import { ActivityPlayer } from "../player/ActivityPlayer";
@@ -6,9 +6,8 @@ import type { Grade, RendererProps } from "../player/kernel";
 import { registerRenderer } from "../player/registry";
 import { useDocumentFlags, useReducedMotion } from "../a11y/motion";
 import { createSession, type Session } from "./session";
-import { type ChildState, loadChildState, NAME_ASKED_KEY, STORY_SEEN_KEY } from "./boot"; // one child's state, read at boot, restore and switch
+import { type ChildState, NAME_ASKED_KEY, STORY_SEEN_KEY } from "./boot"; // one child's state, read at boot, restore and switch
 import {
-  openWonderlingsDB,
   putSetting,
   putProfile, // save the name
   deleteProfile, // remove the name and its recording together
@@ -16,8 +15,8 @@ import {
   deleteNameAudio, // remove the recording only
   getOwnedRewards, // every sticker, character, background and theme earned
   putChoice, // save one pick
-  type WonderlingsDB,
   type NameAudioRow,
+  type WonderlingsDB,
 } from "../persistence/db";
 import { WELCOME_BACK } from "../profile/nameLines"; // the narrator's hello with the child's name
 import { personalise } from "../profile/profile"; // put the name in a line, or take its slot out
@@ -26,15 +25,16 @@ import { type ChoiceKey, type Choices, effectiveChoice } from "../rewards/Choose
 import { applyTheme } from "../rewards/applyTheme"; // sets the chosen colour theme on the page
 import { rewardById } from "../rewards/rewardCatalog"; // a reward's name and picture, by id
 import { rewardArtUrl } from "../rewards/rewardArt"; // the URL of a reward's picture
-import { exportSnapshot, importSnapshot } from "../persistence/transfer";
-import { saveSettings, DEFAULT_SETTINGS, soundLevels, type Settings } from "../settings/settings";
+import { DEFAULT_SETTINGS, soundLevels, type Settings } from "../settings/settings";
+import { useChildren } from "./useChildren"; // the children on the device and who is playing
 import { SoundButton } from "../audio/VolumeControl";
 import { setMasterVolume } from "../audio/volume";
 import { playSfx, previewSound, setAudioView, setSoundPrefs, soundscapeOn } from "../audio/sound"; // music and effects in every land
 import WorldMapView from "../worldmap/WorldMapView";
 import { FriendshipMoment } from "../rewards/FriendshipMoment";
-import { JungleBackdrop, type JungleVariant, REGION_VARIANT } from "../game/environment";
-import { GearIcon, HostSpeech, jungleButton, useTapWiggle } from "../game/environment/ui";
+import { REGION_VARIANT } from "../game/environment";
+import { Screen } from "./Screen"; // every screen's frame and backdrop
+import { HostSpeech, jungleButton, useTapWiggle } from "../game/environment/ui";
 import { seedPlacement } from "../placement/placement";
 import type { MasteryState } from "../mastery/select";
 import { localDay, nextBeat, storyState } from "../story/progress";
@@ -106,28 +106,10 @@ function warmRenderers(): void {
 }
 warmRenderers();
 
-type View = "name" | "name-edit" | "placement" | "home" | "activity" | "sandbox" | "collection" | "journal" | "parent" | "settings" | "world" | "land"; // "world": the World map; "land": a land's page; "name": first launch; "name-edit": from the grown-ups' hub
+type View = "who" | "addChild" | "grade" | "name" | "name-edit" | "placement" | "home" | "activity" | "sandbox" | "collection" | "journal" | "parent" | "settings" | "world" | "land"; // "world": the World map; "land": a land's page; "name": first launch; "name-edit": from the grown-ups' hub
 
 /** The Jungle map's one instruction, with the child's name when there is one. */
 const MAP_GREETING = "Tap a place to play, {name}!"; // "Tap a place to play!" with no name
-
-/** The background id that is the region painting each play screen would use anyway. */
-const BACKGROUND_PREFIX = "background."; // ids look like "background.fact_forest"
-
-/**
- * The painting behind screens without a scene of their own, from the child's background pick. Inputs:
- * the chosen background id, the motion flags. Returns the jungle painting for the starting path or a
- * place, or the whole-jungle map painting.
- */
-function ChosenBackdrop({ backgroundId, calm, reducedMotion }: { backgroundId: string | undefined; calm: boolean; reducedMotion: boolean }) {
-  const item = backgroundId ? rewardById(backgroundId) : undefined; // the chosen background, if it is a known one
-  if (item && item.art.source === "jungle-scene" && backgroundId === `${BACKGROUND_PREFIX}jungle_map`) {
-    // The whole jungle as one wide picture, covering the screen behind the content.
-    return <div aria-hidden="true" data-testid="chosen-backdrop" data-background={backgroundId} className="absolute inset-0" style={{ backgroundImage: `url(${rewardArtUrl(item)})`, backgroundSize: "cover", backgroundPosition: "center" }} />;
-  }
-  const region = backgroundId?.startsWith(BACKGROUND_PREFIX) ? backgroundId.slice(BACKGROUND_PREFIX.length) : ""; // "fact_forest" from "background.fact_forest"
-  return <JungleBackdrop variant={REGION_VARIANT[region] ?? "journey"} calm={calm} reducedMotion={reducedMotion} />; // a place's painting, or the jungle path
-}
 
 /** The field journal is opened from the map, so it loads on the first visit instead of with the app. */
 const JournalView = lazy(() => import("../story/JournalView"));
@@ -141,49 +123,12 @@ const SandboxView = lazy(() => import("../sandbox/SandboxView")); // free play, 
 const WorldView = lazy(() => import("../world/WorldView")); // the World map, opened from the globe button
 const LandView = lazy(() => import("../world/LandView")); // a land's page, opened from the World map
 const ParentalGate = lazy(() => import("../parent/ParentalGate")); // the grown-ups' math check
-const ParentArea = lazy(() => import("../parent/ParentArea")); // the grown-ups' hub: backup, restore, World key
-const CoPlayCards = lazy(() => import("../parent/CoPlayCards")); // play-together cards in the grown-ups' hub
+const ParentHub = lazy(() => import("./ParentHub")); // the grown-ups' hub: children, backup, restore, World key
+const WhoIsPlaying = lazy(() => import("../profile/WhoIsPlaying")); // "who is playing?" when there are 2+ children
+const AddChildView = lazy(() => import("../profile/AddChildView")); // a grown-up adds a child: name, grade
+const GradeView = lazy(() => import("../profile/GradeView")); // first launch: the child's grade, after the name
 const SettingsView = lazy(() => import("../settings/SettingsView")); // calm, motion and sound settings
 
-/**
- * Every screen but the map (which draws its own, to steer the parallax camera) stands in front of
- * the jungle backdrop, and slides in with a little bounce when it opens (Tyler's slide-in and
- * slide-and-bounce preferences; still under reduced motion and calm mode).
- */
-function Screen({
-  view,
-  variant,
-  background,
-  calm,
-  reducedMotion,
-  grownUp = false,
-  backdrop,
-  children,
-}: {
-  view: string;
-  /** This screen's own jungle scene; without one it stands in front of the child's chosen background. */
-  variant?: JungleVariant;
-  /** The child's chosen background id (My Jungle → Places), used when the screen has no scene of its own. */
-  background?: string;
-  calm: boolean;
-  reducedMotion: boolean;
-  /** A grown-up-only screen behind the parental gate: its long forms may scroll inside the frame. */
-  grownUp?: boolean;
-  /** A painting to stand in front of instead of the jungle (the World's sea, a land's biome). */
-  backdrop?: ReactNode;
-  children: ReactNode;
-}) {
-  return (
-    // Exactly one screen tall and never scrolls (Tyler, 2026-11-01: "I don't want the kids to have to scroll at all"):
-    // each view lays itself out inside this frame.
-    <main className="relative flex h-[100dvh] flex-col overflow-hidden px-3 py-2 sm:px-8 sm:py-4">
-      {backdrop ?? (variant ? <JungleBackdrop variant={variant} calm={calm} reducedMotion={reducedMotion} /> : <ChosenBackdrop backgroundId={background} calm={calm} reducedMotion={reducedMotion} />)} {/* the given painting, else this screen's scene, else the child's chosen background */}
-      <div key={view} data-testid="screen" data-view={view} className={`jg-view-in relative z-10 flex min-h-0 flex-1 flex-col ${grownUp ? "overflow-y-auto" : ""}`}>
-        <Suspense fallback={null}>{children}</Suspense> {/* a lazy screen shows nothing for the moment its chunk loads (from the offline cache) */}
-      </div>
-    </main>
-  );
-}
 
 /**
  * App shell — a dep-free view-state machine over one shared IndexedDB connection.
@@ -197,7 +142,8 @@ function Screen({
  */
 export default function App() {
   const osReducedMotion = useReducedMotion();
-  const dbRef = useRef<IDBPDatabase<WonderlingsDB> | null>(null);
+  const dbRef = useRef<IDBPDatabase<WonderlingsDB> | null>(null); // the playing child's database: every session and save uses it
+  const kids = useChildren(dbRef); // the device, its children, and who is playing (it sets dbRef)
   const sessionRef = useRef<Session | null>(null);
 
   const [ready, setReady] = useState(false);
@@ -226,6 +172,7 @@ export default function App() {
   const [nameAudio, setNameAudio] = useState<NameAudioRow | undefined>(undefined); // the recording, when there is one
   const afterNameRef = useRef<View>("home"); // where the first-launch name screen goes next (the warm-up or the map)
   const welcomedRef = useRef(false); // the hello with the name was said this launch
+  const closeRef = useRef<(() => void) | null>(null); // closes the databases the boot opened
   // Rewards: every id owned (stickers, characters, backgrounds, themes) and the child's picks.
   const [rewardIds, setRewardIds] = useState<ReadonlySet<string>>(new Set()); // the rewardsOwned store's ids
   const [choices, setChoices] = useState<Choices>({}); // background, theme and buddy picks
@@ -249,25 +196,24 @@ export default function App() {
   useEffect(() => {
     let live = true;
     (async () => {
-      const database = await openWonderlingsDB();
-      const state = await loadChildState(database); // settings, mastery, rewards, name and the first screen
+      const booted = await kids.boot(); // the device database, its children and the playing child
       if (!live) {
-        database.close();
+        booted.close();
         return;
       }
-      dbRef.current = database;
-      applyChildState(state);
-      afterNameRef.current = state.afterName; // where the name screen goes next
-      setView(state.firstView); // first launch: the name, then the warm-up; else the map
+      closeRef.current = booted.close;
+      applyChildState(booted.state);
+      afterNameRef.current = booted.state.afterName; // where the name screen goes next
+      setView(booted.ask ? "who" : booted.state.firstView); // 2+ children: who is playing; else the name, warm-up or map
       setReady(true);
     })();
     return () => {
       live = false;
-      dbRef.current?.close();
-      dbRef.current = null;
+      closeRef.current?.();
+      closeRef.current = null;
       sessionRef.current = null;
     };
-  }, [applyChildState]);
+  }, [applyChildState, kids.boot]);
 
   const reducedMotion = (osReducedMotion && !settings.playMotion) || settings.reducedMotion;
 
@@ -396,9 +342,8 @@ export default function App() {
 
   const persistSettings = useCallback((next: Settings) => {
     setSettings(next);
-    const db = dbRef.current;
-    if (db) void saveSettings(db, next);
-  }, []);
+    void kids.saveSettings(next); // sound for the device, the rest for the playing child
+  }, [kids.saveSettings]);
 
   // Every sound (narration, device-voice fallback, music, effects) follows the saved volume; muted means 0.
   useEffect(() => {
@@ -512,24 +457,35 @@ export default function App() {
   }, [ready, view, beat, childName, nameAudio, settings.audio]);
 
   const handleExport = useCallback(async () => {
-    const db = dbRef.current;
-    if (!db) return;
-    const snap = await exportSnapshot(db);
-    const blob = new Blob([JSON.stringify(snap, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
+    const text = await kids.exportText(); // every child on the device (snapshot v4)
+    if (!text) return;
+    const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
     const a = document.createElement("a");
     a.href = url;
-    a.download = "wonderlings-backup.json";
+    a.download = "wonderlings-backup.json"; // never the child's name
     a.click();
     URL.revokeObjectURL(url);
-  }, []);
+  }, [kids.exportText]);
 
   const handleRestoreFile = useCallback(async (file: File) => {
-    const db = dbRef.current;
-    if (!db) return;
-    await importSnapshot(db, JSON.parse(await file.text()));
-    applyChildState(await loadChildState(db)); // re-read everything the restore replaced
-  }, [applyChildState]);
+    const state = await kids.restore(JSON.parse(await file.text())); // v4: every child; older files: the playing child
+    if (state) applyChildState(state); // re-read everything the restore replaced
+  }, [applyChildState, kids.restore]);
+
+  /** Play as another child: the session ends, that child's database opens and their first screen shows. */
+  const playAs = useCallback(async (id: string) => {
+    sessionRef.current = null;
+    setReady(false);
+    const state = await kids.switchTo(id);
+    if (state) {
+      applyChildState(state);
+      afterNameRef.current = state.afterName;
+      welcomedRef.current = false; // the hello is said again, with this child's name
+      setCurrentLandId(HOME_LAND);
+      setView(state.firstView);
+    }
+    setReady(true);
+  }, [applyChildState, kids.switchTo]);
 
   const calm = settings.calmMode;
   const buddyItem = choices.companion ? rewardById(choices.companion) : undefined; // the buddy picked in My Jungle
@@ -575,7 +531,7 @@ export default function App() {
         <NameView
           initialName={childName ?? ""} // the name already saved, to change it
           initialAudio={nameAudio ?? null} // the recording already saved, to replay, replace or delete it
-          onSave={(name, audio) => void saveName(name, audio, editing ? "parent" : afterNameRef.current)} // save, then go on
+          onSave={(name, audio) => void saveName(name, audio, editing ? "parent" : "grade")} // first launch: the grade question next // save, then go on
           onSkip={() => (editing ? setView("parent") : void skipName(afterNameRef.current))} // first launch: go on without a name; editing: leave it as it was
           skipLabel={editing ? "Back" : "Skip for now"} // editing returns to the grown-ups unchanged
           onRemove={editing && childName ? () => void removeName() : undefined} // a grown-up can take the name off the device altogether
@@ -645,35 +601,34 @@ export default function App() {
   if (view === "parent") {
     return (
       <Screen view="parent" variant="cliffs" calm={calm} reducedMotion={reducedMotion} grownUp>
-        <section data-testid="parent-hub" className="mx-auto flex max-w-3xl flex-col items-stretch gap-6">
-          <h1 className="jg-plaque m-0 self-center px-8 py-2 text-3xl font-black">Grown-ups</h1>
-          <HostSpeech icon={<GearIcon size={84} />} state="welcome" size={120} reducedMotion={reducedMotion} calm={calm} testid="parent-host">
-            <p className="m-0 text-xl font-bold leading-snug">
-              Hello! Here are little maths games to play together at home, your settings, and a way to
-              back up progress.
-            </p>
-          </HostSpeech>
-          <button
-            type="button"
-            data-testid="parent-open-settings"
-            data-wiggle=""
-            onClick={() => setView("settings")}
-            className={`${jungleButton.primary} self-center`}
-          >
-            Settings
-          </button>
-          <button
-            type="button"
-            data-testid="parent-open-name"
-            data-wiggle=""
-            onClick={() => setView("name-edit")} // change, record or remove the child's name
-            className={`${jungleButton.secondary} self-center`}
-          >
-            {childName ? "Change your child's name" : "Add your child's name"}
-          </button>
-          <CoPlayCards />
-          <ParentArea onExport={handleExport} onRestoreFile={handleRestoreFile} onBack={goHome} story={story} mastered={masteredNow} pickReason={pick?.reason} />
-        </section>
+        <ParentHub
+          reducedMotion={reducedMotion}
+          calm={calm}
+          childName={childName}
+          onOpenSettings={() => setView("settings")}
+          onOpenName={() => setView("name-edit")} // change, record or remove the playing child's name
+          kids={kids.kids}
+          activeId={kids.activeId}
+          onAddChild={() => setView("addChild")}
+          onPlayAs={(id) => void playAs(id)}
+          onChangeGrade={(id, grade) => void kids.setGrade(id, grade)}
+          onExport={handleExport}
+          onRestoreFile={handleRestoreFile}
+          onBack={goHome}
+          story={story}
+          mastered={masteredNow}
+          pickReason={pick?.reason}
+        />
+      </Screen>
+    );
+  }
+
+  if (view === "who" || view === "addChild" || view === "grade") {
+    return (
+      <Screen view={view} background={backgroundId} calm={calm} reducedMotion={reducedMotion} grownUp={view === "addChild"}>
+        {view === "who" && <WhoIsPlaying kids={kids.kids} speak={AUDIO_FEATURE_ENABLED && settings.audio} onPick={(id) => void playAs(id)} />}
+        {view === "addChild" && <AddChildView onSave={async (child) => void (await kids.addChild(child))} onCancel={() => setView("parent")} onDone={(now) => (now ? void playAs(kids.kids[kids.kids.length - 1].id) : setView("parent"))} />}
+        {view === "grade" && <GradeView onPick={(g) => void kids.setGrade(kids.activeId, g).then(() => setView(afterNameRef.current))} onSkip={() => setView(afterNameRef.current)} />}
       </Screen>
     );
   }
@@ -794,6 +749,7 @@ export default function App() {
       <div inert={beat !== null}>
       {/* The sound button in the map's top-right corner, clear of the title pill on the left. */}
       <div className="absolute top-2 right-3 z-30 short:top-1">{soundButton}</div>
+      {kids.kids.length > 1 && <button type="button" data-testid="map-switch-child" data-wiggle="" onClick={() => setView("who")} className={`${jungleButton.secondary} absolute top-2 right-24 z-30 short:top-1`}>Switch</button>} {/* 2+ children: back to "who is playing?" */}
       <WorldMapView
         mastery={mastery}
         onStartRegion={startRegion}
