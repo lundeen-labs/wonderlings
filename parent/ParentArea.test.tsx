@@ -31,6 +31,14 @@ describe("ParentArea", () => {
     expect(onRestoreFile).toHaveBeenCalledWith(file);
   });
 
+  it("shows why the map suggests its place, only when the shell gives a reason", () => {
+    const { unmount } = render(<ParentArea onExport={vi.fn()} onRestoreFile={vi.fn()} onBack={vi.fn()} />);
+    expect(screen.queryByTestId("pick-reason")).toBeNull();
+    unmount();
+    render(<ParentArea onExport={vi.fn()} onRestoreFile={vi.fn()} onBack={vi.fn()} pickReason="Banana Grove is suggested next." />);
+    expect(screen.getByTestId("pick-reason")).toHaveTextContent("Banana Grove is suggested next.");
+  });
+
   it("calls onBack when the Back button is pressed", async () => {
     const user = userEvent.setup();
     const onBack = vi.fn();

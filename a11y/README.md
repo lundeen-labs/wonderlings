@@ -67,7 +67,7 @@ No third-party network dependencies (COPPA-clean by construction).
 
 ## Complete File Inventory
 
-- `motion.ts`, `motion.test.tsx` — Reduced-motion hook and matchMedia listener tests.
+- `motion.ts`, `motion.test.tsx` — Reduced-motion hook and matchMedia listener tests; `useDocumentFlags` mirrors calm mode and the motion choice onto `<html>` (`data-calm`, `data-reduce-motion`, `data-motion`).
 - `themes.css`, `themes.test.ts` — Multi-theme CSS custom property tokens and validation tests.
 - `fonts/` — Self-hosted Atkinson Hyperlegible fonts and OFL license (`OFL.txt`).
 

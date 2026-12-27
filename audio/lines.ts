@@ -14,6 +14,8 @@
  *            host's line at both ends of all 19 paths (38 signpost lines), in the host's voice
  *   name     `nameLinePieces()` (profile/nameLines.ts): the words before and after the child's name, and each
  *            name line said without a name; the name itself is never rendered (it stays on the device)
+ *   nudge    also the on-ramp offer (`onRampLine`, mastery/pick.ts): each Jungle station's own animal offering
+ *            every other station ("Want to try Banana Grove for a bit?")
  * Items come from `CONTENT`, the finite pool `shell/session.ts` serves, so the
  * set is closed: a content change without a re-render fails `lines.test.ts`.
  */
@@ -30,6 +32,8 @@ import { abstractHint, isSpatialActivity } from "../manipulatives/abstractSenten
 import { allStoryBeats, beatSpeech } from "../story/progress";
 import { worldLines } from "../world/state"; // every line the World map, land pages and signposts speak
 import { nameLinePieces } from "../profile/nameLines"; // the pieces of the lines that carry the child's name
+import { onRampLine } from "../mastery/pick"; // the on-ramp offer ("Want to try Banana Grove for a bit?")
+import { JUNGLE_STATIONS } from "../worldmap/stations"; // the stations that can offer, and be offered
 import { narrationLineId, normalizeNarrationText } from "./lineId";
 
 type NarrationLineKind = "ask" | "nudge" | "praise" | "hint" | "correction" | "story" | "world" | "name"; // "world": a line the World's screens speak; "name": a piece of a line around the child's name
@@ -98,6 +102,9 @@ export function allNarrationLines(items: readonly Activity[] = CONTENT): Narrati
   for (const beat of allStoryBeats()) add(beatSpeech(beat), beat.speaker, "story");
   for (const line of worldLines()) add(line.text, line.speaker, "world"); // the World's hello, host lines and signpost lines
   for (const piece of nameLinePieces()) add(piece.text, piece.speaker, "name"); // the words around the child's name, and each line without it
+  for (const here of JUNGLE_STATIONS) {
+    for (const there of JUNGLE_STATIONS) if (there.id !== here.id) add(onRampLine(there.name), here.guide, "nudge"); // the place's own animal offers another place
+  }
 
   return [...byId.values()].sort((a, b) => (a.text < b.text ? -1 : a.text > b.text ? 1 : a.speaker < b.speaker ? -1 : a.speaker > b.speaker ? 1 : 0));
 }

@@ -29,6 +29,7 @@
 import { exprValue, shownSide } from "../content/balance";
 import { balanceAsk, balanceWork, oneMoreLessAsk, oneMoreLessWords } from "../content/balanceWords"; // Seesaw River's and Banana Grove's newer words
 import type { Activity, CpaLevel } from "../core/types";
+import { missingPart } from "../core/answerKey"; // the make-ten answer key, defined once
 import type { SceneTier } from "../scenes/tier";
 import {
   abstractSentence,
@@ -435,7 +436,7 @@ export function praiseFor(activity: Activity, firstTry: boolean, level: CpaLevel
       return `${lead}You put in ${n} ${plural(n, "banana", "bananas")}, one at a time!`;
     }
     case "make_ten":
-      return `${lead}${activity.addend} and ${10 - activity.addend} make 10!`;
+      return `${lead}${activity.addend} and ${missingPart(activity)} make 10!`;
     case "number_line_jump":
       switch (numberLineTheme(activity)) {
         case "tide":

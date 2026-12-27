@@ -12,20 +12,15 @@
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ALL_AREAS_OPEN } from "../core/constants";
-import type { SkillId } from "../core/types";
 import { Character } from "../game/characters";
 import { usePoseOnly } from "../game/characters/motionGate";
-import { JUNGLE_IDS, type JungleId } from "../game/characters/types"; // a place's guide is a jungle companion
 import type { DisturbanceSource } from "../game/environment/habitat";
 import { BlocksIcon, BookIcon, GearIcon, HeartIcon, jungleButton, LockIcon } from "../game/environment/ui";
 import { type HabitatResident, useHabitatInteraction } from "../game/environment/useHabitatInteraction";
 import { PALETTE } from "../game/palette";
 import { useMediaQuery, useShortScreen } from "../game/viewport";
-import { type BktState, isMastered } from "../mastery/bkt";
-import { isUnlocked, prerequisitesOf } from "../mastery/dag";
-import { type MasteryState, masteredSet } from "../mastery/select";
-import { REGIONS, type Region } from "../rewards/catalog";
-import { landById, livePlaces } from "../story/lands"; // the Jungle's places beyond its four regions (Jaguar Rocks, Toucan Treetops, Hammock Hollow)
+import type { MasteryState } from "../mastery/select";
+import { blockingRegion, EXTRA_STATIONS, JUNGLE_STATIONS, regionUnlocked, startStation } from "./stations"; // which places stand on the map, and whether each is open
 import { HOME_LAND, worldLand } from "../world/graph"; // the Jungle's land id, whose signposts stand on this map, and its host
 import { GlobeButton, HostFace } from "../world/pieces"; // the button that opens the World map, and a host's face
 import { Signposts } from "../world/Signposts"; // the Jungle's signpost arrows to its neighbours
@@ -34,6 +29,7 @@ import { CANOPY_STAGE_IDS, type JourneyLayout, journeyLayout, type JungleZone, m
 import { MapStation, pctY, STATION_LOOK } from "./MapStation";
 
 export { STATION_LOOK };
+export { EXTRA_STATIONS, regionUnlocked, startStation }; // kept importable from the map, where callers found them
 
 export interface WorldMapViewProps {
   mastery: MasteryState;
@@ -60,71 +56,14 @@ export interface WorldMapViewProps {
   greeting?: string;
   /** The buddy the child picked in My Jungle: its picture and name, shown small in the title. */
   buddy?: { src: string; name: string };
-}
-
-/**
- * Is a region playable? Mirrors the item selector exactly: an item is offered only
- * when ALL its skills are unlocked, so a region is open when at least one of its
- * skills is unlocked (or the grown-up bypass is on). A locked region used to look
- * tappable and open a dead-end "nothing to practice" page.
- */
-export function regionUnlocked(skills: SkillId[], mastery: MasteryState, bypassLocks = false): boolean {
-  if (bypassLocks) return true;
-  const mastered = masteredSet(mastery);
-  return skills.some((s) => isUnlocked(s, mastered));
-}
-
-/** The region a locked region is waiting on (the home of its first unmet prerequisite). */
-export function blockingRegion(skills: SkillId[], mastery: MasteryState): string | null {
-  const mastered = masteredSet(mastery);
-  for (const s of skills) {
-    for (const pre of prerequisitesOf(s)) {
-      if (mastered.has(pre)) continue;
-      const home = REGIONS.find((r) => r.skills.includes(pre));
-      if (home) return home.name;
-    }
-  }
-  return null;
-}
-
-/** Count region skills the learner has mastered. */
-function regionProgress(mastery: MasteryState, skills: SkillId[]): number {
-  return skills.reduce((count, skill) => {
-    const state: BktState | undefined = mastery[skill];
-    return state && isMastered(state) ? count + 1 : count;
-  }, 0);
+  /** The suggested place (mastery/pick.ts): a soft ring glows at its guide's feet. Never a lock, never spoken. */
+  suggested?: string | null;
 }
 
 /** The Jungle's host, Beaker the Monkey, from the World's land table (so the name and sprite match the World map tile). */
 const JUNGLE_HOST = worldLand(HOME_LAND)!.host;
 
 const PORTRAIT_QUERY = "(max-width: 700px) and (orientation: portrait)";
-
-/**
- * The Jungle's live places that are not one of its four regions (Jaguar Rocks, Toucan Treetops, Hammock Hollow),
- * as stations: each stands on the map once its layouts give it a stage (`journey.ts`), with its story guide hosting.
- */
-export const EXTRA_STATIONS: Region[] = (() => {
-  const jungle = landById("jungle");
-  if (!jungle) return [];
-  const regionIds = new Set(REGIONS.map((r) => r.id));
-  const isJungleGuide = (id: string): id is JungleId => (JUNGLE_IDS as readonly string[]).includes(id);
-  return livePlaces(jungle).flatMap((p) => {
-    const guide = p.guide.cast;
-    return regionIds.has(p.id) || !isJungleGuide(guide) ? [] : [{ id: p.id, name: p.name, skills: p.skills, guide }];
-  });
-})();
-
-/**
- * The station the map starts on (the one a keyboard player lands on first): the first open station that is
- * not finished yet, where the child will most likely play, or the first station.
- */
-export function startStation(mastery: MasteryState, bypassLocks = false): string {
-  const next = REGIONS.find(
-    (r) => regionUnlocked(r.skills, mastery, bypassLocks) && regionProgress(mastery, r.skills) < r.skills.length,
-  );
-  return (next ?? REGIONS[0]).id;
-}
 
 export default function WorldMapView({
   mastery,
@@ -142,6 +81,7 @@ export default function WorldMapView({
   audioEnabled = false,
   greeting = "Tap a place to play!", // the instruction when the shell gives none
   buddy,
+  suggested = null,
 }: WorldMapViewProps) {
   const isPortrait = useMediaQuery(PORTRAIT_QUERY);
   const [zone, setZone] = useState<JungleZone>(() => (returnTo && CANOPY_STAGE_IDS.has(returnTo) ? "canopy" : "trail"));
@@ -186,7 +126,7 @@ export default function WorldMapView({
   const fullW = layout.width + 2 * layout.artPad.x;
   const fullH = layout.height + 2 * layout.artPad.y;
   const stations = useMemo(
-    () => [...REGIONS, ...EXTRA_STATIONS].filter((s) => layout.stages[s.id] !== undefined),
+    () => JUNGLE_STATIONS.filter((s) => layout.stages[s.id] !== undefined),
     [layout],
   );
   const residents = useMemo<HabitatResident[]>(
@@ -266,6 +206,7 @@ export default function WorldMapView({
               open={open}
               waitingOn={waitingOn}
               focused={active === region.id}
+              suggested={suggested === region.id}
               still={still}
               calm={calmMode}
               reducedMotion={reducedMotion}

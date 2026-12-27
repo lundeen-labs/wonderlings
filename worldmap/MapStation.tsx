@@ -45,6 +45,8 @@ export interface MapStationProps {
   onDisturb?: (u: number, v: number, source: DisturbanceSource, targetAnimalId?: string) => void;
   onChoose: () => void;
   onFocusStation: () => void;
+  /** The suggested place (mastery/pick.ts): a soft ring at the guide's feet, still with reduced motion or calm mode. */
+  suggested?: boolean;
 }
 
 /**
@@ -68,6 +70,7 @@ export function MapStation({
   onDisturb,
   onChoose,
   onFocusStation,
+  suggested = false,
 }: MapStationProps) {
   const look = STATION_LOOK[region.id] ?? STATION_LOOK.number_meadow;
   const stage = layout.stages[region.id];
@@ -116,6 +119,7 @@ export function MapStation({
       type="button"
       data-testid={`region-${region.id}`}
       data-focused={focused ? "true" : "false"}
+      data-suggested={suggested ? "true" : undefined}
       data-wiggle=""
       // Read aloud as the place and what it teaches, e.g. "Banana Grove: Math, Counting".
       aria-label={`${region.name}: ${look.subject}, ${look.topic}${open ? "" : `, locked${waitingOn ? `: practise more in ${waitingOn} first` : ""}`}`}
@@ -160,6 +164,7 @@ export function MapStation({
       {/* the guide on its stage, integrated with biome shadow and ecological home motion */}
       <span aria-hidden="true" className="relative block" style={{ width: guideSize, height: guideSize }}>
         <span className="absolute block" style={shadowStyle} />
+        {suggested && <SuggestedRing still={still} />}
         <span
           className="relative block"
           style={{
@@ -174,5 +179,20 @@ export function MapStation({
         </span>
       </span>
     </button>
+  );
+}
+
+/**
+ * The suggested place's ring: a soft golden ellipse at the guide's feet that breathes slowly, or stays
+ * still with reduced motion or calm mode. It marks a suggestion, never a lock, and carries no words;
+ * the place's own button label is unchanged.
+ */
+function SuggestedRing({ still }: { still: boolean }) {
+  return (
+    <span
+      data-testid="suggested-place"
+      className={`absolute block rounded-[50%] border-4 border-jg-golden ${still ? "" : "jg-pulse"}`}
+      style={{ left: "6%", right: "6%", bottom: -8, height: "20%", boxShadow: "0 0 12px 2px rgba(255, 200, 60, 0.7)" }}
+    />
   );
 }

@@ -4,6 +4,7 @@ import { balanceHolds, balanceKey, isJudgeItem } from "../content/balance";
 import { diagnose } from "./diagnose";
 import { addThreeTotal, barKey } from "../core/garden";
 import { expectedCounts } from "../core/treetops"; // what a sort asks to count
+import { bondAnswer, compareAnswer, factAnswer, missingPart } from "../core/answerKey"; // the expected numbers, defined once
 
 /**
  * What a child commits from a manipulative. Each renderer maps its interaction
@@ -78,13 +79,11 @@ export function gradeAnswer(activity: Activity, answer: Answer): Grade {
       break;
     case "make_ten":
       // "how many more to reach ten?" — the complement of the addend.
-      correct = answer.kind === "count" && answer.value === 10 - activity.addend;
+      correct = answer.kind === "count" && answer.value === missingPart(activity);
       break;
-    case "compare_quantity": {
-      const want = activity.a > activity.b ? "a" : activity.a < activity.b ? "b" : "equal";
-      correct = answer.kind === "choice" && answer.value === want;
+    case "compare_quantity":
+      correct = answer.kind === "choice" && answer.value === compareAnswer(activity);
       break;
-    }
     case "base_ten_compose":
       correct = answer.kind === "compose" && answer.tens * 10 + answer.ones === activity.value;
       break;
@@ -92,12 +91,9 @@ export function gradeAnswer(activity: Activity, answer: Answer): Grade {
     case "number_path": // the pearl Inky ends on
       correct = answer.kind === "position" && answer.value === activity.target;
       break;
-    case "fact_recall": {
-      const [a, op, b] = activity.fact;
-      const result = op === "+" ? a + b : a - b;
-      correct = answer.kind === "count" && answer.value === result;
+    case "fact_recall":
+      correct = answer.kind === "count" && answer.value === factAnswer(activity);
       break;
-    }
     case "balance_equation":
       // A true/false item is right when the child's verdict is the equation's truth; otherwise the
       // child supplies the number in the box (the stones they add), which is the answer key.
@@ -138,7 +134,7 @@ export function gradeAnswer(activity: Activity, answer: Answer): Grade {
     }
     case "number_bond":
       // The missing number of the bond: the whole, or the second part.
-      correct = answer.kind === "count" && answer.value === (activity.missing === "whole" ? activity.whole : activity.parts[1]);
+      correct = answer.kind === "count" && answer.value === bondAnswer(activity);
       break;
     case "quick_look":
       correct = answer.kind === "count" && answer.value === activity.count;

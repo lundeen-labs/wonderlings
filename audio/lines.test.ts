@@ -181,6 +181,10 @@ describe("narration pipeline outputs", () => {
   // one less. Until it runs they play in the device voice, a known gap (docs/curriculum/land-alignment.md). They are
   // listed one by one in scripts/narration/pending.json, so a partial render cannot hide a line it skipped: a listed
   // line that the sprite now holds must leave the list, and a line not listed must be in the sprite.
+  // The on-ramp offers (2026-12-27, restored from curriculum wave 0): each Jungle station's own animal offering
+  // another station. One more batch for the next GPU render; device voice until then, then all of them at once.
+  const offerBatch = (line: (typeof lines)[number]) => /^Want to try .+ for a bit\?$/.test(line.text);
+  const offerRendered = lines.some((line) => offerBatch(line) && manifestIds.has(line.id)); // has the offer batch been rendered
   const pending = readJson<{ lines: { id: string; text: string }[] }>("scripts/narration/pending.json").lines;
   const pendingIds = new Set(pending.map((line) => line.id));
   const sprited = lines.filter(
@@ -189,6 +193,7 @@ describe("narration pipeline outputs", () => {
       (reefRendered || !reefBatch(line)) &&
       (renameRendered || !renameBatch(line)) &&
       (revoiceRendered || !revoiced(line)) &&
+      (offerRendered || !offerBatch(line)) &&
       !pendingIds.has(line.id),
   ); // the lines the sprite must hold now
 

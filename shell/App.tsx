@@ -4,7 +4,7 @@ import type { Activity } from "../core/types";
 import { ActivityPlayer } from "../player/ActivityPlayer";
 import type { Grade, RendererProps } from "../player/kernel";
 import { registerRenderer } from "../player/registry";
-import { useReducedMotion } from "../a11y/motion";
+import { useDocumentFlags, useReducedMotion } from "../a11y/motion";
 import { createSession, type Session } from "./session";
 import {
   openWonderlingsDB,
@@ -46,6 +46,8 @@ import { dueBeats, localDay, nextBeat, storyState } from "../story/progress";
 import { StoryMoment } from "../story/StoryMoment";
 import type { Beat } from "../story/types";
 import { regionUnlocked } from "../worldmap/WorldMapView";
+import { usePlaceSuggestion } from "./usePlaceSuggestion"; // the suggested place and the on-ramp offer
+import { OnRampOffer } from "./OnRampOffer"; // the on-ramp offer card
 import type { Wonderling } from "../rewards/index";
 import { WONDERLINGS } from "../rewards/catalog";
 import { REGIONS } from "../rewards/catalog";
@@ -313,20 +315,7 @@ export default function App() {
 
   const reducedMotion = (osReducedMotion && !settings.playMotion) || settings.reducedMotion;
 
-  // Calm mode → data attribute consumed by the a11y CSS (html[data-calm="true"]).
-  useEffect(() => {
-    document.documentElement.setAttribute("data-calm", settings.calmMode ? "true" : "false");
-  }, [settings.calmMode]);
-
-  // Reduced motion (OS request OR the in-app toggle) → data attribute the a11y CSS
-  // reads to stop ALL animation, including the world-map island float. Without this
-  // the in-app toggle was ignored at the map level (only the OS media query fired).
-  useEffect(() => {
-    document.documentElement.setAttribute("data-reduce-motion", reducedMotion ? "true" : "false");
-    // A grown-up chose to play animations although the device asks for less motion: the CSS and the
-    // characters stop reading the system request (game/characters/motionGate.ts).
-    document.documentElement.setAttribute("data-motion", reducedMotion ? "reduce" : settings.playMotion ? "full" : "auto");
-  }, [reducedMotion, settings.playMotion]);
+  useDocumentFlags(settings.calmMode, reducedMotion, settings.playMotion); // calm and motion flags on <html> for the a11y CSS
 
   const pKnown = useMemo(() => Object.fromEntries(Object.entries(mastery).map(([k, v]) => [k, v.pKnown])), [mastery]);
   // Skills whose Wonderling is collected count as helped for good, even after a review slip.
@@ -339,6 +328,14 @@ export default function App() {
         : null,
     [ready, view, gateOpen, pKnown, earned, dueReview, openAllAreas, storySeen],
   );
+
+  // The suggested place on the map and the on-ramp offer in play (mastery/pick.ts), from what the child has shown.
+  const { pick, onRamp, noteAnswer, stay } = usePlaceSuggestion({
+    db: ready ? dbRef.current : null, // the shared database, once open
+    pKnown,
+    due: dueReview,
+    playing: view === "activity" ? regionId : null, // the place being played, or none on the map
+  });
 
   const startRegion = useCallback(async (regionId: string) => {
     const db = dbRef.current;
@@ -409,13 +406,14 @@ export default function App() {
     // correct is a slip → BKT sees correct:false and the skill stays in rotation.
     const mastered = s.wouldMaster(firstTry);
     const earned = s.submit({ correct: firstTry });
+    noteAnswer(firstTry); // a run of first-try misses brings the on-ramp offer
     pendingRef.current = { id: item.id, mastered, earned };
     // A friend earned: the land's reward cue, inside this celebration beat (it takes over the celebration cue,
     // so a moment never stacks two; the next question is not asked over it). Once per moment.
     earned.then((friends) => {
       if (friends.length > 0) playSfx("reward");
     }, () => {});
-  }, []);
+  }, [noteAnswer]);
 
   const handleComplete = useCallback(async (grade: Grade, firstTry: boolean) => {
     const s = sessionRef.current;
@@ -734,7 +732,7 @@ export default function App() {
             {childName ? "Change your child's name" : "Add your child's name"}
           </button>
           <CoPlayCards />
-          <ParentArea onExport={handleExport} onRestoreFile={handleRestoreFile} onBack={goHome} story={story} mastered={masteredNow} />
+          <ParentArea onExport={handleExport} onRestoreFile={handleRestoreFile} onBack={goHome} story={story} mastered={masteredNow} pickReason={pick?.reason} />
         </section>
       </Screen>
     );
@@ -781,6 +779,7 @@ export default function App() {
           <span aria-hidden="true">← </span>Map
         </button>
         <FriendshipMoment earned={celebration} owned={owned} reducedMotion={reducedMotion} calmMode={calm} />
+        <OnRampOffer offer={onRamp} speak={AUDIO_FEATURE_ENABLED && settings.audio} onGo={(id) => void startRegion(id)} onStay={stay} />
         <ActivityPlayer
           key={activity.id}
           activity={activity}
@@ -870,6 +869,7 @@ export default function App() {
         audioEnabled={speechOn}
         greeting={personalise(MAP_GREETING, childName)} // "Tap a place to play, Mia!" (or without the name)
         buddy={buddy} // the Wonderling the child picked to keep them company, in the title
+        suggested={pick?.placeId ?? null} // the suggested place glows on the map (never a lock)
       />
       </div>
       {tripLayer} {/* the fade into the Jungle when the child arrives from another land */}

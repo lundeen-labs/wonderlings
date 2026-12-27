@@ -97,6 +97,8 @@ export interface Attempt {
   /** P(success) the selector predicted for this item at serve time, in [0,1]. */
   predicted: number;
   ts: number;
+  /** The strategy tag the board derived from the child's moves ("made-ten-first"), when it derives one (mastery/strategy.ts). A tag, never a recording. */
+  strategy?: string;
 }
 
 /**

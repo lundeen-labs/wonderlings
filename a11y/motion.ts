@@ -36,3 +36,20 @@ export function useReducedMotion(): boolean {
 
   return reduced;
 }
+
+/**
+ * Mirrors the calm and motion settings onto `<html>` for the a11y CSS: `data-calm` (calm mode),
+ * `data-reduce-motion` (the OS request OR the in-app toggle, so the in-app toggle stops every animation,
+ * the world-map island float included, not only what the OS media query reaches) and `data-motion`
+ * ("reduce", "full" when a grown-up chose to play animations although the device asks for less, else
+ * "auto"; read by the CSS and by game/characters/motionGate.ts).
+ */
+export function useDocumentFlags(calmMode: boolean, reducedMotion: boolean, playMotion: boolean): void {
+  useEffect(() => {
+    document.documentElement.setAttribute("data-calm", calmMode ? "true" : "false");
+  }, [calmMode]);
+  useEffect(() => {
+    document.documentElement.setAttribute("data-reduce-motion", reducedMotion ? "true" : "false");
+    document.documentElement.setAttribute("data-motion", reducedMotion ? "reduce" : playMotion ? "full" : "auto");
+  }, [reducedMotion, playMotion]);
+}

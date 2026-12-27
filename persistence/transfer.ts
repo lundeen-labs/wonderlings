@@ -67,6 +67,7 @@ const attemptSchema = z.object({
   correct: z.boolean(), // first-try correct
   predicted: z.number(), // predicted success before answering
   ts: z.number(), // epoch ms answered
+  strategy: z.optional(z.string()), // the strategy tag a board derived, when it derived one (mastery/strategy.ts)
 });
 
 const collectionRowSchema = z.object({

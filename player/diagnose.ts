@@ -3,6 +3,7 @@ import { balanceHolds, balanceKey, exprValue, givenOnPan, isJudgeItem, shownSide
 import type { Answer } from "./kernel";
 import { addThreeTotal, barKey, barUnknownSlot, barWhole } from "../core/garden";
 import { lastRun } from "../core/treetops"; // how long a growing pattern's last group is
+import { bondAnswer, composeParts, factNumbers, missingPart } from "../core/answerKey"; // the expected numbers, defined once
 
 /**
  * Infer a misconception id from a WRONG answer by comparing the answer's shape
@@ -30,7 +31,7 @@ export function diagnose(activity: Activity, answer: Answer): string | undefined
       if (answer.kind !== "count") return undefined;
       const { value } = answer;
       const addend = activity.addend;
-      const complement = 10 - addend;
+      const complement = missingPart(activity); // the number the child should have added
       // Order: the two conceptual reversals first, then the count slip.
       if (value === 10) return "maketen.filled-to-ten-total";
       if (value === addend) return "maketen.repeated-addend";
@@ -77,22 +78,22 @@ export function diagnose(activity: Activity, answer: Answer): string | undefined
       const { tens, ones } = answer;
       const value = activity.value;
       if (ones * 10 + tens === value) return "baseten.tens-ones-swapped";
-      if (tens === Math.floor(value / 10)) return "baseten.miscounted-ones";
+      if (tens === composeParts(activity).tens) return "baseten.miscounted-ones"; // the tens are right, so the ones are off
       return "baseten.miscounted-tens";
     }
 
     case "fact_recall": {
       if (answer.kind !== "count") return undefined;
       const { value } = answer;
-      const [a, op, b] = activity.fact;
-      if (op === "+") {
-        if (value === a + b + 1 || value === a + b - 1) return "fact.count-on-error";
+      const [a, b, result] = factNumbers(activity); // a op b = result
+      if (activity.fact[1] === "+") {
+        if (Math.abs(value - result) === 1) return "fact.count-on-error";
         if (value === a || value === b) return "fact.returned-addend";
         return undefined;
       }
       // op === "-"
       if (value === a + b) return "fact.added-not-subtracted";
-      if (Math.abs(value - (a - b)) === 1) return "fact.off-by-one";
+      if (Math.abs(value - result) === 1) return "fact.off-by-one";
       return undefined;
     }
 
@@ -193,16 +194,17 @@ export function diagnose(activity: Activity, answer: Answer): string | undefined
       if (answer.kind !== "count") return undefined;
       const { value } = answer;
       const [known, other] = activity.parts;
+      const key = bondAnswer(activity); // the number in the empty circle
       if (activity.missing === "part") {
         // The whole is shown: giving it back, or adding it to the part, misses that a part is smaller.
         if (value === activity.whole) return "bond.gave-whole";
         if (value === activity.whole + known) return "bond.added-parts";
-        if (Math.abs(value - other) === 1) return "bond.off-by-one";
+        if (Math.abs(value - key) === 1) return "bond.off-by-one";
         return undefined;
       }
       // Both parts are shown: one part alone is not the whole.
       if (value === known || value === other) return "bond.returned-part";
-      if (Math.abs(value - activity.whole) === 1) return "bond.off-by-one";
+      if (Math.abs(value - key) === 1) return "bond.off-by-one";
       return undefined;
     }
 

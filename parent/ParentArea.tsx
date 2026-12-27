@@ -16,6 +16,8 @@ export interface ParentAreaProps {
   story?: StoryState;
   /** The skills the child has mastered, for the World key's percentages (none when not given). */
   mastered?: ReadonlySet<SkillId>;
+  /** Why the map suggests the place it does (mastery/pick.ts), in plain words; hidden when not given. */
+  pickReason?: string;
 }
 
 /** How each column of the World key is counted, shown as the column's hover text and in the caption. */
@@ -122,7 +124,7 @@ function LearningPath({ story }: { story: StoryState }) {
  * callbacks: the actual snapshot read/write lives in `persistence/transfer.ts` and is
  * wired by the shell. No PII is ever involved — the snapshot is anonymous progress data.
  */
-export default function ParentArea({ onExport, onRestoreFile, onBack, story, mastered = new Set<SkillId>() }: ParentAreaProps) {
+export default function ParentArea({ onExport, onRestoreFile, onBack, story, mastered = new Set<SkillId>(), pickReason }: ParentAreaProps) {
   const restoreRef = useRef<HTMLInputElement>(null);
 
   return (
@@ -158,6 +160,13 @@ export default function ParentArea({ onExport, onRestoreFile, onBack, story, mas
       <WorldKey mastered={mastered} /> {/* the World's numbers for grown-ups */}
 
       {story && <LearningPath story={story} />}
+
+      {/* The map's suggestion and how it was scored: a suggestion, never a lock. */}
+      {pickReason && (
+        <p data-testid="pick-reason" className="m-0 text-base leading-relaxed">
+          {pickReason}
+        </p>
+      )}
 
       {/* Voice credits: the reference recordings are CC BY 4.0, which requires attribution where the voices are used. */}
       <p data-testid="voice-credits" className="m-0 text-sm leading-relaxed">

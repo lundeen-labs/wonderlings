@@ -4,7 +4,7 @@ Browser-level Playwright specifications verifying play flows, responsive phone/t
 
 ## Inventory
 
-- **Specs**: `a11y.spec.ts`, `features.spec.ts`, `jungle-areas.spec.ts`, `living.spec.ts`, `no-cover.spec.ts`, `physics.spec.ts`, `play.spec.ts`, `privacy.spec.ts`, `reef.spec.ts`, `sound-offline.spec.ts`, `sound.spec.ts`, `treetops.spec.ts`, `visual.spec.ts`.
+- **Specs**: `a11y.spec.ts`, `features.spec.ts`, `jungle-areas.spec.ts`, `living.spec.ts`, `no-cover.spec.ts`, `openWorld.spec.ts` (every station open, one suggested place, no counters), `physics.spec.ts`, `play.spec.ts`, `privacy.spec.ts`, `reef.spec.ts`, `sound-offline.spec.ts`, `sound.spec.ts`, `treetops.spec.ts`, `visual.spec.ts`.
 - **Helpers & Fixtures**: `helpers.ts`, `fit-probe.mjs`, `soundFixture.ts`, `visual-still.css`.
 
 ## Progress Log

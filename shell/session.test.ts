@@ -38,6 +38,18 @@ describe("session loop", () => {
     expect(second?.id).not.toBe(first?.id);
   });
 
+  it("logs a board's strategy tag with the attempt, and leaves it off when there is none", async () => {
+    const s = track(await createSession());
+    await s.submit({ correct: true, strategy: "made-ten-first" }); // a tagged answer (mastery/strategy.ts)
+    await s.submit({ correct: true }); // an untagged answer
+    s.close();
+    const db = await openWonderlingsDB();
+    const rows = await db.getAll("attempts");
+    db.close();
+    expect(rows.map((r) => r.strategy)).toEqual(["made-ten-first", undefined]);
+    expect(Object.hasOwn(rows[1], "strategy")).toBe(false); // a tag, never an empty field
+  });
+
   it("awards (and persists) a Wonderling once a skill is mastered", async () => {
     const s = track(await createSession());
     const earnedIds = new Set<string>();

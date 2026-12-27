@@ -37,6 +37,17 @@ describe("WorldMapView", () => {
     expect(card).not.toHaveTextContent(/\d+ \/ \d+/); // no counter text of any kind
   });
 
+  it("rings only the suggested place, with no words, and none when nothing is suggested", () => {
+    const { unmount } = render(<WorldMapView mastery={{}} onStartRegion={vi.fn()} onOpenCollection={vi.fn()} onOpenSettings={vi.fn()} />);
+    expect(screen.queryAllByTestId("suggested-place")).toHaveLength(0);
+    unmount();
+    renderMap({}, { suggested: "place_valley" });
+    expect(screen.getAllByTestId("suggested-place")).toHaveLength(1);
+    expect(within(screen.getByTestId("region-place_valley")).getByTestId("suggested-place")).toBeEmptyDOMElement();
+    expect(screen.getByTestId("region-place_valley")).toHaveAttribute("data-suggested", "true");
+    expect(screen.getByTestId("region-number_meadow")).not.toHaveAttribute("data-suggested");
+  });
+
   it("tapping an open region card calls onStartRegion with that region id once", async () => {
     const user = userEvent.setup();
     const { onStartRegion } = renderMap({});

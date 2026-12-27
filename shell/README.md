@@ -34,6 +34,9 @@ Every domain: `content/`, `mastery/`, `persistence/` (db + transfer), `player/`,
 
 Transitioned to active multi-land shell (`App.tsx`, `App.test.tsx`, `session.ts`, `session.test.ts`, `treetopsSession.test.ts`).
 
+- **`usePlaceSuggestion.ts`**, `usePlaceSuggestion.test.tsx` — the map's suggested place and the on-ramp offer (`mastery/pick.ts`); reads the two places played last from the attempt log once.
+- **`OnRampOffer.tsx`**, `OnRampOffer.test.tsx` — the offer card in play, said by the animal of the place being played.
+
 ## Progress Log
 
 ### 2026-12-10

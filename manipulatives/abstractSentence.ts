@@ -1,5 +1,6 @@
 import type { Activity, Expr } from "../core/types";
 import { addThreeTotal, barKey, barWhole } from "../core/garden";
+import { missingPart } from "../core/answerKey"; // the make-ten answer key, defined once
 import { balanceKey, isJudgeItem } from "../content/balance";
 import type { Answer } from "../player/kernel";
 import type { ResolvedHint } from "../content/hintLibrary";
@@ -178,7 +179,7 @@ export function correctEntry(activity: Activity): number {
     case "ten_frame_build":
       return a.target;
     case "make_ten":
-      return 10 - a.addend;
+      return missingPart(a); // the answer key, defined once (core/answerKey.ts)
     case "number_line_jump":
     case "number_path":
       return a.target;
