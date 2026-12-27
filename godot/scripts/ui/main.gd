@@ -4,6 +4,7 @@ extends Control
 ## Optional automation for verification: `-- --autoplay=<region> --shot=<path>`
 ## plays one item by tapping and saves screenshots (used by tools/verify.sh).
 ## `-- --lands --shot=<path>` saves a picture of the lands page and of every land.
+## `-- --profiles --shot=<path>` saves the child picker and the grown-ups' children steps (fit checks).
 
 var current: Control
 
@@ -12,7 +13,7 @@ func _ready() -> void:
 	theme = UiTheme.make()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var args := _user_args()
-	if Game.profiles().size() > 1 and not args.has("autoplay") and not args.has("lands"):
+	if Game.profiles().size() > 1 and not args.has("autoplay") and not args.has("lands") and not args.has("profiles"):
 		show_picker()
 	else:
 		show_map()
@@ -20,6 +21,8 @@ func _ready() -> void:
 		_autoplay(args.get("autoplay"), args.get("shot", "user://shot"))
 	elif args.has("lands"):
 		_tour_lands(args.get("shot", "user://shot"))
+	elif args.has("profiles"):
+		_tour_profiles(args.get("shot", "user://shot"))
 
 
 func _swap(next: Control) -> void:
@@ -133,6 +136,43 @@ func _tour_lands(shot: String) -> void:
 		show_land(land.land_id)
 		await _frames(30)
 		await _shot("%s_%s.png" % [shot, land.land_id])
+	get_tree().quit()
+
+
+## Verification driver: two children in memory (Mia plays without a grade, one unnamed), the picker, then
+## the grown-ups' area with its grade question, scrolled to the end, and the add-a-child name and grade steps.
+func _tour_profiles(shot: String) -> void:
+	Game.persist = false
+	Game.reset_for_tests()
+	Game.mastery = {"number_sense.count": 0.8}
+	Game.set_child_name("child-1", "Mia")
+	Game.add_profile("2")
+	show_picker()
+	await _frames(10)
+	await _shot(shot + "_picker.png")
+	show_grown_ups()
+	var g := current as GrownUps
+	g.answer_box.text = str(g._a * g._b)
+	g._check()
+	await _frames(10)
+	await _shot(shot + "_grownups_top.png")
+	var scroll := g.get_child(1) as ScrollContainer
+	scroll.scroll_vertical = 100000
+	await _frames(10)
+	await _shot(shot + "_grownups_end.png")
+	g.children.ask_name("")
+	g.children.name_box.text = "Mia2"
+	g.children.submit_name()
+	await _frames(5)
+	scroll.ensure_control_visible(g.children.name_row)
+	await _frames(10)
+	await _shot(shot + "_name_step.png")
+	g.children.name_box.text = "Ana"
+	g.children.submit_name()
+	await _frames(5)
+	scroll.ensure_control_visible(g.children.grade_row)
+	await _frames(10)
+	await _shot(shot + "_grade_step.png")
 	get_tree().quit()
 
 

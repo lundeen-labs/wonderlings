@@ -208,14 +208,22 @@ func test_the_picker_lists_each_child_and_switches() -> void:
 	assert_eq(str(Game.active_profile().id), "child-2")
 
 
-func test_a_child_added_in_the_grown_ups_area_is_asked_its_grade_first() -> void:
+func test_a_child_added_in_the_grown_ups_area_is_asked_its_name_then_its_grade() -> void:
 	var g := GrownUps.new()
+	g.k = 1.0
 	add_child_autofree(g)
-	assert_false(g.grade_row.visible, "no grade question until Add a child")
-	g.add_button.pressed.emit()
-	assert_true(g.grade_row.visible)
+	var c := g.children
+	assert_false(c.name_row.visible or c.grade_row.visible, "no questions until Add a child")
+	c.add_button.pressed.emit()
+	assert_true(c.name_row.visible, "the name first")
+	assert_false(c.grade_row.visible)
 	assert_eq(Game.profiles().size(), 1, "pressing Add a child alone adds nobody")
-	var id := g.add_child_with_grade("3")
+	c.name_box.text = "Ana"
+	c.submit_name()
+	assert_true(c.grade_row.visible, "then the grade")
+	assert_eq(Game.profiles().size(), 1, "nobody is added before a grade")
+	var id := c.add_child_with_grade("3")
 	assert_eq(Game.profiles().size(), 2)
 	var added: Dictionary = Game.profiles().filter(func(p): return str(p.id) == id)[0]
 	assert_eq(added.grade_picked, "3", "the new child has the grade picked")
+	assert_eq(added.name, "Ana", "and the name typed")

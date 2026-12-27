@@ -4,16 +4,17 @@ Control nodes and themes powering the Godot app shell, world map, region cards, 
 
 ## Inventory
 
-- `main.gd`, `main.gd.uid` — Top-level UI router and two-zone autoplay verification driver (the autoplay marks the warm-up done so its shots show play).
+- `main.gd`, `main.gd.uid` — Top-level UI router and two-zone autoplay verification driver (the autoplay marks the warm-up done so its shots show play); `-- --profiles --shot=<path>` pictures the picker and the grown-ups' children steps for fit checks.
 - `world_map.gd`, `world_map.gd.uid` — Two-zone (`Jungle Trail` + `Canopy & Glade`) home screen backed by `LivingJungle`.
 - `lands_page.gd`, `lands_page.gd.uid` — "All lands": a picture button for each of the 14 lands.
 - `region_card.gd`, `region_card.gd.uid` — Legacy region progress card widget preserved for reference.
 - `activity_screen.gd`, `activity_screen.gd.uid` — Hosts painted Jungle backdrops, boards, hint ladder (miss 1 a nudge, miss 2 a similar question worked step by step, then the child's own again; `MissRules`), the silent warm-up (the same thank-you after any answer), the thinking line, and celebration beats.
 - `place_guide.gd`, `place_guide.gd.uid` — The animal of the place being played (no companion), animated and honoring reduced motion.
 - `animal_actor.gd`, `animal_actor.gd.uid` — `AnimalActor`: any animal's idle routine and signature action (painted frames or a chibi stand-in).
-- `grown_ups.gd`, `grown_ups.gd.uid` — Parental gate and accessibility settings panel (including `play_motion`), plus "Add a child" and "Switch child".
-- `child_picker.gd`, `child_picker.gd.uid` — `ChildPicker`: "Who is playing?" at launch when the save holds 2+ children ("Child 1", "Child 2"; no names, grades or progress).
-- `ui_theme.gd`, `ui_theme.gd.uid` — Accessible high-contrast theme builder in GDScript.
+- `grown_ups.gd`, `grown_ups.gd.uid` — Parental gate, then the children (`ChildrenPanel`) and "Switch child", then the accessibility settings (including `play_motion`); scrolls, and grows on a phone (`UiTheme.tap_scale`).
+- `children_panel.gd`, `children_panel.gd.uid` — `ChildrenPanel`: each child by name ("Child N" until named) with grade and "Change name", "Add a child" (name, then grade), and the one-time grade question for a child who already plays without one.
+- `child_picker.gd`, `child_picker.gd.uid` — `ChildPicker`: "Who is playing?" at launch when the save holds 2+ children (each child's name, or "Child N" until named; no grades or progress); scrolls and grows on a phone.
+- `ui_theme.gd`, `ui_theme.gd.uid` — Accessible high-contrast theme builder in GDScript; `tap_scale` / `make(k)` grow a screen on a phone so targets stay at least 56 CSS px.
 
 ## Progress Log
 

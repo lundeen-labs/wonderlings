@@ -5,7 +5,7 @@ Automation utilities for bundle budgeting, coding standards & SOLID verification
 ## Inventory
 
 - **Quality & Standards**: `check-bundle-budget.mjs`, `check-standards.mjs`, `check-standards.d.mts`, `check-standards.test.ts`, `check-commit-msg.mjs`, `check-commit-msg.d.mts`, `setup-hooks.mjs`, `setup-hooks.d.mts`, `verify-fast.mjs`
-- **Cross-Engine Data & Asset Export**: `export-godot-data.ts`, `godot-data.ts`, `godot-data.test.ts`, `godot-lands.ts`, `godot-lands.test.ts`, `godot-activities.ts`, `godot-activities.test.ts`, `godot-rules.ts`, `godot-rules.test.ts` (the art copier is `sprites/godot_import.py`, `npm run godot:assets`)
+- **Cross-Engine Data & Asset Export**: `export-godot-data.ts`, `godot-data.ts`, `godot-data.test.ts`, `godot-lands.ts`, `godot-lands.test.ts`, `godot-activities.ts`, `godot-activities.test.ts`, `godot-rules.ts`, `godot-rules.test.ts`, `godot-names.ts`, `godot-names.test.ts` (child-name rules and shared cases for `godot/data/names.json`; the art copier is `sprites/godot_import.py`, `npm run godot:assets`)
 - **Curriculum**: `curriculum/` (the K-5 activity table importer)
 - **Pipeline Subfolders**: `curriculum/`, `docs/`, `layers/`, `mobile/`, `music/`, `narration/`, `previews/`, `sfx/`, `sprites/`
 

@@ -3,6 +3,10 @@ extends RefCounted
 ## The save file's format and its moves, kept apart from the live game state (game.gd). Local only:
 ## user://, no accounts, nothing leaves the device.
 ##
+## The child's `name` (2026-12-27) is kept only in that child's profile, on this device: never in `device`,
+## never printed. An older profile with no name gets `name: null` and is shown as "Child N" until a grown-up
+## names it; `grade_asked` marks the one-time grade question as answered.
+##
 ## v1 (2026-10 to 2026-12): one learner, {version, mastery, earned, reduced_motion, play_motion,
 ## calm_mode, bypass_locks}. v2 (2026-12-27, child profiles): {version: 2, active_profile, device,
 ## profiles: [{id, order, grade_picked, read_aloud, levels, held_lands, attempts, mastery, earned,
@@ -98,10 +102,11 @@ static func merge_saves(saves: Array) -> Dictionary:
 	return merged
 
 
-## A fresh profile: grade not asked, read-aloud by grade, nothing learned yet.
+## A fresh profile: no name (shown as "Child N", core/child_name.gd), grade not asked, read-aloud by grade,
+## nothing learned yet. `grade_asked` turns true once a grown-up answers the grade question or says "not now".
 static func new_profile(id: String, order: int) -> Dictionary:
 	return {
-		"id": id, "order": order, "grade_picked": null, "read_aloud": "auto", "levels": {},
+		"id": id, "order": order, "name": null, "grade_picked": null, "grade_asked": false, "read_aloud": "auto", "levels": {},
 		"held_lands": [], "attempts": [], "mastery": {}, "earned": [],
 		"checks": {}, "subject_start": {}, "warmup_done": {},
 		"settings": SETTING_DEFAULTS.duplicate(), "extra": {},

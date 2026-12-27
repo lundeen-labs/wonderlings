@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "max_length": 20,
+  "blocked_words": [
+    "fuck",
+    "shit",
+    "bitch",
+    "cunt",
+    "dick",
+    "pussy",
+    "bastard",
+    "asshole",
+    "whore",
+    "slut",
+    "nigger",
+    "faggot"
+  ],
+  "problem_text": {
+    "empty": "Type your child's name.",
+    "too-long": "Use 20 letters or fewer.",
+    "characters": "Use letters, spaces, hyphens and apostrophes only.",
+    "no-letters": "A name needs at least one letter.",
+    "not-allowed": "Please choose a different name."
+  },
+  "cases": [
+    {
+      "raw": "Mia",
+      "ok": true,
+      "name": "Mia"
+    },
+    {
+      "raw": "  Mia   Rose  ",
+      "ok": true,
+      "name": "Mia Rose"
+    },
+    {
+      "raw": "",
+      "ok": false,
+      "problem": "empty"
+    },
+    {
+      "raw": "   ",
+      "ok": false,
+      "problem": "empty"
+    },
+    {
+      "raw": "Abcdefghijklmnopqrst",
+      "ok": true,
+      "name": "Abcdefghijklmnopqrst"
+    },
+    {
+      "raw": "Abcdefghijklmnopqrstu",
+      "ok": false,
+      "problem": "too-long"
+    },
+    {
+      "raw": "José",
+      "ok": true,
+      "name": "José"
+    },
+    {
+      "raw": "Zoë-Lee",
+      "ok": true,
+      "name": "Zoë-Lee"
+    },
+    {
+      "raw": "O'Neil",
+      "ok": true,
+      "name": "O'Neil"
+    },
+    {
+      "raw": "D’Arcy",
+      "ok": true,
+      "name": "D’Arcy"
+    },
+    {
+      "raw": "Mia2",
+      "ok": false,
+      "problem": "characters"
+    },
+    {
+      "raw": "Mia!",
+      "ok": false,
+      "problem": "characters"
+    },
+    {
+      "raw": "--",
+      "ok": false,
+      "problem": "no-letters"
+    },
+    {
+      "raw": "' '",
+      "ok": false,
+      "problem": "no-letters"
+    },
+    {
+      "raw": "Shit",
+      "ok": false,
+      "problem": "not-allowed"
+    },
+    {
+      "raw": "Ma-shit",
+      "ok": false,
+      "problem": "not-allowed"
+    },
+    {
+      "raw": "Mishit",
+      "ok": true,
+      "name": "Mishit"
+    },
+    {
+      "raw": "Ольга",
+      "ok": true,
+      "name": "Ольга"
+    },
+    {
+      "raw": "美玲",
+      "ok": true,
+      "name": "美玲"
+    }
+  ]
+}

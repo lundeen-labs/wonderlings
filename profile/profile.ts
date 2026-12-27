@@ -22,7 +22,7 @@ const ALLOWED = /^[\p{L}\p{M} '’-]+$/u;
 const HAS_LETTER = /\p{L}/u;
 
 // A small local list of words a name may not contain, checked whole-word and case-blind (zero-mock-ok: a real filter table, not data).
-const BLOCKED_WORDS: readonly string[] = ["fuck", "shit", "bitch", "cunt", "dick", "pussy", "bastard", "asshole", "whore", "slut", "nigger", "faggot"];
+export const BLOCKED_WORDS: readonly string[] = ["fuck", "shit", "bitch", "cunt", "dick", "pussy", "bastard", "asshole", "whore", "slut", "nigger", "faggot"];
 
 /**
  * Check and clean a name typed by a grown-up.

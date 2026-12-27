@@ -214,8 +214,9 @@ func switch_profile(id: String) -> bool:
 
 
 ## Add a profile (ids count up, never reused) with the grade a grown-up picked ("K" to "5" or
-## "not_sure"; null = never asked) and return its id. The live profile does not change.
-func add_profile(grade: Variant = null) -> String:
+## "not_sure"; null = never asked) and the name they typed (already checked by ChildName.check; "" for
+## none), and return its id. The live profile does not change. The name stays in that profile only.
+func add_profile(grade: Variant = null, child_name := "") -> String:
 	var list: Array = save_root.get("profiles", [])
 	var top := 0
 	for p in list:
@@ -223,10 +224,57 @@ func add_profile(grade: Variant = null) -> String:
 	var id := "child-%d" % (top + 1)
 	var profile := SaveFile.new_profile(id, list.size())
 	profile["grade_picked"] = grade
+	profile["grade_asked"] = grade != null
+	if not child_name.is_empty():
+		profile["name"] = child_name
 	list.append(profile)
 	save_root["profiles"] = list
 	save_game()
 	return id
+
+
+## The profile with this id, or {} when there is none.
+func profile_by_id(id: String) -> Dictionary:
+	for p in save_root.get("profiles", []):
+		if str(p.get("id", "")) == id:
+			return p
+	return {}
+
+
+## Name a child (a grown-up typed it). The name is checked by the web's rules first; returns the check
+## ({ok, name} or {ok: false, problem}). Saved only in that child's profile, never logged.
+func set_child_name(id: String, raw: String) -> Dictionary:
+	var check := ChildName.check(raw)
+	var p := profile_by_id(id)
+	if check.ok and not p.is_empty():
+		p["name"] = check.name
+		save_game()
+	return check
+
+
+## Answer a child's grade question: a grade ("K".."5", "not_sure") is saved; null ("not now") keeps it
+## unpicked. Either way it is marked asked, so it is never asked again. No progress is touched.
+func set_grade(id: String, grade: Variant) -> void:
+	var p := profile_by_id(id)
+	if p.is_empty():
+		return
+	if grade != null:
+		p["grade_picked"] = grade
+	p["grade_asked"] = true
+	save_game()
+
+
+## The first child the grown-ups' area asks for a grade, once: no grade picked, never asked, and already
+## playing (some mastery or an attempt; the live state for the child playing now). {} when none.
+func grade_question_profile() -> Dictionary:
+	for p in profiles():
+		if p.get("grade_picked") != null or bool(p.get("grade_asked", false)):
+			continue
+		var m: Variant = mastery if str(p.get("id", "")) == str(save_root.get("active_profile", "")) else p.get("mastery", {})
+		var a: Variant = p.get("attempts", [])
+		if (m is Dictionary and not m.is_empty()) or (a is Array and not a.is_empty()):
+			return p
+	return {}
 
 
 ## Wonderlings earned for skills this build knows (an id from a later build is kept but not counted).
