@@ -123,3 +123,28 @@ Several children per device, each with their own grade, levels, attempts, settin
 - **Godot:** an unreadable save is copied to `<name>.broken-<time>.json` before anything writes; saves go through a `.tmp` file renamed over the save; v2 unknown top-level keys stay at the top; Add a child asks the grade first (nothing is added until one is picked).
 - **Curriculum:** Seesaw River 3rd grade keeps its own new `equality.times_unknown` (3.OA.4); `division.missing_factor` stays at Termite Towers (covers of `termite_towers.g3`), so that pending move is gone (19 remain). The table's "builds on" is checked against every row; `PENDING_ROLES` tracks the four Space roster roles; board modes tidied.
 - **Waits on Tyler:** where the PK matching and pattern skills live (Toucan Treetops K `covers` them for saves only); which child a pre-profile (v1-v3) backup goes to (the playing child now, no confirm step); whether the map's Switch should sit behind the grown-ups' gate.
+
+## 2026-12-27 · MA1-T65 · Step 3: level and practice rules, and review fixes (`claude/wonderlings-integration`)
+
+Levels, the warm-up, the check schedule and the 1-in-5 shares run in both engines from one set of numbers (`rules/constants.ts`) and 199 shared cases (`rules/cases.json`, copied to `godot/data/rule_cases.json`). Commits 0c4bc56d..16c1b174, then the review fixes ea4042f0..ceabda50.
+
+- **Built:** half-grade levels K.0-5.5 per skill with a saved peak (a drop is never shown); the six-question math warm-up; learned step one (95%, 4 different first-try rights, one from the hardest third) and step two (checks at 7, 21 and 56 days, replacing the 14-day half-life; old saves keep their dates); at most 1 review or check in 5; implicit review; a thinking line on about 1 practice question in 5 (K-1 form, on screen only); a second miss works a different, similar question. IndexedDB v5 (`checks`), snapshot v5; Godot profiles gain `levels`, `checks`, `subject_start`, `warmup_done`.
+- **Review fixes:**
+  - Restoring an older backup clears this device's check rows (they were left behind and fought the restored mastery).
+  - The warm-up climbs at most half a grade above its own questions (`WARMUP_CEILING_ABOVE_ITEMS`); a kindergartner who got every question right was placed at 5.5, now at 1.5.
+  - The second-miss twin never repeats the same worked steps and asks for another number when one exists (57 items were twinned with themselves).
+  - The level window carries over between visits (built from the attempt log), a level this build cannot read is left as it is, and climbing back to a former peak is not a level-up.
+  - A failed check records `failedAt`; only right answers after it count towards step one again (one right answer used to re-hold the skill). Godot's step one now uses the same range rule.
+  - Due checks stay one in five at a finished place, with stretch practice between.
+  - A skill ever held keeps its stamp and stars after a failed check (web map and Godot region stars).
+  - A thinking answer feeds BKT, the range and checks; only the level never moves (`rules/feeds.ts`).
+  - `putLearner` merges the per-subject maps.
+  - Shared cases now cover step one, the failed-check P(known), `solvedSince`, the feeds table, worked rounds and a 56-day miss.
+- **Simulated children** (`rules/sim.test.ts`, the capped warm-up, steepness 1.0-1.6): K-2 92.75% settle within 15 questions after the warm-up, 4.0% under 70% first try, 56.5% at their exact level. K-5: 70.7% settle, 2.2% under 70%. No warm-up or math content exists above 2nd grade, so the 9-in-10 gate covers K-2.
+- **Checks:** `npm run verify` passes (2371 vitest / 221 files, types, Biome, knip, standards, build, budget); GUT 133/133 (14 scripts); `godot:data` and `narration:lines`: no drift; e2e play/a11y/profiles/features: see the hand-off.
+- **Waits on Tyler:**
+  - The web does not yet use offers after a miss, CPA stage order, the closest activity, the underneath skill, practice rounds, the land's level display or the 2nd-5th thinking forms; worked rounds are off.
+  - Check spacing: 21 and 56 days after the last check, or after step one.
+  - Warm-up and math items above 2nd grade, for the K-5 settling gate.
+  - Whether the thinking line should be spoken (it is on screen only, and pre-readers cannot read it), and whether the place's line fits every board it is shown on.
+  - Steepness 0.8 settles only 88.9%.
