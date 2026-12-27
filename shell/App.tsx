@@ -27,8 +27,7 @@ import { SoundButton } from "../audio/VolumeControl";
 import { setMasterVolume } from "../audio/volume";
 import { playSfx, previewSound, setAudioView, setSoundPrefs, soundscapeOn } from "../audio/sound"; // music and effects in every land
 import WorldMapView from "../worldmap/WorldMapView";
-import { FriendshipMoment } from "../rewards/FriendshipMoment";
-import { REGION_VARIANT } from "../game/environment";
+import { landMap } from "../world/landMaps"; // whether a land has its painted map
 import { Screen } from "./Screen"; // every screen's frame and backdrop
 import { EmptyPlace } from "./EmptyPlace"; // a place with nothing to play right now
 import { ProfileScreens, SwitchChildButton } from "./ProfileScreens"; // who is playing, adding a child, the grade question
@@ -41,9 +40,9 @@ import { StoryMoment } from "../story/StoryMoment";
 import type { Beat } from "../story/types";
 import { regionUnlocked } from "../worldmap/WorldMapView";
 import { usePlaceSuggestion } from "./usePlaceSuggestion"; // the suggested place and the on-ramp offer
-import { LevelBanner } from "./LevelBanner"; // the endless-play cue on the play screen
-import { ThinkingCaption } from "./ThinkingCaption"; // the thinking question's line, on screen only
-import { OnRampOffer } from "./OnRampOffer"; // the on-ramp offer card
+import { usePlayRules } from "./usePlayRules"; // step 3 on the play screen: stage, offers, rounds, thinking line
+import { renderableStages, canShowWorked } from "../player/boardStages"; // the stages and worked rounds a board can show
+import { PlayOverlays, playBackdrop } from "./PlayOverlays"; // what floats over the play screen, and where it stands
 import type { Wonderling } from "../rewards/index";
 import { WONDERLINGS } from "../rewards/catalog";
 import { REGIONS } from "../rewards/catalog";
@@ -52,7 +51,6 @@ import { ALL_AREAS_OPEN, AUDIO_FEATURE_ENABLED } from "../core/constants";
 import { masteredSkills } from "../story/progress"; // the skills at or above the mastery bar, for the grown-ups' World key
 import { HOME_LAND } from "../world/graph"; // the Jungle, where the child starts
 import { BiomePainting, OKABE_ITO, tint } from "../world/pieces"; // a land's painting and the World map's sea colours
-import { landMap, landMapUrl } from "../world/landMaps"; // whether a land has its painted map, and its painting
 import { openPlaceById } from "../story/lands"; // a place outside the Jungle, for its land's painting
 import { landIsBuilt } from "../world/state"; // whether a land has anything to play yet
 import { TripFade } from "../world/Trip"; // the fade between lands
@@ -237,7 +235,7 @@ export default function App() {
   const startRegion = useCallback(async (regionId: string) => {
     const db = dbRef.current;
     if (!db) return;
-    const s = await createSession(db, regionId, undefined, openAllAreas);
+    const s = await createSession(db, regionId, undefined, openAllAreas, Math.random, { workedRounds: canShowWorked, renderable: renderableStages });
     sessionRef.current = s;
     setRegionId(regionId);
     setActivity(s.current());
@@ -312,6 +310,17 @@ export default function App() {
     }, () => {});
   }, [noteAnswer]);
 
+  // The next question, with what the last answer changed. Also after the session moved on by itself (the skill underneath, a round).
+  const showNext = useCallback((s: Session, earned: Wonderling[]) => {
+    setServed((n) => n + 1);
+    setCelebration(earned); // empty array clears any prior banner
+    setMastery({ ...s.mastery() });
+    setOwned(new Set(s.owned()));
+    setActivity(s.current());
+  }, []);
+  const advance = useCallback(() => sessionRef.current && showNext(sessionRef.current, []), [showNext]);
+  const rules = usePlayRules(sessionRef, activity, AUDIO_FEATURE_ENABLED && settings.audio, advance);
+
   const handleComplete = useCallback(async (grade: Grade, firstTry: boolean) => {
     const s = sessionRef.current;
     if (!s) return;
@@ -319,11 +328,7 @@ export default function App() {
       if (!pendingRef.current) handleAnswered(grade, firstTry);
       const earned = (await pendingRef.current?.earned) ?? [];
       pendingRef.current = null;
-      setServed((n) => n + 1);
-      setCelebration(earned); // empty array clears any prior banner
-      setMastery({ ...s.mastery() });
-      setOwned(new Set(s.owned()));
-      setActivity(s.current());
+      showNext(s, earned);
     } catch (err) {
       console.error("Critical error in game session loop during handleComplete:", err);
       // Attempt to advance to avoid locking the UI
@@ -333,7 +338,7 @@ export default function App() {
         console.error("Failed to recover session activity:", nestedErr);
       }
     }
-  }, [handleAnswered]);
+  }, [handleAnswered, showNext]);
 
   const persistSettings = useCallback((next: Settings) => {
     setSettings(next);
@@ -597,12 +602,7 @@ export default function App() {
 
   if (view === "activity") {
     const picked = choices.background !== undefined; // the child chose a background in My Jungle
-    // The play screen stands in the child's chosen background when there is one, else in its place's own painting.
-    const variant = picked ? undefined : (regionId && REGION_VARIANT[regionId]) || "journey";
-    // A place in another land (the Coral Reef) stands on that land's painting instead of the jungle path.
-    const awayLand = !picked && regionId && !REGION_VARIANT[regionId] ? openPlaceById(regionId)?.land.id : undefined;
-    const awayBackdrop =
-      awayLand && landMap(awayLand) ? <div aria-hidden="true" data-testid="land-backdrop" data-land={awayLand} className="absolute inset-0" style={{ backgroundImage: `url(${landMapUrl(awayLand)})`, backgroundSize: "cover", backgroundPosition: "center" }} /> : undefined;
+    const { variant, backdrop: awayBackdrop } = playBackdrop(regionId, picked); // the chosen background, its place's painting, or its land's
     if (!activity) {
       const placeAnimal = regionId ? (REGIONS.find((r) => r.id === regionId)?.guide ?? openPlaceById(regionId)?.place.guide.sprite) : undefined; // the animal of the place the child tapped; no place known: no animal (no companion)
       return (
@@ -626,10 +626,8 @@ export default function App() {
         >
           <span aria-hidden="true">← </span>Map
         </button>
-        <LevelBanner ladder={sessionRef.current?.ladder() ?? null} /> {/* endless play past mastery: a calm cue, never a count */}
-        <ThinkingCaption thinking={sessionRef.current?.served()?.thinking} /> {/* step 3: about 1 question in 5 asks the child to think */}
-        <FriendshipMoment earned={celebration} owned={owned} reducedMotion={reducedMotion} calmMode={calm} />
-        <OnRampOffer offer={onRamp} speak={AUDIO_FEATURE_ENABLED && settings.audio} onGo={(id) => void startRegion(id)} onStay={stay} />
+        <PlayOverlays ladder={sessionRef.current?.ladder() ?? null} caption={rules.caption} earned={celebration} owned={owned} reducedMotion={reducedMotion}
+          calm={calm} onRamp={onRamp} speak={AUDIO_FEATURE_ENABLED && settings.audio} onGo={(id) => void startRegion(id)} onStay={stay} />
         <ActivityPlayer
           key={activity.id}
           activity={activity}
@@ -639,6 +637,7 @@ export default function App() {
           skillMastery={activity.skills.length ? mastery[activity.skills[0]]?.pKnown : undefined}
           firstOfSession={served === 0}
           workedExample={sessionRef.current?.served()?.workedExample} // a new skill's worked example beside its near twin
+          {...{ cpaStage: rules.cpaStage, offerFor: rules.offerFor, onTakeUnderneath: rules.onTakeUnderneath, aside: rules.aside, thenSay: rules.thenSay }}
           masteredBy={(firstTry) => {
             const pending = pendingRef.current;
             if (pending?.id === activity.id) return firstTry && pending.mastered;

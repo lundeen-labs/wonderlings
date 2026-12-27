@@ -32,6 +32,8 @@ export interface PlayWordsProps {
   hint: ReactNode | null;
   /** The praise card during the celebration, or null. */
   praise: ReactNode | null;
+  /** A control under the task while it is shown (the tap back to objects when the board shows pictures or numbers). */
+  tool?: ReactNode;
   /** Changes whenever the child touches the board or a key: quiet time restarts. */
   quietKey: number;
   /** True while the child can act on the task. */
@@ -64,7 +66,7 @@ function SayAgainIcon() {
 }
 
 export function PlayWords(props: PlayWordsProps) {
-  const { ask, askRef, speaking, onSayAsk, onSayNudge, hint, praise, quietKey, awaiting, compact, motion, guide, hintGuide, guideState, pulse, reducedMotion, calm } = props;
+  const { ask, askRef, speaking, onSayAsk, onSayNudge, hint, praise, tool, quietKey, awaiting, compact, motion, guide, hintGuide, guideState, pulse, reducedMotion, calm } = props;
   const [nudging, setNudging] = useState(false); // the quiet-time offer is up
   const [nudges, setNudges] = useState(0); // offers made since the child last touched anything
 
@@ -137,6 +139,7 @@ export function PlayWords(props: PlayWordsProps) {
         >
           {ask}
         </p>
+        {!replaced && tool}
         {praise}
         {praise === null && hint !== null && (
           <div

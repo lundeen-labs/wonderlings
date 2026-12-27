@@ -10,7 +10,7 @@ import { R } from "../rules/constants";
 import { isNoMix, lookAlikesOf } from "../rules/lookAlikes";
 import { mixSlot } from "../rules/mix";
 import { answerMode, buildPreferred, reviewAllowed, type AnswerMode, type ServedKind } from "../rules/share";
-import { type ThinkStep, thinkingForm, thinkingLine, thinkingSlot, thinkingStep } from "../rules/thinking";
+import { type ReadAloud, type ThinkForm, type ThinkStep, thinkingAsk, thinkingForm, thinkingLine, thinkingReadAloud, thinkingSlot, thinkingStep } from "../rules/thinking";
 import { FACT_TYPE, workedRoundsFor } from "../rules/rounds"; // worked rounds a skill opens with; the facts round's questions
 import type { CheckBook } from "./sessionChecks";
 import type { LevelBook, PlaceRow } from "./sessionLevels";
@@ -21,7 +21,11 @@ import type { Rounds } from "./sessionRounds"; // practice rounds for held facts
 export interface Thinking {
   step: ThinkStep;
   line: string;
-  form: "tap_or_move";
+  /** K-1 answer on the board; 2-3 pick a reason from `choices`; 4-5 build it from the sentence parts in `choices`. */
+  form: ThinkForm;
+  choices?: readonly string[];
+  /** When the place's animal reads the line: always (K-1), when asked (2-3), on a tap (4-5). */
+  readAloud: ReadAloud;
 }
 
 /** What was served: the item, its kind and the beats around it (design section 4). */
@@ -143,10 +147,13 @@ export function createPicker(ctx: PickContext): Picker {
     return mixItem ?? best;
   }
 
-  /** A skill's first served question opens with worked rounds, unless it is probably known (design section 3.5). */
+  /**
+   * A skill's first served question opens with worked rounds, unless it is probably known (design section 3.5) or
+   * it is a place's easier row played as review (review is never a new skill's first sight).
+   */
   function workedFor(item: Activity): Activity | undefined {
     const on = typeof ctx.workedRounds === "function" ? ctx.workedRounds(item) : ctx.workedRounds === true;
-    if (!on) return undefined;
+    if (!on || ctx.guide.closest()?.mode === "review") return undefined;
     const skill = item.skills[0];
     if (!worked.has(skill)) {
       const metBefore = ctx.attempts.some((a) => a.skills.includes(skill));
@@ -155,16 +162,23 @@ export function createPicker(ctx: PickContext): Picker {
     return (worked.get(skill) ?? 0) > 0 ? item : undefined;
   }
 
-  /** The thinking question a practice question carries on its turn (today the K-1 form only: tap or move). */
+  /**
+   * The thinking question a practice question carries on its turn, in its grade's form when the row has content for
+   * it (2-3 reasons, 4-5 sentence parts arrive with step 5). The line is the row the item belongs to, so it fits
+   * the board on screen; else the row of the item's grade.
+   */
   function thinkingFor(item: Activity): Thinking | undefined {
     if (!thinkingSlot(sinceThinking, "practice")) return undefined;
     const grade = ctx.levels.gradeOf(item);
-    const row = ctx.placeRows.find((r) => r.grade === grade);
-    if (!grade || !row || thinkingForm(grade) !== "tap_or_move") return undefined;
+    const row = ctx.guide.rowOf(item) ?? ctx.placeRows.find((r) => r.grade === grade);
+    if (!grade || !row) return undefined;
+    const ask = thinkingAsk(thinkingForm(grade), row.reasons, row.reasonParts);
+    if (!ask) return undefined;
     const held = ctx.checks.row(item.skills[0])?.everHeld === true;
     const step = thinkingStep(grade, held, usedSteps, false);
     usedSteps.push(step);
-    return { step, line: thinkingLine(step, row.childThinks), form: "tap_or_move" };
+    const choices = ask.choices ? { choices: ask.choices } : {};
+    return { step, line: thinkingLine(step, row.childThinks), form: ask.form, ...choices, readAloud: thinkingReadAloud(grade) };
   }
 
   /** A question of the round's skill while a round runs (not one just played, when there is another), else null. */

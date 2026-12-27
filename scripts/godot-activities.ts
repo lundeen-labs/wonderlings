@@ -36,6 +36,8 @@ function activityRecord(row: ActivityRow): Record<string, unknown> {
     research_change: row.researchChange,
     is_new: row.isNew,
     builds_on: row.buildsOn ?? null,
+    reasons: row.reasons ?? [], // 2nd-3rd grade's reasons to pick from (step 5 authors them)
+    reason_parts: row.reasonParts ?? [], // 4th-5th grade's sentence parts (step 5 authors them)
     evidence: { rating: row.evidence.rating, findings: row.evidence.findings, note: row.evidence.note ?? null },
   };
 }

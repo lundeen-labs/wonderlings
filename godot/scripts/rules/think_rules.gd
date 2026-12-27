@@ -53,3 +53,9 @@ static func thinking_ask(form: String, reasons: Variant, parts: Variant) -> Vari
 	if parts is Array and parts.size() >= fewest:
 		return {"form": form, "choices": parts.duplicate()}
 	return null
+
+
+## When the place's animal reads the thinking line (web thinkingReadAloud): "always" for K-1, "on_ask" for 2-3,
+## "on_tap" for 4-5.
+static func thinking_read_aloud(grade: String) -> String:
+	return String(Rules.value("THINK_READ_ALOUD")[grade])

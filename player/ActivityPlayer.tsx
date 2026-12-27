@@ -1,5 +1,5 @@
 import { type ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { CELEBRATE_MS_CALM, NARRATION_RATE, SHOW_PLAY_GUIDES } from "../core/constants";
+import { CELEBRATE_MS_CALM, NARRATION_RATE } from "../core/constants";
 import type { Activity, CpaLevel } from "../core/types";
 import { gradeAnswer, type Answer, type Grade } from "./kernel"; // the one grader, used for the auto-commit check
 import { AutoCommitContext } from "./autoCommit"; // lets a correct, settled board answer by itself
@@ -7,18 +7,18 @@ import { getRenderer } from "./registry";
 import { useActivityMachine } from "./useActivityMachine";
 import { useMissBeats } from "./useMissBeats";
 import { FeedbackBeat } from "./feedback/FeedbackBeat";
-import { WorkedTwin } from "./feedback/WorkedTwin"; // the hint panel, working a similar question after a second miss
-import { CorrectionPanel } from "./feedback/CorrectionPanel";
-import { CalmBreath } from "./feedback/CalmBreath"; // the third-miss breath, offered by the place's guide
+import { canDropToObjects, HintBubble, ObjectsButton } from "./HintBubble"; // the hint, correction, breath and offers after a miss
+import { WorkedSteps } from "./feedback/WorkedSteps"; // a new skill's worked round, one step at a time
+import { WIDE_BOARDS } from "./boardStages"; // the boards that need the screen's whole width
+import type { Offer } from "../rules/miss";
 import { selectHint } from "./hints";
 import { effectiveLevel } from "./cpa";
 import { correctionFor } from "../content/misconceptions";
 import { narrationDurationMs, speakPrompt, speakText, stopSpeaking } from "../audio/narration";
-import { PropIcon } from "../game/art";
 import { STATE_DURATION_MS, useCharacterDirector } from "../game/characters";
 import { usePoseOnly } from "../game/characters/motionGate";
 import { guideFor, hintVoiceFor, regionOf } from "../game/guides";
-import { type PieceSkin, praiseFor, storyFor } from "../game/story";
+import { praiseFor, storyFor } from "../game/story";
 import { useMediaQuery, useShortScreen } from "../game/viewport";
 import { BoardFitContext } from "../game/boardFit"; // the box the board must fit (no scrolling)
 import { PlayWords } from "./PlayWords"; // the task, hint and praise in their own row, never over the board
@@ -34,17 +34,6 @@ const PRAISE_BREATH_MS = 400;
  * the end; the excited human-reference praise clips run a few seconds when recorded.
  */
 const PRAISE_HOLD_CAP_MS = 8000 / NARRATION_RATE;
-/** What "Show me with ..." offers, by the concrete story prop. */
-const CONCRETE_NOUN: Partial<Record<PieceSkin, string>> = {
-  banana: "bananas",
-  coconut: "coconuts",
-  nut: "nuts",
-  bamboo: "bamboo and nuts",
-  frog: "Rhythm",
-  stone: "stones",
-  inky: "Inky's pearls",
-};
-
 type Celebration = "celebrate1" | "celebrate2" | "celebrate3";
 
 export interface ActivityPlayerProps {
@@ -66,6 +55,16 @@ export interface ActivityPlayerProps {
   firstOfSession?: boolean;
   /** A new skill's worked example (step 3): its steps show before the first try, while the child plays its near twin. */
   workedExample?: Activity;
+  /** The stage the rules picked (objects, pictures, numbers by first-try rights, step 3); absent: authored + mastery. */
+  cpaStage?: CpaLevel;
+  /** The offer a first-try miss brings at the stage on screen (picture version, then the skill underneath). */
+  offerFor?: (cpaNow: CpaLevel) => Offer;
+  /** Take the skill underneath (the session records the miss and serves it). */
+  onTakeUnderneath?: () => void;
+  /** Shown in the words row while the child has not missed yet (a practice-round offer or count). */
+  aside?: ReactNode;
+  /** Said by the place's animal once the ask has been said (a K-1 thinking line, read aloud to pre-readers). */
+  thenSay?: string;
   /**
    * Whether a correct answer now would master a skill (given whether it was a first try). A
    * mastered skill gets the big celebration: confetti and the place's guide's biggest cheer. Read-only: the
@@ -92,12 +91,6 @@ export function celebrationState(firstTry: boolean, mastered: boolean): Celebrat
   if (firstTry && mastered) return "celebrate3";
   return firstTry ? "celebrate2" : "celebrate1";
 }
-
-/**
- * Boards that need the screen's whole width (ten pearls to a string, the bar model's long rooms, two ten-frames side by side): on a sideways phone their words sit in
- * the top band beside the Map and sound buttons rather than in a column beside the board.
- */
-const WIDE_BOARDS: ReadonlySet<Activity["type"]> = new Set<Activity["type"]>(["number_path", "bar_model", "add_three"]);
 
 /** Boards laid out as plain HTML and answered by taps only: `FitToBox` may shrink these to their box. */
 const TAP_BOARDS: ReadonlySet<Activity["type"]> = new Set<Activity["type"]>(["compare_quantity", "fact_recall", "quick_look"]);
@@ -195,6 +188,11 @@ export function ActivityPlayer({
   skillMastery,
   firstOfSession = false,
   workedExample,
+  cpaStage,
+  offerFor,
+  onTakeUnderneath,
+  aside,
+  thenSay,
   masteredBy,
   onAnswered,
   onComplete,
@@ -202,7 +200,8 @@ export function ActivityPlayer({
   const [speaking, setSpeaking] = useState(false);
   // "Show me with bananas": the child can drop the presentation to concrete on demand (spec §4.3).
   // Resets per activity because App keys this component on id.
-  const [forcedConcrete, setForcedConcrete] = useState(false);
+  const [forcedLevel, setForcedLevel] = useState<CpaLevel | null>(null); // "show me with pictures / real things"
+  const [studying, setStudying] = useState(workedExample !== undefined); // a new skill's worked round comes first
   const motion = !usePoseOnly(reducedMotion, calmMode);
   const narrow = useMediaQuery("(max-width: 639px)"); // a phone held upright
   const short = useShortScreen(); // a phone held sideways
@@ -327,13 +326,16 @@ export function ActivityPlayer({
       speakPrompt(activity, levelRef.current, guide);
       setSpeaking(true);
       const sayMs = narrationDurationMs(storyFor(activity, levelRef.current).ask, guide) ?? 3000; // the prompt's real length at the current speed, or 3 s for the device voice
-      const timer = setTimeout(() => setSpeaking(false), sayMs); // the highlight lasts as long as the line
+      const timer = setTimeout(() => {
+        setSpeaking(false); // the highlight lasts as long as the line
+        if (thenSay) void speakText(thenSay, guide); // then the thinking line, in the same voice
+      }, sayMs);
       return () => {
         clearTimeout(timer);
         stopSpeaking();
       };
     }
-  }, [activity, audioEnabled, guide]);
+  }, [activity, audioEnabled, guide, thenSay]);
 
   // Tapping the guide says the task again, in the guide's own voice (its clip is already in the sprite).
   const sayAskAgain = useCallback(() => {
@@ -355,6 +357,7 @@ export function ActivityPlayer({
   // so the hint bubble opens for each one.
   const [hintSerial, setHintSerial] = useState(0);
   const beats = useMissBeats(activity); // the near twin the second miss works
+  const offerRef = useRef<Offer | undefined>(undefined); // decided once, at the first (first-try) miss, on the stage missed
   useEffect(() => {
     if (phase.name === "hinting") setHintSerial((n) => n + 1); // a new hinting phase object = a new hint
   }, [phase]);
@@ -376,7 +379,7 @@ export function ActivityPlayer({
 
   // Effective presentation level: authored start, nudged by mastery, dropped toward
   // concrete on repeated misses or on demand. Renderers branch their visual layer on it.
-  const cpaLevel = effectiveLevel({ authored: activity.cpa, skillMastery, missCount, forcedConcrete });
+  const cpaLevel = forcedLevel ?? effectiveLevel({ authored: activity.cpa, skillMastery, missCount, forcedConcrete: false, stage: cpaStage });
   levelRef.current = cpaLevel;
   // The ask follows what is on screen: story pieces, plain marks, or the sentence.
   const story = storyFor(activity, cpaLevel);
@@ -398,32 +401,17 @@ export function ActivityPlayer({
   const correction = phase.name === "hinting" && !onPad && !repeated ? correctionFor(phase.misconceptionTag) : undefined;
   // The place's own animal gives every hint and correction, in its voice.
   const speak = audioEnabled ? (text: string) => speakText(text, hintVoiceFor(activity)) : undefined;
-  const hintMisses = phase.name === "hinting" ? phase.missCount : 0;
-  const concreteProp = storyFor(activity).prop;
-
-  // The hint bubble after a miss: the correction and/or the hint, the guide's breath after a third miss, and the
-  // "show me with ..." offer. The panels speak as they open (so re-opening the bubble says it again).
+  if (phase.name === "hinting" && phase.missCount >= 1 && offerRef.current === undefined) offerRef.current = offerFor?.(cpaLevel) ?? null;
   const hintNode =
     phase.name === "hinting" ? (
-      <>
-        {correction && <CorrectionPanel correction={correction} audioEnabled={audioEnabled} onSpeak={speak} />}
-        {hint && <WorkedTwin twin={rungItem !== activity} key={hintSerial} hint={hint} audioEnabled={audioEnabled} onSpeak={correction ? undefined : speak} onReplay={speak ? () => speak(correction ? `${correction.speech} ${hint.speech}` : hint.speech) : undefined} />}
-        {hintMisses >= 3 && <CalmBreath speaker={guide} motion={motion} />}
-        {cpaLevel !== "concrete" && (isSpatialActivity(activity) || activity.type === "fact_recall") && (
-          <button
-            type="button"
-            data-testid="drop-to-concrete"
-            onClick={() => setForcedConcrete(true)}
-            className="flex min-h-14 cursor-pointer items-center gap-2 self-start rounded-2xl border-[3px] border-jg-ink bg-jg-mint px-4 py-2 font-bold text-jg-ink shadow-[0_4px_0_var(--color-jg-ink)] transition-transform duration-150 hover:scale-105 active:translate-y-1"
-          >
-            <PropIcon skin={concreteProp} size={26} figures={SHOW_PLAY_GUIDES} />
-            Show me with {CONCRETE_NOUN[concreteProp] ?? "real things"}
-          </button>
-        )}
-      </>
-    ) : workedExample && phase.name === "awaitingAttempt" && phase.missCount === 0 ? (
-      <WorkedTwin twin hint={selectHint(workedExample, "worked")} audioEnabled={audioEnabled} onSpeak={speak} />
-    ) : null;
+      <HintBubble
+        activity={activity} correction={correction} hint={hint} twin={rungItem !== activity} serial={hintSerial}
+        audioEnabled={audioEnabled} speak={speak} misses={phase.missCount} guide={guide} motion={motion}
+        cpaLevel={cpaLevel} prop={storyFor(activity).prop} offer={offerRef.current ?? null} onStage={setForcedLevel} onTakeUnderneath={onTakeUnderneath}
+      />
+    ) : workedExample && studying && phase.name === "awaitingAttempt" ? (
+      <WorkedSteps example={workedExample} audioEnabled={audioEnabled} onSpeak={speak} onDone={() => setStudying(false)} />
+    ) : phase.name === "awaitingAttempt" ? (aside ?? null) : null;
 
   const praiseCard =
     phase.name === "celebrating" ? (
@@ -472,6 +460,7 @@ export function ActivityPlayer({
           onSayNudge={sayNudge}
           hint={hintNode}
           praise={praiseCard}
+          tool={canDropToObjects(activity, cpaLevel) && !studying ? <ObjectsButton prop={storyFor(activity).prop} onClick={() => setForcedLevel("concrete")} /> : undefined}
           quietKey={quietKey}
           awaiting={phase.name === "awaitingAttempt" || phase.name === "hinting"}
           compact={compact}

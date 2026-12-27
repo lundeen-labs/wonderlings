@@ -15,7 +15,7 @@ import { roundEnds, roundKindFor, roundOffered, roundOfferNow, workedRoundsFor }
 import { feedsFor } from "./feeds";
 import { levelTrace, type Script } from "./sim";
 import { answerMode, buildPreferred, implicitReview, reviewAllowed, type ServedKind } from "./share";
-import { thinkingAsk, thinkingForm, thinkingSlot, thinkingStep, type ThinkForm, type ThinkStep } from "./thinking";
+import { thinkingAsk, thinkingForm, thinkingReadAloud, thinkingSlot, thinkingStep, type ThinkForm, type ThinkStep } from "./thinking";
 import { type GradePick, inferredStart, playStart, probablyKnown, startLevelForPick, warmupCeiling, warmupItemLevel, warmupStart, warmupStep, type WarmupState } from "./warmup";
 
 /** Plain JSON in, plain JSON out: levels travel as text, the rules work on indices. */
@@ -80,6 +80,7 @@ export const DISPATCH: Record<string, (input: Json) => unknown> = {
   roundOffered: (i) => ({ offered: roundOffered("any", i.kind, i.held, i.offered) }),
   roundKindFor: (i) => ({ kind: roundKindFor(i.skill, i.types) }),
   roundOfferNow: (i) => ({ offered: roundOfferNow(i.served, i.kind, i.held, i.offered) }),
+  thinkingReadAloud: (i) => ({ mode: thinkingReadAloud(i.grade as ActivityGrade) }),
   thinkingAsk: (i) => ({ ask: thinkingAsk(i.form as ThinkForm, i.reasons ?? undefined, i.parts ?? undefined) }),
   feeds: (i) => ({ ...feedsFor(i.kind) }),
   workedRoundsFor: (i) => ({ rounds: workedRoundsFor(i.metBefore, i.stage) }),

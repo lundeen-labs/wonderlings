@@ -590,8 +590,59 @@ describe("ActivityPlayer — CPA tiers on the real renderers", () => {
     act(() => {
       vi.advanceTimersByTime(5000); // past the prompt: the child may try now
     });
-    expect(screen.getByTestId("worked-twin")).toHaveTextContent("Let's do one like it");
-    expect(screen.getByTestId("hint-panel")).toHaveTextContent(selectHint(own, "worked").caption);
+    const steps = selectHint(own, "worked").workedExample?.steps ?? [];
+    expect(screen.getByTestId("worked-steps")).toHaveTextContent("Watch one like it");
+    expect(screen.getByTestId("story-ask")).toHaveClass("sr-only"); // the steps take the words row; the ask stays for a screen reader
+    for (let i = 0; i < steps.length - 1; i++) {
+      expect(screen.getByTestId("worked-step")).toHaveTextContent(steps[i]);
+      fireEvent.click(screen.getByTestId("worked-next")); // one step at a time
+    }
+    expect(screen.getByTestId("worked-step")).toHaveTextContent(steps[steps.length - 1]);
+    fireEvent.click(screen.getByTestId("worked-your-turn"));
+    expect(screen.queryByTestId("worked-steps")).toBeNull();
+    expect(screen.getByTestId("story-ask")).not.toHaveClass("sr-only"); // now the child's own question
+  });
+
+  it("draws the stage the rules picked over the authored one and the mastery nudge", () => {
+    render(<ActivityPlayer activity={line} cpaStage="concrete" skillMastery={0.99} reducedMotion audioEnabled={false} calmMode={false} onComplete={() => {}} />);
+    expect(screen.getByTestId("number-line")).toHaveAttribute("data-tier", "concrete");
+  });
+
+  it("after misses on two different questions offers the picture version, then the skill underneath", () => {
+    const miss = () => {
+      fireEvent.click(screen.getByTestId("abstract-key-8")); // one hop too far: a miss on the pad
+      fireEvent.click(screen.getByTestId("abstract-done"));
+    };
+    const { unmount } = render(
+      <ActivityPlayer activity={line} cpaStage="abstract" offerFor={(cpa) => (cpa === "abstract" ? { kind: "picture", level: "pictorial" } : null)} reducedMotion audioEnabled={false} calmMode={false} onComplete={() => {}} />,
+    );
+    miss();
+    expect(screen.getByTestId("offer-line")).toHaveTextContent("Want to see it with pictures?");
+    fireEvent.click(screen.getByTestId("offer-pictures"));
+    expect(screen.getByRole("region", { name: "activity" })).toHaveAttribute("data-cpa-level", "pictorial");
+    unmount();
+    const take = vi.fn();
+    render(<ActivityPlayer activity={line} cpaStage="abstract" offerFor={() => ({ kind: "underneath", skill: "s" })} onTakeUnderneath={take} reducedMotion audioEnabled={false} calmMode={false} onComplete={() => {}} />);
+    miss();
+    expect(screen.getByTestId("offer-line")).toHaveTextContent("Want to try an easier one first?");
+    fireEvent.click(screen.getByTestId("offer-underneath"));
+    expect(take).toHaveBeenCalledOnce();
+  });
+
+  it("offers nothing when the rules bring no offer", () => {
+    render(<ActivityPlayer activity={line} cpaStage="abstract" offerFor={() => null} reducedMotion audioEnabled={false} calmMode={false} onComplete={() => {}} />);
+    fireEvent.click(screen.getByTestId("abstract-key-8"));
+    fireEvent.click(screen.getByTestId("abstract-done"));
+    expect(screen.queryByTestId("offer-line")).toBeNull();
+    expect(screen.getByTestId("drop-to-concrete")).toBeInTheDocument(); // back to objects is always a tap away
+  });
+
+  it("shows a practice-round card in the words row only before a miss", () => {
+    render(<ActivityPlayer activity={item} aside={<p data-testid="aside">Quick round?</p>} reducedMotion audioEnabled={false} calmMode={false} onComplete={() => {}} />);
+    act(() => {
+      vi.advanceTimersByTime(5000);
+    });
+    expect(screen.getByTestId("aside")).toBeInTheDocument();
   });
 
   it("Done on an untouched board opens a nudge instead of grading a miss", () => {

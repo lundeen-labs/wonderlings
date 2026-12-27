@@ -85,6 +85,7 @@ func _dispatchers() -> Dictionary:
 		"roundOffered": func(i): return {"offered": ShareRules.round_offered(i.kind, i.held, i.offered)},
 		"roundKindFor": func(i): return {"kind": ShareRules.round_kind_for(i.skill, i.types)},
 		"roundOfferNow": func(i): return {"offered": ShareRules.round_offer_now(int(i.served), i.kind, i.held, i.offered)},
+		"thinkingReadAloud": func(i): return {"mode": ThinkRules.thinking_read_aloud(i.grade)},
 		"thinkingAsk": func(i): return {"ask": ThinkRules.thinking_ask(i.form, i.reasons, i.parts)},
 		"offerOnMiss": func(i): return MissRules.offer_on_miss(i.window, i.item, i.cpa, i.underneath),
 		"feeds": func(i): return PlayBook.feeds_for(i.kind).duplicate(),

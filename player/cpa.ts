@@ -37,6 +37,11 @@ export interface EffectiveLevelArgs {
   missCount: number;
   /** "show me with blocks" pressed — always force concrete. */
   forcedConcrete: boolean;
+  /**
+   * The stage the rules picked (`rules/cpa.ts`: objects, pictures, numbers by first-try rights in the skill,
+   * clamped to what the board draws). When given it replaces the authored start and the mastery progression.
+   */
+  stage?: CpaLevel;
 }
 
 /**
@@ -44,8 +49,9 @@ export interface EffectiveLevelArgs {
  *
  * Precedence (documented intentionally):
  *   1. `forcedConcrete` short-circuits to "concrete" — an explicit request wins.
- *   2. Otherwise start from `authored`, then apply progression: if mastery is
- *      known and strictly above CPA_PROGRESS_MASTERY, step ONE level more abstract.
+ *   2. Otherwise start from the rules' `stage` when given (step 3), else from `authored`
+ *      with progression: if mastery is known and strictly above CPA_PROGRESS_MASTERY,
+ *      step ONE level more abstract.
  *   3. Then apply reactive fallback ON TOP of the progressed level:
  *        missCount >= 2 * CPA_FALLBACK_MISSES  -> force "concrete"
  *        missCount >= CPA_FALLBACK_MISSES      -> step one level toward concrete
@@ -54,13 +60,13 @@ export interface EffectiveLevelArgs {
  * a struggling child drops toward concrete regardless of their mastery estimate.
  */
 export function effectiveLevel(args: EffectiveLevelArgs): CpaLevel {
-  const { authored, skillMastery, missCount, forcedConcrete } = args;
+  const { authored, skillMastery, missCount, forcedConcrete, stage } = args;
 
   if (forcedConcrete) return "concrete";
 
-  // Progression first.
-  let level = authored;
-  if (skillMastery !== undefined && skillMastery > CPA_PROGRESS_MASTERY) {
+  // Progression first: the rules' stage when given, else the authored start nudged by mastery.
+  let level = stage ?? authored;
+  if (stage === undefined && skillMastery !== undefined && skillMastery > CPA_PROGRESS_MASTERY) {
     level = progressLevel(level);
   }
 

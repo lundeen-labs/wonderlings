@@ -347,6 +347,18 @@
       "tag": "E+O",
       "why": "K-1 answer by tapping or moving, 2-3 pick a reason, 4-5 build the reason"
     },
+    "THINK_READ_ALOUD": {
+      "value": {
+        "1": "always",
+        "2": "on_ask",
+        "3": "on_ask",
+        "4": "on_tap",
+        "5": "on_tap",
+        "K": "always"
+      },
+      "tag": "E",
+      "why": "the place's animal reads the thinking line: K-1 always (pre-readers), 2-3 when the child asks to hear it, 4-5 voice on a tap"
+    },
     "THINK_REASON_CHOICES": {
       "value": [
         2,

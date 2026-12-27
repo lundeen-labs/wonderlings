@@ -47,7 +47,8 @@
     "offerOnMiss",
     "roundKindFor",
     "roundOfferNow",
-    "thinkingAsk"
+    "thinkingAsk",
+    "thinkingReadAloud"
   ],
   "cases": [
     {
@@ -7831,6 +7832,66 @@
       },
       "out": {
         "kind": "facts"
+      }
+    },
+    {
+      "id": "grade K thinking read aloud: always",
+      "fn": "thinkingReadAloud",
+      "in": {
+        "grade": "K"
+      },
+      "out": {
+        "mode": "always"
+      }
+    },
+    {
+      "id": "grade 1 thinking read aloud: always",
+      "fn": "thinkingReadAloud",
+      "in": {
+        "grade": "1"
+      },
+      "out": {
+        "mode": "always"
+      }
+    },
+    {
+      "id": "grade 2 thinking read aloud: on_ask",
+      "fn": "thinkingReadAloud",
+      "in": {
+        "grade": "2"
+      },
+      "out": {
+        "mode": "on_ask"
+      }
+    },
+    {
+      "id": "grade 3 thinking read aloud: on_ask",
+      "fn": "thinkingReadAloud",
+      "in": {
+        "grade": "3"
+      },
+      "out": {
+        "mode": "on_ask"
+      }
+    },
+    {
+      "id": "grade 4 thinking read aloud: on_tap",
+      "fn": "thinkingReadAloud",
+      "in": {
+        "grade": "4"
+      },
+      "out": {
+        "mode": "on_tap"
+      }
+    },
+    {
+      "id": "grade 5 thinking read aloud: on_tap",
+      "fn": "thinkingReadAloud",
+      "in": {
+        "grade": "5"
+      },
+      "out": {
+        "mode": "on_tap"
       }
     }
   ]

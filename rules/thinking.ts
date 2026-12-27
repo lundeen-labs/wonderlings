@@ -11,6 +11,7 @@ import type { ServedKind } from "./share";
 
 export type ThinkStep = (typeof R.THINK_STEPS)[number];
 export type ThinkForm = (typeof R.THINK_FORMS)[ActivityGrade];
+export type ReadAloud = (typeof R.THINK_READ_ALOUD)[ActivityGrade];
 
 /** The step names, the same words in every land. */
 export const THINK_NAMES: Readonly<Record<ThinkStep, string>> = {
@@ -42,6 +43,11 @@ export function thinkingStep(grade: ActivityGrade, held: boolean, used: readonly
 /** How a grade answers a thinking question. */
 export function thinkingForm(grade: ActivityGrade): ThinkForm {
   return R.THINK_FORMS[grade];
+}
+
+/** When the place's animal reads the thinking line aloud: always (K-1), when asked (2-3), on a tap (4-5). */
+export function thinkingReadAloud(grade: ActivityGrade): ReadAloud {
+  return R.THINK_READ_ALOUD[grade];
 }
 
 /** The line as asked: the step name, then the row's "child thinks" line. */

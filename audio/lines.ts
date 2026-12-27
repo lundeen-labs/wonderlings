@@ -14,6 +14,10 @@
  *            host's line at both ends of all 19 paths (38 signpost lines), in the host's voice
  *   name     `nameLinePieces()` (profile/nameLines.ts): the words before and after the child's name, and each
  *            name line said without a name; the name itself is never rendered (it stays on the device)
+ *   think    `allThinkingLines()` (player/thinkLines.ts): each thinking step with each place row's "child thinks"
+ *            line, in the voice of that place's animal (step 3)
+ *   offer    `OFFER_LINES` after misses on two different questions and `ROUND_LINES` around a practice round
+ *            (player/offerLines.ts), in the voice of each item's place animal (rounds: fact questions only)
  *   nudge    also the on-ramp offer (`onRampLine`, mastery/pick.ts): each Jungle station's own animal offering
  *            every other station ("Want to try Banana Grove for a bit?")
  * Items come from `CONTENT`, the finite pool `shell/session.ts` serves, so the
@@ -35,8 +39,11 @@ import { nameLinePieces } from "../profile/nameLines"; // the pieces of the line
 import { onRampLine } from "../mastery/pick"; // the on-ramp offer ("Want to try Banana Grove for a bit?")
 import { JUNGLE_STATIONS } from "../worldmap/stations"; // the stations that can offer, and be offered
 import { narrationLineId, normalizeNarrationText } from "./lineId";
+import { allThinkingLines } from "../player/thinkLines"; // step 3's thinking lines, in each place animal's voice
+import { OFFER_LINES, ROUND_LINES } from "../player/offerLines"; // step 3's offers after misses and practice rounds
+import { R } from "../rules/constants";
 
-type NarrationLineKind = "ask" | "nudge" | "praise" | "hint" | "correction" | "story" | "world" | "name"; // "world": a line the World's screens speak; "name": a piece of a line around the child's name
+type NarrationLineKind = "ask" | "nudge" | "praise" | "hint" | "correction" | "story" | "world" | "name" | "think" | "offer"; // "world": a line the World's screens speak; "name": a piece of a line around the child's name
 
 interface NarrationLine {
   /** Stable id: a short hash of the speaker and the normalised text (see `narrationLineId`). */
@@ -102,6 +109,12 @@ export function allNarrationLines(items: readonly Activity[] = CONTENT): Narrati
   for (const beat of allStoryBeats()) add(beatSpeech(beat), beat.speaker, "story");
   for (const line of worldLines()) add(line.text, line.speaker, "world"); // the World's hello, host lines and signpost lines
   for (const piece of nameLinePieces()) add(piece.text, piece.speaker, "name"); // the words around the child's name, and each line without it
+  for (const line of allThinkingLines(items)) add(line.text, line.speaker, "think");
+  for (const voice of new Set(items.map((item) => hintVoiceFor(item)))) for (const text of Object.values(OFFER_LINES)) add(text, voice, "offer");
+  for (const voice of new Set(items.filter((item) => item.type === "fact_recall").map((item) => hintVoiceFor(item)))) {
+    add(ROUND_LINES.offer, voice, "offer");
+    for (let n = 1; n <= R.ROUND_MAX_QUESTIONS; n += 1) [ROUND_LINES.last(n), ROUND_LINES.count(n)].forEach((text) => add(text, voice, "offer"));
+  }
   for (const here of JUNGLE_STATIONS) {
     for (const there of JUNGLE_STATIONS) if (there.id !== here.id) add(onRampLine(there.name), here.guide, "nudge"); // the place's own animal offers another place
   }

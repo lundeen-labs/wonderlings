@@ -185,6 +185,11 @@ describe("narration pipeline outputs", () => {
   // another station. One more batch for the next GPU render; device voice until then, then all of them at once.
   const offerBatch = (line: (typeof lines)[number]) => /^Want to try .+ for a bit\?$/.test(line.text);
   const offerRendered = lines.some((line) => offerBatch(line) && manifestIds.has(line.id)); // has the offer batch been rendered
+  // Step 3's lines (2026-12-27): the thinking lines read aloud by each place's animal, the offers after misses on two
+  // different questions and the practice-round lines. One more batch for the next GPU render: device voice until
+  // then, then all of them at once.
+  const step3Batch = (line: (typeof lines)[number]) => line.kinds.every((k) => k === "think" || k === "offer");
+  const step3Rendered = lines.some((line) => step3Batch(line) && manifestIds.has(line.id)); // has the step 3 batch been rendered
   const pending = readJson<{ lines: { id: string; text: string }[] }>("scripts/narration/pending.json").lines;
   const pendingIds = new Set(pending.map((line) => line.id));
   const sprited = lines.filter(
@@ -194,6 +199,7 @@ describe("narration pipeline outputs", () => {
       (renameRendered || !renameBatch(line)) &&
       (revoiceRendered || !revoiced(line)) &&
       (offerRendered || !offerBatch(line)) &&
+      (step3Rendered || !step3Batch(line)) &&
       !pendingIds.has(line.id),
   ); // the lines the sprite must hold now
 

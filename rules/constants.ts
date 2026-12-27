@@ -119,6 +119,11 @@ export const RULES = {
     "E+O",
     "K-1 answer by tapping or moving, 2-3 pick a reason, 4-5 build the reason",
   ),
+  THINK_READ_ALOUD: rule(
+    { K: "always", "1": "always", "2": "on_ask", "3": "on_ask", "4": "on_tap", "5": "on_tap" } as const,
+    "E",
+    "the place's animal reads the thinking line: K-1 always (pre-readers), 2-3 when the child asks to hear it, 4-5 voice on a tap",
+  ),
   THINK_REASON_CHOICES: rule([2, 3] as const, "O", "2nd and 3rd grade pick from 2 or 3 reasons"),
   FIND_MISTAKE_GRADES: rule(["4", "5"] as const, "E+O", "find the mistake only in 4th and 5th grade, once the skill is held"),
   BKT_DEFAULTS: rule({ pInit: 0.2, pTransit: 0.15, pSlip: 0.1, pGuess: 0.2 } as const, "kept", "Bayesian Knowledge Tracing priors"),

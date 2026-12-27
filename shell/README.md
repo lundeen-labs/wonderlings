@@ -20,7 +20,10 @@ between the DOM app and the engine.
 - **`sessionRounds.ts`** — practice rounds (step 3): held facts and words, offered once per skill per visit after 4 questions, fact questions until about a minute inside or 15 (no clock shown), then only the child's own count, kept as `lastRoundCount`.
 - `sessionRules.test.ts` — the session by the step 3 rules: worked rounds, attempt kinds, thinking answers never moving the level but still teaching the engine, due checks one in five at a finished place, checks at 7 days, old review dates kept, at most 1 check in 5, a drop never reported.
 - `sessionPlayRules.test.ts` — the closest row (review below, new above), offers after misses on two different questions, taking the skill underneath, the object-picture-number stage, practice rounds offered once and counted.
-- **`ThinkingCaption.tsx`**, `ThinkingCaption.test.tsx` — the thinking question's line on the play screen, on screen only.
+- **`ThinkingCaption.tsx`**, `ThinkingCaption.test.tsx` — the thinking question's line on the play screen, read aloud by the place's animal (K-1 after the ask, 2nd-5th on the hear button), with 2nd-3rd grade's pick-a-reason and 4th-5th's build-a-reason buttons when the row has reasons (step 5's content).
+- **`usePlayRules.tsx`** — step 3 on the play screen (split from `App.tsx`): the stage the session picked, the offers after misses and the skill underneath, the round card, the thinking line and its read-aloud.
+- **`RoundCard.tsx`**, `RoundCard.test.tsx` — a practice round's offer with only the child's own last count, and its count when it ends; no clock, nothing won.
+- **`PlayOverlays.tsx`** — what floats over the play screen (the endless-play cue, the thinking line, a friend earned, the on-ramp offer) and where it stands (`playBackdrop`), split from `App.tsx`.
 - **`EmptyPlace.tsx`** — a place with nothing to play right now: its animal's words and the way back to the map (split from `App.tsx`).
 - **`App.tsx`** — a dep-free **view-state machine** over one shared IndexedDB connection. Views:
   `home` (world map), `activity` (region session through `<ActivityPlayer>`), `collection`
