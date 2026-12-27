@@ -24,7 +24,8 @@ test("the home land's music plays offline after the first visit", async ({ page,
   await page.goto("/?soundscape=1");
   await page.getByTestId("name-input").fill("Mia");
   await page.getByTestId("name-save").press("Enter");
-  await page.getByTestId("placement-skip").press("Enter"); // the first gesture outside the name screen
+  await page.getByTestId("grade-skip").press("Enter"); // a saved name asks the grade next: the first gesture outside the name screen
+  await page.getByTestId("placement-skip").press("Enter");
   await page.getByTestId("story-later").press("Enter");
   await expect(html).toHaveAttribute("data-sound-scene", "land:jungle");
   await expect(html).toHaveAttribute("data-sound-music", "playing", { timeout: 15_000 });

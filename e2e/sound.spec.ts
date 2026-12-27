@@ -53,7 +53,8 @@ async function firstLaunch(page: Page): Promise<void> {
   await page.goto(HOME);
   await page.getByTestId("name-input").fill("Mia");
   await page.getByTestId("name-save").press("Enter"); // on the name screen no context is made
-  await page.getByTestId("placement-skip").press("Enter"); // the first gesture outside the name screen
+  await page.getByTestId("grade-skip").press("Enter"); // a saved name asks the grade next: the first gesture outside the name screen
+  await page.getByTestId("placement-skip").press("Enter");
   await expect(page.getByTestId("world-map")).toBeVisible();
   await expect(page.getByTestId("story-moment")).toHaveAttribute("data-beat", "prologue");
   await page.getByTestId("story-later").press("Enter");
