@@ -149,7 +149,6 @@
       "is_new": true,
       "plays": null,
       "modes": [
-        "bars",
         "line"
       ]
     },
@@ -172,11 +171,7 @@
       "subject": "math",
       "is_new": true,
       "plays": null,
-      "modes": [
-        "clock",
-        "ruler",
-        "scale"
-      ]
+      "modes": []
     },
     "shape_angle_board": {
       "words": "Shape and angle board",
@@ -2176,8 +2171,8 @@
       "place": "balance_bay",
       "animal": "pixel",
       "grade": "3",
-      "skill": "division.missing_factor",
-      "proposed_skill": "equality.times_unknown",
+      "skill": "equality.times_unknown",
+      "proposed_skill": null,
       "covers": [],
       "home_skill": null,
       "extra": false,
@@ -2584,7 +2579,7 @@
       "child_thinks": "What could you take off both sides and keep it level?",
       "research_change": "NEW, builds on equality.times_unknown",
       "is_new": true,
-      "builds_on": "division.missing_factor",
+      "builds_on": "equality.times_unknown",
       "evidence": {
         "rating": "Thin",
         "findings": [
@@ -4886,7 +4881,9 @@
       "grade": "3",
       "skill": "division.share_group",
       "proposed_skill": null,
-      "covers": [],
+      "covers": [
+        "division.missing_factor"
+      ],
       "home_skill": null,
       "extra": false,
       "label": "share and group: what dividing means",

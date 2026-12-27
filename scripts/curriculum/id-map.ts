@@ -29,7 +29,6 @@ export const REUSE: Readonly<Record<string, string>> = {
   "cactus_garden.g3": "geometry.quadrilateral_kinds", // proposed geometry.families; 3.G.1, same place
   "coral_garden.g3": "multiplication.story_problems", // proposed stories.times_divide; 3.OA.3
   "warm_ledge.g2": "science.matter.heat_change", // proposed matter.undo; 2-PS1-4
-  "balance_bay.g3": "division.missing_factor", // proposed equality.times_unknown; 3.OA.4; a judgment call: the row frames it as an equation with a box, the charted id as division
 };
 
 /** Proposed ids that are retired ids: a retired id never comes back with a new meaning. */
@@ -59,6 +58,7 @@ export const COVERS: Readonly<Record<string, readonly string[]>> = {
   "snow_lodge.g2": ["base_ten.add_1000", "base_ten.subtract_1000"],
   "summit_market.g2": ["money.amounts"],
   "acacia_shade.g2": ["multiplication.odd_even"],
+  "termite_towers.g3": ["division.missing_factor"], // 3.OA.6 is this row's; Seesaw River's 3.OA.4 row keeps its own equality.times_unknown
   "baobab_bridge.g3": [
     "multiplication.facts_2_5_10",
     "multiplication.facts_3_4_6",

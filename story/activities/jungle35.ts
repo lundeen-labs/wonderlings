@@ -12,8 +12,7 @@ export const JUNGLE_3_5: readonly ActivityRow[] = [
     place: "balance_bay",
     animal: "pixel",
     grade: "3",
-    skill: "division.missing_factor",
-    proposedSkill: "equality.times_unknown",
+    skill: "equality.times_unknown",
     label: "find the missing number in times and divide equations",
     standards: ["M.3.Q.OA.4"],
     boards: [{ board: "seesaw" }],
@@ -203,7 +202,7 @@ export const JUNGLE_3_5: readonly ActivityRow[] = [
     childThinks: "What could you take off both sides and keep it level?",
     researchChange: "NEW, builds on equality.times_unknown",
     isNew: true,
-    buildsOn: "division.missing_factor",
+    buildsOn: "equality.times_unknown",
     evidence: { rating: "Thin", findings: ["mobile", "icue"], note: "Small study, or no comparison group." },
   },
   {

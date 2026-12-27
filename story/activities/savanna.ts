@@ -97,6 +97,7 @@ export const SAVANNA: readonly ActivityRow[] = [
     animal: "ziggy",
     grade: "3",
     skill: "division.share_group",
+    covers: ["division.missing_factor"],
     label: "share and group: what dividing means",
     standards: ["M.3.Q.OA.2", "M.3.Q.OA.6"],
     boards: [{ board: "area_grid" }],

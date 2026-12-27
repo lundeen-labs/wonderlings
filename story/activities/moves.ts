@@ -18,11 +18,10 @@ export interface PendingMove {
   land: string;
 }
 
-/** 20 skills sit at another place than the table's home. Two play today: `number_sense.compare` and `operations.properties`. */
+/** 19 skills sit at another place than the table's home. Two play today: `number_sense.compare` and `operations.properties`. */
 export const PENDING_MOVES: readonly PendingMove[] = [
   { skill: "number_sense.compare", from: "number_meadow", to: "jaguar_rocks", land: "jungle" },
   { skill: "operations.properties", from: "coral_garden", to: "hammock_hollow", land: "jungle" },
-  { skill: "division.missing_factor", from: "termite_towers", to: "balance_bay", land: "jungle" },
   { skill: "operations.patterns", from: "star_bridge", to: "toucan_treetops", land: "jungle" },
   { skill: "base_ten.subtract_tens", from: "snow_lodge", to: "octopus_cave", land: "reef" },
   { skill: "operations.two_step", from: "summit_market", to: "coral_garden", land: "reef" },
@@ -49,3 +48,4 @@ export const PENDING_MOVES: readonly PendingMove[] = [
 export const PENDING_SUBJECT: Readonly<Record<string, { from: LandSubject; to: LandSubject }>> = {
   space: { from: "math", to: "science" },
 };
+
