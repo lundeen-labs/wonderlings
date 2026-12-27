@@ -60,13 +60,18 @@ def _jungle_stages() -> dict:
 
 
 def place_of_cast() -> dict:
-    """Each guide's place, read from story/lands.ts (the nearest place id before its cast line)."""
-    src = open(os.path.join(ROOT, "story/lands.ts")).read()
+    """Each guide's place, read from story/lands.ts and scienceLands.ts (the nearest place id before its cast
+    line). A Jungle cast guide written as a shared base (`cast(ZEN_HANG, ...)`) is looked up in castGuides.ts."""
+    src = "\n".join(open(os.path.join(ROOT, "story", f)).read() for f in ("lands.ts", "scienceLands.ts"))
+    bases = dict(re.findall(r'const (\w+): CastGuide = \{\s*cast: "([a-z]+)"', open(os.path.join(ROOT, "story/castGuides.ts")).read()))
     ids = [(m.start(), m.group(1) or m.group(2)) for m in re.finditer(r'\bid: "([a-z_]+)"|jungle\("([a-z_]+)"', src)]
     out = {}
-    for m in re.finditer(r'cast: "([a-z]+)"', src):
+    for m in re.finditer(r'cast: "([a-z]+)"|\bcast\((\w+),', src):
+        animal = m.group(1) or bases.get(m.group(2))
+        if animal is None:
+            continue
         prev = [i for p, i in ids if p < m.start()]
-        out.setdefault(m.group(1), prev[-1] if prev else None)
+        out.setdefault(animal, prev[-1] if prev else None)
     return out
 
 

@@ -6,7 +6,9 @@ Authoritative 14-land curriculum map, narrative prose, frozen child vocabulary, 
 
 - `types.ts` — TypeScript structures matching the story bible across math, reading, and science lands.
 - `terms.ts` — Frozen UI terminology ensuring consistent naming across lands and tests.
-- `lands.ts` — Full 14-land specification (places, guides, topics, souvenirs, facts, audio metadata).
+- `lands.ts` — Full 14-land specification (places, guides, topics, souvenirs, facts, audio metadata); lands 1 to 11 are written here, and `LANDS` ends with the science lands.
+- `scienceLands.ts` — The three science lands (Discovery Grove, Tinker Canyon, Rainy Wetlands), split out of `lands.ts` so it stays under its line ceiling unpacked; the sprite scripts read it after `lands.ts`.
+- `castGuides.ts` — How a guide is written (`guide`, `cast`: name and sprite from the roster) and the Jungle cast's shared guide bases (Zen, Palette, Sage, Journey, Echo).
 - `skills.ts` — Curriculum skill sequencing and prerequisites beyond the core Jungle gateways.
 - `progress.ts`, `story.test.ts` — Pure derivation of story progress strictly from `mastery/` BKT state plus parity checks against `rewards/` and `mastery/`.
 - `JournalView.tsx`, `StoryMoment.tsx`, `StoryViews.test.tsx` — Field journal and character story-moment UI overlays.
@@ -16,6 +18,9 @@ Authoritative 14-land curriculum map, narrative prose, frozen child vocabulary, 
 - **Per-Test 15 s Timeouts (Superseded 2026-12-25)**: A temporary 15,000 ms timeout added to `story.test.ts` during parallel CPU-contention triage was reverted once `testTimeout: 15_000` was set globally in `vite.config.ts`. Do not add redundant per-test timeouts unless a test exceeds 15 s standalone.
 
 ## Progress Log
+
+### 2026-12-27
+- Split `lands.ts` by responsibility (`castGuides.ts`, `scienceLands.ts`) and put back one field per line for the Jungle's newer areas and the cast guide bases, which had been packed onto single lines to fit the old 1461-line ceiling (now 1160).
 
 ### 2026-12-25
 - Reverted the temporary per-test 15,000 ms timeout in `story.test.ts` after replacing it with the global `testTimeout: 15_000` configuration in `vite.config.ts`.

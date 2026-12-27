@@ -436,7 +436,8 @@ WORLD_SCENE = {rid: ("A close-up storybook scene of one place in a jungle for a 
 # stage on the left (where the animated guide stands) and a calm open middle (where the board sits).
 from pathlib import Path as _Path  # lands.ts lives two folders up
 
-_LANDS_TS = (_Path(__file__).resolve().parents[2] / "story" / "lands.ts").read_text(encoding="utf-8")  # the story's data
+_STORY = _Path(__file__).resolve().parents[2] / "story"  # the story's data: lands 1 to 11, then the science lands
+_LANDS_TS = "\n".join((_STORY / f).read_text(encoding="utf-8") for f in ("lands.ts", "scienceLands.ts"))
 
 
 def _field(block: str, key: str) -> str:
