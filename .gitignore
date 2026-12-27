@@ -78,6 +78,3 @@ art/animals/sheets/preview-*.png
 Mathlings-*/
 .remember/
 art/
-# Godot 4 copies of the chibi-packed animal frames (scripts/sprites/godot_import.py rebuilds them from public/sprites in seconds);
-# godot/data/sprites.json, which lists them, stays tracked. The moving lands in godot/assets/lands/ are tracked.
-godot/assets/animals/

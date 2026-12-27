@@ -69,6 +69,8 @@ This branch is `claude/moving-lands-ye3pmu`, commits on `main` 39bc31c. A trial 
 - `.gitignore`: that branch ignores `godot/assets/lands/`. Remove that line, or a changed land file is silently left out of a commit. Its `scripts/sprites/godot_import.py` writes `map.webp` into the same folders, which clashes with nothing here.
 - `scripts/sync-godot-assets.mjs` and `scripts/sprites/godot_import.py` both copy animal frames. This branch reads `godot/assets/sprites/<animal>/`, the other `godot/assets/animals/<id>/`. Keep one.
 
+**Joined (2026-12-27, branch `claude/wonderlings-integration`):** the `godot/assets/lands/` ignore line is gone. `scripts/sync-godot-assets.mjs` is gone too: `npm run godot:assets` now runs `scripts/sprites/godot_import.py`, which copies what this branch copied (the Jungle maps, the Jungle cast's frames, every `lands.json` guide's `idle_01.webp`) into `godot/assets/sprites/`, and also the chibi-packed frames there (listed in `godot/data/sprites.json` for `AnimalActor`) and the chibi land maps into `godot/assets/land_maps/`, never into `godot/assets/lands/`. It never deletes a file. Clean-Up Creek (Newton) joined the Rainy Wetlands at (900, 700); Butterfly Meadow (Journey) and Parrot Perch (Echo) joined the Jungle's `lands.json` entry as charted places, with standing pictures copied and no shut eyes yet. `world/graph.ts` still marks Starlit Space as Math: the K-5 plan makes it Science once its math has moved.
+
 ## Speed
 
 Middle frame of 60, 1280 x 800, on a cloud computer with no graphics card, middle of three runs each, taken in turn on 2026-12-27 (`godot/tools/time_jungle.gd`):

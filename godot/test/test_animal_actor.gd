@@ -92,7 +92,7 @@ func test_painted_path_builds_sprite_frames_from_the_manifest() -> void:
 
 func test_frames_that_cannot_load_fall_back_to_the_stand_in() -> void:
 	var manifest := {"version": 1, "lands": {}, "animals": {"beaker": {
-		"idle": {"frames": ["res://assets/animals/beaker/missing_01.webp"], "fps": 12, "loop": true}}}}
+		"idle": {"frames": ["res://assets/sprites/beaker/missing_01.webp"], "fps": 12, "loop": true}}}}
 	var a := _actor("beaker", manifest)
 	assert_false(a.painted, "missing files never leave the animal invisible")
 

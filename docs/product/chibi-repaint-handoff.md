@@ -50,7 +50,7 @@ Raw repaint folder: `E:/tmp/sprites-chibi` (the kit sets `SPRITE_RAW` itself). N
 
 3. **Plan.** Run `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/sprites/repaint_chibi.ps1 -All -DryRun`
    and report the steps and job counts (expected by default: maps 0, bases 0, choose 67 animals (the shipped picture),
-   frames 1,190, pack 67, godot 67; 1,190 GPU jobs. With `-Full`: maps 60, bases 268, frames 5,411; 5,739 GPU jobs). Then `-DryRun` alone writes `E:/tmp/sprites-chibi/prompts.txt`: read a sample of it: no place or land
+   frames 1,190, pack 67, godot 67; 1,190 GPU jobs. With `-Full`: maps 60, bases 268, frames 5,412; 5,740 GPU jobs). Then `-DryRun` alone writes `E:/tmp/sprites-chibi/prompts.txt`: read a sample of it: no place or land
    names, no lettering, no books, no quoted speech.
 
 4. **Start the one-go run in its own window.** Your background tasks are stopped after a time limit, far shorter than
@@ -108,7 +108,7 @@ Raw repaint folder: `E:/tmp/sprites-chibi` (the kit sets `SPRITE_RAW` itself). N
 
 8. **Godot 4.** Open the project once so it imports the new `.webp` files:
    `godot --headless --path godot --import` (or open `godot/project.godot` in Godot 4.7.2), then
-   `bash godot/tools/verify.sh`. The copies in `godot/assets` are ignored by git; `godot/data/sprites.json` is tracked.
+   `bash godot/tools/verify.sh`. The copies in `godot/assets` (and their `.import` notes) and `godot/data/sprites.json` are tracked: commit them.
 
 9. **Previews and spec.** `"E:/ComfyUI/.venv/Scripts/python.exe" scripts/sprites/preview.py animals` and
    `... preview.py lands`, then `npm run docs:chibi`. Look at a few previews.

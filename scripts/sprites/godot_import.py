@@ -1,33 +1,46 @@
-"""Copy the packed animal frames and land maps into the Godot 4 project and write godot/data/sprites.json.
+"""Copy the animal frames and maps the Godot 4 build plays into godot/assets, and write godot/data/sprites.json.
 
-Tyler (2026-12-26): the engine is Godot 4, and every animal's sprites are generated now. The web app reads the packed
-WebP frames from public/sprites; the Godot build reads the same files from godot/assets, listed in godot/data/sprites.json:
+The one copier from public/sprites into the Godot project (`npm run godot:assets`). It replaces
+scripts/sync-godot-assets.mjs (2026-12-27): both copied animal frames, into different folders. Godot loads every
+animal from res://assets/sprites/<id>/ (JungleCharacter, AnimalMoves, LandScene, and AnimalActor through sprites.json),
+so everything goes there. Two parts:
+
+1. The living world (`--world`, on by default from the command line): the Jungle maps in JUNGLE_FILES, the Jungle
+   cast's painted frames (JUNGLE_CAST, names matching JUNGLE_FRAMES), and the standing picture `idle_01.webp` of every
+   other guide named in godot/data/lands.json (run `npm run godot:data` first). `scripts/sprites/godot_blinks.py`
+   then adds each guide's `shut_01.webp`. A guide in lands.json with no picture in public/sprites is an error.
+
+2. The chibi pack (Tyler, 2026-12-26: every animal's sprites are generated now), listed in godot/data/sprites.json:
 
   { "version": 1,
-    "animals": { "<id>": { "<sequence>": { "frames": ["res://assets/animals/<id>/<sequence>_01.webp", ...],
+    "animals": { "<id>": { "<sequence>": { "frames": ["res://assets/sprites/<id>/<sequence>_01.webp", ...],
                                           "fps": number, "loop": bool } } },
-    "lands": { "<land id>": { "map": "res://assets/lands/<land>/map.webp" } } }
+    "lands": { "<land id>": { "map": "res://assets/land_maps/<land>/map.webp" } } }
 
-An animal with no packed chibi frames is left out, and Godot draws it as a code stand-in. Only the chibi pack counts:
-public/sprites still holds the shipped (pre-chibi) art for some animals and lands, and importing it would mix two
-looks. An animal counts once its routine_01 and signature_01 are packed (sequences only `pack.py --chibi` writes); a land
-map counts once world/land-maps.json names a chibi_ painting for it. Each sequence lists exactly the frames chibi.py
-gives it, so files left over from an earlier, longer pack are never played. Sequence names are pack.py's: idle,
-blink, welcome, celebrate1..3, demonstrate, encourage, gesture, hint, support, attention, mouth, routine, signature.
-The mouth shapes are packed as mouth_A..F.webp (Rhubarb's lip-sync shapes), so the mouth sequence lists those files.
+   The chibi land maps go to godot/assets/land_maps/, never godot/assets/lands/, which holds the moving lands
+   (docs/product/moving-lands.md). An animal with no packed chibi frames is left out, and AnimalActor draws it as a
+   code stand-in. Only the chibi pack counts: public/sprites still holds the shipped (pre-chibi) art, and listing it
+   would mix two looks. An animal counts once its routine_01 and signature_01 are packed (sequences only
+   `pack.py --chibi` writes); a land map counts once world/land-maps.json names a chibi_ painting for it. Each sequence
+   lists exactly the frames chibi.py gives it, so files left over from an earlier, longer pack are never played.
+   Sequence names are pack.py's: idle, blink, welcome, celebrate1..3, demonstrate, encourage, gesture, hint, support,
+   attention, mouth, hang (Beaker's vine swing), routine, signature. The mouth shapes are packed as mouth_A..F.webp (Rhubarb's lip-sync shapes).
 
 Timing follows the app: each state's frames spread over STATE_DURATION_MS (game/characters/types.ts), the breathing idle
 over IDLE_LOOP_MS, the gesture over GESTURE_MS and the blink for BLINK_MS (game/characters/sprites.ts), the idle routine
 and signature action over their length_s in docs/product/chibi-spec.json. Only idle loops.
 
-Usage (no GPU; the one-go run `repaint.py all` calls it after packing):
-  python scripts/sprites/godot_import.py                 # public/sprites -> godot/assets, writes godot/data/sprites.json
+The copies are tracked by git, like the moving lands, so a fresh clone exports without Python. Nothing is ever
+deleted: godot/assets/sprites also holds pictures this script does not make (the shut eyes), and sprites.json lists
+exactly the frames to play, so an old copy is never played.
+
+Usage (no GPU; the one-go run `repaint.py all` calls the chibi part after packing):
+  npm run godot:assets                                   # both parts (python scripts/sprites/godot_import.py)
   python scripts/sprites/godot_import.py --dry-run       # what it would copy and write
-  python scripts/sprites/godot_import.py --src E:/tmp/sprites-chibi/_packed --only beaker,rhythm
+  python scripts/sprites/godot_import.py --no-world --src E:/tmp/sprites-chibi/_packed --only beaker,rhythm
 
 Godot imports .webp natively, but only when the editor scans the files: open the project once after copying (or run
-`godot --headless --path godot --import`). The copies in godot/assets are generated, so git ignores them; this script
-rebuilds them from public/sprites in seconds.
+`godot --headless --path godot --import`) and commit the new `.import` notes with the pictures.
 """
 
 import argparse
@@ -44,11 +57,22 @@ ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "public" / "sprites"
 DEST = ROOT / "godot" / "assets"
 DATA = ROOT / "godot" / "data" / "sprites.json"
+LANDS_JSON = ROOT / "godot" / "data" / "lands.json"
 RES = "res://assets"
+ANIMALS_DIR = "sprites"  # godot/assets/sprites/<id>/: where Godot loads every animal
+MAPS_DIR = "land_maps"  # godot/assets/land_maps/<land>/map.webp: chibi maps, apart from the moving lands/
+
+# The living world (part 1): the Jungle's painted maps and its cast's painted frames.
+JUNGLE_FILES = ("map_landscape_wide.webp", "mask_map_landscape.webp", "fg_map_landscape_wide.webp",
+                "map_canopy_wide.webp", "mask_map_canopy.webp", "fg_map_canopy_wide.webp",
+                "grove_01.webp", "pond_01.webp", "cliffs_01.webp", "river_01.webp")
+JUNGLE_CAST = ("beaker", "rhythm", "atlas", "pixel", "sage", "palette", "zen", "newton")
+JUNGLE_FRAMES = re.compile(r"^(?:idle|blink|mouth|gesture|demonstrate|welcome|attention|encourage|hint|celebrate1)_.*\.webp$")
+GUIDE_STILL = "idle_01.webp"  # every other guide's one standing picture (AnimalMoves moves it)
 
 # pack.py's sequences, in the contract's order.
 SEQUENCES = ("idle", "blink", "welcome", "celebrate1", "celebrate2", "celebrate3", "demonstrate", "encourage", "gesture",
-             "hint", "support", "attention", "mouth", "routine", "signature")
+             "hint", "support", "attention", "mouth", "hang", "routine", "signature")  # hang: Beaker's vine swing only
 MOUTHS = ("A", "B", "C", "D", "E", "F")  # pack.py's MOUTHS
 MOUTH_MS = 120  # a mouth shape's time on screen when the shapes play in a row (preview.py); lip sync times them itself
 
@@ -132,11 +156,11 @@ def plan(src: Path = SRC, only: list[str] | None = None, root: Path = ROOT) -> t
             if not files:
                 continue
             seqs[seq] = {
-                "frames": [f"{RES}/animals/{a}/{f.name}" for f in files],
+                "frames": [f"{RES}/{ANIMALS_DIR}/{a}/{f.name}" for f in files],
                 "fps": round(len(files) / seconds(a, seq, len(files), table), 3),
                 "loop": seq == "idle",
             }
-            copies += [(f, Path("animals") / a / f.name) for f in files]
+            copies += [(f, Path(ANIMALS_DIR) / a / f.name) for f in files]
         animals[a] = seqs
     lands = {}
     painted = chibi_lands(root)
@@ -145,55 +169,67 @@ def plan(src: Path = SRC, only: list[str] | None = None, root: Path = ROOT) -> t
             continue
         f = src / "lands" / land / "map.webp"
         if f.exists():
-            lands[land] = {"map": f"{RES}/lands/{land}/map.webp"}
-            copies.append((f, Path("lands") / land / "map.webp"))
+            lands[land] = {"map": f"{RES}/{MAPS_DIR}/{land}/map.webp"}
+            copies.append((f, Path(MAPS_DIR) / land / "map.webp"))
     return {"version": 1, "animals": animals, "lands": lands}, copies
+
+
+def world_plan(src: Path = SRC, lands_json: Path = LANDS_JSON) -> list[tuple[Path, Path]]:
+    """[(source file, path under godot/assets)] for the living world: the Jungle maps, the Jungle cast's painted
+    frames, and every other lands.json guide's standing picture. Raises when a guide has no picture to copy."""
+    copies = [(src / "jungle" / n, Path(ANIMALS_DIR) / "jungle" / n) for n in JUNGLE_FILES if (src / "jungle" / n).exists()]
+    for a in JUNGLE_CAST:
+        folder = src / a
+        if folder.is_dir():
+            copies += [(f, Path(ANIMALS_DIR) / a / f.name) for f in sorted(folder.iterdir()) if JUNGLE_FRAMES.match(f.name)]
+    lands = json.loads(Path(lands_json).read_text(encoding="utf-8"))["lands"]
+    guides = dict.fromkeys(p["guide_id"] for land in lands for p in land["places"] if p["guide_id"] not in JUNGLE_CAST)
+    for a in guides:
+        f = src / a / GUIDE_STILL
+        if not f.exists():
+            raise FileNotFoundError(f"godot import: no {GUIDE_STILL} for {a} in {src}")
+        copies.append((f, Path(ANIMALS_DIR) / a / GUIDE_STILL))
+    return copies
 
 
 def _same(a: Path, b: Path) -> bool:
     if not b.exists():
         return False
     sa, sb = a.stat(), b.stat()
-    return sa.st_size == sb.st_size and int(sa.st_mtime) == int(sb.st_mtime)
+    return sa.st_size == sb.st_size and (int(sa.st_mtime) == int(sb.st_mtime) or a.read_bytes() == b.read_bytes())
 
 
 def run_import(src: Path = SRC, dest: Path = DEST, data: Path = DATA, only: list[str] | None = None,
-               dry_run: bool = False, root: Path = ROOT) -> str:
-    """Copy what is packed into `dest` and write `data`. A rerun copies only changed files; packed files that are gone
-    (and their Godot .import notes) are removed from the folders this script fills. With `only`, the other animals' and
-    lands' entries already in `data` are kept. Returns a one-line summary."""
+               dry_run: bool = False, root: Path = ROOT, world: bool = False, world_src: Path = SRC,
+               lands_json: Path = LANDS_JSON) -> str:
+    """Copy what is packed into `dest` and write `data`; with `world`, the living world's maps and pictures too (from
+    `world_src`, public/sprites, whatever `src` is). A rerun copies only changed files and never deletes one. With
+    `only`, the other animals' and lands' entries already in `data` are kept. Returns a one-line summary."""
     content, copies = plan(Path(src), only, root)
+    if world:
+        copies = world_plan(Path(world_src), Path(lands_json)) + copies
     dest, data = Path(dest), Path(data)
     if only and data.exists():
         old = json.loads(data.read_text(encoding="utf-8"))
         content["animals"] = {k: v for k, v in old.get("animals", {}).items() if k not in only} | content["animals"]
         content["animals"] = {k: content["animals"][k] for k in chibi.ANIMALS if k in content["animals"]}
         content["lands"] = dict(sorted(({k: v for k, v in old.get("lands", {}).items() if k not in only} | content["lands"]).items()))
-    todo = [(s, dest / rel) for s, rel in copies if not _same(s, dest / rel)]
-    wanted = {dest / rel for _, rel in copies}
-    managed = [dest / "animals" / a for a in chibi.ANIMALS if not only or a in only]
-    managed += [p for p in (dest / "lands").iterdir() if p.is_dir() and (not only or p.name in only)] if (dest / "lands").is_dir() else []
-    stale = [f for d in managed if d.is_dir() for f in d.iterdir()
-             if f.is_file() and f.suffix == ".webp" and f not in wanted]
+    todo = list({dest / rel: (s, dest / rel) for s, rel in copies if not _same(s, dest / rel)}.values())
     if dry_run:
         for s, d in todo:
             print(f"copy {s} -> {d}")
-        for f in stale:
-            print(f"remove {f} (no longer packed)")
         print(f"write {data}: {len(content['animals'])} animals, {len(content['lands'])} lands")
     else:
         for s, d in todo:
             d.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(s, d)
-        for f in stale:
-            f.unlink()
-            Path(str(f) + ".import").unlink(missing_ok=True)
         data.parent.mkdir(parents=True, exist_ok=True)
         data.write_text(json.dumps(content, indent=2) + "\n", encoding="utf-8")
     missing = [a for a in chibi.ANIMALS if a not in content["animals"]]
-    summary = (f"godot import{' (dry run)' if dry_run else ''}: {len(content['animals'])} animals and "
-               f"{len(content['lands'])} land maps; {len(todo)} files copied, {len(stale)} removed; "
-               f"{len(missing)} animals not packed yet (Godot draws them as stand-ins). "
+    summary = (f"godot import{' (dry run)' if dry_run else ''}: {len(content['animals'])} chibi animals and "
+               f"{len(content['lands'])} chibi land maps{' plus the living world' if world else ''}; "
+               f"{len(todo)} files copied; "
+               f"{len(missing)} animals not chibi-packed yet (AnimalActor draws them as stand-ins). "
                "Open the Godot project once (or `godot --headless --path godot --import`) to import the new files.")
     print(summary)
     return summary
@@ -206,9 +242,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--data", default=str(DATA), help="the sprite list Godot reads (default godot/data/sprites.json)")
     ap.add_argument("--only", default="", help="comma list of animals or lands")
     ap.add_argument("--dry-run", action="store_true", help="print what would be copied and written; change nothing")
+    ap.add_argument("--no-world", dest="world", action="store_false",
+                    help="only the chibi pack: skip the Jungle maps, the Jungle cast and the guides' standing pictures")
     a = ap.parse_args(argv)
     only = [x for x in a.only.replace(" ", ",").split(",") if x] or None
-    run_import(Path(a.src), Path(a.dest), Path(a.data), only, a.dry_run)
+    run_import(Path(a.src), Path(a.dest), Path(a.data), only, a.dry_run, world=a.world and not only)
     return 0
 
 

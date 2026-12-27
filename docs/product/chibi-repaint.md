@@ -29,7 +29,7 @@ hints and the six mouths, 67 files each) and a painted map for every land. When 
   routine,signature`), leaving every shipped file and mouth as it is. An animal or a land map that does not ship gets the
   full treatment below. Today every animal and map ships, so the default run is 1,190 GPU jobs.
 - **Full repaint (`-Full`, or `--full` on `repaint.py run | plan | all | status`):** the original plan described in the
-  rest of this runbook: every map, four new base candidates per animal, every sequence (5,739 GPU jobs), packed over the
+  rest of this runbook: every map, four new base candidates per animal, every sequence (5,740 GPU jobs), packed over the
   shipped files. Use it only once Tyler wants the shipped art replaced.
 
 The step tables below give the full repaint's counts; the default run's are maps 0, bases 0, frames 1,190.
@@ -65,11 +65,11 @@ repaint's, `-Full`; by default maps and bases are 0, choose uses the shipped pic
 | 2 | maps | 60 | 13 land maps, the Jungle's 2 maps and 5 backgrounds, 3 candidates each. **Left raw** (see below) |
 | 3 | bases | 268 | 4 base candidates for each of the 67 animals, each cut out by BiRefNet in the same ComfyUI graph (`base<n>.cut.png`, which `pack.py` needs) |
 | 4 | choose | 67 animals | every animal without a chosen base gets its first finished candidate that is not in `rejected\`, written to `chosen.txt` with an `auto` line |
-| 5 | frames | 5,411 | every sequence from the chosen base: 63 frames of the existing sequences per animal (4,221), plus 540 idle-routine and 650 signature-action frames |
+| 5 | frames | 5,412 | every sequence from the chosen base: 63 frames of the existing sequences per animal (4,221), Beaker's vine hang (1), plus 540 idle-routine and 650 signature-action frames |
 | 6 | pack | 67 animals | `pack.py animal` and `pack.py mouths` with `--chibi`, into `public\sprites\<id>\` (`-PackOut <folder>` packs a review copy instead) |
-| 7 | godot | 67 animals | `godot_import.py`: copies the chibi-packed frames to `godot\assets\animals\<id>\` and the chibi land maps to `godot\assets\lands\<land>\map.webp`, and writes `godot\data\sprites.json`. Runs even when some animals failed; the run then ends non-zero with `RE-ROLL` lines |
+| 7 | godot | 67 animals | `godot_import.py`: copies the chibi-packed frames to `godot\assets\sprites\<id>\` (where Godot loads every animal) and the chibi land maps to `godot\assets\land_maps\<land>\map.webp` (apart from the moving lands in `godot\assets\lands\`), and writes `godot\data\sprites.json`. It never deletes a file. Runs even when some animals failed; the run then ends non-zero with `RE-ROLL` lines |
 
-5,739 GPU jobs in all with `-Full`, 1,190 by default. **Resumable:** a rerun skips every finished render, keeps every choice, packs only animals whose
+5,740 GPU jobs in all with `-Full`, 1,190 by default. **Resumable:** a rerun skips every finished render, keeps every choice, packs only animals whose
 raw frames are newer than their packed copy, and copies only changed files into the Godot project. Ctrl+C is always
 safe. One queue at a time: it refuses to start while another runs.
 
@@ -97,8 +97,8 @@ the time left from then on. Planning estimates for one desktop RTX GPU (Qwen-Ima
 | maps | 60 | 15-30 s | 15-30 min |
 | bases | 268 | 10-20 s | 45-90 min |
 | frames at 1024 px, default (routine + signature) | 1,190 | 15-30 s | 5-10 h |
-| frames at 1024 px, `-Full` | 5,411 | 15-30 s | 23-45 h |
-| frames at 768 px (`$env:SPRITE_SIDE = "768"` before starting), `-Full` | 5,411 | 8-15 s | 12-23 h |
+| frames at 1024 px, `-Full` | 5,412 | 15-30 s | 23-45 h |
+| frames at 768 px (`$env:SPRITE_SIDE = "768"` before starting), `-Full` | 5,412 | 8-15 s | 12-23 h |
 | pack | 67 animals | 20-40 s an animal (CPU) | 20-45 min |
 | godot | about 5,000 files | copies | under a minute |
 
@@ -120,8 +120,9 @@ estimates, not measurements.
    `DRAWN` agree).
 4. **Open the Godot project once** (Godot 4.7.2: open `godot\project.godot`, or
    `godot --headless --path godot --import`) so it imports the new `.webp` files. The copies in `godot\assets` are
-   generated and ignored by git; after a fresh clone, rebuild them with
-   `python scripts\sprites\godot_import.py` (no GPU, seconds). `godot/data/sprites.json` is tracked: commit it.
+   tracked by git: commit them with their `.import` notes and `godot/data/sprites.json`. `npm run godot:assets`
+   (`scripts/sprites/godot_import.py`, no GPU, seconds) rebuilds them from `public\sprites`. A repainted animal's
+   shut eyes for the Godot maps come from `python scripts\sprites\godot_blinks.py <animal>` (`docs/product/moving-lands.md`).
 5. **Test:** `npm run sprites:test`, `npm test`, `npm run verify`, `bash godot/tools/verify.sh`. Then choose and pack the
    land maps by hand, make the previews and commit in small pieces ("How to pack", "How to verify").
 
@@ -131,7 +132,7 @@ estimates, not measurements.
 |---|---|
 | `scripts/sprites/chibi.py` | Builds every prompt from `chibi-spec.json`. Each land's map uses its `look`. Each animal's base uses its `chibi_look`. Frames use the cast's "Same &lt;animal&gt; ..." edit method. Each animal also gets two new sequences: `routine` (its idle routine) and `signature` (its signature action, holding its home prop). The code is plain text processing: no GPU and no Pillow. |
 | `scripts/sprites/repaint.py` | The queue. It plans every job up front and writes `manifest.json` / `manifest.csv`. It draws the jobs in order and resumes after a stop. It refuses to start while another queue runs, and it checks ComfyUI first. `all` runs every step in one go; `run --auto-choose` picks bases itself. |
-| `scripts/sprites/godot_import.py` | Copies the packed frames and land maps into `godot/assets` and writes `godot/data/sprites.json` for the Godot 4 build. `--dry-run` prints what it would do. No GPU. |
+| `scripts/sprites/godot_import.py` | `npm run godot:assets`: the one copier into the Godot project. Copies the living world's maps and pictures and the chibi-packed frames into `godot/assets/sprites`, the chibi land maps into `godot/assets/land_maps`, and writes `godot/data/sprites.json`. `--dry-run` prints what it would do; `--no-world` copies only the chibi pack. No GPU. |
 | `scripts/sprites/repaint_chibi.ps1` | The single Windows command, a wrapper around `repaint.py`. `repaint_chibi.sh` does the same from Git Bash. |
 | `scripts/sprites/generate.py` | Draws one job. It takes the old commands as before. With `--chibi` it uses the repaint's prompts and folder. `--dry-run` prints jobs without drawing them. |
 | `scripts/sprites/contact_sheet.py` | Makes labelled grids for choosing candidates (maps, bases, an animal's frames). It can also overlay a 100 px grid on a painting, for measuring stages. |
@@ -232,7 +233,7 @@ the queue skips updating it (with a note) until it is closed. To read it safely,
 |---|---:|---|
 | maps | 60 | 13 land maps, the Jungle's landscape and portrait maps, and its 5 backgrounds, 3 candidates each |
 | bases | 268 | 67 animals, 4 candidates each |
-| frames | 5,411 | 67 animals × 63 frames of the existing sequences (4,221), plus 540 idle-routine frames and 650 signature-action frames |
+| frames | 5,412 | 67 animals × 63 frames of the existing sequences (4,221), Beaker's vine hang (1), plus 540 idle-routine frames and 650 signature-action frames |
 | scenes (optional) | 174 | 58 places beyond the Jungle, 3 candidates each |
 
 `-All -DryRun` adds the steps that draw nothing: check, choose (67 animals), pack (67 animals) and godot (67 animals).
@@ -249,7 +250,7 @@ log if it is still there. Planning assumptions for Qwen-Image Lightning at 4 ste
 |---|---|---|
 | map or background, 1664×928 | 15-30 s | 60 jobs: 15-30 min |
 | base, 1024², with BiRefNet cut-out | 10-20 s | 268 jobs: 45-90 min |
-| frame edit, 1024², with cut-out | 15-30 s | 5,411 jobs: 23-45 h |
+| frame edit, 1024², with cut-out | 15-30 s | 5,412 jobs: 23-45 h |
 
 These are estimates. `-Status` replaces them with real numbers: after the first job of each stage, it prints the measured
 mean and the time left for the stages already timed, and lists the stages not timed yet (frames are timed only once the

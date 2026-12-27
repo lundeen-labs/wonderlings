@@ -217,7 +217,7 @@ class TestAll(RawCase):
         count = {s["step"]: s["jobs"] for s in steps}
         frames = sum(len(p) for a in chibi.ANIMALS for s, p in chibi.sequences(a).items() if s != "idle")
         self.assertEqual((count["maps"], count["bases"], count["frames"]), (60, 268, frames))
-        self.assertEqual(frames, 5411)
+        self.assertEqual(frames, 5412)  # 67 x 63 shared + Beaker's vine hang 1 + 540 routine + 650 signature
         self.assertEqual((count["choose"], count["pack"], count["godot"]), (67, 67, 67))
         with contextlib.redirect_stdout(io.StringIO()) as out, \
                 unittest.mock.patch.dict(os.environ, {"SPRITE_RAW": str(self.raw)}), \
@@ -226,7 +226,7 @@ class TestAll(RawCase):
         text = out.getvalue()
         lines = [ln for ln in text.splitlines() if re.match(r"\s+\d\. ", ln)]
         self.assertEqual([ln.split()[1] for ln in lines], list(repaint.ALL_STEPS))
-        self.assertIn("GPU jobs in all: 5739", text)
+        self.assertIn("GPU jobs in all: 5740", text)
         self.assertIn("Land maps stay raw", text)
         self.assertEqual([p.name for p in self.raw.iterdir()], [])  # nothing written
 
@@ -412,7 +412,7 @@ class TestGodotImport(unittest.TestCase):
         self.assertEqual(set(data), {"version", "animals", "lands"})
         self.assertEqual(data["version"], 1)
         self.assertEqual(list(data["animals"]), ["beaker"])
-        self.assertEqual(data["lands"], {"reef": {"map": "res://assets/lands/reef/map.webp"}})
+        self.assertEqual(data["lands"], {"reef": {"map": "res://assets/land_maps/reef/map.webp"}})
         seqs = data["animals"]["beaker"]
         self.assertEqual(list(seqs), [s for s in godot_import.SEQUENCES if s in seqs])
         self.assertEqual(set(seqs), set(chibi.sequences("beaker")))
@@ -420,22 +420,23 @@ class TestGodotImport(unittest.TestCase):
             self.assertEqual(set(row), {"frames", "fps", "loop"})
             self.assertEqual(row["loop"], seq == "idle")
             for f in row["frames"]:
-                self.assertTrue(f.startswith("res://assets/animals/beaker/"), f)
+                self.assertTrue(f.startswith("res://assets/sprites/beaker/"), f)
                 self.assertTrue((self.dest / f.removeprefix("res://assets/")).exists(), f)
-        self.assertEqual(seqs["idle"]["frames"][0], "res://assets/animals/beaker/idle_01.webp")
+        self.assertEqual(seqs["idle"]["frames"][0], "res://assets/sprites/beaker/idle_01.webp")
         self.assertEqual(seqs["idle"]["fps"], 2.0)  # 4 breaths over IDLE_LOOP_MS 2 s
         self.assertEqual(seqs["welcome"]["fps"], 3.0)  # 6 frames over 2 s
         self.assertEqual(seqs["celebrate1"]["fps"], round(4 / 1.5, 3))
         self.assertEqual(seqs["blink"]["fps"], round(1 / 0.18, 3))
-        self.assertEqual(seqs["mouth"]["frames"][-1], "res://assets/animals/beaker/mouth_F.webp")
+        self.assertEqual(seqs["mouth"]["frames"][-1], "res://assets/sprites/beaker/mouth_F.webp")
         spec = chibi.ANIMALS["beaker"]
         self.assertEqual(seqs["routine"]["fps"], round(len(chibi.routine("beaker")) / spec["idle_routine"]["length_s"], 3))
         self.assertEqual(seqs["signature"]["fps"],
                          round(len(chibi.signature("beaker")) / spec["signature_action"]["length_s"], 3))
-        self.assertTrue((self.dest / "lands" / "reef" / "map.webp").exists())
-        self.assertFalse((self.dest / "lands" / "reef" / "mask_map.webp").exists())
+        self.assertTrue((self.dest / "land_maps" / "reef" / "map.webp").exists())
+        self.assertFalse((self.dest / "land_maps" / "reef" / "mask_map.webp").exists())
+        self.assertFalse((self.dest / "lands").exists())  # the moving lands' folder is never written
 
-    def test_dry_run_changes_nothing_and_a_rerun_removes_frames_no_longer_packed(self):
+    def test_dry_run_changes_nothing_and_a_rerun_never_deletes(self):
         self.pack("otto")
         with contextlib.redirect_stdout(io.StringIO()) as out:
             godot_import.run_import(self.src, self.dest, self.data, dry_run=True)
@@ -443,12 +444,15 @@ class TestGodotImport(unittest.TestCase):
         self.assertFalse(self.dest.exists() or self.data.exists())
         with contextlib.redirect_stdout(io.StringIO()):
             godot_import.run_import(self.src, self.dest, self.data)
-        (self.dest / "animals" / "otto" / "welcome_09.webp").write_bytes(b"old")
-        (self.dest / "animals" / "otto" / "welcome_09.webp.import").write_text("godot")
+        (self.dest / "sprites" / "otto" / "welcome_09.webp").write_bytes(b"old")  # not packed: never listed
+        (self.dest / "sprites" / "otto" / "shut_01.webp").write_bytes(b"godot_blinks.py")  # made in Godot's folder
         with contextlib.redirect_stdout(io.StringIO()) as out:
             godot_import.run_import(self.src, self.dest, self.data)
-        self.assertIn("0 files copied, 1 removed", out.getvalue())
-        self.assertFalse((self.dest / "animals" / "otto" / "welcome_09.webp.import").exists())
+        self.assertIn("0 files copied", out.getvalue())
+        self.assertTrue((self.dest / "sprites" / "otto" / "welcome_09.webp").exists())
+        self.assertTrue((self.dest / "sprites" / "otto" / "shut_01.webp").exists())
+        listed = [f for row in json.loads(self.data.read_text())["animals"]["otto"].values() for f in row["frames"]]
+        self.assertNotIn("res://assets/sprites/otto/welcome_09.webp", listed)
 
     def test_only_keeps_the_other_entries(self):
         self.pack("otto")
@@ -471,7 +475,7 @@ class TestGodotImport(unittest.TestCase):
         data = json.loads(self.data.read_text())
         self.assertEqual(list(data["animals"]), ["beaker"])
         self.assertEqual(data["lands"], {})
-        self.assertFalse((self.dest / "animals" / "otto").exists())
+        self.assertFalse((self.dest / "sprites" / "otto").exists())
 
     def test_frames_beyond_the_spec_count_are_not_listed(self):
         self.pack("beaker")
@@ -481,7 +485,48 @@ class TestGodotImport(unittest.TestCase):
             godot_import.run_import(self.src, self.dest, self.data)
         frames = json.loads(self.data.read_text())["animals"]["beaker"]["routine"]["frames"]
         self.assertEqual(len(frames), n)
-        self.assertFalse((self.dest / "animals" / "beaker" / f"routine_{n + 1:02d}.webp").exists())
+        self.assertFalse((self.dest / "sprites" / "beaker" / f"routine_{n + 1:02d}.webp").exists())
+
+    def world_root(self) -> tuple[Path, Path]:
+        """A fake repository: public/sprites with a Jungle map, Beaker's frames and Otto's pictures, and a lands.json
+        naming both as guides."""
+        root = self.dir / "repo"
+        sprites = root / "public" / "sprites"
+        for rel in ("jungle/map_landscape_wide.webp", "jungle/stray.webp", "beaker/idle_01.webp", "beaker/blink_01.webp",
+                    "beaker/routine_01.webp", "otto/idle_01.webp", "otto/welcome_01.webp"):
+            (sprites / rel).parent.mkdir(parents=True, exist_ok=True)
+            (sprites / rel).write_bytes(rel.encode())
+        lands = root / "lands.json"
+        lands.write_text(json.dumps({"lands": [{"places": [{"guide_id": "beaker"}]}, {"places": [{"guide_id": "otto"}]}]}))
+        return root, lands
+
+    def test_the_living_world_goes_where_godot_loads_it(self):
+        root, lands = self.world_root()
+        rels = sorted(str(rel) for _, rel in godot_import.world_plan(root / "public" / "sprites", lands))
+        self.assertEqual(rels, ["sprites/beaker/blink_01.webp", "sprites/beaker/idle_01.webp",
+                                "sprites/jungle/map_landscape_wide.webp", "sprites/otto/idle_01.webp"])
+        (self.dest / "sprites" / "otto").mkdir(parents=True)
+        (self.dest / "sprites" / "otto" / "shut_01.webp").write_bytes(b"godot_blinks.py")
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            godot_import.run_import(self.src, self.dest, self.data, world=True, world_src=root / "public" / "sprites", lands_json=lands)
+        self.assertIn("4 files copied", out.getvalue())
+        self.assertEqual((self.dest / "sprites" / "otto" / "idle_01.webp").read_bytes(), b"otto/idle_01.webp")
+        self.assertTrue((self.dest / "sprites" / "otto" / "shut_01.webp").exists())  # never deleted
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            godot_import.run_import(self.src, self.dest, self.data, world=True, world_src=root / "public" / "sprites", lands_json=lands)
+        self.assertIn("0 files copied", out.getvalue())
+
+    def test_a_guide_with_no_picture_is_an_error(self):
+        root, lands = self.world_root()
+        (root / "public" / "sprites" / "otto" / "idle_01.webp").unlink()
+        with self.assertRaises(FileNotFoundError):
+            godot_import.world_plan(root / "public" / "sprites", lands)
+
+    def test_the_committed_world_copies_match_public_sprites(self):
+        for src, rel in godot_import.world_plan():
+            dest = godot_import.DEST / rel
+            self.assertTrue(dest.exists(), f"{rel}: run npm run godot:assets")
+            self.assertEqual(dest.read_bytes(), src.read_bytes(), f"{rel}: run npm run godot:assets")
 
     def test_the_committed_sprites_json_follows_the_contract(self):
         data = json.loads((ROOT / "godot" / "data" / "sprites.json").read_text(encoding="utf-8"))

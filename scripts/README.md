@@ -5,7 +5,7 @@ Automation utilities for bundle budgeting, coding standards & SOLID verification
 ## Inventory
 
 - **Quality & Standards**: `check-bundle-budget.mjs`, `check-standards.mjs`, `check-standards.d.mts`, `check-standards.test.ts`, `check-commit-msg.mjs`, `check-commit-msg.d.mts`, `setup-hooks.mjs`, `setup-hooks.d.mts`, `verify-fast.mjs`
-- **Cross-Engine Data & Asset Export**: `export-godot-data.ts`, `godot-data.ts`, `godot-data.test.ts`, `godot-lands.ts`, `godot-lands.test.ts`, `sync-godot-assets.mjs`
+- **Cross-Engine Data & Asset Export**: `export-godot-data.ts`, `godot-data.ts`, `godot-data.test.ts`, `godot-lands.ts`, `godot-lands.test.ts` (the art copier is `sprites/godot_import.py`, `npm run godot:assets`)
 - **Pipeline Subfolders**: `docs/`, `layers/`, `mobile/`, `music/`, `narration/`, `previews/`, `sfx/`, `sprites/`
 
 ## Tried, Superseded & Do-Not-Duplicate
@@ -13,6 +13,9 @@ Automation utilities for bundle budgeting, coding standards & SOLID verification
 - **Legacy Line-Ceiling Waivers**: Files listed in `LEGACY_LINE_CEILINGS` inside `check-standards.mjs` are strict ratchets; remove each entry permanently once refactored below the 400-line SRP ceiling (`worldmap/WorldMapView.tsx` retired 2026-12-10). Do not re-add retired waivers or raise caps.
 
 ## Progress Log
+
+### 2026-12-27
+- One art copier into Godot: `sync-godot-assets.mjs` is gone; `npm run godot:assets` runs `sprites/godot_import.py` (through `sprites/run-python.mjs`), which copies the same Jungle maps, Jungle cast frames and guides' standing pictures into `godot/assets/sprites/`, plus the chibi pack. It never deletes a file.
 
 ### 2026-12-26
 - `npm run godot:data` also writes `godot/data/lands.json` (`godot-lands.ts`); `npm run godot:assets` also copies 21 frames for each of the 57 guides outside the Jungle.

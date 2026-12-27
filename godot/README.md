@@ -20,7 +20,7 @@ with `winget install GodotEngine.GodotEngine`.
 | Folder | What |
 |---|---|
 | `.gitignore`, `icon.svg`, `icon.svg.import` | Godot project ignores and launcher icon (`project.godot`, `export_presets.cfg`). |
-| `assets/` | Shared painted environments and prop-free animated Jungle cast sprites (`npm run godot:assets`). |
+| `assets/sprites/` | The Jungle's painted maps, every guide's standing picture and the Jungle cast's frames, copied from `public/sprites` by `npm run godot:assets` (`scripts/sprites/godot_import.py`); see `assets/README.md`. |
 | `assets/lands/` | The 14 moving land maps, 8 files each (`docs/product/moving-lands.md`). |
 | `shaders/` | Moving-land shaders and unified GL Compatibility shaders (`living_environment.gdshader`, `unified_character.gdshader`). |
 | `scenes/` | Root `main.tscn` Godot scene. |
@@ -29,7 +29,7 @@ with `winget install GodotEngine.GodotEngine`.
 | `scripts/board/` | the play engine: `board.gd` (rules: tap-to-place, drag-to-snap, send home, drawn == counted), `piece.gd`, `slot.gd`, `art.gd`, and one board per activity |
 | `scripts/ui/` | `main.gd` (shell + autoplay driver), `world_map.gd`, `region_card.gd`, `activity_screen.gd` (celebration beat, hints), `place_guide.gd` (the place's own animal and its reactions), `animal_actor.gd` (any animal's idle routine and signature action), `grown_ups.gd` (gated settings), `ui_theme.gd` |
 | `data/` | JSON exported from the web app's TypeScript (`npm run godot:data`): `skills.json`, `story.json`, `animals.json`; plus `sprites.json`, the painted-frame manifest written by `scripts/sprites/godot_import.py` |
-| `assets/` | painted frames and land maps copied in by `godot_import.py` (`assets/animals/` and `assets/lands/` are git-ignored; the living-world `assets/sprites/` are tracked; see `assets/README.md`) |
+| `assets/land_maps/` | chibi land maps copied in by `godot_import.py` once the repaint packs them (none yet) |
 | `test/` | GUT 9.7.1 tests: core logic, every board, the activity flow, map locks, web parity, the save migration, AnimalActor, and the living 2.5D world engine |
 | `tools/verify.sh` | import + all tests + a windowed autoplay of every region with screenshots |
 | `tools/time_jungle.gd` | frame time of both Jungle maps (windowed, vsync off) |
@@ -52,8 +52,10 @@ length_s, steps}}`, with one step `{motion, prop, effect}` per beat.
 `sprites.json` is `{version: 1, animals: {<id>: {<sequence>: {frames, fps, loop}}}, lands: {<land>:
 {map}}}`. Sequence names are the packer's (`idle`, `blink`, `welcome`, `celebrate1..3`,
 `demonstrate`, `encourage`, `gesture`, `hint`, `support`, `attention`, `mouth`, `routine`,
-`signature`). It is committed with no animals; after the repaint runs on the PC, pack and run
-`python scripts/sprites/godot_import.py`, then `godot --headless --path godot --import`.
+`hang`, `routine`, `signature`); frames are `res://assets/sprites/<id>/…` and maps
+`res://assets/land_maps/<land>/map.webp`. It is committed with no animals; after the repaint runs on the
+PC, pack and run `npm run godot:assets`, then `godot --headless --path godot --import`, and commit the
+copies with their `.import` notes.
 
 ## Animals: idle routine and signature action (MA1-T66)
 

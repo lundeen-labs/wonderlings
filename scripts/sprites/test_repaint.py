@@ -212,10 +212,13 @@ class TestPlan(unittest.TestCase):
         self.assertEqual(by["bases"], 67 * 4)
         frames = sum(sum(len(p) for s, p in chibi.sequences(a).items() if s != "idle") for a in chibi.ANIMALS)
         self.assertEqual(by["frames"], frames)
-        per_animal_shared = sum(len(p) for s, p in cast.sequences("beaker").items() if s != "idle")
+        per_animal_shared = sum(len(p) for s, p in cast._sequences("beaker").items() if s != "idle")
         self.assertEqual(per_animal_shared, 63)  # blink 1, mouths 6, gesture 4, ... attention 4 (the breathing idle is the base)
+        extra = {a: set(cast.sequences(a)) - set(cast._sequences(a)) for a in chibi.ANIMALS}
+        self.assertEqual({a: s for a, s in extra.items() if s}, {"beaker": {"hang"}})  # only Beaker's vine swing
+        self.assertEqual(len(cast.sequences("beaker")["hang"]), 1)
         new = sum(len(chibi.routine(a)) + len(chibi.signature(a)) for a in chibi.ANIMALS)
-        self.assertEqual(frames, 63 * 67 + new)
+        self.assertEqual(frames, 63 * 67 + 1 + new)
         places = sum(len(cast.LANDS[land]["places"]) for land in repaint.LAND_IDS)
         self.assertEqual(by["scenes"], places * 3)
         self.assertEqual(len({j.key for j in jobs}), len(jobs))  # every key unique
