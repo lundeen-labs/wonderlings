@@ -156,7 +156,7 @@ func refresh() -> void:
 	if zone_button != null and jungle != null:
 		zone_button.text = "Canopy & Glade" if jungle.zone == "trail" else "Jungle Trail"
 	if found_label != null:
-		found_label.text = "Wonderlings found: %d of %d" % [Game.earned.size(), UiTheme.WONDERLINGS.size()]
+		found_label.text = "Wonderlings found: %d of %d" % [Game.known_earned().size(), UiTheme.WONDERLINGS.size()]
 	if notice != null:
 		notice.text = ""
 	if _notice_card != null:

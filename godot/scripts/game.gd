@@ -4,8 +4,8 @@ extends Node
 ## build's IndexedDB), plus the single motion gate every animation asks.
 
 const SAVE_PATH := "user://wonderlings_save.json"
-const SAVE_VERSION := 1
-## The save file's moves (the legacy copy, merging two old saves) are in SaveFile (core/save_file.gd).
+## The save file's format and moves (v1 -> v2 child profiles, the legacy copy, merging two old saves)
+## are in SaveFile (core/save_file.gd). The live state below is the active profile's.
 
 signal settings_changed
 
@@ -22,6 +22,10 @@ var recent: Array = []
 var rng := RandomNumberGenerator.new()
 ## Tests set this so they never touch the real save file.
 var persist := true
+## The whole save (v2 root): every profile, with keys this build does not know kept as they are.
+var save_root: Dictionary = SaveFile.migrate_v1({})
+## True when the save was written by a later build: it is played from memory and never written over.
+var read_only := false
 
 
 func _ready() -> void:
@@ -74,16 +78,111 @@ func next_activity(region_id: String) -> Dictionary:
 
 
 func save_game() -> void:
-	if not persist:
-		return
-	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	if persist:
+		save_to(SAVE_PATH)
+
+
+## Write the whole save to `path` (tests pass a temp file). A v1 file there is first copied beside it
+## as .v1.json (once); a later version's save is never written over. Returns true when written.
+func save_to(path: String) -> bool:
+	if read_only:
+		push_warning("Wonderlings: this save was written by a newer version; it is not written over")
+		return false
+	_store_live()
+	SaveFile.backup_v1(path)
+	var f := FileAccess.open(path, FileAccess.WRITE)
 	if f == null:
 		push_warning("Wonderlings: could not write save (%s)" % FileAccess.get_open_error())
-		return
-	f.store_string(JSON.stringify({
-		"version": SAVE_VERSION, "mastery": mastery, "earned": earned,
-		"reduced_motion": reduced_motion, "play_motion": play_motion, "calm_mode": calm_mode, "bypass_locks": bypass_locks,
-	}))
+		return false
+	f.store_string(JSON.stringify(save_root))
+	f.close()
+	return true
+
+
+## Every profile in the save, in order.
+func profiles() -> Array:
+	var list: Array = save_root.get("profiles", [])
+	var out := list.duplicate()
+	out.sort_custom(func(a, b): return int(a.get("order", 0)) < int(b.get("order", 0)))
+	return out
+
+
+## The profile playing now (the first one when the saved id is missing).
+func active_profile() -> Dictionary:
+	var list: Array = save_root.get("profiles", [])
+	for p in list:
+		if str(p.get("id", "")) == str(save_root.get("active_profile", "")):
+			return p
+	if list.is_empty():
+		list.append(SaveFile.new_profile(SaveFile.FIRST_PROFILE_ID, 0))
+		save_root["profiles"] = list
+	return list[0]
+
+
+## Copy the live state into the active profile: known skills updated, unknown keys left as they are.
+func _store_live() -> void:
+	var p := active_profile()
+	if typeof(p.get("mastery")) != TYPE_DICTIONARY:
+		p["mastery"] = {}
+	for k in mastery.keys():
+		if Skills.DAG.has(k):
+			p.mastery[k] = mastery[k]
+	p["earned"] = earned.duplicate()
+	if typeof(p.get("settings")) != TYPE_DICTIONARY:
+		p["settings"] = {}
+	for k in SaveFile.SETTING_DEFAULTS.keys():
+		p.settings[k] = bool(get(k))
+
+
+## Make a profile the live state: every numeric mastery value (unknown skills too), every earned id,
+## and the four settings.
+func _apply_profile(p: Dictionary) -> void:
+	mastery = {}
+	var m = p.get("mastery", {})
+	if typeof(m) == TYPE_DICTIONARY:
+		for k in m.keys():
+			if typeof(m[k]) in [TYPE_INT, TYPE_FLOAT]:
+				mastery[k] = clampf(float(m[k]), 0.0, 1.0)
+	var e = p.get("earned", [])
+	earned = (e as Array).duplicate() if typeof(e) == TYPE_ARRAY else []
+	var settings = p.get("settings", {})
+	if typeof(settings) != TYPE_DICTIONARY:
+		settings = {}
+	for k in SaveFile.SETTING_DEFAULTS.keys():
+		set(k, bool(settings.get(k, SaveFile.SETTING_DEFAULTS[k])))
+	recent = []
+
+
+## Play as another profile: the current one is kept, the other becomes the live state, and the
+## choice is saved. Returns false when there is no such profile.
+func switch_profile(id: String) -> bool:
+	for p in save_root.get("profiles", []):
+		if str(p.get("id", "")) == id:
+			_store_live()
+			save_root["active_profile"] = id
+			_apply_profile(p)
+			save_game()
+			settings_changed.emit()
+			return true
+	return false
+
+
+## Add a profile (ids count up, never reused) and return its id. The live profile does not change.
+func add_profile() -> String:
+	var list: Array = save_root.get("profiles", [])
+	var top := 0
+	for p in list:
+		top = maxi(top, int(str(p.get("id", "child-0")).trim_prefix("child-")))
+	var id := "child-%d" % (top + 1)
+	list.append(SaveFile.new_profile(id, list.size()))
+	save_root["profiles"] = list
+	save_game()
+	return id
+
+
+## Wonderlings earned for skills this build knows (an id from a later build is kept but not counted).
+func known_earned() -> Array:
+	return earned.filter(func(x): return Skills.DAG.has(x))
 
 
 func load_game() -> void:
@@ -93,29 +192,30 @@ func load_game() -> void:
 	load_from(SAVE_PATH)
 
 
-## Read a save file into the live state (unknown skills dropped, values clamped).
+## Read a save file into the live state: any version becomes a v2 root (SaveFile.normalize) and the
+## active profile is played. Unknown skills and keys stay in the save; a later version's file is
+## played from memory and never written over.
 func load_from(path: String) -> void:
 	if not FileAccess.file_exists(path):
 		return
-	var data = JSON.parse_string(FileAccess.get_file_as_string(path))
-	if typeof(data) != TYPE_DICTIONARY:
+	var json := JSON.new()
+	if json.parse(FileAccess.get_file_as_string(path)) != OK or typeof(json.data) != TYPE_DICTIONARY:
 		return
-	var m = data.get("mastery", {})
-	if typeof(m) == TYPE_DICTIONARY:
-		for k in m.keys():
-			if Skills.DAG.has(k):
-				mastery[k] = clampf(float(m[k]), 0.0, 1.0)
-	var e = data.get("earned", [])
-	if typeof(e) == TYPE_ARRAY:
-		earned = e.filter(func(x): return Skills.DAG.has(x))
-	reduced_motion = bool(data.get("reduced_motion", false))
-	play_motion = bool(data.get("play_motion", true))
-	calm_mode = bool(data.get("calm_mode", false))
-	bypass_locks = bool(data.get("bypass_locks", false))
+	var n := SaveFile.normalize(json.data)
+	save_root = n.root
+	read_only = n.read_only
+	if read_only:
+		push_warning("Wonderlings: this save is from a newer version; playing without saving")
+		var list = save_root.get("profiles", [])
+		_apply_profile(list[0] if typeof(list) == TYPE_ARRAY and not list.is_empty() and typeof(list[0]) == TYPE_DICTIONARY else {})
+		return
+	_apply_profile(active_profile())
 
 
 func reset_for_tests() -> void:
 	persist = false
+	save_root = SaveFile.migrate_v1({})
+	read_only = false
 	mastery = {}
 	earned = []
 	recent = []

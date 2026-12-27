@@ -11,10 +11,14 @@ Control nodes and themes powering the Godot app shell, world map, region cards, 
 - `activity_screen.gd`, `activity_screen.gd.uid` — Hosts painted Jungle backdrops, boards, hint ladder, and celebration beats.
 - `place_guide.gd`, `place_guide.gd.uid` — The animal of the place being played (no companion), animated and honoring reduced motion.
 - `animal_actor.gd`, `animal_actor.gd.uid` — `AnimalActor`: any animal's idle routine and signature action (painted frames or a chibi stand-in).
-- `grown_ups.gd`, `grown_ups.gd.uid` — Parental gate and accessibility settings panel (including `play_motion`).
+- `grown_ups.gd`, `grown_ups.gd.uid` — Parental gate and accessibility settings panel (including `play_motion`), plus "Add a child" and "Switch child".
+- `child_picker.gd`, `child_picker.gd.uid` — `ChildPicker`: "Who is playing?" at launch when the save holds 2+ children ("Child 1", "Child 2"; no names, grades or progress).
 - `ui_theme.gd`, `ui_theme.gd.uid` — Accessible high-contrast theme builder in GDScript.
 
 ## Progress Log
+
+### 2026-12-27
+- Child profiles (save v2): `child_picker.gd`, the picker at launch in `main.gd` when there are two or more children, and "Add a child" / "Switch child" in `grown_ups.gd`.
 
 ### 2026-12-26
 - Added the "All lands" button on the map, `lands_page.gd`, and `show_lands` / `show_land` in `main.gd` (`-- --lands --shot=<path>` pictures every land).

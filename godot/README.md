@@ -92,13 +92,25 @@ celebration beat plays the signature.
 Saves stay on the device in `user://wonderlings_save.json`. Godot names `user://` after
 `config/name`, so renaming the project from Mathlings moved the folder
 (`app_userdata/Mathlings/` to `app_userdata/Wonderlings/`). On load, if the new save is missing,
-`Game.migrate_legacy_save` reads every readable legacy save (`user://mathlings_save.json`, then
+`SaveFile.migrate_legacy_save` reads every readable legacy save (`user://mathlings_save.json`, then
 `app_userdata/Mathlings/mathlings_save.json`) and writes them to the new path once, never deleting
-an old file. One is copied as it is. Two are merged (`Game.merge_saves`): main's build renamed the
+an old file. One is copied as it is. Two are merged (`SaveFile.merge_saves`): main's build renamed the
 app on 2026-12-08 without moving the save, so a player can hold a nearly empty new-folder save
 beside the real one in the old folder. The merge keeps each skill's highest mastery and every
 Wonderling earned, and takes settings from the newer file. `test/test_save_migration.gd` checks it
 in a throwaway folder.
+
+**Child profiles (save v2, 2026-12-27).** The save holds several children:
+`{version: 2, active_profile, device, profiles: [...], extra}`; each profile keeps its own
+`mastery`, `earned`, `settings` (the four on/off settings), `grade_picked`, `read_aloud`, `levels`,
+`held_lands`, `attempts` and `extra`. A v1 save becomes profile `child-1` with nothing dropped:
+skills and Wonderling ids this build does not know stay in the profile and are written back, and any
+other top-level key goes into the profile's `extra`. Before the first v2 write the v1 file is copied
+beside itself as `wonderlings_save.v1.json` (once, never deleted). A save from a later version is
+played but never written over. With two or more children the game opens on "Who is playing?"
+(`ui/child_picker.gd`); the grown-ups' area adds a child and switches child. The format lives in
+`scripts/core/save_file.gd` (`SaveFile`); `test/test_save_v2.gd` checks it with the real old saves
+in `test/fixtures/`.
 
 ## Progress Log
 

@@ -12,6 +12,8 @@ GUT (`GutTest`) automated test suite verifying core BKT logic, every manipulativ
 - `test_lands.gd`, `test_lands.gd.uid` — All 14 moving lands load, every animal stays on screen at four screen shapes, taps get a hello, calm mode holds the land still.
 - `test_parity.gd`, `test_parity.gd.uid` — Verifies `godot/data/*.json` parity with TypeScript exports, `activities.json` included (version 1, 204 rows).
 - `test_save_migration.gd`, `test_save_migration.gd.uid` — The one-time copy of the legacy Mathlings save to `user://wonderlings_save.json`.
+- `test_save_v2.gd`, `test_save_v2.gd.uid` — Save v2 child profiles: v1 becomes profile 1 keeping unknown skills and keys, the `.v1.json` copy, both legacy files, a newer version never written, profiles kept apart, the picker.
+- `fixtures/` — real old saves (v1 Wonderlings, both legacy Mathlings files, one with unknown keys); see `fixtures/README.md`.
 - `test_screens.gd`, `test_screens.gd.uid` — Activity flow, hint display, the place guide's reaction, and UI contract tests.
 
 ## Progress Log

@@ -1,10 +1,11 @@
 class_name GrownUps
 extends Control
 ## Grown-ups area, behind a parental question a pre-reader can't answer (a × b).
-## Settings: reduce motion, calm mode, unlock every place. Everything stays on this
-## device.
+## Settings: reduce motion, calm mode, unlock every place (for the child playing now), and the
+## children: add a child, switch child. Everything stays on this device.
 
 signal closed
+signal switch_requested
 
 var _a := 0
 var _b := 0
@@ -59,6 +60,21 @@ func _ready() -> void:
 	_toggle("reduced_motion", "Reduce motion (no bouncing or sliding)")
 	_toggle("calm_mode", "Calm mode (no confetti, quieter screens)")
 	_toggle("bypass_locks", "Unlock every place")
+	var kids := Label.new()
+	kids.text = "Children: %d on this device" % Game.profiles().size()
+	panel.add_child(kids)
+	var add := Button.new()
+	add.text = "Add a child"
+	add.custom_minimum_size = Vector2(280, 64)
+	add.pressed.connect(func():
+		Game.add_profile()
+		kids.text = "Children: %d on this device" % Game.profiles().size())
+	panel.add_child(add)
+	var switch := Button.new()
+	switch.text = "Switch child"
+	switch.custom_minimum_size = Vector2(280, 64)
+	switch.pressed.connect(func(): switch_requested.emit())
+	panel.add_child(switch)
 
 	var back := Button.new()
 	back.text = "Back to the map"

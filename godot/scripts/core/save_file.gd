@@ -1,14 +1,29 @@
 class_name SaveFile
 extends RefCounted
-## The save file's moves, kept apart from the live game state (game.gd). Local only: user://, no
-## accounts, nothing leaves the device. Nothing here deletes a file.
+## The save file's format and its moves, kept apart from the live game state (game.gd). Local only:
+## user://, no accounts, nothing leaves the device.
+##
+## v1 (2026-10 to 2026-12): one learner, {version, mastery, earned, reduced_motion, play_motion,
+## calm_mode, bypass_locks}. v2 (2026-12-27, child profiles): {version: 2, active_profile, device,
+## profiles: [{id, order, grade_picked, read_aloud, levels, held_lands, attempts, mastery, earned,
+## settings, extra}], extra}. A v1 file becomes profile 1 with every key kept: skills this build does
+## not know stay in `mastery` and `earned`, and any other top-level key goes into the profile's
+## `extra`. Nothing here deletes a file.
 
+const SAVE_VERSION := 2
+const FIRST_PROFILE_ID := "child-1"
 ## Before the Wonderlings rename (2026-12-26) the save was user://mathlings_save.json. Godot names
 ## user:// after config/name, so the rename also moved the folder (app_userdata/Mathlings ->
 ## app_userdata/Wonderlings). The legacy save is copied to the save path once (merging them when
 ## there are two) and no old file is deleted.
 const LEGACY_SAVE_NAME := "mathlings_save.json"
 const LEGACY_USER_DIR := "Mathlings"
+## The keys a v1 file holds; any other top-level key is kept in the profile's `extra`.
+const V1_KEYS := ["version", "mastery", "earned", "reduced_motion", "play_motion", "calm_mode", "bypass_locks"]
+## The four on/off settings each profile keeps, with their defaults.
+const SETTING_DEFAULTS := {"reduced_motion": false, "play_motion": true, "calm_mode": false, "bypass_locks": false}
+## The keys a v2 root holds; any other top-level key is kept in the root's `extra`.
+const V2_KEYS := ["version", "active_profile", "device", "profiles", "extra"]
 
 
 ## Where a pre-rename save may be, most likely first: the old file name in the new user:// folder,
@@ -77,3 +92,109 @@ static func merge_saves(saves: Array) -> Dictionary:
 	merged["mastery"] = mastery
 	merged["earned"] = earned
 	return merged
+
+
+## A fresh profile: grade not asked, read-aloud by grade, nothing learned yet.
+static func new_profile(id: String, order: int) -> Dictionary:
+	return {
+		"id": id, "order": order, "grade_picked": null, "read_aloud": "auto", "levels": {},
+		"held_lands": [], "attempts": [], "mastery": {}, "earned": [],
+		"settings": SETTING_DEFAULTS.duplicate(), "extra": {},
+	}
+
+
+## A v1 save as a v2 root: the old dict becomes profile 1. `mastery` and `earned` are copied as they
+## are (every key), the four flags go into `settings`, and any other top-level key into `extra`.
+static func migrate_v1(data: Dictionary) -> Dictionary:
+	var profile := new_profile(FIRST_PROFILE_ID, 0)
+	var m = data.get("mastery", {})
+	if typeof(m) == TYPE_DICTIONARY:
+		profile.mastery = (m as Dictionary).duplicate(true)
+	var e = data.get("earned", [])
+	if typeof(e) == TYPE_ARRAY:
+		profile.earned = (e as Array).duplicate(true)
+	for k in SETTING_DEFAULTS.keys():
+		if data.has(k):
+			profile.settings[k] = bool(data[k])
+	for k in data.keys():
+		if not (k in V1_KEYS):
+			profile.extra[k] = data[k]
+	return {"version": SAVE_VERSION, "active_profile": FIRST_PROFILE_ID, "device": {}, "profiles": [profile], "extra": {}}
+
+
+## A profile in the v1 shape, so merge_saves (which reads v1 dicts) can merge it with a legacy file.
+static func to_v1_profile(profile: Dictionary) -> Dictionary:
+	var out := {"version": 1, "mastery": profile.get("mastery", {}), "earned": profile.get("earned", [])}
+	var settings: Dictionary = profile.get("settings", {})
+	for k in SETTING_DEFAULTS.keys():
+		out[k] = bool(settings.get(k, SETTING_DEFAULTS[k]))
+	return out
+
+
+## Any save as a v2 root: v1 (or no version) migrates, v2 is filled in where a field is missing and
+## an unknown top-level key goes into `extra`. Returns {root, read_only}: a file of a later version
+## is kept as it is and marked read-only, so this build never writes over it.
+static func normalize(data: Dictionary) -> Dictionary:
+	var version := int(data.get("version", 1))
+	if version > SAVE_VERSION:
+		return {"root": data, "read_only": true}
+	if version < 2:
+		return {"root": migrate_v1(data), "read_only": false}
+	var root := data.duplicate(true)
+	if typeof(root.get("extra")) != TYPE_DICTIONARY:
+		root["extra"] = {}
+	for k in data.keys():
+		if not (k in V2_KEYS):
+			root.extra[k] = root[k]
+			root.erase(k)
+	if typeof(root.get("device")) != TYPE_DICTIONARY:
+		root["device"] = {}
+	var profiles: Array = []
+	var raw = root.get("profiles", [])
+	if typeof(raw) == TYPE_ARRAY:
+		for p in raw:
+			if typeof(p) == TYPE_DICTIONARY:
+				profiles.append(_fill_profile(p, profiles.size()))
+	if profiles.is_empty():
+		profiles.append(new_profile(FIRST_PROFILE_ID, 0))
+	root["profiles"] = profiles
+	if not _has_profile(profiles, str(root.get("active_profile", ""))):
+		root["active_profile"] = str(profiles[0].id)
+	return {"root": root, "read_only": false}
+
+
+## A profile with every field present (missing ones from new_profile); its own keys are kept.
+static func _fill_profile(p: Dictionary, index: int) -> Dictionary:
+	var out := new_profile(str(p.get("id", "child-%d" % (index + 1))), int(p.get("order", index)))
+	for k in p.keys():
+		out[k] = p[k]
+	for k in SETTING_DEFAULTS.keys():
+		if typeof(out.settings) == TYPE_DICTIONARY and not out.settings.has(k):
+			out.settings[k] = SETTING_DEFAULTS[k]
+	return out
+
+
+static func _has_profile(profiles: Array, id: String) -> bool:
+	for p in profiles:
+		if str(p.id) == id:
+			return true
+	return false
+
+
+## Before the first v2 write over a v1 file, copy it beside itself as <name>.v1.json, once. The v1
+## file is copied, never moved or deleted. Returns the backup's path ("" when nothing was copied).
+static func backup_v1(path: String) -> String:
+	if not FileAccess.file_exists(path):
+		return ""
+	var json := JSON.new()
+	if json.parse(FileAccess.get_file_as_string(path)) != OK or typeof(json.data) != TYPE_DICTIONARY:
+		return ""
+	if int(json.data.get("version", 1)) >= 2:
+		return ""
+	var backup := path.get_basename() + ".v1.json"
+	if FileAccess.file_exists(backup):
+		return ""
+	if DirAccess.copy_absolute(path, backup) != OK:
+		push_warning("Wonderlings: could not keep a copy of the old save")
+		return ""
+	return backup

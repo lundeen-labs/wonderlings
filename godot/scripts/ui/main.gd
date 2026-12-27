@@ -11,8 +11,11 @@ var current: Control
 func _ready() -> void:
 	theme = UiTheme.make()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	show_map()
 	var args := _user_args()
+	if Game.profiles().size() > 1 and not args.has("autoplay") and not args.has("lands"):
+		show_picker()
+	else:
+		show_map()
 	if args.has("autoplay"):
 		_autoplay(args.get("autoplay"), args.get("shot", "user://shot"))
 	elif args.has("lands"):
@@ -64,7 +67,15 @@ func show_land(id: String) -> void:
 func show_grown_ups() -> void:
 	var g := GrownUps.new()
 	g.closed.connect(show_map)
+	g.switch_requested.connect(show_picker)
 	_swap(g)
+
+
+## "Who is playing?": shown at launch with two or more children, and from the grown-ups' area.
+func show_picker() -> void:
+	var p := ChildPicker.new()
+	p.chosen.connect(func(_id): show_map())
+	_swap(p)
 
 
 func _user_args() -> Dictionary:
