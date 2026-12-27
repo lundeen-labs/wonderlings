@@ -75,10 +75,11 @@ static func is_no_mix(skill: String) -> bool:
 	return false
 
 
-## What a skill practises (web roundKindFor): "facts" when every question is a fact-pad one, "words" for a
-## word skill, else "other".
+## What a skill practises (web roundKindFor): "facts" when more than half of its questions are fact-pad ones
+## (a round then asks only those), "words" for a word skill, else "other".
 static func round_kind_for(skill: String, item_types: Array) -> String:
-	if not item_types.is_empty() and item_types.all(func(t): return t == "fact_recall"):
+	var facts := item_types.filter(func(t): return t == "fact_recall").size()
+	if not item_types.is_empty() and float(facts) / item_types.size() > Rules.real("ROUND_FACT_SHARE"):
 		return "facts"
 	return "words" if skill in Rules.value("MIX_NO_MIX_GROUPS").words else "other"
 

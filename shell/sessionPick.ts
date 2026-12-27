@@ -11,9 +11,11 @@ import { isNoMix, lookAlikesOf } from "../rules/lookAlikes";
 import { mixSlot } from "../rules/mix";
 import { answerMode, buildPreferred, reviewAllowed, type AnswerMode, type ServedKind } from "../rules/share";
 import { type ThinkStep, thinkingForm, thinkingLine, thinkingSlot, thinkingStep } from "../rules/thinking";
-import { workedRoundsFor } from "../rules/rounds"; // how many worked rounds a skill opens with
+import { FACT_TYPE, workedRoundsFor } from "../rules/rounds"; // worked rounds a skill opens with; the facts round's questions
 import type { CheckBook } from "./sessionChecks";
 import type { LevelBook, PlaceRow } from "./sessionLevels";
+import { inRow, type PlaceGuide } from "./sessionOffers"; // the closest row, the skill underneath
+import type { Rounds } from "./sessionRounds"; // practice rounds for held facts
 
 /** A thinking question riding on a practice question (step 3): its step, the line asked and how it is answered. */
 export interface Thinking {
@@ -48,8 +50,14 @@ export interface PickContext {
   checks: CheckBook;
   levels: LevelBook;
   bypassLocks?: boolean;
-  /** Whether a new skill opens with worked rounds (off in the app until the teacher step shows the example). */
-  workedRounds?: boolean;
+  /** Whether a new skill opens with worked rounds: for every item, or for the items whose board can show one. */
+  workedRounds?: boolean | ((item: Activity) => boolean);
+  /** The place's rows as play reads them: the closest row and the skill underneath. */
+  guide: PlaceGuide;
+  /** Skills underneath the child took after misses, one question each, served before anything else. */
+  underneathQueue: SkillId[];
+  /** Practice rounds: while one runs, every question is of its skill. */
+  rounds: Rounds;
   now: () => number;
   rand: () => number;
   elo: () => EloModel;
@@ -117,7 +125,11 @@ export function createPicker(ctx: PickContext): Picker {
 
   /** The practice question by the band, Elo, rung, level and build costs, with a held look-alike mixed in on its turn. */
   function pickPractice(tieBreak: () => number): Activity | null {
-    const pool = ctx.basePool.filter((c) => !ctx.recent.includes(c.id));
+    const open = ctx.basePool.filter((c) => !ctx.recent.includes(c.id));
+    // Nothing at the child's level here: play the closest row only (design section 3.4).
+    const near = ctx.guide.closest();
+    const onRow = near && near.mode !== "level" ? open.filter((c) => inRow(c, near.row)) : [];
+    const pool = onRow.length > 0 ? onRow : open;
     const elo = ctx.elo();
     const best = selectNextItem(pool, ctx.mastery, undefined, (a) => expectedSuccess(elo, a.id), ctx.bypassLocks, cost, tieBreak);
     if (!best) return null;
@@ -133,7 +145,8 @@ export function createPicker(ctx: PickContext): Picker {
 
   /** A skill's first served question opens with worked rounds, unless it is probably known (design section 3.5). */
   function workedFor(item: Activity): Activity | undefined {
-    if (!ctx.workedRounds) return undefined;
+    const on = typeof ctx.workedRounds === "function" ? ctx.workedRounds(item) : ctx.workedRounds === true;
+    if (!on) return undefined;
     const skill = item.skills[0];
     if (!worked.has(skill)) {
       const metBefore = ctx.attempts.some((a) => a.skills.includes(skill));
@@ -154,6 +167,27 @@ export function createPicker(ctx: PickContext): Picker {
     return { step, line: thinkingLine(step, row.childThinks), form: "tap_or_move" };
   }
 
+  /** A question of the round's skill while a round runs (not one just played, when there is another), else null. */
+  function pickRound(): Activity | null {
+    const skill = ctx.rounds.active();
+    if (!skill) return null;
+    const all = ctx.basePool.filter((c) => c.skills.includes(skill) && c.type === FACT_TYPE); // a facts round asks number facts only
+    const fresh = all.filter((c) => !ctx.recent.includes(c.id));
+    return (fresh.length > 0 ? fresh : all).sort((a, b) => cost(a) - cost(b) || (a.id < b.id ? -1 : 1))[0] ?? null;
+  }
+
+  /** The next question of a skill underneath the child took, easiest first; drops a skill with nothing left. */
+  function pickUnderneath(): Activity | null {
+    while (ctx.underneathQueue.length > 0) {
+      const skill = ctx.underneathQueue[0];
+      const items = ctx.basePool.filter((c) => c.skills.includes(skill) && !ctx.recent.includes(c.id));
+      ctx.underneathQueue.shift();
+      const best = items.sort((a, b) => cost(a) - cost(b) || (a.id < b.id ? -1 : 1))[0];
+      if (best) return best;
+    }
+    return null;
+  }
+
   /** Note what was served, for the shares; returns it. */
   function note(s: Served): Served {
     served.push(s.thinking ? "thinking" : s.kind);
@@ -165,6 +199,10 @@ export function createPicker(ctx: PickContext): Picker {
   /** Pick the next question; `tieBreak` draws among equally good candidates (`mastery/select.ts`). */
   function pick(tieBreak: () => number = ctx.rand): Served | null {
     const nowMs = ctx.now();
+    const inRound = pickRound();
+    if (inRound) return note({ item: inRound, kind: "round" });
+    const under = pickUnderneath();
+    if (under) return note({ item: under, kind: "review" });
     const newItem = pickPractice(tieBreak);
     const review = pickReview(nowMs);
     // A due check or fact at most once in any 5 questions, even when there is nothing new to learn (stretch
@@ -177,6 +215,8 @@ export function createPicker(ctx: PickContext): Picker {
         worked.set(example.skills[0], (worked.get(example.skills[0]) ?? 1) - 1);
         return note({ item: twin, kind: "twin", workedExample: example });
       }
+      // A row below the child's level plays as review (design section 3.4): no thinking line rides on it.
+      if (ctx.guide.closest()?.mode === "review") return note({ item: newItem, kind: "review" });
       const thinking = thinkingFor(newItem);
       return note({ item: newItem, kind: thinking ? "thinking" : "practice", ...(thinking ? { thinking } : {}) });
     }

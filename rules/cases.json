@@ -7817,6 +7817,21 @@
       "out": {
         "ask": null
       }
+    },
+    {
+      "id": "mostly fact pad questions: facts",
+      "fn": "roundKindFor",
+      "in": {
+        "skill": "fluency.add_within_20",
+        "types": [
+          "fact_recall",
+          "fact_recall",
+          "number_line_jump"
+        ]
+      },
+      "out": {
+        "kind": "facts"
+      }
     }
   ]
 }

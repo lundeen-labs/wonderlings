@@ -1,5 +1,5 @@
 import type { IDBPDatabase } from "idb";
-import type { Activity, Attempt, AttemptKind, SkillId } from "../core/types";
+import type { Activity, Attempt, AttemptKind, CpaLevel, SkillId } from "../core/types";
 import { CONTENT, RETIRED_CONTENT, WAITING_CONTENT } from "../content/index";
 import { BKT_DEFAULTS, RECENT_ITEM_WINDOW } from "../core/constants";
 import { type BktParams, initBkt, isMastered, updateBkt } from "../mastery/bkt";
@@ -13,6 +13,9 @@ import { createPicker, type Served, type Thinking } from "./sessionPick"; // the
 import { syncHeldLands } from "./heldLands"; // the lands the child has finished (story/finished.ts)
 import { openCheckBook } from "./sessionChecks"; // learned step two: checks at 7, 21 and 56 days
 import { openLevelBook, type PlaceRow } from "./sessionLevels"; // half-grade levels per skill
+import { createPlaceGuide } from "./sessionOffers"; // the closest row, the skill underneath, the CPA stage, the offers
+import { createRounds, type RoundOffer } from "./sessionRounds"; // practice rounds for held facts
+import { getLearner, putLearner } from "../persistence/learner"; // the child's last round counts
 import {
   openWonderlingsDB,
   putMastery,
@@ -29,6 +32,8 @@ import { REGIONS, newlyEarned, type Wonderling } from "../rewards/index";
 import { openPlaceById } from "../story/lands"; // the skills of a place outside the Jungle
 import { earnedItems } from "../rewards/earn"; // the reward catalogue's deterministic earning rules
 import { feedsFor } from "../rules/feeds"; // what each kind of answer feeds (level, BKT, range, checks)
+import { R } from "../rules/constants";
+import type { Offer } from "../rules/miss";
 
 /** A tie-break that never swaps: among equally good candidates the first in content order stays. */
 const KEEP_FIRST_TIE = (): number => 1;
@@ -54,13 +59,18 @@ export interface ServedInfo {
   workedExample?: Activity;
   /** The answer before this question moved the child's level up (a drop is never reported). */
   levelUp?: true;
+  /** The stage to draw it at: objects, pictures, numbers by first-try rights in its skill (design section 3.6). */
+  cpa: CpaLevel;
 }
 
-/** Session switches. `workedRounds`: a new skill opens with two worked rounds (design section 4, slot 1). Off in
- * the app for now: the worked example on the opening screen pushed a sideways phone's board controls off screen
- * (the no-cover e2e), so it waits for the teacher step's own beat; the rule is wired and tested here. */
+/** Session switches. `workedRounds`: a new skill opens with two worked rounds (design section 4, slot 1); the app
+ * turns them on for boards that can show the example beside them (`player/boardStages.ts`). `renderable`: the
+ * stages a board draws, for the object, picture, number order. */
 export interface SessionOptions {
-  workedRounds?: boolean;
+  /** Worked rounds for every new skill, or only for the items whose board can show the example. */
+  workedRounds?: boolean | ((item: Activity) => boolean);
+  /** The stages a board can draw an item at (objects, pictures, numbers); default: only its authored stage. */
+  renderable?: (item: Activity) => readonly CpaLevel[];
 }
 
 export interface Session {
@@ -74,6 +84,16 @@ export interface Session {
    * newly earned by this answer (a skill crossing the mastery threshold).
    */
   submit(grade: { correct: boolean; strategy?: string }): Promise<Wonderling[]>; // `strategy`: the tag a board derived (mastery/strategy.ts)
+  /** The offer a first-try miss on the current question brings, given the stage on screen (design section 3.5). */
+  offerOnMiss(cpaNow: CpaLevel): Offer;
+  /** Take the skill underneath: the current question is recorded as missed, then up to 3 of its questions come next. */
+  takeUnderneath(): Promise<Wonderling[]>;
+  /** The practice-round offer standing now, the round being played, and the count of a round just ended. */
+  round(): { offer: RoundOffer | null; active: boolean; done: { count: number } | null };
+  /** Say yes to the round offer (the round's first question replaces the current one) or no. */
+  answerRound(yes: boolean): void;
+  /** The child has seen their round count. */
+  seenRoundCount(): void;
   /** Live read of per-skill mastery (for shell UI / debugging). */
   mastery(): Readonly<MasteryState>;
   /** The endless level state while the current activity is an endless item (`content/endless.ts`), else null. */
@@ -154,6 +174,12 @@ export async function createSession(
   const placeRows: readonly PlaceRow[] = (regionId && byPlace[regionId]) || [];
   const levels = await openLevelBook(database, placeSkills, placeRows, attempts);
 
+  const guide = createPlaceGuide({ basePool, placeRows, attempts, levels });
+  const underneathQueue: SkillId[] = [];
+  const learner = await getLearner(database);
+  const rounds = createRounds(basePool, { ...(learner.lastRoundCount ?? {}) } as Partial<Record<SkillId, number>>);
+  const renderable = options.renderable ?? ((item: Activity) => [item.cpa]);
+
   const ladders = skillLadders(CONTENT);
   // Items a save can hold that are no longer served (waiting or retired): their right answers still count
   // toward their skill's range, so no player loses headway when an item stops being served.
@@ -198,7 +224,10 @@ export async function createSession(
     checks,
     levels,
     bypassLocks,
-    workedRounds: options.workedRounds === true,
+    workedRounds: options.workedRounds ?? false,
+    guide,
+    underneathQueue,
+    rounds,
     now,
     rand,
     elo: () => elo,
@@ -206,21 +235,38 @@ export async function createSession(
   const ladderState = picker.ladderState;
   let servedNow: Served | null = null;
   let levelUp = false;
+  let servedCount = 0; // questions served this visit, for the round offer
+  const held = (s: SkillId) => checks.row(s)?.everHeld === true || isMastered(mastery[s] ?? initBkt());
   function pick(tieBreak?: () => number): Activity | null {
     servedNow = picker.pick(tieBreak);
+    if (servedNow) servedCount += 1;
+    if (servedNow?.kind === "practice") rounds.consider(servedNow.item, servedCount, held);
     return servedNow?.item ?? null;
   }
 
   // A place opens on its first board as authored (the same opening every visit); ties are drawn only after that.
   let current = pick(KEEP_FIRST_TIE);
 
-  return {
+  const session: Session = {
     current: () => current,
     served() {
       if (!servedNow) return null;
-      const { kind, thinking, workedExample } = servedNow;
-      return { kind, ...(thinking ? { thinking } : {}), ...(workedExample ? { workedExample } : {}), ...(levelUp ? { levelUp: true as const } : {}) };
+      const { item, kind, thinking, workedExample } = servedNow;
+      const extras = { ...(thinking ? { thinking } : {}), ...(workedExample ? { workedExample } : {}), ...(levelUp ? { levelUp: true as const } : {}) };
+      return { kind, ...extras, cpa: guide.cpa(item, renderable(item)) };
     },
+    offerOnMiss: (cpaNow) => (current && servedNow?.kind !== "round" ? guide.offerOnMiss(current, cpaNow) : null),
+    async takeUnderneath() {
+      const skill = current ? guide.underneath(current) : null;
+      if (skill) for (let i = 0; i < R.UNDERNEATH_QUESTIONS; i += 1) underneathQueue.push(skill);
+      return session.submit({ correct: false });
+    },
+    round: () => ({ offer: rounds.offer(), active: rounds.active() !== null, done: rounds.done() }),
+    answerRound(yes) {
+      if (!yes) return rounds.decline();
+      if (rounds.start(now()) !== null) current = pick();
+    },
+    seenRoundCount: () => rounds.acknowledge(),
     mastery: () => mastery,
     ladder: () => (current && isEndlessId(current.id) ? ladderState() : null),
     owned: () => owned,
@@ -302,9 +348,12 @@ export async function createSession(
       }
 
       await syncHeldLands(database, nowMs); // a land finished by this answer joins the child's held lands
+      const roundCount = kind === "round" ? rounds.answered(nowMs) : null; // a round ends inside, never on a clock shown
+      if (roundCount !== null) await putLearner(database, { lastRoundCount: { [answered.skills[0]]: roundCount } }, nowMs);
 
       current = pick();
       return fresh;
     },
   };
+  return session;
 }

@@ -16,12 +16,16 @@ export function roundOffered(_skill: SkillId, kind: RoundKind, held: boolean, of
   return kind !== "other" && held && !offeredThisSession;
 }
 
+/** The kind of question a facts round asks: the number-fact pad. */
+export const FACT_TYPE = "fact_recall";
+
 /**
- * What a skill practises, from the kinds of question it has: facts when every one is a number-fact question (the
- * fact pad), words when it is one of the word skills, else other. A skill with no questions practises nothing.
+ * What a skill practises, from the kinds of question it has: facts when more than half are number-fact questions
+ * (the fact pad; a round then asks only those), words when it is one of the word skills, else other.
  */
 export function roundKindFor(skill: SkillId, itemTypes: readonly string[]): RoundKind {
-  if (itemTypes.length > 0 && itemTypes.every((t) => t === "fact_recall")) return "facts";
+  const facts = itemTypes.filter((t) => t === FACT_TYPE).length;
+  if (itemTypes.length > 0 && facts / itemTypes.length > R.ROUND_FACT_SHARE) return "facts";
   return NO_MIX_GROUPS.words.includes(skill) ? "words" : "other";
 }
 

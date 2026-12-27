@@ -13,6 +13,8 @@ import { playStart, startLevelForPick } from "../rules/warmup";
 export interface LevelBook {
   /** The level the place plays at now, or null before any start is known. */
   target(): LevelIndex | null;
+  /** The saved level row of a skill, if any (read-only). */
+  row(skill: SkillId): LevelRow | undefined;
   /** The extra choice cost of an item at this place's level (`levelCost`). */
   cost(item: Activity): number;
   /** The grade of the place's activity row an item belongs to, or null when the place has no row for it. */
@@ -77,6 +79,7 @@ export async function openLevelBook(
   return {
     target,
     gradeOf,
+    row: (skill) => rows.get(skill),
     cost: (item) => levelCost(gradeOf(item), target()),
     async record(item, correct, now) {
       const skill = item.skills[0];

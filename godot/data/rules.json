@@ -112,6 +112,11 @@
       "tag": "O",
       "why": "first-try misses on two different questions offer the picture version or the skill underneath"
     },
+    "UNDERNEATH_QUESTIONS": {
+      "value": 3,
+      "tag": "O",
+      "why": "taking the skill underneath plays up to 3 of its questions (as review), then back to the place's own work"
+    },
     "CPA_ORDER": {
       "value": [
         "concrete",
@@ -303,6 +308,11 @@
       "value": 15,
       "tag": "O",
       "why": "or 15 questions, whichever comes first"
+    },
+    "ROUND_FACT_SHARE": {
+      "value": 0.5,
+      "tag": "O",
+      "why": "a skill practises facts when more than half of its questions are number-fact questions; a round asks only those"
     },
     "ROUND_OFFER_AFTER": {
       "value": 4,

@@ -43,6 +43,7 @@ export const RULES = {
   NEW_SKILL_WORKED_ROUNDS: rule(2, "E+O", "a new skill opens with a worked example and a near twin, twice; right examples only"),
   WORKED_EXAMPLE_THRESHOLD: rule(2, "E+O", "the second miss on a question shows a different, similar question worked step by step"),
   OFFER_AFTER_DIFFERENT_MISSES: rule(2, "O", "first-try misses on two different questions offer the picture version or the skill underneath"),
+  UNDERNEATH_QUESTIONS: rule(3, "O", "taking the skill underneath plays up to 3 of its questions (as review), then back to the place's own work"),
   CPA_ORDER: rule(["concrete", "pictorial", "abstract"] as const, "E", "objects, then pictures, then numbers"),
   CPA_STEP_AFTER_RIGHT: rule(3, "O", "first-try right answers in a skill before the next stage of objects, pictures, numbers"),
   CPA_FALLBACK_MISSES: rule(2, "kept", "misses on one question before stepping one stage toward objects"),
@@ -105,6 +106,7 @@ export const RULES = {
   LEVEL_COST_PER_HALF: rule(0.05, "O", "each half grade a question sits above the place's level costs this much in the item choice"),
   ROUND_MAX_MS: rule(60000, "E", "a practice round lasts about a minute, measured inside and never shown"),
   ROUND_MAX_QUESTIONS: rule(15, "O", "or 15 questions, whichever comes first"),
+  ROUND_FACT_SHARE: rule(0.5, "O", "a skill practises facts when more than half of its questions are number-fact questions; a round asks only those"),
   ROUND_OFFER_AFTER: rule(4, "O", "a practice round is offered only after this many questions of the visit, so a visit opens on the place's own work"),
   THINK_EVERY: rule(5, "E+O", "about 1 question in 5 is a thinking question"),
   THINK_STEPS: rule(
