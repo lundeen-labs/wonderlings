@@ -30,6 +30,19 @@ describe("session loop", () => {
     for (const skill of first?.skills ?? []) expect(prerequisitesOf(skill), skill).toEqual([]);
   });
 
+  it("opens a place on the same first board whatever the tie-break draws (ties are drawn only after it)", async () => {
+    const opening = async (rand: () => number) => {
+      const s = track(await createSession(undefined, "toucan_treetops", undefined, true, rand));
+      const id = s.current()?.id;
+      s.close();
+      await deleteDB("mathlings");
+      return id;
+    };
+    const low = await opening(() => 0);
+    expect(low).toBe(await opening(() => 0.999));
+    expect(low?.startsWith("tt:copy:"), low).toBe(true); // Palette's pattern strip, her place's first board
+  });
+
   it("advances to a different item after a correct answer", async () => {
     const s = track(await createSession());
     const first = s.current();

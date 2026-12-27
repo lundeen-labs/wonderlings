@@ -129,6 +129,11 @@ async function missOnce(page: Page, kind: string): Promise<void> {
   } else if (kind === "quick_look") {
     const n = Number(await page.getByTestId("look-things").getAttribute("data-count"));
     await page.getByRole("button", { name: String(n === 1 ? 2 : 1), exact: true }).click();
+  } else if (await page.getByTestId("judge-true").count()) {
+    // The true/false seesaw (Balance Bay's "is it level?"): work out the sentence and tap the other answer.
+    const [left, right] = (await page.getByTestId("judge-sentence").innerText()).replaceAll("−", "-").split("=");
+    const value = (side: string) => side.replaceAll(" ", "").split(/(?=[+-])/).reduce((sum, term) => sum + Number(term), 0);
+    await page.getByTestId(value(left) === value(right) ? "judge-false" : "judge-true").click();
   } else if (kind === "fact_recall") {
     await page.getByTestId("fact-done").click(); // nothing typed: a miss
   } else if (await page.getByTestId("abstract-done").count()) {

@@ -32,6 +32,9 @@ import { earnedItems } from "../rewards/earn"; // the reward catalogue's determi
  *  review effective) instead of front-loading or starving either. */
 const REVIEW_CADENCE = 4;
 
+/** A tie-break that never swaps: among equally good candidates the first in content order stays. */
+const KEEP_FIRST_TIE = (): number => 1;
+
 /** Items not served again until this many others have come between. */
 const RECENT_WINDOW = RECENT_ITEM_WINDOW;
 
@@ -205,7 +208,8 @@ export async function createSession(
     return open.find((c) => !c.skills.every((s) => solved.get(s)?.has(c.id))) ?? open[0] ?? null;
   }
 
-  function pick(): Activity | null {
+  /** Pick the next item; `tieBreak` draws among equally good candidates (`mastery/select.ts`). */
+  function pick(tieBreak: () => number = rand): Activity | null {
     const nowMs = now();
     const pool = basePool.filter((c) => !recent.includes(c.id));
     const newItem = selectNextItem(
@@ -215,7 +219,7 @@ export async function createSession(
       (a) => expectedSuccess(elo, a.id),
       bypassLocks,
       (a) => rungCost(a, solved, ladders),
-      rand,
+      tieBreak,
     );
     const reviewItem = pickReview(nowMs);
 
@@ -233,7 +237,8 @@ export async function createSession(
     return reviewItem ?? pickStretch();
   }
 
-  let current = pick();
+  // A place opens on its first board as authored (the same opening every visit); ties are drawn only after that.
+  let current = pick(KEEP_FIRST_TIE);
 
   return {
     current: () => current,
