@@ -1,6 +1,6 @@
 import type { IDBPDatabase } from "idb";
 import { DB_NAME, type WonderlingsDB } from "./db";
-import { childDbName, ensureFirstChild, getActiveChild, openChildDB, putChildRow } from "./children";
+import { childDbName, ensureFirstChild, getActiveChild, newChildUid, nextChildId, nextChildOrder, openChildDB, putChildRow } from "./children";
 import { LEARNER_KEY } from "./learner";
 import type { ChildRow } from "./learnerTypes";
 import { type ExportOptions, exportSnapshot, importSnapshot, writeChild } from "./transfer";
@@ -9,7 +9,8 @@ import { type ChildSnapshotV4, type SnapshotV4, snapshotSchema } from "./transfe
 /**
  * The whole device's backup (snapshot v4): every child, the device's sound settings and who was playing. Names
  * travel only inside each child's `profile`, as in v3, and never in a file name. Older files (v1 to v3) hold one
- * child and restore into the child who is playing, through today's one-child path.
+ * child and restore into the child who is playing, through today's one-child path. Each child carries its random
+ * `uid`, which is how a restore tells this device's children from another device's.
  */
 
 /** The device-store key of the sound settings (settings/deviceSettings.ts writes it). */
@@ -26,12 +27,22 @@ async function withChildDb<T>(device: IDBPDatabase<WonderlingsDB>, row: ChildRow
   }
 }
 
+/**
+ * Whether a child has nothing to lose: no name, no progress, no attempts and no rewards (a new install's child 1).
+ * Only such a child may take a file child with the same id but another uid. Reads only.
+ */
+async function isBlank(db: IDBPDatabase<WonderlingsDB>): Promise<boolean> {
+  const stores = ["profile", "mastery", "facts", "attempts", "collection", "rewardsOwned"] as const;
+  for (const store of stores) if ((await db.count(store)) > 0) return false;
+  return true;
+}
+
 /** One child's part of the file. Reads only. */
 async function exportChild(db: IDBPDatabase<WonderlingsDB>, row: ChildRow, options: ExportOptions): Promise<ChildSnapshotV4> {
   const { version: _v3, ...body } = await exportSnapshot(db, options);
   const learner = await db.get("learner", LEARNER_KEY);
   const levels = await db.getAll("levels");
-  return { ...body, id: row.id, order: row.order, ...(learner ? { learner: { ...learner } } : {}), levels };
+  return { ...body, id: row.id, order: row.order, ...(row.uid ? { uid: row.uid } : {}), ...(learner ? { learner: { ...learner } } : {}), levels };
 }
 
 /**
@@ -59,9 +70,16 @@ export type RestoreResult = { kind: "one"; childId: string } | { kind: "all"; ch
  * Restore a backup file. Inputs: the device database, the child who is playing (row and open database) and the
  * parsed file. The whole file is validated before anything is written.
  * - v1, v2, v3: replaces the playing child only; every other child is untouched.
- * - v4: each child in the file replaces that child's own database; a child this device lacks is added (a list row and
- *   a new database); no child on the device is deleted, even when the file lacks it. The device's sound settings
- *   come from the file when it has them; who is playing does not change.
+ * - v4: children are matched by `uid`, never by `id` (ids count up on every device, so another tablet's child-2 is
+ *   a different child). A file child whose uid is on this device replaces that child's database; any other file child
+ *   (an unknown uid, or a file written before uids) is added as a new child with the next free id, unless this
+ *   device's child with the same id is blank (no name, progress or rewards: a new install), which then takes it. No
+ *   child on the device is deleted, and none with anything to lose is overwritten by another device's child. The device's sound settings come from the file when it has
+ *   them; who is playing does not change.
+ *
+ * Each child is written in its own transaction, so a storage error (a full disk) part way can leave earlier children
+ * restored and later ones not. List rows are written only after every child is, so a failed restore never lists a
+ * child whose database is empty.
  */
 export async function importBackup(
   device: IDBPDatabase<WonderlingsDB>,
@@ -75,16 +93,25 @@ export async function importBackup(
     return { kind: "one", childId: active.row.id };
   }
   const rows = await ensureFirstChild(device, now);
+  const added: ChildRow[] = []; // new or re-labelled list rows, written after every child's database
+  const childIds: string[] = [];
   for (const child of snap.children) {
-    let row = rows.find((r) => r.id === child.id);
+    let row = child.uid ? rows.find((r) => r.uid === child.uid) : undefined;
+    const sameId = rows.find((r) => r.id === child.id);
+    if (!row && sameId && !childIds.includes(sameId.id) && (await withChildDb(device, sameId, isBlank))) {
+      row = { ...sameId, uid: child.uid ?? sameId.uid ?? newChildUid() }; // a blank child (a new install) takes the file's child
+      added.push(row);
+    }
     if (!row) {
-      row = { id: child.id, order: child.order, dbName: childDbName(child.id), createdAt: now };
-      await putChildRow(device, row);
-      rows.push(row);
+      const id = nextChildId([...rows, ...added]);
+      row = { id, order: nextChildOrder([...rows, ...added]), dbName: childDbName(id), createdAt: now, uid: child.uid ?? newChildUid() };
+      added.push(row);
     }
     if (row.dbName === active.db.name) await writeChild(active.db, child);
     else await withChildDb(device, row, (db) => writeChild(db, child));
+    childIds.push(row.id);
   }
+  for (const row of added) await putChildRow(device, row);
   if (snap.device) await device.put("device", snap.device, DEVICE_SETTINGS_KEY);
-  return { kind: "all", childIds: snap.children.map((c) => c.id) };
+  return { kind: "all", childIds };
 }

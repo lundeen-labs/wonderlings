@@ -27,14 +27,39 @@ export async function listChildren(device: IDBPDatabase<WonderlingsDB>): Promise
 }
 
 /**
- * Make sure child 1 is on the list (an install from before child profiles has progress but no list). Writes the
- * row only when the list is empty, so running it again changes nothing. Returns the list.
+ * A random id for one child that no other device will give out (unlike `child-N`, which every device counts from 1).
+ * A backup carries it, so a restore on another tablet adds that tablet's own child-2 as a new child instead of
+ * replacing it.
+ */
+export function newChildUid(): string {
+  if (typeof crypto.randomUUID === "function") return crypto.randomUUID();
+  return Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/**
+ * Make sure child 1 is on the list (an install from before child profiles has progress but no list), and that every
+ * child has a `uid` (rows written before uids existed get one). Writes only what is missing, so running it again
+ * changes nothing. Returns the list.
  */
 export async function ensureFirstChild(device: IDBPDatabase<WonderlingsDB>, now: number = Date.now()): Promise<ChildRow[]> {
   const tx = device.transaction("children", "readwrite");
-  if ((await tx.store.count()) === 0) await tx.store.put({ id: FIRST_CHILD_ID, order: 0, dbName: DB_NAME, createdAt: now });
+  if ((await tx.store.count()) === 0) await tx.store.put({ id: FIRST_CHILD_ID, order: 0, dbName: DB_NAME, createdAt: now, uid: newChildUid() });
+  for (const row of await tx.store.getAll()) {
+    if (!row.uid) await tx.store.put({ ...row, uid: newChildUid() });
+  }
   await tx.done;
   return listChildren(device);
+}
+
+/** The next unused child id ("child-N", counting up from the highest on the list; never reused). */
+export function nextChildId(rows: readonly ChildRow[]): string {
+  const used = rows.map((c) => Number(/^child-(\d+)$/.exec(c.id)?.[1] ?? 0));
+  return `child-${Math.max(0, ...used) + 1}`;
+}
+
+/** The picker position after the last child on the list. */
+export function nextChildOrder(rows: readonly ChildRow[]): number {
+  return Math.max(-1, ...rows.map((c) => c.order)) + 1;
 }
 
 /**
@@ -43,9 +68,8 @@ export async function ensureFirstChild(device: IDBPDatabase<WonderlingsDB>, now:
  */
 export async function addChild(device: IDBPDatabase<WonderlingsDB>, now: number = Date.now()): Promise<ChildRow> {
   const existing = await ensureFirstChild(device, now);
-  const used = existing.map((c) => Number(/^child-(\d+)$/.exec(c.id)?.[1] ?? 0));
-  const id = `child-${Math.max(0, ...used) + 1}`;
-  const row: ChildRow = { id, order: Math.max(-1, ...existing.map((c) => c.order)) + 1, dbName: childDbName(id), createdAt: now };
+  const id = nextChildId(existing);
+  const row: ChildRow = { id, order: nextChildOrder(existing), dbName: childDbName(id), createdAt: now, uid: newChildUid() };
   const childDb = await openWonderlingsDB(row.dbName); // creates the database with today's stores
   childDb.close();
   await device.put("children", row);

@@ -13,8 +13,17 @@ describe("persistence/children", () => {
   it("makes child 1 the existing mathlings database, once", async () => {
     const device = await openWonderlingsDB();
     const first = await ensureFirstChild(device, 7);
-    expect(first).toEqual([{ id: FIRST_CHILD_ID, order: 0, dbName: "mathlings", createdAt: 7 }]);
+    expect(first).toEqual([{ id: FIRST_CHILD_ID, order: 0, dbName: "mathlings", createdAt: 7, uid: expect.any(String) }]);
     expect(await ensureFirstChild(device, 9)).toEqual(first); // idempotent
+    device.close();
+  });
+
+  it("gives a uid to a listed child written before uids, once", async () => {
+    const device = await openWonderlingsDB();
+    await device.put("children", { id: FIRST_CHILD_ID, order: 0, dbName: "mathlings", createdAt: 1 });
+    const [row] = await ensureFirstChild(device);
+    expect(row.uid).toMatch(/.{16,}/);
+    expect((await ensureFirstChild(device))[0].uid).toBe(row.uid); // kept on the next call
     device.close();
   });
 
@@ -22,7 +31,8 @@ describe("persistence/children", () => {
     const device = await openWonderlingsDB();
     const two = await addChild(device, 10);
     const three = await addChild(device, 11);
-    expect(two).toEqual({ id: "child-2", order: 1, dbName: "mathlings.child.child-2", createdAt: 10 });
+    expect(two).toEqual({ id: "child-2", order: 1, dbName: "mathlings.child.child-2", createdAt: 10, uid: expect.any(String) });
+    expect(two.uid).not.toBe(three.uid);
     expect(three.id).toBe("child-3");
     expect((await listChildren(device)).map((c) => c.id)).toEqual(["child-1", "child-2", "child-3"]);
     const db2 = await openChildDB(two);

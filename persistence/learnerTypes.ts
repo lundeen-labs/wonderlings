@@ -32,4 +32,5 @@ export interface ChildRow {
   order: number; // 0-based order in the picker
   dbName: string; // the child's database: "mathlings" for child 1, "mathlings.child.<id>" for the rest
   createdAt: number; // epoch ms it was added
+  uid?: string; // random and device-independent: a restore matches children by it, never by `id` (ids count up per device)
 }

@@ -155,6 +155,16 @@ describe("persistence/transfer", () => {
     db.close(); // tidy up
   });
 
+  it("restores a 20-letter name written outside the basic plane (counted as letters, not UTF-16 units)", async () => {
+    const db = await openWonderlingsDB(); // fresh
+    const name = "\u{20000}".repeat(20); // 20 letters, 40 UTF-16 units
+    await putProfile(db, { name, updatedAt: 1 });
+    await importSnapshot(db, await exportSnapshot(db)); // round trip
+    expect((await getProfile(db))?.name).toBe(name);
+    await expect(importSnapshot(db, { ...(await exportSnapshot(db)), profile: { name: "\u{20000}".repeat(21), updatedAt: 1 } })).rejects.toThrow();
+    db.close(); // tidy up
+  });
+
   it("turns a v2 backup's Wonderlings into owned characters", async () => {
     const db = await openWonderlingsDB(); // fresh
     await importSnapshot(db, { version: 2, mastery: [], facts: [], collection: [{ id: "tally", unlockedAt: 9 }], attempts: [] }); // an old file

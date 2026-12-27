@@ -11,7 +11,7 @@ import snapshotV1 from "./fixtures/snapshot-v1.json";
 import snapshotV2 from "./fixtures/snapshot-v2.json";
 import snapshotV3 from "./fixtures/snapshot-v3.json";
 
-const NAMES = ["mathlings", "mathlings.child.child-2", "mathlings.child.child-3"];
+const NAMES = ["mathlings", "mathlings.child.child-2", "mathlings.child.child-3", "mathlings.child.child-4"];
 
 /** Every connection a test opens, closed after it even when it fails (an open one would block the next deleteDB). */
 const opened: IDBPDatabase<WonderlingsDB>[] = [];
@@ -95,6 +95,49 @@ describe("persistence/transferDevice: v4 holds every child", () => {
     expect((await listChildren(device)).map((c) => c.id)).toEqual(["child-1", "child-2", "child-3"]);
     expect(await getMastery(db3, "number_sense.count")).toMatchObject({ pKnown: 0.5 });
     db3.close();
+    db2.close();
+    device.close();
+  });
+
+  it("adds another device's child-2 as a new child, never over this device's child-2", async () => {
+    const { device, db2 } = await twoChildren(); // device A: Mia and Leo
+    const fileA = JSON.parse(JSON.stringify(await exportBackup(device, { includeName: false })));
+    db2.close();
+    device.close();
+    for (const name of NAMES) await deleteDB(name);
+
+    const b = track(await openWonderlingsDB()); // device B: its own child 1 and child 2 (Alex)
+    const [oneB] = await ensureFirstChild(b, 1);
+    await putProfile(b, { name: "Sam", updatedAt: 1 });
+    const alex = await addChild(b, 2);
+    const alexDb = track(await openChildDB(alex));
+    await putProfile(alexDb, { name: "Alex", updatedAt: 2 });
+    await putMastery(alexDb, "number_sense.count", { pKnown: 0.99 });
+
+    const result = await importBackup(b, { row: oneB, db: b }, fileA);
+    expect(result).toEqual({ kind: "all", childIds: ["child-3", "child-4"] });
+    expect((await listChildren(b)).map((c) => c.id)).toEqual(["child-1", "child-2", "child-3", "child-4"]);
+    expect(await getProfile(b)).toEqual({ name: "Sam", updatedAt: 1 }); // B's child 1 untouched
+    expect(await getProfile(alexDb)).toEqual({ name: "Alex", updatedAt: 2 }); // B's child 2 untouched
+    expect(await getMastery(alexDb, "number_sense.count")).toMatchObject({ pKnown: 0.99 });
+    const four = track(await openChildDB((await listChildren(b))[3]));
+    expect(await getMastery(four, FUTURE_SKILL)).toMatchObject({ pKnown: 0.3 }); // A's child 2 arrived as child 4
+    expect(await getLearner(four)).toMatchObject({ gradePicked: "3" });
+
+    const again = await importBackup(b, { row: oneB, db: b }, fileA); // the same file again: matched by uid
+    expect(again).toEqual({ kind: "all", childIds: ["child-3", "child-4"] });
+    expect(await listChildren(b)).toHaveLength(4);
+    four.close();
+    alexDb.close();
+    b.close();
+  });
+
+  it("adds a file child that has no uid as a new child", async () => {
+    const { device, two, db2 } = await twoChildren();
+    const file = JSON.parse(JSON.stringify(await exportBackup(device)));
+    for (const child of file.children) delete child.uid;
+    expect(await importBackup(device, { row: two, db: db2 }, file)).toEqual({ kind: "all", childIds: ["child-3", "child-4"] });
+    expect(await getProfile(db2)).toEqual({ name: "Leo", updatedAt: 2 });
     db2.close();
     device.close();
   });

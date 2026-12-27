@@ -52,7 +52,7 @@ const keyValueSchema = z.object({
 });
 
 const profileSchema = z.object({
-  name: z.string().check(z.minLength(1), z.maxLength(20)), // the child's name, already validated when it was set
+  name: z.string().check(z.minLength(1), z.refine((n) => [...n].length <= 20)), // the child's name, 1-20 characters counted as checkName counts them (code points, not UTF-16 units)
   updatedAt: z.number(), // epoch ms of the last change
 });
 
@@ -115,6 +115,7 @@ const levelSchema = z.object({
 const childV4Schema = z.extend(z.omit(v3SnapshotSchema, { version: true }), {
   id: z.string().check(z.regex(/^child-\d+$/)), // "child-1", "child-2", ... (never a name)
   order: z.number(), // picker order
+  uid: z.optional(z.string().check(z.minLength(1), z.maxLength(64))), // the child's random device-independent id (restore matches on it)
   learner: z.optional(learnerSchema), // grade, read-aloud, held lands
   levels: z.optional(z.array(levelSchema)), // level per skill
 });
