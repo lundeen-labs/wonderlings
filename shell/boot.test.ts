@@ -5,7 +5,7 @@ import { openWonderlingsDB, putMastery, putProfile, putSetting } from "../persis
 import { saveSettings, DEFAULT_SETTINGS } from "../settings/settings";
 import { bootDevice, loadChildState, loadChildSummaries, NAME_ASKED_KEY } from "./boot";
 import { addChild, listChildren, openChildDB, setActiveChild } from "../persistence/children";
-import { putLearner } from "../persistence/learner";
+import { putCheck, putLearner } from "../persistence/learner";
 
 beforeEach(async () => {
   for (const name of ["mathlings", "mathlings.child.child-2"]) await deleteDB(name);
@@ -39,6 +39,17 @@ describe("shell/boot loadChildState", () => {
     expect(state.childName).toBe("Mia");
     expect(state.mastery["number_sense.count"]).toEqual({ pKnown: 0.9 });
     expect(state.firstView).toBe("home"); // a learner with mastery rows counts as placed
+    db.close();
+  });
+
+  it("keeps a skill that failed its check among the helped ones, and reads an old save's undated mastered skill as due", async () => {
+    const db = await openWonderlingsDB();
+    await putMastery(db, "number_sense.count", { pKnown: 0.94 }); // just failed its check
+    await putCheck(db, { skill: "number_sense.count", stage: "learning", dueAt: null, right: 0, wrong: 0, everHeld: true, failedAt: 5 });
+    await putMastery(db, "fluency.make_ten", { pKnown: 0.99 }); // mastered in a save with no last-seen time
+    const state = await loadChildState(db);
+    expect([...state.everHeld].sort()).toEqual(["fluency.make_ten", "number_sense.count"]);
+    expect([...state.dueReview]).toEqual(["fluency.make_ten"]); // the same row the first session writes: due now
     db.close();
   });
 });

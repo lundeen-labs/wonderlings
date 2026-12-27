@@ -125,6 +125,17 @@ func profiles() -> Array:
 
 
 ## The profile playing now (the first one when the saved id is missing).
+## The skills the active child ever held (their check rows say so): stars and stamps they keep after a failed check.
+func ever_held() -> Dictionary:
+	var out := {}
+	var checks: Variant = active_profile().get("checks", {})
+	if checks is Dictionary:
+		for skill in checks.keys():
+			if checks[skill] is Dictionary and bool(checks[skill].get("ever_held", false)):
+				out[skill] = true
+	return out
+
+
 func active_profile() -> Dictionary:
 	var list: Array = save_root.get("profiles", [])
 	for p in list:

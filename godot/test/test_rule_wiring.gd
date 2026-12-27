@@ -246,6 +246,15 @@ func test_step_one_needs_four_different_rights_one_hard_and_a_failed_check_needs
 	assert_eq(str(p.checks["fluency.make_ten"].stage), "learning")
 
 
+func test_a_failed_check_keeps_the_place_s_stars() -> void:
+	_skip_warmup()
+	Game.mastery["number_sense.count"] = 0.94  # just failed its check
+	Game.active_profile().checks["number_sense.count"] = {"skill": "number_sense.count", "stage": "learning",
+		"due_at": null, "right": 0, "wrong": 0, "ever_held": true, "failed_at": T0}
+	assert_eq(Skills.region_progress("number_meadow", Game.mastery), 0, "held now: none")
+	assert_eq(Skills.region_progress("number_meadow", Game.mastery, Game.ever_held()), 1, "the star stays")
+
+
 func test_a_level_this_build_cannot_read_is_left_as_it_is() -> void:
 	_skip_warmup()
 	var p := Game.active_profile()

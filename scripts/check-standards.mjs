@@ -61,7 +61,7 @@ export const LEGACY_LINE_CEILINGS = {
   "game/usePhysics.ts": 464,
   "manipulatives/NumberPath.tsx": 425,
   "player/ActivityPlayer.tsx": 538,
-  "shell/App.tsx": 734,
+  "shell/App.tsx": 733,
   "story/lands.ts": 1160,
   "world/pieces.tsx": 438,
 };

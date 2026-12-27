@@ -20,7 +20,7 @@ func unlocked() -> bool:
 
 
 func refresh() -> void:
-	var done := Skills.region_progress(region.id, Game.mastery)
+	var done := Skills.region_progress(region.id, Game.mastery, Game.ever_held())
 	var total: int = region.skills.size()
 	if unlocked():
 		set("accessibility_name", "%s, %d of %d mastered" % [region.name, done, total])
@@ -52,7 +52,7 @@ func _draw() -> void:
 	# little landmark drawn per region (decorative)
 	if open:
 		_draw_landmark(Vector2(size.x / 2.0, 140), col)
-	var done := Skills.region_progress(region.id, Game.mastery)
+	var done := Skills.region_progress(region.id, Game.mastery, Game.ever_held())
 	var total: int = region.skills.size()
 	for i in total:
 		var c := Vector2(size.x / 2.0 - (total - 1) * 22 + i * 44, 205)

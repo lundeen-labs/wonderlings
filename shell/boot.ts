@@ -38,21 +38,33 @@ export async function loadStoryMemory(
   db: IDBPDatabase<WonderlingsDB>,
   masteryRows: readonly { skill: SkillId; pKnown: number; lastSeenAt?: number }[],
   ownedIds: readonly string[],
-): Promise<{ seen: Set<string>; due: Set<SkillId> }> {
+): Promise<{ seen: Set<string>; due: Set<SkillId>; held: Set<SkillId> }> {
   const raw = await getSetting(db, STORY_SEEN_KEY);
   const now = Date.now();
   // Due by the step 3 check schedule; a mastered skill an older save holds without a check row yet is read as
-  // the row the first session will write for it (checkFromLegacy), so its old review date still counts.
+  // the row the first session will write for it (checkFromLegacy, the same rows `openCheckBook` writes), so
+  // its old review date still counts.
   const saved = await getChecks(db);
   const have = new Set(saved.map((r) => r.skill));
-  const legacy = masteryRows.filter((r) => !have.has(r.skill) && r.lastSeenAt !== undefined).flatMap((r) => checkFromLegacy(r, now) ?? []);
-  const due = new Set(dueChecks([...saved, ...legacy], now).map((r) => r.skill));
-  if (Array.isArray(raw)) return { seen: new Set(raw.filter((k): k is string => typeof k === "string")), due };
+  const legacy = masteryRows.filter((r) => !have.has(r.skill)).flatMap((r) => checkFromLegacy(r, now) ?? []);
+  const rows = [...saved, ...legacy];
+  const due = new Set(dueChecks(rows, now).map((r) => r.skill));
+  const held = new Set(rows.filter((r) => r.everHeld).map((r) => r.skill)); // once held: a failed check shows no loss
+  if (Array.isArray(raw)) return { seen: new Set(raw.filter((k): k is string => typeof k === "string")), due, held };
   const pKnown = Object.fromEntries(masteryRows.map((r) => [r.skill, r.pKnown]));
   const earned = new Set(WONDERLINGS.filter((m) => ownedIds.includes(m.id)).map((m) => m.skill));
   const backlog = dueBeats({ pKnown, earned }).filter((b) => b.kind === "place_helped" || b.kind === "land_helped").map((b) => b.key);
-  return { seen: new Set(backlog), due };
+  return { seen: new Set(backlog), due, held };
 }
+
+/** The check schedule as the map reads it: skills due for review, and skills ever held (they keep their stars). */
+export interface StoryChecks {
+  due: ReadonlySet<SkillId>;
+  held: ReadonlySet<SkillId>;
+}
+
+/** No checks yet (before the boot has read them). */
+export const NO_CHECKS: StoryChecks = { due: new Set(), held: new Set() };
 
 /** Everything the shell shows for one child, read from that child's database. */
 export interface ChildState {
@@ -61,6 +73,7 @@ export interface ChildState {
   owned: Set<string>; // Wonderlings collected
   storySeen: Set<string>; // story moments already shown
   dueReview: Set<SkillId>; // mastered skills due for review
+  everHeld: Set<SkillId>; // skills ever held (step one reached): helped for stamps and stars even after a failed check
   childName: string | null; // the name, when a grown-up gave one
   nameAudio: NameAudioRow | undefined; // the grown-up's recording of it
   rewardIds: Set<string>; // every reward owned
@@ -81,7 +94,7 @@ export async function loadChildState(db: IDBPDatabase<WonderlingsDB>, settings?:
   const mastery: MasteryState = {};
   for (const row of masteryRows) mastery[row.skill] = { pKnown: row.pKnown };
   const collected = await getCollection(db);
-  const { seen, due } = await loadStoryMemory(db, masteryRows, collected.map((c) => c.id));
+  const { seen, due, held } = await loadStoryMemory(db, masteryRows, collected.map((c) => c.id));
   const attempts = await db.count("attempts");
   const profile = await getProfile(db); // the child's name, when given
   const nameAsked = (await getSetting(db, NAME_ASKED_KEY)) === true; // the name screen has been shown before
@@ -93,6 +106,7 @@ export async function loadChildState(db: IDBPDatabase<WonderlingsDB>, settings?:
     owned: new Set(collected.map((c) => c.id)),
     storySeen: seen,
     dueReview: due,
+    everHeld: held,
     childName: profile?.name ?? null,
     nameAudio: await getNameAudio(db),
     rewardIds: new Set((await getOwnedRewards(db)).map((r) => r.id)),

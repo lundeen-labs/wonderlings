@@ -6,7 +6,7 @@ import type { Grade, RendererProps } from "../player/kernel";
 import { registerRenderer } from "../player/registry";
 import { useDocumentFlags, useReducedMotion } from "../a11y/motion";
 import { createSession, type Session } from "./session";
-import { type ChildState, STORY_SEEN_KEY } from "./boot"; // one child's state, read at boot, restore and switch
+import { type ChildState, NO_CHECKS, STORY_SEEN_KEY, type StoryChecks } from "./boot"; // one child's state, read at boot, restore and switch
 import { useChildName } from "./useChildName"; // the playing child's name and recording
 import {
   putSetting,
@@ -47,7 +47,6 @@ import { OnRampOffer } from "./OnRampOffer"; // the on-ramp offer card
 import type { Wonderling } from "../rewards/index";
 import { WONDERLINGS } from "../rewards/catalog";
 import { REGIONS } from "../rewards/catalog";
-import type { SkillId } from "../core/types";
 import type { SoundLandId } from "../audio/soundIds";
 import { ALL_AREAS_OPEN, AUDIO_FEATURE_ENABLED } from "../core/constants";
 import { masteredSkills } from "../story/progress"; // the skills at or above the mastery bar, for the grown-ups' World key
@@ -160,7 +159,7 @@ export default function App() {
   const [greetLand, setGreetLand] = useState(true); // false when the child came by signpost (the host's line is still playing)
   // Story moments already shown (saved on the device), and the mastered skills due for review at boot.
   const [storySeen, setStorySeen] = useState<ReadonlySet<string>>(new Set());
-  const [dueReview, setDueReview] = useState<ReadonlySet<SkillId>>(new Set());
+  const [{ due: dueReview, held: everHeld }, setStoryChecks] = useState<StoryChecks>(NO_CHECKS); // due reviews, and skills ever held
   useTapWiggle();
   // Items served in this session: the first one opens with the guide's demonstration.
   const [served, setServed] = useState(0);
@@ -181,7 +180,7 @@ export default function App() {
     setMastery(state.mastery);
     setOwned(state.owned);
     setStorySeen(state.storySeen);
-    setDueReview(state.dueReview);
+    setStoryChecks({ due: state.dueReview, held: state.everHeld });
     showName(state.childName, state.nameAudio); // the name the characters say, in the grown-up's voice
     setRewardIds(state.rewardIds); // what My Jungle shows as owned
     setChoices(state.choices); // the background, theme and buddy in effect
@@ -216,8 +215,8 @@ export default function App() {
   useDocumentFlags(settings.calmMode, reducedMotion, settings.playMotion); // calm and motion flags on <html> for the a11y CSS
 
   const pKnown = useMemo(() => Object.fromEntries(Object.entries(mastery).map(([k, v]) => [k, v.pKnown])), [mastery]);
-  // Skills whose Wonderling is collected count as helped for good, even after a review slip.
-  const earned = useMemo(() => new Set(WONDERLINGS.filter((m) => owned.has(m.id)).map((m) => m.skill)), [owned]);
+  // Skills whose Wonderling is collected, or that were ever held, count as helped for good, even after a failed check.
+  const earned = useMemo(() => new Set([...WONDERLINGS.filter((m) => owned.has(m.id)).map((m) => m.skill), ...everHeld]), [owned, everHeld]);
   const story = useMemo(() => storyState({ pKnown, earned, bypassLocks: openAllAreas }), [pKnown, earned, openAllAreas]);
   const beat = useMemo(
     () =>

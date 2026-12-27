@@ -189,7 +189,7 @@ func refresh() -> void:
 	if is_open:
 		_lock_pill.visible = false
 		if not Skills.region(id).is_empty():
-			var done := Skills.region_progress(id, Game.mastery)
+			var done := Skills.region_progress(id, Game.mastery, Game.ever_held())
 			var total: int = region.get("skills", []).size()
 			set("accessibility_name", "%s: %s, %s (%d of %d)" % [name_str, subject, topic_title, done, total])
 		else:

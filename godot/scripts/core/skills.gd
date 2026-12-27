@@ -97,10 +97,12 @@ static func blocking_region_name(region_id: String, mastery: Dictionary) -> Stri
 	return ""
 
 
-static func region_progress(region_id: String, mastery: Dictionary) -> int:
+## How many of a region's skills are helped: held now, or ever held (`ever_held`, skill -> true from the
+## check rows), so a failed check never takes a star away (web shell/boot.ts everHeld).
+static func region_progress(region_id: String, mastery: Dictionary, ever_held: Dictionary = {}) -> int:
 	var mastered := mastered_set(mastery)
 	var n := 0
 	for s in region(region_id).get("skills", []):
-		if mastered.has(s):
+		if mastered.has(s) or ever_held.has(s):
 			n += 1
 	return n
