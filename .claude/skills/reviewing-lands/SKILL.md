@@ -1,0 +1,72 @@
+---
+name: reviewing-lands
+description: Reviews a finished Wonderlings land or map in the Godot game and gives a PASS or FAIL with evidence. Covers its moving map, animals, place cards, taps, screen sizes, calm mode, speed and size. Use when a land, map, land page or land animation is done and needs an independent check before it merges.
+---
+
+# Reviewing a finished land
+
+You judge, you don't fix. You must not have helped build it. Test one exact commit in its own worktree, against the
+branch it will merge into, and write both ids in the verdict.
+
+## 1. Run what the author says passes
+
+```bash
+git worktree add /tmp/review <commit> && cd /tmp/review && bash scripts/cloud/setup.sh
+npm run verify                                         # run it here, on committed files: some checks skip files git doesn't know
+bash godot/tools/verify.sh /tmp/shots                  # compile check, tests, then every place and land
+```
+
+If one fails that the author reported as passing, that is the first finding.
+
+## 2. Look at every size
+
+```bash
+for size in 1280x800 1024x768 844x390 1920x1080; do bash godot/tools/play.sh --only <land> --size $size --out /tmp/shots-$size; done
+```
+
+`--only map` is the Jungle. In each picture:
+
+- every animal, place card and button is whole and on the screen, and no card covers an animal, a button or another card
+- each animal stands on ground, not on water, a railing or air, and its shadow falls there too
+- moving parts are there (sails, gears, water, flags), also in the land's small picture on "All lands"
+- place names can be read on the phone size
+- it is the land Tyler approved: same landmarks, no new characters
+
+## 3. Watch it move
+
+`play.sh --only <land> --movie` films 10 seconds of the land. Take pictures from it with ffmpeg and compare neighbours:
+no jump, no seam, no tear where a moving piece meets the painting, and nothing hops when a loop starts again. Then look
+for discomfort: nothing large sways or rocks for long.
+
+## 4. Touch it like a child
+
+Use real touches (`_touch` in `godot/tools/play_places.gd` shows how). Calling the handler yourself hides what a
+finger meets: hover growth, a card in the way, a lost press. For every animal:
+
+- it answers with its own words, and answers again on a second tap
+- during the whole reply it stays the same animal: face, colours, size, body. Look at each picture of the movement
+- its hello card covers no animal and no button
+- Calm mode and Reduce motion hold the map and the animals still, and the hello still shows
+
+Then the way out: arrows, "All lands", back. Open a save made before the change, and the new save in the old version.
+
+## 5. Weigh it
+
+- Frame time on both commits, taking turns, at least twice (`godot/tools/time_jungle.gd` shows how). Without a graphics
+  card only the difference means something.
+- Export size on both: `bash scripts/cloud/setup.sh --web`, then `"$GODOT" --headless --path godot --export-release Web <folder>/index.html`.
+- Files that shouldn't be there: `git diff --stat <base>...<commit>`.
+
+## 6. Verdict
+
+```
+PASS or FAIL: <land>, <commit> against <base commit>
+Must fix: 1. what you see, where (file:line if known), which size, how to see it again
+Should fix: ...
+Minor, or already on the base: ...
+What passed: the numbers, not "works"
+Not checked: a real tablet, and anything else you couldn't do
+```
+
+FAIL if a check fails, an animal changes its looks, something covers what a child must see or touch, a save is lost, or
+a picture looks wrong. One you can see is enough. On a second review, answer each earlier finding first, then look for new ones.

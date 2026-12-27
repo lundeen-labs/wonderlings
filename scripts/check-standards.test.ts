@@ -4,9 +4,11 @@ import { configureHooks } from "./setup-hooks.mjs";
 import {
   APP_DOMAINS,
   DEFAULT_MAX_LINES,
+  MAX_GUIDE_BYTES,
   validateDdfaDepth,
   validateDomainBoundaries,
   validateFileSizes,
+  validateGuideSize,
   validateNoTelemetry,
   validateReadmeCoverage,
 } from "./check-standards.mjs";
@@ -65,6 +67,13 @@ describe("standards guards", () => {
     expect(clean).toEqual([]);
     const leak = validateNoTelemetry([{ path: "shell/App.tsx", content: 'fetch("https://www.google-analytics.com/collect");' }]);
     expect(leak[0]).toMatch(/COPPA invariant/);
+  });
+
+  it("keeps the guide every session reads first short, counting bytes and not letters", () => {
+    expect(validateGuideSize("a".repeat(MAX_GUIDE_BYTES))).toEqual([]);
+    expect(validateGuideSize("a".repeat(MAX_GUIDE_BYTES + 1))[0]).toMatch(/docs\/history\.md/);
+    expect(validateGuideSize("é".repeat(MAX_GUIDE_BYTES))).toHaveLength(1);
+    expect(validateGuideSize(null)[0]).toMatch(/missing/);
   });
 
   it("validates Conventional Commits while allowing git merge/revert headlines", () => {

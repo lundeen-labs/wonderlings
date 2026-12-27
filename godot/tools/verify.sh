@@ -1,24 +1,21 @@
 #!/usr/bin/env bash
-# One command to verify the Godot build: import, unit tests (GUT, headless), then a
-# windowed autoplay of every region that saves screenshots to $1 (default ./builds/shots).
-# `--tests-only` stops after the headless tests (set GODOT to the Godot 4.7.2 binary).
+# One command to verify the Godot build: import, a compile check of every script, unit tests (GUT, headless), then
+# play.sh plays every place, opens every land and saves screenshots to $1 (default ./builds/shots).
+# `--tests-only` stops after the headless tests.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-GODOT="${GODOT:-$LOCALAPPDATA/Microsoft/WinGet/Packages/GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe/Godot_v4.7.2-stable_win64_console.exe}"
+source tools/find_godot.sh
 TESTS_ONLY=0
 if [ "${1:-}" = "--tests-only" ]; then
   TESTS_ONLY=1
   shift
 fi
-OUT="${1:-builds/shots}"
 "$GODOT" --headless --path . --import >/dev/null 2>&1
+"$GODOT" --headless --path . -s res://tools/check_scripts.gd
 "$GODOT" --headless --path . -s addons/gut/gut_cmdln.gd -gdir=res://test -gexit -gconfig=
 if [ "$TESTS_ONLY" = 1 ]; then
   echo "verify: tests passed"
   exit 0
 fi
-mkdir -p "$OUT"
-for r in number_meadow fact_forest place_valley balance_bay; do
-  "$GODOT" --path . --rendering-driver opengl3 --resolution 1280x800 -- --autoplay="$r" --shot="$(realpath "$OUT")/$r"
-done
-echo "verify: tests passed; screenshots in $OUT"
+bash tools/play.sh --out "${1:-builds/shots}"
+echo "verify: tests passed; screenshots in ${1:-builds/shots}"

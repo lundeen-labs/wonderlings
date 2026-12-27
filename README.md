@@ -115,7 +115,9 @@ No timers, no punitive streaks, no leaderboards, no loot/variable-ratio rewards.
 - M1 plan: `docs/superpowers/plans/2026-05-28-wonderlings-m1-foundation.md`
 - Research: `docs/research/{curriculum,competitors,engagement-ux,tech-stack}.md`
 - Deployment checklist: `docs/deployment-checklist.md`
-- Project guide (deep detail): `CLAUDE.md`
+- Project guide (rules and commands): `CLAUDE.md`
+- What changed, when and why: `docs/history.md`
+- How the engine and folders work: `docs/architecture/engine-and-domains.md`
 
 ## Tried, Superseded & Do-Not-Duplicate
 

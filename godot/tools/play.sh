@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# See the game: plays every place, opens every land, and saves a picture of each step plus one overview (overview_1.png).
+#   bash godot/tools/play.sh                                  everything, 1280x800
+#   bash godot/tools/play.sh --only balance_bay,reef          just these places or lands ("map" is the Jungle's two maps)
+#   bash godot/tools/play.sh --size 844x390 --out /tmp/phone  another screen, another folder
+#   bash godot/tools/play.sh --only fact_forest --movie       also a 30-pictures-a-second film, with 10 s on each map or land
+# Works with no screen (it draws in memory). Exits 1 and says what is wrong when a touch does nothing, a right
+# answer isn't accepted, a button is off the screen or a script reports an error.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+source tools/find_godot.sh
+
+OUT="builds/shots" SIZE="1280x800" ONLY="" MOVIE=0
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --out) OUT="$2"; shift 2 ;;
+    --size) SIZE="$2"; shift 2 ;;
+    --only) ONLY="$2"; shift 2 ;;
+    --movie) MOVIE=1; shift ;;
+    *) echo "play: unknown option $1 (see the top of godot/tools/play.sh)" >&2; exit 2 ;;
+  esac
+done
+mkdir -p "$OUT"
+OUT="$(cd "$OUT" && pwd)"
+LOG="$OUT/godot.log"
+rm -f "$OUT"/*.png "$OUT"/play.avi "$OUT"/play.mp4
+
+SCREEN=()
+if [ "$(uname -s)" = "Linux" ] && [ -z "${DISPLAY:-}" ]; then
+  command -v xvfb-run >/dev/null || { echo "play: no screen here and no xvfb-run (apt package xvfb)" >&2; exit 1; }
+  SCREEN=(xvfb-run -a -s "-screen 0 ${SIZE}x24")
+fi
+FILM=() TELL=()
+[ "$MOVIE" = 1 ] && FILM=(--write-movie "$OUT/play.avi") && TELL=(--film)
+
+"$GODOT" --headless --path . --import >/dev/null 2>&1
+# A fixed 30 frames a second keeps the timing the same however slowly this computer draws.
+STATUS=0
+"${SCREEN[@]}" "$GODOT" --path . --rendering-driver opengl3 --audio-driver Dummy --resolution "$SIZE" --fixed-fps 30 \
+  --disable-vsync "${FILM[@]}" res://tools/play_places.tscn -- --out="$OUT" --only="$ONLY" "${TELL[@]}" >"$LOG" 2>&1 || STATUS=$?
+
+if [ "$MOVIE" = 1 ] && command -v ffmpeg >/dev/null; then
+  ffmpeg -loglevel error -y -i "$OUT/play.avi" -c:v libx264 -pix_fmt yuv420p -crf 20 "$OUT/play.mp4" && rm "$OUT/play.avi"
+fi
+grep -E '^play: ' "$LOG" || true
+if grep -q 'SCRIPT ERROR' "$LOG"; then
+  STATUS=1
+  echo "play: the game reported script errors (all of them in $LOG):"
+  grep -m5 -A1 'SCRIPT ERROR' "$LOG"
+fi
+[ "$STATUS" = 0 ] || echo "play: something is wrong, exit $STATUS. Log: $LOG"
+echo "play: look at $OUT/overview_1.png first"
+exit "$STATUS"

@@ -227,6 +227,20 @@ export function validateFileSizes(sourceFiles, ceilings = LEGACY_LINE_CEILINGS) 
   return errors;
 }
 
+/**
+ * Every Claude session reads `CLAUDE.md` before anything else, so it holds only what each one needs. It had grown to
+ * 64 KB of dated history by 2026-12-27; that now lives in `docs/history.md`.
+ */
+export const MAX_GUIDE_BYTES = 16_384;
+
+/** Keeps `CLAUDE.md` short: dated entries belong in `docs/history.md`. */
+export function validateGuideSize(content, maxBytes = MAX_GUIDE_BYTES) {
+  if (content === null) return ["CLAUDE.md: missing"];
+  const bytes = Buffer.byteLength(content, "utf8");
+  if (bytes <= maxBytes) return [];
+  return [`CLAUDE.md: ${bytes} bytes exceeds ${maxBytes}; move dated entries to docs/history.md`];
+}
+
 /** Enforces COPPA zero-telemetry rule across non-test source files. */
 export function validateNoTelemetry(sourceFiles) {
   /** @type {string[]} */
@@ -291,13 +305,14 @@ function runCli() {
     ...validateDomainBoundaries(appSources),
     ...validateFileSizes(appSources),
     ...validateNoTelemetry(appSources),
+    ...validateGuideSize(readText("CLAUDE.md")),
   ];
 
   if (errors.length > 0) {
     console.error(`[standards] ${errors.length} violation(s) found:\n  - ${errors.join("\n  - ")}`);
     process.exit(1);
   }
-  console.log(`[standards] OK (${allRelevant.length} paths checked; README coverage, DDFA, DIP, SRP, and COPPA clean).`);
+  console.log(`[standards] OK (${allRelevant.length} paths checked; README coverage, DDFA, DIP, SRP, guide size, and COPPA clean).`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

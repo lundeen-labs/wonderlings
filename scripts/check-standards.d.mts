@@ -18,4 +18,6 @@ export declare function validateFileSizes(
   sourceFiles: readonly SourceFileInput[],
   ceilings?: Readonly<Record<string, number>>,
 ): string[];
+export declare const MAX_GUIDE_BYTES: number;
+export declare function validateGuideSize(content: string | null, maxBytes?: number): string[];
 export declare function validateNoTelemetry(sourceFiles: readonly SourceFileInput[]): string[];
