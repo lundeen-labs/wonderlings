@@ -11,6 +11,7 @@ Authoritative 14-land curriculum map, narrative prose, frozen child vocabulary, 
 - `castGuides.ts` — How a guide is written (`guide`, `cast`: name and sprite from the roster) and the Jungle cast's shared guide bases (Zen, Palette, Sage, Journey, Echo).
 - `skills.ts` — Curriculum skill sequencing and prerequisites beyond the core Jungle gateways, and `RETIRED_SKILL_IDS` (ids never given again).
 - `progress.ts`, `story.test.ts` — Pure derivation of story progress strictly from `mastery/` BKT state plus parity checks against `rewards/` and `mastery/`.
+- `finished.ts`, `finished.test.ts` — Held lands: `finishedLands` (the map's finished rule with the six `ready.*` extras' skills taken out of every place, `EXTRA_SKILLS`) and `heldLandsAfter` (the saved list only grows, unknown ids kept).
 - `activities/` — The K-5 activity list: 204 activities, one per place and grade, read by web and Godot (see its README).
 - `JournalView.tsx`, `StoryMoment.tsx`, `StoryViews.test.tsx` — Field journal and character story-moment UI overlays.
 

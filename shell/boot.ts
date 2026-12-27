@@ -22,6 +22,7 @@ import { dueBeats } from "../story/progress";
 import { WONDERLINGS } from "../rewards/catalog";
 import { needsPlacement } from "../placement/firstLaunch";
 import type { Choices } from "../rewards/ChooserView";
+import { syncHeldLands } from "./heldLands";
 
 /** The settings-store key saying the name screen has been shown once (true even when the grown-up skipped it). */
 export const NAME_ASKED_KEY = "nameAsked";
@@ -153,10 +154,12 @@ export async function loadChildSummaries(device: IDBPDatabase<WonderlingsDB>, ro
 
 /**
  * Open a child for play: the child's database (the device connection itself for child 1) and the child's state,
- * with the device's sound settings. The caller closes the database when it is not the device's.
+ * with the device's sound settings. Fills the child's held lands from their progress first (an old save gets them
+ * the first time it opens). The caller closes the database when it is not the device's.
  */
 export async function openChild(device: IDBPDatabase<WonderlingsDB>, row: ChildRow): Promise<{ db: IDBPDatabase<WonderlingsDB>; state: ChildState }> {
   const db = row.dbName === DB_NAME ? device : await openChildDB(row);
+  await syncHeldLands(db);
   return { db, state: await loadChildState(db, await loadChildSettings(device, db)) };
 }
 

@@ -10,6 +10,7 @@ import { predictSuccess, type MasteryState } from "../mastery/select";
 import { initFact, reviewFact, type FactState } from "../mastery/facts";
 import { fromAttempts, updateElo, type EloModel } from "../mastery/calibration";
 import { createPicker, type Served, type Thinking } from "./sessionPick"; // the slot order: worked rounds, reviews, practice, stretch
+import { syncHeldLands } from "./heldLands"; // the lands the child has finished (story/finished.ts)
 import { openCheckBook } from "./sessionChecks"; // learned step two: checks at 7, 21 and 56 days
 import { openLevelBook, type PlaceRow } from "./sessionLevels"; // half-grade levels per skill
 import {
@@ -299,6 +300,8 @@ export async function createSession(
         ownedRewards.add(item.id); // owned from now on, so it is never earned twice
         await putOwnedReward(database, { id: item.id, kind: item.kind, earnedAt: nowMs }); // kept on this device
       }
+
+      await syncHeldLands(database, nowMs); // a land finished by this answer joins the child's held lands
 
       current = pick();
       return fresh;

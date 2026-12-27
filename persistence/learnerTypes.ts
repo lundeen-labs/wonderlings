@@ -15,7 +15,7 @@ export type ReadAloud = "auto" | "always" | "tap";
 export interface LearnerRow {
   gradePicked: GradePick; // null = never asked (the existing child until a grown-up picks)
   readAloud: ReadAloud; // read-aloud preference
-  heldLands: string[]; // land ids; what "held" means is still Tyler's decision
+  heldLands: string[]; // land ids the child has finished (story/finished.ts; the six extras never count); only grows
   updatedAt: number; // epoch ms of the last change
   subjectStart?: Partial<Record<string, string>>; // step 3: each subject's play start level ("1.0"), set by the warm-up or inferred
   warmupDone?: Partial<Record<string, boolean>>; // step 3: subjects whose warm-up has run
