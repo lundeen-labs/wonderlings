@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { openWorldMap } from "./helpers";
+import { openLandArea, openWorldMap } from "./helpers";
 
 // Tyler, 2026-12-06 ("when I'm selecting bunch B [it] is not [working] ... no navigation button ... There
 // should be no guide right now at all"): on the play screen the words (task, hint, praise) sit in their own
@@ -76,7 +76,7 @@ async function openStation(page: Page, scenario: Scenario): Promise<void> {
   if (scenario.reefPlace) {
     await page.getByRole("button", { name: "World map" }).first().click(); // the globe
     await page.getByTestId("land-reef").click();
-    await page.getByRole("button", { name: new RegExp(`^${scenario.reefPlace}: Math`) }).click();
+    await openLandArea(page, scenario.reefPlace); // on a phone the reef's places are paged cards
   } else {
     const canopyIds = new Set(["jaguar_rocks", "toucan_treetops", "hammock_hollow"]);
     if (scenario.region && canopyIds.has(scenario.region)) await page.getByTestId("toggle-jungle-zone").click();

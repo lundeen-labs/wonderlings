@@ -37,6 +37,17 @@ export async function pickSandboxBoard(page: Page, kind: string): Promise<void> 
 }
 
 /**
+ * Open a land's area by name. Held sideways with room, the areas stand on the painting; on a phone (a short screen,
+ * since the 2026-12-27 fit pass) or upright they are paged cards (game/PagedGrid.tsx): press ▶ until the area shows.
+ */
+export async function openLandArea(page: Page, name: string): Promise<void> {
+  await expect(page.getByTestId("land-view")).toHaveAttribute("data-built", "true");
+  const card = page.getByRole("button", { name: new RegExp(`^${name}: `) }); // the area's station or card
+  for (let i = 0; i < 8 && !(await card.isVisible()); i++) await page.getByTestId("land-areas-next").click(); // turn the page until it shows
+  await card.click();
+}
+
+/**
  * Start Banana Grove (region id number_meadow). A fresh browser context has an empty IndexedDB, and the session
  * picks its first item deterministically from the content (no randomness), so every run
  * opens the same first activity: a ten-frame ("Put N berries in my basket").

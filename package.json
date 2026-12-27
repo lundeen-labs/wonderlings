@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit",
     "e2e": "playwright test",
     "e2e:update": "playwright test --update-snapshots",
+    "e2e:fit": "playwright test e2e/fit.spec.ts --project=desktop-chromium --workers=4",
     "lint": "biome lint .",
     "knip": "knip",
     "standards": "node scripts/check-standards.mjs",
@@ -33,7 +34,8 @@
     "mobile:android": "cap open android",
     "mobile:ios": "cap open ios",
     "deploy:family": "node scripts/mobile/deploy-family.mjs",
-    "check:fit": "npx vite build && node scripts/mobile/fit-check.mjs",
+    "check:fit": "playwright test e2e/fit.spec.ts --project=desktop-chromium --workers=4",
+    "check:fit:probe": "npx vite build && node scripts/mobile/fit-check.mjs",
     "docs:chibi": "node scripts/docs/build-chibi-spec.mjs",
     "docs:frames": "node scripts/docs/build-frame-manifest.mjs",
     "sprites:test": "node scripts/sprites/run-python.mjs -m unittest discover -s scripts/sprites -p \"test_*.py\""

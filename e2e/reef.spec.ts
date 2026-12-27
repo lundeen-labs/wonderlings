@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
-import { openWorldMap, watchCelebration } from "./helpers";
+import { openLandArea, openWorldMap, watchCelebration } from "./helpers";
 
 // The Coral Reef is the second open land: from the Jungle's globe to the World map, into the reef's page,
 // and Shell Beach plays with Shelly in the reef's words, on the reef's painting, with no axe violation.
@@ -10,7 +10,7 @@ test.describe("the Coral Reef", () => {
     await page.getByRole("button", { name: "World map" }).first().click(); // the globe
     await page.getByTestId("land-reef").click(); // the open Coral Reef
     await expect(page.getByTestId("land-view")).toHaveAttribute("data-built", "true");
-    await page.getByRole("button", { name: /^Shell Beach: Math/ }).click(); // Shelly's place
+    await openLandArea(page, "Shell Beach"); // Shelly's place
     await expect(page.getByTestId("board")).toBeVisible();
     await expect(page.getByTestId("land-backdrop")).toHaveAttribute("data-land", "reef"); // the reef's painting, not the jungle path
     await expect(page.getByTestId("story-ask")).toContainText("Click, clack!"); // Shelly's sound
@@ -25,7 +25,7 @@ test.describe("the Coral Reef", () => {
     await openWorldMap(page);
     await page.getByRole("button", { name: "World map" }).first().click(); // the globe
     await page.getByTestId("land-reef").click();
-    await page.getByRole("button", { name: /^Octopus Cave: Math/ }).click(); // Inky's place
+    await openLandArea(page, "Octopus Cave"); // Inky's place
     await expect(page.getByTestId("pearl-path")).toBeVisible();
     await expect(page.getByTestId("land-backdrop")).toHaveAttribute("data-land", "reef");
     await expect(page.getByTestId("story-ask")).toContainText("Wiggle, wiggle!"); // Inky's sound
@@ -80,7 +80,7 @@ test.describe("the Coral Reef", () => {
     await openWorldMap(page);
     await page.getByRole("button", { name: "World map" }).first().click(); // the globe
     await page.getByTestId("land-reef").click(); // the open Coral Reef
-    await page.getByRole("button", { name: /^Coral Garden: Math/ }).click(); // Clementine's place
+    await openLandArea(page, "Coral Garden"); // Clementine's place
     await expect(page.getByTestId("board")).toBeVisible();
     await expect(page.getByTestId("land-backdrop")).toHaveAttribute("data-land", "reef"); // the reef's painting
     await expect(page.getByTestId("story-ask")).toContainText("Bloop!"); // Clementine's sound

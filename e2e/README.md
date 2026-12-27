@@ -4,8 +4,8 @@ Browser-level Playwright specifications verifying play flows, responsive phone/t
 
 ## Inventory
 
-- **Specs**: `a11y.spec.ts`, `features.spec.ts`, `jungle-areas.spec.ts`, `living.spec.ts`, `no-cover.spec.ts`, `openWorld.spec.ts` (every station open, one suggested place, no counters), `physics.spec.ts`, `play.spec.ts`, `privacy.spec.ts`, `profiles.spec.ts` (add a child, "who is playing?" on reload with axe, each child's own settings, switch from the map), `profilesFit.spec.ts` (the one-time grade question and an older backup's which-child and confirm steps at the 8 fit sizes), `reef.spec.ts`, `sound-offline.spec.ts`, `sound.spec.ts`, `treetops.spec.ts`, `visual.spec.ts`.
-- **Helpers & Fixtures**: `helpers.ts`, `fit-probe.mjs`, `soundFixture.ts`, `visual-still.css`.
+- **Specs**: `a11y.spec.ts`, `features.spec.ts`, `fit.spec.ts` (the fit guard: every screen at the 8 fit sizes, `npm run check:fit` / `e2e:fit`), `jungle-areas.spec.ts`, `living.spec.ts`, `no-cover.spec.ts`, `openWorld.spec.ts` (every station open, one suggested place, no counters), `physics.spec.ts`, `play.spec.ts`, `privacy.spec.ts`, `profiles.spec.ts` (add a child, "who is playing?" on reload with axe, each child's own settings, switch from the map), `profilesFit.spec.ts` (the one-time grade question and an older backup's which-child and confirm steps at the 8 fit sizes), `reef.spec.ts`, `sound-offline.spec.ts`, `sound.spec.ts`, `treetops.spec.ts`, `visual.spec.ts`.
+- **Helpers & Fixtures**: `helpers.ts`, `fitAudit.ts` (measures one screen: cut off, covered, small targets, clipped text), `fit-probe.mjs` (the older no-scrolling probe, `npm run check:fit:probe`), `soundFixture.ts`, `visual-still.css`.
 
 ## Progress Log
 

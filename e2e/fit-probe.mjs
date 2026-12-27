@@ -46,26 +46,35 @@ async function blockedOn(page) {
     .map((el) => el.getAttribute("data-testid")), TAPPABLE); // named by test id
 }
 
+/** Which of these screens is up: waits for the first of them, so an absent first-launch screen costs no timeout. */
+async function upNow(page, ids) {
+  await page.locator(ids.map((id) => `[data-testid="${id}"]`).join(", ")).first().waitFor({ timeout: 15_000 });
+  for (const id of ids) if (await page.getByTestId(id).isVisible()) return id;
+  return null;
+}
+
 /** Open the map: on a first launch measure the warm-up, then skip it and the prologue (keyboard, so overlap cannot block it). */
 async function openMap(page, rows, vp) {
   await page.goto(BASE); // the app's home
-  const nameSkip = page.getByTestId("name-skip"); // the first-launch name screen's "Skip for now"
-  if (await nameSkip.waitFor({ timeout: 4000 }).then(() => true, () => false)) { // first launch only
+  // Each first-launch screen is waited for only while it can still come; once the map is up the walk stops at once
+  // (three fixed 4 s waits per reload made `npm run check:fit` run past 500 s; 2026-12-27).
+  let screen = await upNow(page, ["name-skip", "placement-skip", "story-later", "world-map"]);
+  if (screen === "name-skip") { // first launch only
     await page.waitForTimeout(800); // let it settle
     rows?.push({ vp: vp.name, screen: "name", ...(await measure(page)) }); // the grown-up's name screen must fit too
-    await nameSkip.press("Enter"); // go on without a name
+    await page.getByTestId("name-skip").press("Enter"); // go on without a name
     await page.getByTestId("grade-skip").waitFor(); // the grade question comes next, with or without a name
     rows?.push({ vp: vp.name, screen: "grade", ...(await measure(page)) });
     await page.getByTestId("grade-skip").press("Enter"); // go on without a grade
+    screen = await upNow(page, ["placement-skip", "story-later", "world-map"]);
   }
-  const skip = page.getByTestId("placement-skip"); // the first-launch warm-up's Skip button
-  if (await skip.waitFor({ timeout: 4000 }).then(() => true, () => false)) { // first launch only
+  if (screen === "placement-skip") { // first launch only
     await page.waitForTimeout(1200); // let it settle
     rows?.push({ vp: vp.name, screen: "warm-up", ...(await measure(page)) });
-    await skip.press("Enter"); // skip it
+    await page.getByTestId("placement-skip").press("Enter"); // skip it
+    screen = await upNow(page, ["story-later", "world-map"]);
   }
-  const later = page.getByTestId("story-later"); // the prologue, first visit only
-  if (await later.waitFor({ timeout: 4000 }).then(() => true, () => false)) await later.press("Enter");
+  if (screen === "story-later") await page.getByTestId("story-later").press("Enter"); // the prologue, first visit only
   await page.getByTestId("world-map").waitFor(); // the map is up
 }
 

@@ -42,7 +42,11 @@ test.describe("the living painting", () => {
     // The suite runs with reduced motion for deterministic snapshots; this test turns motion back on.
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await openWorldMap(page);
-    expect(await changedShare(page)).toBeGreaterThan(0.02);
+    // A phone held sideways shows the painting's short crop, where the water and leaves are a smaller share of the
+    // frame: 1.3% of pixels change in a second at 667 x 375 against 2-4% on a tablet or desktop (measured 2026-12-27).
+    // Still moving is well above the reduced-motion floor checked below, so a phone needs 0.8%, larger screens 2%.
+    const phone = (page.viewportSize()?.height ?? 800) <= 500;
+    expect(await changedShare(page)).toBeGreaterThan(phone ? 0.008 : 0.02);
   });
 
   test("with reduced motion it holds still", async ({ page }) => {
