@@ -37,3 +37,19 @@ static func thinking_form(grade: String) -> String:
 ## The line as asked: the step name, then the row's "child thinks" line.
 static func thinking_line(step: String, child_thinks: String) -> String:
 	return "%s: %s" % [THINK_NAMES[step], child_thinks]
+
+
+## The ask for a grade's form (web thinkingAsk): {form} for K-1 (answered on the board); {form, choices} with
+## the first 2-3 reasons for 2-3 or every part for 4-5; null when the row has no content for it yet (step 5).
+static func thinking_ask(form: String, reasons: Variant, parts: Variant) -> Variant:
+	var limits: Array = Rules.value("THINK_REASON_CHOICES")
+	var fewest := int(limits[0])
+	if form == "tap_or_move":
+		return {"form": form}
+	if form == "pick_reason":
+		if reasons is Array and reasons.size() >= fewest:
+			return {"form": form, "choices": reasons.slice(0, int(limits[1]))}
+		return null
+	if parts is Array and parts.size() >= fewest:
+		return {"form": form, "choices": parts.duplicate()}
+	return null

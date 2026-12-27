@@ -31,6 +31,14 @@ static func offer_after_miss(misses: Array, cpa_now: String, underneath: Variant
 	return null if underneath == null else {"kind": "underneath", "skill": underneath}
 
 
+## The offer if the current question is missed first try (web offerOnMiss): the first-try misses in the
+## skill's level window plus this question.
+static func offer_on_miss(window: Array, item_id: String, cpa_now: String, underneath: Variant) -> Variant:
+	var misses := window.filter(func(c): return not bool(c.right)).map(func(c): return str(c.item))
+	misses.append(item_id)
+	return offer_after_miss(misses, cpa_now, underneath)
+
+
 ## The skill underneath a row ({skill, grade, builds_on?}): a NEW row's builds-on, else the first code
 ## prerequisite, else the skill of the place's next lower row (a different skill), else null.
 static func underneath_skill(row: Dictionary, prerequisites: Array, place_rows: Array) -> Variant:

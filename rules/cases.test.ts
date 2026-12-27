@@ -9,13 +9,13 @@ import { closestActivity } from "./closest";
 import { cpaStage } from "./cpa";
 import { type Counted, landLevels, levelAfterAnswer, levelCost, levelIndex, levelText, placeTarget, shownLevel } from "./level";
 import { levelRecord, windowFromAttempts } from "./levelRecord";
-import { offerAfterMiss, underneathSkill } from "./miss";
+import { offerAfterMiss, offerOnMiss, underneathSkill } from "./miss";
 import { mixSlot } from "./mix";
-import { roundEnds, roundOffered, workedRoundsFor } from "./rounds";
+import { roundEnds, roundKindFor, roundOffered, roundOfferNow, workedRoundsFor } from "./rounds";
 import { feedsFor } from "./feeds";
 import { levelTrace, type Script } from "./sim";
 import { answerMode, buildPreferred, implicitReview, reviewAllowed, type ServedKind } from "./share";
-import { thinkingForm, thinkingSlot, thinkingStep, type ThinkStep } from "./thinking";
+import { thinkingAsk, thinkingForm, thinkingSlot, thinkingStep, type ThinkForm, type ThinkStep } from "./thinking";
 import { type GradePick, inferredStart, playStart, probablyKnown, startLevelForPick, warmupCeiling, warmupItemLevel, warmupStart, warmupStep, type WarmupState } from "./warmup";
 
 /** Plain JSON in, plain JSON out: levels travel as text, the rules work on indices. */
@@ -52,6 +52,7 @@ export const DISPATCH: Record<string, (input: Json) => unknown> = {
   inferredStart: (i) => ({ level: textOrNull(inferredStart(i.skills, (s) => (i.held as string[]).includes(s))) }),
   closestActivity: (i) => closestActivity(i.rows, idx(i.target)),
   offerAfterMiss: (i) => offerAfterMiss(i.misses, i.cpa as CpaLevel, i.underneath),
+  offerOnMiss: (i) => offerOnMiss(i.window, i.item, i.cpa as CpaLevel, i.underneath),
   underneathSkill: (i) => ({ skill: underneathSkill(i.row, lookup(i.prerequisites), i.placeRows) }),
   cpaStage: (i) => ({ stage: cpaStage(i.right, i.renderable as CpaLevel[]) }),
   mixSlot: (i) => ({
@@ -77,6 +78,9 @@ export const DISPATCH: Record<string, (input: Json) => unknown> = {
   thinkingForm: (i) => ({ form: thinkingForm(i.grade as ActivityGrade) }),
   roundEnds: (i) => ({ ends: roundEnds(i.elapsedMs, i.answered) }),
   roundOffered: (i) => ({ offered: roundOffered("any", i.kind, i.held, i.offered) }),
+  roundKindFor: (i) => ({ kind: roundKindFor(i.skill, i.types) }),
+  roundOfferNow: (i) => ({ offered: roundOfferNow(i.served, i.kind, i.held, i.offered) }),
+  thinkingAsk: (i) => ({ ask: thinkingAsk(i.form as ThinkForm, i.reasons ?? undefined, i.parts ?? undefined) }),
   feeds: (i) => ({ ...feedsFor(i.kind) }),
   workedRoundsFor: (i) => ({ rounds: workedRoundsFor(i.metBefore, i.stage) }),
   levelTrace: (i) => levelTrace(i as Script),

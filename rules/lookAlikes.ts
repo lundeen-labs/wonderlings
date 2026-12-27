@@ -1,25 +1,18 @@
 /**
  * Mixing data (step 3, design section 3.9): skills that look alike, which practice mixes once the new one has
  * played alone for a while, and the groups that are never mixed while being learned (new letter sounds, new words).
- * Every id here is checked against the activity list (`lookAlikes.test.ts`).
+ * The data lives in `constants.ts` so Godot mixes the same pairs; every id is checked against the activity list
+ * (`lookAlikes.test.ts`).
  */
 
 import type { SkillId } from "../core/types";
+import { R } from "./constants";
 
-/** Pairs of skills that look alike and are worth telling apart. */
-export const LOOK_ALIKES: readonly (readonly [SkillId, SkillId])[] = [
-  ["fluency.add_within_20", "subtraction.within_20"],
-  ["subtraction.take_away_10", "subtraction.missing_addend"],
-  ["area.multiply", "area.perimeter"],
-  ["reading.phon.vowels", "reading.phon.vowel_r"],
-  ["reading.phon.digraphs", "reading.phon.silent"],
-];
+/** Pairs of skills that look alike and are worth telling apart (`rules/constants.ts`, shared with Godot). */
+export const LOOK_ALIKES: readonly (readonly [SkillId, SkillId])[] = R.MIX_LOOK_ALIKES;
 
-/** Groups never mixed with each other while either skill is being learned. */
-export const NO_MIX_GROUPS: Readonly<Record<"letter_sounds" | "words", readonly SkillId[]>> = {
-  letter_sounds: ["reading.phon.letter_sound", "reading.phon.cvc_build", "reading.phon.vowels", "reading.phon.digraphs", "reading.phon.vowel_r", "reading.phon.silent"],
-  words: ["reading.words.sight", "reading.words.decode", "reading.words.multisyllable", "reading.words.odd_2", "reading.words.two_meanings"],
-};
+/** Groups never mixed with each other while either skill is being learned (`rules/constants.ts`). */
+export const NO_MIX_GROUPS: Readonly<Record<"letter_sounds" | "words", readonly SkillId[]>> = R.MIX_NO_MIX_GROUPS;
 
 /** The look-alikes of a skill, in list order. */
 export function lookAlikesOf(skill: SkillId): SkillId[] {

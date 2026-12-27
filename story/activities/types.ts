@@ -60,6 +60,10 @@ export interface ActivityRow {
   animalDoes: string;
   /** What the child thinks about (field 10): the thinking question both engines ask. */
   childThinks: string;
+  /** 2nd-3rd grade thinking questions: the reasons to pick from (2 or 3 shown). Step 5 authors them; absent today. */
+  reasons?: string[];
+  /** 4th-5th grade thinking questions: the parts the child builds the reason from. Step 5 authors them; absent today. */
+  reasonParts?: string[];
   /** The research change, verbatim ("keep" means as it was). */
   researchChange: string;
   /** The row was added on Dec 26 (its research change starts with "NEW"). */

@@ -208,7 +208,7 @@ describe("shell/sessionLevels", () => {
   it("moves a skill up after 8 right at 85% or more, saving the new level as its peak", async () => {
     const db = await openWonderlingsDB();
     await putLearner(db, { gradePicked: "K" }); // plays from K.0
-    const book = await openLevelBook(db, ["a"], [{ grade: "K", skill: "a", childThinks: "x" }]);
+    const book = await openLevelBook(db, ["a"], [{ id: "p.gK", grade: "K", skill: "a", childThinks: "x" }]);
     const item = (n: number) => ({ id: `i${n}`, skills: ["a"] }) as never;
     const moves = [];
     for (let i = 0; i < 8; i += 1) moves.push(await book.record(item(i), true, T0 + i));
@@ -221,7 +221,7 @@ describe("shell/sessionLevels", () => {
   it("carries the window over between visits: 5 right in one session and 3 in the next move the level up", async () => {
     const db = await openWonderlingsDB();
     await putLearner(db, { gradePicked: "K" }); // plays from K.0
-    const rows = [{ grade: "K" as const, skill: "a", childThinks: "x" }];
+    const rows = [{ id: "p.gK", grade: "K" as const, skill: "a", childThinks: "x" }];
     const item = (n: number) => ({ id: `i${n}`, skills: ["a"] }) as never;
     const first = await openLevelBook(db, ["a"], rows);
     for (let i = 0; i < 5; i += 1) expect(await first.record(item(i), true, T0 + i)).toBeNull();
@@ -237,7 +237,7 @@ describe("shell/sessionLevels", () => {
   it("leaves a level this build cannot read exactly as it is", async () => {
     const db = await openWonderlingsDB();
     await putLevelRow(db, { skill: "a", level: "9.9", setAt: 11, peak: "9.9", note: "later build" } as never);
-    const book = await openLevelBook(db, ["a"], [{ grade: "K", skill: "a", childThinks: "x" }]);
+    const book = await openLevelBook(db, ["a"], [{ id: "p.gK", grade: "K", skill: "a", childThinks: "x" }]);
     expect(await book.record({ id: "i1", skills: ["a"] } as never, false, T0)).toBeNull();
     expect(await book.record({ id: "i2", skills: ["a"] } as never, false, T0 + 1)).toBeNull();
     expect(await getLevels(db)).toEqual([{ skill: "a", level: "9.9", setAt: 11, peak: "9.9", note: "later build" }]);
@@ -247,7 +247,7 @@ describe("shell/sessionLevels", () => {
   it("reports climbing back to a level already reached as regained, never as up", async () => {
     const db = await openWonderlingsDB();
     await putLevelRow(db, { skill: "a", level: "K.0", setAt: 1, peak: "K.5", extra: 1 } as never); // dropped once from K.5
-    const book = await openLevelBook(db, ["a"], [{ grade: "K", skill: "a", childThinks: "x" }]);
+    const book = await openLevelBook(db, ["a"], [{ id: "p.gK", grade: "K", skill: "a", childThinks: "x" }]);
     const moves = [];
     for (let i = 0; i < 8; i += 1) moves.push(await book.record({ id: `i${i}`, skills: ["a"] } as never, true, T0 + i));
     expect(moves.at(-1)).toBe("regained");

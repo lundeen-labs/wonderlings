@@ -43,7 +43,11 @@
     "workedRoundsFor",
     "levelTrace",
     "ladderStep",
-    "levelCost"
+    "levelCost",
+    "offerOnMiss",
+    "roundKindFor",
+    "roundOfferNow",
+    "thinkingAsk"
   ],
   "cases": [
     {
@@ -7530,6 +7534,288 @@
       },
       "out": {
         "cost": 0
+      }
+    },
+    {
+      "id": "one earlier miss and this one, on numbers: the picture version",
+      "fn": "offerOnMiss",
+      "in": {
+        "window": [
+          {
+            "item": "a",
+            "right": false
+          },
+          {
+            "item": "b",
+            "right": true
+          }
+        ],
+        "item": "c",
+        "cpa": "abstract",
+        "underneath": "u"
+      },
+      "out": {
+        "kind": "picture",
+        "level": "pictorial"
+      }
+    },
+    {
+      "id": "the same question missed again is no offer",
+      "fn": "offerOnMiss",
+      "in": {
+        "window": [
+          {
+            "item": "a",
+            "right": false
+          }
+        ],
+        "item": "a",
+        "cpa": "pictorial",
+        "underneath": "u"
+      },
+      "out": null
+    },
+    {
+      "id": "on objects already: the skill underneath",
+      "fn": "offerOnMiss",
+      "in": {
+        "window": [
+          {
+            "item": "a",
+            "right": false
+          }
+        ],
+        "item": "b",
+        "cpa": "concrete",
+        "underneath": "u"
+      },
+      "out": {
+        "kind": "underneath",
+        "skill": "u"
+      }
+    },
+    {
+      "id": "on objects with nothing underneath: no offer",
+      "fn": "offerOnMiss",
+      "in": {
+        "window": [
+          {
+            "item": "a",
+            "right": false
+          }
+        ],
+        "item": "b",
+        "cpa": "concrete",
+        "underneath": null
+      },
+      "out": null
+    },
+    {
+      "id": "no earlier miss: no offer",
+      "fn": "offerOnMiss",
+      "in": {
+        "window": [
+          {
+            "item": "a",
+            "right": true
+          }
+        ],
+        "item": "b",
+        "cpa": "abstract",
+        "underneath": "u"
+      },
+      "out": null
+    },
+    {
+      "id": "fact pad questions only: facts",
+      "fn": "roundKindFor",
+      "in": {
+        "skill": "fluency.add_within_10",
+        "types": [
+          "fact_recall",
+          "fact_recall"
+        ]
+      },
+      "out": {
+        "kind": "facts"
+      }
+    },
+    {
+      "id": "a word skill: words",
+      "fn": "roundKindFor",
+      "in": {
+        "skill": "reading.words.sight",
+        "types": []
+      },
+      "out": {
+        "kind": "words"
+      }
+    },
+    {
+      "id": "a skill played on a board: other",
+      "fn": "roundKindFor",
+      "in": {
+        "skill": "number_sense.count",
+        "types": [
+          "ten_frame_build",
+          "fact_recall"
+        ]
+      },
+      "out": {
+        "kind": "other"
+      }
+    },
+    {
+      "id": "no questions: other",
+      "fn": "roundKindFor",
+      "in": {
+        "skill": "number_sense.count",
+        "types": []
+      },
+      "out": {
+        "kind": "other"
+      }
+    },
+    {
+      "id": "held facts after 4 questions: offered",
+      "fn": "roundOfferNow",
+      "in": {
+        "served": 4,
+        "kind": "facts",
+        "held": true,
+        "offered": false
+      },
+      "out": {
+        "offered": true
+      }
+    },
+    {
+      "id": "too early in the visit",
+      "fn": "roundOfferNow",
+      "in": {
+        "served": 3,
+        "kind": "facts",
+        "held": true,
+        "offered": false
+      },
+      "out": {
+        "offered": false
+      }
+    },
+    {
+      "id": "not held yet",
+      "fn": "roundOfferNow",
+      "in": {
+        "served": 9,
+        "kind": "facts",
+        "held": false,
+        "offered": false
+      },
+      "out": {
+        "offered": false
+      }
+    },
+    {
+      "id": "offered already this visit",
+      "fn": "roundOfferNow",
+      "in": {
+        "served": 9,
+        "kind": "words",
+        "held": true,
+        "offered": true
+      },
+      "out": {
+        "offered": false
+      }
+    },
+    {
+      "id": "kindergarten answers on the board",
+      "fn": "thinkingAsk",
+      "in": {
+        "form": "tap_or_move",
+        "reasons": null,
+        "parts": null
+      },
+      "out": {
+        "ask": {
+          "form": "tap_or_move"
+        }
+      }
+    },
+    {
+      "id": "2nd-3rd pick from at most 3 reasons",
+      "fn": "thinkingAsk",
+      "in": {
+        "form": "pick_reason",
+        "reasons": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "parts": null
+      },
+      "out": {
+        "ask": {
+          "form": "pick_reason",
+          "choices": [
+            "a",
+            "b",
+            "c"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2nd-3rd with one reason authored: skipped",
+      "fn": "thinkingAsk",
+      "in": {
+        "form": "pick_reason",
+        "reasons": [
+          "a"
+        ],
+        "parts": null
+      },
+      "out": {
+        "ask": null
+      }
+    },
+    {
+      "id": "4th-5th build from the parts",
+      "fn": "thinkingAsk",
+      "in": {
+        "form": "build_reason",
+        "reasons": null,
+        "parts": [
+          "It is more",
+          "because",
+          "8 > 6"
+        ]
+      },
+      "out": {
+        "ask": {
+          "form": "build_reason",
+          "choices": [
+            "It is more",
+            "because",
+            "8 > 6"
+          ]
+        }
+      }
+    },
+    {
+      "id": "4th-5th with no parts yet: skipped",
+      "fn": "thinkingAsk",
+      "in": {
+        "form": "build_reason",
+        "reasons": [
+          "a",
+          "b"
+        ],
+        "parts": null
+      },
+      "out": {
+        "ask": null
       }
     }
   ]

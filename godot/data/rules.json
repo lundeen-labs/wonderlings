@@ -141,6 +141,53 @@
       "tag": "O",
       "why": "after that every 3rd practice question is a held look-alike"
     },
+    "MIX_LOOK_ALIKES": {
+      "value": [
+        [
+          "fluency.add_within_20",
+          "subtraction.within_20"
+        ],
+        [
+          "subtraction.take_away_10",
+          "subtraction.missing_addend"
+        ],
+        [
+          "area.multiply",
+          "area.perimeter"
+        ],
+        [
+          "reading.phon.vowels",
+          "reading.phon.vowel_r"
+        ],
+        [
+          "reading.phon.digraphs",
+          "reading.phon.silent"
+        ]
+      ],
+      "tag": "O",
+      "why": "pairs of skills that look alike and are worth telling apart once both are held; here so both engines mix the same pairs"
+    },
+    "MIX_NO_MIX_GROUPS": {
+      "value": {
+        "letter_sounds": [
+          "reading.phon.letter_sound",
+          "reading.phon.cvc_build",
+          "reading.phon.vowels",
+          "reading.phon.digraphs",
+          "reading.phon.vowel_r",
+          "reading.phon.silent"
+        ],
+        "words": [
+          "reading.words.sight",
+          "reading.words.decode",
+          "reading.words.multisyllable",
+          "reading.words.odd_2",
+          "reading.words.two_meanings"
+        ]
+      },
+      "tag": "E",
+      "why": "new letter sounds and new words are never mixed with each other while either is being learned"
+    },
     "MASTERY_THRESHOLD": {
       "value": 0.95,
       "tag": "kept",
@@ -256,6 +303,11 @@
       "value": 15,
       "tag": "O",
       "why": "or 15 questions, whichever comes first"
+    },
+    "ROUND_OFFER_AFTER": {
+      "value": 4,
+      "tag": "O",
+      "why": "a practice round is offered only after this many questions of the visit, so a visit opens on the place's own work"
     },
     "THINK_EVERY": {
       "value": 5,

@@ -6,6 +6,7 @@
 
 import type { SkillId } from "../core/types";
 import { R } from "./constants";
+import { NO_MIX_GROUPS } from "./lookAlikes";
 
 /** What a skill practises: facts, words, or anything else (no rounds). */
 export type RoundKind = "facts" | "words" | "other";
@@ -13,6 +14,20 @@ export type RoundKind = "facts" | "words" | "other";
 /** Whether a round may be offered for a skill now. */
 export function roundOffered(_skill: SkillId, kind: RoundKind, held: boolean, offeredThisSession: boolean): boolean {
   return kind !== "other" && held && !offeredThisSession;
+}
+
+/**
+ * What a skill practises, from the kinds of question it has: facts when every one is a number-fact question (the
+ * fact pad), words when it is one of the word skills, else other. A skill with no questions practises nothing.
+ */
+export function roundKindFor(skill: SkillId, itemTypes: readonly string[]): RoundKind {
+  if (itemTypes.length > 0 && itemTypes.every((t) => t === "fact_recall")) return "facts";
+  return NO_MIX_GROUPS.words.includes(skill) ? "words" : "other";
+}
+
+/** Whether a round may be offered now: `roundOffered`, and only after ROUND_OFFER_AFTER questions of the visit. */
+export function roundOfferNow(servedThisVisit: number, kind: RoundKind, held: boolean, offeredThisSession: boolean): boolean {
+  return servedThisVisit >= R.ROUND_OFFER_AFTER && roundOffered("", kind, held, offeredThisSession);
 }
 
 /** Whether a round is over: about a minute inside, or 15 questions. */

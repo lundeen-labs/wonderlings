@@ -48,6 +48,25 @@ export const RULES = {
   CPA_FALLBACK_MISSES: rule(2, "kept", "misses on one question before stepping one stage toward objects"),
   MIX_ALONE_QUESTIONS: rule(6, "E+O", "a new skill plays alone for its first 6 counted questions"),
   MIX_EVERY: rule(3, "O", "after that every 3rd practice question is a held look-alike"),
+  MIX_LOOK_ALIKES: rule(
+    [
+      ["fluency.add_within_20", "subtraction.within_20"],
+      ["subtraction.take_away_10", "subtraction.missing_addend"],
+      ["area.multiply", "area.perimeter"],
+      ["reading.phon.vowels", "reading.phon.vowel_r"],
+      ["reading.phon.digraphs", "reading.phon.silent"],
+    ] as const,
+    "O",
+    "pairs of skills that look alike and are worth telling apart once both are held; here so both engines mix the same pairs",
+  ),
+  MIX_NO_MIX_GROUPS: rule(
+    {
+      letter_sounds: ["reading.phon.letter_sound", "reading.phon.cvc_build", "reading.phon.vowels", "reading.phon.digraphs", "reading.phon.vowel_r", "reading.phon.silent"],
+      words: ["reading.words.sight", "reading.words.decode", "reading.words.multisyllable", "reading.words.odd_2", "reading.words.two_meanings"],
+    } as const,
+    "E",
+    "new letter sounds and new words are never mixed with each other while either is being learned",
+  ),
   MASTERY_THRESHOLD: rule(0.95, "kept", "learned step one: chance known at or above 95%"),
   MASTERY_MIN_ITEMS: rule(4, "kept", "learned step one: 4 different questions right first try, one from the hardest third"),
   MASTERY_HARD_FROM: rule({ num: 2, den: 3 } as const, "kept", "the hard question of step one comes from the last third of the skill's questions (index from floor((n-1)*2/3))"),
@@ -86,6 +105,7 @@ export const RULES = {
   LEVEL_COST_PER_HALF: rule(0.05, "O", "each half grade a question sits above the place's level costs this much in the item choice"),
   ROUND_MAX_MS: rule(60000, "E", "a practice round lasts about a minute, measured inside and never shown"),
   ROUND_MAX_QUESTIONS: rule(15, "O", "or 15 questions, whichever comes first"),
+  ROUND_OFFER_AFTER: rule(4, "O", "a practice round is offered only after this many questions of the visit, so a visit opens on the place's own work"),
   THINK_EVERY: rule(5, "E+O", "about 1 question in 5 is a thinking question"),
   THINK_STEPS: rule(
     ["guess_first", "show_why", "compare_two", "change_one", "find_mistake"] as const,

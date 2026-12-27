@@ -56,13 +56,45 @@ static func mix_slot(counted_on_new: int, practice_since_mix: int, look_alikes: 
 	return null
 
 
+## The look-alikes of a skill, in list order (web lookAlikesOf; the pairs live in rules.json).
+static func look_alikes_of(skill: String) -> Array:
+	var out := []
+	for pair in Rules.value("MIX_LOOK_ALIKES"):
+		if pair[0] == skill:
+			out.append(pair[1])
+		elif pair[1] == skill:
+			out.append(pair[0])
+	return out
+
+
+## Whether a skill is in a no-mix group (new letter sounds, new words).
+static func is_no_mix(skill: String) -> bool:
+	for group in (Rules.value("MIX_NO_MIX_GROUPS") as Dictionary).values():
+		if skill in group:
+			return true
+	return false
+
+
+## What a skill practises (web roundKindFor): "facts" when every question is a fact-pad one, "words" for a
+## word skill, else "other".
+static func round_kind_for(skill: String, item_types: Array) -> String:
+	if not item_types.is_empty() and item_types.all(func(t): return t == "fact_recall"):
+		return "facts"
+	return "words" if skill in Rules.value("MIX_NO_MIX_GROUPS").words else "other"
+
+
+## Whether a round may be offered now: round_offered, and only after ROUND_OFFER_AFTER questions of the visit.
+static func round_offer_now(served: int, kind: String, held: bool, offered: bool) -> bool:
+	return served >= Rules.num("ROUND_OFFER_AFTER") and round_offered(kind, held, offered)
+
+
 ## Whether a practice round may be offered: facts or words, once held, once a session.
 static func round_offered(kind: String, held: bool, offered_this_session: bool) -> bool:
 	return kind != "other" and held and not offered_this_session
 
 
 ## The worked rounds a skill's first question opens with (web workedRoundsFor): NEW_SKILL_WORKED_ROUNDS when the
-## child never met the skill, none when met before or probably known. Godot serves no worked rounds yet.
+## child never met the skill, none when met before or probably known.
 static func worked_rounds_for(met_before: bool, stage: Variant) -> int:
 	return 0 if met_before or stage == "probably" else Rules.num("NEW_SKILL_WORKED_ROUNDS")
 

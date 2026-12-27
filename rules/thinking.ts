@@ -48,3 +48,22 @@ export function thinkingForm(grade: ActivityGrade): ThinkForm {
 export function thinkingLine(step: ThinkStep, childThinks: string): string {
   return `${THINK_NAMES[step]}: ${childThinks}`;
 }
+
+/** What a thinking question asks for beyond the board: nothing (tap or move), reasons to pick from, or parts to build. */
+export interface ThinkAsk {
+  form: ThinkForm;
+  /** pick_reason: the 2 or 3 reasons offered; build_reason: the sentence parts, in the order authored. */
+  choices?: readonly string[];
+}
+
+/**
+ * The ask for a grade's form, or null when the row has no content for it yet (step 5 authors reasons and sentence
+ * parts): K-1 answer on the board; 2-3 pick from the first 2 or 3 of the row's reasons; 4-5 build the reason from
+ * its parts. A form without its content is skipped, so the share stays about 1 in 5 and nothing is forced.
+ */
+export function thinkingAsk(form: ThinkForm, reasons: readonly string[] | undefined, parts: readonly string[] | undefined): ThinkAsk | null {
+  const [fewest, most] = R.THINK_REASON_CHOICES;
+  if (form === "tap_or_move") return { form };
+  if (form === "pick_reason") return reasons && reasons.length >= fewest ? { form, choices: reasons.slice(0, most) } : null;
+  return parts && parts.length >= fewest ? { form, choices: [...parts] } : null;
+}

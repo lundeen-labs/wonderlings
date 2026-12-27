@@ -27,10 +27,14 @@ export interface LevelBook {
 
 /** One place's activity rows, as `story/activities` holds them (only the fields the levels read). */
 export interface PlaceRow {
+  id: string;
   grade: ActivityGrade;
   skill: SkillId;
   covers?: readonly SkillId[];
+  buildsOn?: SkillId; // a NEW row's skill underneath
   childThinks: string; // the thinking question's line
+  reasons?: readonly string[]; // 2nd-3rd thinking: reasons to pick from (step 5)
+  reasonParts?: readonly string[]; // 4th-5th thinking: parts to build the reason from (step 5)
 }
 
 /**

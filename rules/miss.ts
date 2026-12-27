@@ -20,6 +20,15 @@ export function offerAfterMiss(recentFirstTryMisses: readonly string[], cpaNow: 
   return underneath === null ? null : { kind: "underneath", skill: underneath };
 }
 
+/**
+ * The offer if the current question is missed first try: the first-try misses of the skill's level window (the
+ * answers since its level last moved) plus this question, through `offerAfterMiss`.
+ */
+export function offerOnMiss(window: readonly { item: string; right: boolean }[], itemId: string, cpaNow: CpaLevel, underneath: SkillId | null): Offer {
+  const misses = window.filter((c) => !c.right).map((c) => c.item);
+  return offerAfterMiss([...misses, itemId], cpaNow, underneath);
+}
+
 /** The bits of an activity row the skill-underneath rule reads. */
 export interface UnderneathRow {
   skill: SkillId;

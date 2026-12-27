@@ -3,7 +3,8 @@
  * its tag and reason) and `godot/data/rule_cases.json` (the shared rule cases, `rules/cases.json`, copied as
  * they are). Godot reads them through `godot/scripts/rules/`. Written by `npm run godot:data`; the drift guard
  * is `godot-rules.test.ts`. The same script writes `story/activities/placeRows.json`, the slim per-place rows the
- * web session reads for levels and thinking lines (grade, skill, covered skills, "child thinks" line), so the
+ * web session reads for levels, offers and thinking lines (id, grade, skill, covered skills, builds-on, "child thinks"
+ * line and the step 5 reason hooks), so the
  * full curriculum table never has to be fetched to play. `godot/data/warmup.json` holds the math warm-up's
  * questions by level and its score-free thank-yous (`placement/placement.ts`), so Godot's warm-up asks the same.
  */
@@ -34,12 +35,33 @@ export function buildWarmupExport(): unknown {
   return { version: WARMUP_EXPORT_VERSION, items, acks: [...WARMUP_ACKS] };
 }
 
-/** One place's rows as the web session reads them (`shell/sessionLevels.ts` PlaceRow), in table order. */
-export function buildPlaceRowsExport(): Record<string, { grade: string; skill: string; covers?: string[]; childThinks: string }[]> {
-  const out: Record<string, { grade: string; skill: string; covers?: string[]; childThinks: string }[]> = {};
+/** One place's row as the web session reads it (`shell/sessionLevels.ts` PlaceRow). */
+export interface PlaceRowExport {
+  id: string;
+  grade: string;
+  skill: string;
+  covers?: string[];
+  buildsOn?: string;
+  childThinks: string;
+  reasons?: string[];
+  reasonParts?: string[];
+}
+
+/** One place's rows as the web session reads them, in table order: optional fields only when the row has them. */
+export function buildPlaceRowsExport(): Record<string, PlaceRowExport[]> {
+  const out: Record<string, PlaceRowExport[]> = {};
   for (const r of ACTIVITIES) {
     out[r.place] ??= [];
-    out[r.place].push({ grade: r.grade, skill: r.skill, ...(r.covers?.length ? { covers: [...r.covers] } : {}), childThinks: r.childThinks });
+    out[r.place].push({
+      id: r.id,
+      grade: r.grade,
+      skill: r.skill,
+      ...(r.covers?.length ? { covers: [...r.covers] } : {}),
+      ...(r.buildsOn ? { buildsOn: r.buildsOn } : {}),
+      childThinks: r.childThinks,
+      ...(r.reasons?.length ? { reasons: [...r.reasons] } : {}),
+      ...(r.reasonParts?.length ? { reasonParts: [...r.reasonParts] } : {}),
+    });
   }
   return out;
 }
