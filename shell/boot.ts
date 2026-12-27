@@ -173,7 +173,7 @@ export async function loadChildSummaries(device: IDBPDatabase<WonderlingsDB>, ro
  */
 export async function openChild(device: IDBPDatabase<WonderlingsDB>, row: ChildRow): Promise<{ db: IDBPDatabase<WonderlingsDB>; state: ChildState }> {
   const db = row.dbName === DB_NAME ? device : await openChildDB(row);
-  await syncHeldLands(db);
+  void syncHeldLands(db).catch(() => undefined); // fills an older save's held lands; nothing on the first screen waits for it
   return { db, state: await loadChildState(db, await loadChildSettings(device, db)) };
 }
 
