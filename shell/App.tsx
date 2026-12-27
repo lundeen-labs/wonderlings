@@ -6,19 +6,15 @@ import type { Grade, RendererProps } from "../player/kernel";
 import { registerRenderer } from "../player/registry";
 import { useDocumentFlags, useReducedMotion } from "../a11y/motion";
 import { createSession, type Session } from "./session";
+import { type ChildState, loadChildState, NAME_ASKED_KEY, STORY_SEEN_KEY } from "./boot"; // one child's state, read at boot, restore and switch
 import {
   openWonderlingsDB,
-  getCollection,
-  getSetting,
   putSetting,
-  getProfile, // the child's name row
   putProfile, // save the name
   deleteProfile, // remove the name and its recording together
-  getNameAudio, // the grown-up's recording of the name
   putNameAudio, // save the recording
   deleteNameAudio, // remove the recording only
   getOwnedRewards, // every sticker, character, background and theme earned
-  getChoices, // the child's picks (background, theme, buddy)
   putChoice, // save one pick
   type WonderlingsDB,
   type NameAudioRow,
@@ -31,7 +27,7 @@ import { applyTheme } from "../rewards/applyTheme"; // sets the chosen colour th
 import { rewardById } from "../rewards/rewardCatalog"; // a reward's name and picture, by id
 import { rewardArtUrl } from "../rewards/rewardArt"; // the URL of a reward's picture
 import { exportSnapshot, importSnapshot } from "../persistence/transfer";
-import { loadSettings, saveSettings, DEFAULT_SETTINGS, soundLevels, type Settings } from "../settings/settings";
+import { saveSettings, DEFAULT_SETTINGS, soundLevels, type Settings } from "../settings/settings";
 import { SoundButton } from "../audio/VolumeControl";
 import { setMasterVolume } from "../audio/volume";
 import { playSfx, previewSound, setAudioView, setSoundPrefs, soundscapeOn } from "../audio/sound"; // music and effects in every land
@@ -39,10 +35,9 @@ import WorldMapView from "../worldmap/WorldMapView";
 import { FriendshipMoment } from "../rewards/FriendshipMoment";
 import { JungleBackdrop, type JungleVariant, REGION_VARIANT } from "../game/environment";
 import { GearIcon, HostSpeech, jungleButton, useTapWiggle } from "../game/environment/ui";
-import { needsPlacement, seedPlacement } from "../placement/placement";
+import { seedPlacement } from "../placement/placement";
 import type { MasteryState } from "../mastery/select";
-import { isDueForReview } from "../mastery/retention";
-import { dueBeats, localDay, nextBeat, storyState } from "../story/progress";
+import { localDay, nextBeat, storyState } from "../story/progress";
 import { StoryMoment } from "../story/StoryMoment";
 import type { Beat } from "../story/types";
 import { regionUnlocked } from "../worldmap/WorldMapView";
@@ -113,9 +108,6 @@ warmRenderers();
 
 type View = "name" | "name-edit" | "placement" | "home" | "activity" | "sandbox" | "collection" | "journal" | "parent" | "settings" | "world" | "land"; // "world": the World map; "land": a land's page; "name": first launch; "name-edit": from the grown-ups' hub
 
-/** The settings-store key saying the name screen has been shown once (true even when the grown-up skipped it). */
-const NAME_ASKED_KEY = "nameAsked";
-
 /** The Jungle map's one instruction, with the child's name when there is one. */
 const MAP_GREETING = "Tap a place to play, {name}!"; // "Tap a place to play!" with no name
 
@@ -152,31 +144,6 @@ const ParentalGate = lazy(() => import("../parent/ParentalGate")); // the grown-
 const ParentArea = lazy(() => import("../parent/ParentArea")); // the grown-ups' hub: backup, restore, World key
 const CoPlayCards = lazy(() => import("../parent/CoPlayCards")); // play-together cards in the grown-ups' hub
 const SettingsView = lazy(() => import("../settings/SettingsView")); // calm, motion and sound settings
-
-/** The settings-store key holding the story moments already shown (story/progress.ts beat keys). */
-const STORY_SEEN_KEY = "storySeen";
-
-/**
- * The story's saved memory: the moments already shown, and the mastered skills due for review.
- * A learner from before the story existed (progress but no saved moments) is not greeted with a
- * backlog of thank-yous: the moments already earned count as seen; the prologue still plays.
- */
-async function loadStoryMemory(
-  db: IDBPDatabase<WonderlingsDB>,
-  masteryRows: readonly { skill: SkillId; pKnown: number; lastSeenAt?: number }[],
-  ownedIds: readonly string[],
-): Promise<{ seen: Set<string>; due: Set<SkillId> }> {
-  const raw = await getSetting(db, STORY_SEEN_KEY);
-  const now = Date.now();
-  const due = new Set(
-    masteryRows.filter((r) => r.lastSeenAt !== undefined && isDueForReview({ pKnown: r.pKnown }, now - (r.lastSeenAt ?? now))).map((r) => r.skill),
-  );
-  if (Array.isArray(raw)) return { seen: new Set(raw.filter((k): k is string => typeof k === "string")), due };
-  const pKnown = Object.fromEntries(masteryRows.map((r) => [r.skill, r.pKnown]));
-  const earned = new Set(WONDERLINGS.filter((m) => ownedIds.includes(m.id)).map((m) => m.skill));
-  const backlog = dueBeats({ pKnown, earned }).filter((b) => b.kind === "place_helped" || b.kind === "land_helped").map((b) => b.key);
-  return { seen: new Set(backlog), due };
-}
 
 /**
  * Every screen but the map (which draws its own, to steer the parallax camera) stands in front of
@@ -264,46 +231,34 @@ export default function App() {
   const [choices, setChoices] = useState<Choices>({}); // background, theme and buddy picks
   const backgroundId = effectiveChoice(choices, "background"); // the background in effect (the jungle path by default)
 
+  /** Show one child's state: every piece the shell keeps for the child, and the chosen colours. */
+  const applyChildState = useCallback((state: ChildState) => {
+    setSettings(state.settings);
+    setMastery(state.mastery);
+    setOwned(state.owned);
+    setStorySeen(state.storySeen);
+    setDueReview(state.dueReview);
+    setChildName(state.childName); // the name the characters say
+    setNameAudio(state.nameAudio); // the grown-up's voice for it
+    setRewardIds(state.rewardIds); // what My Jungle shows as owned
+    setChoices(state.choices); // the background, theme and buddy in effect
+    applyTheme(effectiveChoice(state.choices, "theme") ?? "theme.default"); // the chosen colours, from the first frame
+  }, []);
+
   // Boot: open the DB once, load settings + mastery + collection for the home screen.
   useEffect(() => {
     let live = true;
     (async () => {
       const database = await openWonderlingsDB();
-      const loadedSettings = await loadSettings(database);
-      const masteryRows = await database.getAll("mastery");
-      const m: MasteryState = {};
-      for (const row of masteryRows) m[row.skill] = { pKnown: row.pKnown };
-      const collected = await getCollection(database);
-      const { seen, due } = await loadStoryMemory(database, masteryRows, collected.map((c) => c.id));
-      const attempts = await database.count("attempts");
-      const profile = await getProfile(database); // the child's name, when given
-      const recording = await getNameAudio(database); // its recording, when made
-      const nameAsked = (await getSetting(database, NAME_ASKED_KEY)) === true; // the name screen has been shown before
-      const ownedRewards = await getOwnedRewards(database); // every reward earned so far
-      const picks = (await getChoices(database)) as Choices; // the child's saved picks
+      const state = await loadChildState(database); // settings, mastery, rewards, name and the first screen
       if (!live) {
         database.close();
         return;
       }
       dbRef.current = database;
-      setSettings(loadedSettings);
-      setMastery(m);
-      setOwned(new Set(collected.map((c) => c.id)));
-      setStorySeen(seen);
-      setDueReview(due);
-      setChildName(profile?.name ?? null); // the name the characters say
-      setNameAudio(recording); // the grown-up's voice for it
-      setRewardIds(new Set(ownedRewards.map((r) => r.id))); // what My Jungle shows as owned
-      setChoices(picks); // the background, theme and buddy in effect
-      applyTheme(effectiveChoice(picks, "theme") ?? "theme.default"); // the chosen colours, from the first frame
-      const placement = needsPlacement({
-        placementDone: loadedSettings.placementDone,
-        masteryRows: masteryRows.length,
-        attempts,
-      }); // a first launch still owes the warm-up
-      afterNameRef.current = placement ? "placement" : "home"; // where the name screen goes next
-      if (!profile && !nameAsked) setView("name"); // first launch: the grown-up is asked for the name once, before anything else
-      else if (placement) setView("placement"); // then the child's warm-up
+      applyChildState(state);
+      afterNameRef.current = state.afterName; // where the name screen goes next
+      setView(state.firstView); // first launch: the name, then the warm-up; else the map
       setReady(true);
     })();
     return () => {
@@ -312,7 +267,7 @@ export default function App() {
       dbRef.current = null;
       sessionRef.current = null;
     };
-  }, []);
+  }, [applyChildState]);
 
   const reducedMotion = (osReducedMotion && !settings.playMotion) || settings.reducedMotion;
 
@@ -573,24 +528,8 @@ export default function App() {
     const db = dbRef.current;
     if (!db) return;
     await importSnapshot(db, JSON.parse(await file.text()));
-    // Re-read everything the restore replaced.
-    const masteryRows = await db.getAll("mastery");
-    const m: MasteryState = {};
-    for (const row of masteryRows) m[row.skill] = { pKnown: row.pKnown };
-    setMastery(m);
-    const collected = await getCollection(db);
-    setOwned(new Set(collected.map((c) => c.id)));
-    setSettings(await loadSettings(db));
-    const { seen, due } = await loadStoryMemory(db, masteryRows, collected.map((c) => c.id));
-    setStorySeen(seen);
-    setDueReview(due);
-    setChildName((await getProfile(db))?.name ?? null); // the name, as the backup left it
-    setNameAudio(await getNameAudio(db)); // and its recording
-    setRewardIds(new Set((await getOwnedRewards(db)).map((r) => r.id))); // the restored rewards
-    const picks = (await getChoices(db)) as Choices; // the restored picks
-    setChoices(picks); // in effect at once
-    applyTheme(effectiveChoice(picks, "theme") ?? "theme.default"); // with their colours
-  }, []);
+    applyChildState(await loadChildState(db)); // re-read everything the restore replaced
+  }, [applyChildState]);
 
   const calm = settings.calmMode;
   const buddyItem = choices.companion ? rewardById(choices.companion) : undefined; // the buddy picked in My Jungle

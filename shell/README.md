@@ -34,6 +34,7 @@ Every domain: `content/`, `mastery/`, `persistence/` (db + transfer), `player/`,
 
 Transitioned to active multi-land shell (`App.tsx`, `App.test.tsx`, `session.ts`, `session.test.ts`, `treetopsSession.test.ts`).
 
+- **`boot.ts`**, `boot.test.ts` — one child's state for the shell (`loadChildState`: settings, mastery, rewards, name, story memory and the first screen), read at boot and after a restore; also `loadStoryMemory` and the `nameAsked` / `storySeen` settings keys.
 - **`usePlaceSuggestion.ts`**, `usePlaceSuggestion.test.tsx` — the map's suggested place and the on-ramp offer (`mastery/pick.ts`); reads the two places played last from the attempt log once.
 - **`OnRampOffer.tsx`**, `OnRampOffer.test.tsx` — the offer card in play, said by the animal of the place being played.
 - **`LevelBanner.tsx`**, `LevelBanner.test.tsx` — the endless-play cue ("Bonus play", a "Tricky one" tag on a stretch level) over the play screen; never a level number, count, score, streak or timer.
