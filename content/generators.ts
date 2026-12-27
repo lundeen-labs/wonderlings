@@ -73,8 +73,8 @@ export function factRecallItems(): Activity[] {
     });
   }
   // 2. Subtraction facts within 20. They are Kelp Forest's (Coral Reef, `subtraction.within_20`), not Lily
-  // Pond's, which keeps addition facts only (docs/curriculum/land-alignment.md). Their skill is charted, not
-  // live, so `content/index.ts` holds them out of the served pool until the Reef opens.
+  // Pond's, which keeps addition facts only (docs/curriculum/land-alignment.md). They keep the ids main
+  // served at Lily Pond and play at Kelp Forest in Otto's words, so a save's solves and fact reviews still count.
   for (let a = 0; a <= 20; a++) {
     for (let b = 0; b <= 10; b++) {
       if (a - b < 0) continue;
@@ -84,6 +84,7 @@ export function factRecallItems(): Activity[] {
         fact: [a, "-", b],
         skills: ["subtraction.within_20"],
         cpa: "abstract",
+        place: "kelp_forest",
         promptAudio: `fact.${a}.sub.${b}`,
         misconceptionTags: PRODUCIBLE_TAGS.fact_recall,
       });

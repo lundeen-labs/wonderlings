@@ -1,6 +1,6 @@
 import type { IDBPDatabase } from "idb";
 import type { Activity, Attempt, SkillId } from "../core/types";
-import { CONTENT, WAITING_CONTENT } from "../content/index";
+import { CONTENT, RETIRED_CONTENT, WAITING_CONTENT } from "../content/index";
 import { generateEndlessActivity } from "../content/endless"; // endless adaptive play past a place's mastery
 import { BKT_DEFAULTS, RECENT_ITEM_WINDOW } from "../core/constants";
 import { type BktParams, initBkt, isMastered, updateBkt } from "../mastery/bkt";
@@ -111,7 +111,7 @@ export async function createSession(
   // attempt counts under its item's skills as they are now, not as logged: an old save's subtraction
   // facts were logged under fluency.add_within_20 and must not count toward it. An item that is gone
   // keeps its logged skills, and `rangeShown`/`rungCost` then ignore it (it is on no current ladder).
-  const skillsNow = new Map([...CONTENT, ...WAITING_CONTENT].map((c) => [c.id, c.skills]));
+  const skillsNow = new Map([...CONTENT, ...WAITING_CONTENT, ...RETIRED_CONTENT].map((c) => [c.id, c.skills]));
   const solved = solvedFromAttempts(attempts.map((a) => ({ ...a, skills: skillsNow.get(a.activityId) ?? a.skills })));
 
   const collectionRows = await database.getAll("collection");
@@ -132,6 +132,9 @@ export async function createSession(
   const placeSkills = regionSkills ? [...regionSkills].filter((s) => basePool.some((c) => c.skills.includes(s))) : [];
 
   const ladders = skillLadders(CONTENT);
+  // Items a save can hold that are no longer served (waiting or retired): their right answers still count
+  // toward their skill's range, so no player loses headway when an item stops being served.
+  const keptLadders = skillLadders([...WAITING_CONTENT, ...RETIRED_CONTENT]);
   const recent: string[] = [];
   let sinceReview = 0;
 
@@ -139,7 +142,7 @@ export async function createSession(
   function nextState(skill: SkillId, item: Activity, correct: boolean, solvedNow: typeof solved) {
     const before = mastery[skill] ?? initBkt();
     const after = updateBkt(before, correct, bktParamsFor(item));
-    return { pKnown: gatedPKnown(before.pKnown, after.pKnown, rangeShown(skill, solvedNow, ladders)) };
+    return { pKnown: gatedPKnown(before.pKnown, after.pKnown, rangeShown(skill, solvedNow, ladders, keptLadders)) };
   }
 
   /** The solved sets as they would be after `item` is answered (right or not). */
@@ -218,7 +221,7 @@ export async function createSession(
       undefined,
       (a) => expectedSuccess(elo, a.id),
       bypassLocks,
-      (a) => rungCost(a, solved, ladders),
+      (a) => rungCost(a, solved, ladders, keptLadders),
       tieBreak,
     );
     const reviewItem = pickReview(nowMs);

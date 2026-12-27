@@ -34,6 +34,18 @@ describe("mastery evidence", () => {
     expect(rungCost(items[0], stale, ladders)).toBe(rungCost(items[0], solved(9), ladders)); // the rung is set by t:9 alone
   });
 
+  it("counts a kept (no longer served) item a save solved toward the range, but never as the hardest third", () => {
+    const kept = new Map([["number_sense.count", ["old:1", "old:2", "old:3"]]]);
+    const withOld = solvedFromAttempts(
+      ["old:1", "old:2", "old:3", "t:2"].map((activityId) => ({ activityId, skills: ["number_sense.count"], correct: true })),
+    );
+    expect(rangeShown("number_sense.count", withOld, ladders)).toBe(false); // without the kept list: one current item
+    expect(rangeShown("number_sense.count", withOld, ladders, kept)).toBe(false); // four items, none from the hardest third
+    withOld.get("number_sense.count")?.add("t:9");
+    expect(rangeShown("number_sense.count", withOld, ladders, kept)).toBe(true);
+    expect(rungCost(items[8], withOld, ladders, kept)).toBeLessThan(rungCost(items[8], withOld, ladders)); // the old solves move the rung up
+  });
+
   it("holds P(known) just under the threshold until the range is shown, and never un-masters", () => {
     expect(gatedPKnown(0.9, 0.98, false)).toBeLessThan(MASTERY_THRESHOLD);
     expect(gatedPKnown(0.9, 0.98, true)).toBe(0.98);

@@ -312,6 +312,25 @@ describe("each place serves only its own idea", () => {
       s.close();
     }
   });
+  it("an old save's due subtraction fact comes back for review at Kelp Forest", async () => {
+    const db = await openWonderlingsDB();
+    await importSnapshot(db, {
+      version: 2,
+      mastery: [{ skill: "subtraction.within_20", pKnown: 0.97, lastSeenAt: 100 }],
+      facts: [{ factId: "fact:7-3", stability: 3, difficulty: 5, lastReviewedAt: 100, dueAt: 200, reps: 2 }],
+      collection: [],
+      attempts: [{ activityId: "fact:7-3", skills: ["fluency.add_within_20"], correct: true, predicted: 0.6, ts: 100 }],
+    });
+    db.close();
+    const s = track(await createSession(undefined, "kelp_forest", () => 30 * 86_400_000, true));
+    const seen: string[] = [];
+    for (let i = 0; i < 12 && s.current(); i++) {
+      seen.push(s.current()?.id ?? "");
+      await s.submit({ correct: true });
+    }
+    expect(seen).toContain("fact:7-3");
+  });
+
   it("an old save's subtraction facts, logged under adding, are no evidence for adding's range", async () => {
     const db = await openWonderlingsDB();
     await importSnapshot(db, {

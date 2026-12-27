@@ -187,16 +187,18 @@ export const CONTENT: Activity[] = ALL_CONTENT.filter(isLiveItem);
 assertKindFloors(CONTENT); // fail the build on a served kind with fewer items than its floor
 
 /**
- * Items held out of `CONTENT`: those whose skill is only charted, and the older Jungle items whose skill is
- * now another place's: Kelp Forest's subtraction facts (`subtraction.within_20`) and Hammock Hollow's hops
- * of 2 or more (`operations.join_separate_10`). Those two places serve their own items; the old ids stay
- * defined, so no save loses one. docs/curriculum/land-alignment.md gives each its one home.
+ * Items held out of `CONTENT`: those whose skill is only charted, and Banana Grove's old hops of 2 or more,
+ * now Hammock Hollow's `operations.join_separate_10`. Hammock Hollow plays number bonds, not a number line,
+ * so the hops wait; the ids stay defined, so no save loses one, and a hop a save solved still counts toward
+ * the skill's range (`keptLadders` in `shell/session.ts`). docs/curriculum/land-alignment.md gives each its
+ * one home. (The old subtraction facts play at Kelp Forest: they carry `place: "kelp_forest"`.)
  */
 export const WAITING_CONTENT: Activity[] = ALL_CONTENT.filter((item) => !isLiveItem(item));
 
 /**
  * Items no longer served by any place, kept with their ids so a save that names one still finds it:
  * Seesaw River's 50 old plain-sum balance items (`savedBalanceItems`). Validated like every other item.
+ * A save's right answers on them still count toward `equality.relation`'s range (`keptLadders`).
  */
 export const RETIRED_CONTENT: Activity[] = savedBalanceItems();
 validateContent(RETIRED_CONTENT);

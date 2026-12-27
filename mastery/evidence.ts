@@ -60,14 +60,26 @@ function solvedOnLadder(skill: SkillId, solved: Solved, ladder: readonly string[
   return n;
 }
 
+/**
+ * Each skill's kept items: ids a save can hold that are no longer served (waiting or retired), tagged with
+ * the skill as it is now. A right answer on one still counts as a different item of the skill, so a
+ * player's headway is not lost when an item stops being served; it never counts as the hardest third.
+ */
+const NO_KEPT: Ladders = new Map();
+
+/** Right answers on `skill`'s current items plus its kept ones. */
+function solvedWithKept(skill: SkillId, solved: Solved, ladder: readonly string[], kept: Ladders): number {
+  return solvedOnLadder(skill, solved, ladder) + solvedOnLadder(skill, solved, kept.get(skill) ?? []);
+}
+
 /** Whether `skill` has been answered right across its range (see the module comment). */
-export function rangeShown(skill: SkillId, solved: Solved, ladders: Ladders): boolean {
+export function rangeShown(skill: SkillId, solved: Solved, ladders: Ladders, kept: Ladders = NO_KEPT): boolean {
   const ladder = ladders.get(skill);
   if (!ladder || ladder.length === 0) return true;
   const done = solved.get(skill);
   if (!done) return false;
   const need = Math.min(MASTERY_MIN_ITEMS, ladder.length);
-  if (solvedOnLadder(skill, solved, ladder) < need) return false;
+  if (solvedWithKept(skill, solved, ladder, kept) < need) return false;
   const hardFrom = Math.floor(((ladder.length - 1) * 2) / 3);
   return ladder.some((id, i) => i >= hardFrom && done.has(id));
 }
@@ -87,12 +99,12 @@ export function gatedPKnown(before: number, after: number, shown: boolean): numb
  * plus a penalty for an item already solved. Added to the success-band distance, so within one skill
  * the learner climbs instead of replaying item 1, while across skills the band still decides.
  */
-export function rungCost(item: Activity, solved: Solved, ladders: Ladders): number {
+export function rungCost(item: Activity, solved: Solved, ladders: Ladders, kept: Ladders = NO_KEPT): number {
   let cost = 0;
   for (const s of item.skills) {
     const ladder = ladders.get(s);
     if (!ladder || ladder.length < 2) continue;
-    const done = solvedOnLadder(s, solved, ladder);
+    const done = solvedWithKept(s, solved, ladder, kept);
     const target = Math.round(Math.min(1, done / (MASTERY_MIN_ITEMS - 1)) * (ladder.length - 1));
     const at = ladder.indexOf(item.id);
     if (at >= 0) cost += (Math.abs(at - target) / (ladder.length - 1)) * RUNG_WEIGHT;

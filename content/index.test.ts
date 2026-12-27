@@ -147,10 +147,18 @@ describe("one idea, one place", () => {
     }
   });
 
-  it("keeps the moved items waiting for their own places, out of the session", () => {
+  it("serves main's old subtraction facts at Kelp Forest, under their ids", () => {
+    const facts = CONTENT.filter((item) => /^fact:\d+-\d+$/.test(item.id));
+    expect(facts).toHaveLength(176);
+    for (const item of facts) {
+      expect(item.place, item.id).toBe("kelp_forest");
+      expect(item.skills, item.id).toEqual(["subtraction.within_20"]);
+    }
+  });
+
+  it("keeps the moved hops waiting for a number line of their own place, out of the session", () => {
     const waitingSkills = new Set(WAITING_CONTENT.flatMap((item) => item.skills));
-    expect([...waitingSkills].sort()).toEqual(["operations.join_separate_10", "subtraction.within_20"]);
-    expect(WAITING_CONTENT.filter((item) => item.skills.includes("subtraction.within_20"))).toHaveLength(176);
+    expect([...waitingSkills].sort()).toEqual(["operations.join_separate_10"]);
     expect(WAITING_CONTENT.filter((item) => item.skills.includes("operations.join_separate_10"))).toHaveLength(38);
     const live = new Set(CONTENT.map((item) => item.id));
     for (const item of WAITING_CONTENT) {

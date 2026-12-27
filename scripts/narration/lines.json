@@ -43209,6 +43209,134 @@
       ]
     },
     {
+      "id": "n051799cf12d1cc",
+      "text": "Splish! 0 - 0 = 0!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n17478eb25ac3a8",
+      "text": "Splish! 1 - 0 = 1!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n0ff0279cb7aa9c",
+      "text": "Splish! 1 - 1 = 0!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n1d14cc3afdca0d",
+      "text": "Splish! 10 - 0 = 10!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n0de2a3f0eac527",
+      "text": "Splish! 10 - 1 = 9!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n11e6aeae3ad0d4",
+      "text": "Splish! 10 - 10 = 0!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n1b4e3532b00f6f",
+      "text": "Splish! 10 - 2 = 8!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n028694b2dff1f4",
+      "text": "Splish! 10 - 3 = 7!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n0503f9c85c747e",
+      "text": "Splish! 10 - 4 = 6!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n1f3a522cec1314",
+      "text": "Splish! 10 - 5 = 5!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n070c8551e48d01",
+      "text": "Splish! 10 - 6 = 4!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n010fb09a74deac",
+      "text": "Splish! 10 - 7 = 3!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n0fc3fa30a9dcc2",
+      "text": "Splish! 10 - 8 = 2!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n1b83e7450a3c9c",
+      "text": "Splish! 10 - 9 = 1!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n098cff1b5604bf",
+      "text": "Splish! 11 - 0 = 11!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n1ac279884659de",
+      "text": "Splish! 11 - 1 = 10!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n1c3ccf4b918d0d",
       "text": "Splish! 11 - 10 = 1!",
       "speaker": "otto",
@@ -43387,6 +43515,22 @@
     {
       "id": "n06611cae0336a4",
       "text": "Splish! 11 take away 8 is 3. 3 otters stay!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n0e864f034f51a1",
+      "text": "Splish! 12 - 0 = 12!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n1ef3c613714f9d",
+      "text": "Splish! 12 - 1 = 11!",
       "speaker": "otto",
       "kinds": [
         "praise"
@@ -43579,6 +43723,22 @@
     {
       "id": "n0394b878b8e004",
       "text": "Splish! 12 take away 8 is 4. 4 otters stay!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n137c11794c7e93",
+      "text": "Splish! 13 - 0 = 13!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n169f74601c1477",
+      "text": "Splish! 13 - 1 = 12!",
       "speaker": "otto",
       "kinds": [
         "praise"
@@ -43779,6 +43939,22 @@
     {
       "id": "n0855596da44026",
       "text": "Splish! 13 take away 8 is 5. 5 otters stay!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n15d429b301c7b9",
+      "text": "Splish! 14 - 0 = 14!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n16481df4293c9f",
+      "text": "Splish! 14 - 1 = 13!",
       "speaker": "otto",
       "kinds": [
         "praise"
@@ -43987,6 +44163,22 @@
     {
       "id": "n1ea6c9c1de16a6",
       "text": "Splish! 14 take away 8 is 6. 6 otters stay!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n1725d324714ad1",
+      "text": "Splish! 15 - 0 = 15!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n0f7ebbee7ce178",
+      "text": "Splish! 15 - 1 = 14!",
       "speaker": "otto",
       "kinds": [
         "praise"
@@ -44209,6 +44401,30 @@
       ]
     },
     {
+      "id": "n0ed2d18e12333d",
+      "text": "Splish! 16 - 0 = 16!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n1b3fb0e840e907",
+      "text": "Splish! 16 - 1 = 15!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n0872d3a013abd7",
+      "text": "Splish! 16 - 10 = 6!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n003ec4f26d0631",
       "text": "Splish! 16 - 11 = 5!",
       "speaker": "otto",
@@ -44419,6 +44635,30 @@
     {
       "id": "n0c4a3a8652e0c7",
       "text": "Splish! 16 take away 8 is 8. 8 otters stay!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n0f01fb055099f0",
+      "text": "Splish! 17 - 0 = 17!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n1624e17d6e1f39",
+      "text": "Splish! 17 - 1 = 16!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n1091a6cbd883e5",
+      "text": "Splish! 17 - 10 = 7!",
       "speaker": "otto",
       "kinds": [
         "praise"
@@ -44641,6 +44881,30 @@
       ]
     },
     {
+      "id": "n0673ec0e05bcc8",
+      "text": "Splish! 18 - 0 = 18!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n0c1b549d49640e",
+      "text": "Splish! 18 - 1 = 17!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n03de0d04dc4ce4",
+      "text": "Splish! 18 - 10 = 8!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n07c5a3b58d61f2",
       "text": "Splish! 18 - 13 = 5!",
       "speaker": "otto",
@@ -44857,6 +45121,30 @@
       ]
     },
     {
+      "id": "n169f742ca5b744",
+      "text": "Splish! 19 - 0 = 19!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n19b1801a3676ed",
+      "text": "Splish! 19 - 1 = 18!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n0e28318bb76c09",
+      "text": "Splish! 19 - 10 = 9!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n0206b70f2cd4db",
       "text": "Splish! 19 - 2 = 17!",
       "speaker": "otto",
@@ -44921,6 +45209,54 @@
       ]
     },
     {
+      "id": "n06102489e4f883",
+      "text": "Splish! 2 - 0 = 2!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n012b6d55a68c9a",
+      "text": "Splish! 2 - 1 = 1!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n1f147cd2489f64",
+      "text": "Splish! 2 - 2 = 0!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n1086ff8a7e5565",
+      "text": "Splish! 20 - 0 = 20!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n07542196a801c5",
+      "text": "Splish! 20 - 1 = 19!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n1360fe1e7ef684",
+      "text": "Splish! 20 - 10 = 10!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n01e6084ce03a30",
       "text": "Splish! 20 - 2 = 18!",
       "speaker": "otto",
@@ -44979,6 +45315,398 @@
     {
       "id": "n08c4bc43212e38",
       "text": "Splish! 20 - 9 = 11!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n0498c38ebf35c7",
+      "text": "Splish! 3 - 0 = 3!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n101f28bb16b38b",
+      "text": "Splish! 3 - 1 = 2!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n15670a0b682bdd",
+      "text": "Splish! 3 - 2 = 1!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n030ba17c8ffd20",
+      "text": "Splish! 3 - 3 = 0!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n044b4fadfc5a4b",
+      "text": "Splish! 4 - 0 = 4!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n1a967f324776a8",
+      "text": "Splish! 4 - 1 = 3!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n14483b50c30465",
+      "text": "Splish! 4 - 2 = 2!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n0b3eae0ec0270b",
+      "text": "Splish! 4 - 3 = 1!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n0ca99a55b8a37c",
+      "text": "Splish! 4 - 4 = 0!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n04f20267c2101d",
+      "text": "Splish! 5 - 0 = 5!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n165e811d2893ba",
+      "text": "Splish! 5 - 1 = 4!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n0667169ae8102b",
+      "text": "Splish! 5 - 2 = 3!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n13e85296985be5",
+      "text": "Splish! 5 - 3 = 2!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n17876e12bb5c19",
+      "text": "Splish! 5 - 4 = 1!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n1b807e0a2e32b5",
+      "text": "Splish! 5 - 5 = 0!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n160cad65ca1b12",
+      "text": "Splish! 6 - 0 = 6!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n123ab948e731ad",
+      "text": "Splish! 6 - 1 = 5!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n09608df7a5a4c9",
+      "text": "Splish! 6 - 2 = 4!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n07ec7c0cdfe1fd",
+      "text": "Splish! 6 - 3 = 3!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n113840204da2c2",
+      "text": "Splish! 6 - 4 = 2!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n0110e5ce306c04",
+      "text": "Splish! 6 - 5 = 1!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n0446476e46b6a8",
+      "text": "Splish! 6 - 6 = 0!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n0574c959c31718",
+      "text": "Splish! 7 - 0 = 7!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n17a3e13757fe18",
+      "text": "Splish! 7 - 1 = 6!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n0ae45f297cdbc9",
+      "text": "Splish! 7 - 2 = 5!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n03d7c3b70c637a",
+      "text": "Splish! 7 - 3 = 4!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n0c87f192ac1bb9",
+      "text": "Splish! 7 - 4 = 3!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n001edbd6a774f9",
+      "text": "Splish! 7 - 5 = 2!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n09d905cc11c9a2",
+      "text": "Splish! 7 - 6 = 1!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n0e29d3fd3d61dd",
+      "text": "Splish! 7 - 7 = 0!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n133d6edc2b536b",
+      "text": "Splish! 8 - 0 = 8!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n0ae4e2b764d6c6",
+      "text": "Splish! 8 - 1 = 7!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n0c8051ce9ce678",
+      "text": "Splish! 8 - 2 = 6!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n02d4a2dc9ea408",
+      "text": "Splish! 8 - 3 = 5!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n0b5848e973aa3c",
+      "text": "Splish! 8 - 4 = 4!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n0901d4627703f9",
+      "text": "Splish! 8 - 5 = 3!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n0fd89be486d6c7",
+      "text": "Splish! 8 - 6 = 2!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n10e95d75e79abf",
+      "text": "Splish! 8 - 7 = 1!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n18305d8801bd7e",
+      "text": "Splish! 8 - 8 = 0!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n0f26771370597b",
+      "text": "Splish! 9 - 0 = 9!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n02ac1dafcdc1c5",
+      "text": "Splish! 9 - 1 = 8!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n1d73f588930ad8",
+      "text": "Splish! 9 - 2 = 7!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n17273b7e1c42f6",
+      "text": "Splish! 9 - 3 = 6!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n04b03048d4effe",
+      "text": "Splish! 9 - 4 = 5!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n1a3e13d7c9eac3",
+      "text": "Splish! 9 - 5 = 4!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n1726c1587195ef",
+      "text": "Splish! 9 - 6 = 3!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n1044e6cbd9e217",
+      "text": "Splish! 9 - 7 = 2!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n1dea07a31e6141",
+      "text": "Splish! 9 - 8 = 1!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n1d6f44abf416ff",
+      "text": "Splish! 9 - 9 = 0!",
       "speaker": "otto",
       "kinds": [
         "praise"
@@ -45321,6 +46049,142 @@
       ]
     },
     {
+      "id": "n03a3c40db1b88d",
+      "text": "Splish! What is 0 minus 0?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n089d8e8e46dd72",
+      "text": "Splish! What is 1 minus 0?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n02fdc8c5efc4d3",
+      "text": "Splish! What is 1 minus 1?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n020f1fadaf9b22",
+      "text": "Splish! What is 10 minus 0?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n18599701b0a10c",
+      "text": "Splish! What is 10 minus 10?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n0a65b892b0b56a",
+      "text": "Splish! What is 10 minus 1?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n055dd0aa1b07c7",
+      "text": "Splish! What is 10 minus 2?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n0c8c141da5caae",
+      "text": "Splish! What is 10 minus 3?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n0003dcf9c5542d",
+      "text": "Splish! What is 10 minus 4?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n1908929e743adb",
+      "text": "Splish! What is 10 minus 5?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n08146b065010c1",
+      "text": "Splish! What is 10 minus 6?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n1f95a23d9bf684",
+      "text": "Splish! What is 10 minus 7?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n0d58e78e0ce8c2",
+      "text": "Splish! What is 10 minus 8?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n10840874150009",
+      "text": "Splish! What is 10 minus 9?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n08d0f61c9d24c2",
+      "text": "Splish! What is 11 minus 0?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n10d7f4287a4418",
+      "text": "Splish! What is 11 minus 10?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n166d4800a47a90",
+      "text": "Splish! What is 11 minus 1?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
       "id": "n027b8ac38c78a7",
       "text": "Splish! What is 11 minus 2?",
       "speaker": "otto",
@@ -45347,6 +46211,62 @@
     {
       "id": "n1b8a8e19e1d2a9",
       "text": "Splish! What is 11 minus 5?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n08bf0ff883bad5",
+      "text": "Splish! What is 11 minus 6?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n16f031615ffd72",
+      "text": "Splish! What is 11 minus 7?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n0d59a5558f3c4e",
+      "text": "Splish! What is 11 minus 8?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n1197d7ea7cf915",
+      "text": "Splish! What is 11 minus 9?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n09da97477934bc",
+      "text": "Splish! What is 12 minus 0?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n1030fb626b9a9c",
+      "text": "Splish! What is 12 minus 10?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n0e3faa681c21ef",
+      "text": "Splish! What is 12 minus 1?",
       "speaker": "otto",
       "kinds": [
         "ask"
@@ -45387,6 +46307,54 @@
     {
       "id": "n0b7ff4faf207dc",
       "text": "Splish! What is 12 minus 6?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n1662d6c8ef5a0c",
+      "text": "Splish! What is 12 minus 7?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n0a6cf8cb10d6bb",
+      "text": "Splish! What is 12 minus 8?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n0b178c3a368252",
+      "text": "Splish! What is 12 minus 9?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n11656b00b6f0df",
+      "text": "Splish! What is 13 minus 0?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n1f357bcb6c14cc",
+      "text": "Splish! What is 13 minus 10?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n134c7ffc89d06c",
+      "text": "Splish! What is 13 minus 1?",
       "speaker": "otto",
       "kinds": [
         "ask"
@@ -45435,6 +46403,46 @@
     {
       "id": "n1b4fa9d63a7d37",
       "text": "Splish! What is 13 minus 7?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n0c9a354bea1c79",
+      "text": "Splish! What is 13 minus 8?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n0f3502a4876032",
+      "text": "Splish! What is 13 minus 9?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n19812b505adbb0",
+      "text": "Splish! What is 14 minus 0?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n04056853923ae0",
+      "text": "Splish! What is 14 minus 10?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n1b54d7f1c113f6",
+      "text": "Splish! What is 14 minus 1?",
       "speaker": "otto",
       "kinds": [
         "ask"
@@ -45491,6 +46499,38 @@
     {
       "id": "n124409395f7b52",
       "text": "Splish! What is 14 minus 8?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n05d64788ee66dd",
+      "text": "Splish! What is 14 minus 9?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n04d8c356fdaa29",
+      "text": "Splish! What is 15 minus 0?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n175b7221188452",
+      "text": "Splish! What is 15 minus 10?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n1206449c640e84",
+      "text": "Splish! What is 15 minus 1?",
       "speaker": "otto",
       "kinds": [
         "ask"
@@ -45561,6 +46601,30 @@
       ]
     },
     {
+      "id": "n1798cc1b4cb1ad",
+      "text": "Splish! What is 16 minus 0?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n105d6261a9c2d5",
+      "text": "Splish! What is 16 minus 10?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n07776706519a00",
+      "text": "Splish! What is 16 minus 1?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
       "id": "n1145ca3d217d63",
       "text": "Splish! What is 16 minus 2?",
       "speaker": "otto",
@@ -45619,6 +46683,30 @@
     {
       "id": "n00c11ff0f060e2",
       "text": "Splish! What is 16 minus 9?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n0d9c32afcd8329",
+      "text": "Splish! What is 17 minus 0?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n0199f886d3e914",
+      "text": "Splish! What is 17 minus 10?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n0519114a8a5d6d",
+      "text": "Splish! What is 17 minus 1?",
       "speaker": "otto",
       "kinds": [
         "ask"
@@ -45689,6 +46777,30 @@
       ]
     },
     {
+      "id": "n1c2e322b2ad529",
+      "text": "Splish! What is 18 minus 0?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n07d3af22a92cd8",
+      "text": "Splish! What is 18 minus 10?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n0b7854746c252a",
+      "text": "Splish! What is 18 minus 1?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
       "id": "n196026dd93dfb7",
       "text": "Splish! What is 18 minus 2?",
       "speaker": "otto",
@@ -45747,6 +46859,30 @@
     {
       "id": "n0e2a763fcbe069",
       "text": "Splish! What is 18 minus 9?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n132cd9c5bec7ef",
+      "text": "Splish! What is 19 minus 0?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n11ddbe93b23319",
+      "text": "Splish! What is 19 minus 10?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n1495f3b0f1d206",
+      "text": "Splish! What is 19 minus 1?",
       "speaker": "otto",
       "kinds": [
         "ask"
@@ -45817,6 +46953,54 @@
       ]
     },
     {
+      "id": "n092f8e40006648",
+      "text": "Splish! What is 2 minus 0?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n1c94d76d3cea3d",
+      "text": "Splish! What is 2 minus 1?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n1eea5f0096ad93",
+      "text": "Splish! What is 2 minus 2?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n02acd76426a4e2",
+      "text": "Splish! What is 20 minus 0?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n114c1759f0620b",
+      "text": "Splish! What is 20 minus 10?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n15220e21f642bb",
+      "text": "Splish! What is 20 minus 1?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
       "id": "n093385e8036fad",
       "text": "Splish! What is 20 minus 2?",
       "speaker": "otto",
@@ -45875,6 +47059,398 @@
     {
       "id": "n02a89b0dc01d81",
       "text": "Splish! What is 20 minus 9?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n103fbba402ea10",
+      "text": "Splish! What is 3 minus 0?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n10d245c6c24b9d",
+      "text": "Splish! What is 3 minus 1?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n13a9e95a669ac2",
+      "text": "Splish! What is 3 minus 2?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n066ffbbc99a704",
+      "text": "Splish! What is 3 minus 3?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n1ef643fe82fe61",
+      "text": "Splish! What is 4 minus 0?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n1e5d5f17221033",
+      "text": "Splish! What is 4 minus 1?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n1967548da19821",
+      "text": "Splish! What is 4 minus 2?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n0cf5207ee92e3c",
+      "text": "Splish! What is 4 minus 3?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n0ab3e62e1f2b8d",
+      "text": "Splish! What is 4 minus 4?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n1bd752854fa016",
+      "text": "Splish! What is 5 minus 0?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n11b1844e44eb67",
+      "text": "Splish! What is 5 minus 1?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n054034b299d460",
+      "text": "Splish! What is 5 minus 2?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n1b83465fa1b91b",
+      "text": "Splish! What is 5 minus 3?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n06346593c2f7a4",
+      "text": "Splish! What is 5 minus 4?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n017748bdcecb4b",
+      "text": "Splish! What is 5 minus 5?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n0bdd9406f878c3",
+      "text": "Splish! What is 6 minus 0?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n17429a8facaa32",
+      "text": "Splish! What is 6 minus 1?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n07b3d4d5733e2c",
+      "text": "Splish! What is 6 minus 2?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n11ce980f358aa9",
+      "text": "Splish! What is 6 minus 3?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n0add26d1a50f5f",
+      "text": "Splish! What is 6 minus 4?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n01932087dc3b7c",
+      "text": "Splish! What is 6 minus 5?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n08d72584b14612",
+      "text": "Splish! What is 6 minus 6?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n027b01010a0132",
+      "text": "Splish! What is 7 minus 0?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n03f8dd8c594eb5",
+      "text": "Splish! What is 7 minus 1?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n1ea788115d3cfa",
+      "text": "Splish! What is 7 minus 2?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n1e977acba0df23",
+      "text": "Splish! What is 7 minus 3?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n0513b499b318b3",
+      "text": "Splish! What is 7 minus 4?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n06fa9ea8ddbb48",
+      "text": "Splish! What is 7 minus 5?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n09cca84eee6a07",
+      "text": "Splish! What is 7 minus 6?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n00d483c4170640",
+      "text": "Splish! What is 7 minus 7?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n0ebedf4035e781",
+      "text": "Splish! What is 8 minus 0?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n1148bc19236d15",
+      "text": "Splish! What is 8 minus 1?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n19761909a058c1",
+      "text": "Splish! What is 8 minus 2?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n00624b71f8440c",
+      "text": "Splish! What is 8 minus 3?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n12bb6051f6554c",
+      "text": "Splish! What is 8 minus 4?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n0bf6eedc3c1f3f",
+      "text": "Splish! What is 8 minus 5?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n080efc9d883415",
+      "text": "Splish! What is 8 minus 6?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n1ef71d35fb755a",
+      "text": "Splish! What is 8 minus 7?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n1ae65477d861a1",
+      "text": "Splish! What is 8 minus 8?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n12e187708eab32",
+      "text": "Splish! What is 9 minus 0?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n0f0076267440b3",
+      "text": "Splish! What is 9 minus 1?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n01719553f9912a",
+      "text": "Splish! What is 9 minus 2?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n150f219beb536b",
+      "text": "Splish! What is 9 minus 3?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n144fd296720489",
+      "text": "Splish! What is 9 minus 4?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n0be8d5270f79da",
+      "text": "Splish! What is 9 minus 5?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n12ff4b435201a1",
+      "text": "Splish! What is 9 minus 6?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n09582c41d24bd8",
+      "text": "Splish! What is 9 minus 7?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n12a53049f861f5",
+      "text": "Splish! What is 9 minus 8?",
+      "speaker": "otto",
+      "kinds": [
+        "ask"
+      ]
+    },
+    {
+      "id": "n19a2d3f821aa04",
+      "text": "Splish! What is 9 minus 9?",
       "speaker": "otto",
       "kinds": [
         "ask"
@@ -46449,6 +48025,14 @@
       ]
     },
     {
+      "id": "n0cc99a76a9f626",
+      "text": "Start at 0 and count back 0.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0c613ab531a024",
       "text": "Start at 0 and count on 0 more.",
       "speaker": "rhythm",
@@ -46545,6 +48129,22 @@
       ]
     },
     {
+      "id": "n1aa4e15288b550",
+      "text": "Start at 0 and take away 0, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n133e4129b37814",
+      "text": "Start at 1 and count back 0.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n127f138679c7dd",
       "text": "Start at 1 and count back 0.",
       "speaker": "zen",
@@ -46556,6 +48156,14 @@
       "id": "n18f2d8dc8bcc64",
       "text": "Start at 1 and count back 1.",
       "speaker": "beaker",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0425ec69a43e6b",
+      "text": "Start at 1 and count back 1.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -46889,9 +48497,25 @@
       ]
     },
     {
+      "id": "n08613c374bdacd",
+      "text": "Start at 1 and take away 0, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n12de3af22b616d",
       "text": "Start at 1 and take away 0, one at a time.",
       "speaker": "zen",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1c9226eb166e6b",
+      "text": "Start at 1 and take away 1, one at a time.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -46921,6 +48545,14 @@
       ]
     },
     {
+      "id": "n1d949fa7df74d5",
+      "text": "Start at 10 and count back 0.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1bd48f4369976a",
       "text": "Start at 10 and count back 1.",
       "speaker": "beaker",
@@ -46929,9 +48561,25 @@
       ]
     },
     {
+      "id": "n134c85afd3c856",
+      "text": "Start at 10 and count back 1.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n00c193e24c86f4",
       "text": "Start at 10 and count back 1.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n12f07688c47226",
+      "text": "Start at 10 and count back 10.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -46953,6 +48601,14 @@
       ]
     },
     {
+      "id": "n15c28b2cef46fa",
+      "text": "Start at 10 and count back 2.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0ebfa85ff25ddd",
       "text": "Start at 10 and count back 2.",
       "speaker": "shelly",
@@ -46964,6 +48620,14 @@
       "id": "n0f5cf3706d5a94",
       "text": "Start at 10 and count back 3.",
       "speaker": "clementine",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n092c74e408e2c6",
+      "text": "Start at 10 and count back 3.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -46985,6 +48649,14 @@
       ]
     },
     {
+      "id": "n0de53f1db17562",
+      "text": "Start at 10 and count back 4.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n047cfa8fb68fb5",
       "text": "Start at 10 and count back 4.",
       "speaker": "shelly",
@@ -47001,9 +48673,25 @@
       ]
     },
     {
+      "id": "n1ea4c8cac02d74",
+      "text": "Start at 10 and count back 5.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n13146559a2ef45",
       "text": "Start at 10 and count back 5.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n01a32f14aa6792",
+      "text": "Start at 10 and count back 6.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -47017,6 +48705,14 @@
       ]
     },
     {
+      "id": "n14ac8890704c32",
+      "text": "Start at 10 and count back 7.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1d267d19277b62",
       "text": "Start at 10 and count back 7.",
       "speaker": "shelly",
@@ -47025,9 +48721,25 @@
       ]
     },
     {
+      "id": "n03d2ece3eff160",
+      "text": "Start at 10 and count back 8.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n15efba33390d52",
       "text": "Start at 10 and count back 8.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1a63a813135f17",
+      "text": "Start at 10 and count back 9.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -47345,9 +49057,33 @@
       ]
     },
     {
+      "id": "n09c667130135ef",
+      "text": "Start at 10 and take away 0, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n03ba7e8b44c40b",
+      "text": "Start at 10 and take away 1, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0bc5bc5b99e9a6",
       "text": "Start at 10 and take away 1, one at a time.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1911af513c9552",
+      "text": "Start at 10 and take away 10, one at a time.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -47361,9 +49097,25 @@
       ]
     },
     {
+      "id": "n17b4cff9072102",
+      "text": "Start at 10 and take away 2, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1f7f5df02c24af",
       "text": "Start at 10 and take away 2, one at a time.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1defa22101dd8e",
+      "text": "Start at 10 and take away 3, one at a time.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -47377,9 +49129,25 @@
       ]
     },
     {
+      "id": "n1b34503d4f85ce",
+      "text": "Start at 10 and take away 4, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0375e9cf8113cf",
       "text": "Start at 10 and take away 4, one at a time.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n19d939848fb266",
+      "text": "Start at 10 and take away 5, one at a time.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -47393,9 +49161,25 @@
       ]
     },
     {
+      "id": "n1313ffab624669",
+      "text": "Start at 10 and take away 6, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0ce135b902423f",
       "text": "Start at 10 and take away 6, one at a time.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n133a3924329b09",
+      "text": "Start at 10 and take away 7, one at a time.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -47409,9 +49193,25 @@
       ]
     },
     {
+      "id": "n1c38093e48f7b5",
+      "text": "Start at 10 and take away 8, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n103320ecd19f84",
       "text": "Start at 10 and take away 8, one at a time.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n18d75a4b8df655",
+      "text": "Start at 10 and take away 9, one at a time.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -47705,6 +49505,22 @@
       ]
     },
     {
+      "id": "n167517fc127b44",
+      "text": "Start at 11 and count back 0.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n02384bece2604b",
+      "text": "Start at 11 and count back 1.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n00628227b3e464",
       "text": "Start at 11 and count back 10.",
       "speaker": "otto",
@@ -47859,6 +49675,22 @@
     {
       "id": "n191f6a1c4f2551",
       "text": "Start at 11 and count back, one hop at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n072289d495f6d7",
+      "text": "Start at 11 and take away 0, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0e24179dd57643",
+      "text": "Start at 11 and take away 1, one at a time.",
       "speaker": "otto",
       "kinds": [
         "hint"
@@ -48105,6 +49937,22 @@
       ]
     },
     {
+      "id": "n04908992e6e391",
+      "text": "Start at 12 and count back 0.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1b4f1c5faa3a62",
+      "text": "Start at 12 and count back 1.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0b836f8908a1b2",
       "text": "Start at 12 and count back 10.",
       "speaker": "otto",
@@ -48273,6 +50121,22 @@
       ]
     },
     {
+      "id": "n0183bf2cd73df4",
+      "text": "Start at 12 and take away 0, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n16469ab3944c27",
+      "text": "Start at 12 and take away 1, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n03ae14390c15e8",
       "text": "Start at 12 and take away 10, one at a time.",
       "speaker": "otto",
@@ -48380,6 +50244,22 @@
       "id": "n1dec605edc33ce",
       "text": "Start at 120 and count back 10.",
       "speaker": "inky",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0baae7e07b49a7",
+      "text": "Start at 13 and count back 0.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0d75ad0d08df0f",
+      "text": "Start at 13 and count back 1.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -48561,6 +50441,22 @@
       ]
     },
     {
+      "id": "n13c8d032d9e444",
+      "text": "Start at 13 and take away 0, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0cbc586b8dd68d",
+      "text": "Start at 13 and take away 1, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1f362b39d57f09",
       "text": "Start at 13 and take away 10, one at a time.",
       "speaker": "otto",
@@ -48660,6 +50556,22 @@
       "id": "n12f9994486d869",
       "text": "Start at 13 on the pearl path. Count back 5.",
       "speaker": "inky",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0ea8accc1e89a8",
+      "text": "Start at 14 and count back 0.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n08ab34f2b5c25e",
+      "text": "Start at 14 and count back 1.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -48809,6 +50721,22 @@
       ]
     },
     {
+      "id": "n13450096c182c6",
+      "text": "Start at 14 and take away 0, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n163be48979837f",
+      "text": "Start at 14 and take away 1, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0cf41a22b71498",
       "text": "Start at 14 and take away 10, one at a time.",
       "speaker": "otto",
@@ -48899,6 +50827,22 @@
     {
       "id": "n028fa7437400b8",
       "text": "Start at 14 and take away 9, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n19c0702ca1d3fe",
+      "text": "Start at 15 and count back 0.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n14f625a13f99a7",
+      "text": "Start at 15 and count back 1.",
       "speaker": "otto",
       "kinds": [
         "hint"
@@ -49049,6 +50993,22 @@
       ]
     },
     {
+      "id": "n08e3f9950d6347",
+      "text": "Start at 15 and take away 0, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1be969a6d0cb4c",
+      "text": "Start at 15 and take away 1, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0c21b0a60a9c05",
       "text": "Start at 15 and take away 10, one at a time.",
       "speaker": "otto",
@@ -49153,6 +51113,22 @@
       ]
     },
     {
+      "id": "n19e74fc5f628fd",
+      "text": "Start at 16 and count back 0.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n117a6818ada461",
+      "text": "Start at 16 and count back 1.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0fc4af6661a284",
       "text": "Start at 16 and count back 10.",
       "speaker": "clementine",
@@ -49164,6 +51140,14 @@
       "id": "n1a1b38295684f5",
       "text": "Start at 16 and count back 10.",
       "speaker": "inky",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0654c2e276b56c",
+      "text": "Start at 16 and count back 10.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -49321,6 +51305,30 @@
       ]
     },
     {
+      "id": "n11acd95ae85128",
+      "text": "Start at 16 and take away 0, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n16daae94d587d1",
+      "text": "Start at 16 and take away 1, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n133cae80db6038",
+      "text": "Start at 16 and take away 10, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0a0a6e6600ef46",
       "text": "Start at 16 and take away 11, one at a time.",
       "speaker": "otto",
@@ -49425,9 +51433,33 @@
       ]
     },
     {
+      "id": "n1266105b4a10d1",
+      "text": "Start at 17 and count back 0.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0b5d89a42b46d6",
+      "text": "Start at 17 and count back 1.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n10e0be5a061f6d",
       "text": "Start at 17 and count back 10.",
       "speaker": "clementine",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1e45207c204c12",
+      "text": "Start at 17 and count back 10.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -49585,6 +51617,30 @@
       ]
     },
     {
+      "id": "n0a1c587fc75c78",
+      "text": "Start at 17 and take away 0, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n18267d855eb5e2",
+      "text": "Start at 17 and take away 1, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n18397db90f202e",
+      "text": "Start at 17 and take away 10, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0c0a5c74a02eff",
       "text": "Start at 17 and take away 12, one at a time.",
       "speaker": "otto",
@@ -49705,6 +51761,22 @@
       ]
     },
     {
+      "id": "n09b1610184035d",
+      "text": "Start at 18 and count back 0.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n154193474ff1b8",
+      "text": "Start at 18 and count back 1.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0fb57eec04fb53",
       "text": "Start at 18 and count back 10.",
       "speaker": "clementine",
@@ -49716,6 +51788,14 @@
       "id": "n11c1e6e272b02c",
       "text": "Start at 18 and count back 10.",
       "speaker": "inky",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0c35a9dea477d9",
+      "text": "Start at 18 and count back 10.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -49873,6 +51953,30 @@
       ]
     },
     {
+      "id": "n1cc251c42dd1d1",
+      "text": "Start at 18 and take away 0, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0e8cd9447f1d4f",
+      "text": "Start at 18 and take away 1, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1e5de3376bb131",
+      "text": "Start at 18 and take away 10, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n001ed13e4aa0d8",
       "text": "Start at 18 and take away 13, one at a time.",
       "speaker": "otto",
@@ -49993,9 +52097,33 @@
       ]
     },
     {
+      "id": "n091911f70323c5",
+      "text": "Start at 19 and count back 0.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n13dbb7f42bc2b3",
+      "text": "Start at 19 and count back 1.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1fdd406ab53a79",
       "text": "Start at 19 and count back 10.",
       "speaker": "clementine",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1e3fe66fa137f2",
+      "text": "Start at 19 and count back 10.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -50089,6 +52217,30 @@
       ]
     },
     {
+      "id": "n0e9b5e3e253251",
+      "text": "Start at 19 and take away 0, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n03726d7b3c8d7f",
+      "text": "Start at 19 and take away 1, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n15ba4365b9f576",
+      "text": "Start at 19 and take away 10, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1f01ee527c1103",
       "text": "Start at 19 and take away 2, one at a time.",
       "speaker": "otto",
@@ -50169,6 +52321,14 @@
       ]
     },
     {
+      "id": "n1966b04e07e8cf",
+      "text": "Start at 2 and count back 0.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0b07788f9a3461",
       "text": "Start at 2 and count back 0.",
       "speaker": "zen",
@@ -50185,6 +52345,14 @@
       ]
     },
     {
+      "id": "n1a6a024e1c2cf5",
+      "text": "Start at 2 and count back 1.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0d5dfe746fdefb",
       "text": "Start at 2 and count back 1.",
       "speaker": "shelly",
@@ -50196,6 +52364,14 @@
       "id": "n0d5c7e1d015f97",
       "text": "Start at 2 and count back 1.",
       "speaker": "zen",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n16d94ddf8312e0",
+      "text": "Start at 2 and count back 2.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -50697,9 +52873,25 @@
       ]
     },
     {
+      "id": "n0308ffca79e56d",
+      "text": "Start at 2 and take away 0, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0bcd99ad5d9e1d",
       "text": "Start at 2 and take away 0, one at a time.",
       "speaker": "zen",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0d086bfbd08714",
+      "text": "Start at 2 and take away 1, one at a time.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -50716,6 +52908,14 @@
       "id": "n186ee8385feb4d",
       "text": "Start at 2 and take away 1, one at a time.",
       "speaker": "zen",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1851686c3061ac",
+      "text": "Start at 2 and take away 2, one at a time.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -50761,6 +52961,22 @@
       ]
     },
     {
+      "id": "n08f1ebe6e61246",
+      "text": "Start at 20 and count back 0.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0513170640977e",
+      "text": "Start at 20 and count back 1.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0ea9cf907ccb25",
       "text": "Start at 20 and count back 10.",
       "speaker": "clementine",
@@ -50772,6 +52988,14 @@
       "id": "n15dae26280d551",
       "text": "Start at 20 and count back 10.",
       "speaker": "inky",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n09c2a30940825c",
+      "text": "Start at 20 and count back 10.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -50924,6 +53148,30 @@
       "id": "n033a4520f588f0",
       "text": "Start at 20 and count on 9.",
       "speaker": "atlas",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n13d3d34f432765",
+      "text": "Start at 20 and take away 0, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n161bfe622a466b",
+      "text": "Start at 20 and take away 1, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n138ecff2a52176",
+      "text": "Start at 20 and take away 10, one at a time.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -51249,6 +53497,14 @@
       ]
     },
     {
+      "id": "n0eef05039813b5",
+      "text": "Start at 3 and count back 0.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0723ef984b0426",
       "text": "Start at 3 and count back 0.",
       "speaker": "zen",
@@ -51260,6 +53516,14 @@
       "id": "n0d9a38ae66c434",
       "text": "Start at 3 and count back 1.",
       "speaker": "beaker",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1a05b053206004",
+      "text": "Start at 3 and count back 1.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -51281,6 +53545,14 @@
       ]
     },
     {
+      "id": "n1503ab3826e46a",
+      "text": "Start at 3 and count back 2.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1a795a9ccd8d9c",
       "text": "Start at 3 and count back 2.",
       "speaker": "shelly",
@@ -51292,6 +53564,14 @@
       "id": "n146ba018037464",
       "text": "Start at 3 and count back 2.",
       "speaker": "zen",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n11c26bb8edcd95",
+      "text": "Start at 3 and count back 3.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -51785,9 +54065,25 @@
       ]
     },
     {
+      "id": "n0d6e66ec5939bf",
+      "text": "Start at 3 and take away 0, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0e99067236c66b",
       "text": "Start at 3 and take away 0, one at a time.",
       "speaker": "zen",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n104cc635f6d05e",
+      "text": "Start at 3 and take away 1, one at a time.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -51809,6 +54105,14 @@
       ]
     },
     {
+      "id": "n1668447dd9525d",
+      "text": "Start at 3 and take away 2, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n163e35ccfa7d4f",
       "text": "Start at 3 and take away 2, one at a time.",
       "speaker": "shelly",
@@ -51820,6 +54124,14 @@
       "id": "n0ff3e3ddd1221b",
       "text": "Start at 3 and take away 2, one at a time.",
       "speaker": "zen",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0250ec53c0a1bb",
+      "text": "Start at 3 and take away 3, one at a time.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -52209,6 +54521,14 @@
       ]
     },
     {
+      "id": "n1cb98e4552dc36",
+      "text": "Start at 4 and count back 0.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0e66d0fd7c00a6",
       "text": "Start at 4 and count back 0.",
       "speaker": "zen",
@@ -52220,6 +54540,14 @@
       "id": "n19ba207ed7cdf9",
       "text": "Start at 4 and count back 1.",
       "speaker": "beaker",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n12a3d3507bb8be",
+      "text": "Start at 4 and count back 1.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -52249,6 +54577,14 @@
       ]
     },
     {
+      "id": "n190e57213e8730",
+      "text": "Start at 4 and count back 2.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0c7f25546cfff1",
       "text": "Start at 4 and count back 2.",
       "speaker": "shelly",
@@ -52265,6 +54601,14 @@
       ]
     },
     {
+      "id": "n135ef435423270",
+      "text": "Start at 4 and count back 3.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0a779d62d6007d",
       "text": "Start at 4 and count back 3.",
       "speaker": "shelly",
@@ -52276,6 +54620,14 @@
       "id": "n1459c6ecf8b47e",
       "text": "Start at 4 and count back 3.",
       "speaker": "zen",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n125c55737e0907",
+      "text": "Start at 4 and count back 4.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -52737,9 +55089,25 @@
       ]
     },
     {
+      "id": "n1c71b03d2f3fe5",
+      "text": "Start at 4 and take away 0, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n101288e86e7cfc",
       "text": "Start at 4 and take away 0, one at a time.",
       "speaker": "zen",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1b36a5a1cc6c16",
+      "text": "Start at 4 and take away 1, one at a time.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -52761,6 +55129,14 @@
       ]
     },
     {
+      "id": "n00d8a73914e1a3",
+      "text": "Start at 4 and take away 2, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n01b5f6799a18c3",
       "text": "Start at 4 and take away 2, one at a time.",
       "speaker": "shelly",
@@ -52777,6 +55153,14 @@
       ]
     },
     {
+      "id": "n1b5f7e32fca593",
+      "text": "Start at 4 and take away 3, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n19c4eda30f5d8f",
       "text": "Start at 4 and take away 3, one at a time.",
       "speaker": "shelly",
@@ -52788,6 +55172,14 @@
       "id": "n0be2a54309f6a1",
       "text": "Start at 4 and take away 3, one at a time.",
       "speaker": "zen",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1830aaf93f4355",
+      "text": "Start at 4 and take away 4, one at a time.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -53177,6 +55569,14 @@
       ]
     },
     {
+      "id": "n1161db77814722",
+      "text": "Start at 5 and count back 0.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0219ac1af88e16",
       "text": "Start at 5 and count back 0.",
       "speaker": "zen",
@@ -53188,6 +55588,14 @@
       "id": "n0594429cb1e62c",
       "text": "Start at 5 and count back 1.",
       "speaker": "beaker",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0643738dd58dff",
+      "text": "Start at 5 and count back 1.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -53217,6 +55625,14 @@
       ]
     },
     {
+      "id": "n179344acfd1330",
+      "text": "Start at 5 and count back 2.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n19237a180660b0",
       "text": "Start at 5 and count back 2.",
       "speaker": "shelly",
@@ -53241,6 +55657,14 @@
       ]
     },
     {
+      "id": "n0776ed79bc118d",
+      "text": "Start at 5 and count back 3.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1c15c6a70b3d44",
       "text": "Start at 5 and count back 3.",
       "speaker": "shelly",
@@ -53257,6 +55681,14 @@
       ]
     },
     {
+      "id": "n140b5b4ae70d53",
+      "text": "Start at 5 and count back 4.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n11cf5cb57e3825",
       "text": "Start at 5 and count back 4.",
       "speaker": "shelly",
@@ -53268,6 +55700,14 @@
       "id": "n025eedbddaf56d",
       "text": "Start at 5 and count back 4.",
       "speaker": "zen",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0c964b4c1e672c",
+      "text": "Start at 5 and count back 5.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -53769,9 +56209,25 @@
       ]
     },
     {
+      "id": "n1a33345b80087a",
+      "text": "Start at 5 and take away 0, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n183238e7269bf7",
       "text": "Start at 5 and take away 0, one at a time.",
       "speaker": "zen",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n027480e841d834",
+      "text": "Start at 5 and take away 1, one at a time.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -53793,6 +56249,14 @@
       ]
     },
     {
+      "id": "n00fc6b20c782c2",
+      "text": "Start at 5 and take away 2, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n07cbeb3dc29b71",
       "text": "Start at 5 and take away 2, one at a time.",
       "speaker": "shelly",
@@ -53804,6 +56268,14 @@
       "id": "n0444d1ccf35655",
       "text": "Start at 5 and take away 2, one at a time.",
       "speaker": "zen",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1b0f93806d3f77",
+      "text": "Start at 5 and take away 3, one at a time.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -53825,6 +56297,14 @@
       ]
     },
     {
+      "id": "n1764a345e1a405",
+      "text": "Start at 5 and take away 4, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n141270b3ce9b6d",
       "text": "Start at 5 and take away 4, one at a time.",
       "speaker": "shelly",
@@ -53836,6 +56316,14 @@
       "id": "n19f15b1e0fa8f2",
       "text": "Start at 5 and take away 4, one at a time.",
       "speaker": "zen",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n01ac64d67fea0e",
+      "text": "Start at 5 and take away 5, one at a time.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -54225,9 +56713,25 @@
       ]
     },
     {
+      "id": "n1cc9127ba06ffd",
+      "text": "Start at 6 and count back 0.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n014535e1a96778",
       "text": "Start at 6 and count back 1.",
       "speaker": "beaker",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n11b676c35c29ba",
+      "text": "Start at 6 and count back 1.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -54249,6 +56753,14 @@
       ]
     },
     {
+      "id": "n02488544ca9ccf",
+      "text": "Start at 6 and count back 2.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0a95c9511f49f9",
       "text": "Start at 6 and count back 2.",
       "speaker": "shelly",
@@ -54260,6 +56772,14 @@
       "id": "n1a32910c0be101",
       "text": "Start at 6 and count back 3.",
       "speaker": "clementine",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n12b2d18463854f",
+      "text": "Start at 6 and count back 3.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -54281,6 +56801,14 @@
       ]
     },
     {
+      "id": "n184de8fe9d7c91",
+      "text": "Start at 6 and count back 4.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n01236bfbbb17aa",
       "text": "Start at 6 and count back 4.",
       "speaker": "shelly",
@@ -54289,9 +56817,25 @@
       ]
     },
     {
+      "id": "n0c3bcf3406f987",
+      "text": "Start at 6 and count back 5.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n06a5617b55968c",
       "text": "Start at 6 and count back 5.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n168c5413cabc4f",
+      "text": "Start at 6 and count back 6.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -54745,9 +57289,33 @@
       ]
     },
     {
+      "id": "n084907ca525f77",
+      "text": "Start at 6 and take away 0, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0b3edc28dc930c",
+      "text": "Start at 6 and take away 1, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n06eefad24568d1",
       "text": "Start at 6 and take away 1, one at a time.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1fb63bbab5b94a",
+      "text": "Start at 6 and take away 2, one at a time.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -54761,9 +57329,25 @@
       ]
     },
     {
+      "id": "n18fc3587199d64",
+      "text": "Start at 6 and take away 3, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1abfefd73424a0",
       "text": "Start at 6 and take away 3, one at a time.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n00c88f097a8ba7",
+      "text": "Start at 6 and take away 4, one at a time.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -54777,9 +57361,25 @@
       ]
     },
     {
+      "id": "n0a3a362b889171",
+      "text": "Start at 6 and take away 5, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0f22c1df547b5f",
       "text": "Start at 6 and take away 5, one at a time.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1de13f0ad045be",
+      "text": "Start at 6 and take away 6, one at a time.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -55161,9 +57761,25 @@
       ]
     },
     {
+      "id": "n0e447e889d5744",
+      "text": "Start at 7 and count back 0.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n066fd55e122d2d",
       "text": "Start at 7 and count back 1.",
       "speaker": "beaker",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1080ac15b64573",
+      "text": "Start at 7 and count back 1.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -55185,6 +57801,14 @@
       ]
     },
     {
+      "id": "n0e871cf6b64210",
+      "text": "Start at 7 and count back 2.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1b62c9621740d0",
       "text": "Start at 7 and count back 2.",
       "speaker": "shelly",
@@ -55196,6 +57820,14 @@
       "id": "n08381f7de59741",
       "text": "Start at 7 and count back 3.",
       "speaker": "clementine",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0700a4e33b5309",
+      "text": "Start at 7 and count back 3.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -55217,6 +57849,14 @@
       ]
     },
     {
+      "id": "n08c3a5fc0a4a3f",
+      "text": "Start at 7 and count back 4.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1380dd410e3593",
       "text": "Start at 7 and count back 4.",
       "speaker": "shelly",
@@ -55233,6 +57873,14 @@
       ]
     },
     {
+      "id": "n0133b54b6b021e",
+      "text": "Start at 7 and count back 5.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n06c61a4c151a02",
       "text": "Start at 7 and count back 5.",
       "speaker": "shelly",
@@ -55241,9 +57889,25 @@
       ]
     },
     {
+      "id": "n1223661fac9c8e",
+      "text": "Start at 7 and count back 6.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1991a0f2c1edb1",
       "text": "Start at 7 and count back 6.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n031cc88e9b1fa5",
+      "text": "Start at 7 and count back 7.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -55705,9 +58369,33 @@
       ]
     },
     {
+      "id": "n0c88cd2f5763a5",
+      "text": "Start at 7 and take away 0, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n02a8a2aec80ae8",
+      "text": "Start at 7 and take away 1, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0e6fa29f450550",
       "text": "Start at 7 and take away 1, one at a time.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n193231cf88d5bc",
+      "text": "Start at 7 and take away 2, one at a time.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -55721,9 +58409,25 @@
       ]
     },
     {
+      "id": "n0adc25be99d7f3",
+      "text": "Start at 7 and take away 3, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0f36f960f06d16",
       "text": "Start at 7 and take away 3, one at a time.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n14ff6d6f645c0a",
+      "text": "Start at 7 and take away 4, one at a time.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -55737,6 +58441,14 @@
       ]
     },
     {
+      "id": "n18788c70052671",
+      "text": "Start at 7 and take away 5, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0591bdac5a4944",
       "text": "Start at 7 and take away 5, one at a time.",
       "speaker": "shelly",
@@ -55745,9 +58457,25 @@
       ]
     },
     {
+      "id": "n02a0f4394b9801",
+      "text": "Start at 7 and take away 6, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0b237d606b7fe6",
       "text": "Start at 7 and take away 6, one at a time.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1c28a10535790f",
+      "text": "Start at 7 and take away 7, one at a time.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -56145,9 +58873,25 @@
       ]
     },
     {
+      "id": "n0f3edfd3381299",
+      "text": "Start at 8 and count back 0.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n00b3db9c21aa21",
       "text": "Start at 8 and count back 1.",
       "speaker": "beaker",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0bc4acdc4052d3",
+      "text": "Start at 8 and count back 1.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -56169,6 +58913,14 @@
       ]
     },
     {
+      "id": "n1d7515cb17a77a",
+      "text": "Start at 8 and count back 2.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1a50ce31bd23cf",
       "text": "Start at 8 and count back 2.",
       "speaker": "shelly",
@@ -56180,6 +58932,14 @@
       "id": "n067b1a151d00b4",
       "text": "Start at 8 and count back 3.",
       "speaker": "clementine",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1c065052fa7e0d",
+      "text": "Start at 8 and count back 3.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -56201,6 +58961,14 @@
       ]
     },
     {
+      "id": "n1b2642daf4b601",
+      "text": "Start at 8 and count back 4.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1bde1c0a470765",
       "text": "Start at 8 and count back 4.",
       "speaker": "shelly",
@@ -56217,9 +58985,25 @@
       ]
     },
     {
+      "id": "n151d9f4daa49eb",
+      "text": "Start at 8 and count back 5.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n03fbbb93f0b1a7",
       "text": "Start at 8 and count back 5.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n05db27e1fbb58e",
+      "text": "Start at 8 and count back 6.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -56233,9 +59017,25 @@
       ]
     },
     {
+      "id": "n0b82c82f8dcb07",
+      "text": "Start at 8 and count back 7.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1fc956bbd63d99",
       "text": "Start at 8 and count back 7.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0f7ebe3f65452a",
+      "text": "Start at 8 and count back 8.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -56697,9 +59497,33 @@
       ]
     },
     {
+      "id": "n11094e0e61f11e",
+      "text": "Start at 8 and take away 0, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n08a81c4b6d369e",
+      "text": "Start at 8 and take away 1, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n02ffcd40dbcb4e",
       "text": "Start at 8 and take away 1, one at a time.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1ebd4af10f384a",
+      "text": "Start at 8 and take away 2, one at a time.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -56713,9 +59537,25 @@
       ]
     },
     {
+      "id": "n093498436c1b24",
+      "text": "Start at 8 and take away 3, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n09d94b8a008170",
       "text": "Start at 8 and take away 3, one at a time.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0d3c2c0194c900",
+      "text": "Start at 8 and take away 4, one at a time.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -56729,9 +59569,25 @@
       ]
     },
     {
+      "id": "n1356258cad1fe8",
+      "text": "Start at 8 and take away 5, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0c9c42416354a5",
       "text": "Start at 8 and take away 5, one at a time.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0f8102416d3472",
+      "text": "Start at 8 and take away 6, one at a time.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -56745,9 +59601,25 @@
       ]
     },
     {
+      "id": "n13b36797b9f87e",
+      "text": "Start at 8 and take away 7, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0900782c5ed210",
       "text": "Start at 8 and take away 7, one at a time.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1460b73cdc36df",
+      "text": "Start at 8 and take away 8, one at a time.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -57145,9 +60017,25 @@
       ]
     },
     {
+      "id": "n0026ae17937f49",
+      "text": "Start at 9 and count back 0.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0f4dbdca7b7dda",
       "text": "Start at 9 and count back 1.",
       "speaker": "beaker",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n05720b020b549b",
+      "text": "Start at 9 and count back 1.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -57169,6 +60057,14 @@
       ]
     },
     {
+      "id": "n114d5fb843ab07",
+      "text": "Start at 9 and count back 2.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0b600525d1306a",
       "text": "Start at 9 and count back 2.",
       "speaker": "shelly",
@@ -57180,6 +60076,14 @@
       "id": "n0be4c49e14cdda",
       "text": "Start at 9 and count back 3.",
       "speaker": "clementine",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0f41543f8ca00a",
+      "text": "Start at 9 and count back 3.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -57201,6 +60105,14 @@
       ]
     },
     {
+      "id": "n0b43ed3a0d5706",
+      "text": "Start at 9 and count back 4.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n151212a80b428a",
       "text": "Start at 9 and count back 4.",
       "speaker": "shelly",
@@ -57217,9 +60129,25 @@
       ]
     },
     {
+      "id": "n0ea1a3c3a33e8c",
+      "text": "Start at 9 and count back 5.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1a86494d327b93",
       "text": "Start at 9 and count back 5.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n026e7700b6d541",
+      "text": "Start at 9 and count back 6.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -57233,6 +60161,14 @@
       ]
     },
     {
+      "id": "n0d2383ee4e3f08",
+      "text": "Start at 9 and count back 7.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n042c50ea35afbc",
       "text": "Start at 9 and count back 7.",
       "speaker": "shelly",
@@ -57241,9 +60177,25 @@
       ]
     },
     {
+      "id": "n1f6e26976e3376",
+      "text": "Start at 9 and count back 8.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n046d5284f402d0",
       "text": "Start at 9 and count back 8.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0641e2fa9b91a1",
+      "text": "Start at 9 and count back 9.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -57681,9 +60633,33 @@
       ]
     },
     {
+      "id": "n1e093b2cac6fea",
+      "text": "Start at 9 and take away 0, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0118a898fd2350",
+      "text": "Start at 9 and take away 1, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1e98b97a675111",
       "text": "Start at 9 and take away 1, one at a time.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n099e211fbe0c27",
+      "text": "Start at 9 and take away 2, one at a time.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -57697,9 +60673,25 @@
       ]
     },
     {
+      "id": "n089a27c1601369",
+      "text": "Start at 9 and take away 3, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n081f70e6d8531f",
       "text": "Start at 9 and take away 3, one at a time.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n19815bddd8ec24",
+      "text": "Start at 9 and take away 4, one at a time.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -57713,9 +60705,25 @@
       ]
     },
     {
+      "id": "n0d64f93337763d",
+      "text": "Start at 9 and take away 5, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n020cdb52cc5ddd",
       "text": "Start at 9 and take away 5, one at a time.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n12beac2b65cb73",
+      "text": "Start at 9 and take away 6, one at a time.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -57729,6 +60737,14 @@
       ]
     },
     {
+      "id": "n0ffe0dcbfe9baa",
+      "text": "Start at 9 and take away 7, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1db6496bd4aa07",
       "text": "Start at 9 and take away 7, one at a time.",
       "speaker": "shelly",
@@ -57737,9 +60753,25 @@
       ]
     },
     {
+      "id": "n12629b982e7d67",
+      "text": "Start at 9 and take away 8, one at a time.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1c51d13072d0e5",
       "text": "Start at 9 and take away 8, one at a time.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1d0caae9c8506e",
+      "text": "Start at 9 and take away 9, one at a time.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -85393,6 +88425,14 @@
       ]
     },
     {
+      "id": "n01251d56ae9aee",
+      "text": "Watch: start at 1 and count back 1 — that gives 0. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0c4039950c829d",
       "text": "Watch: start at 1 and count back 1 — that gives 0. Now you try.",
       "speaker": "zen",
@@ -85417,9 +88457,25 @@
       ]
     },
     {
+      "id": "n149470f236cc5a",
+      "text": "Watch: start at 10 and count back 1 — that gives 9. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n039821ceb53fe0",
       "text": "Watch: start at 10 and count back 1 — that gives 9. Now you try.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1fa5e60393840d",
+      "text": "Watch: start at 10 and count back 10 — that gives 0. Now you try.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -85433,9 +88489,25 @@
       ]
     },
     {
+      "id": "n056012b7172c7f",
+      "text": "Watch: start at 10 and count back 2 — that gives 8. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n151676a07b1132",
       "text": "Watch: start at 10 and count back 2 — that gives 8. Now you try.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n15b60d7311667a",
+      "text": "Watch: start at 10 and count back 3 — that gives 7. Now you try.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -85449,9 +88521,25 @@
       ]
     },
     {
+      "id": "n1b8f2a9af69f44",
+      "text": "Watch: start at 10 and count back 4 — that gives 6. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0b8faef61b3187",
       "text": "Watch: start at 10 and count back 4 — that gives 6. Now you try.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n073943027b24fe",
+      "text": "Watch: start at 10 and count back 5 — that gives 5. Now you try.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -85465,9 +88553,25 @@
       ]
     },
     {
+      "id": "n0b62c1d5d63b6b",
+      "text": "Watch: start at 10 and count back 6 — that gives 4. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0e2c2523b3b73a",
       "text": "Watch: start at 10 and count back 6 — that gives 4. Now you try.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n10af6fda6cb09a",
+      "text": "Watch: start at 10 and count back 7 — that gives 3. Now you try.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -85481,9 +88585,25 @@
       ]
     },
     {
+      "id": "n026ec9cae8c8b3",
+      "text": "Watch: start at 10 and count back 8 — that gives 2. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n11573782965a0a",
       "text": "Watch: start at 10 and count back 8 — that gives 2. Now you try.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n05d9b7296635a0",
+      "text": "Watch: start at 10 and count back 9 — that gives 1. Now you try.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -85577,6 +88697,14 @@
       ]
     },
     {
+      "id": "n0941a6a9ad592b",
+      "text": "Watch: start at 11 and count back 1 — that gives 10. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0736ca3e782316",
       "text": "Watch: start at 11 and count back 10 — that gives 1. Now you try.",
       "speaker": "otto",
@@ -85643,6 +88771,14 @@
     {
       "id": "n03a5029f72df44",
       "text": "Watch: start at 11 and count back 9 — that gives 2. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n16ca9076987255",
+      "text": "Watch: start at 12 and count back 1 — that gives 11. Now you try.",
       "speaker": "otto",
       "kinds": [
         "hint"
@@ -85723,6 +88859,14 @@
     {
       "id": "n0c47ccc686078e",
       "text": "Watch: start at 12 and count back 9 — that gives 3. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n004c61c38e663d",
+      "text": "Watch: start at 13 and count back 1 — that gives 12. Now you try.",
       "speaker": "otto",
       "kinds": [
         "hint"
@@ -85811,6 +88955,14 @@
     {
       "id": "n1a6e0d757f3c41",
       "text": "Watch: start at 13 and count back 9 — that gives 4. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n15c63e32229741",
+      "text": "Watch: start at 14 and count back 1 — that gives 13. Now you try.",
       "speaker": "otto",
       "kinds": [
         "hint"
@@ -85907,6 +89059,14 @@
     {
       "id": "n1d9c80c9bc0bbc",
       "text": "Watch: start at 14 and count back 9 — that gives 5. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1f5190cf8d6dbb",
+      "text": "Watch: start at 15 and count back 1 — that gives 14. Now you try.",
       "speaker": "otto",
       "kinds": [
         "hint"
@@ -86017,6 +89177,22 @@
       ]
     },
     {
+      "id": "n15213355d69e26",
+      "text": "Watch: start at 16 and count back 1 — that gives 15. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n197fe62a6b7ad2",
+      "text": "Watch: start at 16 and count back 10 — that gives 6. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n08aeb2ceebbdd6",
       "text": "Watch: start at 16 and count back 11 — that gives 5. Now you try.",
       "speaker": "otto",
@@ -86115,6 +89291,22 @@
     {
       "id": "n1abc996d3b6d93",
       "text": "Watch: start at 16 and count back 9 — that gives 7. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1c3b52c20cf2ea",
+      "text": "Watch: start at 17 and count back 1 — that gives 16. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1953f65e1d176f",
+      "text": "Watch: start at 17 and count back 10 — that gives 7. Now you try.",
       "speaker": "otto",
       "kinds": [
         "hint"
@@ -86225,6 +89417,22 @@
       ]
     },
     {
+      "id": "n1c7c97b428296a",
+      "text": "Watch: start at 18 and count back 1 — that gives 17. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n10b2797c650a6f",
+      "text": "Watch: start at 18 and count back 10 — that gives 8. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n18bde5a6669af6",
       "text": "Watch: start at 18 and count back 13 — that gives 5. Now you try.",
       "speaker": "otto",
@@ -86329,6 +89537,22 @@
       ]
     },
     {
+      "id": "n0cae057f0ff331",
+      "text": "Watch: start at 19 and count back 1 — that gives 18. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1ce6272fc43983",
+      "text": "Watch: start at 19 and count back 10 — that gives 9. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0168c751bc7e46",
       "text": "Watch: start at 19 and count back 2 — that gives 17. Now you try.",
       "speaker": "otto",
@@ -86393,6 +89617,14 @@
       ]
     },
     {
+      "id": "n0f12666cb60bc4",
+      "text": "Watch: start at 2 and count back 1 — that gives 1. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1b7de1474d410e",
       "text": "Watch: start at 2 and count back 1 — that gives 1. Now you try.",
       "speaker": "shelly",
@@ -86404,6 +89636,14 @@
       "id": "n01dce4db9766fb",
       "text": "Watch: start at 2 and count back 1 — that gives 1. Now you try.",
       "speaker": "zen",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1dcfa2d6e50af5",
+      "text": "Watch: start at 2 and count back 2 — that gives 0. Now you try.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -86452,6 +89692,22 @@
       "id": "n1dc935789ba549",
       "text": "Watch: start at 2 and count on 2 — that gives 4. Now you try.",
       "speaker": "zen",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1622b64f3e497d",
+      "text": "Watch: start at 20 and count back 1 — that gives 19. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n070a3e1d70f579",
+      "text": "Watch: start at 20 and count back 10 — that gives 10. Now you try.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -86521,6 +89777,14 @@
       ]
     },
     {
+      "id": "n10d9e81ef1688a",
+      "text": "Watch: start at 3 and count back 1 — that gives 2. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n18e624dfa94ff7",
       "text": "Watch: start at 3 and count back 1 — that gives 2. Now you try.",
       "speaker": "shelly",
@@ -86537,6 +89801,14 @@
       ]
     },
     {
+      "id": "n0e5044ae09ae2e",
+      "text": "Watch: start at 3 and count back 2 — that gives 1. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0fa11e1ae14891",
       "text": "Watch: start at 3 and count back 2 — that gives 1. Now you try.",
       "speaker": "shelly",
@@ -86548,6 +89820,14 @@
       "id": "n087ce1579935fd",
       "text": "Watch: start at 3 and count back 2 — that gives 1. Now you try.",
       "speaker": "zen",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n01ee5fb9ddcbac",
+      "text": "Watch: start at 3 and count back 3 — that gives 0. Now you try.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -86609,6 +89889,14 @@
       ]
     },
     {
+      "id": "n129e3a64001ed0",
+      "text": "Watch: start at 4 and count back 1 — that gives 3. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0a1e5a7441c2b5",
       "text": "Watch: start at 4 and count back 1 — that gives 3. Now you try.",
       "speaker": "shelly",
@@ -86620,6 +89908,14 @@
       "id": "n1a75cb7cc49c3c",
       "text": "Watch: start at 4 and count back 1 — that gives 3. Now you try.",
       "speaker": "zen",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n015c01a90fe52e",
+      "text": "Watch: start at 4 and count back 2 — that gives 2. Now you try.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -86641,6 +89937,14 @@
       ]
     },
     {
+      "id": "n10e5633ce25783",
+      "text": "Watch: start at 4 and count back 3 — that gives 1. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1d900942f2bd22",
       "text": "Watch: start at 4 and count back 3 — that gives 1. Now you try.",
       "speaker": "shelly",
@@ -86652,6 +89956,14 @@
       "id": "n1a996f51cdca6f",
       "text": "Watch: start at 4 and count back 3 — that gives 1. Now you try.",
       "speaker": "zen",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n155cbf30b98765",
+      "text": "Watch: start at 4 and count back 4 — that gives 0. Now you try.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -86713,6 +90025,14 @@
       ]
     },
     {
+      "id": "n14b5c64e0f03b4",
+      "text": "Watch: start at 5 and count back 1 — that gives 4. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n18ef06aee83139",
       "text": "Watch: start at 5 and count back 1 — that gives 4. Now you try.",
       "speaker": "shelly",
@@ -86724,6 +90044,14 @@
       "id": "n1f7a9c219b3fee",
       "text": "Watch: start at 5 and count back 1 — that gives 4. Now you try.",
       "speaker": "zen",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0c12139fb3cfcc",
+      "text": "Watch: start at 5 and count back 2 — that gives 3. Now you try.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -86745,6 +90073,14 @@
       ]
     },
     {
+      "id": "n05c2e34e21ba99",
+      "text": "Watch: start at 5 and count back 3 — that gives 2. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1897e3ae20fe02",
       "text": "Watch: start at 5 and count back 3 — that gives 2. Now you try.",
       "speaker": "shelly",
@@ -86761,6 +90097,14 @@
       ]
     },
     {
+      "id": "n168266c9881746",
+      "text": "Watch: start at 5 and count back 4 — that gives 1. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n077ccb47d18a48",
       "text": "Watch: start at 5 and count back 4 — that gives 1. Now you try.",
       "speaker": "shelly",
@@ -86772,6 +90116,14 @@
       "id": "n1de39e5fb6b5a1",
       "text": "Watch: start at 5 and count back 4 — that gives 1. Now you try.",
       "speaker": "zen",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n01d9ca43731135",
+      "text": "Watch: start at 5 and count back 5 — that gives 0. Now you try.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -86833,9 +90185,25 @@
       ]
     },
     {
+      "id": "n00673285c61ad9",
+      "text": "Watch: start at 6 and count back 1 — that gives 5. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0f740d5b820f1d",
       "text": "Watch: start at 6 and count back 1 — that gives 5. Now you try.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0a7feace7fa799",
+      "text": "Watch: start at 6 and count back 2 — that gives 4. Now you try.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -86849,9 +90217,25 @@
       ]
     },
     {
+      "id": "n04122f8afafeab",
+      "text": "Watch: start at 6 and count back 3 — that gives 3. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n061a7b27ca8ac1",
       "text": "Watch: start at 6 and count back 3 — that gives 3. Now you try.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0d4451ce376e24",
+      "text": "Watch: start at 6 and count back 4 — that gives 2. Now you try.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -86865,9 +90249,25 @@
       ]
     },
     {
+      "id": "n186f6cfaec0a7a",
+      "text": "Watch: start at 6 and count back 5 — that gives 1. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0a83e40626e196",
       "text": "Watch: start at 6 and count back 5 — that gives 1. Now you try.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n08386e39cd310d",
+      "text": "Watch: start at 6 and count back 6 — that gives 0. Now you try.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -86929,9 +90329,25 @@
       ]
     },
     {
+      "id": "n07d30fec50e93e",
+      "text": "Watch: start at 7 and count back 1 — that gives 6. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1dee6c0c69203e",
       "text": "Watch: start at 7 and count back 1 — that gives 6. Now you try.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1904db820225e4",
+      "text": "Watch: start at 7 and count back 2 — that gives 5. Now you try.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -86945,9 +90361,25 @@
       ]
     },
     {
+      "id": "n1f67d08183084f",
+      "text": "Watch: start at 7 and count back 3 — that gives 4. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n17b9231dfb78ea",
       "text": "Watch: start at 7 and count back 3 — that gives 4. Now you try.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n14ba2b83303657",
+      "text": "Watch: start at 7 and count back 4 — that gives 3. Now you try.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -86961,6 +90393,14 @@
       ]
     },
     {
+      "id": "n06866a0e7fbd94",
+      "text": "Watch: start at 7 and count back 5 — that gives 2. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0525f94c4efd5d",
       "text": "Watch: start at 7 and count back 5 — that gives 2. Now you try.",
       "speaker": "shelly",
@@ -86969,9 +90409,25 @@
       ]
     },
     {
+      "id": "n13031ce46ce9ec",
+      "text": "Watch: start at 7 and count back 6 — that gives 1. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1addf3ad07a36a",
       "text": "Watch: start at 7 and count back 6 — that gives 1. Now you try.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0767a81d4a3803",
+      "text": "Watch: start at 7 and count back 7 — that gives 0. Now you try.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -87041,9 +90497,25 @@
       ]
     },
     {
+      "id": "n1990e505714e99",
+      "text": "Watch: start at 8 and count back 1 — that gives 7. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0b8538beac6e23",
       "text": "Watch: start at 8 and count back 1 — that gives 7. Now you try.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0eacb3095c1053",
+      "text": "Watch: start at 8 and count back 2 — that gives 6. Now you try.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -87057,9 +90529,25 @@
       ]
     },
     {
+      "id": "n1562a4f9581976",
+      "text": "Watch: start at 8 and count back 3 — that gives 5. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n07335560e96176",
       "text": "Watch: start at 8 and count back 3 — that gives 5. Now you try.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1a1d45b022d52f",
+      "text": "Watch: start at 8 and count back 4 — that gives 4. Now you try.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -87073,9 +90561,25 @@
       ]
     },
     {
+      "id": "n1a6be4e84fcd15",
+      "text": "Watch: start at 8 and count back 5 — that gives 3. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n05ff8de31adda3",
       "text": "Watch: start at 8 and count back 5 — that gives 3. Now you try.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n122f8451c6936f",
+      "text": "Watch: start at 8 and count back 6 — that gives 2. Now you try.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -87089,9 +90593,25 @@
       ]
     },
     {
+      "id": "n1a11cbf66e28a1",
+      "text": "Watch: start at 8 and count back 7 — that gives 1. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n04b79a3b75e5f0",
       "text": "Watch: start at 8 and count back 7 — that gives 1. Now you try.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n16fc2ac37c71f1",
+      "text": "Watch: start at 8 and count back 8 — that gives 0. Now you try.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -87169,9 +90689,25 @@
       ]
     },
     {
+      "id": "n08a4321ea968bc",
+      "text": "Watch: start at 9 and count back 1 — that gives 8. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n124b5e18085204",
       "text": "Watch: start at 9 and count back 1 — that gives 8. Now you try.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1fe4837c9352b6",
+      "text": "Watch: start at 9 and count back 2 — that gives 7. Now you try.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -87185,9 +90721,25 @@
       ]
     },
     {
+      "id": "n08d61ed7909a3f",
+      "text": "Watch: start at 9 and count back 3 — that gives 6. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0cf333cd850d3d",
       "text": "Watch: start at 9 and count back 3 — that gives 6. Now you try.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n078d615d590485",
+      "text": "Watch: start at 9 and count back 4 — that gives 5. Now you try.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -87201,9 +90753,25 @@
       ]
     },
     {
+      "id": "n0b58eaa191049e",
+      "text": "Watch: start at 9 and count back 5 — that gives 4. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n059b8f15e80e42",
       "text": "Watch: start at 9 and count back 5 — that gives 4. Now you try.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n06d0ee6879d5c6",
+      "text": "Watch: start at 9 and count back 6 — that gives 3. Now you try.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -87217,6 +90785,14 @@
       ]
     },
     {
+      "id": "n0415c4a341011f",
+      "text": "Watch: start at 9 and count back 7 — that gives 2. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n13a2419c52ef2c",
       "text": "Watch: start at 9 and count back 7 — that gives 2. Now you try.",
       "speaker": "shelly",
@@ -87225,9 +90801,25 @@
       ]
     },
     {
+      "id": "n1447843126fe2f",
+      "text": "Watch: start at 9 and count back 8 — that gives 1. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1742f701e02d17",
       "text": "Watch: start at 9 and count back 8 — that gives 1. Now you try.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n107ba4e3233b0e",
+      "text": "Watch: start at 9 and count back 9 — that gives 0. Now you try.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -87313,9 +90905,113 @@
       ]
     },
     {
+      "id": "n1c9f89b542503e",
+      "text": "Watch: taking away zero changes nothing, so 0 minus 0 is still 0. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n179b76051cb5bd",
+      "text": "Watch: taking away zero changes nothing, so 1 minus 0 is still 1. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n00932464bcc979",
       "text": "Watch: taking away zero changes nothing, so 1 minus 0 is still 1. Now you try.",
       "speaker": "zen",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1161f02f56691d",
+      "text": "Watch: taking away zero changes nothing, so 10 minus 0 is still 10. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0047efbd4ee8a4",
+      "text": "Watch: taking away zero changes nothing, so 11 minus 0 is still 11. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n10cef2cbcaf5bb",
+      "text": "Watch: taking away zero changes nothing, so 12 minus 0 is still 12. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n09fdc3c535cc27",
+      "text": "Watch: taking away zero changes nothing, so 13 minus 0 is still 13. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0560d2b1f40068",
+      "text": "Watch: taking away zero changes nothing, so 14 minus 0 is still 14. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0fc51bf73cf63a",
+      "text": "Watch: taking away zero changes nothing, so 15 minus 0 is still 15. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1bdd8925e50033",
+      "text": "Watch: taking away zero changes nothing, so 16 minus 0 is still 16. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n065c980efe68d3",
+      "text": "Watch: taking away zero changes nothing, so 17 minus 0 is still 17. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n09c9c5081ff73c",
+      "text": "Watch: taking away zero changes nothing, so 18 minus 0 is still 18. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1817b43d8067a3",
+      "text": "Watch: taking away zero changes nothing, so 19 minus 0 is still 19. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n139e2fa3c79e99",
+      "text": "Watch: taking away zero changes nothing, so 2 minus 0 is still 2. Now you try.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -87329,9 +91025,33 @@
       ]
     },
     {
+      "id": "n13d6b76edc89e3",
+      "text": "Watch: taking away zero changes nothing, so 20 minus 0 is still 20. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n02827a783b3f98",
+      "text": "Watch: taking away zero changes nothing, so 3 minus 0 is still 3. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0182df52d61eb3",
       "text": "Watch: taking away zero changes nothing, so 3 minus 0 is still 3. Now you try.",
       "speaker": "zen",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n17e85495c2c647",
+      "text": "Watch: taking away zero changes nothing, so 4 minus 0 is still 4. Now you try.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -87345,9 +91065,49 @@
       ]
     },
     {
+      "id": "n1b0bbd497a8eab",
+      "text": "Watch: taking away zero changes nothing, so 5 minus 0 is still 5. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n06e2d26e92c379",
       "text": "Watch: taking away zero changes nothing, so 5 minus 0 is still 5. Now you try.",
       "speaker": "zen",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n11b2622362a7ef",
+      "text": "Watch: taking away zero changes nothing, so 6 minus 0 is still 6. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1ef37facb60a98",
+      "text": "Watch: taking away zero changes nothing, so 7 minus 0 is still 7. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0f6226f803eb31",
+      "text": "Watch: taking away zero changes nothing, so 8 minus 0 is still 8. Now you try.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1f9960658d7f6c",
+      "text": "Watch: taking away zero changes nothing, so 9 minus 0 is still 9. Now you try.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -87633,6 +91393,14 @@
       ]
     },
     {
+      "id": "n04a7b3fa7fe916",
+      "text": "What is 0 minus 0? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0fd8c3570586ae",
       "text": "What is 0 plus 0? Think it through — you've got this.",
       "speaker": "rhythm",
@@ -87761,9 +91529,25 @@
       ]
     },
     {
+      "id": "n0a2a42508b4f5f",
+      "text": "What is 1 minus 0? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1a0d0c217247e6",
       "text": "What is 1 minus 0? Think it through — you've got this.",
       "speaker": "zen",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1eb929605cff2f",
+      "text": "What is 1 minus 1? Think it through — you've got this.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -87905,9 +91689,33 @@
       ]
     },
     {
+      "id": "n19e0f6de499c56",
+      "text": "What is 10 minus 0? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1acb8bac940c3d",
+      "text": "What is 10 minus 10? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1084ded9338dd4",
       "text": "What is 10 minus 10? Think it through — you've got this.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n11c5e94a112a22",
+      "text": "What is 10 minus 1? Think it through — you've got this.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -87921,9 +91729,25 @@
       ]
     },
     {
+      "id": "n1b0d9850299ccc",
+      "text": "What is 10 minus 2? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0fb38083307438",
       "text": "What is 10 minus 2? Think it through — you've got this.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n023350d9567d9b",
+      "text": "What is 10 minus 3? Think it through — you've got this.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -87937,9 +91761,25 @@
       ]
     },
     {
+      "id": "n11d4c4ede76ac7",
+      "text": "What is 10 minus 4? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1f092c9451a07e",
       "text": "What is 10 minus 4? Think it through — you've got this.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n10c303f84bc0a9",
+      "text": "What is 10 minus 5? Think it through — you've got this.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -87953,9 +91793,25 @@
       ]
     },
     {
+      "id": "n050ccb74b1ef0a",
+      "text": "What is 10 minus 6? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n13991352e4904e",
       "text": "What is 10 minus 6? Think it through — you've got this.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0dd7c3a1269a39",
+      "text": "What is 10 minus 7? Think it through — you've got this.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -87969,9 +91825,25 @@
       ]
     },
     {
+      "id": "n0af76df32f9e2a",
+      "text": "What is 10 minus 8? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0a0d2a40c5a894",
       "text": "What is 10 minus 8? Think it through — you've got this.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n14bf1d6f740b46",
+      "text": "What is 10 minus 9? Think it through — you've got this.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -88073,8 +91945,24 @@
       ]
     },
     {
+      "id": "n1a9a70e5303ee1",
+      "text": "What is 11 minus 0? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n062c803118a07f",
       "text": "What is 11 minus 10? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1a17ebb7b2ef1b",
+      "text": "What is 11 minus 1? Think it through — you've got this.",
       "speaker": "otto",
       "kinds": [
         "hint"
@@ -88145,6 +92033,14 @@
       ]
     },
     {
+      "id": "n0407c0c9dcc352",
+      "text": "What is 12 minus 0? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1f19aa3341d1c7",
       "text": "What is 12 minus 10? Think it through — you've got this.",
       "speaker": "otto",
@@ -88155,6 +92051,14 @@
     {
       "id": "n1cba0e4c7f4336",
       "text": "What is 12 minus 11? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0fc2f7f63f55b7",
+      "text": "What is 12 minus 1? Think it through — you've got this.",
       "speaker": "otto",
       "kinds": [
         "hint"
@@ -88225,6 +92129,14 @@
       ]
     },
     {
+      "id": "n07e24a07437dc4",
+      "text": "What is 13 minus 0? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n10c07d4c1c9057",
       "text": "What is 13 minus 10? Think it through — you've got this.",
       "speaker": "otto",
@@ -88243,6 +92155,14 @@
     {
       "id": "n17b88f67ab3a6b",
       "text": "What is 13 minus 12? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n108d3d7d91e63d",
+      "text": "What is 13 minus 1? Think it through — you've got this.",
       "speaker": "otto",
       "kinds": [
         "hint"
@@ -88313,6 +92233,14 @@
       ]
     },
     {
+      "id": "n1e8a86861e06ca",
+      "text": "What is 14 minus 0? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0523d84b4bf22c",
       "text": "What is 14 minus 10? Think it through — you've got this.",
       "speaker": "otto",
@@ -88339,6 +92267,14 @@
     {
       "id": "n1d7e628904b2e8",
       "text": "What is 14 minus 13? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0ff1f4babcdcab",
+      "text": "What is 14 minus 1? Think it through — you've got this.",
       "speaker": "otto",
       "kinds": [
         "hint"
@@ -88409,6 +92345,14 @@
       ]
     },
     {
+      "id": "n1f27c7b84474ee",
+      "text": "What is 15 minus 0? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n18ad22b25ade60",
       "text": "What is 15 minus 10? Think it through — you've got this.",
       "speaker": "otto",
@@ -88443,6 +92387,14 @@
     {
       "id": "n1176abdc898809",
       "text": "What is 15 minus 14? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1d6b6947678cb7",
+      "text": "What is 15 minus 1? Think it through — you've got this.",
       "speaker": "otto",
       "kinds": [
         "hint"
@@ -88513,6 +92465,22 @@
       ]
     },
     {
+      "id": "n0af3aa106e49f9",
+      "text": "What is 16 minus 0? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n15c5997a8a856f",
+      "text": "What is 16 minus 10? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0af553edc08965",
       "text": "What is 16 minus 11? Think it through — you've got this.",
       "speaker": "otto",
@@ -88547,6 +92515,14 @@
     {
       "id": "n01d868961a8be7",
       "text": "What is 16 minus 15? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1c77538631a7be",
+      "text": "What is 16 minus 1? Think it through — you've got this.",
       "speaker": "otto",
       "kinds": [
         "hint"
@@ -88617,6 +92593,22 @@
       ]
     },
     {
+      "id": "n1c83c03103d661",
+      "text": "What is 17 minus 0? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n16d0fe5c6df4cd",
+      "text": "What is 17 minus 10? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1f35d82418153d",
       "text": "What is 17 minus 12? Think it through — you've got this.",
       "speaker": "otto",
@@ -88651,6 +92643,14 @@
     {
       "id": "n16a3675e753d3a",
       "text": "What is 17 minus 16? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n16bc0542031c63",
+      "text": "What is 17 minus 1? Think it through — you've got this.",
       "speaker": "otto",
       "kinds": [
         "hint"
@@ -88721,6 +92721,22 @@
       ]
     },
     {
+      "id": "n1c42f8d7281714",
+      "text": "What is 18 minus 0? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0d378a482b18c4",
+      "text": "What is 18 minus 10? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1dfb4ed1c19799",
       "text": "What is 18 minus 13? Think it through — you've got this.",
       "speaker": "otto",
@@ -88755,6 +92771,14 @@
     {
       "id": "n0f9ba0f8f3a8e8",
       "text": "What is 18 minus 17? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0cb3e6b6d01998",
+      "text": "What is 18 minus 1? Think it through — you've got this.",
       "speaker": "otto",
       "kinds": [
         "hint"
@@ -88825,6 +92849,30 @@
       ]
     },
     {
+      "id": "n06d5954c9a79a9",
+      "text": "What is 19 minus 0? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n17436f3fac28b9",
+      "text": "What is 19 minus 10? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0197eb3cda84c4",
+      "text": "What is 19 minus 1? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0dbbde5b140de8",
       "text": "What is 19 minus 2? Think it through — you've got this.",
       "speaker": "otto",
@@ -88889,9 +92937,25 @@
       ]
     },
     {
+      "id": "n1b9c25c3083aeb",
+      "text": "What is 2 minus 0? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n19f1bea060bc68",
       "text": "What is 2 minus 0? Think it through — you've got this.",
       "speaker": "zen",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1f9017e7a14802",
+      "text": "What is 2 minus 1? Think it through — you've got this.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -88908,6 +92972,14 @@
       "id": "n0dbc1e25288d88",
       "text": "What is 2 minus 1? Think it through — you've got this.",
       "speaker": "zen",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0aa8bd44e6083e",
+      "text": "What is 2 minus 2? Think it through — you've got this.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -89049,6 +93121,30 @@
       ]
     },
     {
+      "id": "n105682bf89582c",
+      "text": "What is 20 minus 0? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0ad4e42b356424",
+      "text": "What is 20 minus 10? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n156634201754a6",
+      "text": "What is 20 minus 1? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1024ab27cf0bc4",
       "text": "What is 20 minus 2? Think it through — you've got this.",
       "speaker": "otto",
@@ -89113,9 +93209,25 @@
       ]
     },
     {
+      "id": "n096ea0c78bb5ea",
+      "text": "What is 3 minus 0? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0a0b30c063b265",
       "text": "What is 3 minus 0? Think it through — you've got this.",
       "speaker": "zen",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1e9a05568adf77",
+      "text": "What is 3 minus 1? Think it through — you've got this.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -89137,6 +93249,14 @@
       ]
     },
     {
+      "id": "n10d65970fe3d80",
+      "text": "What is 3 minus 2? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n067662cd3967a9",
       "text": "What is 3 minus 2? Think it through — you've got this.",
       "speaker": "shelly",
@@ -89148,6 +93268,14 @@
       "id": "n1b84d1d04d2961",
       "text": "What is 3 minus 2? Think it through — you've got this.",
       "speaker": "zen",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n11aef436daf53a",
+      "text": "What is 3 minus 3? Think it through — you've got this.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -89281,9 +93409,25 @@
       ]
     },
     {
+      "id": "n0ceab0b9eef2a8",
+      "text": "What is 4 minus 0? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1531e0b8855045",
       "text": "What is 4 minus 0? Think it through — you've got this.",
       "speaker": "zen",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0218ceaac2440d",
+      "text": "What is 4 minus 1? Think it through — you've got this.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -89305,6 +93449,14 @@
       ]
     },
     {
+      "id": "n179488ee6dd9fa",
+      "text": "What is 4 minus 2? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n140ca1b337097b",
       "text": "What is 4 minus 2? Think it through — you've got this.",
       "speaker": "shelly",
@@ -89321,6 +93473,14 @@
       ]
     },
     {
+      "id": "n09e9e51fdd2b50",
+      "text": "What is 4 minus 3? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1d93adfe0a35ae",
       "text": "What is 4 minus 3? Think it through — you've got this.",
       "speaker": "shelly",
@@ -89332,6 +93492,14 @@
       "id": "n1884ec37c9827b",
       "text": "What is 4 minus 3? Think it through — you've got this.",
       "speaker": "zen",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0000979f8ff177",
+      "text": "What is 4 minus 4? Think it through — you've got this.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -89457,9 +93625,25 @@
       ]
     },
     {
+      "id": "n04516ec02ce730",
+      "text": "What is 5 minus 0? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1df5ab3d28b023",
       "text": "What is 5 minus 0? Think it through — you've got this.",
       "speaker": "zen",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n155777da98296d",
+      "text": "What is 5 minus 1? Think it through — you've got this.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -89481,6 +93665,14 @@
       ]
     },
     {
+      "id": "n02176a63a6c7e7",
+      "text": "What is 5 minus 2? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1794b7e88f0bb2",
       "text": "What is 5 minus 2? Think it through — you've got this.",
       "speaker": "shelly",
@@ -89492,6 +93684,14 @@
       "id": "n0014c6dc68031f",
       "text": "What is 5 minus 2? Think it through — you've got this.",
       "speaker": "zen",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0e8b3eca72d380",
+      "text": "What is 5 minus 3? Think it through — you've got this.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -89513,6 +93713,14 @@
       ]
     },
     {
+      "id": "n07e6ebb7cf80f2",
+      "text": "What is 5 minus 4? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0ae43ed0904ccc",
       "text": "What is 5 minus 4? Think it through — you've got this.",
       "speaker": "shelly",
@@ -89524,6 +93732,14 @@
       "id": "n1fcdf6939899b8",
       "text": "What is 5 minus 4? Think it through — you've got this.",
       "speaker": "zen",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0ac4ce61a43598",
+      "text": "What is 5 minus 5? Think it through — you've got this.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -89641,9 +93857,33 @@
       ]
     },
     {
+      "id": "n163e898d03ac1f",
+      "text": "What is 6 minus 0? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n074f54a6d540ba",
+      "text": "What is 6 minus 1? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0f6a4d88cd4d44",
       "text": "What is 6 minus 1? Think it through — you've got this.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n056e15451982de",
+      "text": "What is 6 minus 2? Think it through — you've got this.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -89657,9 +93897,25 @@
       ]
     },
     {
+      "id": "n18114c95bacafd",
+      "text": "What is 6 minus 3? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1bf492859c95bb",
       "text": "What is 6 minus 3? Think it through — you've got this.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n148e23fbe85242",
+      "text": "What is 6 minus 4? Think it through — you've got this.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -89673,9 +93929,25 @@
       ]
     },
     {
+      "id": "n1fce0cbc77854c",
+      "text": "What is 6 minus 5? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1df2b752c7d4d7",
       "text": "What is 6 minus 5? Think it through — you've got this.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n089fafe688cd16",
+      "text": "What is 6 minus 6? Think it through — you've got this.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -89777,9 +94049,33 @@
       ]
     },
     {
+      "id": "n072018239abed7",
+      "text": "What is 7 minus 0? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n092735195218ac",
+      "text": "What is 7 minus 1? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n15f59324565550",
       "text": "What is 7 minus 1? Think it through — you've got this.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1ffe97be1c93b4",
+      "text": "What is 7 minus 2? Think it through — you've got this.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -89793,9 +94089,25 @@
       ]
     },
     {
+      "id": "n083ace09fbf0ec",
+      "text": "What is 7 minus 3? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n04d63bfb7f496e",
       "text": "What is 7 minus 3? Think it through — you've got this.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n02b3536bda0f45",
+      "text": "What is 7 minus 4? Think it through — you've got this.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -89809,6 +94121,14 @@
       ]
     },
     {
+      "id": "n1207c1c93bcefb",
+      "text": "What is 7 minus 5? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1310573b268d35",
       "text": "What is 7 minus 5? Think it through — you've got this.",
       "speaker": "shelly",
@@ -89817,9 +94137,25 @@
       ]
     },
     {
+      "id": "n0fd05b789700a2",
+      "text": "What is 7 minus 6? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0a151a7c7b15f1",
       "text": "What is 7 minus 6? Think it through — you've got this.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0c71219447cfe6",
+      "text": "What is 7 minus 7? Think it through — you've got this.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -89921,9 +94257,33 @@
       ]
     },
     {
+      "id": "n16c88013d3553c",
+      "text": "What is 8 minus 0? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0442b935147885",
+      "text": "What is 8 minus 1? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n17177e8bb7e171",
       "text": "What is 8 minus 1? Think it through — you've got this.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1e0947832bdb0f",
+      "text": "What is 8 minus 2? Think it through — you've got this.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -89937,9 +94297,25 @@
       ]
     },
     {
+      "id": "n123fdd413e55a6",
+      "text": "What is 8 minus 3? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n10f7b0d3ba8724",
       "text": "What is 8 minus 3? Think it through — you've got this.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0db1accf907ceb",
+      "text": "What is 8 minus 4? Think it through — you've got this.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -89953,9 +94329,25 @@
       ]
     },
     {
+      "id": "n0c4246845fbdbe",
+      "text": "What is 8 minus 5? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n18337b0e69fd95",
       "text": "What is 8 minus 5? Think it through — you've got this.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1446edfa3ba41d",
+      "text": "What is 8 minus 6? Think it through — you've got this.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -89969,9 +94361,25 @@
       ]
     },
     {
+      "id": "n1e5350e1212d10",
+      "text": "What is 8 minus 7? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n0f32aab27478ea",
       "text": "What is 8 minus 7? Think it through — you've got this.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n02e5866716c591",
+      "text": "What is 8 minus 8? Think it through — you've got this.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -90073,9 +94481,33 @@
       ]
     },
     {
+      "id": "n0c462b4c166942",
+      "text": "What is 9 minus 0? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n13016d921022e8",
+      "text": "What is 9 minus 1? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1082ced00c84b8",
       "text": "What is 9 minus 1? Think it through — you've got this.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0e64437c32644a",
+      "text": "What is 9 minus 2? Think it through — you've got this.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -90089,9 +94521,25 @@
       ]
     },
     {
+      "id": "n08f830804120d7",
+      "text": "What is 9 minus 3? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1fdd1607dbf4a0",
       "text": "What is 9 minus 3? Think it through — you've got this.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1cdc2724e4b844",
+      "text": "What is 9 minus 4? Think it through — you've got this.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -90105,9 +94553,25 @@
       ]
     },
     {
+      "id": "n033e60f76dbf72",
+      "text": "What is 9 minus 5? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1af721fc14e921",
       "text": "What is 9 minus 5? Think it through — you've got this.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n1dd5341676c0b2",
+      "text": "What is 9 minus 6? Think it through — you've got this.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -90121,6 +94585,14 @@
       ]
     },
     {
+      "id": "n1613b908617339",
+      "text": "What is 9 minus 7? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n12cba9ef54f783",
       "text": "What is 9 minus 7? Think it through — you've got this.",
       "speaker": "shelly",
@@ -90129,9 +94601,25 @@
       ]
     },
     {
+      "id": "n1e433f212af1ed",
+      "text": "What is 9 minus 8? Think it through — you've got this.",
+      "speaker": "otto",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
       "id": "n1fa43d6430fd75",
       "text": "What is 9 minus 8? Think it through — you've got this.",
       "speaker": "shelly",
+      "kinds": [
+        "hint"
+      ]
+    },
+    {
+      "id": "n0f525f1cc9a26e",
+      "text": "What is 9 minus 9? Think it through — you've got this.",
+      "speaker": "otto",
       "kinds": [
         "hint"
       ]
@@ -99649,6 +104137,14 @@
       ]
     },
     {
+      "id": "n106b14997441fb",
+      "text": "You kept trying! 0 - 0 = 0!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n0115f7740321c7",
       "text": "You kept trying! 1 + 0 = 1!",
       "speaker": "rhythm",
@@ -99777,9 +104273,25 @@
       ]
     },
     {
+      "id": "n1861c16cd71fde",
+      "text": "You kept trying! 1 - 0 = 1!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n18a9c583b81f69",
       "text": "You kept trying! 1 - 0 = 1!",
       "speaker": "zen",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n186c341fe22fde",
+      "text": "You kept trying! 1 - 1 = 0!",
+      "speaker": "otto",
       "kinds": [
         "praise"
       ]
@@ -100185,9 +104697,33 @@
       ]
     },
     {
+      "id": "n062f17742f8fb0",
+      "text": "You kept trying! 10 - 0 = 10!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n0276fa3d6d4377",
+      "text": "You kept trying! 10 - 1 = 9!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n1112791124e612",
       "text": "You kept trying! 10 - 1 = 9!",
       "speaker": "shelly",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n09489bc2e8ecdf",
+      "text": "You kept trying! 10 - 10 = 0!",
+      "speaker": "otto",
       "kinds": [
         "praise"
       ]
@@ -100201,9 +104737,25 @@
       ]
     },
     {
+      "id": "n10169a08baf5db",
+      "text": "You kept trying! 10 - 2 = 8!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n19c24abe198ac2",
       "text": "You kept trying! 10 - 2 = 8!",
       "speaker": "shelly",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n06a6e474e73278",
+      "text": "You kept trying! 10 - 3 = 7!",
+      "speaker": "otto",
       "kinds": [
         "praise"
       ]
@@ -100217,9 +104769,25 @@
       ]
     },
     {
+      "id": "n0d8bd55f0a54d7",
+      "text": "You kept trying! 10 - 4 = 6!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n129c801405d777",
       "text": "You kept trying! 10 - 4 = 6!",
       "speaker": "shelly",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n1b25eabf0e1b20",
+      "text": "You kept trying! 10 - 5 = 5!",
+      "speaker": "otto",
       "kinds": [
         "praise"
       ]
@@ -100233,9 +104801,25 @@
       ]
     },
     {
+      "id": "n16795121a13e2c",
+      "text": "You kept trying! 10 - 6 = 4!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n0fb7230ed4075a",
       "text": "You kept trying! 10 - 6 = 4!",
       "speaker": "shelly",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n07bc9ffdbdaa3e",
+      "text": "You kept trying! 10 - 7 = 3!",
+      "speaker": "otto",
       "kinds": [
         "praise"
       ]
@@ -100249,9 +104833,25 @@
       ]
     },
     {
+      "id": "n0094070914e945",
+      "text": "You kept trying! 10 - 8 = 2!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n0b3106a3eb3b9e",
       "text": "You kept trying! 10 - 8 = 2!",
       "speaker": "shelly",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n14258a33f829f2",
+      "text": "You kept trying! 10 - 9 = 1!",
+      "speaker": "otto",
       "kinds": [
         "praise"
       ]
@@ -100444,6 +105044,22 @@
       "id": "n1d9977efd2c761",
       "text": "You kept trying! 108 is 10 more than 98: one whole string down!",
       "speaker": "inky",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n1ecda71f6c8499",
+      "text": "You kept trying! 11 - 0 = 11!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n10aae6c78f4ac8",
+      "text": "You kept trying! 11 - 1 = 10!",
+      "speaker": "otto",
       "kinds": [
         "praise"
       ]
@@ -100649,6 +105265,22 @@
       ]
     },
     {
+      "id": "n088ccc16de30b3",
+      "text": "You kept trying! 12 - 0 = 12!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n18be334cbd2d16",
+      "text": "You kept trying! 12 - 1 = 11!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n11824f1cd6c7cf",
       "text": "You kept trying! 12 - 10 = 2!",
       "speaker": "otto",
@@ -100820,6 +105452,22 @@
       "id": "n1561a9770c438f",
       "text": "You kept trying! 120 is 10 more than 110: one whole string down!",
       "speaker": "inky",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n1c674f8ddea300",
+      "text": "You kept trying! 13 - 0 = 13!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n087d983f9193ef",
+      "text": "You kept trying! 13 - 1 = 12!",
+      "speaker": "otto",
       "kinds": [
         "praise"
       ]
@@ -101017,6 +105665,22 @@
       ]
     },
     {
+      "id": "n13ae3aeaae0dcd",
+      "text": "You kept trying! 14 - 0 = 14!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n1a447c7841bf92",
+      "text": "You kept trying! 14 - 1 = 13!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n0ae28f2bf0cbc7",
       "text": "You kept trying! 14 - 10 = 4!",
       "speaker": "otto",
@@ -101195,6 +105859,22 @@
     {
       "id": "n10bfe409704f1c",
       "text": "You kept trying! 14 take away 8 is 6. 6 otters stay!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n1644b79e5c8446",
+      "text": "You kept trying! 15 - 0 = 15!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n1f0d0a6caab835",
+      "text": "You kept trying! 15 - 1 = 14!",
       "speaker": "otto",
       "kinds": [
         "praise"
@@ -101388,6 +106068,30 @@
       "id": "n0efb979be5d49f",
       "text": "You kept trying! 15 take away 9 is 6. 6 fish stay!",
       "speaker": "clementine",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n00467480225875",
+      "text": "You kept trying! 16 - 0 = 16!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n113c89552b23eb",
+      "text": "You kept trying! 16 - 1 = 15!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n1a4431efb096bd",
+      "text": "You kept trying! 16 - 10 = 6!",
+      "speaker": "otto",
       "kinds": [
         "praise"
       ]
@@ -101609,6 +106313,30 @@
       ]
     },
     {
+      "id": "n106b2044feaa72",
+      "text": "You kept trying! 17 - 0 = 17!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n00bd9e412cdeb4",
+      "text": "You kept trying! 17 - 1 = 16!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n006cca227dae0e",
+      "text": "You kept trying! 17 - 10 = 7!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n0c8d53924602c0",
       "text": "You kept trying! 17 - 12 = 5!",
       "speaker": "otto",
@@ -101796,6 +106524,30 @@
       "id": "n195da69b53baca",
       "text": "You kept trying! 17 take away 9 is 8. 8 fish stay!",
       "speaker": "clementine",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n1bb8405f884cd2",
+      "text": "You kept trying! 18 - 0 = 18!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n1f41b312472cff",
+      "text": "You kept trying! 18 - 1 = 17!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n03fa080a85cf13",
+      "text": "You kept trying! 18 - 10 = 8!",
+      "speaker": "otto",
       "kinds": [
         "praise"
       ]
@@ -102001,6 +106753,30 @@
       ]
     },
     {
+      "id": "n1e6c45cbae982e",
+      "text": "You kept trying! 19 - 0 = 19!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n0032a8fc1d35bf",
+      "text": "You kept trying! 19 - 1 = 18!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n13b5d9ce10c095",
+      "text": "You kept trying! 19 - 10 = 9!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n1820d40e9252f3",
       "text": "You kept trying! 19 - 2 = 17!",
       "speaker": "otto",
@@ -102201,9 +106977,25 @@
       ]
     },
     {
+      "id": "n0a1c31579b60fe",
+      "text": "You kept trying! 2 - 0 = 2!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n1001ed6e11acd8",
       "text": "You kept trying! 2 - 0 = 2!",
       "speaker": "zen",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n0f70548da1bb21",
+      "text": "You kept trying! 2 - 1 = 1!",
+      "speaker": "otto",
       "kinds": [
         "praise"
       ]
@@ -102220,6 +107012,14 @@
       "id": "n14463fc8d922f7",
       "text": "You kept trying! 2 - 1 = 1!",
       "speaker": "zen",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n06493c6e910590",
+      "text": "You kept trying! 2 - 2 = 0!",
+      "speaker": "otto",
       "kinds": [
         "praise"
       ]
@@ -102721,6 +107521,30 @@
       ]
     },
     {
+      "id": "n1ddb3c8433288a",
+      "text": "You kept trying! 20 - 0 = 20!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n0f05d8781c03a4",
+      "text": "You kept trying! 20 - 1 = 19!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n19b05214f024c7",
+      "text": "You kept trying! 20 - 10 = 10!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n0918ab9c533e59",
       "text": "You kept trying! 20 - 2 = 18!",
       "speaker": "otto",
@@ -102969,9 +107793,25 @@
       ]
     },
     {
+      "id": "n1fd90fff4b9f8d",
+      "text": "You kept trying! 3 - 0 = 3!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n08ad0f842ed272",
       "text": "You kept trying! 3 - 0 = 3!",
       "speaker": "zen",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n179f4333ca7d0a",
+      "text": "You kept trying! 3 - 1 = 2!",
+      "speaker": "otto",
       "kinds": [
         "praise"
       ]
@@ -102993,6 +107833,14 @@
       ]
     },
     {
+      "id": "n0a0a3a75f2df1a",
+      "text": "You kept trying! 3 - 2 = 1!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n02f4bf4121ca60",
       "text": "You kept trying! 3 - 2 = 1!",
       "speaker": "shelly",
@@ -103004,6 +107852,14 @@
       "id": "n0d486547933aad",
       "text": "You kept trying! 3 - 2 = 1!",
       "speaker": "zen",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n03bf042dc3f732",
+      "text": "You kept trying! 3 - 3 = 0!",
+      "speaker": "otto",
       "kinds": [
         "praise"
       ]
@@ -103713,9 +108569,25 @@
       ]
     },
     {
+      "id": "n1d300e1056fa81",
+      "text": "You kept trying! 4 - 0 = 4!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n0460c3cc09e54b",
       "text": "You kept trying! 4 - 0 = 4!",
       "speaker": "zen",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n07a50e8011e581",
+      "text": "You kept trying! 4 - 1 = 3!",
+      "speaker": "otto",
       "kinds": [
         "praise"
       ]
@@ -103737,6 +108609,14 @@
       ]
     },
     {
+      "id": "n086321412819bc",
+      "text": "You kept trying! 4 - 2 = 2!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n19580e08c88411",
       "text": "You kept trying! 4 - 2 = 2!",
       "speaker": "shelly",
@@ -103753,6 +108633,14 @@
       ]
     },
     {
+      "id": "n0edf93b5352482",
+      "text": "You kept trying! 4 - 3 = 1!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n1c21d1a0cc665c",
       "text": "You kept trying! 4 - 3 = 1!",
       "speaker": "shelly",
@@ -103764,6 +108652,14 @@
       "id": "n0ed2cd8b9fa74e",
       "text": "You kept trying! 4 - 3 = 1!",
       "speaker": "zen",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n0b7284211739c9",
+      "text": "You kept trying! 4 - 4 = 0!",
+      "speaker": "otto",
       "kinds": [
         "praise"
       ]
@@ -104417,9 +109313,25 @@
       ]
     },
     {
+      "id": "n0148e4e1cfe8f4",
+      "text": "You kept trying! 5 - 0 = 5!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n177c2bf2dbd70b",
       "text": "You kept trying! 5 - 0 = 5!",
       "speaker": "zen",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n19049adbd82234",
+      "text": "You kept trying! 5 - 1 = 4!",
+      "speaker": "otto",
       "kinds": [
         "praise"
       ]
@@ -104441,6 +109353,14 @@
       ]
     },
     {
+      "id": "n08a484a00bb230",
+      "text": "You kept trying! 5 - 2 = 3!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n10d277750440a4",
       "text": "You kept trying! 5 - 2 = 3!",
       "speaker": "shelly",
@@ -104452,6 +109372,14 @@
       "id": "n0fc944b8bbbe7d",
       "text": "You kept trying! 5 - 2 = 3!",
       "speaker": "zen",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n0fdfc8ddf84a26",
+      "text": "You kept trying! 5 - 3 = 2!",
+      "speaker": "otto",
       "kinds": [
         "praise"
       ]
@@ -104473,6 +109401,14 @@
       ]
     },
     {
+      "id": "n011db8884bac4e",
+      "text": "You kept trying! 5 - 4 = 1!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n0aadab1d33bc7c",
       "text": "You kept trying! 5 - 4 = 1!",
       "speaker": "shelly",
@@ -104484,6 +109420,14 @@
       "id": "n079736bc3a5d6b",
       "text": "You kept trying! 5 - 4 = 1!",
       "speaker": "zen",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n191d3ecf83792e",
+      "text": "You kept trying! 5 - 5 = 0!",
+      "speaker": "otto",
       "kinds": [
         "praise"
       ]
@@ -105129,9 +110073,33 @@
       ]
     },
     {
+      "id": "n08cc738af8e52c",
+      "text": "You kept trying! 6 - 0 = 6!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n0a4f277e783c36",
+      "text": "You kept trying! 6 - 1 = 5!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n1b63813ba201c1",
       "text": "You kept trying! 6 - 1 = 5!",
       "speaker": "shelly",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n190b4a0326b1f9",
+      "text": "You kept trying! 6 - 2 = 4!",
+      "speaker": "otto",
       "kinds": [
         "praise"
       ]
@@ -105145,9 +110113,25 @@
       ]
     },
     {
+      "id": "n1715e8cf6dfdde",
+      "text": "You kept trying! 6 - 3 = 3!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n1c203efebece12",
       "text": "You kept trying! 6 - 3 = 3!",
       "speaker": "shelly",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n09e0df750ba2b6",
+      "text": "You kept trying! 6 - 4 = 2!",
+      "speaker": "otto",
       "kinds": [
         "praise"
       ]
@@ -105161,9 +110145,25 @@
       ]
     },
     {
+      "id": "n02f925e5870748",
+      "text": "You kept trying! 6 - 5 = 1!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n1a39c61b86d5c7",
       "text": "You kept trying! 6 - 5 = 1!",
       "speaker": "shelly",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n01b67181800221",
+      "text": "You kept trying! 6 - 6 = 0!",
+      "speaker": "otto",
       "kinds": [
         "praise"
       ]
@@ -105761,9 +110761,33 @@
       ]
     },
     {
+      "id": "n06efc985a53128",
+      "text": "You kept trying! 7 - 0 = 7!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n0f3fecf396490c",
+      "text": "You kept trying! 7 - 1 = 6!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n089a2931aa99cf",
       "text": "You kept trying! 7 - 1 = 6!",
       "speaker": "shelly",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n1467b0b5ba493a",
+      "text": "You kept trying! 7 - 2 = 5!",
+      "speaker": "otto",
       "kinds": [
         "praise"
       ]
@@ -105777,9 +110801,25 @@
       ]
     },
     {
+      "id": "n03342b22be6cbf",
+      "text": "You kept trying! 7 - 3 = 4!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n1c0ede916a421d",
       "text": "You kept trying! 7 - 3 = 4!",
       "speaker": "shelly",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n0454e7a4f0a9c9",
+      "text": "You kept trying! 7 - 4 = 3!",
+      "speaker": "otto",
       "kinds": [
         "praise"
       ]
@@ -105793,6 +110833,14 @@
       ]
     },
     {
+      "id": "n1d824778b824c9",
+      "text": "You kept trying! 7 - 5 = 2!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n126947cab12e86",
       "text": "You kept trying! 7 - 5 = 2!",
       "speaker": "shelly",
@@ -105801,9 +110849,25 @@
       ]
     },
     {
+      "id": "n0d6b8cc482c529",
+      "text": "You kept trying! 7 - 6 = 1!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n0dc13271d6ffe8",
       "text": "You kept trying! 7 - 6 = 1!",
       "speaker": "shelly",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n0fd8c9bf6ec701",
+      "text": "You kept trying! 7 - 7 = 0!",
+      "speaker": "otto",
       "kinds": [
         "praise"
       ]
@@ -106321,9 +111385,33 @@
       ]
     },
     {
+      "id": "n10e529d28ad041",
+      "text": "You kept trying! 8 - 0 = 8!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n1c01ddaeb91b2a",
+      "text": "You kept trying! 8 - 1 = 7!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n0136f8b54c2082",
       "text": "You kept trying! 8 - 1 = 7!",
       "speaker": "shelly",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n012aafac55489c",
+      "text": "You kept trying! 8 - 2 = 6!",
+      "speaker": "otto",
       "kinds": [
         "praise"
       ]
@@ -106337,9 +111425,25 @@
       ]
     },
     {
+      "id": "n14dc39022adebb",
+      "text": "You kept trying! 8 - 3 = 5!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n116fd52f1244bc",
       "text": "You kept trying! 8 - 3 = 5!",
       "speaker": "shelly",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n0f32c9c46b08c5",
+      "text": "You kept trying! 8 - 4 = 4!",
+      "speaker": "otto",
       "kinds": [
         "praise"
       ]
@@ -106353,9 +111457,25 @@
       ]
     },
     {
+      "id": "n1a5860ece1e6bf",
+      "text": "You kept trying! 8 - 5 = 3!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n1127d7f3853dc3",
       "text": "You kept trying! 8 - 5 = 3!",
       "speaker": "shelly",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n08a3c41a52d986",
+      "text": "You kept trying! 8 - 6 = 2!",
+      "speaker": "otto",
       "kinds": [
         "praise"
       ]
@@ -106369,9 +111489,25 @@
       ]
     },
     {
+      "id": "n0f67b42bd96283",
+      "text": "You kept trying! 8 - 7 = 1!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n1a78e1ce750ab6",
       "text": "You kept trying! 8 - 7 = 1!",
       "speaker": "shelly",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n1deb48a3361e96",
+      "text": "You kept trying! 8 - 8 = 0!",
+      "speaker": "otto",
       "kinds": [
         "praise"
       ]
@@ -106865,9 +112001,33 @@
       ]
     },
     {
+      "id": "n0ef28ad44c7e53",
+      "text": "You kept trying! 9 - 0 = 9!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n062fa7c053c276",
+      "text": "You kept trying! 9 - 1 = 8!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n0e905b0cc5e3a9",
       "text": "You kept trying! 9 - 1 = 8!",
       "speaker": "shelly",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n187677ce1c6598",
+      "text": "You kept trying! 9 - 2 = 7!",
+      "speaker": "otto",
       "kinds": [
         "praise"
       ]
@@ -106881,9 +112041,25 @@
       ]
     },
     {
+      "id": "n12c8c825f8145c",
+      "text": "You kept trying! 9 - 3 = 6!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n13c273035a8c84",
       "text": "You kept trying! 9 - 3 = 6!",
       "speaker": "shelly",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n13d45b9dd5a6ca",
+      "text": "You kept trying! 9 - 4 = 5!",
+      "speaker": "otto",
       "kinds": [
         "praise"
       ]
@@ -106897,9 +112073,25 @@
       ]
     },
     {
+      "id": "n0ebe475368571d",
+      "text": "You kept trying! 9 - 5 = 4!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n03570ba6def8de",
       "text": "You kept trying! 9 - 5 = 4!",
       "speaker": "shelly",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n0bfcd2bf9e92ac",
+      "text": "You kept trying! 9 - 6 = 3!",
+      "speaker": "otto",
       "kinds": [
         "praise"
       ]
@@ -106913,6 +112105,14 @@
       ]
     },
     {
+      "id": "n162104d3e5f75d",
+      "text": "You kept trying! 9 - 7 = 2!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n1de4c9db9a6772",
       "text": "You kept trying! 9 - 7 = 2!",
       "speaker": "shelly",
@@ -106921,9 +112121,25 @@
       ]
     },
     {
+      "id": "n17583edf97edc7",
+      "text": "You kept trying! 9 - 8 = 1!",
+      "speaker": "otto",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
       "id": "n190b59d7204373",
       "text": "You kept trying! 9 - 8 = 1!",
       "speaker": "shelly",
+      "kinds": [
+        "praise"
+      ]
+    },
+    {
+      "id": "n0094c338c14da7",
+      "text": "You kept trying! 9 - 9 = 0!",
+      "speaker": "otto",
       "kinds": [
         "praise"
       ]
