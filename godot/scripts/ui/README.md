@@ -4,9 +4,10 @@ Control nodes and themes powering the Godot app shell, world map, region cards, 
 
 ## Inventory
 
-- `main.gd`, `main.gd.uid` — Top-level UI router and two-zone autoplay verification driver (the autoplay marks the warm-up done so its shots show play); `-- --profiles --shot=<path>` pictures the picker and the grown-ups' children steps for fit checks.
+- `main.gd`, `main.gd.uid` — Top-level UI router; grows the whole window on a phone or an upright tablet (`UiTheme.fit_factor`) so no button falls under 56 CSS px; `-- --boards --shot=<path>` pictures every board kind and its hint; and two-zone autoplay verification driver (the autoplay marks the warm-up done so its shots show play); `-- --profiles --shot=<path>` pictures the picker and the grown-ups' children steps for fit checks.
 - `world_map.gd`, `world_map.gd.uid` — Two-zone (`Jungle Trail` + `Canopy & Glade`) home screen backed by `LivingJungle`.
-- `lands_page.gd`, `lands_page.gd.uid` — "All lands": a picture button for each of the 14 lands.
+- `lands_page.gd`, `lands_page.gd.uid` — "All lands": a picture button for each of the 14 lands; 3 columns upright, 7 on a short sideways screen, scrolls when names need more room.
+- `play_layout.gd`, `play_layout.gd.uid` — `PlayLayout`: the play screen's arrangement for the canvas shape ("wide", "narrow" upright: bubble under the back button, "short" sideways: words left, board and Done right).
 - `region_card.gd`, `region_card.gd.uid` — Legacy region progress card widget preserved for reference.
 - `activity_screen.gd`, `activity_screen.gd.uid` — Hosts painted Jungle backdrops, boards, hint ladder (miss 1 a nudge, miss 2 a similar question worked step by step, then the child's own again; `MissRules`), the silent warm-up (the same thank-you after any answer), the step 3 words before the first try (a worked example, the thinking line, a round offer), and celebration beats.
 - `play_offers.gd`, `play_offers.gd.uid` — `PlayOffers`: the step 3 row beside Done: "Try an easier one" (the skill underneath), the practice-round offer with only the child's own last count and its count when it ends, and the words before the first try (worked example, thinking line read aloud for K-1 where the device has a voice).

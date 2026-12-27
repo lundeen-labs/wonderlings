@@ -5,6 +5,7 @@ extends Control
 ## plays one item by tapping and saves screenshots (used by tools/verify.sh).
 ## `-- --lands --shot=<path>` saves a picture of the lands page and of every land.
 ## `-- --profiles --shot=<path>` saves the child picker and the grown-ups' children steps (fit checks).
+## `-- --boards --shot=<path>` saves every board kind, then the same board after a miss (fit checks).
 
 var current: Control
 
@@ -12,8 +13,10 @@ var current: Control
 func _ready() -> void:
 	theme = UiTheme.make()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_fit_window()
+	get_tree().root.size_changed.connect(_fit_window)
 	var args := _user_args()
-	if Game.profiles().size() > 1 and not args.has("autoplay") and not args.has("lands") and not args.has("profiles"):
+	if Game.profiles().size() > 1 and not args.has("autoplay") and not args.has("lands") and not args.has("profiles") and not args.has("boards"):
 		show_picker()
 	else:
 		show_map()
@@ -23,6 +26,16 @@ func _ready() -> void:
 		_tour_lands(args.get("shot", "user://shot"))
 	elif args.has("profiles"):
 		_tour_profiles(args.get("shot", "user://shot"))
+	elif args.has("boards"):
+		_tour_boards(args.get("shot", "user://shot"))
+
+
+## Grow the whole window on a phone or an upright tablet so no button falls under 56 CSS px (UiTheme.fit_factor).
+func _fit_window() -> void:
+	var w := get_window()
+	var k := UiTheme.fit_factor(Vector2(DisplayServer.window_get_size()), UiTheme.screen_dpr())
+	if not is_equal_approx(w.content_scale_factor, k):
+		w.content_scale_factor = k
 
 
 func _swap(next: Control) -> void:
@@ -173,6 +186,27 @@ func _tour_profiles(shot: String) -> void:
 	scroll.ensure_control_visible(g.children.grade_row)
 	await _frames(10)
 	await _shot(shot + "_grade_step.png")
+	get_tree().quit()
+
+
+## Verification driver: one item of every board kind, as served in its place, then the same item after a miss.
+func _tour_boards(shot: String) -> void:
+	Game.persist = false
+	Game.bypass_locks = true
+	SaveFile.profile_table(Game.active_profile(), "warmup_done")["math"] = true
+	var firsts := {}
+	for item: Dictionary in Content.all_items():
+		if not firsts.has(item.type):
+			firsts[item.type] = item
+	for kind: String in firsts:
+		show_region(Story.region_by_type(firsts[kind]))
+		var screen := current as ActivityScreen
+		screen.load_activity(firsts[kind])
+		await _frames(20)
+		await _shot("%s_%s.png" % [shot, kind])
+		screen.submit()  # empty / wrong on purpose: the hint bubble
+		await _frames(20)
+		await _shot("%s_%s_hint.png" % [shot, kind])
 	get_tree().quit()
 
 

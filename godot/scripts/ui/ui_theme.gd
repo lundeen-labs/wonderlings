@@ -50,6 +50,27 @@ static func tap_scale_for(c: Control) -> float:
 	return tap_scale(c.get_viewport_rect().size.x, float(win.x) / maxf(dpr, 1.0))
 
 
+## The whole window's grow factor (`Window.content_scale_factor`): the project stretches a 1280 x 800 canvas, so on
+## a phone or an upright tablet every button, piece and word shrinks with it (a 64 px button to 20-50 CSS px). The
+## factor makes the shipped stretch scale at least MIN_TAP / BUTTON_HEIGHT CSS pixels per canvas pixel, so the
+## smallest button stays at least 56 CSS px, and the screens lay out on the smaller canvas this leaves. 1 where the
+## shipped stretch is already big enough (desktop, a tablet held sideways). `window_px` in physical pixels, `dpr` the
+## screen's CSS-pixel ratio (tests pass both).
+static func fit_factor(window_px: Vector2, dpr: float) -> float:
+	if window_px.x <= 0.0 or window_px.y <= 0.0:
+		return 1.0
+	var stretch := minf(window_px.x / 1280.0, window_px.y / 800.0) / maxf(dpr, 1.0)  # CSS px per canvas px
+	return maxf(1.0, (MIN_TAP / BUTTON_HEIGHT) / stretch)
+
+
+## The screen's CSS-pixel ratio: its scale, or on a phone its density over 160 dpi.
+static func screen_dpr() -> float:
+	var dpr := DisplayServer.screen_get_scale()
+	if OS.has_feature("mobile") and dpr <= 1.0:
+		dpr = maxf(1.0, DisplayServer.screen_get_dpi() / 160.0)
+	return maxf(dpr, 1.0)
+
+
 ## The smallest tap target, in CSS pixels, and the theme's button height it is checked against.
 const MIN_TAP := 56.0
 const BUTTON_HEIGHT := 64.0

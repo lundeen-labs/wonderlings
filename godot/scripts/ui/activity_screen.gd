@@ -41,6 +41,13 @@ var reward_label: Label
 var continue_button: Button
 var confetti: Array = []
 var _beat_timer: Timer
+## The pieces the screen arranges for its shape (PlayLayout): the back button and guide, the bubble, the Done row.
+var _root: VBoxContainer
+var _head: HBoxContainer
+var _bubble: PanelContainer
+var _done_row: HBoxContainer
+var _guide_holder: Control
+var _mode := ""
 
 
 func _ready() -> void:
@@ -60,6 +67,7 @@ func _ready() -> void:
 	add_child(_scene_bg)
 
 	var root := VBoxContainer.new()
+	_root = root
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.add_theme_constant_override("separation", 12)
 	var margin := MarginContainer.new()
@@ -70,6 +78,7 @@ func _ready() -> void:
 	margin.add_child(root)
 
 	var top := HBoxContainer.new()
+	_head = top
 	top.add_theme_constant_override("separation", 16)
 	root.add_child(top)
 	var back := Button.new()
@@ -82,6 +91,7 @@ func _ready() -> void:
 
 	# The place's animal lives in a fixed-size holder so its jumps never fight the container layout.
 	var guide_holder := Control.new()
+	_guide_holder = guide_holder
 	guide_holder.custom_minimum_size = Vector2(124, 128)
 	guide_holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	top.add_child(guide_holder)
@@ -89,6 +99,7 @@ func _ready() -> void:
 	guide.position = Vector2(2, 8)
 	guide_holder.add_child(guide)
 	var bubble := PanelContainer.new()
+	_bubble = bubble
 	bubble.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bubble.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	top.add_child(bubble)
@@ -120,6 +131,7 @@ func _ready() -> void:
 	root.add_child(board_holder)
 
 	var row := HBoxContainer.new()
+	_done_row = row
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	root.add_child(row)
 	done_button = UiTheme.primary(Button.new())
@@ -131,10 +143,27 @@ func _ready() -> void:
 	root.add_child(offers)
 
 	_build_overlay()
+	resized.connect(_arrange)
+	_arrange.call_deferred()
 	_beat_timer = Timer.new()
 	_beat_timer.one_shot = true
 	_beat_timer.timeout.connect(advance)
 	add_child(_beat_timer)
+
+
+## Lay the screen out for its shape (PlayLayout.mode): "wide" keeps one row of back, animal and bubble over the
+## board; "narrow" (upright) puts the bubble under them; "short" (a phone held sideways) puts the words and Done in a
+## left column and gives the board the whole height on the right, as the web app does on a short screen.
+func _arrange() -> void:
+	var mode := PlayLayout.mode(size)
+	if mode == _mode or size.x <= 0.0:
+		return
+	_mode = mode
+	PlayLayout.arrange(mode, {
+		"root": _root, "head": _head, "bubble": _bubble, "hint": hint_panel, "board": board_holder,
+		"done": _done_row, "offers": offers, "label": bubble_label, "guide": _guide_holder,
+	})
+	_fit_board.call_deferred()
 
 
 func _build_overlay() -> void:
@@ -294,7 +323,7 @@ func _fit_board() -> void:
 		return
 	var ds := board.design_size + Vector2(40, 60)
 	var k := minf(board_holder.size.x / ds.x, board_holder.size.y / ds.y)
-	k = clampf(k, 0.3, 1.6)
+	k = minf(k, 1.6)  # no floor: on a small screen the board shrinks to its holder and never runs under Done
 	board.scale = Vector2(k, k)
 	board.position = (board_holder.size - board.design_size * k) / 2.0 + Vector2(0, 20 * k)
 
@@ -371,8 +400,9 @@ func celebrate() -> void:
 		var names := newly.map(func(s): return UiTheme.WONDERLINGS.get(s, s))
 		reward_label.text = "You found a new Wonderling: %s!" % ", ".join(names)
 	overlay.visible = true
+	praise_label.custom_minimum_size.x = minf(560.0, maxf(220.0, size.x - 120.0))  # the praise wraps on a narrow screen
 	overlay.reset_size()
-	overlay.position = Vector2((size.x - overlay.size.x) / 2.0, size.y * 0.22)
+	overlay.position = Vector2((size.x - overlay.size.x) / 2.0, clampf(size.y * 0.22, 8.0, maxf(8.0, size.y - overlay.size.y - 8.0)))
 	continue_button.grab_focus()
 	if Game.celebration_allowed():
 		board.dance()

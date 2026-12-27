@@ -8,6 +8,16 @@ const COLUMNS := 5
 const GAP := 14.0
 
 var cards: Dictionary = {}
+var _grid: GridContainer
+
+
+## Columns for a canvas of `size`: 3 upright (narrow), 7 on a short screen held sideways (two rows), else 5.
+static func columns_for(size: Vector2) -> int:
+	if size.x < 640.0:
+		return 3
+	if size.y < 600.0 and size.x > size.y:
+		return 7
+	return COLUMNS
 
 
 func _ready() -> void:
@@ -27,14 +37,24 @@ func _ready() -> void:
 	var title := Label.new()
 	title.text = "Where shall we go? Tap a land!"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	title.add_theme_font_size_override("font_size", 32)
 	column.add_child(title)
 	var grid := GridContainer.new()
-	grid.columns = COLUMNS
+	_grid = grid
+	grid.columns = columns_for(size)
+	resized.connect(func() -> void: _grid.columns = columns_for(size))
 	grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	grid.add_theme_constant_override("h_separation", int(GAP))
 	grid.add_theme_constant_override("v_separation", int(GAP))
-	column.add_child(grid)
+	# The cards fill the page; when their names need more room than a small screen has, the grid scrolls instead
+	# of running off the top (2026-12-27 fit pass).
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	column.add_child(scroll)
+	scroll.add_child(grid)
 	for land: Dictionary in Lands.all():
 		var card := _card(land)
 		grid.add_child(card)
@@ -46,6 +66,7 @@ func _card(land: Dictionary) -> Button:
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	b.clip_contents = true
+	b.custom_minimum_size = Vector2(0, 96)  # a card stays a big target when the grid scrolls
 	b.set("accessibility_name", "%s. %s." % [land.name, land.subject])
 	b.pressed.connect(func() -> void: land_chosen.emit(land.land_id))
 	var picture := TextureRect.new()
@@ -65,6 +86,8 @@ func _card(land: Dictionary) -> Button:
 	words.text = "%s\n%s" % [land.name, land.subject]
 	words.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	words.add_theme_font_size_override("font_size", 18)
+	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # a long name wraps in a narrow card instead of widening it
+	words.custom_minimum_size = Vector2(1, 0)
 	plate.add_child(words)
 	return b
 
