@@ -33,8 +33,8 @@ the files from the right commit into a temporary folder.
 
 **Lands and screens**
 
-1. Run the app (`npm run dev`) and take pictures with Playwright at phone sideways, phone upright and
-   tablet sizes. Use the committed screenshots only to compare.
+1. Run the app (`npm run dev`) and take pictures with Playwright at phone sideways, phone upright, tablet
+   and computer sizes. The sizes are in `team.md`. Use the committed screenshots only to compare.
 2. Look for animals off their spot, covered faces, answers or buttons, hard edges, seams and stretched
    art. Watch it move, then turn on reduced motion and calm mode and check that it settles.
 3. If you couldn't run it, that's a FAIL that says so.
@@ -46,7 +46,8 @@ the files from the right commit into a temporary folder.
 - the animal changes markings, limbs, colors, proportions or size between frames;
 - anatomy is wrong: extra limbs, hands on a fish, melted faces;
 - edges are blurry, cut off or have a halo, or a prop is baked in;
-- the scene hides a face, an answer or a button at phone size;
+- the scene hides a face, an answer or a button at any of those four sizes, or something is too small to
+  touch on a phone;
 - it looks like a known character from somewhere else. If it's only close, pass that question to the
   lead for Tyler.
 

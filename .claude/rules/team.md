@@ -29,6 +29,30 @@ update bot, Dependabot, still uses Actions on its own schedule. Merging doesn't 
 **This repository is public.** Anyone can read the files, commit messages and pull requests. Keep out
 anything about Tyler's family, a real child, money, accounts, keys or his other projects.
 
+**Build choices stay with the team.** Tyler, 2026-12-27: "When we implement something I want have all
+the considerations for the implementation be considered Pros and cons should be Weighed and very rarely
+implementation actually come back to me".
+
+- Whoever does the work names the real ways to do it, with what each one gives and costs: how it feels
+  to a child, how it works on each screen, how fast it runs, and whether the web and Godot versions
+  still teach the same. The lead picks one and the work goes on. Nobody sends Tyler a list of options.
+- The pull request says what was chosen, what was turned down and why. A choice that shapes the app also
+  gets a page in `docs/architecture/`, like `adr-mobile-companion.md`, and a line in the Master
+  tracker's Decisions list, as `CLAUDE.md` asks. A small fix with one sensible way needs no such note.
+- A choice goes to Tyler only when it costs money, can't be undone or changes what the project is: who
+  the game is for, what it teaches, or giving up one of its versions. Send it with the lead's own pick
+  and the reason. Everything under "Always Tyler's" still needs his yes.
+
+**Every screen fits the device it's on.** Tyler, 2026-12-27: "all designs should be should fit for all
+responsive features and technology phone tablet web etc". Play screens, lands, menus and the grown-ups'
+pages work on a phone held sideways, a phone held upright, a tablet and a computer, by touch, mouse and
+keyboard. `playwright.config.ts` has three of the sizes: 667 by 375, 1180 by 820 and 1280 by 800.
+`e2e/no-cover.spec.ts` tests play screens on upright phones too, and `npm run check:fit` measures the
+main screens on six phone sizes, upright and sideways. Run both for a changed screen, then look at it
+upright yourself at 390 by 664. The installed phone and tablet app only opens sideways, so upright
+matters in the browser. The Godot game is drawn for 1280 by 800 and stretches, so look at it in a
+phone's shape too.
+
 **Always Tyler's:** spending money, publishing or store submissions, messages to other people, new
 accounts, terms and signatures, installs or settings on his PC.
 

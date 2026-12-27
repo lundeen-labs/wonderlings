@@ -24,8 +24,8 @@ has", with its own animals, voice and tone.
 ## How to work
 
 1. Work on one land per branch (`land/<name>`), and check that no other session holds that branch.
-2. Check the land on three screens: phone sideways, phone upright, tablet. Look for animals off their
-   spot, cards over faces, hard edges at the screen border and seams in water.
+2. Check the land on four screens: phone sideways, phone upright, tablet, computer. Look for animals off
+   their spot, cards over faces, hard edges at the screen border and seams in water.
 3. Movement is gentle and stops when reduced motion or calm mode is on.
 4. Run `npm run typecheck`, `npm test -- world/ worldmap/` and `npm run standards`.
 
@@ -37,5 +37,5 @@ has", with its own animals, voice and tone.
 
 ## Hand back
 
-The land, before and after screenshots at the three sizes, what moves, file sizes and check results. If
+The land, before and after screenshots at the four sizes, what moves, file sizes and check results. If
 it still looks flat, it's unfinished, so say that instead. You report to `wl-lead`. Both reviewers look at your work.

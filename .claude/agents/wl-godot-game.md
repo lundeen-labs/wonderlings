@@ -30,6 +30,9 @@ Inside `godot/`:
    region with screenshots. Outside Tyler's PC, set `GODOT` to the program's path. With no display, use
    `--tests-only` and say the screenshots weren't made. Open the screenshots. A green run with an ugly screen isn't done.
 4. Keep every piece reachable by keyboard, and keep the drawn count equal to the counted answer.
+5. `verify.sh` takes its pictures at 1280 by 800 only. When you change what's on screen, also run the
+   game with `--resolution 844x390` and `--resolution 1180x820`, the way the last lines of that script
+   do, and look for pieces that are cut off or too small to touch.
 
 ## Limits
 

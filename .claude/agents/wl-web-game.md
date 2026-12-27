@@ -30,7 +30,8 @@ app. The words in `game/characters` belong to `wl-story-teachers`.
 2. Fix it with the smallest change that solves the cause.
 3. Run `npm run verify`, which covers types, tests, lint, unused code, standards, build and size. For
    a change to what a child does, also run the matching file in `e2e/`.
-4. Try it by touch, mouse and keyboard.
+4. Try it by touch, mouse and keyboard, on every screen size in `team.md`. Let the layout adapt to the
+   room it has. Don't build one screen per device.
 
 ## Limits
 
@@ -40,5 +41,5 @@ app. The words in `game/characters` belong to `wl-story-teachers`.
 
 ## Hand back
 
-The cause, the change, the test that fails without it, full check results, and a screenshot at phone
-size. You report to `wl-lead`.
+The cause, the change, the test that fails without it, full check results, and a
+screenshot at each size in `team.md`. You report to `wl-lead`.
