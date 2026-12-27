@@ -103,7 +103,9 @@ function LandTile({
   const dot = Math.max(7, Math.min(12, Math.floor(share / slots))); // one area dot: as big as fits, 7 to 12 px
   const font = Math.max(11, Math.min(15, Math.round(cell.w / 11.5))); // the name's size, sized to the cell's width (11 px on the smallest phones)
   // A wide tile keeps the name on one line (a second line would slide under the bottom strip): shrink it to the width left, never below 9 px.
-  const fitted = wide ? Math.max(9, Math.min(font, Math.floor((cell.w - 16) / (0.6 * name.length)))) : font;
+  // A tall tile wraps the name, so its longest word must fit the width ("Wonderlings" on a 320 px phone; 2026-12-27).
+  const longest = Math.max(...name.split(" ").map((w) => w.length));
+  const fitted = Math.max(9, Math.min(font, Math.floor((cell.w - 16) / (0.6 * (wide ? name.length : longest)))));
   return (
     <button
       type="button"

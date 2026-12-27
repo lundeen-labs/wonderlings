@@ -23,7 +23,7 @@ export interface GradeViewProps {
 /** The grade question described above. Returns the screen. */
 export default function GradeView({ onPick, onSkip, skipLabel = "Skip for now", current = null, title = "Which grade is your child in?" }: GradeViewProps) {
   return (
-    <div data-testid="grade-view" className="mx-auto flex h-full min-h-0 w-full max-w-2xl flex-col justify-center gap-3 px-4 py-3 text-jg-ink short:gap-1 short:py-1">
+    <div data-testid="grade-view" className="mx-auto flex h-full min-h-0 w-full max-w-2xl flex-col justify-center-safe gap-3 overflow-y-auto px-4 py-3 text-jg-ink short:gap-1 short:py-1">
       <header className="self-center rounded-2xl bg-white/85 px-3 py-1 text-center">
         <h1 className="m-0 text-2xl font-black short:text-xl">{title}</h1>
         <p className="m-0 text-base font-bold short:text-sm">Not sure? Pick "Not sure" and the game starts at 1st grade.</p>

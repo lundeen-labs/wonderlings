@@ -88,7 +88,26 @@ html[data-calm="true"] .praise-rise { animation: none; }
 /* the hint's picture icon is decorative (the words and the voice carry it): on a phone the words get its room */
 .play-words-compact [data-testid="hint-panel"] p > span[aria-hidden],
 .play-words-compact [data-feedback="correction"] > span[aria-hidden] { display: none; }
-.play-words-compact [data-testid="hint-replay"] { min-height: 44px; min-width: 44px; }
-.play-words-compact [data-testid="drop-to-concrete"] { font-size: 15px; padding: 4px 12px; min-height: 48px; }
+.play-words-compact [data-testid="hint-replay"] { min-height: 56px; min-width: 56px; } /* a child's smallest target, even on a phone */
+.play-words-compact [data-testid="drop-to-concrete"] { font-size: 15px; padding: 4px 12px; min-height: 56px; }
 .play-words-compact [data-testid="hint-panel"] { flex-direction: row; flex-wrap: wrap; align-items: center; }
 .play-words-compact [data-testid="hint-panel"] > p { flex: 1 1 8rem; min-width: 0; }
+
+/* The number pad (manipulatives/FactRecall.tsx) on a phone (2026-12-27 fit pass): the board used to be shrunk to half
+   size, so its keys fell to 30 px. On a screen up to 640 px tall the sum and its picture get smaller and the parts wrap
+   in rows (picture and sum, then Back and Done, then the pad), so the board needs no shrinking; keys stay 56 px. */
+@media (max-height: 640px) {
+  [data-testid="fact-recall"] { flex-direction: row !important; flex-wrap: wrap; justify-content: center; gap: 6px 10px !important; }
+  [data-testid="fact-recall"] [data-testid="equation"] { font-size: 32px !important; letter-spacing: 2px !important; }
+  [data-testid="fact-recall"] [data-testid="answer-display"][data-look]:not([data-look="plain"]) { width: 60px !important; height: 60px !important; }
+  [data-testid="fact-recall"] > svg { max-height: 60px; width: auto; }
+  [data-testid="fact-recall"] > fieldset { order: 3; flex-basis: 100%; justify-content: center; gap: 4px !important; grid-template-columns: repeat(5, 56px) !important; }
+  [data-testid="fact-recall"] > div:last-child { gap: 8px !important; }
+  [data-testid="fact-recall"] [data-testid^="pad-"] { width: 56px !important; height: 56px !important; }
+  [data-testid="fact-recall"] [data-testid="fact-backspace"],
+  [data-testid="fact-recall"] [data-testid="fact-done"] { min-height: 56px !important; min-width: 72px !important; padding: 6px 14px !important; font-size: 20px !important; }
+}
+@media (max-width: 400px) {
+  [data-testid="fact-recall"] > fieldset { gap: 4px !important; grid-template-columns: repeat(5, 56px) !important; }
+  [data-testid="fact-recall"] [data-testid^="pad-"] { width: 56px !important; height: 56px !important; }
+}

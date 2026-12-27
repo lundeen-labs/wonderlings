@@ -33,7 +33,7 @@ const ARROW_GAP_PX = 12; // the space between each arrow and the cards; the meas
 /** The paged grid described above. Returns the grid with its arrows when there is more than one page. */
 export function PagedGrid<T>({ items, renderItem, keyOf, minCardWidth, cardHeight, gap = 12, noun, testId = "paged-grid" }: PagedGridProps<T>) {
   const boxRef = useRef<HTMLDivElement>(null); // the room the grid has
-  const [fit, setFit] = useState<{ cols: number; rows: number; rowHeight: number } | null>(null); // how many cards fit and how tall; null until measured
+  const [fit, setFit] = useState<{ cols: number; rows: number; rowHeight: number; under: boolean } | null>(null); // how many cards fit and how tall; null until measured
   const [page, setPage] = useState(0); // the page on screen
 
   useLayoutEffect(() => {
@@ -41,12 +41,15 @@ export function PagedGrid<T>({ items, renderItem, keyOf, minCardWidth, cardHeigh
     if (!box) return;
     const measure = () => {
       if (box.clientWidth === 0 || box.clientHeight === 0) return; // not laid out (or a test DOM): show every card
-      const width = Math.max(0, box.clientWidth - 2 * (ARROW_PX + ARROW_GAP_PX)); // leave room for the arrows and their gaps either side
+      // Too narrow for a card between the two arrows (a 320 px phone with signposts both sides): the arrows step down
+      // into the dots' row under the cards, so the grid never runs out of its box and under a signpost (2026-12-27).
+      const under = box.clientWidth < minCardWidth + 2 * (ARROW_PX + ARROW_GAP_PX);
+      const width = under ? box.clientWidth : Math.max(0, box.clientWidth - 2 * (ARROW_PX + ARROW_GAP_PX)); // leave room for the arrows and their gaps either side
       const cols = Math.max(1, Math.floor((width + gap) / (minCardWidth + gap))); // columns that fit
-      const room = Math.max(0, box.clientHeight - DOTS_PX); // height above the dots
+      const room = Math.max(0, box.clientHeight - (under ? ARROW_PX + ARROW_GAP_PX : DOTS_PX)); // height above the dots (or the arrows' row)
       const rows = Math.max(1, Math.floor((room + gap) / (cardHeight + gap))); // rows that fit (always at least one)
       const rowHeight = Math.min(cardHeight, room); // a single row shrinks to the room rather than spill over it
-      setFit((was) => (was && was.cols === cols && was.rows === rows && was.rowHeight === rowHeight ? was : { cols, rows, rowHeight })); // only re-render on change
+      setFit((was) => (was && was.cols === cols && was.rows === rows && was.rowHeight === rowHeight && was.under === under ? was : { cols, rows, rowHeight, under })); // only re-render on change
     };
     measure();
     if (typeof ResizeObserver === "undefined") return;
@@ -61,23 +64,43 @@ export function PagedGrid<T>({ items, renderItem, keyOf, minCardWidth, cardHeigh
   const shown = items.slice(current * perPage, current * perPage + perPage); // this page's cards
   const arrow = "flex shrink-0 cursor-pointer items-center justify-center rounded-full border-[3px] border-jg-ink bg-jg-golden font-black text-jg-ink shadow-[0_4px_0_var(--color-jg-ink)] transition-transform duration-100 hover:scale-105 active:translate-y-1 disabled:invisible"; // big round arrows
 
+  const under = fit?.under === true; // the arrows sit in the row under the cards
+  const prev = (
+    <button type="button" data-testid={`${testId}-prev`} aria-label={`Previous ${noun}`} disabled={current === 0} onClick={() => setPage(current - 1)} className={arrow} style={{ width: ARROW_PX, height: ARROW_PX }}>
+      <svg aria-hidden="true" focusable="false" width={28} height={28} viewBox="0 0 28 28">
+        <path d="M18 5 L9 14 L18 23" fill="none" stroke="#2B2340" strokeWidth={3.8} strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </button>
+  );
+  const next = (
+    <button type="button" data-testid={`${testId}-next`} aria-label={`More ${noun}`} disabled={current >= pages - 1} onClick={() => setPage(current + 1)} className={arrow} style={{ width: ARROW_PX, height: ARROW_PX }}>
+      <svg aria-hidden="true" focusable="false" width={28} height={28} viewBox="0 0 28 28">
+        <path d="M10 5 L19 14 L10 23" fill="none" stroke="#2B2340" strokeWidth={3.8} strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </button>
+  );
+  // Page dots, not numbers: the filled dot is the page on screen; a screen reader hears "Page 2 of 3".
+  const dots = pages > 1 && (
+    <output aria-live="polite" aria-label={`Page ${current + 1} of ${pages}`} data-testid={`${testId}-page`} className={`pointer-events-none flex gap-1.5 rounded-full bg-white/80 px-2 py-1 ${under ? "" : "absolute bottom-0 left-1/2 -translate-x-1/2"}`}>
+      {Array.from({ length: pages }, (_, i) => (
+        <span key={i} aria-hidden="true" className={`block h-2.5 w-2.5 rounded-full border-2 border-jg-ink ${i === current ? "bg-jg-ink" : "bg-white"}`} />
+      ))}
+    </output>
+  );
+
   return (
     <div
       ref={boxRef}
       data-testid={testId}
       data-page={current + 1}
       data-pages={pages}
-      className="relative flex min-h-0 flex-1 items-center justify-center"
-      style={{ paddingBottom: DOTS_PX, gap: ARROW_GAP_PX }} // the dots' row lives inside the box; the arrows stand the measured gap from the cards
+      className={`relative flex min-h-0 flex-1 items-center justify-center ${under ? "flex-col" : ""}`}
+      style={{ paddingBottom: under ? 0 : DOTS_PX, gap: ARROW_GAP_PX }} // the dots' row lives inside the box; the arrows stand the measured gap from the cards
     >
-      <button type="button" data-testid={`${testId}-prev`} aria-label={`Previous ${noun}`} disabled={current === 0} onClick={() => setPage(current - 1)} className={arrow} style={{ width: ARROW_PX, height: ARROW_PX }}>
-        <svg aria-hidden="true" focusable="false" width={28} height={28} viewBox="0 0 28 28">
-          <path d="M18 5 L9 14 L18 23" fill="none" stroke="#2B2340" strokeWidth={3.8} strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </button>
+      {!under && prev}
       <ul
         className="m-0 grid list-none p-0"
-        style={{ gridTemplateColumns: `repeat(${Math.min(fit?.cols ?? shown.length, Math.max(1, shown.length))}, minmax(${minCardWidth}px, ${Math.round(minCardWidth * 1.4)}px))`, gridAutoRows: fit?.rowHeight ?? cardHeight, gap }} // fixed-height rows that fit
+        style={{ gridTemplateColumns: `repeat(${Math.min(fit?.cols ?? shown.length, Math.max(1, shown.length))}, minmax(${under ? 0 : minCardWidth}px, ${Math.round(minCardWidth * 1.4)}px))`, gridAutoRows: fit?.rowHeight ?? cardHeight, gap }} // fixed-height rows that fit
       >
         {shown.map((item, i) => (
           <li key={keyOf(item)} className="min-h-0 list-none overflow-hidden"> {/* each cell holds its card: nothing inside can push the screen */}
@@ -85,18 +108,17 @@ export function PagedGrid<T>({ items, renderItem, keyOf, minCardWidth, cardHeigh
           </li>
         ))}
       </ul>
-      <button type="button" data-testid={`${testId}-next`} aria-label={`More ${noun}`} disabled={current >= pages - 1} onClick={() => setPage(current + 1)} className={arrow} style={{ width: ARROW_PX, height: ARROW_PX }}>
-        <svg aria-hidden="true" focusable="false" width={28} height={28} viewBox="0 0 28 28">
-          <path d="M10 5 L19 14 L10 23" fill="none" stroke="#2B2340" strokeWidth={3.8} strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </button>
-      {pages > 1 && (
-        // Page dots, not numbers: the filled dot is the page on screen; a screen reader hears "Page 2 of 3".
-        <output aria-live="polite" aria-label={`Page ${current + 1} of ${pages}`} data-testid={`${testId}-page`} className="absolute bottom-0 left-1/2 flex -translate-x-1/2 gap-1.5 rounded-full bg-white/80 px-2 py-1">
-          {Array.from({ length: pages }, (_, i) => (
-            <span key={i} aria-hidden="true" className={`block h-2.5 w-2.5 rounded-full border-2 border-jg-ink ${i === current ? "bg-jg-ink" : "bg-white"}`} />
-          ))}
-        </output>
+      {under ? (
+        <div className="flex shrink-0 items-center gap-3">
+          {prev}
+          {dots}
+          {next}
+        </div>
+      ) : (
+        <>
+          {next}
+          {dots}
+        </>
       )}
     </div>
   );

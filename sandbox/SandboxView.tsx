@@ -89,8 +89,9 @@ export default function SandboxView({ reducedMotion, calmMode, onExit }: Sandbox
           <span aria-hidden="true">←</span>
           Back
         </button>
-        <h1 id={`${uid}-board`} className="jg-plaque m-0 truncate px-4 py-1 text-xl font-black sm:text-2xl">
-          <span aria-hidden="true">{info.icon} </span>
+        {/* on a narrow phone the name wraps and the icon steps aside, so the board's name is never cut to "S…" */}
+        <h1 id={`${uid}-board`} className="jg-plaque m-0 min-w-0 px-4 py-1 text-center text-xl leading-tight font-black max-sm:px-2 max-sm:text-base sm:text-2xl">
+          <span aria-hidden="true" className="max-sm:hidden">{info.icon} </span>
           {info.title}
         </h1>
         <button type="button" data-testid="sandbox-clear" data-wiggle="" onClick={() => setFresh((n) => n + 1)} className={primaryButton}>

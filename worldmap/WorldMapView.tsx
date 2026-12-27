@@ -261,14 +261,17 @@ export default function WorldMapView({
           reducedMotion={reducedMotion}
           edgeStyle={{
             top: layout.name === "portrait" ? { top: 82, right: 6, left: "auto", translate: "none" } : { top: shortScreen ? 4 : 10, right: 78, left: "auto", translate: "none" },
-            bottom: layout.name === "portrait" ? { bottom: navTop + 6 } : { bottom: navTop + 10 },
+            // a phone held sideways in the canopy: the south signpost stands in the bottom-left corner, clear of Jaguar Rocks
+            // in the middle (on the trail that corner is Banana Grove's, so there it stays centred)
+            bottom: layout.name === "portrait" ? { bottom: navTop + 6 } : shortScreen && zone === "canopy" ? { bottom: navTop + 6, left: 10, translate: "none" } : { bottom: navTop + 10 },
             right: { right: 10, top: zone === "canopy" ? "30%" : layout.name === "portrait" ? "52%" : "48%" },
             left: { left: 10, top: zone === "canopy" ? "26%" : layout.name === "portrait" ? "52%" : "48%" },
           }}
         />
       )}
 
-      <nav ref={navRef} aria-label="More" className={`absolute inset-x-3 bottom-3 z-30 flex justify-center short:bottom-2 ${compact ? "gap-2" : "flex-wrap gap-3"}`}>
+      {/* the bar wraps to two rows on the narrowest phone instead of running off the left edge */}
+      <nav ref={navRef} aria-label="More" className={`absolute inset-x-3 bottom-3 z-30 flex flex-wrap justify-center short:bottom-2 ${compact ? "gap-2" : "gap-3"}`}>
         <button
           type="button"
           data-testid="toggle-jungle-zone"

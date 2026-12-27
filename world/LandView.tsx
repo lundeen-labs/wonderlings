@@ -230,11 +230,14 @@ export default function LandView({ landId, story, mastery, onOpenWorld, onGo, on
   const rect = painted ? fitted : null;
   const wide = sideways && (painted || map === null); // the sideways layout: header in the top row, wide signposts
   const gutterX = wide ? wideGutter : SIGNPOST_COMPACT_W + 6; // 236 px desktop / 90 px compact side lanes
+  // An upright phone has no room for a north and a north-east plaque side by side: the north-east one stands in the
+  // empty east lane instead, level with the west arrows (Word Waterfall's Storybook Town at 320-390 px; 2026-12-27).
+  const eastLaneNE = hasTopRight && !hasRight && ((sideways && !wide) || (!sideways && area.w < 480));
   const pad = {
     paddingTop: sideways ? GUTTER_Y : top ? GUTTER_Y : 0, // sideways the header row is always there; upright only when arrows are
     paddingBottom,
     paddingLeft: edges.has("left") ? gutterX : 0, // clear of the west arrows
-    paddingRight: hasRight || (hasTopRight && sideways && !wide) ? gutterX : 0, // clear of the east arrows (and a north-east plaque moved into that lane)
+    paddingRight: hasRight || eastLaneNE ? gutterX : 0, // clear of the east arrows (and a north-east plaque moved into that lane)
   };
   const guideSize = rect && map ? Math.max(48, Math.round(rect.width * LAND_GUIDE_SHARE)) : 0; // a guide's height on screen
   const still = usePoseOnly(reducedMotion, calmMode);
@@ -300,7 +303,7 @@ export default function LandView({ landId, story, mastery, onOpenWorld, onGo, on
           onGo={onGo}
           audioEnabled={audioEnabled}
           compact={!wide}
-          stackEdges={sideways && !wide ? ["topRight"] : []} // a short screen held sideways: the north-east plaque stands in the east lane, under the sound button
+          stackEdges={eastLaneNE ? ["topRight"] : []} // a short or narrow screen: the north-east plaque stands in the east lane
           calm={calmMode}
           reducedMotion={reducedMotion}
           edgeStyle={
@@ -309,12 +312,16 @@ export default function LandView({ landId, story, mastery, onOpenWorld, onGo, on
                   topRight: wide ? { right: 76 } : { top: 64, right: 4 }, // sideways, the north-east signpost stands left of the sound button (under it on a short screen)
                   top: { left: `max(calc(50% - ${topWidth(!wide) / 2}px), ${headerWidth + 8}px)`, translate: "none" }, // and the north signposts stay centred unless the header reaches them, then stand just right of it
                 }
-              : undefined
+              : eastLaneNE
+                ? { topRight: { top: "50%", right: 4, translate: "0 -50%" } } // upright and narrow: level with the west arrows
+                : undefined
           }
         />
         <div className="absolute inset-0 flex min-h-0 flex-col gap-1" style={pad}>
           {/* The host and a short line. */}
-          <div ref={hostRef} data-testid="land-host" className="relative z-20 flex shrink-0 items-center gap-2 self-center">
+          {/* Upright, the host's line may use the side lanes too (the side arrows stand lower down), so on a 320 px phone it
+              reads in two lines, not one word per line over the cards. */}
+          <div ref={hostRef} data-testid="land-host" className="relative z-20 flex shrink-0 items-center gap-2 self-center" style={sideways ? undefined : { marginLeft: Math.min(0, 8 - pad.paddingLeft), marginRight: Math.min(0, 8 - pad.paddingRight) }}>
             <HostFace name={place.host.name} sprite={place.host.sprite} size={painted ? 28 : wide ? 34 : 44} calm={calmMode} reducedMotion={reducedMotion} /> {/* the land's host; smaller held sideways and on wide painted maps so it clears upper station pills */}
             <p className={`jg-speech relative m-0 rounded-2xl border-[3px] border-jg-ink bg-white font-bold leading-snug text-jg-ink ${painted ? "max-w-[330px] px-2.5 py-0.5 text-[13px]" : "px-3 py-1 text-sm min-[420px]:text-base short:text-sm"}`}>
               {line} {/* e.g. "This land is still being painted!" */}
