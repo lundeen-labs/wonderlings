@@ -79,7 +79,10 @@ in `docs/deployment/family-test.md`).
 9. **e2e snapshot re-baseline.** The World-map screenshots show the title "Wonderlings Jungle"
    (`worldmap/WorldMapView.tsx`), so `e2e/visual.spec.ts-snapshots/world-map-*-{linux,win32}.png` (4 files) need
    `npm run e2e:update` on Windows and in the Linux Playwright container. `activity-*.png` show no title.
-   No e2e test asserts the old name as text.
+   No e2e test asserts the old name as text. **2026-12-27:** the two Linux files are re-baselined (ab89be10, on
+   the integration branch; they also show the new button icons and places). The two win32 files,
+   `world-map-{desktop-chromium,ipad-landscape}-win32.png`, still show main's old map and need
+   `npm run e2e:update -- visual` on Tyler's PC.
 
 ## Narration lines to re-record
 
