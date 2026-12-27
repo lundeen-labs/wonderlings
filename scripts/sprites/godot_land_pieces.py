@@ -57,9 +57,10 @@ class Land:
     restore: list = field(default_factory=list)  # put the painting back: (x, y, rx, ry) or an outline
     drop: tuple = ()  # pieces that were bits of rock or leaf
     clear: list = field(default_factory=list)  # outlines to smooth over, with no piece lifted
-    grow: list = field(default_factory=list)  # outlines to fill patch by patch, before the clears
     ropes: list = field(default_factory=list)  # a rope that ran behind a piece: start, middle, end
     drifts: list = field(default_factory=list)  # boxes of clouds taken out because copies of them drift by: leave these
+    lose: list = field(default_factory=list)  # (piece, x, y): one of several copies taken out
+    moves: list = field(default_factory=list)  # (piece, old x and y, new x and y): clouds off an island, bugs off the grass
     reset: bool = True  # start from the painting wherever the old fill was
 
 
@@ -89,12 +90,8 @@ SMALL_BEE = (
     (1057, 421), (1060, 420), (1065, 424), (1070, 421), (1075, 426), (1075, 430), (1073, 434), (1069, 437),
     (1064, 438), (1059, 436), (1058, 432), (1060, 428),
 )
-# Lines and corners the first cut left where the old sails and gears were
-LOWER_SAIL_RIM = ((738, 302), (748, 306), (786, 260), (777, 253))
-LOWER_SAIL = ((669, 376), (700, 340), (736, 306), (800, 300), (756, 362), (716, 421), (702, 420))
-LOWER_SAIL_MIDDLE = ((673, 368), (700, 340), (736, 306), (787, 304), (785, 330), (757, 368), (744, 389), (716, 387), (694, 373))
-LINE_BY_THE_ROOF = ((791, 210), (807, 210), (803, 219), (791, 219))
-RIGHT_OF_THE_LOWER_SAIL = ((790, 321), (716, 418), (722, 428), (742, 424), (745, 388), (778, 370))
+# A stray wisp in the painting, and what the first cut left of the old gears
+WIND_SCRAP = ((150, 228), (196, 218), (200, 228), (176, 244), (172, 264), (164, 280), (152, 268))
 HALF_A_GEAR = ((1142, 530), (1168, 522), (1190, 530), (1204, 552), (1198, 572), (1182, 588), (1172, 606), (1150, 606), (1146, 580))
 GEAR_RIMS = (
     ((1000, 484), (1016, 484), (1012, 530), (1000, 530)),
@@ -105,7 +102,7 @@ GEAR_RIMS = (
 )
 
 
-def star(name, x, y, r, glow, ground="copy"):
+def star(name, x, y, r, glow, ground="night"):
     return Cut(name, x, y, r, differs=105, glow=glow, yellow=True, stays=True, ground=ground)
 
 
@@ -131,6 +128,13 @@ LANDS = {
         drop=("star8", "star9", "star10", "star11", "star18"),
     ),
     "sky": Land(
+        clear=[WIND_SCRAP],
+        moves=[
+            ("cl", (-220, 360), (-220, 74)),
+            ("cl", (-220, 430), (-220, 745)),
+            ("cl", (-220, 130), (-220, 80)),
+        ],
+        lose=[("cl", -220, 250)],
         drifts=[(490, 760, 722, 866)],
         cuts=[
             Cut(f"petal{n}", x, y, r)
@@ -164,26 +168,36 @@ LANDS = {
     ),
     "town": Land(
         cuts=[
-            Cut("sail", 750, 150, 110, outline=SAIL, fill=False),
+            Cut("sail", 750, 150, 110, outline=SAIL, fill=False),  # `patches/town.png` is behind it
             Cut("book0", 1106, 499, 55, outline=BOOK_ON_THE_CLIFF, stays=True, ground="smooth"),
             Cut("book1", 952, 770, 80, outline=BOOK_ON_THE_GRASS, stays=True, ground="smooth"),
         ],
-        restore=[RIGHT_OF_THE_LOWER_SAIL, (951, 772, 96, 66), (1107, 499, 72, 54)],
-        clear=[LOWER_SAIL_RIM, LOWER_SAIL_MIDDLE, LINE_BY_THE_ROOF],
-        grow=[LOWER_SAIL],
+        restore=[(951, 772, 96, 66), (1107, 499, 72, 54)],
         ropes=[((906, 729), (965, 755), (1023, 763))],
         reset=False,
     ),
     "canyon": Land(clear=[HALF_A_GEAR, *GEAR_RIMS], reset=False),
-    "wetlands": Land(restore=[(787, 119, 105, 72), (680, 116, 60, 46), (494, 73, 22, 22)], reset=False),
-    "reef": Land(  # its pearls were taken for bubbles
+    "wetlands": Land(
+        restore=[(787, 119, 105, 72), (680, 116, 60, 46), (494, 73, 22, 22)],
+        drop=("cloud",),  # it carried blue sky with it, so the painted cloud stays still
+        moves=[  # these water bugs skated on the bank and through the reeds
+            ("strider", (700, 640), (748, 640)),
+            ("strider", (1010, 400), (1590, 708)),
+            ("strider", (620, 560), (655, 565)),
+            ("strider", (860, 470), (900, 405)),
+            ("fluff", (223, 344), (305, 352)),  # with another it looked like two eyes on the log
+        ],
+        reset=False,
+    ),
+    "reef": Land(  # its pearls were taken for bubbles, and a bubble bobbed on top of each
+        lose=[("bub", 1288, 675), ("bub", 1216, 730), ("bub", 1500, 738), ("bub", 1430, 700)],
         restore=[(1478, 733, 56, 38), (1282, 674, 36, 36), (1217, 734, 30, 32), (1269, 756, 18, 18), (1429, 716, 18, 18)],
         reset=False,
     ),
-    "polar": Land(restore=[(1425, 852, 30, 18), (1064, 241, 16, 18), (1335, 735, 24, 14), (1398, 321, 16, 16)], reset=False),
     "orchard": Land(
+        drop=("cloud",),  # its soft puffs crossed in front of the blossom tree
         cuts=[
-            Cut("bee0", 1048, 257, 24, differs=45, ground="grow"),
+            Cut("bee0", 1048, 257, 24, differs=45, ground="smooth"),
             Cut("bee1", 1067, 430, 20, outline=SMALL_BEE),
             Cut("bee2", 1003, 462, 24, outline=BIG_BEE),
             Cut("bee3", 1132, 437, 24, differs=45),
@@ -330,7 +344,25 @@ def smooth_over(plate, hole, _avoid):
     return out
 
 
-GROUNDS = {"copy": paint_behind, "grow": grow_in, "smooth": smooth_over}
+def without_dark_marks(plate, hole):
+    """Copied sky can bring a small dark mark along: lift it to the sky around it."""
+    ys, xs = np.nonzero(hole)
+    box = np.s_[max(0, ys.min() - 20) : ys.max() + 20, max(0, xs.min() - 20) : xs.max() + 20]
+    part, inside = plate[box], hole[box]
+    around = np.stack([nd.median_filter(part[..., k], 25) for k in range(3)], -1)
+    dark = nd.binary_dilation(inside & (part.mean(-1) < around.mean(-1) - 7), iterations=2) & nd.binary_dilation(inside, iterations=2)
+    dark &= part.mean(-1) < around.mean(-1)
+    soft = nd.gaussian_filter(dark.astype(np.float32), 0.8)[..., None]
+    out = plate.copy()
+    out[box] = np.where(dark[..., None], around, part * (1 - soft) + around * soft)
+    return out
+
+
+def night_behind(plate, hole, avoid):
+    return without_dark_marks(paint_behind(plate, hole, avoid), hole)
+
+
+GROUNDS = {"copy": paint_behind, "night": night_behind, "grow": grow_in, "smooth": smooth_over}
 
 
 def hang(plate, rope):
@@ -430,9 +462,6 @@ def redo(land_id):
     avoid = np.zeros((H, W), bool)
     for hole, _ in holes:
         avoid |= hole
-    for outline in spec.grow:
-        hole = polygon(outline) > 0.3
-        plate = grow_in(plate, hole, hole)
     for hole, ground in holes:
         plate = GROUNDS[ground](plate, hole, avoid)
     for rope in spec.ropes:
@@ -463,6 +492,11 @@ def redo(land_id):
     data["pieces"] = [
         p for p in data["pieces"] if p["i"] not in spec.drop and not (p["i"] == "halo" and (p["x"], p["y"]) in gone)
     ]
+    data["pieces"] = [p for p in data["pieces"] if (p["i"], p["x"], p["y"]) not in spec.lose]
+    for name, old, new in spec.moves:
+        for p in data["pieces"]:
+            if p["i"] == name and (p["x"], p["y"]) == old:
+                p["x"], p["y"] = map(float, new)
     data["atlas"] = pack(pictures, folder / "atlas.webp")
     (folder / "land.json").write_text(json.dumps(data, separators=(",", ":")))
     print(land_id, len(spec.cuts), "pieces")

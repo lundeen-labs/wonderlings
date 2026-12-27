@@ -54,8 +54,11 @@ Ids: canopy (the Jungle's treetops), waterfall, reef, desert, wetlands, jungle, 
 ## Refreshing
 
 - Changed a place, guide or stage: `npm run godot:data`, then `npm run godot:assets`.
-- Repainted an animal: `npm run godot:assets`, then `python3 scripts/sprites/godot_blinks.py <animal>`, and look at the result.
+- Repainted an animal: `npm run godot:assets`, then `python3 scripts/sprites/godot_blinks.py <animal>`, then `python3 scripts/sprites/godot_edges.py` (Albert and Sal, whose frame cuts them off), and look at the result.
 - A mark left behind a moving piece, or a piece that was cut wrong: add or change its row in `LANDS` in `scripts/sprites/godot_land_pieces.py`, run it for that land, and look at the land running.
+- Anything else that looks wrong in motion (a plant that tears, a cloud with a hole or a hard edge, water that stops in a line, a blur in the painting, a fall that meets its pool in a torn edge): a row in `LANDS` in `scripts/sprites/godot_land_layers.py`. Fix the method there, run it for every land, then compare each land with `public/sprites/lands/<id>/map.webp` at full size, at several moments.
+- When a land looks right, run `python3 scripts/sprites/godot_land_layers.py --note <id>`: `godot/test/test_land_art.gd` then fails if anything that was taken out comes back or the painting gets smudged.
+- Both scripts expect a land's first files: `git show 949639c:godot/assets/lands/<id>/...` for `plate.webp`, `atlas.webp`, `land.json`, `mask.png`, `sway.png` and `wave2.png`, then `godot_land_pieces.py`, then `godot_land_layers.py`.
 - Changed a land's files: run `godot/tools/land_thumbs.gd` (the command is at the top of the file).
 - Then `godot --headless --path godot --import`, and commit the `.import` files.
 
@@ -90,6 +93,6 @@ What cost the time, and what changed:
 - Speed has not been timed on a tablet or phone (see Speed above for a computer with no graphics card).
 - The finished Web and Windows builds were not made. An exported Web pack runs in the desktop engine and shows all 14 lands.
 - Starlit Space still says Math, because `world/graph.ts` does. Tyler picked Science for it on 2026-12-26; change it there and run `npm run godot:data`.
-- `LandScene.NUDGE` moves 9 animals onto something solid: the raccoon off a painted lamp post and the pigeon off a step's edge (Storybook Town), the camel onto the grass (Sunny Desert), the heron onto the tower's deck and the damselfly onto the wide deck (Rainy Wetlands), the firefly onto the bridge's planks (Starlit Space), the fox onto the path (Polar), the giraffe onto the grass (Savanna) and the otter into the pool it floats in (Coral Reef). The web app still has them where they were.
-- Behind the turning sails in Storybook Town the hill is a soft blend, plainer than the painting around it.
+- `LandScene.NUDGE` moves 22 animals off railings, posts, steps, water and edges onto something solid; each row says why. `godot/test/data/solid_ground.json` outlines the ground at all 57 places, and a test fails when an animal or its shadow leaves it. The web app still has them where they were.
+- Kept still on purpose: the clouds of Rainy Wetlands and the Apple Orchard. Their moving copies carried a patch of sky, or crossed a tree.
 - Moss the turtle and Shelly the hermit crab do not blink (see `scripts/sprites/README.md`).

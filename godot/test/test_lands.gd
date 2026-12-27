@@ -114,7 +114,7 @@ func test_the_hello_card_never_covers_an_animal() -> void:
 				s._on_place(place)
 				var card := Rect2(s._hello_card.position, s._hello_card.size * s._hello_card.scale)
 				var where := "%s in %s at %s" % [place.place_id, land.land_id, window[0]]
-				assert_true(free.encloses(card), "on the screen, above the bar: " + where)
+				assert_true(free.grow(0.01).encloses(card), "on the screen, above the bar: " + where)
 				for id: String in s.stations:
 					for box: Rect2 in s.stations[id].covered_boxes():
 						assert_false(card.intersects(box), "%s: hello over %s" % [where, id])

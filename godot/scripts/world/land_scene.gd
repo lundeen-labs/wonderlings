@@ -21,11 +21,25 @@ const NUDGE := {
 	"oasis": Vector2(45.0, 40.0), # off the water, onto the oasis's grass
 	"weather_tower": Vector2(100.0, 158.0), # off the tower's railing, onto its deck
 	"star_bridge": Vector2(-45.0, -72.0), # off the rope, onto the bridge's planks
+	"planet_parade": Vector2(6.0, -18.0), # back from the front railing, onto the deck
+	"comet_slide": Vector2(0.0, -20.0), # back from the front railing, onto the deck
 	"igloo_village": Vector2(-34.0, -20.0), # off the tip of a small tree, onto the path
 	"water_map_bay": Vector2(-115.0, -4.0), # off the walkway's railing, onto the wide deck
 	"waterhole": Vector2(30.0, 40.0), # off the pool's rim, onto the grass
 	"sight_word_stones": Vector2(78.0, -20.0), # off the edge of the top step, onto the path
 	"kelp_forest": Vector2(0.0, -24.0), # off the pool's rocks, into the water the otter floats in
+	"moon_garden": Vector2(0.0, 16.0), # out of the small crater, onto the rock in front of it
+	"tile_workshop": Vector2(0.0, -26.0), # off the railing's post, onto the deck
+	"word_ladder": Vector2(-40.0, 6.0), # off the ladder's foot, onto the grass beside it
+	# From the front edge of the rock, deck or grass to the top of it
+	"glow_cave": Vector2(0.0, -14.0),
+	"cactus_garden": Vector2(-10.0, -16.0),
+	"dune_ridge": Vector2(10.0, -16.0),
+	"acacia_shade": Vector2(0.0, -14.0),
+	"baobab_bridge": Vector2(8.0, -14.0),
+	"termite_towers": Vector2(0.0, -16.0),
+	"sound_pools": Vector2(0.0, -14.0),
+	"puffin_cliffs": Vector2(10.0, -14.0),
 }
 
 var land: Dictionary = {}
@@ -173,7 +187,7 @@ func focus_first() -> void:
 		stations[land.places[0].place_id].grab_focus()
 
 
-func _stage(place: Dictionary) -> Vector2:
+static func _stage(place: Dictionary) -> Vector2:
 	return Vector2(place.stage.x, place.stage.y) + NUDGE.get(place.place_id, Vector2.ZERO)
 
 
