@@ -1,6 +1,9 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import WhoIsPlaying from "./WhoIsPlaying";
+import WhoIsPlaying, { WHO_IS_PLAYING } from "./WhoIsPlaying";
+
+const speakName = vi.hoisted(() => vi.fn(async () => "silent"));
+vi.mock("../audio/nameClip", () => ({ speakName }));
 
 describe("WhoIsPlaying", () => {
   const kids = [
@@ -28,5 +31,14 @@ describe("WhoIsPlaying", () => {
     expect(screen.queryByTestId("who-hear-child-1")).not.toBeInTheDocument();
     rerender(<WhoIsPlaying kids={kids} onPick={vi.fn()} speak />);
     expect(screen.getByRole("button", { name: "Hear Mia" })).toBeInTheDocument();
+  });
+
+  it("says the question on arrival only when sound is on", () => {
+    speakName.mockClear();
+    const { unmount } = render(<WhoIsPlaying kids={kids} onPick={vi.fn()} speak={false} />);
+    expect(speakName).not.toHaveBeenCalled();
+    unmount();
+    render(<WhoIsPlaying kids={kids} onPick={vi.fn()} speak />);
+    expect(speakName).toHaveBeenCalledWith(WHO_IS_PLAYING, undefined);
   });
 });

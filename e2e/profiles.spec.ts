@@ -34,6 +34,48 @@ async function savedCalm(page: Page, dbName: string): Promise<unknown> {
   );
 }
 
+/** Put children 2..n on the device list and give every child a 20-letter name (the longest allowed). */
+async function seedChildren(page: Page, n: number): Promise<void> {
+  await page.evaluate(async (count) => {
+    const open = (name: string) =>
+      new Promise<IDBDatabase>((resolve, reject) => {
+        const req = indexedDB.open(name);
+        req.onerror = () => reject(req.error);
+        req.onsuccess = () => resolve(req.result);
+      });
+    const put = (db: IDBDatabase, store: string, value: unknown, key?: string) =>
+      new Promise<void>((resolve, reject) => {
+        const tx = db.transaction(store, "readwrite");
+        tx.objectStore(store).put(value, key);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    const device = await open("mathlings");
+    for (let i = 2; i <= count; i++) await put(device, "children", { id: `child-${i}`, order: i - 1, dbName: `mathlings.child.child-${i}`, createdAt: i });
+    device.close();
+  }, n);
+  await page.reload(); // boot opens (and so creates) every child's database
+  await expect(page.getByTestId("who-is-playing")).toBeVisible({ timeout: 15_000 });
+  await page.evaluate(async (count) => {
+    for (let i = 1; i <= count; i++) {
+      const db = await new Promise<IDBDatabase>((resolve, reject) => {
+        const req = indexedDB.open(i === 1 ? "mathlings" : `mathlings.child.child-${i}`);
+        req.onerror = () => reject(req.error);
+        req.onsuccess = () => resolve(req.result);
+      });
+      await new Promise<void>((resolve, reject) => {
+        const tx = db.transaction("profile", "readwrite");
+        tx.objectStore("profile").put({ name: `Wwwwwwwww Wwwwwwww${i}`.slice(0, 20), updatedAt: 1 }, "child");
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+      db.close();
+    }
+  }, n);
+  await page.reload();
+  await expect(page.getByTestId("who-is-playing")).toBeVisible({ timeout: 15_000 });
+}
+
 test.describe("child profiles", () => {
   test.beforeEach(({}, testInfo) => {
     test.skip(testInfo.project.name !== "desktop-chromium", "one project is enough for the profiles flow");
@@ -68,4 +110,26 @@ test.describe("child profiles", () => {
     await page.getByTestId("who-child-2").click();
     await expect(page.getByTestId("map-greeting")).toContainText("Leo");
   });
+
+  for (const n of [3, 5, 6]) {
+    test(`"who is playing?" fits a sideways phone with ${n} children, every button whole and on screen`, async ({ page }) => {
+      test.setTimeout(90_000);
+      await openWorldMap(page);
+      await seedChildren(page, n);
+      for (const size of [{ width: 667, height: 375 }, { width: 640, height: 320 }]) {
+        await page.setViewportSize(size);
+        await page.waitForTimeout(300); // the layout settles
+        const boxes = await page.locator('[data-testid^="who-child-"], [data-testid^="who-hear-"]').evaluateAll((els) =>
+          els.map((el) => {
+            const r = el.getBoundingClientRect();
+            return { id: el.getAttribute("data-testid"), top: r.top, bottom: r.bottom, left: r.left, right: r.right };
+          }),
+        );
+        expect(boxes.filter((b) => b.id?.startsWith("who-child-"))).toHaveLength(n);
+        expect(boxes.filter((b) => b.id?.startsWith("who-hear-"))).toHaveLength(n); // sound is on by default: each name has its speaker
+        const off = boxes.filter((b) => b.top < 0 || b.left < 0 || b.bottom > size.height || b.right > size.width);
+        expect(off, `${size.width}x${size.height}`).toEqual([]);
+      }
+    });
+  }
 });
