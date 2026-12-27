@@ -35,10 +35,14 @@ func drag(from: Control, to: Control) -> void:
 	await _press(end, false)
 
 
-## Puts `value` on the board: the first piece is dragged, the rest are tapped. False when the board has no such moves.
-func answer(board: Board, value: Variant) -> bool:
+## Puts `value` on the board. Loose pieces: the first is dragged, the rest are tapped. The number line's one piece is
+## dragged when `dragging`, and called by a touch on the vine when not. False when the board has no moves here.
+func answer(board: Board, value: Variant, dragging: bool) -> bool:
 	if board is NumberLineBoard:
-		await touch(board.slots[value])
+		if dragging:
+			await drag(board.marker, board.slots[value])
+		else:
+			await touch(board.slots[value])
 	elif board is CompareBoard or (board is BalanceBoard and board.judging()):
 		await touch(board.buttons[value])
 	elif board is BaseTenBoard:
@@ -54,13 +58,18 @@ func answer(board: Board, value: Variant) -> bool:
 	return true
 
 
-## An answer a child could give that isn't right.
-static func wrong(right: Variant) -> Variant:
+## An answer a child could give that isn't right: one too many where the board surely has room, else one too few.
+static func wrong(board: Board, right: Variant) -> Variant:
 	if right is bool:
 		return not right
 	if right is String:
 		return "b" if right == "a" else "a"
-	return right - 1 if right > 1 else right + 1
+	var roomy: bool = (
+		(board is NumberLineBoard and right < board.max_value)
+		or (board is BaseTenBoard and right % 10 < 9)
+		or (board is FactBoard and right < 99)
+	)
+	return right + 1 if roomy or right <= 1 else right - 1
 
 
 func _place(board: Board, kind: String, zone: Slot, count: int) -> void:

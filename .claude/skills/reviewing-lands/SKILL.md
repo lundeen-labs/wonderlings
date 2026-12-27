@@ -6,7 +6,8 @@ description: Reviews a finished Wonderlings land or map in the Godot game and gi
 # Reviewing a finished land
 
 You judge, you don't fix. You must not have helped build it. Test one exact commit in its own worktree, against the
-branch it will merge into, and write both ids in the verdict.
+branch it will merge into, and write both ids in the verdict. The land files named here came with
+`claude/moving-lands-ye3pmu`, so a branch without that work doesn't have them.
 
 ## 1. Run what the author says passes
 

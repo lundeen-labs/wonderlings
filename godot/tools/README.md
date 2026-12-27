@@ -25,10 +25,11 @@ bash godot/tools/play.sh --out /tmp/after                     # another folder, 
 
 Start with `overview_1.png`: every picture, small, with its name. For each place it plays a middle question of every kind
 of activity twice, once right and once wrong. Every piece, key and Done is dragged or touched through the window, as a finger
-would. It exits 1 when a piece doesn't move, a right answer isn't accepted, a wrong one is, a button is off the screen, or
+would; the number line's marker is dragged once and called once by touching the vine. It exits 1 when a piece doesn't move, a right answer isn't accepted, a wrong one is, a button is off the screen, or
 a script reports an error.
 
-What it can't tell you: whether something is missing from the picture (pieces that aren't drawn still work), how fast a real tablet is (a cloud computer draws without a graphics card), or whether a picture
+What it can't tell you: whether something is missing from the picture (pieces that aren't drawn still work), whether a placed piece goes
+back when it is tapped (`test_boards.gd` covers that), how fast a real tablet is (a cloud computer draws without a graphics card), or whether a picture
 is beautiful. Look at them.
 
 ## Progress Log

@@ -100,7 +100,7 @@ func _play_place(id: String) -> void:
 		screen.load_activity(question)
 		await _see(name + "_1_ask")
 		var right: Variant = Story.answer_key(question)
-		await _answer(screen, right, name)
+		await _answer(screen, right, true, name)
 		await _see(name + "_2_answered")
 		await finger.touch(screen.done_button)
 		if not screen.celebrating:
@@ -109,8 +109,8 @@ func _play_place(id: String) -> void:
 		await _shoot(name + "_3_cheer")
 		screen.load_activity(question)
 		await _frames(SETTLE)
-		var wrong: Variant = Finger.wrong(right)
-		await _answer(screen, wrong, name)
+		var wrong: Variant = Finger.wrong(screen.board, right)
+		await _answer(screen, wrong, false, name)
 		await finger.touch(screen.done_button)
 		if screen.celebrating or not screen.hint_shown:
 			problems.append("%s: Done was touched with a wrong answer (%s for %s) and no hint came" % [name, wrong, question.id])
@@ -118,9 +118,9 @@ func _play_place(id: String) -> void:
 		await _shoot(name + "_4_hint")
 
 
-func _answer(screen: ActivityScreen, value: Variant, name: String) -> void:
+func _answer(screen: ActivityScreen, value: Variant, dragging: bool, name: String) -> void:
 	RenderingServer.render_loop_enabled = filming
-	if not await finger.answer(screen.board, value):
+	if not await finger.answer(screen.board, value, dragging):
 		problems.append("%s: finger.gd doesn't know how to play this board yet" % name)
 	elif screen.board.answer() != value:
 		problems.append("%s: the pieces were touched for %s and the board holds %s" % [name, value, screen.board.answer()])

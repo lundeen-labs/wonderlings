@@ -38,9 +38,17 @@ FILM=()
 [ "$MOVIE" = 1 ] && FILM=(--write-movie "$OUT/play.avi") && MORE+=(--film)
 
 "$GODOT" --headless --path . --import >/dev/null 2>&1
+# A script that doesn't compile can keep the game from ever quitting, so it is looked for first.
+if ! "$GODOT" --headless --path . --script res://tools/check_scripts.gd >"$LOG" 2>&1; then
+  grep -E '^check_scripts: |Parse Error' "$LOG" | head -20 || true
+  echo "play: a script doesn't compile, so nothing was played. All of it: $LOG"
+  exit 1
+fi
+LIMIT=300 # seconds; everything takes about 20 on a cloud computer
+[ "$MOVIE" = 1 ] && LIMIT=1200 # every frame is drawn
 # A fixed 30 frames a second keeps the timing the same however slowly this computer draws.
 STATUS=0
-"${SCREEN[@]}" "$GODOT" --path . --rendering-driver opengl3 --audio-driver Dummy --resolution "$SIZE" --fixed-fps 30 \
+"${SCREEN[@]}" timeout "$LIMIT" "$GODOT" --path . --rendering-driver opengl3 --audio-driver Dummy --resolution "$SIZE" --fixed-fps 30 \
   --disable-vsync "${FILM[@]}" res://tools/play_places.tscn -- --out="$OUT" --only="$ONLY" --item="$ITEM" "${MORE[@]}" >"$LOG" 2>&1 || STATUS=$?
 
 if [ "$MOVIE" = 1 ] && command -v ffmpeg >/dev/null; then
@@ -52,6 +60,7 @@ if grep -q 'SCRIPT ERROR' "$LOG"; then
   echo "play: the game reported script errors (all of them in $LOG):"
   grep -m5 -A1 'SCRIPT ERROR' "$LOG"
 fi
+[ "$STATUS" != 124 ] || echo "play: the game was still running after $LIMIT s and was stopped"
 [ "$STATUS" = 0 ] || echo "play: something is wrong, exit $STATUS. Log: $LOG"
-echo "play: look at $OUT/overview_1.png first"
+[ ! -f "$OUT/overview_1.png" ] || echo "play: look at $OUT/overview_1.png first"
 exit "$STATUS"
