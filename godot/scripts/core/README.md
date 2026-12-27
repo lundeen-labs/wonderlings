@@ -6,6 +6,7 @@ Pure `RefCounted` GDScript classes mirroring TypeScript skill graphs, BKT master
 
 - `content.gd`, `content.gd.uid` — Curriculum item loader and accessors (`godot/data/story.json`).
 - `mastery.gd`, `mastery.gd.uid` — Bayesian Knowledge Tracing and anti-repeat item selection.
+- `save_file.gd`, `save_file.gd.uid` — `SaveFile`: the save file's format and moves (the one-time copy of the pre-rename save, `merge_saves`), apart from the live state in `game.gd`. Never deletes a file.
 - `skills.gd`, `skills.gd.uid` — K-2 skill DAG, prerequisites, and region lock derivation.
 - `story.gd`, `story.gd.uid` — Companion guide prompts, process praise, answer keys, and hints.
 
