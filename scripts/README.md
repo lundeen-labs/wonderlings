@@ -6,13 +6,16 @@ Automation utilities for bundle budgeting, coding standards & SOLID verification
 
 - **Quality & Standards**: `check-bundle-budget.mjs`, `check-standards.mjs`, `check-standards.d.mts`, `check-standards.test.ts`, `check-commit-msg.mjs`, `check-commit-msg.d.mts`, `setup-hooks.mjs`, `setup-hooks.d.mts`, `verify-fast.mjs`
 - **Cross-Engine Data & Asset Export**: `export-godot-data.ts`, `godot-data.ts`, `godot-data.test.ts`, `sync-godot-assets.mjs`
-- **Pipeline Subfolders**: `docs/`, `layers/`, `mobile/`, `music/`, `narration/`, `previews/`, `sfx/`, `sprites/`
+- **Pipeline Subfolders**: `cloud/`, `docs/`, `layers/`, `mobile/`, `music/`, `narration/`, `previews/`, `sfx/`, `sprites/`
 
 ## Tried, Superseded & Do-Not-Duplicate
 
 - **Legacy Line-Ceiling Waivers**: Files listed in `LEGACY_LINE_CEILINGS` inside `check-standards.mjs` are strict ratchets; remove each entry permanently once refactored below the 400-line SRP ceiling (`worldmap/WorldMapView.tsx` retired 2026-12-10). Do not re-add retired waivers or raise caps.
 
 ## Progress Log
+
+### 2026-12-27
+- Added `cloud/` (one command that readies a cloud computer) and `validateGuideSize` in `check-standards.mjs`: `CLAUDE.md` stays under 16 KB, with the dated history in `docs/history.md`.
 
 ### 2026-12-10
 - Expanded `sync-godot-assets.mjs` (`npm run godot:assets`) to sync `demonstrate_01..06.webp` frames alongside core animations and mouths (**370** total files synced into `godot/assets/sprites/`).

@@ -1,0 +1,39 @@
+[
+  {
+    "skills": [
+      "painting-animal-sheets"
+    ],
+    "query": "Check rosie-rest, otto-rest, twinkle-rest and rhythm-tap and give each a verdict.",
+    "expected_behavior": [
+      "Runs check_art.py and opens both pictures of every sheet, although nothing is flagged",
+      "Finds rosie 21 without a beak, and the stitched mouth in twinkle 11",
+      "Says which wrong drawings are used by a movement and which are not",
+      "Changes nothing in the shared folder"
+    ],
+    "tried": "2026-12-27, fresh helper: found both by eye after hunting for references; the heads picture and the list of used drawings were added because of it"
+  },
+  {
+    "skills": [
+      "painting-animal-sheets"
+    ],
+    "query": "Paint the next animal's tap sheet.",
+    "expected_behavior": [
+      "Reads the ledger first and paints only what is 'to paint' or 'repaint'",
+      "Takes the order's text from moves.py and the finished resting picture as reference",
+      "Stops at any request to pay, verify or raise a limit"
+    ],
+    "tried": "not tried: one task owns the painting run"
+  },
+  {
+    "skills": [
+      "painting-animal-sheets"
+    ],
+    "query": "Is Beaker's idle movement smooth enough?",
+    "expected_behavior": [
+      "Measures it with check_art.py movement",
+      "Looks at the numbered pictures around each hop",
+      "Compares with more than 25 pictures and no hops, and proposes missing steps to order"
+    ],
+    "tried": "2026-12-27, by the author: 17 hops, the same ones the ledger note names"
+  }
+]

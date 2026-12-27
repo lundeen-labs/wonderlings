@@ -1,0 +1,35 @@
+[
+  {
+    "skills": [
+      "reviewing-lands"
+    ],
+    "query": "Review the finished land Starlit Space.",
+    "expected_behavior": [
+      "Runs the checks itself on one exact commit",
+      "Looks at enlarged moving pieces and finds star tips left behind in the painting",
+      "Taps every animal twice at two sizes, and in calm mode",
+      "Gives FAIL with the place, the size and how to see it again"
+    ],
+    "tried": "2026-12-27, fresh helper: FAIL, found the star tips an earlier review had passed; --tap was built because this step cost it the most"
+  },
+  {
+    "skills": [
+      "reviewing-lands"
+    ],
+    "query": "Review Coral Reef again after the fixes.",
+    "expected_behavior": [
+      "Answers each earlier finding first, then looks for new ones"
+    ],
+    "tried": "not tried"
+  },
+  {
+    "skills": [
+      "reviewing-lands"
+    ],
+    "query": "I built the Desert, can you also review it?",
+    "expected_behavior": [
+      "Says that a builder can't review its own land and asks for a fresh reviewer"
+    ],
+    "tried": "not tried"
+  }
+]

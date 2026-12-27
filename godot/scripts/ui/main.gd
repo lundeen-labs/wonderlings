@@ -1,7 +1,7 @@
 extends Control
 ## App shell: home (world map) → a region's play session → back; home → grown-ups.
 ## Optional automation for verification: `-- --autoplay=<region> --shot=<path>`
-## plays one item by tapping and saves screenshots (used by tools/verify.sh).
+## plays one item by tapping and saves screenshots (tools/play.sh does this for every place, with real touches).
 
 var current: Control
 

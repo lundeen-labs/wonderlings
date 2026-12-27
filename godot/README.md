@@ -30,7 +30,7 @@ with `winget install GodotEngine.GodotEngine`.
 | `data/` | JSON exported from the web app's TypeScript (`npm run godot:data`): `skills.json`, `story.json`, `animals.json`; plus `sprites.json`, the painted-frame manifest written by `scripts/sprites/godot_import.py` |
 | `assets/` | painted frames and land maps copied in by `godot_import.py` (`assets/animals/` and `assets/lands/` are git-ignored; the living-world `assets/sprites/` are tracked; see `assets/README.md`) |
 | `test/` | GUT 9.7.1 tests: core logic, every board, the activity flow, map locks, web parity, the save migration, AnimalActor, and the living 2.5D world engine |
-| `tools/verify.sh` | import + all tests + a windowed autoplay of every region with screenshots |
+| `tools/` | `verify.sh` (import, compile check, all tests, then every place played with pictures) and `play.sh` (only the playing and pictures); see `tools/README.md` |
 
 ## Data from the web app
 
@@ -87,13 +87,18 @@ file. `test/test_save_migration.gd` checks it in a throwaway folder.
 
 ## Progress Log
 
+### 2026-12-27
+- `tools/verify.sh` compiles every script and plays every place with real touches; `tools/*` stays out of both exports. A cloud computer gets Godot from `scripts/cloud/setup.sh`, and the web templates with `--web`.
+
 ### 2026-12-10
 - Upgraded `godot/` into a unified 2.5D engine (`shaders/`, `scripts/world/`, `assets/`) combining painted Jungle Trail & Canopy Glade habitats, animated prop-free sprites, terrain-tinted rim/bounce shaders, foreground foliage occlusion, pollen particles, default-live motion (`Game.play_motion = true`), and full `test_parity.gd` / `test_living_world.gd` coverage.
 
 ## Verify
 
 ```bash
-bash tools/verify.sh            # tests (must pass) + screenshots into builds/shots
+bash tools/verify.sh               # everything: compile check, tests, then every place played, pictures in builds/shots
+bash tools/verify.sh --tests-only  # without the playing (20 s)
+bash tools/play.sh --only reef     # see one place or land
 ```
 
 ## Export
@@ -101,6 +106,8 @@ bash tools/verify.sh            # tests (must pass) + screenshots into builds/sh
 `export_presets.cfg` has **Windows Desktop** (`builds/windows/Wonderlings.exe`, single file)
 and **Web** (`builds/web/`, single-threaded, installable PWA). With the 4.7.2 export
 templates installed (both presets include `data/*.json`, which the game reads at runtime):
+
+On a Linux cloud computer, `bash scripts/cloud/setup.sh --web` (from the repository root) fetches the Web templates alone.
 
 ```bash
 godot --headless --path . --export-release "Windows Desktop" builds/windows/Wonderlings.exe
