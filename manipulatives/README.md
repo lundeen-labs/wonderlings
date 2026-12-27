@@ -115,7 +115,12 @@ no two manipulatives share mutable geometry.
 
 - **Boards**: `TenFrame.tsx`, `TenFrame.test.tsx`, `NumberLine.tsx`, `NumberLine.test.tsx`, `BaseTenBlocks.tsx`, `BaseTenBlocks.test.tsx`, `BalanceScale.tsx`, `BalanceScale.test.tsx`, `JudgeBoard.tsx` (the true/false seesaw), `Counters.tsx`, `Counters.test.tsx`, `MakeTen.tsx`, `MakeTen.test.tsx`, `FactRecall.tsx`, `FactRecall.test.tsx`, `FactRecall.theme.test.tsx`, `NumberPath.tsx`, `NumberPath.test.tsx`, `numberPathLayout.ts`, `PatternStrip.tsx`, `PatternStrip.test.tsx`, `SortBins.tsx`, `SortBins.test.tsx`, `BarModel.tsx`, `BarModel.test.tsx`, `AddThree.tsx`, `NumberBond.tsx`, `NumberBond.test.tsx`, `QuickLook.tsx`, `QuickLook.test.tsx`, `AbstractPad.tsx`, `AbstractPad.test.tsx`, `abstractSentence.ts`, `abstractSentence.test.ts`.
 
+- **Subfolders (not yet wired into the player)**: `reading/` (the six reading boards and `READING_BOARDS`), `science/` (the six science boards and `SCIENCE_BOARDS`). Each has its own README.
+
 ## Progress Log
+
+### 2026-12-27
+- Restored the reading and science boards (`reading/`, `science/`) from 41cf21ba; the board tables are now typed per kind (no `any`) with `readingBoardFor` / `scienceBoardFor` lookups.
 
 ### 2026-12-10
 - Synced complete board, layout helper, and test file inventory in `manipulatives/README.md`.

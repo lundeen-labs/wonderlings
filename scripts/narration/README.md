@@ -5,6 +5,7 @@ Handles narration line export, neural voice rendering (`PIPELINE.md`), voice def
 ## Inventory
 
 - **Narration Pipeline**: `PIPELINE.md`, `export-lines.mjs`, `build.mjs`, `lines.json`, `pending.json` (lines waiting for the next GPU render), `pick_voices.py`, `render.py`, `render_parallel.py`, `toon.py`, `voices.json`, `voice-credits.json`
+- **Phoneme Bank (reading strand)**: `phoneme_cut.py` (cuts isolated consonants from rendered words, GPU), `phoneme_check.py` (the listening gate: no vowel after a stop sound), `test_phoneme_check.py`
 - **Service Worker Policy**: `workbox.ts`, `workbox.test.ts` (`narrationWorkbox`)
 
 ## Tried, Superseded & Do-Not-Duplicate
