@@ -18,6 +18,7 @@ The curriculum as typed data.
   - `scienceKinds.ts`, `scienceKinds.test.ts` — the six science kinds: item shapes, generators and `gradeScience`.
   - `scienceCopy.ts`, `scienceCopy.test.ts` — what a science guide says: ask, process praise, hint ladder.
   - `plugs.ts`, `plugs.test.ts` — one plug per strand (items, grading, copy, hints) so shared code asks the plug, not a `case` per kind.
+- `kindFloor.ts`, `kindFloor.test.ts` — the per-kind item floor (24, or a small-range floor with its reason) checked over the served pool.
 - `index.ts`, `index.test.ts` — assembled `CONTENT` set + `validateContent` (schema + id uniqueness).
 
 Depends on: `core`, `player`.
@@ -25,6 +26,7 @@ Depends on: `core`, `player`.
 ## Progress Log
 
 ### 2026-12-27
+- Restored the 24-item floor per kind from b5c8dee4 (`kindFloor.ts`), keyed by activity type; every served kind meets it, Make Ten keeps its nine-partner floor.
 - Restored the reading and science groundwork (word bank, 12 kinds, copy, plugs) from 41cf21ba; not yet wired.
 
 ### 2026-12-10

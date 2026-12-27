@@ -491,6 +491,8 @@ Effort: S ≤ 2 days, M 3-5 days, L 1-2 weeks, XL 2-4 weeks (single developer; e
 | **4: geometry and arrays** | ShapeBoard, FractionCut, ArrayGrid, PositionScene. Open the Sunny Desert, Acacia Shade, Pine Hollow and Snow Lodge. | XL | All 91 kinds. The full PreK-2 scope playable. |
 | **5: evidence** | On-device pre and post probes per strand. Grown-up strand chart with percentages and the reason for the suggested place. Formal Playwright and axe suite per renderer family. | L | Per-strand gain is visible to grown-ups, measured locally only. |
 
+**Item floor, 2026-12-27.** `content/kindFloor.ts` enforces the §4 floor over the served pool: at least 24 items per kind, or a small-range floor with its reason in `SMALL_RANGE_KINDS`. On this build a kind is an activity type (the wave-1a `type:variant` kinds were not restored), so the floor covers all 14 boards. Thirteen already ship 28 to 325 items each. Make Ten keeps its own floor of 9, as the wave set it: K.OA.4 has nine partners of ten, 1 + 9 to 9 + 1, and copies at other tiers would repeat items the engine already moves between tiers. No kind needed widening, and no item id changed.
+
 The Godot build (`godot/`) stays at its current 7 activities. Matching all 91 kinds there would roughly double every wave, so the React app is the source build.
 
 ---

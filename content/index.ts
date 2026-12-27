@@ -23,6 +23,7 @@ import { growsByOne, repeatsUnit } from "../core/treetops"; // a pattern's own r
 import { PRODUCIBLE_TAGS } from "../player/diagnose";
 import { CORRECTIONS } from "./misconceptions";
 import { hintsFor, type ResolvedHint } from "./hintLibrary";
+import { assertKindFloors } from "./kindFloor"; // at least 24 items per kind, or a small-range floor with its reason
 
 /** The four hint rungs every item must resolve with non-empty copy (spec §8). */
 const HINT_RUNGS: HintStep[] = ["nudge", "strategy", "narrowed", "worked"];
@@ -183,6 +184,7 @@ const ALL_CONTENT: Activity[] = assembleContent();
 
 /** The served pool: every live item (the session, the warm-up, the narration and the Godot export read it). */
 export const CONTENT: Activity[] = ALL_CONTENT.filter(isLiveItem);
+assertKindFloors(CONTENT); // fail the build on a served kind with fewer items than its floor
 
 /**
  * Items held out of `CONTENT`: those whose skill is only charted, and the older Jungle items whose skill is
