@@ -10,6 +10,12 @@ describe("sceneForView (spec 2.5)", () => {
   it("is silent on both name screens, where a grown-up may be recording the name", () => {
     expect(sceneForView(at("name"))).toEqual({ kind: "silent" });
     expect(sceneForView(at("name-edit"))).toEqual({ kind: "silent" });
+    expect(sceneForView(at("addChild"))).toEqual({ kind: "silent" }); // adding a child records a name too
+  });
+
+  it("is quiet on the grade question and on \"who is playing?\"", () => {
+    expect(sceneForView(at("grade"))).toEqual({ kind: "quiet" });
+    expect(sceneForView(at("who"))).toEqual({ kind: "quiet" });
   });
 
   it("is quiet for the grown-ups: the gate, the hub and settings", () => {

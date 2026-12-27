@@ -20,14 +20,15 @@ function soundLand(landId: string): SoundLandId {
 /**
  * The scene for a screen. Input: the shell's view, the land the child is in, the region being played, whether the
  * grown-ups' gate is open and whether a story moment is laid over the map. Returns: silent on the name screens
- * (the microphone may be on); quiet for the grown-ups; the World theme on the World map; the land's theme on the
+ * and adding a child (the microphone may be on); quiet for the grown-ups, the grade question and "who is playing?"; the World theme on the World map; the land's theme on the
  * Jungle map and every land page (aside under the journal, My Jungle or a story moment); an area's mix in an
  * activity, in the land its region belongs to (critique M4: from openPlaceById, as the shell does), and free play
  * and the warm-up as a Jungle activity.
  */
 export function sceneForView(input: AudioView): AudioScene {
   const { view, landId, regionId, gateOpen, storyMoment } = input;
-  if (gateOpen || view === "parent" || view === "settings") return { kind: "quiet" };
+  if (view === "addChild") return { kind: "silent" }; // a grown-up may be recording the new child's name
+  if (gateOpen || view === "parent" || view === "settings" || view === "grade" || view === "who") return { kind: "quiet" };
   switch (view) {
     case "name":
     case "name-edit":

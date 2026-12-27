@@ -205,7 +205,7 @@ export function armUnlock(): void {
 
 /** A gesture: make or wake the context inside it, then load the engine (once). */
 function onGesture(): void {
-  if (view === null || view.view === "name" || view.view === "name-edit") return; // never while a name may be recorded
+  if (view === null || view.view === "name" || view.view === "name-edit" || view.view === "addChild") return; // never while a name may be recorded
   try {
     if (context === null || context.state === "closed") {
       const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
