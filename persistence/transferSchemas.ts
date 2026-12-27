@@ -3,7 +3,7 @@ import { GRADES } from "../core/grade";
 
 /**
  * The Zod schemas for every backup version the app can read (zod/mini). v1 carries SM-2 facts, v2
- * the continuous-learning state, v3 the child's profile and rewards, v4 every child on the device. A file is checked against the
+ * the continuous-learning state, v3 the child's profile and rewards, v4 every child on the device, v5 the check schedule, attempt kinds and level peaks. A file is checked against the
  * one schema its `version` names before anything is written.
  */
 
@@ -39,6 +39,7 @@ const attemptSchema = z.object({
   predicted: z.number(), // predicted success before answering
   ts: z.number(), // epoch ms answered
   strategy: z.optional(z.string()), // the strategy tag a board derived, when it derived one (mastery/strategy.ts)
+  kind: z.optional(z.enum(["practice", "review", "check", "twin", "thinking", "round", "warmup"])), // v5: what the question was
 });
 
 const collectionRowSchema = z.object({
@@ -109,6 +110,19 @@ const levelSchema = z.object({
   skill: z.string(), // any skill id
   level: z.string(), // the level as text
   setAt: z.number(), // epoch ms it was set
+  peak: z.optional(z.string()), // v5: the highest level reached
+});
+
+// v5: the check schedule per skill (rules/checks.ts).
+const checkSchema = z.object({
+  skill: z.string(), // any skill id
+  stage: z.enum(["learning", "check3", "spot21", "spot56", "kept", "probably"]), // where the skill is
+  dueAt: z.nullable(z.number()), // epoch ms the next check question is due
+  right: z.number(), // right answers in the current 3-question check
+  wrong: z.number(), // wrong answers in it
+  heldAt: z.optional(z.number()), // when step one was reached
+  everHeld: z.boolean(), // later skills stay unlocked
+  from: z.optional(z.enum(["legacy", "warmup"])), // made from an old save or by the warm-up
 });
 
 /** One child in a v4 file: a v3 body (no version) plus the child's id, order, learner row and levels. */
@@ -128,14 +142,26 @@ const v4SnapshotSchema = z.object({
   children: z.array(childV4Schema), // every child
 });
 
-export const snapshotSchema = z.discriminatedUnion("version", [v1SnapshotSchema, v2SnapshotSchema, v3SnapshotSchema, v4SnapshotSchema]); // any supported version
+/** One child in a v5 file: a v4 child plus its check schedule (attempt kinds and level peaks ride in the shared rows). */
+const childV5Schema = z.extend(childV4Schema, {
+  checks: z.optional(z.array(checkSchema)), // the check schedule per skill
+});
+
+const v5SnapshotSchema = z.extend(v4SnapshotSchema, {
+  version: z.literal(5), // the level-and-practice-rules format
+  children: z.array(childV5Schema), // every child
+});
+
+export const snapshotSchema = z.discriminatedUnion("version", [v1SnapshotSchema, v2SnapshotSchema, v3SnapshotSchema, v4SnapshotSchema, v5SnapshotSchema]); // any supported version
 
 /** A file in one of the one-child formats (v1 to v3). */
 export type OlderSnapshot = z.infer<typeof olderSnapshotSchema>;
 /** One child's part of a v4 file. */
 export type ChildSnapshotV4 = z.infer<typeof childV4Schema>;
-/** A whole v4 file. */
-export type SnapshotV4 = z.infer<typeof v4SnapshotSchema>;
+/** One child's part of a v5 file. */
+export type ChildSnapshotV5 = z.infer<typeof childV5Schema>;
+/** A whole v5 file, the format written today. */
+export type SnapshotV5 = z.infer<typeof v5SnapshotSchema>;
 
 /** A v1 fact row in the retired SM-2 shape. */
 export type Sm2Fact = z.infer<typeof sm2FactSchema>;

@@ -64,7 +64,7 @@ describe("persistence/transferDevice: v4 holds every child", () => {
     const { device, db2 } = await twoChildren();
     await setActiveChild(device, "child-2");
     const file = JSON.parse(JSON.stringify(await exportBackup(device)));
-    expect(file.version).toBe(4);
+    expect(file.version).toBe(5);
     expect(file.activeChild).toBe("child-2");
     expect(file.children.map((c: { id: string }) => c.id)).toEqual(["child-1", "child-2"]);
     db2.close();
@@ -157,7 +157,7 @@ describe("persistence/transferDevice: v4 holds every child", () => {
   it("rejects a file of a later version, writing nothing", async () => {
     const { device, two, db2 } = await twoChildren();
     const before = await dumpStores(db2 as never);
-    await expect(importBackup(device, { row: two, db: db2 }, { version: 5, children: [] })).rejects.toThrow();
+    await expect(importBackup(device, { row: two, db: db2 }, { version: 6, children: [] })).rejects.toThrow();
     expect(await dumpStores(db2 as never)).toEqual(before);
     db2.close();
     device.close();

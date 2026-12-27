@@ -3,7 +3,7 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { deleteDB } from "idb";
 import { GRADES } from "../core/grade";
 import { openWonderlingsDB } from "./db";
-import { DEFAULT_LEARNER, getLearner, getLevels, LEARNER_KEY, playedGrade, putLearner, putLevel } from "./learner";
+import { DEFAULT_LEARNER, getChecks, getLearner, getLevels, LEARNER_KEY, playedGrade, putCheck, putLearner, putLevel } from "./learner";
 
 beforeEach(async () => {
   await deleteDB("mathlings");
@@ -38,6 +38,16 @@ describe("persistence/learner", () => {
     const db = await openWonderlingsDB();
     await putLevel(db, "future.skill", "4.2", 3);
     expect(await getLevels(db)).toEqual([{ skill: "future.skill", level: "4.2", setAt: 3 }]);
+    db.close();
+  });
+
+  it("keeps a level's peak and a skill's check row (v5)", async () => {
+    const db = await openWonderlingsDB();
+    await putLevel(db, "any.skill", "1.5", 10, "2.0");
+    expect(await getLevels(db)).toEqual([{ skill: "any.skill", level: "1.5", setAt: 10, peak: "2.0" }]);
+    const row = { skill: "any.skill", stage: "check3" as const, dueAt: 99, right: 1, wrong: 0, everHeld: true };
+    await putCheck(db, row);
+    expect(await getChecks(db)).toEqual([row]);
     db.close();
   });
 });

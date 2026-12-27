@@ -99,6 +99,26 @@ export interface Attempt {
   ts: number;
   /** The strategy tag the board derived from the child's moves ("made-ten-first"), when it derives one (mastery/strategy.ts). A tag, never a recording. */
   strategy?: string;
+  /** What the question was (step 3, IndexedDB v5): what it feeds is one table, `rules/kinds.ts`. Absent on older rows = practice. */
+  kind?: AttemptKind;
+}
+
+/** What a served question was, as logged (step 3): practice, review, check, near twin, thinking, round or warm-up. */
+export type AttemptKind = "practice" | "review" | "check" | "twin" | "thinking" | "round" | "warmup";
+
+/** Where a skill is on the way to learned for good (step 3, `rules/checks.ts`). */
+export type CheckStage = "learning" | "check3" | "spot21" | "spot56" | "kept" | "probably";
+
+/** One skill's check row (the `checks` store, IndexedDB v5; rules in `rules/checks.ts`). */
+export interface CheckRow {
+  skill: SkillId;
+  stage: CheckStage;
+  dueAt: number | null; // epoch ms the next check question is due; null = nothing scheduled
+  right: number; // right answers in the current 3-question check
+  wrong: number; // wrong answers in the current 3-question check
+  heldAt?: number; // when step one was reached
+  everHeld: boolean; // once held, later skills stay unlocked even if a check fails
+  from?: "legacy" | "warmup"; // made from an old save, or by the warm-up
 }
 
 /**

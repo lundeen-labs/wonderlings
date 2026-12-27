@@ -5,7 +5,7 @@ import { upgradeWonderlingsDB, type WonderlingsDB } from "../db";
  * Builders for real old databases, written the way each shipped build wrote them, for the migration tests.
  * The v1 and v2 upgrade bodies are copied from git history (v1: `9a5d928:persistence/db.ts`, v2:
  * `1ca5eea9:persistence/db.ts`), so they keep building the old shapes after the live ladder moves on.
- * v3 is the live ladder stopped at version 3. Every database holds an unknown skill id (`future.skill`)
+ * v3 is the live ladder stopped at version 3, v4 at version 4. Every database holds an unknown skill id (`future.skill`)
  * that this build does not know, and the v3 one holds a child's name.
  */
 
@@ -80,6 +80,16 @@ export async function buildDbV3(name: string): Promise<void> {
   await db.put("nameAudio", { bytes: new Uint8Array([1, 2, 3, 4]).buffer, mime: "audio/webm", durationMs: 900, recordedAt: 43 }, "child");
   await db.put("rewardsOwned", { id: "sticker.first_steps", kind: "sticker", earnedAt: 44 });
   await db.put("choices", "theme.ocean", "theme");
+  db.close();
+}
+
+/** Build a v4 database: v3 plus a learner row, a level row (with an unknown skill) and the child list. Closes it. */
+export async function buildDbV4(name: string): Promise<void> {
+  await buildDbV3(name);
+  const db = await openDB<WonderlingsDB>(name, 4, { upgrade: upgradeWonderlingsDB });
+  await db.put("learner", { gradePicked: "2", readAloud: "auto", heldLands: [], updatedAt: 50 }, "learner");
+  await db.put("levels", { skill: FUTURE_SKILL, level: "2.0", setAt: 51 });
+  await db.put("children", { id: "child-1", order: 0, dbName: name, createdAt: 52, uid: "u-1" });
   db.close();
 }
 

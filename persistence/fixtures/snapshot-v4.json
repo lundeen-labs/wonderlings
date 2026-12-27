@@ -1,0 +1,37 @@
+{
+  "version": 4,
+  "activeChild": "child-1",
+  "children": [
+    {
+      "mastery": [
+        {
+          "skill": "future.skill",
+          "pKnown": 0.97,
+          "lastSeenAt": 100
+        }
+      ],
+      "facts": [],
+      "collection": [],
+      "attempts": [],
+      "settings": [],
+      "rewardsOwned": [],
+      "choices": [],
+      "id": "child-1",
+      "order": 0,
+      "uid": "u-fixture",
+      "learner": {
+        "gradePicked": "2",
+        "readAloud": "auto",
+        "heldLands": [],
+        "updatedAt": 50
+      },
+      "levels": [
+        {
+          "skill": "future.skill",
+          "level": "2.0",
+          "setAt": 51
+        }
+      ]
+    }
+  ]
+}

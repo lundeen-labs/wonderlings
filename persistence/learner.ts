@@ -1,5 +1,6 @@
 import type { IDBPDatabase } from "idb";
 import type { Grade } from "../core/grade";
+import type { CheckRow } from "../core/types";
 import type { WonderlingsDB } from "./db";
 import type { GradePick, LearnerRow, LevelRow } from "./learnerTypes";
 
@@ -43,7 +44,17 @@ export function getLevels(db: IDBPDatabase<WonderlingsDB>): Promise<LevelRow[]> 
   return db.getAll("levels");
 }
 
-/** Save a child's level for one skill. Any skill id is accepted. */
-export async function putLevel(db: IDBPDatabase<WonderlingsDB>, skill: string, level: string, now: number = Date.now()): Promise<void> {
-  await db.put("levels", { skill, level, setAt: now });
+/** Save a child's level for one skill, with its peak when known. Any skill id is accepted. */
+export async function putLevel(db: IDBPDatabase<WonderlingsDB>, skill: string, level: string, now: number = Date.now(), peak?: string): Promise<void> {
+  await db.put("levels", { skill, level, setAt: now, ...(peak === undefined ? {} : { peak }) });
+}
+
+/** Every check row saved for a child (v5; empty before the first session of step 3). */
+export function getChecks(db: IDBPDatabase<WonderlingsDB>): Promise<CheckRow[]> {
+  return db.getAll("checks");
+}
+
+/** Save one skill's check row. */
+export async function putCheck(db: IDBPDatabase<WonderlingsDB>, row: CheckRow): Promise<void> {
+  await db.put("checks", row);
 }

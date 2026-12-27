@@ -1,8 +1,9 @@
 import type { IDBPDatabase } from "idb";
+import type { CheckRow } from "../core/types";
 import type { FactState } from "../mastery/facts";
 import { DSR_DEFAULTS } from "../core/constants";
 import { PROFILE_KEY, type WonderlingsDB } from "./db";
-import { type ChildSnapshotV4, type OlderSnapshot, olderSnapshotSchema, type Sm2Fact } from "./transferSchemas";
+import { type ChildSnapshotV4, type ChildSnapshotV5, type OlderSnapshot, olderSnapshotSchema, type Sm2Fact } from "./transferSchemas";
 import { LEARNER_KEY } from "./learner";
 import type { LearnerRow } from "./learnerTypes";
 
@@ -110,23 +111,25 @@ export async function importSnapshot(db: IDBPDatabase<WonderlingsDB>, raw: unkno
  * Write one child's backup into that child's database, in one transaction: mastery, facts, collection, settings,
  * attempts and rewards are replaced. The name and recording are replaced only when the file carries them, so a
  * backup made without the name does not erase the name already on this device. Choices are replaced by a v3 or v4
- * body and kept for older ones; a v4 body also replaces the learner row and the levels when it carries them.
+ * body and kept for older ones; a v4 body also replaces the learner row and the levels when it carries them, and a v5
+ * body the check schedule (older bodies leave it to be derived lazily at the next session).
  * Unknown skill ids are kept as they are. Input: the database and an already-validated body.
  */
-export async function writeChild(db: IDBPDatabase<WonderlingsDB>, snap: OlderSnapshot | ChildSnapshotV4): Promise<void> {
+export async function writeChild(db: IDBPDatabase<WonderlingsDB>, snap: OlderSnapshot | ChildSnapshotV4 | ChildSnapshotV5): Promise<void> {
   const v1 = "version" in snap && snap.version === 1 ? snap : null; // SM-2 facts, no log
   const full = "version" in snap ? (snap.version === 3 ? snap : null) : snap; // the formats with rewards, choices and the name
-  const child = "version" in snap ? null : snap; // a v4 child body
+  const child = "version" in snap ? null : snap; // a v4 or v5 child body
+  const checks: CheckRow[] | undefined = child && "checks" in child ? (child.checks as CheckRow[] | undefined) : undefined; // v5: the check schedule, when the file carries it
   const facts: FactState[] = v1 ? v1.facts.map(sm2ToDsr) : (snap as { facts: FactState[] }).facts; // facts in today's shape
   const attempts = v1 ? [] : ((snap as { attempts?: WonderlingsDB["attempts"]["value"][] }).attempts ?? []); // v1 had no log
   const owned = full ? full.rewardsOwned : snap.collection.map((c) => ({ id: c.id, kind: "character" as const, earnedAt: c.unlockedAt })); // older files: Wonderlings become owned characters
 
-  const names = ["mastery", "facts", "collection", "settings", "attempts", "rewardsOwned", "choices", "profile", "nameAudio", "learner", "levels"] as const;
+  const names = ["mastery", "facts", "collection", "settings", "attempts", "rewardsOwned", "choices", "profile", "nameAudio", "learner", "levels", "checks"] as const;
   const tx = db.transaction([...names], "readwrite"); // one all-or-nothing write
   const store = <N extends (typeof names)[number]>(n: N) => tx.objectStore(n); // shorthand
 
   const replaced = ["mastery", "facts", "collection", "settings", "attempts", "rewardsOwned"] as const; // stores a restore always replaces
-  await Promise.all([...replaced.map((n) => store(n).clear()), ...(full ? [store("choices").clear()] : []), ...(child?.levels ? [store("levels").clear()] : [])]); // true REPLACE: clear first
+  await Promise.all([...replaced.map((n) => store(n).clear()), ...(full ? [store("choices").clear()] : []), ...(child?.levels ? [store("levels").clear()] : []), ...(checks ? [store("checks").clear()] : [])]); // true REPLACE: clear first
   await Promise.all([
     ...snap.mastery.map((m) => store("mastery").put(m)), // mastery rows
     ...facts.map((f) => store("facts").put(f)), // facts
@@ -141,6 +144,7 @@ export async function writeChild(db: IDBPDatabase<WonderlingsDB>, snap: OlderSna
       : []),
     ...(child?.learner ? [store("learner").put(child.learner as LearnerRow, LEARNER_KEY)] : []), // grade, read-aloud, held lands (and any later field)
     ...(child?.levels ?? []).map((l) => store("levels").put(l)), // level per skill
+    ...(checks ?? []).map((c) => store("checks").put(c)), // check schedule per skill
   ]);
   await tx.done; // commit
 }

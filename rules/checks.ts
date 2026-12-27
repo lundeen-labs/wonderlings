@@ -8,26 +8,13 @@
  * due no later than the old half-life would have reviewed it.
  */
 
-import type { SkillId } from "../core/types";
+import type { CheckRow, CheckStage, SkillId } from "../core/types";
 import { BKT_DEFAULTS, MASTERY_THRESHOLD } from "../core/constants";
 import { gatedPKnown, type Ladders, rangeShown, type Solved } from "../mastery/evidence";
 import { REVIEW_THRESHOLD, RETENTION_HALF_LIFE_MS } from "../mastery/retention";
 import { R } from "./constants";
 
-/** Where a skill is on the way to learned for good. */
-export type CheckStage = "learning" | "check3" | "spot21" | "spot56" | "kept" | "probably";
-
-/** One skill's check row (the `checks` store, IndexedDB v5). */
-export interface CheckRow {
-  skill: SkillId;
-  stage: CheckStage;
-  dueAt: number | null; // epoch ms the next check question is due; null = nothing scheduled
-  right: number; // right answers in the current 3-question check
-  wrong: number; // wrong answers in the current 3-question check
-  heldAt?: number; // when step one was reached
-  everHeld: boolean; // once held, later skills stay unlocked even if a check fails
-  from?: "legacy" | "warmup"; // made from an old save, or by the warm-up
-}
+export type { CheckRow, CheckStage } from "../core/types";
 
 const days = (n: number): number => n * R.DAY_MS;
 const [SPOT_FIRST, SPOT_LAST] = R.CHECK_SPOT_DAYS;

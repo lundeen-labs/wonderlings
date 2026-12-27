@@ -1,5 +1,5 @@
 import { openDB, type DBSchema, type IDBPDatabase, type IDBPTransaction } from "idb";
-import type { SkillId, Attempt } from "../core/types";
+import type { SkillId, Attempt, CheckRow } from "../core/types";
 import type { BktState } from "../mastery/bkt";
 import type { FactState } from "../mastery/facts";
 import type { ChildRow, LearnerRow, LevelRow } from "./learnerTypes";
@@ -33,6 +33,8 @@ export interface WonderlingsDB extends DBSchema {
   children: { key: string; value: ChildRow };
   /** Device-wide values (v4), used only in the device database: "activeChild" and "deviceSettings". */
   device: { key: string; value: unknown };
+  /** The check schedule per skill (v5, step 3): learned step two at 7, 21 and 56 days. Any skill id is kept. */
+  checks: { key: string; value: CheckRow };
 }
 
 /** The one profile row: the child's name and when a grown-up last set it. */
@@ -56,12 +58,12 @@ export interface OwnedReward {
   earnedAt: number; // epoch ms it was earned
 }
 
-type StoreName = "mastery" | "facts" | "settings" | "collection" | "attempts" | "profile" | "nameAudio" | "rewardsOwned" | "choices" | "learner" | "levels" | "children" | "device";
+type StoreName = "mastery" | "facts" | "settings" | "collection" | "attempts" | "profile" | "nameAudio" | "rewardsOwned" | "choices" | "learner" | "levels" | "children" | "device" | "checks";
 
 /** The device database, which is also child 1's database. Kept from before the Wonderlings rename (2026-12-26):
  *  renaming it would leave every saved game behind. */
 export const DB_NAME = "mathlings";
-const DB_VERSION = 4; // v3 adds profile, nameAudio, rewardsOwned and choices; v4 adds learner, levels, children and device
+const DB_VERSION = 5; // v3 adds profile, nameAudio, rewardsOwned and choices; v4 adds learner, levels, children and device; v5 adds checks
 
 /** The single key the profile and name-recording stores use (one child per device). */
 export const PROFILE_KEY = "child";
@@ -112,6 +114,12 @@ export function upgradeWonderlingsDB(
     db.createObjectStore("levels", { keyPath: "skill" }); // one row per skill, any skill id
     db.createObjectStore("children", { keyPath: "id" }); // one row per child, no names
     db.createObjectStore("device"); // out-of-line keys: "activeChild", "deviceSettings"
+  }
+  if (step(5)) {
+    // The level and practice rules (step 3). Only a new store: attempts gain an optional `kind` and level rows an
+    // optional `peak`, which need no migration (values are schemaless). No row is written or moved: an old save's
+    // mastered skills get their check rows lazily, at the first session (rules/checks.ts checkFromLegacy).
+    db.createObjectStore("checks", { keyPath: "skill" }); // one row per skill, any skill id
   }
 }
 

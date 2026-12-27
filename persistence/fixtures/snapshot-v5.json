@@ -1,0 +1,60 @@
+{
+  "version": 5,
+  "activeChild": "child-1",
+  "children": [
+    {
+      "mastery": [
+        {
+          "skill": "future.skill",
+          "pKnown": 0.97,
+          "lastSeenAt": 100
+        }
+      ],
+      "facts": [],
+      "collection": [],
+      "attempts": [
+        {
+          "activityId": "x:9",
+          "skills": [
+            "future.skill"
+          ],
+          "correct": true,
+          "predicted": 0.8,
+          "ts": 222,
+          "kind": "check"
+        }
+      ],
+      "settings": [],
+      "rewardsOwned": [],
+      "choices": [],
+      "id": "child-1",
+      "order": 0,
+      "uid": "u-fixture",
+      "learner": {
+        "gradePicked": "2",
+        "readAloud": "auto",
+        "heldLands": [],
+        "updatedAt": 50
+      },
+      "levels": [
+        {
+          "skill": "future.skill",
+          "level": "1.5",
+          "setAt": 61,
+          "peak": "2.0"
+        }
+      ],
+      "checks": [
+        {
+          "skill": "future.skill",
+          "stage": "spot21",
+          "dueAt": 900,
+          "right": 0,
+          "wrong": 0,
+          "heldAt": 100,
+          "everHeld": true
+        }
+      ]
+    }
+  ]
+}

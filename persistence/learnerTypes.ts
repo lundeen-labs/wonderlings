@@ -17,13 +17,17 @@ export interface LearnerRow {
   readAloud: ReadAloud; // read-aloud preference
   heldLands: string[]; // land ids; what "held" means is still Tyler's decision
   updatedAt: number; // epoch ms of the last change
+  subjectStart?: Partial<Record<string, string>>; // step 3: each subject's play start level ("1.0"), set by the warm-up or inferred
+  warmupDone?: Partial<Record<string, boolean>>; // step 3: subjects whose warm-up has run
+  lastRoundCount?: Partial<Record<string, number>>; // step 3: the child's own count in their last practice round, per skill
 }
 
-/** A child's level for one skill. Stored only; the scale (e.g. "K.0" to "5.5") is set by a later step. */
+/** A child's level for one skill, on the half-grade scale "K.0" to "5.5" (rules/level.ts). */
 export interface LevelRow {
   skill: string; // any skill id, including ones this build does not know
   level: string; // the level, as text, so the scale can change without a migration
   setAt: number; // epoch ms it was set
+  peak?: string; // v5: the highest level reached, the one shown (a drop is never seen)
 }
 
 /** One child on the device. No name: each child's name stays in that child's own `profile` store. */
