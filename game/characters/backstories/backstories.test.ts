@@ -55,6 +55,7 @@ describe("every animal is mapped to its own land", () => {
     for (const [cast, at] of placeOf) {
       const card = castInfo(cast as (typeof CAST)[number]);
       if ("land" in card) expect(card.land, cast).toBe(at.land); // the Jungle's cards carry no land: all live there
+      else if (cast === "newton") expect(at.land, cast).toBe("wetlands"); // the one drawn jungle animal whose place is elsewhere: Clean-Up Creek (2026-12-10)
       else expect(at.land, cast).toBe("jungle");
     }
   });

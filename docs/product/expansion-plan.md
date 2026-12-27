@@ -1,6 +1,6 @@
 # Expansion Plan: from a math jungle to math, reading and science
 
-**Status:** plan, 2026-11-01. **Grounded in:** `core/types.ts`, `persistence/db.ts` (version 2), `shell/App.tsx` (views), `story/lands.ts` (8 lands, Jungle open), `rewards/` (8 Wonderlings, 10 friends), `audio/narration.ts`, `docs/curriculum/architecture.md`, `docs/curriculum/research-competitors.json`, and six research findings (Ello, AdaptedMind, Lucas & Friends, reading, science, system design).
+**Status:** plan, 2026-11-01. **Superseded in part (2026-12-10):** there is no companion or host on every screen; the narrator greets the child by name, each place's animal gives its own hints, and Newton the Elephant guides only his own place, Clean-Up Creek in Rainy Wetlands. **Grounded in:** `core/types.ts`, `persistence/db.ts` (version 2), `shell/App.tsx` (views), `story/lands.ts` (8 lands, Jungle open), `rewards/` (8 Wonderlings, 10 friends), `audio/narration.ts`, `docs/curriculum/architecture.md`, `docs/curriculum/research-competitors.json`, and six research findings (Ello, AdaptedMind, Lucas & Friends, reading, science, system design).
 
 ---
 

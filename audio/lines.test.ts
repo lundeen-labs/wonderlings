@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { CONTENT } from "../content/index";
 import { hintsFor } from "../content/hintLibrary";
 import { CORRECTIONS } from "../content/misconceptions";
-import { guideFor, HINT_GUIDE } from "../game/guides";
+import { guideFor, hintVoiceFor } from "../game/guides";
 import { TAP_ME_LINE } from "../player/guideTalk";
 import { praiseFor, storyFor } from "../game/story";
 import { allStoryBeats, beatSpeech } from "../story/progress";
@@ -67,11 +67,11 @@ describe("allNarrationLines", () => {
       expect(heard(praiseFor(item, true), guide), `first-try praise for ${item.id}`).toBe(true);
       expect(heard(praiseFor(item, false), guide), `retry praise for ${item.id}`).toBe(true);
       for (const [rung, hint] of Object.entries(hintsFor(item))) {
-        expect(heard(hint.speech, HINT_GUIDE), `${rung} hint for ${item.id}`).toBe(true);
+        expect(heard(hint.speech, hintVoiceFor(item)), `${rung} hint for ${item.id}`).toBe(true); // in the place's own animal's voice
       }
-    }
-    for (const correction of Object.values(CORRECTIONS)) {
-      expect(heard(correction.speech, HINT_GUIDE), `correction ${correction.tag}`).toBe(true);
+      for (const tag of item.misconceptionTags ?? []) {
+        expect(heard(CORRECTIONS[tag].speech, hintVoiceFor(item)), `correction ${tag} at ${item.id}`).toBe(true); // every mistake the item declares, named by this place's animal
+      }
     }
     for (const beat of allStoryBeats()) expect(heard(beatSpeech(beat), beat.speaker), `story ${beat.key}`).toBe(true);
     for (const line of worldLines()) expect(heard(line.text, line.speaker), `world line "${line.text}" by ${line.speaker}`).toBe(true); // every World line, in its host's voice
@@ -79,11 +79,11 @@ describe("allNarrationLines", () => {
 
   it("lists the World's lines in their hosts' voices, tagged world", () => {
     const byId = new Map(lines.map((line) => [line.id, line])); // every line by id
-    expect(byId.get(narrationLineId("This way to Word Waterfall, for reading!", "newton"))?.kinds).toContain("world"); // Newton at the Jungle's east arrow
-    expect(byId.get(narrationLineId("Newton is still painting this land!", "dash"))?.kinds).toContain("world"); // Dash on Word Waterfall's page
+    expect(byId.get(narrationLineId("This way to Word Waterfall, for reading!", "beaker"))?.kinds).toContain("world"); // Beaker, the Jungle's host, at its east arrow
+    expect(byId.get(narrationLineId("This land is still being painted!", "dash"))?.kinds).toContain("world"); // Dash on Word Waterfall's page
     expect(byId.get(narrationLineId("This way to Wonderlings Jungle, for math!", "shelly"))?.speaker).toBe("shelly"); // Shelly speaks at her own land's arrows, drawn or not
     expect(byId.get(narrationLineId("Click, clack! I am Shelly the Hermit Crab. Let's look in the pools!", "shelly"))?.kinds).toContain("world"); // her hello on the Reef's page
-    expect(lines.filter((line) => line.kinds.includes("world"))).toHaveLength(109); // 109 World lines, all different now that every land has its own host and every guide its own hello
+    expect(lines.filter((line) => line.kinds.includes("world"))).toHaveLength(110); // 110 World lines (Clean-Up Creek's hello joined, 2026-12-10), all different now that every land has its own host and every guide its own hello
   });
 
   it("is deterministic, so a re-run writes an identical file", () => {
@@ -97,9 +97,21 @@ describe("allNarrationLines", () => {
     expect(byId.get(narrationLineId(storyFor(first).ask, guide))?.kinds).toContain("ask");
     expect(byId.get(narrationLineId(TAP_ME_LINE, guide))?.kinds).toContain("nudge"); // the guide's offer to explain again
     expect(byId.get(narrationLineId(praiseFor(first, false), guide))?.kinds).toContain("praise");
-    expect(byId.get(narrationLineId(hintsFor(first).nudge.speech, HINT_GUIDE))?.kinds).toContain("hint");
+    expect(byId.get(narrationLineId(hintsFor(first).nudge.speech, guide))?.kinds).toContain("hint"); // the place's own animal gives the hint
     const [correction] = Object.values(CORRECTIONS);
-    expect(byId.get(narrationLineId(correction.speech, HINT_GUIDE))?.kinds).toContain("correction");
+    expect(byId.get(narrationLineId(correction.speech, guide))?.kinds).toContain("correction");
+  });
+
+  it("has no companion voice: Newton says nothing outside his own place, and hints come from the place's animal", () => {
+    const creekHello = worldLines().find((l) => l.speaker === "newton")?.text; // his hello at Clean-Up Creek
+    expect(creekHello).toMatch(/I am Newton the Elephant/);
+    expect(lines.filter((line) => line.speaker === "newton").map((line) => line.text)).toEqual([creekHello]); // nothing else in his voice
+    const hintSpeakers = new Set(lines.filter((line) => line.kinds.includes("hint") || line.kinds.includes("correction")).map((line) => line.speaker));
+    expect([...hintSpeakers].sort()).toEqual([...new Set(CONTENT.map((item) => guideFor(item)))].sort()); // exactly the places' own animals
+    for (const line of lines.filter((l) => l.kinds.includes("story") || l.kinds.includes("world") || l.kinds.includes("name"))) {
+      if (line.speaker !== "newton") expect(line.text, line.text).not.toMatch(/Newton/); // no other voice names him as a companion
+    }
+    expect(hintVoiceFor()).toBe("narrator"); // no place known: the storyteller
   });
 
   it("accepts an explicit item list", () => {
@@ -135,7 +147,11 @@ describe("narration pipeline outputs", () => {
   // A correction only a placed item's kind can call for (Octopus Cave's pearl path, Coral Garden's bar model and
   // three schools) is in the batch too: `allNarrationLines` lists a correction for each tag its items declare.
   const jungleTags = new Set(CONTENT.filter((item) => item.place === undefined).flatMap((item) => item.misconceptionTags ?? []));
-  const placedCorrections = new Set(Object.values(CORRECTIONS).filter((c) => !jungleTags.has(c.tag)).map((c) => narrationLineId(c.speech, HINT_GUIDE)));
+  const placedCorrections = new Set(
+    CONTENT.filter((item) => item.place !== undefined).flatMap((item) =>
+      (item.misconceptionTags ?? []).filter((tag) => !jungleTags.has(tag)).map((tag) => narrationLineId(CORRECTIONS[tag].speech, hintVoiceFor(item))),
+    ),
+  ); // in the voice of the placed item's own animal
   const reefItemLine = (line: (typeof lines)[number]) => !jungleIds.has(line.id) || placedCorrections.has(line.id); // a line only a placed item says
   const reefBatch = (line: (typeof lines)[number]) =>
     reefItemLine(line) ||
@@ -146,8 +162,23 @@ describe("narration pipeline outputs", () => {
   // those lines are a third batch under the same rule: device voice until rendered, then all of them at once.
   const renameBatch = (line: (typeof lines)[number]) => /Wonderling/.test(line.text);
   const renameRendered = lines.some((line) => renameBatch(line) && manifestIds.has(line.id)); // has the rename batch been rendered
+  // The no-companion re-voicing (2026-12-10) is one more batch for the GPU build: every hint and correction now in
+  // the voice of the place's own animal, every line the human narrator now tells (the prologue, the land moments,
+  // the welcome, the World map hello), and the World lines whose words or voice changed with it (the being-painted
+  // line, the Jungle's signposts in Beaker's voice, Newton's hello at Clean-Up Creek). Until that render runs, these
+  // play in the device voice; the guide's asks, praise and nudges and its story moments must still be in the sprite.
+  // World lines are exempt only where this change re-voiced them: the being-painted line, Newton's hello, and the
+  // Jungle's signposts now in Beaker's voice (the Jungle's host). Every other World line must stay in the sprite.
+  const revoicedWorld = (line: (typeof lines)[number]) =>
+    line.text === "This land is still being painted!" || line.speaker === "newton" || line.speaker === "beaker";
+  const revoiced = (line: (typeof lines)[number]) =>
+    line.speaker === "narrator" ||
+    line.kinds.every((k) => k === "hint" || k === "correction") ||
+    (worldOnly(line) && revoicedWorld(line));
+  const revoiceRendered = lines.some((line) => line.speaker === "narrator" && manifestIds.has(line.id)); // has the re-voice batch been rendered
   const sprited = lines.filter(
-    (line) => (worldRendered || !worldOnly(line)) && (reefRendered || !reefBatch(line)) && (renameRendered || !renameBatch(line)),
+    (line) =>
+      (worldRendered || !worldOnly(line)) && (reefRendered || !reefBatch(line)) && (renameRendered || !renameBatch(line)) && (revoiceRendered || !revoiced(line)),
   ); // the lines the sprite must hold now
 
   it("scripts/narration/lines.json is the current line list", () => {

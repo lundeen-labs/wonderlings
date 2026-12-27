@@ -195,7 +195,7 @@ function placeSticker(land: Land, place: Place): RewardItem {
 
 /**
  * The sticker for helping every live place of a land. The Jungle's is "Jungle helper", pictured by
- * Newton (its id and art are older than the other lands'); every other open land gives its souvenir
+ * Beaker, the Jungle's host (its id is older than the other lands'); every other open land gives its souvenir
  * from `lands.ts` as a sticker, pictured by the land's own painting.
  */
 function landSticker(land: Land): RewardItem {
@@ -205,7 +205,7 @@ function landSticker(land: Land): RewardItem {
       kind: "sticker", // lives in the sticker book
       name: "Jungle helper", // process praise: what the child did, not what the child is
       rule: { type: "landHelped", land: LIVE_LAND_ID }, // earned by helping the whole Jungle
-      art: spriteArt("newton", "celebrate3", 8), // Newton's biggest celebration, last frame
+      art: spriteArt("beaker", "celebrate3", 8), // Beaker's biggest celebration, last frame
     });
   }
   return item({
@@ -269,11 +269,11 @@ export const STICKER_SECTIONS: readonly StickerSection[] = [
 /** Every sticker, section by section: each open land's skills, places and land sticker, then the milestones. */
 export const STICKERS: readonly RewardItem[] = STICKER_SECTIONS.flatMap((s) => s.stickers); // today: Jungle 13 + Coral Reef 7 + milestones 4 = 24
 
-/** The 8 Wonderlings as corner companions, read from `WONDERLINGS` (same ids, so old saves keep them). */
+/** The 8 Wonderlings as corner buddies, read from `WONDERLINGS` (same ids, so old saves keep them). */
 export const CHARACTERS: readonly RewardItem[] = WONDERLINGS.map((m) =>
   item({
     id: m.id, // the Wonderling's own id ("tally"), as stored by the old `collection` store
-    kind: "character", // a corner companion
+    kind: "character", // a corner buddy
     name: m.name, // "Tally"
     rule: { type: "skillMastered", skill: m.skill }, // earned by mastering its skill, as `award.ts` always did
     art: spriteArt(region(m.region).guide, "idle", 1), // its region's guide, until Wonderling art ships

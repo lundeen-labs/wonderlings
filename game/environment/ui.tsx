@@ -112,6 +112,28 @@ export function HeartIcon({ filled, size = 24 }: { filled: boolean; size?: numbe
   );
 }
 
+/** An open storybook: the narrator's mark, where a story line is told by no animal. */
+export function BookIcon({ size = 22 }: { size?: number }) {
+  return (
+    <svg aria-hidden="true" focusable="false" width={size} height={size} viewBox="0 0 24 24" data-icon="book">
+      <path d="M 12,6.4 C 9.4,4.6 6,4.4 2.8,5.2 V 19 C 6,18.2 9.4,18.4 12,20.2 Z" fill="#FFFFFF" stroke={PALETTE.ink} strokeWidth={1.8} strokeLinejoin="round" />
+      <path d="M 12,6.4 C 14.6,4.6 18,4.4 21.2,5.2 V 19 C 18,18.2 14.6,18.4 12,20.2 Z" fill={PALETTE.golden} stroke={PALETTE.ink} strokeWidth={1.8} strokeLinejoin="round" />
+      <path d="M 5.4,9 Q 7.6,8.4 9.6,9.4 M 5.4,12.2 Q 7.6,11.6 9.6,12.6" fill="none" stroke={PALETTE.ink} strokeWidth={1.3} strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** A light bulb: the hint button's mark (the shape, not the colour, says "a hint"). */
+export function HintIcon({ size = 22 }: { size?: number }) {
+  return (
+    <svg aria-hidden="true" focusable="false" width={size} height={size} viewBox="0 0 24 24" data-icon="hint">
+      <path d="M 12,2.8 A 6.6,6.6 0 0 1 16,14.6 V 16.6 H 8 V 14.6 A 6.6,6.6 0 0 1 12,2.8 Z" fill={PALETTE.golden} stroke={PALETTE.ink} strokeWidth={2} strokeLinejoin="round" />
+      <path d="M 8.6,19 H 15.4 M 9.8,21.4 H 14.2" stroke={PALETTE.ink} strokeWidth={2} strokeLinecap="round" />
+      <path d="M 10,7.6 Q 10.8,6.2 12.4,6.2" fill="none" stroke="#FFFFFF" strokeWidth={1.6} strokeLinecap="round" />
+    </svg>
+  );
+}
+
 /** A star badge for "all done". */
 export function StarIcon({ size = 22 }: { size?: number }) {
   return (

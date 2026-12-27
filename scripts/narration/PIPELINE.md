@@ -101,7 +101,7 @@ The Kokoro table below is the previous engine. It is still available with `npm r
 
 The table lives in `scripts/narration/voices.json` (pitch in semitones, applied by ffmpeg's
 `rubberband` filter after Kokoro). Who says a line is part of its id (`narrationLineId(text, speaker)`):
-the place's guide asks and praises, Newton gives hints and corrections, Echo re-reads the question in
+the place's guide asks and praises and gives its own hints and corrections (no companion animal, 2026-12-10), the narrator tells the story, Echo re-reads the question in
 his own voice, and story moments are said by their speaker.
 
 **Lip sync.** Every clip is analysed by [Rhubarb Lip Sync](https://github.com/DanielSWolf/rhubarb-lip-sync)

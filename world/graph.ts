@@ -70,7 +70,7 @@ export const WORLD_LANDS: readonly WorldLand[] = [
   { id: "town", subject: "reading", host: host("penny"), col: 5, row: 1 }, // far north-east
   { id: "savanna", subject: "math", host: host("mo"), col: 1, row: 2 }, // west
   { id: "reef", subject: "math", host: host("shelly"), col: 2, row: 2 }, // west of the Jungle
-  { id: "jungle", subject: "math", host: host("newton"), col: 3, row: 2 }, // the middle, where the child starts
+  { id: "jungle", subject: "math", host: host("beaker"), col: 3, row: 2 }, // the middle, where the child starts; hosted by its first place's animal
   { id: "waterfall", subject: "reading", host: host("dash"), col: 4, row: 2 }, // east of the Jungle
   { id: "desert", subject: "math", host: host("cammie"), col: 1, row: 3 }, // south-west
   { id: "wetlands", subject: "science", host: host("hattie"), col: 2, row: 3 }, // south
@@ -162,7 +162,7 @@ export function subjectOf(landId: string): Subject {
   return land.subject; // its one subject
 }
 
-/** The land the child starts in, where Newton lives (world-design §2). */
+/** The land the child starts in (world-design §2). */
 export const HOME_LAND = "jungle";
 
 /** The World map's title, in one place so the product-name decision changes one line (world-design §7.7). */

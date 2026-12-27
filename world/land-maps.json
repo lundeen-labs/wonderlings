@@ -316,6 +316,10 @@
       "washaway_banks": {
         "x": 1350,
         "y": 770
+      },
+      "cleanup_creek": {
+        "x": 1150,
+        "y": 650
       }
     }
   }

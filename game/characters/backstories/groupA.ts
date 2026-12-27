@@ -9,7 +9,7 @@ export const GROUP_A: Backstory[] = [
   // Wonderlings Jungle
   {
     id: "newton",
-    home: "Newton lives in the Wonderlings Jungle, and he welcomes every child who comes.",
+    home: "Newton lives at Clean-Up Creek in the Rainy Wetlands, on a wooden deck at the edge of the creek.",
     story:
       "Newton wears his graduation cap because he still loves to learn. He walks slowly and thinks before he speaks. When a friend is stuck, he gives a small hint, then waits.",
     fact: "An elephant uses its trunk to smell, to drink and to say hello.",

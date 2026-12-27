@@ -2,7 +2,7 @@
  * Writes the effects' two generated tables (docs/plans/specs/audio-music-sfx.md section 1.6 and 1.7):
  *
  *   audio/sfx/stings.ts  every guide's and host's sting, from its sound word (story/lands.ts, or
- *                        audio/sfx/soundWords.ts for Newton, Echo and Journey), its land's palette and its reader's
+ *                        audio/sfx/soundWords.ts for the animals who guide no place), its land's palette and its reader's
  *                        pitch (scripts/narration/voice-credits.json target_hz), by audio/sfx/stingRules.ts
  *   audio/sfx/levels.ts  every land's level trim for each synthesized effect (snap: one per count-scale degree)
  *

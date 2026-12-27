@@ -72,7 +72,7 @@ export interface SnapTarget {
 
 /**
  * What just happened in the scene, emitted synchronously by every mutating
- * behavior. The game layer (stage juice, the companion, the player) listens to
+ * behavior. The game layer (stage juice, the characters, the player) listens to
  * these instead of diffing scene state. `snapId` is the snap the entity landed in
  * (`null` = it went back home / missed).
  */

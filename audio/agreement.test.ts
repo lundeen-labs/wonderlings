@@ -5,7 +5,7 @@ import { CUES, SFX_EVENTS, SOUND_LANDS, type SoundLandId } from "./soundIds";
 import { musicManifestSchema, type LandMusic as ManifestLand, type LoopFile as ManifestLoop, type MusicManifest } from "./musicManifest";
 import type { LandMusic as EngineLand, LoopFile as EngineLoop } from "./musicLoader";
 import { activityProfile, sceneForView } from "./scenes";
-import { fixtureManifest } from "./musicFixture";
+import { AREAS_AWAITING_MUSIC, fixtureManifest } from "./musicFixture";
 
 /*
  * The three audio packages (the engine, MUSIC's rendered files, SFX's synthesized effects) agree on the same
@@ -87,7 +87,7 @@ describe("MUSIC's manifest agrees (skipped until it is rendered)", () => {
       const land = m.lands[id];
       if (!land) continue;
       expect(land.activityProfile, id).toBe(activityProfile(id));
-      for (const place of LANDS.find((l) => l.id === id)?.places ?? []) expect(land.areas[place.id], `${id}/${place.id}`).toBeDefined();
+      for (const place of LANDS.find((l) => l.id === id)?.places ?? []) if (!AREAS_AWAITING_MUSIC.has(place.id)) expect(land.areas[place.id], `${id}/${place.id}`).toBeDefined(); // a place added since the render waits for the next one
     }
   });
 

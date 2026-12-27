@@ -185,11 +185,11 @@ describe("WorldMapView", () => {
     expect(startStation({}, true)).toBe("number_meadow");
   });
 
-  it("keeps Newton off the painting: he is the Jungle's host, his face beside its name", () => {
+  it("shows no companion: Beaker, the Jungle's host, beside its name, and Newton nowhere on the Jungle map", () => {
     renderMap({});
-    expect(screen.getByTestId("journey").querySelector('[data-animal="newton"]')).toBeNull(); // not on the map itself
+    expect(screen.getByTestId("world-map").querySelector('[data-animal="newton"]')).toBeNull(); // Newton lives at Clean-Up Creek, not here
     const host = screen.getByTestId("jungle-host"); // the host beside the title
-    expect(host.querySelector('[data-animal="newton"]')).not.toBeNull(); // is Newton
+    expect(host.querySelector('[data-animal="beaker"]')).not.toBeNull(); // is Beaker, the first place's animal
     expect(host.closest("h1")).toHaveTextContent("Wonderlings Jungle"); // in the Jungle's title, like every land page's host
   });
 

@@ -33,7 +33,7 @@ export interface UseInteractionOpts {
   thresholds?: Partial<GestureThresholds>;
   /**
    * Called for every {@link SceneEvent} (pickup / drop) the scene emits — the hook
-   * the game layer (companion, player) listens on. Read through a ref, so a fresh
+   * the game layer (characters, player) listens on. Read through a ref, so a fresh
    * closure each render never re-subscribes.
    */
   onEvent?: (ev: SceneEvent) => void;

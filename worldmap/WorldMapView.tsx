@@ -2,9 +2,8 @@
  * The home screen: the jungle journey map (Tyler's spec, "Learning Journey Maps"). A dirt trail
  * winds through the four stations, each guided by its jungle animal: Banana Grove (Beaker the
  * Monkey), Lily Pond (Rhythm the Frog), Tower Cliffs (Atlas the Gorilla) and Seesaw River (Pixel
- * the Chameleon). Newton the Elephant, the Jungle's host, is not on the painting: his face sits beside the
- * Jungle's name, as every land page shows its host (Tyler, 2026-11-03: "I want him in his own land like the
- * other animals").
+ * the Chameleon). Beaker the Monkey, the Jungle's host (its first place's animal), shows beside the
+ * Jungle's name, as every land page shows its host. No companion animal stands on the map (2026-12-10).
  *
  * Each station is one button: the guide, with a see-through card over its head saying the subject and
  * topic taught there ("MATH Counting"); the place's name is spoken, not printed. Every place is open (ALL_AREAS_OPEN): no
@@ -96,7 +95,7 @@ function regionProgress(mastery: MasteryState, skills: SkillId[]): number {
   }, 0);
 }
 
-/** The Jungle's host, Newton the Elephant, from the World's land table (so his name and sprite match his World map tile). */
+/** The Jungle's host, Beaker the Monkey, from the World's land table (so the name and sprite match the World map tile). */
 const JUNGLE_HOST = worldLand(HOME_LAND)!.host;
 
 const PORTRAIT_QUERY = "(max-width: 700px) and (orientation: portrait)";
@@ -241,7 +240,7 @@ export default function WorldMapView({
           {buddy && <img data-testid="map-buddy" src={buddy.src} alt={`${buddy.name}, your buddy`} className="h-7 w-7 object-contain short:h-5 short:w-5" />} {/* the buddy, small */}
           Wonderlings Jungle
           <span data-testid="jungle-host" className="ml-1 inline-flex">
-            <HostFace name={JUNGLE_HOST.name} sprite={JUNGLE_HOST.sprite} size={compact ? 22 : 30} calm={calmMode} reducedMotion /> {/* Newton, the Jungle's host, beside its name as every land page shows its host */}
+            <HostFace name={JUNGLE_HOST.name} sprite={JUNGLE_HOST.sprite} size={compact ? 22 : 30} calm={calmMode} reducedMotion /> {/* Beaker, the Jungle's host, beside its name as every land page shows its host */}
           </span>
         </h1>
         {/* the one instruction, smaller, with the child's name when there is one */}

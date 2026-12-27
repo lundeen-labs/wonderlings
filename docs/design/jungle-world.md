@@ -23,7 +23,7 @@ coordinate (`stages` in `worldmap/journey.ts`).
 | Lily Pond | Rhythm (frog) | giant lily pad in the middle of the pond | upper left | the lily pad under the board |
 | Tower Cliffs | Atlas (gorilla) | grassy ledge halfway up the sandstone cliffs | upper right | the ledge on the left, open ground for the board |
 | Seesaw River | Pixel (chameleon) | mossy rock by the log seesaw | lower right | the seesaw over the river |
-| the title | Newton (elephant) | the Jungle's host: his face beside the title, not on the painting (2026-11-03) | top-left | |
+| the title | Beaker (monkey) | the Jungle's host (its first place's animal): his face beside the title (2026-12-10; Newton now guides Clean-Up Creek in Rainy Wetlands) | top-left | |
 
 ## The pieces
 

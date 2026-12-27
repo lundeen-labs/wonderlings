@@ -1,5 +1,5 @@
 /**
- * Jungle Friends: the collection screen. All ten jungle animals from Tyler's spec, each with the
+ * Jungle Friends: the collection screen. All nine jungle friends from Tyler's spec (Newton lives at Clean-Up Creek), each with the
  * friendship hearts the child has earned by mastering skills (see `friends.ts`). Friends not met
  * yet are shown too, softly faded, with the words saying how to meet them, so the screen is "who is
  * out there to befriend", never "what you are missing". Tapping a friend makes them wave.
@@ -11,7 +11,7 @@ import { PagedGrid } from "../game/PagedGrid"; // pages with arrows instead of s
 import { useShortScreen } from "../game/viewport"; // a sideways phone: shorter cards
 import { type CSSProperties, useState } from "react";
 import { ANIMALS, Character, type CharacterState } from "../game/characters";
-import type { JungleId } from "../game/characters/types"; // a jungle companion (the region guides and friends are all from the Jungle)
+import type { JungleId } from "../game/characters/types"; // a drawn jungle animal (the region guides and friends are all from the Jungle)
 import { HeartIcon, jungleButton } from "../game/environment/ui";
 import { PALETTE } from "../game/palette";
 import { FRIENDS, type Friend, friendshipHearts, PRACTICE } from "./friends";

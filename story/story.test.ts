@@ -46,9 +46,9 @@ describe("the saga's lands", () => {
   });
 
   it("gives each land the number of areas in world-design §3", () => {
-    const want: Record<string, number> = { jungle: 7, reef: 4, sky: 4, desert: 4, mountains: 4, savanna: 4, polar: 4, space: 4, waterfall: 6, orchard: 5, town: 5, grove: 4, canyon: 5, wetlands: 4 }; // world-design §3 headings
+    const want: Record<string, number> = { jungle: 7, reef: 4, sky: 4, desert: 4, mountains: 4, savanna: 4, polar: 4, space: 4, waterfall: 6, orchard: 5, town: 5, grove: 4, canyon: 5, wetlands: 5 }; // world-design §3 headings
     expect(Object.fromEntries(LANDS.map((l) => [l.id, l.places.length]))).toEqual(want); // per-land area count
-    expect(LANDS.reduce((n, l) => n + l.places.length, 0)).toBe(64); // world-design §1: 64 areas
+    expect(LANDS.reduce((n, l) => n + l.places.length, 0)).toBe(65); // world-design §1: 65 areas (Clean-Up Creek joined Rainy Wetlands, 2026-12-10)
   });
 
   it("puts every story land on the World map and every World land in the story", () => {
@@ -141,11 +141,43 @@ describe("the saga's lands", () => {
   });
 });
 
+describe("no companion (2026-12-10)", () => {
+  it("gives Newton exactly one place, Clean-Up Creek in Rainy Wetlands, teaching taking care of the earth", () => {
+    const newtonPlaces = LANDS.flatMap((l) => l.places.filter((p) => p.guide.cast === "newton").map((p) => [l.id, p.id] as const));
+    expect(newtonPlaces).toEqual([["wetlands", "cleanup_creek"]]); // one animal, one place
+    const wetlands = LANDS.find((l) => l.id === "wetlands");
+    const creek = wetlands?.places.at(-1); // after the land's four first places
+    expect(creek?.id).toBe("cleanup_creek");
+    expect(creek?.name).toBe("Clean-Up Creek");
+    expect(creek?.topic).toBe("Taking Care of the Earth");
+    expect(creek?.skills).toEqual(["science.earth.care"]);
+    const skill = CHARTED_SKILLS.find((s) => s.id === "science.earth.care");
+    expect(skill?.grade).toBe("K"); // K-ESS3-3
+  });
+
+  it("speaks every story line as the narrator or as the guide of the place it is about", () => {
+    const guideOf = new Map(LANDS.flatMap((l) => l.places.map((p) => [p.id, p.guide.cast] as const)));
+    for (const beat of [...allStoryBeats(), ...dueBeats({ pKnown: {} })]) {
+      if (beat.kind === "prologue" || beat.kind === "arrive_land" || beat.kind === "land_helped") expect(beat.speaker, beat.key).toBe("narrator");
+      else expect(beat.speaker, beat.key).toBe(guideOf.get(beat.placeId ?? ""));
+      expect(beat.lines.join(" "), beat.key).not.toMatch(/\bI'm Newton\b|Newton's/);
+    }
+  });
+
+  it("names Newton only at his own place in the story data", () => {
+    for (const land of LANDS) {
+      for (const text of [land.vehicle, land.souvenir, land.arrival, land.farewell]) expect(text, land.id).not.toMatch(/Newton/);
+      for (const p of land.places) if (p.id !== "cleanup_creek") expect(`${p.need} ${p.thanks}`, p.id).not.toMatch(/Newton/);
+    }
+    expect(TERMS.some((t) => t.code === "companion")).toBe(false); // the glossary has no companion
+  });
+});
+
 describe("story progress", () => {
   const all = (ids: string[]) => Object.fromEntries(ids.map((s) => [s, 0.99]));
   const jungleSkills = livePlaces(LANDS[0]).flatMap((p) => p.skills); // the skills of the Jungle's four live places
 
-  it("starts with Newton's prologue and only Banana Grove open", () => {
+  it("starts with the narrator's prologue and only Banana Grove open", () => {
     const state = storyState({ pKnown: {} });
     expect(state.places.number_meadow).toBe("open");
     expect([state.places.fact_forest, state.places.place_valley, state.places.balance_bay]).toEqual(["waiting", "waiting", "waiting"]);
@@ -155,6 +187,7 @@ describe("story progress", () => {
     expect(state.places.cloud_meadow).toBe("charted"); // a place of a land still being painted stays charted
     const beat = nextBeat({ pKnown: {} }, new Set());
     expect(beat?.key).toBe("prologue");
+    expect(beat?.speaker).toBe("narrator"); // no companion: the storyteller opens the saga
     expect(beat?.ask?.placeId).toBe("number_meadow");
   });
 
@@ -183,7 +216,7 @@ describe("story progress", () => {
     const pKnown = all(jungleSkills);
     const state = storyState({ pKnown });
     expect(state.helpedLands).toEqual(["jungle"]);
-    expect(state.souvenirs).toEqual(["Newton's compass"]);
+    expect(state.souvenirs).toEqual(["the jungle compass"]);
     expect(state.currentLand.id).toBe("reef"); // the story moves on to the open reef
     const land = dueBeats({ pKnown }).find((b) => b.kind === "land_helped");
     expect(land?.lines.join(" ")).toMatch(/Coral Reef is ready for us/);

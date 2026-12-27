@@ -1,4 +1,4 @@
-// The World map: 14 land buttons, one dot per area, counts in words, Newton on the current land,
+// The World map: 14 land buttons, one dot per area, counts in words, a ring on the current land (no companion),
 // the paintbrush on lands being painted, and a tap opens the land.
 import { describe, expect, it, vi } from "vitest";
 import { render, screen, within } from "@testing-library/react";
@@ -37,17 +37,17 @@ describe("WorldView", () => {
     renderWorld();
     expect(screen.getByTestId("land-reef")).toHaveAccessibleName("Coral Reef. Math. Four places, none helped. Host: Shelly the Hermit Crab."); // world-design §4: the reef is open
     expect(screen.getByTestId("land-sky")).toHaveAccessibleName("Sky Isles. Math. Four places, none helped. Host: Bluebell the Bluebird. Being painted."); // a land still being painted
-    expect(screen.getByTestId("land-jungle")).toHaveAccessibleName("Wonderlings Jungle. Math. Seven places, none helped. Host: Newton the Elephant. You are here."); // the current land
+    expect(screen.getByTestId("land-jungle")).toHaveAccessibleName("Wonderlings Jungle. Math. Seven places, none helped. Host: Beaker the Monkey. You are here."); // the current land
   });
 
-  it("rings the current land only, and keeps Newton in his own land, the Jungle", () => {
+  it("rings the current land only, and shows no companion: Newton is on no World tile", () => {
     renderWorld("reef");
     const here = screen.getAllByRole("button").filter((b) => b.getAttribute("data-here") === "true"); // the you-are-here tiles
     expect(here.map((b) => b.getAttribute("data-testid"))).toEqual(["land-reef"]); // only the Reef
     expect(screen.getByTestId("land-reef").style.outline).toContain("solid"); // wearing the ring
     expect(screen.getByTestId("land-jungle").style.outline).toBe(""); // the Jungle does not
-    const newtons = screen.getByTestId("world-view").querySelectorAll('[data-animal="newton"]'); // every Newton on the map
-    expect([...newtons].map((n) => n.closest("[data-here]")?.getAttribute("data-testid"))).toEqual(["land-jungle"]); // one, his face on the Jungle tile
+    expect(screen.getByTestId("world-view").querySelector('[data-animal="newton"]')).toBeNull(); // Newton hosts no land; he lives at Clean-Up Creek
+    expect(screen.getByTestId("land-jungle").querySelector('[data-animal="beaker"]')).not.toBeNull(); // the Jungle tile shows its host, Beaker
   });
 
   it("marks lands being painted with a paintbrush, never a padlock, and keeps them tappable", async () => {

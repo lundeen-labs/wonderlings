@@ -148,9 +148,14 @@ export const CHARTED_SKILLS: readonly ChartedSkill[] = [
   s("science.matter.rebuild", "Take a thing apart and build a new one", "2", ["science.matter.properties"], "building pieces"), // Materials Market: 2-PS1-3
   s("science.matter.heat_change", "Heating and cooling change things", "2", ["science.phys.sun_warmth", "science.matter.properties"], "sun and shade"), // Warm Ledge: 2-PS1-4
 
-  // Rainy Wetlands: weather, the sky, land and water (NGSS earth and space science).
+  // Rainy Wetlands: weather, the sky, land and water, and caring for the earth (NGSS earth and space science).
   s("science.earth.weather", "Watch and count the weather", "K", ["number_sense.count"], "weather tally", true), // Weather Tower: K-ESS2-1 and K-ESS3-2; the land's gateway
   s("science.space.sky_patterns", "Patterns of the sun, moon and seasons", "1", ["science.earth.weather"], "sky wheel"), // Sun & Moon Hill: 1-ESS1-1 and 1-ESS1-2
   s("science.earth.water_maps", "Maps of land and water", "2", [], "land and water map"), // Water Map Bay: 2-ESS2-2 and 2-ESS2-3
   s("science.earth.erosion", "Wind and water change the land", "2", ["science.earth.water_maps"], "sand table"), // Washaway Banks: 2-ESS2-1, 2-ESS1-1 and K-ESS2-2
+  // Clean-Up Creek: K-ESS3-3 (communicate solutions that reduce our impact on land, water, air and living things:
+  // reduce, reuse, recycle, save water). No prerequisite: sorting litter by what to do with it needs no earlier
+  // wetlands skill, and the land's gateway stays science.earth.weather. Distinct from weather, sky patterns,
+  // water maps, erosion and science.life.habitats (K-ESS3-1).
+  s("science.earth.care", "Ways to care for land, water and air", "K", [], "sorting bins"),
 ];

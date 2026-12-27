@@ -5,7 +5,7 @@ Journey Maps"), mapped onto Wonderlings in `docs/plans/2026-10-16-jungle-revamp.
 
 ## Contents
 
-- `WorldMapView.tsx`, `MapStation.tsx`: two connected Jungle zones (`data-zone="trail"|"canopy"`, toggled via `data-testid="toggle-jungle-zone"`) keep every scene uncluttered: **Jungle Trail** presents the four `rewards/catalog.ts` regions along the sandy road (`Banana Grove` with Beaker, `Lily Pond` with Rhythm, `Tower Cliffs` with Atlas, `Seesaw River` with Pixel), while **Canopy & Glade** presents the three treetop/boulder/hammock habitats (`Jaguar Rocks` with Sage, `Toucan Treetops` with Palette, `Hammock Hollow` with Zen). Newton the Elephant stands beside the title "Wonderlings Jungle" (`data-testid="jungle-host"`). Each station is one button with its animal guide and a translucent subject/topic banner (`MATH · <topic>`) with no progress counters (`regionUnlocked`, `blockingRegion`, `startStation`).
+- `WorldMapView.tsx`, `MapStation.tsx`: two connected Jungle zones (`data-zone="trail"|"canopy"`, toggled via `data-testid="toggle-jungle-zone"`) keep every scene uncluttered: **Jungle Trail** presents the four `rewards/catalog.ts` regions along the sandy road (`Banana Grove` with Beaker, `Lily Pond` with Rhythm, `Tower Cliffs` with Atlas, `Seesaw River` with Pixel), while **Canopy & Glade** presents the three treetop/boulder/hammock habitats (`Jaguar Rocks` with Sage, `Toucan Treetops` with Palette, `Hammock Hollow` with Zen). Beaker the Monkey, the Jungle's host, shows beside the title "Wonderlings Jungle"; no companion stands on the map (`data-testid="jungle-host"`). Each station is one button with its animal guide and a translucent subject/topic banner (`MATH · <topic>`) with no progress counters (`regionUnlocked`, `blockingRegion`, `startStation`).
 - `journey.ts`: the map geometry on each painting (Trail landscape 1664 by 928, Trail portrait 928 by 1664, Canopy & Glade 1664 by 928): each place's stage, `CANOPY_LANDSCAPE` / `CANOPY_PORTRAIT`, `journeyLayout(portrait, zone)`, and `mapPlacement`/`fitBox`.
 - `JourneyScene.tsx`: `MapBackdrop` calm WebGL2 terrain shader + stationary `MapForeground` (`fg_map_landscape_wide.webp` / `fg_map_canopy_wide.webp` at `z-20`) overlapping lower station feet with zero horizontal sway.
 
@@ -15,7 +15,7 @@ The jungle behind it renders through `game/environment`'s WebGL2 `LivingPainting
 
 - Container `data-testid="world-map"` (`data-still` while reduced motion or calm mode holds it still).
 - One `<button data-testid="region-${region.id}">` per station (`data-testid="topic-${region.id}"` banner, `data-testid="character"` guide). Tap -> `onStartRegion(id)`; a locked station (when bypass is off) explains in `data-testid="locked-notice"` instead.
-- `data-testid="jungle-host"`: Newton beside the header (`aria-hidden` scenery/host badge).
+- `data-testid="jungle-host"`: Beaker, the Jungle's host (its first place's animal), beside the header; no companion stands on the map (`aria-hidden` scenery/host badge).
 - `open-sandbox` (Free play, Palette), `open-collection` (Jungle Friends), `open-settings` (Grown-ups, Sage).
 - Tests: `WorldMapView.test.tsx`, `journey.test.ts`.
 

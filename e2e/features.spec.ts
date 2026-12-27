@@ -58,7 +58,7 @@ test.describe("play-together cards", () => {
 });
 
 test.describe("the story", () => {
-  test("Newton's prologue asks the child to help, and Let's go! walks straight into Banana Grove", async ({ page }) => {
+  test("The prologue asks the child to help, and Let's go! walks straight into Banana Grove", async ({ page }) => {
     await openWarmUp(page);
     await page.getByTestId("placement-skip").press("Enter");
     const moment = page.getByTestId("story-moment");

@@ -10,7 +10,7 @@
  * - During the celebration the praise card takes the place, with its "Keep going" button.
  * - After quiet time the "say it again" button glows and the offer is spoken and announced.
  *
- * With SHOW_PLAY_GUIDES on, the place's guide is drawn as the "say it again" button and Newton beside
+ * With SHOW_PLAY_GUIDES on, the place's guide is drawn as the "say it again" button and again beside
  * the hint, as before; with it off (the default) there is no character figure here at all.
  */
 import { type ReactNode, type RefObject, useEffect, useState } from "react";
@@ -40,7 +40,7 @@ export interface PlayWordsProps {
   compact: boolean;
   /** Entrance and glow animations allowed (not calm, not reduced motion). */
   motion: boolean;
-  /** The place's guide and Newton, drawn only when SHOW_PLAY_GUIDES is on. */
+  /** The place's guide, who also gives its hints, drawn only when SHOW_PLAY_GUIDES is on. */
   guide: AnimalId;
   hintGuide: AnimalId;
   guideState: CharacterState;

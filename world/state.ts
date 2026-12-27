@@ -10,7 +10,7 @@
 
 import { SHOW_UNBUILT_LANDS } from "../core/constants";
 import type { SkillId } from "../core/types";
-import type { CastId } from "../game/characters/types"; // any animal, each with its own voice
+import { type CastId, NARRATOR, type Speaker } from "../game/characters/types"; // any animal, each with its own voice, and the narrator
 import { landById, LANDS, livePlaces } from "../story/lands";
 import type { StoryState } from "../story/progress";
 import type { Land, Place } from "../story/types";
@@ -150,12 +150,12 @@ export function signpostLine(to: string): string {
 
 /**
  * What a land's host says on the land's page. Input: a land id. Returns the land's arrival line when it
- * is built, otherwise the being-painted line, "Newton is still painting this land!", said by the land's own
- * host (Newton hosts only the Jungle, which has its own map). Changes nothing.
+ * is built, otherwise the being-painted line, "This land is still being painted!", said by the land's own
+ * host (the Jungle has its own map). Changes nothing.
  */
 export function hostLine(landId: string): string {
   if (landIsBuilt(landId)) return storyLand(landId).arrival; // a built land greets the child with its arrival line
-  return "Newton is still painting this land!"; // the being-painted line, in the host's own voice
+  return "This land is still being painted!"; // the being-painted line, in the host's own voice
 }
 
 /**
@@ -223,25 +223,25 @@ export function percent(part: number, whole: number): string {
   return whole === 0 ? "no skills" : `${Math.round((part / whole) * 100)}%`; // whole numbers only
 }
 
-/** What Newton says when the World map opens. */
+/** What the narrator says when the World map opens. */
 export const WORLD_HELLO = "Where shall we go? Tap a land!";
 
 /** One line the World can speak, with the voice that speaks it. */
 export interface WorldLine {
   /** The words exactly as spoken. */
   text: string;
-  /** Who says it (a cast sprite id). */
-  speaker: CastId;
+  /** Who says it: the narrator or an animal. */
+  speaker: Speaker;
 }
 
 /**
  * Every line the World can speak, whatever SHOW_UNBUILT_LANDS is set to, so the narration build renders
- * them all: Newton's World map hello, every land page's host line, the host's line at both ends of all
+ * them all: the narrator's World map hello, every land page's host line, the host's line at both ends of all
  * 19 paths (38 signpost lines), and every area guide's hello on its land page. Returns them in a stable
  * order. Changes nothing.
  */
 export function worldLines(): WorldLine[] {
-  const out: WorldLine[] = [{ text: WORLD_HELLO, speaker: "newton" }]; // the World map hello
+  const out: WorldLine[] = [{ text: WORLD_HELLO, speaker: NARRATOR }]; // the World map hello, by the narrator
   for (const land of LANDS) if (land.id !== HOME_LAND) out.push({ text: hostLine(land.id), speaker: hostVoice(land.id) }); // each land page's host line (the Jungle has its own map)
   for (const land of WORLD_LANDS) for (const sign of signpostsOf(land.id)) out.push({ text: signpostLine(sign.to), speaker: hostVoice(land.id) }); // the host at every arrow
   for (const land of LANDS) if (land.id !== HOME_LAND) for (const place of land.places) out.push({ text: guideHello(place), speaker: place.guide.cast }); // each guide's hello, in its own voice

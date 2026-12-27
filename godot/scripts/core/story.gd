@@ -1,6 +1,6 @@
 class_name Story
 extends RefCounted
-## Story framing (the region's jungle guide asks for a favour, in the guide's voice from Tyler's
+## Story framing (the place's own animal asks for a favour, in the guide's voice from Tyler's
 ## BrainBuddies spec) and PROCESS praise (names what the child did, never who they are): the same
 ## copy as the web build (game/story.ts; test/test_parity.gd compares every line with
 ## godot/data/story.json), and the answer key + grading for every activity type.

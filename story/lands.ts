@@ -62,28 +62,10 @@ type CastGuide = Omit<GuideInput, "catchphrase">;
  */
 const cast = (base: CastGuide, catchphrase: string): GuideInput => ({ ...base, catchphrase }); // the base with this place's catchphrase
 
-// The jungle cast guides of the Jungle's three new areas, each with a fact checked against the page in factSource.
-const ZEN_HANG: CastGuide = {
-  cast: "zen", // Zen the Sloth
-  animal: "Sloth", // the real animal
-  sound: "Mmm, slowly.", // Zen's soft, slow sound
-  fact: "A sloth hangs upside down to eat and to sleep.", // Smithsonian's National Zoo: hangs upside down sleeping and eating
-  factSource: "https://nationalzoo.si.edu/animals/two-toed-sloth", // the page that says it
-};
-const PALETTE_BEAK: CastGuide = {
-  cast: "palette", // Palette the Toucan
-  animal: "Toucan", // the real animal
-  sound: "Kraa!", // Palette's croaking call
-  fact: "A toucan's big beak is light. It can sit on thin branches to reach fruit.", // San Diego Zoo: a light bill lets it perch on the thinnest branches
-  factSource: "https://animals.sandiegozoo.org/animals/toucan", // the page that says it
-};
-const SAGE_SPOTS: CastGuide = {
-  cast: "sage", // Sage the Jaguar
-  animal: "Jaguar", // the real animal
-  sound: "Mrrr.", // Sage's soft growl
-  fact: "Every jaguar has its own pattern of spots.", // San Diego Zoo: "Each jaguar's spot pattern is unique"
-  factSource: "https://animals.sandiegozoo.org/animals/jaguar", // the page that says it
-};
+// The jungle cast guides of the Jungle's three new areas (cast id, real animal, sound, fact), each fact checked against the page in factSource.
+const ZEN_HANG: CastGuide = { cast: "zen", animal: "Sloth", sound: "Mmm, slowly.", fact: "A sloth hangs upside down to eat and to sleep.", factSource: "https://nationalzoo.si.edu/animals/two-toed-sloth" }; // Smithsonian's National Zoo: hangs upside down sleeping and eating
+const PALETTE_BEAK: CastGuide = { cast: "palette", animal: "Toucan", sound: "Kraa!", fact: "A toucan's big beak is light. It can sit on thin branches to reach fruit.", factSource: "https://animals.sandiegozoo.org/animals/toucan" }; // San Diego Zoo: a light bill lets it perch on the thinnest branches
+const SAGE_SPOTS: CastGuide = { cast: "sage", animal: "Jaguar", sound: "Mrrr.", fact: "Every jaguar has its own pattern of spots.", factSource: "https://animals.sandiegozoo.org/animals/jaguar" }; // San Diego Zoo: "Each jaguar's spot pattern is unique"
 
 export const LANDS: readonly Land[] = [
   {
@@ -92,13 +74,13 @@ export const LANDS: readonly Land[] = [
     name: "Wonderlings Jungle",
     status: "open",
     teaches: "Counting, comparing, making ten, adding within 20, tens and ones, and what the equals sign means.",
-    vehicle: "On foot, along the sandy path, with Newton leading the way.",
-    souvenir: "Newton's compass",
+    vehicle: "On foot, along the sandy path.",
+    souvenir: "the jungle compass",
     palette: "Leaf green, banana yellow, pond blue, warm sand.",
     ambient: "Water ripples and glints, leaves sway, sun rays and pollen drift.",
     sound: "Birdsong, a soft marimba, frogs at the pond.",
     arrival: "Welcome to the jungle! The Wonderlings are hiding here.",
-    farewell: "You helped every friend in the jungle! Newton's compass shows the way to the sea.",
+    farewell: "You helped every friend in the jungle! The jungle compass shows the way to the sea.",
     places: [
       jungle("number_meadow", {
         topic: "Counting", // the topic card over the guide: MATH · Counting
@@ -203,7 +185,7 @@ export const LANDS: readonly Land[] = [
     name: "Coral Reef",
     status: "open", // all four places play: Shell Beach, Kelp Forest, Coral Garden and Octopus Cave
     teaches: "Taking away, parts and whole, subtracting within 20, story problems, adding three numbers, counting to 120.",
-    vehicle: "Newton's bubble boat, a little submarine that dives below the waves.",
+    vehicle: "A little bubble boat, a submarine that dives below the waves.",
     souvenir: "a shiny shell porthole",
     palette: "Sky blue and mint water, lemon sun shafts, coral pink.",
     ambient: "Caustic light on the sand, rising bubbles, swaying kelp, drifting plankton.",
@@ -1348,7 +1330,7 @@ export const LANDS: readonly Land[] = [
     order: 14, // third science land
     name: "Rainy Wetlands", // the land's name
     status: "charted", // designed, being painted
-    teaches: "Weather and getting ready for it, patterns of the sun, moon and seasons, maps of land and water, and how wind and water change the land.", // earth and space science, K-ESS2-1 to 2-ESS2-3
+    teaches: "Weather and getting ready for it, patterns of the sun, moon and seasons, maps of land and water, how wind and water change the land, and how we take care of the earth.", // earth and space science, K-ESS2-1 to 2-ESS2-3, and K-ESS3-3
     vehicle: "A lily-pad canoe that paddles through the reeds.", // the short trip there
     souvenir: "a weather vane", // the keepsake for helping every area
     palette: "Reed green, rain grey, pond blue, sunset gold.", // mood colours of the painting
@@ -1428,6 +1410,24 @@ export const LANDS: readonly Land[] = [
         skills: ["science.earth.erosion"], // 2-ESS2-1, 2-ESS1-1 and K-ESS2-2
         need: "The river washes the bank away. Benny needs it to stay.", // what the place needs
         thanks: "The bank holds! Your rocks and plants keep the land in place.", // said when the area is helped
+      },
+      {
+        id: "cleanup_creek", // stable id
+        name: "Clean-Up Creek", // the area's name
+        topic: "Taking Care of the Earth", // the topic card: SCIENCE · Taking Care of the Earth
+        guide: guide({
+          cast: "newton", // Newton the Elephant, who lives here (his one place: no animal travels with the child)
+          animal: "Asian elephant", // the real animal
+          sound: "Pfoo-woo!", // his trumpet
+          catchphrase: "Use it again!", // this place's catchphrase: reuse
+          fact: "An elephant sucks water into its trunk, then squirts it into its mouth.", // Smithsonian's National Zoo: an elephant drinks by sucking water into its trunk and squirting it into its mouth
+          factSource: "https://nationalzoo.si.edu/animals/asian-elephant", // the page that says it
+        }),
+        stage: "A wooden deck at the edge of the creek.", // where Newton stands (the empty deck on the wetlands painting)
+        props: "Litter to sort into trash, recycling and reuse bins; a dripping tap to turn off.", // reduce, reuse, recycle, save water
+        skills: ["science.earth.care"], // K-ESS3-3
+        need: "Trash floats in the creek. Help Newton sort it!", // what the place needs
+        thanks: "The creek is clean! You sorted and saved water.", // said when the area is helped
       },
     ],
   },

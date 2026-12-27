@@ -26,7 +26,7 @@ import { PALETTE } from "../game/palette";
 import { abstractSentence, answerFromEntry, spokenSentence } from "./abstractSentence";
 
 const INK = PALETTE.ink;
-/** A key's face: cream, like the carved bark numbers of Newton's math station. */
+/** A key's face: cream, like the carved bark numbers on the jungle map. */
 const KEY_FACE = "#FFF8E7";
 const PAD_ROWS: readonly (readonly number[])[] = [
   [1, 2, 3],

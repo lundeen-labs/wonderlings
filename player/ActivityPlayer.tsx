@@ -14,7 +14,7 @@ import { narrationDurationMs, speakPrompt, speakText, stopSpeaking } from "../au
 import { PropIcon } from "../game/art";
 import { Character, STATE_DURATION_MS, useCharacterDirector } from "../game/characters";
 import { usePoseOnly } from "../game/characters/motionGate";
-import { CALMER, guideFor, HINT_GUIDE, MILESTONE, regionOf } from "../game/guides";
+import { CALMER, guideFor, hintVoiceFor, MILESTONE, regionOf } from "../game/guides";
 import { PALETTE } from "../game/palette";
 import { type PieceSkin, praiseFor, storyFor } from "../game/story";
 import { useMediaQuery, useShortScreen } from "../game/viewport";
@@ -196,7 +196,7 @@ function FitToBox({ enabled, children }: { enabled: boolean; children: ReactNode
  * `useActivityMachine` (grading, sound effects, the celebration timer and the single `onComplete` call).
  *
  * This component owns the jungle around the board: the region's guide asking for the favour in a
- * speech bubble, Echo's read-again control, Newton's hints, Zen's breath, Journey's milestone
+ * speech bubble, Echo's read-again control, the place animal's hints, Zen's breath, Journey's milestone
  * flight, the region's scenery, and the character director that turns the lifecycle into the
  * spec's animation states:
  *
@@ -394,7 +394,7 @@ export function ActivityPlayer({
   const onPad = cpaLevel === "abstract" && isSpatialActivity(activity);
   const rung = phase.name === "hinting" ? selectHint(activity, phase.step) : null;
   const hint = rung !== null && onPad ? abstractHint(activity, rung) : rung;
-  // Newton names a misconception once: the same mistake again gets the next hint rung on its own
+  // The guide names a misconception once: the same mistake again gets the next hint rung on its own
   // instead of the identical "So close" line a second time.
   const tagNow = phase.name === "hinting" ? phase.misconceptionTag : undefined;
   const missNow = phase.name === "hinting" ? phase.missCount : 0;
@@ -402,18 +402,18 @@ export function ActivityPlayer({
   if (missNow > tagSeen.current.miss) tagSeen.current = { miss: missNow, tag: tagNow, before: tagSeen.current.tag };
   const repeated = tagNow !== undefined && tagSeen.current.before === tagNow;
   const correction = phase.name === "hinting" && !onPad && !repeated ? correctionFor(phase.misconceptionTag) : undefined;
-  // Newton gives every hint and correction, in his voice.
-  const speak = audioEnabled ? (text: string) => speakText(text, HINT_GUIDE) : undefined;
+  // The place's own animal gives every hint and correction, in its voice.
+  const speak = audioEnabled ? (text: string) => speakText(text, hintVoiceFor(activity)) : undefined;
   const hintMisses = phase.name === "hinting" ? phase.missCount : 0;
   // Counts every hint that begins (a miss, or Done on an untouched board, which hints without a miss),
-  // so Newton's bubble opens for each one.
+  // so the hint bubble opens for each one.
   const [hintSerial, setHintSerial] = useState(0);
   useEffect(() => {
     if (phase.name === "hinting") setHintSerial((n) => n + 1); // a new hinting phase object = a new hint
   }, [phase]);
   const concreteProp = storyFor(activity).prop;
 
-  // Newton's bubble after a miss: the correction and/or the hint, Zen's breath after a third miss, and the
+  // The hint bubble after a miss: the correction and/or the hint, Zen's breath after a third miss, and the
   // "show me with ..." offer. The panels speak as they open (so re-opening the bubble says it again).
   const hintNode =
     phase.name === "hinting" ? (
@@ -487,7 +487,7 @@ export function ActivityPlayer({
           compact={compact}
           motion={motion}
           guide={guide}
-          hintGuide={HINT_GUIDE}
+          hintGuide={guide} // the place's own animal gives its hints (no companion)
           guideState={director.state}
           pulse={director.pulse}
           reducedMotion={reducedMotion}

@@ -7,8 +7,8 @@ import { friendshipWords } from "./FriendshipMoment";
 const ALL = new Set(WONDERLINGS.map((m) => m.id));
 
 describe("Jungle Friends", () => {
-  it("has every one of the ten animals exactly once", () => {
-    expect(FRIENDS.map((f) => f.animal).sort()).toEqual(Object.keys(ANIMALS).sort());
+  it("has every jungle animal exactly once, and not Newton, whose place is in Rainy Wetlands", () => {
+    expect(FRIENDS.map((f) => f.animal).sort()).toEqual(Object.keys(ANIMALS).filter((id) => id !== "newton").sort());
   });
 
   it("only uses the stored Wonderling ids, so progress saved before the revamp still counts", () => {
@@ -31,9 +31,8 @@ describe("Jungle Friends", () => {
     }
   });
 
-  it("Newton grows at the gateway checkpoints and Journey with every skill", () => {
-    const newton = FRIENDS.find((f) => f.animal === "newton");
-    expect([...(newton?.wonderlingIds ?? [])].sort()).toEqual(WONDERLINGS.filter((m) => m.gateway).map((m) => m.id).sort());
+  it("has no game-wide mentor friend, and Journey grows with every skill", () => {
+    expect(FRIENDS.some((f) => f.animal === "newton")).toBe(false); // Newton is no companion or math mentor
     const journey = FRIENDS.find((f) => f.animal === "journey");
     expect(journey?.wonderlingIds.length).toBe(WONDERLINGS.length);
   });

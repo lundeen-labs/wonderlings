@@ -335,6 +335,14 @@ describe("ActivityPlayer", () => {
       expect(speakText).toHaveBeenCalledWith(praiseFor(item, true), guideFor(item));
     });
 
+    it("says the hint after a miss in the voice of the place's own animal, never a companion's", () => {
+      renderAudioPlayer();
+      fireEvent.click(screen.getByText("wrong"));
+      const voices = vi.mocked(speakText).mock.calls.map((call) => call[1]); // every voice heard so far
+      expect(voices.length).toBeGreaterThan(0); // the hint (or correction) was said
+      expect(new Set(voices)).toEqual(new Set([guideFor(item)])); // all by the guide of Banana Grove
+    });
+
     it("says the retry wording when the win followed a miss", () => {
       renderAudioPlayer();
       fireEvent.click(screen.getByText("wrong"));
@@ -618,11 +626,11 @@ describe("ActivityPlayer — the jungle cast follows the lifecycle", () => {
     expect(guideState()).toBe("idle");
   });
 
-  it("misses climb the support states: encourage, then the hint gesture with Newton, then Zen's breath", () => {
+  it("misses climb the support states: encourage, then the hint gesture from the guide, then Zen's breath", () => {
     play();
     fireEvent.click(screen.getByText("wrong"));
     expect(guideState()).toBe("encourage");
-    expect(screen.getByTestId("hint-area")).not.toHaveAttribute("data-animal"); // Newton speaks the hint; he is not drawn
+    expect(screen.getByTestId("hint-area")).not.toHaveAttribute("data-animal"); // the place's own animal speaks the hint; it is not drawn
     expect(screen.queryByTestId("zen-support")).not.toBeInTheDocument();
     fireEvent.click(screen.getByText("wrong"));
     expect(guideState()).toBe("hint");

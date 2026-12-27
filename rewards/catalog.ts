@@ -1,5 +1,5 @@
 import type { SkillId } from "../core/types";
-import type { JungleId } from "../game/characters/types"; // a jungle companion (the region guides and friends are all from the Jungle)
+import type { JungleId } from "../game/characters/types"; // a drawn jungle animal (the region guides and friends are all from the Jungle)
 
 /**
  * A collectible creature. Each Wonderling is bound 1:1 to a skill in the DAG and

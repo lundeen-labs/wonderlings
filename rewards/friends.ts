@@ -1,5 +1,6 @@
 /**
- * Jungle Friends: the collection as friendships with Tyler's ten jungle animals. A friendship grows
+ * Jungle Friends: the collection as friendships with the nine jungle animals (Newton, the tenth drawn
+ * BrainBuddies animal, guides Clean-Up Creek in Rainy Wetlands, which has no Mathling yet). A friendship grows
  * one heart for each skill the child masters that this animal cares about, so it is earned only by
  * genuine progress and is the same on every device for the same progress (no randomness, no loot,
  * no timers).
@@ -9,8 +10,7 @@
  * shows the same friendships.
  *
  * Which skills grow which friendship (the plan's cast table, `docs/plans/2026-10-16-jungle-revamp.md`):
- * the four station guides grow with their station's skills; Newton, the host and math mentor, with
- * the four big checkpoints (the skill graph's gateway skills); Echo the Parrot with the skills that
+ * the four station guides grow with their station's skills; Echo the Parrot with the skills that
  * are about maths words (how many, more and less, equals); Palette the Toucan with the first skill
  * of each station, where each picture starts; Sage the Jaguar with the last skill of each station,
  * where each story ends; Zen the Sloth with the skills that take patient, careful building (make
@@ -18,7 +18,7 @@
  * skill.
  */
 
-import type { JungleId } from "../game/characters/types"; // a jungle companion (the region guides and friends are all from the Jungle)
+import type { JungleId } from "../game/characters/types"; // a drawn jungle animal (the region guides and friends are all from the Jungle)
 import { WONDERLINGS, type Wonderling, REGIONS } from "./catalog";
 
 export interface Friend {
@@ -31,7 +31,6 @@ export interface Friend {
 
 /** Every jungle friend, in the order the Jungle Friends screen shows them. */
 export const FRIENDS: readonly Friend[] = [
-  { animal: "newton", wonderlingIds: ["tally", "sumo", "rodney", "equa"], grows: "Newton grows closer at each of the four big checkpoints." },
   { animal: "beaker", wonderlingIds: ["tally", "howmany", "moreless"], grows: "Beaker grows closer with each Banana Grove skill." },
   { animal: "rhythm", wonderlingIds: ["tenny", "sumo"], grows: "Rhythm grows closer with each Lily Pond skill." },
   { animal: "atlas", wonderlingIds: ["teenie", "rodney"], grows: "Atlas grows closer with each Tower Cliffs skill." },
@@ -50,7 +49,7 @@ export function friendshipHearts(friend: Friend, owned: ReadonlySet<string>): nu
 
 /** The friend whose station a mastered skill belongs to: the animal of the friendship moment. */
 export function guideForWonderling(wonderling: Wonderling): JungleId {
-  return REGIONS.find((r) => r.id === wonderling.region)?.guide ?? "newton";
+  return REGIONS.find((r) => r.id === wonderling.region)?.guide ?? "beaker"; // the Jungle's host when a station is unknown
 }
 
 /** Each skill as the thing a child practises, for "you kept practising ..." and "master ... to meet". */

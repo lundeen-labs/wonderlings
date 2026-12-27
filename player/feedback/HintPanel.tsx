@@ -18,8 +18,8 @@ export interface HintPanelProps {
 /**
  * Presentational hint surface for the graduated-hint ladder (spec §8). It renders
  * the *already-resolved* hint for the current rung; it does NOT pick the rung
- * (that's the lifecycle's `ladderStep`). `ActivityPlayer` shows it beside Newton
- * the Elephant: the patient teacher gives every hint.
+ * (that's the lifecycle's `ladderStep`). `ActivityPlayer` shows it in the guide's
+ * hint bubble: the place's own animal gives its hints.
  *
  * A11y: `role="status"` (the panel is a live region for the spoken/captioned
  * hint), `data-hint-step` exposes the current rung for tests + styling. Feedback

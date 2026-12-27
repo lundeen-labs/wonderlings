@@ -14,7 +14,7 @@ export interface Sting {
 }
 
 export const STINGS: Readonly<Record<string, Sting>> = {
-  newton: { land: "jungle", word: "Hroo-hroo!", timbre: "marimba", sweep: false, gainDb: -19.1, notes: [{ midi: 69, at: 0, dur: 0.22 }, { midi: 74, at: 0.22, dur: 0.22 }] },
+  newton: { land: "wetlands", word: "Pfoo-woo!", timbre: "drop", sweep: false, gainDb: -16.73, notes: [{ midi: 69, at: 0, dur: 0.22, glideTo: 71 }, { midi: 76, at: 0.22, dur: 0.22, glideTo: 79 }] },
   beaker: { land: "jungle", word: "Ooh!", timbre: "marimba", sweep: false, gainDb: -16.66, notes: [{ midi: 81, at: 0, dur: 0.22, glideTo: 84 }] },
   rhythm: { land: "jungle", word: "Plip, plop!", timbre: "drop", sweep: false, gainDb: -17.84, notes: [{ midi: 81, at: 0, dur: 0.12, glideTo: 84 }, { midi: 89, at: 0.12, dur: 0.12, glideTo: 91 }] },
   atlas: { land: "jungle", word: "Hmm-hmm.", timbre: "marimba", sweep: false, gainDb: -19.01, notes: [{ midi: 69, at: 0, dur: 0.22 }, { midi: 65, at: 0.22, dur: 0.22 }] },

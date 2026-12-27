@@ -25,9 +25,9 @@ with `winget install GodotEngine.GodotEngine`.
 | `data/` | `skills.json` and `story.json` exported from TypeScript via `scripts/export-godot-data.ts`. |
 | `scenes/` | Root `main.tscn` Godot scene. |
 | `scripts/world/` | `living_jungle.gd`, `jungle_station.gd`, `jungle_character.gd` — 2.5D layered Jungle Trail & Canopy Glade engine with terrain shaders, lively facial micro-expressions, and round-robin invitations. |
-| `scripts/core/` | `skills.gd` (skill graph, regions, locks), `content.gd` (every item family), `mastery.gd` (BKT + item selection, no-repeat), `story.gd` (Pip's asks, process praise, answer keys, hints) |
+| `scripts/core/` | `skills.gd` (skill graph, regions, locks), `content.gd` (every item family), `mastery.gd` (BKT + item selection, no-repeat), `story.gd` (each place's animal asks, process praise, answer keys, hints) |
 | `scripts/board/` | the play engine: `board.gd` (rules: tap-to-place, drag-to-snap, send home, drawn == counted), `piece.gd`, `slot.gd`, `art.gd`, and one board per activity |
-| `scripts/ui/` | `main.gd` (shell + autoplay driver), `world_map.gd`, `region_card.gd`, `activity_screen.gd` (celebration beat, hints), `pip.gd` (the companion), `grown_ups.gd` (gated settings), `ui_theme.gd` |
+| `scripts/ui/` | `main.gd` (shell + autoplay driver), `world_map.gd`, `region_card.gd`, `activity_screen.gd` (celebration beat, hints), `place_guide.gd` (the place's own animal and its reactions), `grown_ups.gd` (gated settings), `ui_theme.gd` |
 | `test/` | GUT 9.7.1 tests: core logic, every board, the activity flow, map locks, and living 2.5D world engine |
 | `tools/verify.sh` | import + all tests + a windowed autoplay of every region with screenshots |
 

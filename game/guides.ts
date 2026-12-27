@@ -9,9 +9,10 @@
  * | place_valley   | Tower Cliffs  | Atlas the Gorilla    | bamboo tens and nut ones, teen crates     |
  * | balance_bay    | Seesaw River  | Pixel the Chameleon  | the log seesaw with river stones          |
  *
- * Around every activity: Newton the Elephant gives the hint ladder, Echo the Parrot reads the
- * prompt again, Zen the Sloth offers a slow breath on a third miss and Journey the Butterfly flies
- * in when a skill is mastered.
+ * Around every activity: the place's own animal gives the hint ladder and corrections, in its own
+ * voice (there is no companion animal, 2026-12-10). Echo the Parrot reads the prompt again, Zen the
+ * Sloth offers a slow breath on a third miss and Journey the Butterfly flies in when a skill is
+ * mastered.
  *
  * The region an activity belongs to comes from its skill (the same skill-to-region table the
  * world map and the session use), so the guide is always the one whose region the child entered.
@@ -19,6 +20,7 @@
 
 import type { Activity } from "../core/types";
 import type { AnimalId } from "./characters";
+import { NARRATOR, type Speaker } from "./characters/types"; // the storyteller, when no place is known
 import { REGIONS } from "../rewards/catalog";
 import { openPlaceById } from "../story/lands"; // a place outside the Jungle, by an item's `place`
 import type { Guide } from "../story/types";
@@ -40,8 +42,6 @@ export const JUNGLE_REGIONS: Record<JungleRegionId, JungleRegion> = {
   balance_bay: { id: "balance_bay", name: "Seesaw River", guide: "pixel" },
 };
 
-/** The patient teacher who gives every hint (spec: "Wise Elephant ... patient teacher"). */
-export const HINT_GUIDE: AnimalId = "newton";
 /** Offers a slow breath after a third miss (spec: "Zen the Sloth ... breathing techniques, patience"). */
 export const CALMER: AnimalId = "zen";
 /** Flies in when a skill is mastered (spec: "celebrates learning milestones as personal growth"). */
@@ -112,6 +112,14 @@ export function placeGuide(activity: Activity): (Guide & { sprite: AnimalId }) |
 /** The guide who hosts this activity: its place's guide outside the Jungle, else its Jungle region's. */
 export function guideFor(activity: Activity): AnimalId {
   return placeGuide(activity)?.sprite ?? JUNGLE_REGIONS[regionOf(activity)].guide;
+}
+
+/**
+ * Who says an activity's hints and corrections: the animal of the place being played, in its own voice,
+ * else (no activity, so no place known) the narrator. No single animal gives hints across the game.
+ */
+export function hintVoiceFor(activity?: Activity): Speaker {
+  return activity ? guideFor(activity) : NARRATOR; // the place's own animal; the storyteller when no place is known
 }
 
 /** Which board an activity is played on, so its slots and frame are drawn as that place. */

@@ -21,7 +21,7 @@ export interface CorrectionPanelProps {
  * Diagnostic-feedback panel shown on a wrong answer (spec §8). Presentational:
  * an icon + caption (color **and** icon — never color alone, spec §11) plus a
  * replay button. Speaks the correction on mount when audio is on, via the
- * injected `onSpeak`. `ActivityPlayer` shows it with Newton's hint, above the board.
+ * injected `onSpeak`. `ActivityPlayer` shows it with the place animal's hint, above the board.
  */
 export function CorrectionPanel({
   correction,

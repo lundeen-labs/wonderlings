@@ -8,6 +8,14 @@ import type { LandMusic, LoopFile, MusicManifest } from "./musicLoader";
 import type { SoundLandId } from "./soundIds";
 
 export const FIXTURE_RATE = 48000;
+
+/**
+ * Places added to story/lands.ts after MUSIC's last render (public/audio/music/manifest.json): their area motif
+ * needs a line in their land's sheet (scripts/music/sheets) and the next `npm run music:build`. Until then the
+ * land's bed and motif play there with no area motif (audio/musicLoader.ts treats a missing area loop as none).
+ * Clean-Up Creek: Newton's place in Rainy Wetlands (2026-12-10).
+ */
+export const AREAS_AWAITING_MUSIC: ReadonlySet<string> = new Set(["cleanup_creek"]);
 const MARGIN = 24000;
 
 /** Loop seconds, area-loop seconds and the land's places (story/lands.ts), per land. */
@@ -26,7 +34,7 @@ const TABLE: Record<SoundLandId, { loop: number; area: number; areas: string[]; 
   town: { loop: 32, area: 8, areas: ["sight_word_stones", "picture_match_market", "syllable_mill", "act_it_out_stage", "echo_library"], profile: "quiet" },
   grove: { loop: 30, area: 10, areas: ["needs_garden", "habitat_hills", "seed_trail", "family_nest"] },
   canyon: { loop: 20, area: 10, areas: ["push_park", "warm_ledge", "glow_cave", "drum_hollow", "materials_market"] },
-  wetlands: { loop: 30, area: 15, areas: ["weather_tower", "sun_moon_hill", "water_map_bay", "washaway_banks"] },
+  wetlands: { loop: 30, area: 15, areas: ["weather_tower", "sun_moon_hill", "water_map_bay", "washaway_banks", "cleanup_creek"] },
 };
 
 function loopFile(land: string, stem: string, seconds: number): LoopFile {

@@ -14,7 +14,7 @@
  */
 
 import type { SkillId } from "../core/types";
-import type { AnimalId, CastId } from "../game/characters/types"; // the drawn cast and every animal
+import type { AnimalId, CastId, Speaker } from "../game/characters/types"; // the drawn cast, every animal, and who can speak
 
 /** `open`: playable now (its skills, art and activities ship). `charted`: designed, being built (the child sees it as "being painted"). */
 export type LandStatus = "open" | "charted";
@@ -69,7 +69,7 @@ export interface Land {
   status: LandStatus;
   /** One line a grown-up reads: what the land teaches. */
   teaches: string;
-  /** How Newton and the child travel there (a short, skippable trip). */
+  /** How the child travels there (a short, skippable trip). */
   vehicle: string;
   /** The keepsake the land gives when every place in it is helped, as said in a sentence ("a brass bell"); it becomes a part of the Star Rocket. */
   souvenir: string;
@@ -107,8 +107,8 @@ export interface Beat {
   kind: BeatKind;
   landId: string;
   placeId?: string;
-  /** Who speaks, in their own voice: any animal in the cast. */
-  speaker: CastId;
+  /** Who speaks: the human narrator for story lines, or an animal in its own voice. */
+  speaker: Speaker;
   /** One to three short lines (writing rules: 4 to 10 words each, present tense, no idioms). */
   lines: string[];
   /** The call and response: what the child is asked to do, and the button word for it. */

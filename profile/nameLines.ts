@@ -5,6 +5,7 @@
  * the name itself is the grown-up's recording or an on-device voice (audio/speakWithName.ts).
  */
 
+import { NARRATOR } from "../game/characters/types"; // the storyteller's voice
 import { nameHalves, personalise } from "./profile"; // the name's slot in a line
 
 /** One line that carries the name: its template and who says it. */
@@ -13,8 +14,8 @@ export interface NameLine {
   speaker: string; // the voice that says it
 }
 
-/** Newton's hello when the Jungle map opens for the first time in a visit. */
-export const WELCOME_BACK: NameLine = { template: "Welcome back, {name}!", speaker: "newton" }; // said once per launch
+/** The narrator's hello when the Jungle map opens for the first time in a visit (no animal greets the child for the game). */
+export const WELCOME_BACK: NameLine = { template: "Welcome back, {name}!", speaker: NARRATOR }; // said once per launch
 
 /** Every line that carries the name, for narration rendering. */
 export const NAME_LINES: readonly NameLine[] = [WELCOME_BACK]; // add a line here and narration renders its pieces

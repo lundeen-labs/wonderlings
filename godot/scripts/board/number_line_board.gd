@@ -1,6 +1,6 @@
 class_name NumberLineBoard
 extends Board
-## Number line: lily pads numbered 0..max on a floating log; Pip's frog friend sits
+## Number line: lily pads numbered 0..max on a floating log; Rhythm the Frog sits
 ## on the start pad. Drag the frog along the log (it stays on the log and clicks
 ## onto the nearest pad), tap a pad to hop there, or use the arrow keys one pad at a
 ## time — counting on, one hop per number.

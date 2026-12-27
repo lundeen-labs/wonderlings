@@ -24,7 +24,7 @@ function words(hint: React.ReactNode | null) {
       compact={false}
       motion={false}
       guide="beaker"
-      hintGuide="newton"
+      hintGuide="beaker"
       guideState="idle"
       pulse={0}
       reducedMotion
@@ -34,12 +34,12 @@ function words(hint: React.ReactNode | null) {
 }
 
 describe("PlayWords with SHOW_PLAY_GUIDES on", () => {
-  it("draws the place's guide as the say-again button and Newton beside the hint", () => {
+  it("draws the place's guide as the say-again button and beside the hint (no companion)", () => {
     render(words(<p>Count each bunch.</p>));
     const again = screen.getByTestId("say-again");
     expect(again).toHaveAttribute("data-animal", "beaker"); // its tap plays the guide's sting
     expect(again.querySelector('[data-testid="character"][data-animal="beaker"]')).not.toBeNull();
-    expect(screen.getByTestId("hint-area")).toHaveAttribute("data-animal", "newton");
-    expect(screen.getByTestId("hint-guide").querySelector('[data-animal="newton"]')).not.toBeNull();
+    expect(screen.getByTestId("hint-area")).toHaveAttribute("data-animal", "beaker"); // the place's own animal gives the hint
+    expect(screen.getByTestId("hint-guide").querySelector('[data-animal="beaker"]')).not.toBeNull();
   });
 });

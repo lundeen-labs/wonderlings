@@ -66,14 +66,15 @@ async function answer(user: ReturnType<typeof userEvent.setup>, right: boolean):
 }
 
 describe("PlacementView — the silent warm-up", () => {
-  it("opens with Newton's welcome, a Let's play button and a big Skip warm-up button", () => {
+  it("opens with the narrator's welcome (no animal greets the child), a Let's play button and a big Skip warm-up button", () => {
     setup();
-    expect(screen.getByRole("heading", { name: "Warm-up with Newton" })).toBeInTheDocument();
-    const host = screen.getByTestId("companion");
-    expect(host).not.toHaveAttribute("data-animal"); // no guide drawn while a child plays (SHOW_PLAY_GUIDES off): words and voice only
-    expect(host.querySelector("[data-animal]")).toBeNull(); // no character drawn
-    expect(host).toHaveAttribute("data-state", "welcome");
-    expect(host).toHaveTextContent("Hello, I'm Newton!");
+    expect(screen.getByRole("heading", { name: "Warm-up games" })).toBeInTheDocument();
+    const card = screen.getByTestId("warmup-speech");
+    expect(card).toHaveAttribute("data-speaker", "narrator");
+    expect(card).not.toHaveAttribute("data-animal"); // no companion
+    expect(screen.getByTestId("placement").querySelector("[data-animal]")).toBeNull();
+    expect(card).toHaveTextContent("Hello! Let's play a few warm-up games together.");
+    expect(screen.getByTestId("placement").textContent).not.toMatch(/Newton/);
     expect(screen.getByTestId("placement-start")).toHaveTextContent("Let's play");
     expect(screen.getByTestId("placement-skip")).toHaveTextContent("Skip warm-up");
     expect(screen.getByTestId("placement-skip").className).toMatch(/min-h-14/);
@@ -140,9 +141,10 @@ describe("PlacementView — the silent warm-up", () => {
     const afterWrong = screen.getByTestId("placement-ack").textContent;
     expect(afterRight).toBe(WARMUP_ACKS[0]);
     expect(afterWrong).toBe(WARMUP_ACKS[1]);
-    // Newton gives the same small nod for a right and a wrong answer.
-    expect(screen.getByTestId("companion")).toHaveAttribute("data-state", "celebrate1");
-    // Everything outside the (stub) board: Newton's words, the buttons, the heading.
+    // The place's animal gives the same small nod for a right and a wrong answer.
+    expect(screen.getByTestId("warmup-speech")).toHaveAttribute("data-state", "celebrate1");
+    expect(screen.getByTestId("warmup-speech").getAttribute("data-animal")).not.toBe("newton"); // the place's own animal, never a companion
+    // Everything outside the (stub) board: the animal's words, the buttons, the heading.
     const page = (screen.getByTestId("placement").textContent ?? "").replace(
       screen.getByTestId("placement-board").textContent ?? "",
       "",

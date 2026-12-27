@@ -1,6 +1,6 @@
 {
   "waterfall": ["nell", "dash", "kip", "paddle", "sal", "ripple"],
-  "jungle": ["pixel", "newton", "beaker", "rhythm", "atlas", "sage", "palette", "zen", "echo", "journey"],
+  "jungle": ["pixel", "beaker", "rhythm", "atlas", "sage", "palette", "zen", "echo", "journey"],
   "reef": ["shelly", "otto", "clementine", "inky"],
   "sky": ["bluebell", "albert", "hummy", "gus"],
   "desert": ["cammie", "rosie", "finn", "tilly"],
@@ -12,5 +12,5 @@
   "town": ["penny", "roxie", "millie", "ollie", "mimi"],
   "grove": ["dottie", "clover", "chip", "rory"],
   "canyon": ["bruno", "sunny", "ringo", "tucker", "patch"],
-  "wetlands": ["hattie", "moss", "zip", "benny"]
+  "wetlands": ["hattie", "moss", "zip", "benny", "newton"]
 }

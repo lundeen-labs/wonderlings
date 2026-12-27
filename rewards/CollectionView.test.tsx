@@ -5,10 +5,11 @@ import CollectionView from "./CollectionView";
 import { FRIENDS } from "./friends";
 
 describe("CollectionView (Jungle Friends)", () => {
-  it("shows all ten jungle animals, met or not", () => {
+  it("shows all nine jungle friends, met or not", () => {
     render(<CollectionView owned={new Set()} onBack={vi.fn()} />);
     expect(screen.getByRole("heading", { name: "Jungle Friends" })).toBeInTheDocument();
-    expect(screen.getAllByTestId(/^friend-/)).toHaveLength(10);
+    expect(screen.getAllByTestId(/^friend-/)).toHaveLength(9); // Newton guides Clean-Up Creek in Rainy Wetlands, not a Jungle friendship
+    expect(screen.queryByTestId("friend-newton")).not.toBeInTheDocument();
     for (const f of FRIENDS) expect(screen.getByTestId(`friend-${f.animal}`)).toHaveAttribute("data-met", "false");
   });
 
@@ -20,16 +21,16 @@ describe("CollectionView (Jungle Friends)", () => {
     expect(beaker).toHaveTextContent("1 of 3 friendship hearts");
     expect(beaker.querySelectorAll('svg[data-filled="true"]')).toHaveLength(1);
     expect(beaker.querySelectorAll('svg[data-filled="false"]')).toHaveLength(2);
-    // Counting is a checkpoint (Newton), a first skill (Palette) and a skill (Journey).
-    expect(screen.getByTestId("friend-newton")).toHaveTextContent("1 of 4 friendship hearts");
+    // Counting is a first skill (Palette) and a skill (Journey).
+    expect(screen.getByTestId("friend-palette")).toHaveTextContent("1 of 4 friendship hearts");
     expect(screen.getByTestId("friend-rhythm")).toHaveTextContent("Not met yet");
     expect(screen.getByTestId("friend-rhythm")).toHaveTextContent("Master making ten to meet Rhythm.");
   });
 
   it("counts the friends met", () => {
     render(<CollectionView owned={new Set(["tally"])} onBack={vi.fn()} />);
-    // tally grows Newton, Beaker, Palette and Journey.
-    expect(screen.getByTestId("collection-count")).toHaveTextContent("4 of 10 friends met");
+    // tally grows Beaker, Palette and Journey.
+    expect(screen.getByTestId("collection-count")).toHaveTextContent("3 of 9 friends met");
   });
 
   it("tapping a friend makes them wave (a met friend celebrates)", async () => {

@@ -46,7 +46,7 @@ async function blockedOn(page) {
     .map((el) => el.getAttribute("data-testid")), TAPPABLE); // named by test id
 }
 
-/** Open the map: on a first launch measure the warm-up, then skip it and Newton's prologue (keyboard, so overlap cannot block it). */
+/** Open the map: on a first launch measure the warm-up, then skip it and the prologue (keyboard, so overlap cannot block it). */
 async function openMap(page, rows, vp) {
   await page.goto(BASE); // the app's home
   const nameSkip = page.getByTestId("name-skip"); // the first-launch name screen's "Skip for now"
@@ -61,7 +61,7 @@ async function openMap(page, rows, vp) {
     rows?.push({ vp: vp.name, screen: "warm-up", ...(await measure(page)) });
     await skip.press("Enter"); // skip it
   }
-  const later = page.getByTestId("story-later"); // Newton's prologue, first visit only
+  const later = page.getByTestId("story-later"); // the prologue, first visit only
   if (await later.waitFor({ timeout: 4000 }).then(() => true, () => false)) await later.press("Enter");
   await page.getByTestId("world-map").waitFor(); // the map is up
 }

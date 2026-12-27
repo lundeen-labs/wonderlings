@@ -1,10 +1,11 @@
 /**
- * The ten jungle companions, copied from Tyler's BrainBuddies spec: the subject and personality
+ * The ten drawn BrainBuddies animals, copied from Tyler's BrainBuddies spec: the subject and personality
  * columns of the animal tables, the voice profile, the character description, and the "Core
- * Animation Theme" as each animal's signature movement.
+ * Animation Theme" as each animal's signature movement. Each guides its own place; Newton's place is
+ * Clean-Up Creek in Rainy Wetlands (no animal is a companion, 2026-12-10).
  */
 
-import type { CastId, JungleId, NativeId } from "./types"; // the jungle companions, every animal, and the natives
+import type { CastId, JungleId, NativeId } from "./types"; // the drawn jungle animals, every animal, and the natives
 
 export interface AnimalInfo {
   id: JungleId;
@@ -25,8 +26,8 @@ export const ANIMALS: Record<JungleId, AnimalInfo> = {
     name: "Newton",
     species: "Elephant",
     fullName: "Newton the Elephant",
-    role: "Math: patient math mentor wearing a graduation cap",
-    personality: "Patient teacher",
+    role: "Science: caring earth keeper who tidies Clean-Up Creek in Rainy Wetlands",
+    personality: "Patient, caring helper",
     voice: "Deep, calm, methodical tone",
     signature: "Slow, thoughtful movements, trunk gestures",
   },

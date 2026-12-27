@@ -31,7 +31,7 @@ describe("LandView", () => {
 
   it("has the host say the land is being painted, and a painted card lets its own guide say hello", async () => {
     renderLand("waterfall");
-    expect(screen.getByTestId("land-host")).toHaveTextContent("Newton is still painting this land!"); // Dash's line
+    expect(screen.getByTestId("land-host")).toHaveTextContent("This land is still being painted!"); // Dash's line
     const card = screen.getByTestId("area-rhyme_rocks"); // the first area
     expect(card).toHaveTextContent("Rhyme Rocks"); // its name
     expect(card.textContent).toMatch(/READING.*Rhymes/); // its topic (a card's "READING · Rhymes", or the subject tag and topic over a guide on a painted map)

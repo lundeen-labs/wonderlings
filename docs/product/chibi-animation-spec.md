@@ -2068,3 +2068,34 @@ Chibi wetland: everything rounded and soft. Ponds are puffy bean shapes, reeds a
 5. He slaps his tail on the water for a sparkly splash and gives a proud thumbs-up
 
 *Benny Strong bank build: preview pending (`previews/benny/signature.webp`)*
+
+### Newton the Elephant
+
+**Home:** Clean-Up Creek in Rainy Wetlands (Newton stands on the wooden deck at the edge of the creek, beside three bins for trash, recycling and reuse; lands.ts cleanup_creek, SCIENCE · Taking Care of the Earth)
+
+**Chibi look:** Round soft-grey elephant whose head is half his height, with huge floppy rounded ears, a short curly trunk and big kind eyes. He wears nothing on his head; a little leaf-green neckerchief with a white recycling-arrows patch is tied at his chest.
+
+**Expressions:** warm patient smile · thinking (eyes up, trunk curled to chin) · proud (eyes closed, cheeks up) · gently surprised (ears flare) · encouraging nod with a wink · sleepy contented blink
+
+**Gestures:**
+- Raises his trunk to point at the right bin
+- Flaps his ears slowly like a fan
+- Curls his trunk round a dripping tap and turns it off
+- Slow, deep nod of approval
+
+**Idle routine** (3.5 s, every 14-22 s):
+1. Fans himself slowly with both big ears
+2. A drop of water drips from the tap beside the deck; he notices it
+3. He reaches over with his trunk and turns the tap off with a little squeak
+4. Settles with a slow, happy nod
+
+*Newton idle: preview pending (`previews/newton/idle.webp`)*
+
+**Signature action: Sort it with my trunk** (5 s, uses The three bins on the deck at Clean-Up Creek (trash, recycling, reuse) and a bottle bobbing in the creek):
+1. A plastic bottle bobs along the creek towards the deck
+2. Newton dips his trunk in and lifts the bottle out with a gentle slurp
+3. He looks at the three bins, thinking face, trunk wavering between them
+4. He drops the bottle into the recycling bin with a soft clunk; the bin's arrows glow
+5. The creek sparkles clean behind him and he trumpets a happy little Pfoo-woo
+
+*Newton Sort it with my trunk: preview pending (`previews/newton/signature.webp`)*
