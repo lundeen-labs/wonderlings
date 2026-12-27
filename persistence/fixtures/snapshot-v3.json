@@ -1,0 +1,97 @@
+{
+  "version": 3,
+  "mastery": [
+    {
+      "skill": "fluency.make_ten",
+      "pKnown": 0.6,
+      "lastSeenAt": 5000
+    },
+    {
+      "skill": "future.skill",
+      "pKnown": 0.4
+    },
+    {
+      "skill": "number_sense.count",
+      "pKnown": 0.97
+    }
+  ],
+  "facts": [
+    {
+      "factId": "fact:3+4",
+      "stability": 6,
+      "difficulty": 4,
+      "lastReviewedAt": 100,
+      "dueAt": 999,
+      "reps": 3
+    }
+  ],
+  "collection": [
+    {
+      "id": "tally",
+      "unlockedAt": 1000
+    }
+  ],
+  "attempts": [
+    {
+      "activityId": "x:9",
+      "skills": [
+        "future.skill"
+      ],
+      "correct": true,
+      "predicted": 0.8,
+      "ts": 222,
+      "strategy": "count_on"
+    }
+  ],
+  "settings": [
+    {
+      "key": "appSettings",
+      "value": {
+        "calmMode": false,
+        "reducedMotion": false,
+        "audio": true,
+        "volume": 0.25,
+        "music": false,
+        "musicVolume": 0.5,
+        "effects": true,
+        "effectsVolume": 0.7,
+        "placementDone": true,
+        "playMotion": true,
+        "bypassLocks": false
+      }
+    },
+    {
+      "key": "nameAsked",
+      "value": true
+    },
+    {
+      "key": "storySeen",
+      "value": [
+        "prologue"
+      ]
+    }
+  ],
+  "profile": {
+    "name": "Mia",
+    "updatedAt": 42
+  },
+  "nameAudio": {
+    "base64": "AQIDBA==",
+    "mime": "audio/webm",
+    "durationMs": 900,
+    "recordedAt": 43
+  },
+  "rewardsOwned": [
+    {
+      "id": "sticker.first_steps",
+      "kind": "sticker",
+      "earnedAt": 44
+    }
+  ],
+  "choices": [
+    {
+      "key": "theme",
+      "value": "theme.ocean"
+    }
+  ]
+}

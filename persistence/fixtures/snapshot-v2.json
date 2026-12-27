@@ -1,0 +1,61 @@
+{
+  "version": 2,
+  "mastery": [
+    {
+      "skill": "fluency.make_ten",
+      "pKnown": 0.6,
+      "lastSeenAt": 5000
+    },
+    {
+      "skill": "future.skill",
+      "pKnown": 0.4
+    }
+  ],
+  "facts": [
+    {
+      "factId": "fact:7+6",
+      "stability": 6,
+      "difficulty": 4,
+      "lastReviewedAt": 100,
+      "dueAt": 123,
+      "reps": 2
+    }
+  ],
+  "collection": [
+    {
+      "id": "tally",
+      "unlockedAt": 9
+    }
+  ],
+  "attempts": [
+    {
+      "activityId": "fact:7+6",
+      "skills": [
+        "fluency.add_within_20"
+      ],
+      "correct": false,
+      "predicted": 0.5,
+      "ts": 111
+    },
+    {
+      "activityId": "x:9",
+      "skills": [
+        "future.skill"
+      ],
+      "correct": true,
+      "predicted": 0.8,
+      "ts": 222
+    }
+  ],
+  "settings": [
+    {
+      "key": "appSettings",
+      "value": {
+        "calmMode": false,
+        "reducedMotion": true,
+        "audio": false,
+        "volume": 0.3
+      }
+    }
+  ]
+}

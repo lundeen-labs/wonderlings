@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "mastery": [
+    {
+      "skill": "fluency.make_ten",
+      "pKnown": 0.6
+    },
+    {
+      "skill": "future.skill",
+      "pKnown": 0.4
+    }
+  ],
+  "facts": [
+    {
+      "factId": "fact:3+4",
+      "repetitions": 3,
+      "intervalDays": 15,
+      "ease": 2.6,
+      "dueAt": 999
+    }
+  ],
+  "collection": [
+    {
+      "id": "tally",
+      "unlockedAt": 1000
+    }
+  ],
+  "settings": [
+    {
+      "key": "appSettings",
+      "value": {
+        "calmMode": true,
+        "reducedMotion": false,
+        "audio": true
+      }
+    }
+  ]
+}
