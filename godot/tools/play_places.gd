@@ -93,7 +93,7 @@ func _see_maps() -> void:
 
 func _play_place(id: String) -> void:
 	for question in _one_of_each_kind(id):
-		var name := "%s_%s" % [id, question.type]
+		var name := "%s_%s" % [id, _kind(question)]
 		main.show_region(id)
 		var screen: ActivityScreen = main.current
 		await _frames(2)
@@ -170,10 +170,15 @@ func _one_of_each_kind(region_id: String) -> Array:
 	var kinds := {}
 	for item: Dictionary in Content.all_items():
 		if (wanted_item == "" or wanted_item in item.id) and item.skills.any(func(s: String) -> bool: return s in skills):
-			kinds.get_or_add(item.type, []).append(item)
+			kinds.get_or_add(_kind(item), []).append(item)
 	if kinds.is_empty():
 		problems.append("%s has no questions%s" % [region_id, "" if wanted_item == "" else " with '%s' in their id" % wanted_item])
 	return kinds.values().map(func(items: Array) -> Dictionary: return items[items.size() / 2])
+
+
+## "True or false?" on the seesaw is played with two buttons and no stones, so it counts as a kind of its own.
+func _kind(question: Dictionary) -> String:
+	return question.type + ("_judge" if question.type == "balance_equation" and Story.is_judge(question) else "")
 
 
 func _watch(name: String) -> void:

@@ -35,7 +35,7 @@ is beautiful. Look at them.
 ## Progress Log
 
 ### 2026-12-27
-- Added `play.sh`, `play_places.gd`, `finger.gd`, `check_scripts.gd` and `find_godot.sh`; `verify.sh` now uses them. Measured on a 4-core cloud computer: 38 pictures of all 7 kinds of activity in 21 s, where the old autoplay took 34 s for 20 pictures of 4 kinds and placed the pieces by calling the board.
+- Added `play.sh`, `play_places.gd`, `finger.gd`, `check_scripts.gd` and `find_godot.sh`; `verify.sh` now uses them. Measured on a 4-core cloud computer: 42 pictures of all 7 kinds of activity in 23 s, where the old autoplay took 34 s for 20 pictures of 4 kinds and placed the pieces by calling the board.
 
 ### 2026-12-10
 - Added `godot/tools/README.md`.

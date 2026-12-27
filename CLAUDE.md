@@ -48,10 +48,11 @@ Decisions that old code, old docs or a fresh idea could make you break. The date
 - **Two engines, one source:** TypeScript is right, Godot follows. After changing skills, items or copy run
   `npm run godot:data`, then fix the GDScript until `test_parity.gd` passes. Blind and low-vision children use the web
   app: Godot's web export has no screen-reader support.
-- **Voices are on, music and sound effects are off:** `SOUNDSCAPE_FEATURE_ENABLED` stays false until Tyler has listened
-  to every land. Animals have cartoon voices (Tyler: *"way more animated and cute, not actual human like"*) and only the
-  narrator sounds human. Voices are slowed down when rendered: a new `NARRATION_RATE` needs a re-render, and never call `howl.rate()` on the sprite. New spoken lines
-  join the batch in `scripts/narration/pending.json`.
+- **Voices and the two answer chimes are on; music and other sound effects are off:** `SOUNDSCAPE_FEATURE_ENABLED`
+  stays false until Tyler has listened to every land. Animals have cartoon voices (Tyler: *"way more animated and cute,
+  not actual human like"*) and only the narrator sounds human. Voices are slowed down when rendered: a new
+  `NARRATION_RATE` needs a re-render, and never call `howl.rate()` on the sprite. New spoken lines join the batch in
+  `scripts/narration/pending.json`.
 - **Short screens** (a sideways phone, 500 px tall or less) have one definition: `SHORT_SCREEN_QUERY` and the `short:`
   Tailwind variant.
 - **Every board is its own lazy chunk** (`RENDERER_LOADERS`), so the first download stays in its budget.

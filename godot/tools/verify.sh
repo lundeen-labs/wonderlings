@@ -10,9 +10,9 @@ if [ "${1:-}" = "--tests-only" ]; then
   TESTS_ONLY=1
   shift
 fi
-"$GODOT" --headless --path . --import >/dev/null 2>&1
-"$GODOT" --headless --path . -s res://tools/check_scripts.gd
-"$GODOT" --headless --path . -s addons/gut/gut_cmdln.gd -gdir=res://test -gexit -gconfig=
+godot_step 180 "the import" --headless --path . --import >/dev/null
+godot_step 60 "the compile check" --headless --path . -s res://tools/check_scripts.gd
+godot_step 180 "the test run" --headless --path . -s addons/gut/gut_cmdln.gd -gdir=res://test -gexit -gconfig=
 if [ "$TESTS_ONLY" = 1 ]; then
   echo "verify: tests passed"
   exit 0

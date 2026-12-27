@@ -59,7 +59,7 @@ install_godot() {
     [ $ok -eq 0 ] || return 1
   fi
   # The first import takes 12 s; later ones only look for changes, and verify.sh and play.sh do those themselves.
-  [ -d "$ROOT/godot/.godot/imported" ] || "$home/godot" --headless --path "$ROOT/godot" --import
+  [ -d "$ROOT/godot/.godot/imported" ] || timeout -k 5 100 "$home/godot" --headless --path "$ROOT/godot" --import
 }
 
 install_web_templates() {

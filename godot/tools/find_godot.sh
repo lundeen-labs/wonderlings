@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Source this to set GODOT to the Godot the game is built with. The one place its version is written down.
+# Source this to set GODOT to the Godot the game is built with, and to get godot_step, which runs it with a time limit.
+# The one place the version is written down.
 # Order: a GODOT you set, the copy scripts/cloud/setup.sh installs, winget's console copy on Windows, `godot` on PATH.
 # On Windows a `godot` on PATH can be the windowed program, which prints nothing that the scripts here could read.
 
@@ -25,3 +26,16 @@ case "$("$GODOT" --version 2>/dev/null)" in
   "${GODOT_VERSION/-/.}"*) ;;
   *) echo "Note: $GODOT isn't Godot $GODOT_VERSION, the version the game is built with." >&2 ;;
 esac
+
+# godot_step <seconds> <what it is> <Godot's arguments>: runs Godot, and ends it with a message when it never would,
+# as when a script loops forever.
+godot_step() {
+  local limit="$1" what="$2" status=0
+  shift 2
+  timeout -k 5 "$limit" "$GODOT" "$@" || status=$?
+  if [ "$status" = 124 ] || [ "$status" = 137 ]; then
+    echo "Stopped: $what was still running after $limit s. A script may loop forever." >&2
+    status=124
+  fi
+  return "$status"
+}
