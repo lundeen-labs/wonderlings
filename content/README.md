@@ -23,6 +23,8 @@ The curriculum as typed data.
 - `endlessVary.ts` — an item's faces with the same answer (turnaround facts, traded bunches, swapped bond parts, mirrored seesaw pans, schools in another order).
 - `kindFloor.ts`, `kindFloor.test.ts` — the per-kind item floor (24, or a small-range floor with its reason) checked over the served pool.
 - `index.ts`, `index.test.ts` — assembled `CONTENT` set + `validateContent` (schema + id uniqueness).
+- `answerKeys.test.ts` — every math answer key a save can name (`CONTENT`, `WAITING_CONTENT`, `RETIRED_CONTENT`, and endless play's other faces of each served item) checked by a second method: the question is read back from the guide's words, the number sentence, the board and the item's id, counted out one at a time, and compared with every answer the screen can give. It ends by breaking every key in memory to prove a wrong one is caught. New ask wording or a new id format needs a rule in its `WORDS` or `IDS` table, or the test fails; a new activity kind needs a board there.
+- `strandAnswerKeys.test.ts` — the same check for the 12 reading and science kinds: each item is read from the spelling, the facts written out a second time and the push, shade and torch outcomes counted, and the grader must accept exactly those answers among all a board can give.
 
 Depends on: `core`, `player`; the endless modules also read `mastery` (the ladder, Elo), `game` (places) and `manipulatives` (which boards have picture levels).
 
@@ -32,6 +34,10 @@ Depends on: `core`, `player`; the endless modules also read `mastery` (the ladde
 - Restored endless adaptive levels from acf9defc, rewritten onto today's 14 boards and every serving place: slots come from the served pool instead of the wave's 23 hand-written kinds and 5 regions, split into `endless.ts`, `endlessSlots.ts` and `endlessVary.ts`.
 - Restored the 24-item floor per kind from b5c8dee4 (`kindFloor.ts`), keyed by activity type; every served kind meets it, Make Ten keeps its nine-partner floor.
 - Restored the reading and science groundwork (word bank, 12 kinds, copy, plugs) from 41cf21ba; not yet wired.
+- Added `answerKeys.test.ts` (cherry-picked from b6d5cd7d, widened): 2,065 questions of 14 kinds (1,801 served, 214 waiting, 50 retired, true/false seesaws included) and 599 endless faces checked, no wrong key and no second right answer among the answers a screen can give. Not checked: the drawn pixels (piece art, the hands' fingers), the spoken audio, hint and praise text.
+- Added `strandAnswerKeys.test.ts`: 244 reading and science items (206 reading, 38 science) checked a second way.
+- Fixed: Letter Garden c, k and q each offered a second picture that starts with the same sound (cat beside kangaroo, kangaroo beside queen), so two answers were right and the grader took one. A distractor now never starts with the keyword's sound (c: cat, elephant, fox; k: kangaroo, elephant, sun; q: queen, sun, elephant); ids unchanged.
+- The `balance:a+b:l/r` items that showed the total alone are retired (`RETIRED_CONTENT`); their keys still check.
 
 ### 2026-12-10
 - Updated `content/README.md` inventory with reef/treetops item banks, hints, misconceptions, and test suites.
