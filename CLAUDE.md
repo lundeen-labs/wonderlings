@@ -48,9 +48,9 @@ Decisions that old code, old docs or a fresh idea could make you break. The date
 - **Two engines, one source:** TypeScript is right, Godot follows. After changing skills, items or copy run
   `npm run godot:data`, then fix the GDScript until `test_parity.gd` passes. Blind and low-vision children use the web
   app: Godot's web export has no screen-reader support.
-- **Sound is off for families** (`AUDIO_FEATURE_ENABLED`, `SOUNDSCAPE_FEATURE_ENABLED`) until Tyler has listened to
-  every land. Voices are cartoon voices (Tyler: *"way more animated and cute, not actual human like"*), slowed down when
-  rendered: a new `NARRATION_RATE` needs a re-render, and never call `howl.rate()` on the sprite. New spoken lines
+- **Voices are on, music and sound effects are off:** `SOUNDSCAPE_FEATURE_ENABLED` stays false until Tyler has listened
+  to every land. Animals have cartoon voices (Tyler: *"way more animated and cute, not actual human like"*) and only the
+  narrator sounds human. Voices are slowed down when rendered: a new `NARRATION_RATE` needs a re-render, and never call `howl.rate()` on the sprite. New spoken lines
   join the batch in `scripts/narration/pending.json`.
 - **Short screens** (a sideways phone, 500 px tall or less) have one definition: `SHORT_SCREEN_QUERY` and the `short:`
   Tailwind variant.
@@ -71,7 +71,8 @@ Regenerate the lockfile with npm 10 (Node 22): npm 11 lockfiles fail `npm ci`.
 
 **Tests** sit beside the code as `*.test.ts[x]`, import `{ describe, it, expect, vi }` from `"vitest"`, and share the one
 config in `vite.config.ts` (`happy-dom`, `fake-indexeddb`). Pixi boards are tested through their DOM side (`testHarness`).
-`e2e/` is Playwright with axe. Some cloud computers can't download its browser: say "e2e not run", don't work around it.
+`e2e/` is Playwright with axe. Some cloud computers can't download its browser: say "e2e not run", don't work around it. Its picture comparisons
+(`visual.spec.ts`) were made on Windows and fail on Linux.
 
 **Folders** are the domains, two levels deep at most, 400 lines a file at most. `core/` depends on nothing, `mastery/` on
 core, `persistence/` on those two, screens on everything below them; only `src/` imports `shell/`. Each folder's README

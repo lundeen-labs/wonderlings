@@ -1,11 +1,12 @@
 extends Node
 ## Plays the game and saves what it looks like, so a session can see what it built. Run it with play.sh.
-## In every place it opens one question of each kind, answers it, presses Done with a real touch, waits for the
-## cheer, then gets the next one wrong to see the hint. It also opens every land's page. Prints what went wrong
-## (a touch that did nothing, a right answer not accepted, a button off the screen) and exits 1 if anything did.
+## In every place it opens one question of each kind and plays it with finger.gd, first right to see the cheer, then
+## wrong to see the hint. It also opens every land's page. Prints what went wrong (a piece no finger can move, a
+## right answer not accepted, a wrong one accepted, a button off the screen) and exits 1 if anything did.
 ## Options after `--`: --out=<folder> --only=<place or land ids, comma separated> --item=<part of a question's id>
 ## --tap (every animal of a land, twice, then calm mode) --film (draw every frame)
 
+const Finger := preload("res://tools/finger.gd")
 const LANDS_SCRIPT := "res://scripts/world/lands.gd" # joins the game with the moving lands
 const SETTLE := 20 # frames for a screen to lay itself out and its entrance to end
 const CHEER := 20 # frames into the celebration, when the card and confetti are out
@@ -18,6 +19,7 @@ const TILES_A_PAGE := 35 # 1920 x 1848: as big as a picture can be and still be 
 
 var tree: SceneTree
 var main: Control
+var finger: Finger
 var out := ""
 var only: PackedStringArray = []
 var wanted_item := ""
@@ -36,6 +38,7 @@ func _ready() -> void:
 		elif option.begins_with("--item="):
 			wanted_item = option.trim_prefix("--item=")
 	tree = get_tree()
+	finger = Finger.new(tree)
 	Game.reset_for_tests() # never touches a real save, and picks the same questions every time
 	Game.reduced_motion = false
 	Game.bypass_locks = true
@@ -96,20 +99,32 @@ func _play_place(id: String) -> void:
 		await _frames(2)
 		screen.load_activity(question)
 		await _see(name + "_1_ask")
-		main._solve(screen, Story.answer_key(question))
+		var right: Variant = Story.answer_key(question)
+		await _answer(screen, right, name)
 		await _see(name + "_2_answered")
-		await _touch(screen.done_button)
+		await finger.touch(screen.done_button)
 		if not screen.celebrating:
 			problems.append("%s: Done was touched with the right answer (%s) and nothing was celebrated" % [name, question.id])
 		await _frames(CHEER)
 		await _shoot(name + "_3_cheer")
 		screen.load_activity(question)
 		await _frames(SETTLE)
-		await _touch(screen.done_button) # nothing placed: a miss
-		if not screen.hint_shown:
-			problems.append("%s: Done was touched with no answer and no hint came" % name)
+		var wrong: Variant = Finger.wrong(right)
+		await _answer(screen, wrong, name)
+		await finger.touch(screen.done_button)
+		if screen.celebrating or not screen.hint_shown:
+			problems.append("%s: Done was touched with a wrong answer (%s for %s) and no hint came" % [name, wrong, question.id])
 		await _frames(SETTLE)
 		await _shoot(name + "_4_hint")
+
+
+func _answer(screen: ActivityScreen, value: Variant, name: String) -> void:
+	RenderingServer.render_loop_enabled = filming
+	if not await finger.answer(screen.board, value):
+		problems.append("%s: finger.gd doesn't know how to play this board yet" % name)
+	elif screen.board.answer() != value:
+		problems.append("%s: the pieces were touched for %s and the board holds %s" % [name, value, screen.board.answer()])
+	RenderingServer.render_loop_enabled = true
 
 
 ## Taps each animal of the open land twice, like a child who wants to see it again, then once more in calm mode.
@@ -118,14 +133,14 @@ func _tap_animals(id: String) -> void:
 	for place: Dictionary in scene.land.places:
 		var name := "%s_%s" % [id, place.guide_id]
 		for turn: String in ["tap", "again"]:
-			await _touch(scene.stations[place.place_id])
+			await finger.touch(scene.stations[place.place_id])
 			for step in 3:
 				await _frames(TAP_STEP)
 				await _shoot("%s_%s_%d" % [name, turn, step + 1])
 				_check_hello(scene, place, "%s, %s" % [name, turn])
 	Game.calm_mode = true
 	await _frames(CALM_SETTLE)
-	await _touch(scene.stations[scene.land.places[0].place_id])
+	await finger.touch(scene.stations[scene.land.places[0].place_id])
 	await _frames(SETTLE)
 	await _shoot(id + "_calm")
 	var before: Image = shots[-1].picture
@@ -185,19 +200,6 @@ func _shoot(name: String) -> void:
 
 func _called(button: Button) -> String:
 	return button.text if button.text != "" else String(button.name)
-
-
-## A finger's press and release in the middle of a control, through the same path as a child's touch.
-func _touch(control: Control) -> void:
-	var at := control.get_global_transform_with_canvas() * (control.size / 2.0)
-	for down: bool in [true, false]:
-		var event := InputEventMouseButton.new()
-		event.button_index = MOUSE_BUTTON_LEFT
-		event.pressed = down
-		event.position = at
-		event.global_position = at
-		tree.root.push_input(event, true)
-		await tree.process_frame
 
 
 ## Lets the game run on. Only frames that are photographed or filmed are drawn: without a graphics card,

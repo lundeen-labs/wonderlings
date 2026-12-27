@@ -14,6 +14,7 @@ winget.
 - **Where it runs by itself:** in a cloud session opened on this repository alone. Threads of a project chat, and sessions with several repositories, don't run a repository's hooks: run `bash scripts/cloud/setup.sh` there.
 - **The Godot version** has one home, `GODOT_VERSION` in `godot/tools/find_godot.sh`. Changing it means changing the checksums too: `GODOT_SHA512` in `setup.sh` (from the release's `SHA512-SUMS.txt`) and the ones in `web_templates.py`.
 - **Files it writes** outside the repository: `~/.cache/wonderlings-tools` (Godot, logs) and Godot's own template folder.
+- **When the network fails** it stops by itself: at once with no network, in about 33 s when a server never answers. It says what failed, and the session starts anyway.
 - **It never installs** a browser: Playwright's download is blocked on some cloud computers, so say "e2e not run" there.
 
 ## Progress Log

@@ -2,7 +2,7 @@
 # Gets a cloud computer ready to build Wonderlings: npm packages, Godot, and the game's first import, side by side.
 #   bash scripts/cloud/setup.sh          safe to run again: it only does what is missing
 #   bash scripts/cloud/setup.sh --web    also the two templates a web export needs (20 MB, not the 1.3 GB pack)
-#   bash scripts/cloud/setup.sh --hook   how .claude/settings.json calls it: silent outside cloud sessions, never blocks one
+#   bash scripts/cloud/setup.sh --hook   how .claude/settings.json calls it: silent outside cloud sessions
 set -uo pipefail
 
 WEB=0
@@ -25,18 +25,24 @@ RELEASE="https://github.com/godotengine/godot/releases/download/$GODOT_VERSION"
 # From the release's own SHA512-SUMS.txt. Change it together with GODOT_VERSION.
 GODOT_SHA512="9aa00f7a605200940bce3027a567b782f49bd8e940dd06ae9e987bd65aee1b1467edd56ed84fcdcbdd44354bf613bdbb4e5d2913e925850368e150c59ed54c65"
 LOGS="$TOOLS/logs"
+PATIENCE=120 # seconds to wait for another setup; a whole one takes about 12
+# Gives up on a server that doesn't answer in 10 s, or sends less than 10 KB a second for 20 s.
+DOWNLOAD=(curl -fsSL --retry 2 --connect-timeout 10 --speed-limit 10240 --speed-time 20)
 mkdir -p "$LOGS"
 STARTED=$SECONDS
 
 # Two sessions, or the hook and a person, may start this at once: the second waits, then finds the work done.
 exec 9>"$TOOLS/setup.lock"
-flock 9
+if ! flock -w "$PATIENCE" 9; then
+  echo "setup: another setup has been running for $PATIENCE s. Look in $LOGS, or run this again later."
+  exit 1
+fi
 
 install_npm() {
   local stamp="$ROOT/node_modules/.wonderlings-lock" want
   want="$(sha256sum "$ROOT/package-lock.json" | cut -d' ' -f1)"
   [ "$(cat "$stamp" 2>/dev/null)" = "$want" ] && return 0
-  (cd "$ROOT" && npm ci --no-audit --no-fund --prefer-offline) && echo "$want" >"$stamp"
+  (cd "$ROOT" && npm ci --no-audit --no-fund --prefer-offline --fetch-timeout=30000 --fetch-retries=2) && echo "$want" >"$stamp"
 }
 
 install_godot() {
@@ -44,7 +50,7 @@ install_godot() {
   if [ ! -x "$home/godot" ]; then
     local tmp name="Godot_v${GODOT_VERSION}_linux.x86_64"
     tmp="$(mktemp -d "$TOOLS/download.XXXXXX")" || return 1
-    curl -fsSL --retry 3 -o "$tmp/godot.zip" "$RELEASE/$name.zip" &&
+    "${DOWNLOAD[@]}" -o "$tmp/godot.zip" "$RELEASE/$name.zip" &&
       echo "$GODOT_SHA512  $tmp/godot.zip" | sha512sum -c - &&
       unzip -q "$tmp/godot.zip" "$name" -d "$tmp" &&
       mkdir -p "$home" && mv "$tmp/$name" "$home/godot" && chmod +x "$home/godot"
@@ -61,7 +67,7 @@ install_web_templates() {
 }
 
 declare -A JOBS=()
-start() { "$2" >"$LOGS/$1.log" 2>&1 & JOBS[$1]=$!; }
+start() { "$2" >"$LOGS/$1.log" 2>&1 9>&- & JOBS[$1]=$!; } # 9>&-: a job left behind must not keep the lock
 start npm install_npm
 start godot install_godot
 [ "$WEB" = 1 ] && start web-templates install_web_templates

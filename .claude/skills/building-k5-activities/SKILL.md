@@ -43,8 +43,8 @@ tests name most of what you forgot. They don't notice a missing Godot board: an 
 Jaguar Rocks, Toucan Treetops and the other lands). Until that changes, an activity there is web only: say so.
 
 Then Godot: `npm run godot:data`, items in `godot/scripts/core/content.gd`, words, answer key and grading in
-`story.gd`, a board in `godot/scripts/board/`, its case in `ActivityScreen.make_board`, and how to solve it in
-`_solve` (`godot/scripts/ui/main.gd`), which `play.sh` uses.
+`story.gd`, a board in `godot/scripts/board/`, its case in `ActivityScreen.make_board`, and its moves in
+`godot/tools/finger.gd`, so that `play.sh` can play it with real touches.
 
 ## 3. Rules every activity keeps
 

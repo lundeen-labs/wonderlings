@@ -6,8 +6,8 @@
 #   bash godot/tools/play.sh --only reef --tap                also tap every animal of the land twice, then try calm mode
 #   bash godot/tools/play.sh --size 844x390 --out /tmp/phone  another screen, another folder
 #   bash godot/tools/play.sh --only fact_forest --movie       also a 30-pictures-a-second film, with 10 s on each map or land
-# Works with no screen (it draws in memory). Exits 1 and says what is wrong when a touch does nothing, a right
-# answer isn't accepted, a button is off the screen or a script reports an error.
+# Works with no screen (it draws in memory). Exits 1 and says what is wrong when a piece doesn't move, a right answer
+# isn't accepted, a wrong one is, a button is off the screen or a script reports an error.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source tools/find_godot.sh

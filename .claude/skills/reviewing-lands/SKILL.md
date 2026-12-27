@@ -63,7 +63,7 @@ an animal or a card, and anything that still moves. Look at its pictures for the
 - its hello card covers no animal and no button
 - Calm mode and Reduce motion hold the map and the animals still, and the hello still shows (`--tap` tries only calm mode)
 
-Then the way out: arrows, "All lands", back. If `godot/scripts/core/game.gd` changed, open a save made before the change,
+Then the way out: arrows, "All lands", back. If `godot/scripts/game.gd` changed, open a save made before the change,
 and the new save in the old version. For anything else a finger can do, extend `play_places.gd`; calling the handler
 yourself hides what a finger meets.
 

@@ -69,9 +69,9 @@ Tyler's bar: "i want more than 25 sprites because every movement should fluent n
 
 ## Example
 
-`check_art.py sheet hummy-rest.webp` printed "looks mirrored: drawing 17, 22, 23, 24" and "has a loose speck or line
+The first `hummy-rest.webp` printed "looks mirrored: drawing 17, 22, 23, 24" and "has a loose speck or line
 beside it: drawing 19, 22". By eye, drawings 5 and 25 had also lost the long beak. Verdict: repaint, with the beak's
-length and side spelled out in the order.
+length and side spelled out in the order. The next one passed.
 
 `twinkle-rest.webp` printed "nothing flagged". On the heads picture, 11 has a stitched-looking mouth and every sentence
 starts and ends on it; 21 has a hooked one, but nothing uses 21. Verdict: checked, once 11 borrows 1.
