@@ -148,3 +148,23 @@ Levels, the warm-up, the check schedule and the 1-in-5 shares run in both engine
   - Warm-up and math items above 2nd grade, for the K-5 settling gate.
   - Whether the thinking line should be spoken (it is on screen only, and pre-readers cannot read it), and whether the place's line fits every board it is shown on.
   - Steepness 0.8 settles only 88.9%.
+
+## 2026-12-27 — main (46ab9d05) merged into the integration branch
+
+Tyler approved the merge: the moving-lands fixes (fa6b9bab..34d8037d), #40 (the Wonderlings agent team) and #41 (the second answer-key check).
+
+- **Conflicts:**
+  - `godot/assets/lands/jungle/land.json`: main's, as asked (the lands' art is main's work).
+  - `CLAUDE.md`: both notes kept in the moving-lands paragraph (this branch's "Joined into" note, then main's later reviews).
+  - `content/README.md`, `godot/test/README.md`, `scripts/sprites/README.md`: both sides kept; every file in each folder is listed once (`test_land_art.gd` and the `godot_land_*.py` tools added beside this branch's files).
+  - `content/answerKeys.test.ts`: this branch's copy. It is main's #41 file (b6d5cd7d, identical) with every check kept and widened to the waiting, retired, true/false and endless items, so nothing main checks is weakened.
+- **Main's answer-key file run against this branch** (a type error and 5 failing tests, 4 causes, all this branch's content, none a wrong key):
+  - Type error in `breakKey`: this branch added the `truth` answer (true/false seesaws); main's switch had no case for it.
+  - 31 `balance:tf:*` true/false seesaws: main read them as missing-pan items. They need their own reader (both pans written and counted, the stones paired off, the id's sentence).
+  - 66 seesaws with sentence ids (`balance:?+1=2`, `balance:2=1+?`, `balance:2+4=3+?`): main's `IDS` table had no rule; the id is now solved as the sentence it is, and the pans are read from both labels.
+  - 19 Banana Grove vines ("Swing me to one more!/one less!"): new wording, two `WORDS` rules.
+  - `balance:3+3:l` by hand, and the broken-key tests: the item is retired on this branch (`RETIRED_CONTENT`), and the tf items threw in `asBalance`; the by-hand table and the pools now cover every item a save can name.
+- **Solid ground (main's `test_land_art.gd`):**
+  - Slide Rapids and Rhyme Rocks go back to main's measured stages (1300,575 and 310,640). The branch's 710s came from the curriculum wave's cherry-pick (28a12f78), drawn on older art: on today's painting 1300,710 is the water at the slide's foot, and 310,710 is the rock's front edge. Pros of main's: the otter is on the rock top and Dash on the rock's flat, measured with the shadow; con: the web cards sit higher, checked by the land e2e below.
+  - Clean-Up Creek (900,700, on the grass between the pond and the dock) gets its ground outline in `godot/test/data/solid_ground.json`, measured by eye on the painting with the 38 x 7 shadow inside it.
+- **Checks after the merge:** `verify:fast` passes (vitest 2371 / 221 files, types, Biome, Knip, standards, build, budget); GUT 144/144 (15 scripts); `godot:data` and `narration:lines` leave no drift. e2e (openWorld, no-cover, living, reef, jungle-areas, treetops, visual; 3 devices): 41 passed, 6 failed. Five are the known ones (visual "a started activity" desktop and iPad, phone "painting moves", phone Shell Beach and Coral Garden). The sixth, no-cover "place_valley base_ten_compose" on desktop (Place Valley opens Number Meadow's number line), fails the same way at b7921966 before the merge, so the merge did not cause it; it is left for the Fit phase.

@@ -41,6 +41,7 @@ var _pieces: Node2D
 var _atlas: Texture2D
 var _base_mat: ShaderMaterial
 var _piece_mat: ShaderMaterial
+var _wheels: LandGears
 
 
 func _ready() -> void:
@@ -93,6 +94,7 @@ func load_land(id: String) -> bool:
 	_base_mat.set_shader_parameter("uSway", tex["sway.png"])
 	_piece_mat.set_shader_parameter("uMask", tex["mask.png"])
 	_piece_mat.set_shader_parameter("uWave2", tex["wave2.png"])
+	_wheels.show_land(dir, _data)
 	_apply_numbers()
 	_refresh()
 	return true
@@ -137,6 +139,8 @@ func _ensure_nodes() -> void:
 	_base.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_base.material = _base_mat
 	add_child(_base)
+	_wheels = LandGears.new()
+	add_child(_wheels)
 	_piece_mat = ShaderMaterial.new()
 	_piece_mat.shader = load(PIECE_SHADER)
 	_pieces = Node2D.new()
@@ -151,11 +155,14 @@ func _layout() -> void:
 	_base.position = Vector2.ZERO
 	_base.size = size
 	_pieces.scale = size / MAP_SIZE
+	_wheels.scale = _pieces.scale
 
 
 func _refresh() -> void:
 	_base_mat.set_shader_parameter("uT", time_s)
 	_base_mat.set_shader_parameter("uTaps", _taps)
+	if not _off.has("gears"):
+		_wheels.turn_to(time_s)
 	_pieces.queue_redraw()
 
 
@@ -198,9 +205,12 @@ func _apply_numbers() -> void:
 	_base_mat.set_shader_parameter("uSwayP", sway)
 	_base_mat.set_shader_parameter("uGlow", glow)
 	_base_mat.set_shader_parameter("uRings", rings)
-	_base_mat.set_shader_parameter("uLook", _v4(u["look"]))
-	_base_mat.set_shader_parameter("uHi", _v3(u["hi"]))
-	_base_mat.set_shader_parameter("uFallC", _v3(u["fallc"]))
+	var flow := _v4(u.get("flow", [STOP, STOP, 0.0, 0.0]))
+	if _is_held("water"):
+		flow.x = STOP
+	if _is_held("fall"):
+		flow.y = STOP
+	_base_mat.set_shader_parameter("uFlow", flow)
 	_base_mat.set_shader_parameter("uGlowC", _v3(u["glowc"]))
 	var none := Vector4(0.0, 1.0, 1.0, 0.0)
 	_base_mat.set_shader_parameter(

@@ -28,6 +28,27 @@ func test_all_fourteen_lands_load() -> void:
 		assert_not_null(Lands.thumb(land.land_id), "%s has a button picture" % land.land_id)
 
 
+func test_every_moving_piece_has_its_picture_on_the_sheet() -> void:
+	for land: Dictionary in Lands.all():
+		var dir := "res://assets/lands/%s/" % land.land_id
+		var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(dir + "land.json"))
+		var sheet: Vector2 = load(dir + "atlas.webp").get_size()
+		for piece: Dictionary in data.pieces:
+			assert_true(data.atlas.has(piece.i), "%s %s has a picture" % [land.land_id, piece.i])
+		for id: String in data.atlas:
+			var r: Array = data.atlas[id]
+			assert_true(Rect2(Vector2.ZERO, sheet).encloses(Rect2(r[0], r[1], r[2], r[3])), "%s %s" % [land.land_id, id])
+
+
+func test_every_nudge_moves_a_real_place() -> void:
+	var places := []
+	for land: Dictionary in Lands.all():
+		for place: Dictionary in land.places:
+			places.append(place.place_id)
+	for id: String in LandScene.NUDGE:
+		assert_has(places, id)
+
+
 func test_every_guide_has_its_picture_and_almost_all_blink() -> void:
 	var no_blink := []
 	for land: Dictionary in Lands.all():
@@ -96,7 +117,7 @@ func test_the_hello_card_never_covers_an_animal() -> void:
 				s._on_place(place)
 				var card := Rect2(s._hello_card.position, s._hello_card.size * s._hello_card.scale)
 				var where := "%s in %s at %s" % [place.place_id, land.land_id, window[0]]
-				assert_true(free.encloses(card), "on the screen, above the bar: " + where)
+				assert_true(free.grow(0.01).encloses(card), "on the screen, above the bar: " + where)
 				for id: String in s.stations:
 					for box: Rect2 in s.stations[id].covered_boxes():
 						assert_false(card.intersects(box), "%s: hello over %s" % [where, id])

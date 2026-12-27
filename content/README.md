@@ -39,6 +39,8 @@ Depends on: `core`, `player`; the endless modules also read `mastery` (the ladde
 - Added `strandAnswerKeys.test.ts`: 244 reading and science items (206 reading, 38 science) checked a second way.
 - Fixed: Letter Garden c, k and q each offered a second picture that starts with the same sound (cat beside kangaroo, kangaroo beside queen), so two answers were right and the grader took one. A distractor now never starts with the keyword's sound (c: cat, elephant, fox; k: kangaroo, elephant, sun; q: queen, sun, elephant); ids unchanged.
 - The `balance:a+b:l/r` items that showed the total alone are retired (`RETIRED_CONTENT`); their keys still check.
+- Added `answerKeys.test.ts`: 1,960 questions of 14 kinds checked, no wrong key and no second right answer among the answers a screen can give. Not checked: the drawn pixels (piece art, the hands' fingers), the spoken audio, hint and praise text.
+- (main, #41) Found, not changed then: the 25 `balance:a+b:l` items show the total alone ("? = 5"), so they are 9 different questions and never ask for a missing addend; this branch retired them (above).
 
 ### 2026-12-10
 - Updated `content/README.md` inventory with reef/treetops item banks, hints, misconceptions, and test suites.

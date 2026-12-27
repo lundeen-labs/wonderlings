@@ -496,7 +496,7 @@
           "hello": "Bob, bob! I am Dash the Dipper. Say it back to me!",
           "stage": {
             "x": 310,
-            "y": 710
+            "y": 640
           }
         },
         {
@@ -544,7 +544,7 @@
           "hello": "Wheee! I am Ripple the River Otter. Slide the sounds together!",
           "stage": {
             "x": 1300,
-            "y": 710
+            "y": 575
           }
         },
         {

@@ -145,7 +145,7 @@
     "stages": {
       "rhyme_rocks": {
         "x": 310,
-        "y": 710
+        "y": 640
       },
       "drum_ledge": {
         "x": 300,
@@ -161,7 +161,7 @@
       },
       "slide_rapids": {
         "x": 1300,
-        "y": 710
+        "y": 575
       },
       "swap_spring": {
         "x": 1390,

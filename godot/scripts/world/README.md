@@ -9,6 +9,7 @@
 - `jungle_station.gd`, `jungle_station.gd.uid` — Interactive station button holding a translucent edge-safe `MATH` topic pill, animated `JungleCharacter`, lock explanation pill, and focus/hover wave triggers.
 - `jungle_character.gd`, `jungle_character.gd.uid` — Cached WebP sprite frame player that always shows one picture of the animal (`idle_01`, or `shut_01` for a blink), breathes and moves it in code from its feet, and draws its shadow, `AnimalAI` and terrain-tinted material.
 - `animal_moves.gd`, `animal_moves.gd.uid` — `AnimalMoves`: how far an animal hops, leans and swells at each moment of a move (`welcome`, `gesture`, `hint`, ...).
+- `land_gears.gd`, `land_gears.gd.uid` — `LandGears`, the turning gears between a land's painting and its small pieces (Tinker Canyon).
 - `land_motion.gd`, `land_motion.gd.uid` — `LandMotion`: draws one moving land from `assets/lands/<id>/` (`load_land(id)`, `still`, `edge_fade`, `set_loop`, `tap`).
 - `land_scene.gd`, `land_scene.gd.uid` — `LandScene`: a land outside the Jungle, its moving map with each place's animal on its stage, a hello on tap beside the animal (never over one, always on the screen), and arrows to the next land.
 - `map_fit.gd`, `map_fit.gd.uid` — `MapFit`: where a painted map goes on a screen so every animal, its card and the buttons fit (`place`), how much bigger the cards get on a phone (`card_scale`), and a free spot for a hello (`beside`).
