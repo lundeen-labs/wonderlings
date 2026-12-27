@@ -5,6 +5,7 @@ GUT (`GutTest`) automated test suite verifying core BKT logic, every manipulativ
 ## Inventory
 
 - `test_core.gd`, `test_core.gd.uid` — Skill graph, BKT updates, selection, and mastery gating tests.
+- `test_play_steps.gd`, `test_play_steps.gd.uid` — Step 3 in play: worked rounds for a new skill, the closest row (new above, review below), the skill underneath after misses on two different questions, objects only on Godot's boards, one practice round counted inside.
 - `test_boards.gd`, `test_boards.gd.uid` — Tap/drag/snap and board answer parity tests.
 - `test_activities.gd`, `test_activities.gd.uid` — The K-5 activity list: 204 rows once each, every place in `lands.json` taught by its own guide, every animal has an activity, every land a required activity at every grade K-5, the six extras never required, every row has its thinking line, known boards and standards.
 - `test_animal_actor.gd`, `test_animal_actor.gd.uid` — `AnimalActor`: idle routine, signature action, stand-in drawing, reduced motion.

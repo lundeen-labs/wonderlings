@@ -31,6 +31,7 @@ var bubble_label: Label
 var hint_panel: PanelContainer
 var back_button: Button
 var hint_label: Label
+var offers: PlayOffers
 var board_holder: Control
 var done_button: Button
 var overlay: PanelContainer
@@ -126,6 +127,8 @@ func _ready() -> void:
 	done_button.set("accessibility_name", "Done")
 	done_button.pressed.connect(submit)
 	row.add_child(done_button)
+	offers = PlayOffers.new(self)  # step 3: the skill underneath, practice rounds (under Done, wrapping)
+	root.add_child(offers)
 
 	_build_overlay()
 	_beat_timer = Timer.new()
@@ -226,9 +229,7 @@ func load_activity(a: Dictionary) -> void:
 	done_button.visible = true
 	done_button.disabled = false
 	bubble_label.text = Story.ask(a)
-	if served.has("thinking"):  # about 1 question in 5 asks the child to think (on screen only)
-		hint_label.text = str(served.thinking.line)
-		_show_hint(true)
+	_show_steps(served)
 	guide.set_phase("awaitingAttempt")
 	board = make_board(a)
 	board.picked.connect(func(_p): guide.react_pickup())
@@ -314,7 +315,9 @@ func submit() -> void:
 		celebrate()
 	else:
 		misses += 1
-		hint_label.text = _miss_hint(ans)
+		if misses == 1 and Game.book != null:  # a first-try miss: the offer after misses on two different questions
+			offers.show_offer(Game.book.steps.offer_on_miss(activity, Game.book.steps.cpa(activity)))
+		hint_label.text = _miss_hint(ans) if offers.line == "" else "%s %s" % [_miss_hint(ans), offers.line]
 		_show_hint(true)
 		guide.set_phase("hinting")
 		_nudge_board()
@@ -389,3 +392,9 @@ func advance() -> void:
 		return
 	_beat_timer.stop()
 	next_activity()
+
+
+## What the rules add before the first try (step 3; PlayOffers.before_try): worked example, thinking line, round.
+func _show_steps(served: Dictionary) -> void:
+	hint_label.text = offers.before_try(served, Game.book.steps if Game.book != null else null)
+	_show_hint(hint_label.text != "")

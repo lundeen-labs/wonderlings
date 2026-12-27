@@ -44,6 +44,8 @@ var _windows := {}
 var _ladders := {}
 ## The attempt log as it was when the book opened (this book's answers live in _windows).
 var _history: Array = []
+## The closest row, the skill underneath, worked rounds, mixing and practice rounds (rules/play_steps.gd).
+var steps: PlaySteps
 
 
 ## Open a place's book over a profile and the live mastery. A mastered skill with no check row gets its
@@ -54,6 +56,7 @@ static func open(p_profile: Dictionary, p_mastery: Dictionary, p_region: String,
 	book.mastery = p_mastery
 	book.region_id = p_region
 	book.place_rows = ActivityData.for_place(p_region)
+	book.steps = PlaySteps.new(book)
 	book._history = SaveFile.profile_attempts(p_profile).duplicate()
 	var checks := SaveFile.profile_table(p_profile, "checks")
 	for skill in p_mastery.keys():
@@ -123,7 +126,7 @@ func kind_of(item: Dictionary) -> String:
 	return str(current.kind) if not current.is_empty() and current.item.id == item.id else "practice"
 
 
-## The next question: {item, kind, thinking?: {step, line, form}}, or {} when nothing is left.
+## The next question: {item, kind, thinking?: {step, line, form, read_aloud, choices?}, worked_example?}, or {}.
 func pick(recent: Array, rng: RandomNumberGenerator, bypass: bool, now: int) -> Dictionary:
 	if not _warmup_checked:
 		_warmup_checked = true
@@ -133,7 +136,13 @@ func pick(recent: Array, rng: RandomNumberGenerator, bypass: bool, now: int) -> 
 		var w := warmup.next_item()
 		if not w.is_empty():
 			return _note({"item": w, "kind": "warmup"})
-	var practice := Mastery.select_next(region_id, mastery, recent, rng, bypass, cost)
+	var first := steps.pick_round(recent)  # a running round, then the skill underneath the child took
+	if first.is_empty():
+		first = steps.pick_underneath(recent)
+	if not first.is_empty():
+		return _note(first)
+	var closest := steps.closest_practice(recent)  # the place has nothing at the child's level: its closest row
+	var practice: Dictionary = closest.get("item", Mastery.select_next(region_id, mastery, recent, rng, bypass, cost))
 	var review := _pick_check(recent, now)
 	var allowed := ShareRules.review_allowed(_served)
 	if not review.is_empty() and allowed and (practice.is_empty() or not _served.is_empty()):
@@ -144,6 +153,14 @@ func pick(recent: Array, rng: RandomNumberGenerator, bypass: bool, now: int) -> 
 		if not stretch.is_empty():
 			return _note({"item": stretch, "kind": "practice"})
 		return _note({} if review.is_empty() else {"item": review, "kind": "check"})
+	var worked := steps.worked_round(practice)
+	if not worked.is_empty():
+		return _note(worked)
+	if closest.get("kind") == "review":
+		return _note(closest)
+	var mixed := steps.mix(practice, recent)  # a held look-alike on its turn; a thinking line can ride on it too
+	if not mixed.is_empty():
+		practice = mixed.item
 	var thinking := _thinking_for(practice)
 	if thinking.is_empty():
 		return _note({"item": practice, "kind": "practice"})
@@ -174,17 +191,18 @@ func _thinking_for(item: Dictionary) -> Dictionary:
 	if not ThinkRules.thinking_slot(_since_thinking, "practice"):
 		return {}
 	var grade := grade_of(item)
-	var row: Dictionary = {}
-	for r in place_rows:
-		if r.grade == grade:
-			row = r
-	if grade == "" or row.is_empty() or ThinkRules.thinking_form(grade) != "tap_or_move":
+	var row: Dictionary = steps.row_of(item)  # the row the item belongs to, so the line fits the board
+	var ask: Variant = null if grade == "" or row.is_empty() else ThinkRules.thinking_ask(ThinkRules.thinking_form(grade), row.get("reasons"), row.get("reason_parts"))
+	if ask == null:
 		return {}
 	var check: Variant = SaveFile.profile_table(profile, "checks").get(item.skills[0])
 	var held: bool = check is Dictionary and bool(check.get("ever_held", false))
 	var step := ThinkRules.thinking_step(grade, held, _used_steps, false)
 	_used_steps.append(step)
-	return {"step": step, "line": ThinkRules.thinking_line(step, str(row.child_thinks)), "form": "tap_or_move"}
+	var out := {"step": step, "line": ThinkRules.thinking_line(step, str(row.child_thinks)), "form": ask.form, "read_aloud": ThinkRules.thinking_read_aloud(grade)}
+	if ask.has("choices"):
+		out["choices"] = ask.choices
+	return out
 
 
 func _note(served: Dictionary) -> Dictionary:
@@ -193,6 +211,8 @@ func _note(served: Dictionary) -> Dictionary:
 		return served
 	_served.append(served.kind)
 	_modes.append(ShareRules.answer_mode(served.item))
+	if served.kind == "practice":
+		steps.consider_round(served.item, _served.size())
 	if served.kind == "thinking":
 		_since_thinking = 0
 	elif served.kind == "practice":
@@ -219,6 +239,8 @@ func record(item: Dictionary, correct: bool, now: int) -> Array:
 	if feeds.bkt:
 		newly = _gate_step_one(item, correct and feeds.range, before, log)
 	log.append({"id": item.id, "skills": item.skills, "correct": correct, "ts": now, "kind": kind})
+	if kind == "round":
+		steps.round_answered(now)  # a round ends inside, never on a clock shown
 	if feeds.checks:
 		_record_checks(item, kind, correct, now)
 	if feeds.level:

@@ -8,7 +8,8 @@ Control nodes and themes powering the Godot app shell, world map, region cards, 
 - `world_map.gd`, `world_map.gd.uid` — Two-zone (`Jungle Trail` + `Canopy & Glade`) home screen backed by `LivingJungle`.
 - `lands_page.gd`, `lands_page.gd.uid` — "All lands": a picture button for each of the 14 lands.
 - `region_card.gd`, `region_card.gd.uid` — Legacy region progress card widget preserved for reference.
-- `activity_screen.gd`, `activity_screen.gd.uid` — Hosts painted Jungle backdrops, boards, hint ladder (miss 1 a nudge, miss 2 a similar question worked step by step, then the child's own again; `MissRules`), the silent warm-up (the same thank-you after any answer), the thinking line, and celebration beats.
+- `activity_screen.gd`, `activity_screen.gd.uid` — Hosts painted Jungle backdrops, boards, hint ladder (miss 1 a nudge, miss 2 a similar question worked step by step, then the child's own again; `MissRules`), the silent warm-up (the same thank-you after any answer), the step 3 words before the first try (a worked example, the thinking line, a round offer), and celebration beats.
+- `play_offers.gd`, `play_offers.gd.uid` — `PlayOffers`: the step 3 row beside Done: "Try an easier one" (the skill underneath), the practice-round offer with only the child's own last count and its count when it ends, and the words before the first try (worked example, thinking line read aloud for K-1 where the device has a voice).
 - `place_guide.gd`, `place_guide.gd.uid` — The animal of the place being played (no companion), animated and honoring reduced motion.
 - `animal_actor.gd`, `animal_actor.gd.uid` — `AnimalActor`: any animal's idle routine and signature action (painted frames or a chibi stand-in).
 - `grown_ups.gd`, `grown_ups.gd.uid` — Parental gate, then the children (`ChildrenPanel`) and "Switch child", then the accessibility settings (including `play_motion`); scrolls, and grows on a phone (`UiTheme.tap_scale`).

@@ -282,16 +282,17 @@ func test_thinking_answers_never_move_the_level_and_still_count_as_practice() ->
 func test_about_one_practice_question_in_five_is_a_thinking_one() -> void:
 	_skip_warmup()
 	var kinds := []
-	for i in 15:
+	for i in 30:
 		var a := Game.next_activity("number_meadow")
 		assert_false(a.is_empty(), "question %d" % (i + 1))
 		if a.is_empty():
 			break
-		kinds.append(Game.served().kind)
+		if Game.served().kind != "twin":  # a new skill's worked rounds come first and are not practice questions
+			kinds.append(Game.served().kind)
 		if Game.served().kind == "thinking":
 			assert_string_starts_with(str(Game.served().thinking.line), ThinkRules.THINK_NAMES[Game.served().thinking.step])
-		Game.record(a, true)
-	assert_eq(kinds[4], "thinking", "the 5th practice question")
+		Game.record(a, i % 3 != 2)  # some misses keep the place unfinished (stretch play past mastery carries no thinking)
+	assert_gte(kinds.find("thinking"), 4, "not before the 5th practice question (one with no grade row waits for the next)")
 	assert_gt(kinds.count("thinking"), 1, "and again later (a question with no grade row waits for the next)")
 	var last := -1
 	for i in kinds.size():
