@@ -1,0 +1,234 @@
+extends GutTest
+## The step 3 rules wired into Godot's play (rules/play_book.gd, game.gd, ui/activity_screen.gd): the warm-up,
+## levels per skill in the profile with their peaks, the check schedule keeping old mastery, the 1-in-5 review
+## and thinking shares, and the miss ladder's worked twin. No real save is touched (Game.persist is false).
+
+const DAY := 86400000
+const T0 := 1_800_000_000_000
+
+
+func before_each() -> void:
+	Game.reset_for_tests()
+	Game.clock_ms = T0
+
+
+func after_each() -> void:
+	Game.reset_for_tests()
+
+
+func _skip_warmup() -> void:
+	SaveFile.profile_table(Game.active_profile(), "warmup_done")["math"] = true
+
+
+func test_a_new_child_warms_up_then_starts_one_notch_below() -> void:
+	Game.active_profile()["grade_picked"] = "2"
+	var asked := []
+	for i in 6:
+		var a := Game.next_activity("number_meadow")
+		assert_eq(Game.served().kind, "warmup", "question %d is a warm-up question" % (i + 1))
+		asked.append(a.id)
+		Game.record(a, true)
+	var p := Game.active_profile()
+	assert_true(bool(p.warmup_done.math))
+	# 2nd grade starts at 1.5; six right answers climb a grade each (clamped at 5.5); play starts one notch below
+	assert_eq(str(p.subject_start.math), "5.0")
+	assert_eq(p.attempts.size(), 6)
+	assert_true(p.attempts.all(func(x): return x.kind == "warmup"))
+	assert_eq(Game.earned, [], "the warm-up earns nothing")
+	for s in Game.mastery.keys():
+		assert_lt(float(Game.mastery[s]), Skills.MASTERY_THRESHOLD, "%s is not marked held" % s)
+	for s in p.checks.keys():
+		assert_eq(str(p.checks[s].stage), "probably", "%s gets one spot question" % s)
+		assert_almost_eq(float(Game.mastery[s]), Rules.real("PROBABLY_KNOWN_PKNOWN"), 1e-9)
+	assert_ne(Game.next_activity("number_meadow"), {}, "play goes on")
+	assert_ne(Game.served().kind, "warmup", "and the warm-up does not come back")
+
+
+func test_the_warm_up_staircase_matches_the_rules() -> void:
+	var run := WarmupRun.new("1")
+	var expected := WarmupRules.warmup_start("1")
+	for right in [true, false, true, true, false, true]:
+		var item := run.next_item()
+		assert_false(item.is_empty())
+		run.answer(item, right, T0)
+		expected = WarmupRules.warmup_step(expected, right)
+		assert_eq(run.state, expected)
+	assert_true(run.done())
+	assert_true(run.next_item().is_empty())
+
+
+func test_a_child_with_progress_is_never_warmed_up() -> void:
+	Game.mastery["number_sense.count"] = 0.5
+	Game.next_activity("number_meadow")
+	assert_ne(Game.served().kind, "warmup")
+
+
+func test_the_warm_up_never_says_right_or_wrong() -> void:
+	var s := ActivityScreen.new()
+	s.size = Vector2(1280, 800)
+	add_child_autofree(s)
+	await wait_process_frames(2)
+	s.start("number_meadow")
+	assert_eq(Game.served().kind, "warmup")
+	s.submit()  # nothing placed: wrong
+	assert_false(s.celebrating, "no celebration")
+	assert_eq(s.misses, 0, "no miss counted, no hint ladder")
+	assert_eq(s.hint_label.text, WarmupRun.ack(0))
+	s.submit()  # wrong again: the same kind of thank-you, never a hint
+	assert_eq(s.hint_label.text, WarmupRun.ack(1))
+
+
+func test_a_saved_mastered_skill_gets_its_first_check_and_keeps_its_mastery() -> void:
+	_skip_warmup()
+	Game.mastery["number_sense.count"] = 0.97
+	Game.earned = ["number_sense.count"]
+	Game.next_activity("number_meadow")
+	var row: Dictionary = Game.active_profile().checks["number_sense.count"]
+	assert_eq(str(row.stage), "check3")
+	assert_eq(int(row.due_at), T0, "a Godot save held no dates: due at the first load")
+	assert_eq(str(row.from), "legacy")
+	assert_almost_eq(float(Game.mastery["number_sense.count"]), 0.97, 1e-9, "mastery kept")
+
+
+func test_a_due_check_waits_for_the_second_question_and_comes_at_most_once_in_five() -> void:
+	_skip_warmup()
+	Game.mastery["number_sense.count"] = 0.97
+	var kinds := []
+	for i in 10:
+		var a := Game.next_activity("number_meadow")
+		kinds.append(Game.served().kind)
+		Game.record(a, true)
+	assert_ne(kinds[0], "check", "the place opens on its own board")
+	assert_true("check" in kinds, "the due check is asked")
+	for i in kinds.size():
+		if kinds[i] == "check":
+			for j in range(maxi(0, i - 4), i):
+				assert_ne(kinds[j], "check", "at most one check in any 5")
+
+
+func test_checks_move_by_the_schedule_and_a_failed_check_keeps_rewards() -> void:
+	_skip_warmup()
+	Game.mastery["number_sense.count"] = 0.97
+	Game.earned = ["number_sense.count"]
+	Game.next_activity("number_meadow")
+	var book: PlayBook = Game.book
+	var item := {"id": "ten_frame_build:2", "type": "ten_frame_build", "target": 2, "frames": 1, "skills": ["number_sense.count"]}
+	book.current = {"item": item, "kind": "check"}
+	Game.record(item, false)
+	book.current = {"item": item, "kind": "check"}
+	Game.record(item, false)
+	var row: Dictionary = Game.active_profile().checks["number_sense.count"]
+	assert_eq(str(row.stage), "learning", "two wrong end the 3-question check")
+	assert_true(bool(row.ever_held), "later skills stay open")
+	assert_lt(float(Game.mastery["number_sense.count"]), Skills.MASTERY_THRESHOLD, "learned again")
+	assert_eq(Game.earned, ["number_sense.count"], "the Wonderling stays")
+
+
+func test_right_work_that_uses_a_due_skill_counts_as_its_check() -> void:
+	_skip_warmup()
+	Game.mastery["number_sense.count"] = 0.97
+	Game.next_activity("number_meadow")  # the count check is due now
+	var book: PlayBook = Game.book
+	var a := {"id": "ten_frame_build:7", "type": "ten_frame_build", "target": 7, "frames": 1, "skills": ["number_sense.cardinality"]}
+	book.current = {"item": a, "kind": "practice"}
+	Game.record(a, true)  # cardinality builds on count
+	assert_eq(int(Game.active_profile().checks["number_sense.count"].right), 1, "one right check answer")
+	book.current = {"item": a, "kind": "practice"}
+	Game.record(a, false)
+	assert_eq(int(Game.active_profile().checks["number_sense.count"].wrong), 0, "a miss there is not held against it")
+
+
+func test_reaching_step_one_starts_the_7_day_check() -> void:
+	_skip_warmup()
+	Game.mastery["fluency.make_ten"] = 0.94
+	Game.record({"id": "make_ten:3", "type": "make_ten", "addend": 3, "skills": ["fluency.make_ten"]}, true)
+	var row: Dictionary = Game.active_profile().checks["fluency.make_ten"]
+	assert_eq(str(row.stage), "check3")
+	assert_eq(int(row.due_at), T0 + 7 * DAY)
+
+
+func test_levels_move_per_skill_and_a_drop_keeps_the_peak() -> void:
+	_skip_warmup()
+	Game.active_profile()["grade_picked"] = "1"  # play starts at K.5
+	Game.next_activity("number_meadow")
+	var book: PlayBook = Game.book
+	assert_eq(LevelRules.level_text(book.target()), "K.5")
+	for n in 8:
+		var a := {"id": "ten_frame_build:%d" % (n + 1), "type": "ten_frame_build", "target": n + 1, "frames": 1, "skills": ["number_sense.count"]}
+		book.current = {"item": a, "kind": "practice"}
+		Game.record(a, true)
+	var levels: Dictionary = Game.active_profile().levels
+	assert_eq(str(levels["number_sense.count"].level), "1.0", "8 right move up half a grade")
+	assert_true(book.level_up)
+	for id in ["ten_frame_build:9", "ten_frame_build:10"]:
+		var a := {"id": id, "type": "ten_frame_build", "target": 9, "frames": 1, "skills": ["number_sense.count"]}
+		book.current = {"item": a, "kind": "practice"}
+		Game.record(a, false)
+	assert_eq(str(levels["number_sense.count"].level), "K.5", "two different misses move down")
+	assert_eq(str(levels["number_sense.count"].peak), "1.0", "the peak is what a land shows")
+	assert_false(book.level_up, "a drop is never reported")
+	assert_eq(LevelRules.shown_level(levels["number_sense.count"]), "1.0")
+
+
+func test_thinking_answers_touch_no_level_mastery_or_check() -> void:
+	_skip_warmup()
+	Game.next_activity("number_meadow")
+	var book: PlayBook = Game.book
+	var before_mastery := Game.mastery.duplicate()
+	var a := {"id": "ten_frame_build:4", "type": "ten_frame_build", "target": 4, "frames": 1, "skills": ["number_sense.count"]}
+	for right in [false, false, true, false]:
+		book.current = {"item": a, "kind": "thinking", "thinking": {}}
+		Game.record(a, right)
+	assert_eq(Game.mastery, before_mastery)
+	assert_eq(Game.active_profile().levels, {})
+	assert_eq(Game.active_profile().checks, {})
+	assert_eq(Game.active_profile().attempts.size(), 4, "logged as kind thinking")
+
+
+func test_about_one_practice_question_in_five_is_a_thinking_one() -> void:
+	_skip_warmup()
+	var kinds := []
+	for i in 10:
+		var a := Game.next_activity("number_meadow")
+		assert_false(a.is_empty(), "question %d" % (i + 1))
+		if a.is_empty():
+			break
+		kinds.append(Game.served().kind)
+		if Game.served().kind == "thinking":
+			assert_string_starts_with(str(Game.served().thinking.line), ThinkRules.THINK_NAMES[Game.served().thinking.step])
+		Game.record(a, true)
+	assert_eq(kinds.count("thinking"), 2, "10 questions: every 5th")
+	assert_eq(kinds[4], "thinking")
+	assert_eq(kinds[9], "thinking")
+
+
+func test_a_second_miss_works_a_similar_question_then_back() -> void:
+	_skip_warmup()
+	var s := ActivityScreen.new()
+	s.size = Vector2(1280, 800)
+	add_child_autofree(s)
+	s.region_id = "number_meadow"
+	var item := {"id": "ten_frame_build:3", "type": "ten_frame_build", "target": 3, "frames": 1, "skills": ["number_sense.count"]}
+	s.load_activity(item)
+	await wait_process_frames(2)
+	s.submit()
+	assert_false(s.hint_label.text.begins_with(Worked.LEAD), "miss 1 is a nudge")
+	s.submit()
+	assert_true(s.hint_label.text.begins_with(Worked.LEAD), "miss 2 works a similar question")
+	var twin := Content.near_twin(item)
+	assert_ne(twin.id, item.id)
+	assert_eq(twin.type, item.type)
+	assert_eq(twin.skills, item.skills)
+	assert_string_contains(s.hint_label.text, Worked.steps(twin))
+	assert_eq(s.activity.id, item.id, "then back to the child's own question")
+	s.submit()
+	assert_false(s.hint_label.text.begins_with(Worked.LEAD), "miss 3 is the narrowed hint")
+
+
+func test_every_godot_item_has_a_worked_text_and_a_twin_where_its_ladder_has_one() -> void:
+	for item in Content.all_items():
+		assert_ne(Worked.steps(item), "", "%s can be worked" % item.id)
+		var twin := Content.near_twin(item)
+		if not twin.is_empty():
+			assert_ne(twin.id, item.id)
+			assert_eq(twin.skills, item.skills)

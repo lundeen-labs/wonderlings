@@ -26,6 +26,10 @@ var persist := true
 var save_root: Dictionary = SaveFile.migrate_v1({})
 ## True when the save was written by a later build: it is played from memory and never written over.
 var read_only := false
+## The place being played, by the level and practice rules (step 3); reopened when the place or child changes.
+var book: PlayBook = null
+## A fixed clock for tests (milliseconds); -1 reads the real time.
+var clock_ms := -1
 
 
 func _ready() -> void:
@@ -60,9 +64,12 @@ func set_setting(key: String, value: bool) -> void:
 	settings_changed.emit()
 
 
-## Record a finished activity; returns the skills that just became mastered.
+## Record a finished activity by the kind it was served as (step 3: practice, check, thinking, warmup;
+## rules/play_book.gd); returns the skills that just became mastered.
 func record(activity: Dictionary, first_try: bool) -> Array:
-	var newly := Mastery.record(mastery, activity, first_try)
+	if book == null:
+		book = PlayBook.open(active_profile(), mastery, Story.region_by_type(activity), now_ms())
+	var newly := book.record(activity, first_try, now_ms())
 	for s in newly:
 		if not (s in earned):
 			earned.append(s)
@@ -73,8 +80,23 @@ func record(activity: Dictionary, first_try: bool) -> Array:
 	return newly
 
 
+## The next question at a place, by the level and practice rules; {} when nothing is left. The book is
+## opened when the place changes (a mastered skill with no check row gets its first check then).
 func next_activity(region_id: String) -> Dictionary:
-	return Mastery.select_next(region_id, mastery, recent, rng, bypass_locks)
+	if book == null or book.region_id != region_id:
+		book = PlayBook.open(active_profile(), mastery, region_id, now_ms())
+	var served := book.pick(recent, rng, bypass_locks, now_ms())
+	return served.get("item", {})
+
+
+## What the current question is: {item, kind, thinking?}, or {} before any (rules/play_book.gd).
+func served() -> Dictionary:
+	return book.current if book != null else {}
+
+
+## The clock the rules read, in milliseconds. Tests set `clock_ms` to hold it still.
+func now_ms() -> int:
+	return clock_ms if clock_ms >= 0 else int(Time.get_unix_time_from_system() * 1000.0)
 
 
 func save_game() -> void:
@@ -146,6 +168,7 @@ func _apply_profile(p: Dictionary) -> void:
 	for k in SaveFile.SETTING_DEFAULTS.keys():
 		set(k, bool(settings.get(k, SaveFile.SETTING_DEFAULTS[k])))
 	recent = []
+	book = null
 
 
 ## Play as another profile: the current one is kept, the other becomes the live state, and the
@@ -220,6 +243,8 @@ func reset_for_tests() -> void:
 	mastery = {}
 	earned = []
 	recent = []
+	book = null
+	clock_ms = -1
 	reduced_motion = true
 	play_motion = true
 	calm_mode = false

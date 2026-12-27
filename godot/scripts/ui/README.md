@@ -4,11 +4,11 @@ Control nodes and themes powering the Godot app shell, world map, region cards, 
 
 ## Inventory
 
-- `main.gd`, `main.gd.uid` — Top-level UI router and two-zone autoplay verification driver.
+- `main.gd`, `main.gd.uid` — Top-level UI router and two-zone autoplay verification driver (the autoplay marks the warm-up done so its shots show play).
 - `world_map.gd`, `world_map.gd.uid` — Two-zone (`Jungle Trail` + `Canopy & Glade`) home screen backed by `LivingJungle`.
 - `lands_page.gd`, `lands_page.gd.uid` — "All lands": a picture button for each of the 14 lands.
 - `region_card.gd`, `region_card.gd.uid` — Legacy region progress card widget preserved for reference.
-- `activity_screen.gd`, `activity_screen.gd.uid` — Hosts painted Jungle backdrops, boards, hint ladder, and celebration beats.
+- `activity_screen.gd`, `activity_screen.gd.uid` — Hosts painted Jungle backdrops, boards, hint ladder (miss 1 a nudge, miss 2 a similar question worked step by step, then the child's own again; `MissRules`), the silent warm-up (the same thank-you after any answer), the thinking line, and celebration beats.
 - `place_guide.gd`, `place_guide.gd.uid` — The animal of the place being played (no companion), animated and honoring reduced motion.
 - `animal_actor.gd`, `animal_actor.gd.uid` — `AnimalActor`: any animal's idle routine and signature action (painted frames or a chibi stand-in).
 - `grown_ups.gd`, `grown_ups.gd.uid` — Parental gate and accessibility settings panel (including `play_motion`), plus "Add a child" and "Switch child".
@@ -16,6 +16,9 @@ Control nodes and themes powering the Godot app shell, world map, region cards, 
 - `ui_theme.gd`, `ui_theme.gd.uid` — Accessible high-contrast theme builder in GDScript.
 
 ## Progress Log
+
+### 2026-12-27 (step 3)
+- `activity_screen.gd` plays by the level and practice rules: warm-up questions, the worked twin on a second miss, the thinking line.
 
 ### 2026-12-27
 - Child profiles (save v2): `child_picker.gd`, the picker at launch in `main.gd` when there are two or more children, and "Add a child" / "Switch child" in `grown_ups.gd`.

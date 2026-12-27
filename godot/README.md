@@ -29,12 +29,34 @@ with `winget install GodotEngine.GodotEngine`.
 | `scripts/rules/` | the level and practice rules (step 3), read from `data/rules.json` and checked by every shared rule case: `rules.gd`, `level_rules.gd`, `warmup_rules.gd`, `check_rules.gd`, `share_rules.gd`, `think_rules.gd`, `miss_rules.gd` |
 | `scripts/board/` | the play engine: `board.gd` (rules: tap-to-place, drag-to-snap, send home, drawn == counted), `piece.gd`, `slot.gd`, `art.gd`, and one board per activity |
 | `scripts/ui/` | `main.gd` (shell + autoplay driver), `world_map.gd`, `region_card.gd`, `activity_screen.gd` (celebration beat, hints), `place_guide.gd` (the place's own animal and its reactions), `animal_actor.gd` (any animal's idle routine and signature action), `grown_ups.gd` (gated settings), `ui_theme.gd` |
-| `data/` | JSON exported from the web app's TypeScript (`npm run godot:data`): `skills.json`, `story.json`, `animals.json`; plus `sprites.json`, the painted-frame manifest written by `scripts/sprites/godot_import.py` |
+| `data/` | JSON exported from the web app's TypeScript (`npm run godot:data`): `skills.json`, `story.json`, `animals.json`, `rules.json`, `rule_cases.json`, `warmup.json`; plus `sprites.json`, the painted-frame manifest written by `scripts/sprites/godot_import.py` |
 | `assets/land_maps/` | chibi land maps copied in by `godot_import.py` once the repaint packs them (none yet) |
 | `test/` | GUT 9.7.1 tests: core logic, every board, the activity flow, map locks, web parity, the save migration, AnimalActor, and the living 2.5D world engine |
 | `tools/verify.sh` | import + all tests + a windowed autoplay of every region with screenshots |
 | `tools/time_jungle.gd` | frame time of both Jungle maps (windowed, vsync off) |
 | `tools/land_thumbs.gd` | takes the "All lands" pictures from the moving maps |
+
+## Level and practice rules (step 3, 2026-12-27)
+
+Godot plays by the same rules as the web (`rules/` there, `scripts/rules/` here), from the same numbers:
+`data/rules.json` is exported from `rules/constants.ts` and every shared rule case (`data/rule_cases.json`, the
+web's `rules/cases.json`) runs through both engines (`test/test_rule_cases.gd`, vitest `rules/cases.test.ts`;
+`scripts/godot-rules.test.ts` fails if either runner could skip one).
+
+- **Levels per skill** (K.0 to 5.5, half grades) live in the active profile's `levels` with their peak; up after
+  8 first-try right at 85%, down on two different misses in a row or under 60% after 6. A drop is never shown.
+- **Warm-up:** a child with no progress first answers six silent questions (`data/warmup.json`), the same
+  thank-you after any answer; math's start is saved one notch below where it ended. A child with progress is
+  never warmed up: the start comes from the grade picked, else from what they hold.
+- **Checks** at 7, 21 and 56 days replace the 14-day half-life; at most one review in any 5 questions, never the
+  first; right work that uses a due skill counts as its check. An old save's mastered skill gets its first check
+  at the first load (Godot saves held no dates); mastery, Wonderlings and progress are kept.
+- **Miss ladder:** miss 1 a nudge, miss 2 a different, similar question worked step by step (`Content.near_twin`,
+  `Worked`), then the child's own again; miss 3 the narrowed hint.
+- **Thinking:** about 1 practice question in 5 shows the row's "child thinks" line with a step name (K-1 form);
+  its answer touches no level, mastery or check.
+- Not wired yet: mixing (no look-alike pair has two playable Godot skills), the offers after two different misses,
+  CPA stages and practice rounds (ported and case-tested in `scripts/rules/`).
 
 ## Data from the web app
 

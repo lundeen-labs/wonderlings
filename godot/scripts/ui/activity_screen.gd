@@ -219,10 +219,16 @@ func load_activity(a: Dictionary) -> void:
 		guide.set_phase("celebrating")
 		back_button.grab_focus.call_deferred()
 		return
-	guide.setup(region_id if region_id != "" else Story.region_by_type(a))  # the animal of the place being played
+	var served := _served_now()
+	# The animal of the place being played; a warm-up question is asked by the animal whose board it is.
+	var place := Story.region_by_type(a) if served.get("kind") == "warmup" or region_id == "" else region_id
+	guide.setup(place)
 	done_button.visible = true
 	done_button.disabled = false
 	bubble_label.text = Story.ask(a)
+	if served.has("thinking"):  # about 1 question in 5 asks the child to think (on screen only)
+		hint_label.text = str(served.thinking.line)
+		_show_hint(true)
 	guide.set_phase("awaitingAttempt")
 	board = make_board(a)
 	board.picked.connect(func(_p): guide.react_pickup())
@@ -292,18 +298,50 @@ func _fit_board() -> void:
 	board.position = (board_holder.size - board.design_size * k) / 2.0 + Vector2(0, 20 * k)
 
 
+## What the rules served for the question on the board ({} when it was loaded by hand).
+func _served_now() -> Dictionary:
+	var served := Game.served()
+	return served if not served.is_empty() and served.get("item", {}).get("id") == activity.get("id") else {}
+
+
 func submit() -> void:
 	if board == null or celebrating:
 		return
 	var ans = board.answer()
-	if Story.grade(activity, ans):
+	if _served_now().get("kind") == "warmup":
+		_warmup_answer(Story.grade(activity, ans))
+	elif Story.grade(activity, ans):
 		celebrate()
 	else:
 		misses += 1
-		hint_label.text = Story.hint(activity, ans, misses)
+		hint_label.text = _miss_hint(ans)
 		_show_hint(true)
 		guide.set_phase("hinting")
 		_nudge_board()
+
+
+## The hint after a miss (MissRules.ladder_step): a nudge; on the second miss a different, similar question
+## worked step by step (then the child goes back to their own); after that the narrowed hint.
+func _miss_hint(ans) -> String:
+	if MissRules.ladder_step(misses) == "worked":
+		var twin := Content.near_twin(activity)
+		if not twin.is_empty():
+			return "%s %s %s" % [Worked.LEAD, Story.ask(twin), Worked.steps(twin)]
+	return Story.hint(activity, ans, misses)
+
+
+var warmup_answers := 0
+
+
+## A warm-up answer: never right or wrong, the same thank-you either way, straight on to the next question.
+func _warmup_answer(correct: bool) -> void:
+	Game.record(activity, correct)
+	var thanks := WarmupRun.ack(warmup_answers)
+	warmup_answers += 1
+	next_activity()
+	if hint_label.text == "":
+		hint_label.text = thanks
+		_show_hint(true)
 
 
 func _nudge_board() -> void:

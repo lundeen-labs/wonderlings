@@ -222,3 +222,31 @@ static func side_label(side) -> String:
 	if side is Dictionary:
 		return "%d %s %d" % [side.a, side.op, side.b]
 	return str(side)
+
+
+## The near twin of a question (web content/twin.ts): a different, similar question the animal works step by
+## step after a second miss, before the child goes back to their own. Same type and skills, the nearest item
+## on that ladder (content order) that poses a different problem; {} when there is none.
+static func near_twin(item: Dictionary, pool: Array = []) -> Dictionary:
+	var from := pool if not pool.is_empty() else all_items()
+	var ladder := from.filter(func(c): return c.type == item.type and c.skills == item.skills)
+	var at := -1
+	for i in ladder.size():
+		if ladder[i].id == item.id:
+			at = i
+	var best := {}
+	var best_d := INF
+	for i in ladder.size():
+		var c: Dictionary = ladder[i]
+		var d := float(i if at < 0 else absi(i - at))
+		if c.id != item.id and _problem(c) != _problem(item) and d < best_d:
+			best = c
+			best_d = d
+	return best
+
+
+## The problem an item poses, without its id, as text.
+static func _problem(item: Dictionary) -> String:
+	var keys := item.keys().filter(func(k): return k != "id")
+	keys.sort()
+	return JSON.stringify(keys.map(func(k): return [k, item[k]]))

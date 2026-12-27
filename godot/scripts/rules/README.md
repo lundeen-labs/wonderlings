@@ -14,9 +14,12 @@ Snake_case here; the fixture keeps the web's camelCase and the test's dispatcher
 - `check_rules.gd`, `check_rules.gd.uid` — `CheckRules` (web `rules/checks.ts`): the checks at 7, 21 and 56 days, the failed-check P(known), due checks oldest first, an old save's first check from the retired half-life.
 - `share_rules.gd`, `share_rules.gd.uid` — `ShareRules` (web `rules/share.ts`, `mix.ts`, `rounds.ts`): at most 1 review in 5, implicit review, build or pick, mixing a held look-alike, practice rounds.
 - `think_rules.gd`, `think_rules.gd.uid` — `ThinkRules` (web `rules/thinking.ts`): about 1 question in 5 is a thinking question, its step, form and line.
+- `warmup_run.gd`, `warmup_run.gd.uid` — `WarmupRun`: the math warm-up in play from `data/warmup.json`, owed only by a child with no progress; saves math's start, `warmup_done`, the answers as kind `warmup` and the probably-known seeds with their spot questions.
+- `play_book.gd`, `play_book.gd.uid` — `PlayBook`: one child at one place (web `shell/session.ts` and its pickers): the warm-up, a due check at most once in 5 (not first), practice by band plus level and build costs, about 1 in 5 a thinking question (K-1 form); records each answer by kind into the profile's `levels` (with peaks), `checks` and `attempts`; an old save's mastered skill gets its first check once.
 - `miss_rules.gd`, `miss_rules.gd.uid` — `MissRules` (web `player/lifecycle.ts` `ladderStep`, `rules/miss.ts`, `closest.ts`, `cpa.ts`): nudge, worked twin, narrowed; the offers; the skill underneath; objects, pictures, numbers; the closest row.
 
 ## Progress Log
 
 ### 2026-12-27
 - Added the folder: Godot runs all 158 shared rule cases (`test/test_rule_cases.gd`).
+- Added `warmup_run.gd` and `play_book.gd`: Godot plays by the rules (`test/test_rule_wiring.gd`).

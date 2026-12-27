@@ -1,0 +1,233 @@
+class_name PlayBook
+extends RefCounted
+## One child's play at one place, by the step 3 rules (web shell/session.ts, sessionPick.ts, sessionLevels.ts,
+## sessionChecks.ts). Writes straight into the active profile's tables (SaveFile.profile_table), so the next
+## save keeps them. Picks: the warm-up while it is owed, then a due check at most once in any 5 questions
+## (never the first question when the place has new work), then practice by the band plus the place's level
+## cost and the build share, with about 1 question in 5 a thinking question. Records each answer by its kind.
+
+## What each kind of answer feeds (web design section 3.13). The attempt log takes every kind.
+const FEEDS := {
+	"practice": {"level": true, "bkt": true, "checks": true},
+	"check": {"level": false, "bkt": true, "checks": true},
+	"thinking": {"level": false, "bkt": false, "checks": false},
+	"warmup": {"level": false, "bkt": false, "checks": false},
+}
+const SUBJECT := "math"
+
+var profile: Dictionary
+var mastery: Dictionary
+var region_id: String
+var place_rows: Array
+var current: Dictionary = {}
+## True when the answer before the current question moved its skill's level up (a drop is never reported).
+var level_up := false
+var warmup: WarmupRun = null
+var _warmup_checked := false
+var _served: Array = []
+var _modes: Array = []
+var _used_steps: Array = []
+var _since_thinking := 0
+var _windows := {}
+
+
+## Open a place's book over a profile and the live mastery. A mastered skill with no check row gets its
+## first check once (web checkFromLegacy; Godot saves held no dates, so it is due now). Returns the book.
+static func open(p_profile: Dictionary, p_mastery: Dictionary, p_region: String, now: int) -> PlayBook:
+	var book := PlayBook.new()
+	book.profile = p_profile
+	book.mastery = p_mastery
+	book.region_id = p_region
+	book.place_rows = ActivityData.for_place(p_region)
+	var checks := SaveFile.profile_table(p_profile, "checks")
+	for skill in p_mastery.keys():
+		if not checks.has(skill):
+			var row := CheckRules.from_legacy({"skill": skill, "p_known": float(p_mastery[skill])}, now)
+			if not row.is_empty():
+				checks[skill] = row
+	return book
+
+
+## The place's own skills.
+func place_skills() -> Array:
+	return Skills.region(region_id).get("skills", [])
+
+
+## Math's start level: the warm-up's, else from the grade picked (one notch easier), else inferred from what
+## the child holds, else NONE (play the easiest first).
+func subject_start() -> int:
+	var saved := LevelRules.level_index(SaveFile.profile_table(profile, "subject_start").get(SUBJECT))
+	if saved != LevelRules.NONE:
+		return saved
+	var pick: Variant = profile.get("grade_picked")
+	if pick != null:
+		return WarmupRules.play_start(WarmupRules.start_level_for_pick(pick))
+	if mastery.is_empty():
+		return LevelRules.NONE
+	var held := func(s): return float(mastery.get(s, 0.0)) >= Rules.real("MASTERY_THRESHOLD")
+	return WarmupRules.inferred_start(WarmupRun.jungle_skills(), held)
+
+
+## The saved level rows as the rules read them: [{skill, level, set_at, peak?}].
+func level_rows() -> Array:
+	var out := []
+	var levels := SaveFile.profile_table(profile, "levels")
+	for skill in levels.keys():
+		var r: Variant = levels[skill]
+		if r is Dictionary:
+			var row: Dictionary = r.duplicate()
+			row["skill"] = skill
+			row["set_at"] = int(r.get("set_at", 0))
+			out.append(row)
+	return out
+
+
+## The level the place plays at now.
+func target() -> int:
+	return LevelRules.place_target(place_skills(), level_rows(), subject_start())
+
+
+## The grade of the place's row an item belongs to, or "".
+func grade_of(item: Dictionary) -> String:
+	var skill: String = item.skills[0]
+	for row in place_rows:
+		if row.skill == skill or skill in (row.get("covers", []) as Array):
+			return str(row.grade)
+	return ""
+
+
+## An item's extra choice cost: the place's level, and a pick question while building is short of half.
+func cost(item: Dictionary) -> float:
+	var pick := Rules.real("BUILD_PICK_COST") if ShareRules.build_preferred(_modes) and ShareRules.answer_mode(item) == "pick" else 0.0
+	return LevelRules.level_cost(grade_of(item), target()) + pick
+
+
+## The kind the item was served as ("practice" for an item the book did not serve).
+func kind_of(item: Dictionary) -> String:
+	return str(current.kind) if not current.is_empty() and current.item.id == item.id else "practice"
+
+
+## The next question: {item, kind, thinking?: {step, line, form}}, or {} when nothing is left.
+func pick(recent: Array, rng: RandomNumberGenerator, bypass: bool, now: int) -> Dictionary:
+	if not _warmup_checked:
+		_warmup_checked = true
+		if WarmupRun.needed(profile, mastery):
+			warmup = WarmupRun.new(profile.get("grade_picked"))
+	if warmup != null:
+		var w := warmup.next_item()
+		if not w.is_empty():
+			return _note({"item": w, "kind": "warmup"})
+	var practice := Mastery.select_next(region_id, mastery, recent, rng, bypass, cost)
+	var review := _pick_check(recent, now)
+	if not review.is_empty() and (practice.is_empty() or (not _served.is_empty() and ShareRules.review_allowed(_served))):
+		return _note({"item": review, "kind": "check"})
+	if practice.is_empty():
+		return _note({})
+	var thinking := _thinking_for(practice)
+	if thinking.is_empty():
+		return _note({"item": practice, "kind": "practice"})
+	return _note({"item": practice, "kind": "thinking", "thinking": thinking})
+
+
+## A question for the oldest due check among the place's items (cheapest first, then by id), or {}.
+func _pick_check(recent: Array, now: int) -> Dictionary:
+	var rows := SaveFile.profile_table(profile, "checks").values().filter(func(r): return r is Dictionary)
+	for row in CheckRules.due(rows, now):
+		var items := Mastery.region_items(region_id).filter(func(c): return row.skill in c.skills and not (c.id in recent))
+		items.sort_custom(func(a, b): return cost(a) < cost(b) or (cost(a) == cost(b) and str(a.id) < str(b.id)))
+		if not items.is_empty():
+			return items[0]
+	return {}
+
+
+## The thinking question a practice question carries on its turn (the K-1 form only, as on the web).
+func _thinking_for(item: Dictionary) -> Dictionary:
+	if not ThinkRules.thinking_slot(_since_thinking, "practice"):
+		return {}
+	var grade := grade_of(item)
+	var row: Dictionary = {}
+	for r in place_rows:
+		if r.grade == grade:
+			row = r
+	if grade == "" or row.is_empty() or ThinkRules.thinking_form(grade) != "tap_or_move":
+		return {}
+	var check: Variant = SaveFile.profile_table(profile, "checks").get(item.skills[0])
+	var held: bool = check is Dictionary and bool(check.get("ever_held", false))
+	var step := ThinkRules.thinking_step(grade, held, _used_steps, false)
+	_used_steps.append(step)
+	return {"step": step, "line": ThinkRules.thinking_line(step, str(row.child_thinks)), "form": "tap_or_move"}
+
+
+func _note(served: Dictionary) -> Dictionary:
+	current = served
+	if served.is_empty():
+		return served
+	_served.append(served.kind)
+	_modes.append(ShareRules.answer_mode(served.item))
+	if served.kind == "thinking":
+		_since_thinking = 0
+	elif served.kind == "practice":
+		_since_thinking += 1
+	return served
+
+
+## Record one answer (first try) by the kind it was served as; returns the skills that just became mastered.
+func record(item: Dictionary, correct: bool, now: int) -> Array:
+	var kind := kind_of(item)
+	var feeds: Dictionary = FEEDS.get(kind, FEEDS.practice)
+	level_up = false
+	if kind == "warmup" and warmup != null:
+		warmup.answer(item, correct, now)
+		if warmup.done():
+			warmup.finish(profile, mastery, now)
+			warmup = null
+		return []
+	SaveFile.profile_attempts(profile).append({"id": item.id, "skills": item.skills, "correct": correct, "ts": now, "kind": kind})
+	var newly: Array = Mastery.record(mastery, item, correct) if feeds.bkt else []
+	if feeds.checks:
+		_record_checks(item, kind, correct, now)
+	if feeds.level:
+		level_up = _record_level(item, correct, now) == "up"
+	return newly
+
+
+## The check schedule (web sessionChecks.ts record): a check answer moves its skills' rows; a right practice
+## answer passes the due skills it also uses; a skill reaching step one gets its check in 7 days.
+func _record_checks(item: Dictionary, kind: String, correct: bool, now: int) -> void:
+	var checks := SaveFile.profile_table(profile, "checks")
+	var due := CheckRules.due(checks.values().filter(func(r): return r is Dictionary), now)
+	if kind == "check":
+		for row in due.filter(func(r): return r.skill in item.skills):
+			var next := CheckRules.after_answer(row, correct, now)
+			checks[row.skill] = next
+			if row.stage == "check3" and next.stage == "learning":
+				mastery[row.skill] = CheckRules.p_known_after_failed_check(float(mastery.get(row.skill, 0.0)))
+	elif correct:
+		var skill: String = item.skills[0]
+		var due_skills := due.map(func(r): return r.skill)
+		for s in ShareRules.implicit_review(item.skills, skill, due_skills, Skills.prerequisites(skill), null):
+			checks[s] = CheckRules.after_answer(checks[s], true, now)
+	for s in item.skills:
+		var row: Variant = checks.get(s)
+		var held := float(mastery.get(s, 0.0)) >= Rules.real("MASTERY_THRESHOLD")
+		if held and (not (row is Dictionary) or row.stage == "learning"):
+			checks[s] = CheckRules.on_held(s, now)
+
+
+## The level window (practice only): the level moves by the rules and is saved with its peak.
+func _record_level(item: Dictionary, correct: bool, now: int) -> Variant:
+	var skill: String = item.skills[0]
+	var levels := SaveFile.profile_table(profile, "levels")
+	var saved: Dictionary = levels.get(skill, {}) if levels.get(skill) is Dictionary else {}
+	var level := LevelRules.level_index(saved.get("level"))
+	if level == LevelRules.NONE:
+		level = target()
+	if level == LevelRules.NONE:
+		return null
+	var move := LevelRules.after_answer(level, _windows.get(skill, []), {"item": item.id, "right": correct})
+	_windows[skill] = move.window
+	if move.moved == null:
+		return null
+	var before := saved if not saved.is_empty() else {"level": LevelRules.level_text(level)}
+	levels[skill] = {"level": LevelRules.level_text(move.level), "set_at": now, "peak": LevelRules.peak_after(before, move.level)}
+	return move.moved

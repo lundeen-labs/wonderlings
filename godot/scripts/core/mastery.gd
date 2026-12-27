@@ -80,10 +80,8 @@ static func playable(items: Array, mastery: Dictionary, bypass := false) -> Arra
 	return out
 
 
-## Pick the next activity for a region: closest predicted success to the band
-## centre, random among ties, never one of the recent items if avoidable.
-static func select_next(region_id: String, mastery: Dictionary, recent: Array,
-		rng: RandomNumberGenerator, bypass := false) -> Dictionary:
+## Every item that exercises one of a region's skills, in content order.
+static func region_items(region_id: String) -> Array:
 	var region_skills: Array = Skills.region(region_id).get("skills", [])
 	var in_region := []
 	for it in Content.all_items():
@@ -91,7 +89,15 @@ static func select_next(region_id: String, mastery: Dictionary, recent: Array,
 			if s in region_skills:
 				in_region.append(it)
 				break
-	var pool := playable(in_region, mastery, bypass)
+	return in_region
+
+
+## Pick the next activity for a region: closest predicted success to the band
+## centre plus `cost` (step 3: the place's level and the build share, rules/play_book.gd),
+## random among ties, never one of the recent items if avoidable.
+static func select_next(region_id: String, mastery: Dictionary, recent: Array,
+		rng: RandomNumberGenerator, bypass := false, cost := Callable()) -> Dictionary:
+	var pool := playable(region_items(region_id), mastery, bypass)
 	if pool.is_empty():
 		return {}
 	var fresh := pool.filter(func(it): return not (it.id in recent))
@@ -104,7 +110,7 @@ static func select_next(region_id: String, mastery: Dictionary, recent: Array,
 		var total := 0.0
 		for s in it.skills:
 			total += predict(p_known(mastery, s))
-		var dist := absf(total / it.skills.size() - target)
+		var dist := absf(total / it.skills.size() - target) + (float(cost.call(it)) if cost.is_valid() else 0.0)
 		if dist < best_dist - TIE_EPS:
 			best_dist = dist
 			ties = [it]

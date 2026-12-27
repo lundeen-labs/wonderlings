@@ -94,6 +94,7 @@ func _autoplay(region: String, shot: String) -> void:
 	Game.play_motion = true
 	if region != "number_meadow":
 		Game.bypass_locks = true
+	SaveFile.profile_table(Game.active_profile(), "warmup_done")["math"] = true  # the shots show play, not the warm-up
 	await _frames(20)
 	await _shot(shot + "_map.png")
 	if current is WorldMap:

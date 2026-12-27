@@ -12,6 +12,7 @@ GUT (`GutTest`) automated test suite verifying core BKT logic, every manipulativ
 - `test_lands.gd`, `test_lands.gd.uid` — All 14 moving lands load, every animal stays on screen at four screen shapes, taps get a hello, calm mode holds the land still.
 - `test_parity.gd`, `test_parity.gd.uid` — Verifies `godot/data/*.json` parity with TypeScript exports, `activities.json` included (version 1, 204 rows).
 - `test_rule_cases.gd`, `test_rule_cases.gd.uid` — Every shared rule case (`data/rule_cases.json`, from the web's `rules/cases.json`) through Godot's rules; fails when a function has no dispatcher or a case did not run (`scripts/godot-rules.test.ts` checks both runners' tables).
+- `test_rule_wiring.gd`, `test_rule_wiring.gd.uid` — The rules in play: the warm-up (staircase, start, seeds, never right or wrong, never for a child with progress), an old mastered skill's first check with mastery kept, a due check never first and at most 1 in 5, implicit review, a failed check keeping the Wonderling, the 7-day check at step one, levels up and down with the peak, thinking answers touching nothing, 1 in 5 thinking, the worked twin on miss 2.
 - `test_rules_constants.gd`, `test_rules_constants.gd.uid` — `rules.json` loads with every rule tagged; Godot's kept constants (BKT priors, success band, no-repeat window, mastery bar) equal it; the level scale; an answer mode for every question kind.
 - `test_save_migration.gd`, `test_save_migration.gd.uid` — The one-time copy of the legacy Mathlings save to `user://wonderlings_save.json`.
 - `test_save_rules.gd`, `test_save_rules.gd.uid` — Step 3's profile tables (`levels`, `checks`, `subject_start`, `warmup_done`, typed `attempts`) with no version bump: a step 2 profile loads with every key kept, the tables round-trip, a table of another shape moves into `extra`.
@@ -22,7 +23,7 @@ GUT (`GutTest`) automated test suite verifying core BKT logic, every manipulativ
 ## Progress Log
 
 ### 2026-12-27 (step 3)
-- Added `test_rule_cases.gd` (all 158 shared rule cases), `test_rules_constants.gd` and `test_save_rules.gd`.
+- Added `test_rule_cases.gd` (all 158 shared rule cases), `test_rules_constants.gd`, `test_save_rules.gd` and `test_rule_wiring.gd`; the suite is 128.
 
 ### 2026-12-27
 - Added `test_activities.gd` (7 tests) and an activity-list check in `test_parity.gd`; the suite is 91.
