@@ -51,15 +51,15 @@ export function initialPhase(): ActivityPhase {
 }
 
 /**
- * Hint-ladder policy. HARD INVARIANT (spec §8): the first miss never auto-solves
- * — `ladderStep(1) !== "worked"`. Mapping: <=1 nudge, 2 strategy, 3 narrowed,
- * >= WORKED_EXAMPLE_THRESHOLD (4) worked. So a child always sees three lighter
- * scaffolds before a fully worked example.
+ * Hint-ladder policy (step 3, changed on purpose). HARD INVARIANT (spec §8): the first miss never auto-solves —
+ * `ladderStep(1) !== "worked"`. Mapping: <=1 nudge (what went wrong, pointing at the part, with the diagnosed
+ * correction; never the answer), 2 (= WORKED_EXAMPLE_THRESHOLD) worked, shown on a different, similar question
+ * (`content/twin.ts`, `player/useMissBeats.ts`), then back to the child's own; 3+ narrowed. `strategy` stays in
+ * the content library for the help button.
  */
 export function ladderStep(missCount: number): HintStep {
+  if (missCount > WORKED_EXAMPLE_THRESHOLD) return "narrowed";
   if (missCount >= WORKED_EXAMPLE_THRESHOLD) return "worked";
-  if (missCount >= 3) return "narrowed";
-  if (missCount >= 2) return "strategy";
   return "nudge";
 }
 

@@ -11,6 +11,9 @@ import { CONTINUE_ARM_MS } from "./feedback/FeedbackBeat";
 import { ClockContext, createManualClock } from "../game/characters/clock";
 import TenFrame from "../manipulatives/TenFrame";
 import NumberLine from "../manipulatives/NumberLine";
+import { CONTENT } from "../content/index";
+import { nearTwin } from "../content/twin";
+import { selectHint } from "./hints";
 
 // speakPrompt/stopSpeaking are spied so we can assert narration without a real
 // Web Speech API; the sound effects are spied on the facade.
@@ -561,7 +564,22 @@ describe("ActivityPlayer — CPA tiers on the real renderers", () => {
     expect(correction()).toHaveTextContent("So close");
     fireEvent.click(screen.getByTestId("tenframe-done"));
     expect(correction()).toBeNull();
-    expect(screen.getByTestId("hint-panel")).toHaveAttribute("data-hint-step", "strategy");
+    expect(screen.getByTestId("hint-panel")).toHaveAttribute("data-hint-step", "worked"); // step 3: the second miss works a similar question
+  });
+
+  it("works a different, similar question on the second miss, then the child goes back to their own", () => {
+    const own = CONTENT.find((c) => c.type === "ten_frame_build" && c.target > 3);
+    if (!own) throw new Error("no ten-frame item");
+    play(own);
+    const berry = screen.getAllByTestId("entity-node")[0];
+    fireEvent.keyDown(berry, { key: "Enter" });
+    fireEvent.keyDown(berry, { key: "Enter" });
+    fireEvent.click(screen.getByTestId("tenframe-done"));
+    fireEvent.click(screen.getByTestId("tenframe-done"));
+    const twin = nearTwin(own);
+    expect(screen.getByTestId("worked-twin")).toHaveTextContent("Let's do one like it");
+    expect(screen.getByTestId("hint-panel")).toHaveTextContent(selectHint(twin ?? own, "worked").caption);
+    expect(screen.getByTestId("hint-panel")).not.toHaveTextContent(selectHint(own, "worked").caption);
   });
 
   it("Done on an untouched board opens a nudge instead of grading a miss", () => {

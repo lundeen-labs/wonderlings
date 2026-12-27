@@ -5,8 +5,9 @@ import { gradeAnswer, type Answer, type Grade } from "./kernel"; // the one grad
 import { AutoCommitContext } from "./autoCommit"; // lets a correct, settled board answer by itself
 import { getRenderer } from "./registry";
 import { useActivityMachine } from "./useActivityMachine";
+import { useMissBeats } from "./useMissBeats";
 import { FeedbackBeat } from "./feedback/FeedbackBeat";
-import { HintPanel } from "./feedback/HintPanel";
+import { WorkedTwin } from "./feedback/WorkedTwin"; // the hint panel, working a similar question after a second miss
 import { CorrectionPanel } from "./feedback/CorrectionPanel";
 import { CalmBreath } from "./feedback/CalmBreath"; // the third-miss breath, offered by the place's guide
 import { selectHint } from "./hints";
@@ -350,6 +351,7 @@ export function ActivityPlayer({
   // Counts every hint that begins (a miss, or Done on an untouched board, which hints without a miss),
   // so the hint bubble opens for each one.
   const [hintSerial, setHintSerial] = useState(0);
+  const beats = useMissBeats(activity); // the near twin the second miss works
   useEffect(() => {
     if (phase.name === "hinting") setHintSerial((n) => n + 1); // a new hinting phase object = a new hint
   }, [phase]);
@@ -381,8 +383,9 @@ export function ActivityPlayer({
   // and the board-specific correction ("recount your hops") is held back; the
   // grade and its misconception tag are unchanged, only the words on screen differ.
   const onPad = cpaLevel === "abstract" && isSpatialActivity(activity);
-  const rung = phase.name === "hinting" ? selectHint(activity, phase.step) : null;
-  const hint = rung !== null && onPad ? abstractHint(activity, rung) : rung;
+  const rungItem = phase.name === "hinting" ? beats.itemFor(phase.step) : activity; // the twin on the worked rung
+  const rung = phase.name === "hinting" ? selectHint(rungItem, phase.step) : null;
+  const hint = rung !== null && onPad ? abstractHint(rungItem, rung) : rung;
   // The guide names a misconception once: the same mistake again gets the next hint rung on its own
   // instead of the identical "So close" line a second time.
   const tagNow = phase.name === "hinting" ? phase.misconceptionTag : undefined;
@@ -401,7 +404,7 @@ export function ActivityPlayer({
     phase.name === "hinting" ? (
       <>
         {correction && <CorrectionPanel correction={correction} audioEnabled={audioEnabled} onSpeak={speak} />}
-        {hint && <HintPanel key={hintSerial} hint={hint} audioEnabled={audioEnabled} onSpeak={correction ? undefined : speak} onReplay={speak ? () => speak(correction ? `${correction.speech} ${hint.speech}` : hint.speech) : undefined} />}
+        {hint && <WorkedTwin twin={rungItem !== activity} key={hintSerial} hint={hint} audioEnabled={audioEnabled} onSpeak={correction ? undefined : speak} onReplay={speak ? () => speak(correction ? `${correction.speech} ${hint.speech}` : hint.speech) : undefined} />}
         {hintMisses >= 3 && <CalmBreath speaker={guide} motion={motion} />}
         {cpaLevel !== "concrete" && (isSpatialActivity(activity) || activity.type === "fact_recall") && (
           <button

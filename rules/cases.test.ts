@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import type { ActivityGrade } from "../core/grade";
 import type { Activity, CpaLevel, SkillId } from "../core/types";
+import { ladderStep } from "../player/lifecycle";
 import fixture from "./cases.json";
 import { type CheckRow, checkAfterAnswer, checkFromLegacy, dueChecks, learnedForGood, onHeld } from "./checks";
 import { closestActivity } from "./closest";
@@ -67,6 +68,7 @@ export const DISPATCH: Record<string, (input: Json) => unknown> = {
   roundEnds: (i) => ({ ends: roundEnds(i.elapsedMs, i.answered) }),
   roundOffered: (i) => ({ offered: roundOffered("any", i.kind, i.held, i.offered) }),
   levelTrace: (i) => levelTrace(i as Script),
+  ladderStep: (i) => ({ step: ladderStep(i.misses) }),
 };
 
 describe("shared rule cases (rules/cases.json, also run by Godot)", () => {

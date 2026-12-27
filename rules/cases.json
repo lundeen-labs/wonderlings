@@ -32,7 +32,8 @@
     "thinkingForm",
     "roundEnds",
     "roundOffered",
-    "levelTrace"
+    "levelTrace",
+    "ladderStep"
   ],
   "cases": [
     {
@@ -6313,6 +6314,46 @@
             "right": false
           }
         ]
+      }
+    },
+    {
+      "id": "the first miss is a nudge, never worked",
+      "fn": "ladderStep",
+      "in": {
+        "misses": 1
+      },
+      "out": {
+        "step": "nudge"
+      }
+    },
+    {
+      "id": "second miss is a worked twin",
+      "fn": "ladderStep",
+      "in": {
+        "misses": 2
+      },
+      "out": {
+        "step": "worked"
+      }
+    },
+    {
+      "id": "after the twin, narrowed",
+      "fn": "ladderStep",
+      "in": {
+        "misses": 3
+      },
+      "out": {
+        "step": "narrowed"
+      }
+    },
+    {
+      "id": "a hint with no miss is a nudge",
+      "fn": "ladderStep",
+      "in": {
+        "misses": 0
+      },
+      "out": {
+        "step": "nudge"
       }
     }
   ]

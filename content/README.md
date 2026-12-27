@@ -2,6 +2,7 @@
 
 The curriculum as typed data.
 
+- `twin.ts`, `twin.test.ts` — the near twin of a question (step 3): a different, similar question on the same board and skills, nearest on the skill's ladder (an endless item gets a fresh one from its slot), worked after a second miss.
 - `schema.ts`, `schema.test.ts` — Zod schema for `Activity`, with a compile-time consistency check against `core/types`.
 - `generators.ts`, `generators.test.ts` — programmatic item families (ten-frame, make-ten, fact recall, base-ten, balance).
 - `balance.ts` — a balance item's key, sides and labels (true/false items, the box on either side, stones already on the pan).

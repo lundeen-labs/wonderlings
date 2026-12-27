@@ -44,10 +44,9 @@ describe("selectHint", () => {
 describe("ladderStep (re-exported from lifecycle)", () => {
   it("maps miss count to the right rung", () => {
     expect(ladderStep(1)).toBe("nudge");
-    expect(ladderStep(2)).toBe("strategy");
+    expect(ladderStep(2)).toBe("worked"); // step 3: the second miss works a similar question
     expect(ladderStep(3)).toBe("narrowed");
-    expect(ladderStep(4)).toBe("worked");
-    expect(ladderStep(7)).toBe("worked");
+    expect(ladderStep(7)).toBe("narrowed");
   });
 
   it("never auto-solves the first miss (spec §8 hard invariant)", () => {

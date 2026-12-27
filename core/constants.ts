@@ -30,12 +30,12 @@ export const SUCCESS_BAND = R.SUCCESS_BAND;
 export const MASTERY_MIN_ITEMS = R.MASTERY_MIN_ITEMS;
 
 /**
- * Miss count at which the hint ladder is allowed to escalate to a fully worked
- * example. The hard invariant (spec §8): the first miss NEVER auto-solves —
- * `ladderStep` maps 1→nudge, 2→strategy, 3→narrowed, and only >= this threshold
- * to "worked", so a child always gets at least three lighter scaffolds first.
+ * Miss count at which the hint ladder works an example (step 3, changed on purpose on 2026-12-27): the second
+ * miss on a question shows a DIFFERENT, similar question (`content/twin.ts`) worked step by step, then the child
+ * goes back to their own. The hard invariant stays (spec §8): the first miss never auto-solves; `ladderStep` maps
+ * 1→nudge (with the diagnosed correction), 2→worked twin, 3+→narrowed. From rules/constants.ts.
  */
-export const WORKED_EXAMPLE_THRESHOLD = 4;
+export const WORKED_EXAMPLE_THRESHOLD = R.WORKED_EXAMPLE_THRESHOLD;
 
 /**
  * Celebration-beat durations (ms). The crux of the "not a flashcard" fix: after a

@@ -39,13 +39,13 @@ describe("activity lifecycle", () => {
     });
   });
 
-  it("a second wrong commit escalates the ladder step and increments again", () => {
+  it("a second wrong commit works a similar question (changed on purpose in step 3) and increments again", () => {
     let phase: ActivityPhase = reduceActivity(initialPhase(), { type: "PROMPT_DONE" });
     phase = reduceActivity(phase, { type: "COMMIT", grade: WRONG }); // miss 1 -> nudge
-    phase = reduceActivity(phase, { type: "COMMIT", grade: WRONG }); // miss 2 -> strategy
+    phase = reduceActivity(phase, { type: "COMMIT", grade: WRONG }); // miss 2 -> worked (on a near twin)
     expect(phase).toEqual({
       name: "hinting",
-      step: "strategy",
+      step: "worked",
       misconceptionTag: "off_by_one",
       missCount: 2,
     });
@@ -61,13 +61,13 @@ describe("activity lifecycle", () => {
     if (phase.name === "hinting") expect(phase.step).not.toBe("worked");
   });
 
-  it("ladderStep maps 1->nudge, 2->strategy, 3->narrowed, >=threshold->worked", () => {
+  it("ladderStep maps 1->nudge, 2 (the threshold)->worked twin, 3+->narrowed (step 3)", () => {
+    expect(WORKED_EXAMPLE_THRESHOLD).toBe(2);
     expect(ladderStep(0)).toBe("nudge");
     expect(ladderStep(1)).toBe("nudge");
-    expect(ladderStep(2)).toBe("strategy");
+    expect(ladderStep(2)).toBe("worked");
     expect(ladderStep(3)).toBe("narrowed");
-    expect(ladderStep(WORKED_EXAMPLE_THRESHOLD)).toBe("worked");
-    expect(ladderStep(WORKED_EXAMPLE_THRESHOLD + 5)).toBe("worked");
+    expect(ladderStep(8)).toBe("narrowed");
   });
 
   it("HINT_REQUESTED does not count as a miss", () => {
@@ -100,14 +100,13 @@ describe("activity lifecycle", () => {
   it("a wrong commit from hinting escalates the ladder and increments missCount", () => {
     let phase: ActivityPhase = reduceActivity(initialPhase(), { type: "PROMPT_DONE" });
     phase = reduceActivity(phase, { type: "COMMIT", grade: WRONG }); // miss 1 -> nudge
-    phase = reduceActivity(phase, { type: "COMMIT", grade: WRONG }); // miss 2 -> strategy
+    phase = reduceActivity(phase, { type: "COMMIT", grade: WRONG }); // miss 2 -> worked twin
     phase = reduceActivity(phase, { type: "COMMIT", grade: WRONG }); // miss 3 -> narrowed
-    phase = reduceActivity(phase, { type: "COMMIT", grade: WRONG }); // miss 4 -> worked
     expect(phase).toEqual({
       name: "hinting",
-      step: "worked",
+      step: "narrowed",
       misconceptionTag: "off_by_one",
-      missCount: 4,
+      missCount: 3,
     });
   });
 
