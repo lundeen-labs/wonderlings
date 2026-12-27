@@ -41,8 +41,7 @@
  * panel's text already says what to do.
  */
 
-import { sceneRoomInBox, useBoardFitBox } from "./boardFit"; // the play screen's fit box
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Activity, HintHighlight } from "../core/types";
 import type { SceneTier } from "../scenes/tier";
 import type { UseInteractionResult } from "../interaction/useInteraction";
@@ -59,18 +58,13 @@ import { PALETTE } from "./palette";
 import { STATE_DURATION_MS } from "./characters";
 import "./jungle.css";
 import { artTransform, pieceShadow, pieceTransform, usePhysics, type LeverView, type StageLever } from "./usePhysics";
-import { matchesMedia, SHORT_SCREEN_QUERY } from "./viewport";
+import { useStageFit } from "./useStageFit"; // the fitted scale
 
 /** Scene-px floor for layout bounds. */
 const MIN_HIT = 44;
 /** Every piece takes at least this big a press on screen, in CSS px, whatever the board's scale. */
 const MIN_HIT_PX = 56;
 const PAD = 14;
-const MAX_SCALE = 2;
-/** Height a sideways phone spends outside the board: page padding (32), board padding (8), Done row (72), slack (16). */
-const SHORT_SCREEN_CHROME_PX = 128;
-/** The smallest scale a board is drawn at; hit boxes grow to stay 56 px on screen below 1 (see hitMin). */
-const MIN_FIT_SCALE = 0.3;
 /** When the celebration's second confetti burst goes off. */
 const ENCORE_MS = 1100;
 /** Gap between a highlighted slot's edge and its hint ring (scene px). */
@@ -277,40 +271,8 @@ export default function Stage({
     () => sceneBounds(scene.entities.values(), scene.snaps, decorBounds),
     [scene],
   );
-  const outerRef = useRef<HTMLDivElement>(null);
+  const { outerRef, scale, outerW } = useStageFit(bounds); // the scale that fits the board to its room
   const innerRef = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(1);
-  const [outerW, setOuterW] = useState(0);
-  const fitBox = useBoardFitBox(); // the play screen's fit box, if this board sits in one
-  useLayoutEffect(() => {
-    const el = outerRef.current;
-    if (!el) return;
-    const fit = () => {
-      const w = el.clientWidth;
-      if (!w) return;
-      setOuterW(w);
-      const byWidth = w / bounds.w;
-      const box = fitBox?.current; // the box the whole board must fit inside, when the screen provides one
-      const room = box ? sceneRoomInBox(box, el) : null; // the height left for the scene in that box
-      let byHeight: number; // the largest scale the height allows
-      if (room !== null) {
-        byHeight = room / bounds.h; // fill the box exactly: no scrolling, Done always on screen
-      } else {
-        // No box: estimate from the window. Half of it leaves room for the prompt and Done on a tablet;
-        // on a sideways phone the board takes the height left after the padding and the Done button.
-        const vh = typeof window !== "undefined" ? window.innerHeight : 0; // window height
-        const boardHeight = matchesMedia(SHORT_SCREEN_QUERY) ? vh - SHORT_SCREEN_CHROME_PX : vh * 0.5; // estimated room
-        byHeight = vh > 0 ? Math.max(0, boardHeight) / bounds.h : Infinity;
-      }
-      setScale(Math.max(MIN_FIT_SCALE, Math.min(MAX_SCALE, byWidth, byHeight))); // never so small the pieces vanish
-    };
-    fit();
-    if (typeof ResizeObserver === "undefined") return;
-    const ro = new ResizeObserver(fit); // refit when the stage or its box changes size (rotation, a bubble, the keyboard)
-    ro.observe(el);
-    if (fitBox?.current) ro.observe(fitBox.current);
-    return () => ro.disconnect();
-  }, [bounds, fitBox]);
 
   // Hit boxes are sized in scene px, so a board drawn at 60% needs bigger ones to stay 56 px on
   // screen. Never under 56 scene px either: that is the CSS floor every button already has.
@@ -398,7 +360,7 @@ export default function Stage({
     };
     raf.current = requestAnimationFrame(tick);
     outerRef.current?.setAttribute("data-particles", "live");
-  }, [scale, bounds]);
+  }, [scale, bounds, outerRef]); // outerRef is a stable ref from useStageFit
   useEffect(
     () => () => {
       if (raf.current !== null) cancelAnimationFrame(raf.current);
@@ -408,7 +370,10 @@ export default function Stage({
 
   // ---- physics: how the pieces are drawn moving ----------------------------
   const physics = usePhysics({
-    scene, bounds, motion, lever,
+    scene,
+    bounds,
+    motion,
+    lever,
     origin: { x: bounds.x, y: bounds.y },
     root: outerRef,
     axisTravel: theme === "vines" && tier === "concrete" ? "swing" : "hop", // Beaker swings knot to knot on the vine; other pieces hop

@@ -4,7 +4,7 @@ Contains the visual game chrome, manipulative stage wrappers, palette tokens, ph
 
 ## Inventory
 
-- **Stage & Chrome**: `Stage.tsx`, `Stage.test.tsx`, `DoneButton.tsx`, `FruitCounter.tsx`, `PagedGrid.tsx`, `boardFit.ts`, `viewport.ts`, `guides.ts`, `guides.test.ts`, `story.ts`, `particles.ts`, `palette.ts`, `palette.test.ts`, `usePhysics.ts`, `usePhysics.test.tsx`, `game.test.ts`
+- **Stage & Chrome**: `Stage.tsx`, `Stage.test.tsx`, `DoneButton.tsx`, `FruitCounter.tsx`, `PagedGrid.tsx`, `boardFit.ts`, `useStageFit.ts` (the board's fitted scale, split out of `Stage.tsx`), `viewport.ts`, `guides.ts`, `guides.test.ts`, `story.ts`, `particles.ts`, `palette.ts`, `palette.test.ts`, `usePhysics.ts`, `usePhysics.test.tsx`, `game.test.ts`
 - **Piece, Area & Environment Art**: `art.tsx`, `gloss.tsx`, `littleMonkey.tsx`, `boards.tsx`, `bondSnapArt.tsx`, `padArt.tsx`, `gardenArt.tsx`, `garden.test.ts`, `gardenStory.ts`, `rocksArt.tsx`, `hammockArt.tsx`, `areaStory.ts`, `jungleAreas.test.ts`, `treetops.tsx`, `treetops.test.tsx`, `treetopsStory.ts`, `octopusCave.ts`, `octopusCave.test.ts`, `reef.test.ts`, `jungle.css`, `octopusCave.css`, `pieceSprites.tsx`, `pieceSprites.test.tsx`, `areaSprites.tsx`, `gardenSprites.ts`, `treetopsSprites.ts`, `caveArt.tsx`, `piece-sprites/`
 - **Subdomains**: `characters/` (sprites, state machine, LRU frame cache, backstories, roster), `environment/` (`SpriteLoop`), `physics/` (`world.ts`, `clock.ts`, `lever.ts`, `ballistic.ts`)
 

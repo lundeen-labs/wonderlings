@@ -50,7 +50,7 @@ export const LEGACY_LINE_CEILINGS = {
   "audio/soundEngine.ts": 706,
   "content/generators.ts": 437,
   "content/hintLibrary.ts": 716,
-  "game/Stage.tsx": 896,
+  "game/Stage.tsx": 860,
   "game/art.tsx": 763,
   "game/physics/world.ts": 786,
   "game/story.ts": 483,
