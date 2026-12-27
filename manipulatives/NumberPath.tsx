@@ -26,7 +26,7 @@
  *
  * Art: `game/caveArt.tsx` (SVG, reef ink style); the Blender pearl sprite plugs in at `caveSpriteUrl`.
  */
-import { useCallback, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import type { RendererProps } from "../player/kernel";
 import type { HintHighlight } from "../core/types";
 import { useInteraction } from "../interaction/useInteraction";
@@ -37,7 +37,7 @@ import type { SceneTier } from "../scenes/tier";
 import { asNumberPath, PEARL_R, PER_STRING, PITCH, pearlPos, SCENE_H, SCENE_W, windowNumbers, type PathSpec } from "./numberPathLayout";
 import AbstractPad from "./AbstractPad";
 import DoneButton from "../game/DoneButton";
-import { sceneRoomInBox, useBoardFitBox } from "../game/boardFit";
+import { usePearlScale } from "./usePearlScale"; // the path's scale, and whether it has just changed
 import { CaveLedge, ChartCell, Pearl, PearlThread, StepIcon } from "../game/caveArt";
 import { Character } from "../game/characters";
 import { MarkerPiece } from "../game/art";
@@ -49,15 +49,6 @@ import "../game/octopusCave.css";
 const INK = PALETTE.ink;
 /** Every pearl and button is at least this big on screen (CSS px). */
 const MIN_TARGET_PX = 56;
-/**
- * The smallest a pearl pitch is drawn (CSS px) when the screen is short of room: on a sideways phone, whose task
- * words keep their own band above the path, the pearls are drawn down to here rather than run off screen. Every
- * pearl's press box stays MIN_TARGET_PX, so neighbouring boxes overlap a little and a press at a pearl's centre
- * is always that pearl.
- */
-const MIN_PITCH_PX = 36;
-/** The biggest a pearl pitch is drawn (CSS px), so a tablet's path stays one calm row of pearls. */
-const MAX_PITCH_PX = 100;
 /** Scene units of ledge around the strings on each side. */
 const MARGIN_X = 16;
 const MARGIN_Y = 4;
@@ -134,32 +125,8 @@ function PearlPathBoard({
   const motion = !usePoseOnly(reducedMotion, calmMode);
   const who = pictorial ? "The marker" : "Inky";
 
-  // ---- the scale: one pitch is 56 to 100 CSS px, as wide as the card and as tall as the box allows ----
-  const outerRef = useRef<HTMLDivElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
-  const fitBox = useBoardFitBox();
-  const [pitchPx, setPitchPx] = useState(64);
-  useLayoutEffect(() => {
-    const outer = outerRef.current;
-    if (!outer) return;
-    const fit = () => {
-      const w = outer.clientWidth;
-      if (!w) return;
-      let px = (w * PITCH) / (SCENE_W + MARGIN_X * 2); // as wide as the card
-      const box = fitBox?.current;
-      const stage = stageRef.current;
-      const room = box && stage ? sceneRoomInBox(box, stage) : null; // the height left for the path
-      if (room !== null && room > 0) px = Math.min(px, (room * PITCH) / (SCENE_H + MARGIN_Y * 2));
-      setPitchPx(Math.max(MIN_PITCH_PX, Math.min(MAX_PITCH_PX, px)));
-    };
-    fit();
-    if (typeof ResizeObserver === "undefined") return;
-    const ro = new ResizeObserver(fit);
-    ro.observe(outer);
-    if (fitBox?.current) ro.observe(fitBox.current);
-    return () => ro.disconnect();
-  }, [fitBox]);
-  const scale = pitchPx / PITCH;
+  // ---- the scale: one pitch is 36 to 100 CSS px, as wide as the card and as tall as the box allows ----
+  const { outerRef, stageRef, scale, resized } = usePearlScale(SCENE_W + MARGIN_X * 2, SCENE_H + MARGIN_Y * 2);
   scene.hitMin = MIN_TARGET_PX / scale; // Inky takes a 56 px press whatever the scale
 
   // ---- where Inky is ----
@@ -283,7 +250,7 @@ function PearlPathBoard({
           <span
             aria-hidden="true"
             data-testid="inky-art"
-            className={motion && !held ? (celebrating ? "inky-swim inky-bob" : "inky-swim") : undefined}
+            className={motion && !held ? [resized ? "" : "inky-swim", celebrating ? "inky-bob" : ""].join(" ").trim() || undefined : undefined}
             style={{
               position: "absolute",
               left: px(inkyPos.x + MARGIN_X) - px(PITCH * 1.1) / 2,
@@ -360,7 +327,7 @@ function PearlPathBoard({
           aria-describedby="pearl-path-keys"
           disabled={celebrating}
           onKeyDown={onInkyKey}
-          className={motion && !held ? "inky-swim" : undefined}
+          className={motion && !held && !resized ? "inky-swim" : undefined} // a resize moves him at once, not by swimming
           style={{
             position: "absolute",
             left: px(inkyPos.x + MARGIN_X) - hitBox / 2,
