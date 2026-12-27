@@ -46,10 +46,12 @@ implementation actually come back to me".
 **Every screen fits the device it's on.** Tyler, 2026-12-27: "all designs should be should fit for all
 responsive features and technology phone tablet web etc". Play screens, lands, menus and the grown-ups'
 pages work on a phone held sideways, a phone held upright, a tablet and a computer, by touch, mouse and
-keyboard. `playwright.config.ts` has three of the sizes: 667 by 375, 1180 by 820 and 1280 by 800. Check
-an upright phone at 375 by 667 by hand, because no test covers it. The installed phone and tablet app
-only opens sideways, so upright matters in the browser. The Godot game is drawn for 1280 by 800 and
-stretches, so look at it in a phone's shape too.
+keyboard. `playwright.config.ts` has three of the sizes: 667 by 375, 1180 by 820 and 1280 by 800.
+`e2e/no-cover.spec.ts` tests play screens on upright phones too, and `npm run check:fit` measures the
+main screens on six phone sizes, upright and sideways. Run both for a changed screen, then look at it
+upright yourself at 390 by 664. The installed phone and tablet app only opens sideways, so upright
+matters in the browser. The Godot game is drawn for 1280 by 800 and stretches, so look at it in a
+phone's shape too.
 
 **Always Tyler's:** spending money, publishing or store submissions, messages to other people, new
 accounts, terms and signatures, installs or settings on his PC.

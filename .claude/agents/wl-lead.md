@@ -53,7 +53,7 @@ truly don't touch.
 
 Decide how something gets built yourself. Ask the specialist for the real ways to do it, weigh them as
 `team.md` says, pick one, write down why, and carry on. When two are close, take the one that's kinder
-to the child and easier to undo.
+to the child, then the one that's free and works without the internet, as `CLAUDE.md` asks.
 
 ## Finish
 
