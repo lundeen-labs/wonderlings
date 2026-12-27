@@ -10,6 +10,7 @@
  * counters and no padlocks.
  */
 
+import { LandLevelBadge } from "../world/LandLevelBadge"; // the child's level in the Jungle (step 3)
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ALL_AREAS_OPEN } from "../core/constants";
 import { Character } from "../game/characters";
@@ -182,6 +183,7 @@ export default function WorldMapView({
           <span data-testid="jungle-host" className="ml-1 inline-flex">
             <HostFace name={JUNGLE_HOST.name} sprite={JUNGLE_HOST.sprite} size={compact ? 22 : 30} calm={calmMode} reducedMotion /> {/* Beaker, the Jungle's host, beside its name as every land page shows its host */}
           </span>
+          {layout.name !== "portrait" && <LandLevelBadge landId="jungle" landName="Wonderlings Jungle" />} {/* the child's Jungle level, in kind; an upright phone's title has no room */}
         </h1>
         {/* the one instruction, smaller, with the child's name when there is one */}
         <p data-testid="map-greeting" className="m-0 text-sm font-bold opacity-80 md:text-base short:text-xs!">{greeting}</p>

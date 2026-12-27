@@ -9,6 +9,7 @@ Continent-scale World map and individual Land screens connecting all 14 lands vi
 - `state.ts`, `state.test.ts` — Pure World/Land derived presentation state (areas, labels, hello prompts).
 - `WorldView.tsx`, `WorldView.test.tsx` — Top-level interactive 14-land continent overview.
 - `LandView.tsx`, `LandView.test.tsx` — Individual land screen with guide cards, signposts, and voice greetings.
+- `LandLevelBadge.tsx`, `LandLevelBadge.test.tsx` — The child's level in one land, its own skills only (step 3): the highest peak, never a drop, shown in kind (a growing plant with no number through 1st grade, then a tree with the grade); on each land page's header and beside the Jungle's title held sideways.
 - `LandPainting.tsx`, `Signposts.tsx`, `Trip.tsx`, `pieces.tsx` — Live painted backdrop canvas wrapper, directional wooden signposts, transition fade, and shared subject/dot UI primitives.
 
 ## Progress Log

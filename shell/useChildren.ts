@@ -1,4 +1,5 @@
 import { type RefObject, useCallback, useRef, useState } from "react";
+import { setActiveDb } from "../persistence/activeDb"; // the playing child's database, for read-only screens
 import type { IDBPDatabase } from "idb";
 import { DB_NAME, putNameAudio, putProfile, putSetting, type WonderlingsDB } from "../persistence/db";
 import { addChild as addChildRow, FIRST_CHILD_ID, getActiveChild, listChildren, openChildDB, setActiveChild } from "../persistence/children";
@@ -25,6 +26,7 @@ export function useChildren(dbRef: RefObject<IDBPDatabase<WonderlingsDB> | null>
   const closeChild = useCallback(() => {
     if (dbRef.current && dbRef.current !== deviceRef.current) dbRef.current.close();
     dbRef.current = null;
+    setActiveDb(null);
   }, [dbRef]);
 
   /** Re-read the picker's list (after adding a child, a restore or a name or grade change). */
@@ -48,6 +50,7 @@ export function useChildren(dbRef: RefObject<IDBPDatabase<WonderlingsDB> | null>
     };
     deviceRef.current = booted.device;
     dbRef.current = booted.db;
+    setActiveDb(booted.db); // read by the land pages' level badge
     activeRef.current = booted.active;
     setKids(booted.children);
     setActiveId(booted.active.id);
@@ -63,6 +66,7 @@ export function useChildren(dbRef: RefObject<IDBPDatabase<WonderlingsDB> | null>
       closeChild();
       const { db, state } = await openChild(device, row);
       dbRef.current = db;
+      setActiveDb(db);
       activeRef.current = row;
       setActiveId(row.id);
       await setActiveChild(device, row.id);

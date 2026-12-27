@@ -6,6 +6,7 @@ Local-first storage. No accounts, no PII.
 - `learnerTypes.ts` — the v4 row shapes: `LearnerRow` (grade picked, read-aloud, held lands; step 3 adds `subjectStart`, `warmupDone`, `lastRoundCount`), `LevelRow` (v5 `peak`), `ChildRow` (no name; a random `uid` a restore matches on).
 - `children.ts`, `children.test.ts` — the children on the device: `ensureFirstChild` (child 1 = "mathlings"), `addChild` (a new `mathlings.child.<id>` database), `newChildUid` / `nextChildId` / `nextChildOrder`, `listChildren`, `getActiveChild` / `setActiveChild`, `openChildDB`. No delete.
 - `learner.ts`, `learner.test.ts` — a child's learner row (`getLearner` / `putLearner`, merged so unknown fields survive), levels (`getLevels` / `putLevel` with its peak, any skill id), checks (`getChecks` / `putCheck`) and `playedGrade` ("not sure" plays as 1st).
+- `activeDb.ts` — the playing child's open database for read-only screens (the land level badge); set and cleared by `shell/useChildren.ts`.
 - `transfer.ts`, `transfer.test.ts` — one child's JSON snapshot: `exportSnapshot` (the v3 body) and `importSnapshot` / `writeChild` (restore one child's database; unknown skill ids kept).
 - `migration.test.ts` — opens real v1, v2 and v3 databases and imports real v1, v2 and v3 backups (`fixtures/`), checking every old row is kept.
 - `fixtures/` — those real old saves (see its README).

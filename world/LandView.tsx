@@ -23,6 +23,7 @@ import { useMediaQuery } from "../game/viewport";
 import type { StoryState } from "../story/progress";
 import type { Place } from "../story/types";
 import { SUBJECT_LOOK } from "./graph";
+import { LandLevelBadge } from "./LandLevelBadge"; // the child's level in this land (step 3)
 import { fitLandPlacement, LAND_GUIDE_SHARE, landMap } from "./landMaps";
 import { type Bleed, LandBackdrop, LandStation, NO_BLEED } from "./LandPainting";
 import { AreaDot, GlobeButton, HostFace, SubjectBadge, SubjectIcon } from "./pieces";
@@ -282,6 +283,7 @@ export default function LandView({ landId, story, mastery, onOpenWorld, onGo, on
           {land.name} {/* e.g. Coral Reef */}
         </h1>
         <SubjectBadge subject={place.subject} compact testId="land-subject" /> {/* the land's subject as its icon (its word is in the label), so a long name never pushes it under the sound button */}
+        <LandLevelBadge landId={landId} landName={land.name} /> {/* the child's level here, its own skills only, in kind */}
       </header>
       {/* The map area: arrows on its edges, the host and the cards inside. */}
       <div ref={areaRef} className="relative min-h-0 flex-1">
