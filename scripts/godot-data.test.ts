@@ -1,5 +1,5 @@
-import { existsSync, readFileSync, statSync } from "node:fs";
-import { dirname, join, relative, resolve, sep } from "node:path";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { CONTENT } from "../content";
@@ -129,66 +129,5 @@ describe("godot animals export (AnimalActor, MA1-T66)", () => {
     expect(() => buildAnimalsExport(spec, [])).toThrow();
     const ok = buildAnimalsExport(spec, [{ id: "x", body, prop, idle: [{ beat: "a", ...step }, { beat: "b", ...step }], signature: [{ beat: "c", ...step }] }]);
     expect(ok.x.idle_routine.steps).toHaveLength(2);
-  });
-});
-
-const repositoryRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
-
-/** Resolves an extensionless relative import to the TypeScript file it names, or null. */
-function resolveImport(fromFile: string, specifier: string): string | null {
-  const base = resolve(dirname(fromFile), specifier);
-  for (const candidate of [`${base}.ts`, `${base}.tsx`, join(base, "index.ts"), join(base, "index.tsx")]) {
-    if (existsSync(candidate) && statSync(candidate).isFile()) return candidate;
-  }
-  return null;
-}
-
-/** Every repository file the exporter transitively imports, as forward-slash paths from the root. */
-function exportSources(): string[] {
-  const seen = new Set<string>();
-  const visit = (file: string): void => {
-    if (seen.has(file)) return;
-    seen.add(file);
-    // `import type` / `export type` are erased at build time, so they cannot change the exported data.
-    const importPattern = /(?:^[ \t]*(import|export)\s+(type\s+)?[^;]*?from|\bimport\s*\()\s*["'](\.[^"']+)["']/gm;
-    for (const match of readFileSync(file, "utf8").matchAll(importPattern)) {
-      if (match[2] !== undefined) continue;
-      const target = resolveImport(file, match[3]);
-      if (target !== null) visit(target);
-    }
-  };
-  visit(join(repositoryRoot, "scripts", "godot-data.ts"));
-  return [...seen].map((file) => relative(repositoryRoot, file).split(sep).join("/")).sort();
-}
-
-/** The `paths:` globs under one trigger (push or pull_request) of the workflow. */
-function workflowPaths(trigger: "push" | "pull_request"): string[] {
-  const workflow = readFileSync(join(repositoryRoot, ".github", "workflows", "godot.yml"), "utf8").replace(/\r\n/g, "\n");
-  const block = workflow.match(new RegExp(`^  ${trigger}:\n    paths:\n((?:      - .*\n)+)`, "m"));
-  if (block === null) throw new Error(`godot.yml has no paths filter under ${trigger}`);
-  return [...block[1].matchAll(/- "([^"]+)"/g)].map((match) => match[1]);
-}
-
-function covers(globs: string[], file: string): boolean {
-  return globs.some((glob) => (glob.endsWith("/**") ? file.startsWith(glob.slice(0, -2)) : glob === file));
-}
-
-describe("godot.yml triggers", () => {
-  // A source the export reads but the workflow does not watch changes the data without running CI.
-  for (const trigger of ["push", "pull_request"] as const) {
-    it(`${trigger} watches every file the export imports, the data and the workflow itself`, () => {
-      const globs = workflowPaths(trigger);
-      const sources = exportSources();
-      expect(sources).toContain("game/story.ts");
-      expect(sources).toContain("mastery/dag.ts");
-      const unwatched = [...sources, "godot/data/skills.json", ".github/workflows/godot.yml", "package-lock.json"].filter(
-        (file) => !covers(globs, file),
-      );
-      expect(unwatched).toEqual([]);
-    });
-  }
-
-  it("watches the same paths for push and pull_request", () => {
-    expect(workflowPaths("pull_request")).toEqual(workflowPaths("push"));
   });
 });

@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 # One command to verify the Godot build: import, unit tests (GUT, headless), then a
 # windowed autoplay of every region that saves screenshots to $1 (default ./builds/shots).
-# `--tests-only` stops after the headless tests (what CI runs: .github/workflows/godot.yml,
-# with GODOT pointing at the binary setup-godot put on PATH).
+# `--tests-only` stops after the headless tests (set GODOT to the Godot 4.7.2 binary).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 GODOT="${GODOT:-$LOCALAPPDATA/Microsoft/WinGet/Packages/GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe/Godot_v4.7.2-stable_win64_console.exe}"

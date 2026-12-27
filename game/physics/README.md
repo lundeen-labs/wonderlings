@@ -8,6 +8,7 @@ Deterministic fixed-timestep (120 Hz) rigid-body and lever physics driving playf
 - `ballistic.ts` — Shared ballistic flight math and gravity constants.
 - `lever.ts` — Damped pan-balance lever torque simulation.
 - `world.ts` — Rigid-body board world (`DT`, `GRAVITY`, `STEP_HZ`, settling, collisions).
+- `swing.ts` — Pendulum swing from knot to knot on the vine (`swingAlong`).
 - `physics.test.ts` — Unit tests verifying fixed timestep invariants, lever damping, and settling.
 
 ## Progress Log

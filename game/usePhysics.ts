@@ -42,7 +42,6 @@ import {
   ghostTo,
   glide,
   hopAlong,
-  swingAlong,
   jump,
   leverLoads,
   poseOf,
@@ -177,15 +176,12 @@ export interface UsePhysicsOpts {
   origin: { x: number; y: number };
   /** Root element: lever parts (`[data-lever-part]`) inside it are moved every frame. */
   root: React.RefObject<HTMLElement | null>;
-  /** A drop just landed (for the landing puff). Scene px. */
-  onLand?: (x: number, y: number) => void;
-  /** How a piece that travels along a line moves between its stops: hops (the frog, the stones) or swings (Beaker on the vine). */
-  axisTravel?: "hop" | "swing";
+  onLand?: (x: number, y: number) => void; // a drop just landed (for the landing puff), scene px
+  axisTravel?: "hop" | "swing"; // how a piece moves between the stops of a line: hops (frog, stones) or swings (Beaker on the vine)
 }
 
 export function usePhysics(opts: UsePhysicsOpts): PhysicsBinding {
   const { scene, bounds, motion } = opts;
-  const alongLine = opts.axisTravel === "swing" ? swingAlong : hopAlong; // how a piece on a line moves between stops
   const state = useRef<{
     world: World;
     clock: Clock;
@@ -372,7 +368,7 @@ export function usePhysics(opts: UsePhysicsOpts): PhysicsBinding {
         // Read where the piece IS, not where the event says: a listener may already have
         // moved it on (free play sends a tapped stone to its own side's pan).
         const carrier = leverPans(e.occupies) ? e.occupies : null;
-        if (e.constraint?.type === "axis") command(() => alongLine(world, e.id, hopPath(e), { carrier })); // hop or swing stop by stop
+        if (e.constraint?.type === "axis") command(() => hopAlong(world, e.id, hopPath(e), { carrier, swing: opts.axisTravel === "swing" }));
         else command(() => drop(world, e.id, e.pos, { carrier }));
       }),
     [scene, world, command, hopPath, leverPans],
@@ -426,7 +422,7 @@ export function usePhysics(opts: UsePhysicsOpts): PhysicsBinding {
       if (Math.abs(end.x - e.pos.x) < 0.5 && Math.abs(end.y - e.pos.y) < 0.5 && b.carrier === onPan) continue;
       // The scene moved it without an event (a zone re-arranged after a neighbour left).
       if (b.carrier !== onPan) drop(world, e.id, e.pos, { carrier: onPan });
-      else if (e.constraint?.type === "axis") alongLine(world, e.id, hopPath(e), { carrier: onPan }); // hop or swing stop by stop
+      else if (e.constraint?.type === "axis") hopAlong(world, e.id, hopPath(e), { carrier: onPan, swing: opts.axisTravel === "swing" });
       else glide(world, e.id, e.pos);
     }
     if (world.instant) {

@@ -407,14 +407,10 @@ export default function Stage({
 
   // ---- physics: how the pieces are drawn moving ----------------------------
   const physics = usePhysics({
-    scene,
-    bounds,
-    motion,
-    lever,
+    scene, bounds, motion, lever,
     origin: { x: bounds.x, y: bounds.y },
     root: outerRef,
-    // Beaker swings knot to knot on the vine (the story's "Swing me to 4!"); every other piece on a line hops.
-    axisTravel: theme === "vines" && tier === "concrete" ? "swing" : "hop",
+    axisTravel: theme === "vines" && tier === "concrete" ? "swing" : "hop", // Beaker swings knot to knot on the vine; other pieces hop
     onLand: (x, y) => {
       burst(emitter.current, x, y, LAND_PUFF);
       runParticles();
