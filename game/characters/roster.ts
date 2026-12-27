@@ -155,10 +155,10 @@ const native = (id: NativeId, land: string, name: string, species: string, role:
  * reader, pitch, energy and pace (`scripts/narration/voices.json`).
  */
 export const NATIVES: Record<NativeId, NativeInfo> = {
-  shelly: native("shelly", "reef", "Shelly", "Hermit Crab", "Parts and whole at Shell Beach", "Busy beachcomber", "Quick, clicky, cheerful", "Scuttling sideways, peeking out of her shell"), // Coral Reef
+  shelly: native("shelly", "reef", "Shelly", "Hermit Crab", "Taking away at Shell Beach", "Busy beachcomber", "Quick, clicky, cheerful", "Scuttling sideways, peeking out of her shell"), // Coral Reef
   otto: native("otto", "reef", "Otto", "Sea Otter", "Subtracting in the Kelp Forest", "Easygoing floater", "Relaxed, playful, warm", "Floating on his back, paws together"),
   clementine: native("clementine", "reef", "Clementine", "Clownfish", "Story problems in the Coral Garden", "Bubbly friend", "Bubbly, bright, fast", "Darting in and out of her anemone"),
-  inky: native("inky", "reef", "Inky", "Octopus", "Counting to 120 and tens in Octopus Cave", "Clever counter", "Curious, clever, wiggly", "Waving eight arms one after another"),
+  inky: native("inky", "reef", "Inky", "Octopus", "Counting to 120 in Octopus Cave", "Clever counter", "Curious, clever, wiggly", "Waving eight arms one after another"),
   bluebell: native("bluebell", "sky", "Bluebell", "Bluebird", "Graphs on Cloud Meadow", "Sweet singer", "Sweet, sing-song, light", "Hopping and fluttering between clouds"), // Sky Isles
   albert: native("albert", "sky", "Albert", "Albatross", "Measuring on Kite Ridge", "Grand traveller", "Deep, grand, unhurried", "Gliding on wide still wings"),
   hummy: native("hummy", "sky", "Hummy", "Hummingbird", "Skip counting at Balloon Port", "Tiny dynamo", "Tiny, zippy, very quick", "Hovering in place with blurred wings"),
