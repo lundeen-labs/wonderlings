@@ -9,6 +9,7 @@ import { type Counted, landLevels, levelAfterAnswer, levelIndex, levelText, plac
 import { offerAfterMiss, underneathSkill } from "./miss";
 import { mixSlot } from "./mix";
 import { roundEnds, roundOffered } from "./rounds";
+import { levelTrace, type Script } from "./sim";
 import { answerMode, buildPreferred, implicitReview, reviewAllowed, type ServedKind } from "./share";
 import { thinkingForm, thinkingSlot, thinkingStep, type ThinkStep } from "./thinking";
 import { type GradePick, inferredStart, playStart, probablyKnown, startLevelForPick, warmupItemLevel, warmupStart, warmupStep, type WarmupState } from "./warmup";
@@ -65,6 +66,7 @@ export const DISPATCH: Record<string, (input: Json) => unknown> = {
   thinkingForm: (i) => ({ form: thinkingForm(i.grade as ActivityGrade) }),
   roundEnds: (i) => ({ ends: roundEnds(i.elapsedMs, i.answered) }),
   roundOffered: (i) => ({ offered: roundOffered("any", i.kind, i.held, i.offered) }),
+  levelTrace: (i) => levelTrace(i as Script),
 };
 
 describe("shared rule cases (rules/cases.json, also run by Godot)", () => {

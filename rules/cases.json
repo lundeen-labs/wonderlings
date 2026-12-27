@@ -31,7 +31,8 @@
     "thinkingStep",
     "thinkingForm",
     "roundEnds",
-    "roundOffered"
+    "roundOffered",
+    "levelTrace"
   ],
   "cases": [
     {
@@ -2690,6 +2691,3628 @@
       },
       "out": {
         "offered": false
+      }
+    },
+    {
+      "id": "scripted child 1",
+      "fn": "levelTrace",
+      "in": {
+        "pick": "1",
+        "warmup": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "play": [
+          {
+            "item": "q0",
+            "right": true
+          },
+          {
+            "item": "q1",
+            "right": true
+          },
+          {
+            "item": "q2",
+            "right": true
+          },
+          {
+            "item": "q3",
+            "right": true
+          },
+          {
+            "item": "q4",
+            "right": false
+          },
+          {
+            "item": "q5",
+            "right": true
+          },
+          {
+            "item": "q6",
+            "right": false
+          },
+          {
+            "item": "q7",
+            "right": true
+          },
+          {
+            "item": "q8",
+            "right": true
+          },
+          {
+            "item": "q9",
+            "right": true
+          },
+          {
+            "item": "q10",
+            "right": true
+          },
+          {
+            "item": "q11",
+            "right": true
+          },
+          {
+            "item": "q12",
+            "right": true
+          },
+          {
+            "item": "q13",
+            "right": true
+          },
+          {
+            "item": "q14",
+            "right": false
+          },
+          {
+            "item": "q0",
+            "right": true
+          },
+          {
+            "item": "q1",
+            "right": false
+          },
+          {
+            "item": "q2",
+            "right": true
+          },
+          {
+            "item": "q3",
+            "right": true
+          },
+          {
+            "item": "q4",
+            "right": true
+          },
+          {
+            "item": "q5",
+            "right": true
+          },
+          {
+            "item": "q6",
+            "right": true
+          },
+          {
+            "item": "q7",
+            "right": true
+          },
+          {
+            "item": "q8",
+            "right": true
+          },
+          {
+            "item": "q9",
+            "right": true
+          },
+          {
+            "item": "q10",
+            "right": true
+          },
+          {
+            "item": "q11",
+            "right": true
+          },
+          {
+            "item": "q12",
+            "right": false
+          },
+          {
+            "item": "q13",
+            "right": true
+          },
+          {
+            "item": "q14",
+            "right": true
+          }
+        ]
+      },
+      "out": {
+        "warmup": [
+          "K.0",
+          "K.5",
+          "1.0",
+          "1.5",
+          "2.0",
+          "1.5"
+        ],
+        "start": "1.0",
+        "play": [
+          "1.0",
+          "1.0",
+          "1.0",
+          "1.0",
+          "1.0",
+          "1.0",
+          "1.0",
+          "1.0",
+          "1.0",
+          "1.0",
+          "1.0",
+          "1.0",
+          "1.0",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5"
+        ]
+      }
+    },
+    {
+      "id": "scripted child 2",
+      "fn": "levelTrace",
+      "in": {
+        "pick": "1",
+        "warmup": [
+          true,
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "play": [
+          {
+            "item": "q0",
+            "right": false
+          },
+          {
+            "item": "q1",
+            "right": true
+          },
+          {
+            "item": "q2",
+            "right": false
+          },
+          {
+            "item": "q3",
+            "right": false
+          },
+          {
+            "item": "q4",
+            "right": false
+          },
+          {
+            "item": "q5",
+            "right": true
+          },
+          {
+            "item": "q6",
+            "right": false
+          },
+          {
+            "item": "q7",
+            "right": true
+          },
+          {
+            "item": "q8",
+            "right": false
+          },
+          {
+            "item": "q9",
+            "right": false
+          },
+          {
+            "item": "q10",
+            "right": true
+          },
+          {
+            "item": "q11",
+            "right": true
+          },
+          {
+            "item": "q12",
+            "right": true
+          },
+          {
+            "item": "q13",
+            "right": false
+          },
+          {
+            "item": "q14",
+            "right": false
+          },
+          {
+            "item": "q0",
+            "right": true
+          },
+          {
+            "item": "q1",
+            "right": true
+          },
+          {
+            "item": "q2",
+            "right": true
+          },
+          {
+            "item": "q3",
+            "right": true
+          },
+          {
+            "item": "q4",
+            "right": true
+          },
+          {
+            "item": "q5",
+            "right": true
+          },
+          {
+            "item": "q6",
+            "right": true
+          },
+          {
+            "item": "q7",
+            "right": true
+          },
+          {
+            "item": "q8",
+            "right": true
+          },
+          {
+            "item": "q9",
+            "right": true
+          },
+          {
+            "item": "q10",
+            "right": false
+          },
+          {
+            "item": "q11",
+            "right": true
+          },
+          {
+            "item": "q12",
+            "right": true
+          },
+          {
+            "item": "q13",
+            "right": true
+          },
+          {
+            "item": "q14",
+            "right": false
+          }
+        ]
+      },
+      "out": {
+        "warmup": [
+          "1.5",
+          "1.0",
+          "K.5",
+          "1.0",
+          "1.5",
+          "2.0"
+        ],
+        "start": "1.5",
+        "play": [
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.0",
+          "1.0",
+          "1.0",
+          "1.0",
+          "1.0",
+          "1.0",
+          "K.5",
+          "K.5",
+          "K.5",
+          "K.5",
+          "K.5",
+          "K.0",
+          "K.0",
+          "K.0",
+          "K.0",
+          "K.0",
+          "K.0",
+          "K.0",
+          "K.0",
+          "K.5",
+          "K.5",
+          "K.5",
+          "K.5",
+          "K.5",
+          "K.5",
+          "K.5",
+          "K.5"
+        ]
+      }
+    },
+    {
+      "id": "scripted child 3",
+      "fn": "levelTrace",
+      "in": {
+        "pick": "2",
+        "warmup": [
+          true,
+          false,
+          false,
+          false,
+          true,
+          true
+        ],
+        "play": [
+          {
+            "item": "q0",
+            "right": true
+          },
+          {
+            "item": "q1",
+            "right": true
+          },
+          {
+            "item": "q2",
+            "right": false
+          },
+          {
+            "item": "q3",
+            "right": true
+          },
+          {
+            "item": "q4",
+            "right": false
+          },
+          {
+            "item": "q5",
+            "right": true
+          },
+          {
+            "item": "q6",
+            "right": false
+          },
+          {
+            "item": "q7",
+            "right": true
+          },
+          {
+            "item": "q8",
+            "right": true
+          },
+          {
+            "item": "q9",
+            "right": true
+          },
+          {
+            "item": "q10",
+            "right": true
+          },
+          {
+            "item": "q11",
+            "right": true
+          },
+          {
+            "item": "q12",
+            "right": true
+          },
+          {
+            "item": "q13",
+            "right": false
+          },
+          {
+            "item": "q14",
+            "right": true
+          },
+          {
+            "item": "q0",
+            "right": true
+          },
+          {
+            "item": "q1",
+            "right": true
+          },
+          {
+            "item": "q2",
+            "right": false
+          },
+          {
+            "item": "q3",
+            "right": true
+          },
+          {
+            "item": "q4",
+            "right": true
+          },
+          {
+            "item": "q5",
+            "right": true
+          },
+          {
+            "item": "q6",
+            "right": false
+          },
+          {
+            "item": "q7",
+            "right": true
+          },
+          {
+            "item": "q8",
+            "right": true
+          },
+          {
+            "item": "q9",
+            "right": true
+          },
+          {
+            "item": "q10",
+            "right": false
+          },
+          {
+            "item": "q11",
+            "right": true
+          },
+          {
+            "item": "q12",
+            "right": true
+          },
+          {
+            "item": "q13",
+            "right": true
+          },
+          {
+            "item": "q14",
+            "right": false
+          }
+        ]
+      },
+      "out": {
+        "warmup": [
+          "2.5",
+          "2.0",
+          "1.5",
+          "1.0",
+          "1.5",
+          "2.0"
+        ],
+        "start": "1.5",
+        "play": [
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.0",
+          "1.0",
+          "1.0",
+          "1.0",
+          "1.0",
+          "1.0",
+          "1.0",
+          "1.0",
+          "1.0",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5"
+        ]
+      }
+    },
+    {
+      "id": "scripted child 4",
+      "fn": "levelTrace",
+      "in": {
+        "pick": "2",
+        "warmup": [
+          true,
+          true,
+          false,
+          true,
+          false,
+          false
+        ],
+        "play": [
+          {
+            "item": "q0",
+            "right": true
+          },
+          {
+            "item": "q1",
+            "right": true
+          },
+          {
+            "item": "q2",
+            "right": true
+          },
+          {
+            "item": "q3",
+            "right": true
+          },
+          {
+            "item": "q4",
+            "right": true
+          },
+          {
+            "item": "q5",
+            "right": true
+          },
+          {
+            "item": "q6",
+            "right": false
+          },
+          {
+            "item": "q7",
+            "right": true
+          },
+          {
+            "item": "q8",
+            "right": true
+          },
+          {
+            "item": "q9",
+            "right": true
+          },
+          {
+            "item": "q10",
+            "right": true
+          },
+          {
+            "item": "q11",
+            "right": true
+          },
+          {
+            "item": "q12",
+            "right": false
+          },
+          {
+            "item": "q13",
+            "right": false
+          },
+          {
+            "item": "q14",
+            "right": false
+          },
+          {
+            "item": "q0",
+            "right": true
+          },
+          {
+            "item": "q1",
+            "right": true
+          },
+          {
+            "item": "q2",
+            "right": true
+          },
+          {
+            "item": "q3",
+            "right": true
+          },
+          {
+            "item": "q4",
+            "right": true
+          },
+          {
+            "item": "q5",
+            "right": true
+          },
+          {
+            "item": "q6",
+            "right": true
+          },
+          {
+            "item": "q7",
+            "right": false
+          },
+          {
+            "item": "q8",
+            "right": false
+          },
+          {
+            "item": "q9",
+            "right": true
+          },
+          {
+            "item": "q10",
+            "right": false
+          },
+          {
+            "item": "q11",
+            "right": true
+          },
+          {
+            "item": "q12",
+            "right": false
+          },
+          {
+            "item": "q13",
+            "right": true
+          },
+          {
+            "item": "q14",
+            "right": true
+          }
+        ]
+      },
+      "out": {
+        "warmup": [
+          "2.5",
+          "3.5",
+          "3.0",
+          "3.5",
+          "3.0",
+          "2.5"
+        ],
+        "start": "2.0",
+        "play": [
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5"
+        ]
+      }
+    },
+    {
+      "id": "scripted child 5",
+      "fn": "levelTrace",
+      "in": {
+        "pick": "2",
+        "warmup": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "play": [
+          {
+            "item": "q0",
+            "right": true
+          },
+          {
+            "item": "q1",
+            "right": true
+          },
+          {
+            "item": "q2",
+            "right": true
+          },
+          {
+            "item": "q3",
+            "right": true
+          },
+          {
+            "item": "q4",
+            "right": true
+          },
+          {
+            "item": "q5",
+            "right": false
+          },
+          {
+            "item": "q6",
+            "right": true
+          },
+          {
+            "item": "q7",
+            "right": false
+          },
+          {
+            "item": "q8",
+            "right": true
+          },
+          {
+            "item": "q9",
+            "right": true
+          },
+          {
+            "item": "q10",
+            "right": false
+          },
+          {
+            "item": "q11",
+            "right": true
+          },
+          {
+            "item": "q12",
+            "right": false
+          },
+          {
+            "item": "q13",
+            "right": true
+          },
+          {
+            "item": "q14",
+            "right": true
+          },
+          {
+            "item": "q0",
+            "right": true
+          },
+          {
+            "item": "q1",
+            "right": true
+          },
+          {
+            "item": "q2",
+            "right": true
+          },
+          {
+            "item": "q3",
+            "right": false
+          },
+          {
+            "item": "q4",
+            "right": true
+          },
+          {
+            "item": "q5",
+            "right": false
+          },
+          {
+            "item": "q6",
+            "right": true
+          },
+          {
+            "item": "q7",
+            "right": true
+          },
+          {
+            "item": "q8",
+            "right": false
+          },
+          {
+            "item": "q9",
+            "right": false
+          },
+          {
+            "item": "q10",
+            "right": true
+          },
+          {
+            "item": "q11",
+            "right": true
+          },
+          {
+            "item": "q12",
+            "right": false
+          },
+          {
+            "item": "q13",
+            "right": true
+          },
+          {
+            "item": "q14",
+            "right": true
+          }
+        ]
+      },
+      "out": {
+        "warmup": [
+          "2.5",
+          "2.0",
+          "2.5",
+          "2.0",
+          "2.5",
+          "2.0"
+        ],
+        "start": "1.5",
+        "play": [
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.0",
+          "1.0",
+          "1.0",
+          "1.0",
+          "1.0",
+          "1.0"
+        ]
+      }
+    },
+    {
+      "id": "scripted child 6",
+      "fn": "levelTrace",
+      "in": {
+        "pick": "3",
+        "warmup": [
+          true,
+          true,
+          false,
+          false,
+          true,
+          true
+        ],
+        "play": [
+          {
+            "item": "q0",
+            "right": false
+          },
+          {
+            "item": "q1",
+            "right": true
+          },
+          {
+            "item": "q2",
+            "right": true
+          },
+          {
+            "item": "q3",
+            "right": false
+          },
+          {
+            "item": "q4",
+            "right": false
+          },
+          {
+            "item": "q5",
+            "right": true
+          },
+          {
+            "item": "q6",
+            "right": false
+          },
+          {
+            "item": "q7",
+            "right": true
+          },
+          {
+            "item": "q8",
+            "right": true
+          },
+          {
+            "item": "q9",
+            "right": true
+          },
+          {
+            "item": "q10",
+            "right": false
+          },
+          {
+            "item": "q11",
+            "right": true
+          },
+          {
+            "item": "q12",
+            "right": true
+          },
+          {
+            "item": "q13",
+            "right": false
+          },
+          {
+            "item": "q14",
+            "right": true
+          },
+          {
+            "item": "q0",
+            "right": true
+          },
+          {
+            "item": "q1",
+            "right": true
+          },
+          {
+            "item": "q2",
+            "right": false
+          },
+          {
+            "item": "q3",
+            "right": true
+          },
+          {
+            "item": "q4",
+            "right": false
+          },
+          {
+            "item": "q5",
+            "right": false
+          },
+          {
+            "item": "q6",
+            "right": false
+          },
+          {
+            "item": "q7",
+            "right": true
+          },
+          {
+            "item": "q8",
+            "right": true
+          },
+          {
+            "item": "q9",
+            "right": true
+          },
+          {
+            "item": "q10",
+            "right": true
+          },
+          {
+            "item": "q11",
+            "right": true
+          },
+          {
+            "item": "q12",
+            "right": true
+          },
+          {
+            "item": "q13",
+            "right": true
+          },
+          {
+            "item": "q14",
+            "right": false
+          }
+        ]
+      },
+      "out": {
+        "warmup": [
+          "3.5",
+          "4.5",
+          "4.0",
+          "3.5",
+          "4.0",
+          "4.5"
+        ],
+        "start": "4.0",
+        "play": [
+          "4.0",
+          "4.0",
+          "4.0",
+          "4.0",
+          "3.5",
+          "3.5",
+          "3.5",
+          "3.5",
+          "3.5",
+          "3.5",
+          "3.5",
+          "3.5",
+          "3.5",
+          "3.5",
+          "3.5",
+          "3.5",
+          "3.5",
+          "3.5",
+          "3.5",
+          "3.5",
+          "3.0",
+          "3.0",
+          "3.0",
+          "3.0",
+          "3.0",
+          "3.0",
+          "3.0",
+          "3.0",
+          "3.0",
+          "3.0"
+        ]
+      }
+    },
+    {
+      "id": "scripted child 7",
+      "fn": "levelTrace",
+      "in": {
+        "pick": "5",
+        "warmup": [
+          true,
+          false,
+          false,
+          true,
+          true,
+          false
+        ],
+        "play": [
+          {
+            "item": "q0",
+            "right": true
+          },
+          {
+            "item": "q1",
+            "right": false
+          },
+          {
+            "item": "q2",
+            "right": true
+          },
+          {
+            "item": "q3",
+            "right": true
+          },
+          {
+            "item": "q4",
+            "right": true
+          },
+          {
+            "item": "q5",
+            "right": true
+          },
+          {
+            "item": "q6",
+            "right": true
+          },
+          {
+            "item": "q7",
+            "right": false
+          },
+          {
+            "item": "q8",
+            "right": true
+          },
+          {
+            "item": "q9",
+            "right": false
+          },
+          {
+            "item": "q10",
+            "right": true
+          },
+          {
+            "item": "q11",
+            "right": true
+          },
+          {
+            "item": "q12",
+            "right": true
+          },
+          {
+            "item": "q13",
+            "right": true
+          },
+          {
+            "item": "q14",
+            "right": true
+          },
+          {
+            "item": "q0",
+            "right": true
+          },
+          {
+            "item": "q1",
+            "right": true
+          },
+          {
+            "item": "q2",
+            "right": true
+          },
+          {
+            "item": "q3",
+            "right": false
+          },
+          {
+            "item": "q4",
+            "right": true
+          },
+          {
+            "item": "q5",
+            "right": true
+          },
+          {
+            "item": "q6",
+            "right": true
+          },
+          {
+            "item": "q7",
+            "right": true
+          },
+          {
+            "item": "q8",
+            "right": true
+          },
+          {
+            "item": "q9",
+            "right": true
+          },
+          {
+            "item": "q10",
+            "right": false
+          },
+          {
+            "item": "q11",
+            "right": true
+          },
+          {
+            "item": "q12",
+            "right": true
+          },
+          {
+            "item": "q13",
+            "right": true
+          },
+          {
+            "item": "q14",
+            "right": true
+          }
+        ]
+      },
+      "out": {
+        "warmup": [
+          "5.5",
+          "5.0",
+          "4.5",
+          "5.0",
+          "5.5",
+          "5.0"
+        ],
+        "start": "4.5",
+        "play": [
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5"
+        ]
+      }
+    },
+    {
+      "id": "scripted child 8",
+      "fn": "levelTrace",
+      "in": {
+        "pick": "3",
+        "warmup": [
+          true,
+          false,
+          true,
+          false,
+          false,
+          true
+        ],
+        "play": [
+          {
+            "item": "q0",
+            "right": true
+          },
+          {
+            "item": "q1",
+            "right": true
+          },
+          {
+            "item": "q2",
+            "right": true
+          },
+          {
+            "item": "q3",
+            "right": true
+          },
+          {
+            "item": "q4",
+            "right": true
+          },
+          {
+            "item": "q5",
+            "right": true
+          },
+          {
+            "item": "q6",
+            "right": true
+          },
+          {
+            "item": "q7",
+            "right": true
+          },
+          {
+            "item": "q8",
+            "right": false
+          },
+          {
+            "item": "q9",
+            "right": false
+          },
+          {
+            "item": "q10",
+            "right": true
+          },
+          {
+            "item": "q11",
+            "right": true
+          },
+          {
+            "item": "q12",
+            "right": true
+          },
+          {
+            "item": "q13",
+            "right": false
+          },
+          {
+            "item": "q14",
+            "right": true
+          },
+          {
+            "item": "q0",
+            "right": true
+          },
+          {
+            "item": "q1",
+            "right": true
+          },
+          {
+            "item": "q2",
+            "right": true
+          },
+          {
+            "item": "q3",
+            "right": false
+          },
+          {
+            "item": "q4",
+            "right": false
+          },
+          {
+            "item": "q5",
+            "right": true
+          },
+          {
+            "item": "q6",
+            "right": true
+          },
+          {
+            "item": "q7",
+            "right": true
+          },
+          {
+            "item": "q8",
+            "right": true
+          },
+          {
+            "item": "q9",
+            "right": true
+          },
+          {
+            "item": "q10",
+            "right": true
+          },
+          {
+            "item": "q11",
+            "right": true
+          },
+          {
+            "item": "q12",
+            "right": true
+          },
+          {
+            "item": "q13",
+            "right": true
+          },
+          {
+            "item": "q14",
+            "right": false
+          }
+        ]
+      },
+      "out": {
+        "warmup": [
+          "3.5",
+          "3.0",
+          "3.5",
+          "3.0",
+          "2.5",
+          "3.0"
+        ],
+        "start": "2.5",
+        "play": [
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "3.0",
+          "3.0",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.5",
+          "2.5",
+          "2.5"
+        ]
+      }
+    },
+    {
+      "id": "scripted child 9",
+      "fn": "levelTrace",
+      "in": {
+        "pick": "5",
+        "warmup": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "play": [
+          {
+            "item": "q0",
+            "right": true
+          },
+          {
+            "item": "q1",
+            "right": true
+          },
+          {
+            "item": "q2",
+            "right": false
+          },
+          {
+            "item": "q3",
+            "right": true
+          },
+          {
+            "item": "q4",
+            "right": true
+          },
+          {
+            "item": "q5",
+            "right": true
+          },
+          {
+            "item": "q6",
+            "right": true
+          },
+          {
+            "item": "q7",
+            "right": true
+          },
+          {
+            "item": "q8",
+            "right": true
+          },
+          {
+            "item": "q9",
+            "right": true
+          },
+          {
+            "item": "q10",
+            "right": true
+          },
+          {
+            "item": "q11",
+            "right": false
+          },
+          {
+            "item": "q12",
+            "right": true
+          },
+          {
+            "item": "q13",
+            "right": true
+          },
+          {
+            "item": "q14",
+            "right": false
+          },
+          {
+            "item": "q0",
+            "right": true
+          },
+          {
+            "item": "q1",
+            "right": true
+          },
+          {
+            "item": "q2",
+            "right": true
+          },
+          {
+            "item": "q3",
+            "right": false
+          },
+          {
+            "item": "q4",
+            "right": true
+          },
+          {
+            "item": "q5",
+            "right": true
+          },
+          {
+            "item": "q6",
+            "right": true
+          },
+          {
+            "item": "q7",
+            "right": true
+          },
+          {
+            "item": "q8",
+            "right": true
+          },
+          {
+            "item": "q9",
+            "right": false
+          },
+          {
+            "item": "q10",
+            "right": true
+          },
+          {
+            "item": "q11",
+            "right": true
+          },
+          {
+            "item": "q12",
+            "right": false
+          },
+          {
+            "item": "q13",
+            "right": false
+          },
+          {
+            "item": "q14",
+            "right": true
+          }
+        ]
+      },
+      "out": {
+        "warmup": [
+          "5.5",
+          "5.5",
+          "5.5",
+          "5.5",
+          "5.0",
+          "5.5"
+        ],
+        "start": "5.0",
+        "play": [
+          "5.0",
+          "5.0",
+          "5.0",
+          "5.0",
+          "5.0",
+          "5.0",
+          "5.0",
+          "5.0",
+          "5.5",
+          "5.5",
+          "5.5",
+          "5.5",
+          "5.5",
+          "5.5",
+          "5.5",
+          "5.5",
+          "5.5",
+          "5.5",
+          "5.5",
+          "5.5",
+          "5.5",
+          "5.5",
+          "5.5",
+          "5.5",
+          "5.5",
+          "5.5",
+          "5.5",
+          "5.5",
+          "5.0",
+          "5.0"
+        ]
+      }
+    },
+    {
+      "id": "scripted child 10",
+      "fn": "levelTrace",
+      "in": {
+        "pick": "3",
+        "warmup": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "play": [
+          {
+            "item": "q0",
+            "right": false
+          },
+          {
+            "item": "q1",
+            "right": true
+          },
+          {
+            "item": "q2",
+            "right": true
+          },
+          {
+            "item": "q3",
+            "right": false
+          },
+          {
+            "item": "q4",
+            "right": true
+          },
+          {
+            "item": "q5",
+            "right": true
+          },
+          {
+            "item": "q6",
+            "right": true
+          },
+          {
+            "item": "q7",
+            "right": false
+          },
+          {
+            "item": "q8",
+            "right": true
+          },
+          {
+            "item": "q9",
+            "right": true
+          },
+          {
+            "item": "q10",
+            "right": true
+          },
+          {
+            "item": "q11",
+            "right": true
+          },
+          {
+            "item": "q12",
+            "right": false
+          },
+          {
+            "item": "q13",
+            "right": true
+          },
+          {
+            "item": "q14",
+            "right": false
+          },
+          {
+            "item": "q0",
+            "right": true
+          },
+          {
+            "item": "q1",
+            "right": true
+          },
+          {
+            "item": "q2",
+            "right": true
+          },
+          {
+            "item": "q3",
+            "right": true
+          },
+          {
+            "item": "q4",
+            "right": true
+          },
+          {
+            "item": "q5",
+            "right": true
+          },
+          {
+            "item": "q6",
+            "right": true
+          },
+          {
+            "item": "q7",
+            "right": false
+          },
+          {
+            "item": "q8",
+            "right": true
+          },
+          {
+            "item": "q9",
+            "right": true
+          },
+          {
+            "item": "q10",
+            "right": true
+          },
+          {
+            "item": "q11",
+            "right": true
+          },
+          {
+            "item": "q12",
+            "right": true
+          },
+          {
+            "item": "q13",
+            "right": true
+          },
+          {
+            "item": "q14",
+            "right": true
+          }
+        ]
+      },
+      "out": {
+        "warmup": [
+          "3.5",
+          "3.0",
+          "3.5",
+          "3.0",
+          "3.5",
+          "3.0"
+        ],
+        "start": "2.5",
+        "play": [
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5"
+        ]
+      }
+    },
+    {
+      "id": "scripted child 11",
+      "fn": "levelTrace",
+      "in": {
+        "pick": "2",
+        "warmup": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "play": [
+          {
+            "item": "q0",
+            "right": false
+          },
+          {
+            "item": "q1",
+            "right": true
+          },
+          {
+            "item": "q2",
+            "right": true
+          },
+          {
+            "item": "q3",
+            "right": true
+          },
+          {
+            "item": "q4",
+            "right": true
+          },
+          {
+            "item": "q5",
+            "right": true
+          },
+          {
+            "item": "q6",
+            "right": true
+          },
+          {
+            "item": "q7",
+            "right": true
+          },
+          {
+            "item": "q8",
+            "right": true
+          },
+          {
+            "item": "q9",
+            "right": true
+          },
+          {
+            "item": "q10",
+            "right": true
+          },
+          {
+            "item": "q11",
+            "right": true
+          },
+          {
+            "item": "q12",
+            "right": false
+          },
+          {
+            "item": "q13",
+            "right": false
+          },
+          {
+            "item": "q14",
+            "right": true
+          },
+          {
+            "item": "q0",
+            "right": true
+          },
+          {
+            "item": "q1",
+            "right": true
+          },
+          {
+            "item": "q2",
+            "right": true
+          },
+          {
+            "item": "q3",
+            "right": true
+          },
+          {
+            "item": "q4",
+            "right": true
+          },
+          {
+            "item": "q5",
+            "right": true
+          },
+          {
+            "item": "q6",
+            "right": true
+          },
+          {
+            "item": "q7",
+            "right": false
+          },
+          {
+            "item": "q8",
+            "right": false
+          },
+          {
+            "item": "q9",
+            "right": true
+          },
+          {
+            "item": "q10",
+            "right": true
+          },
+          {
+            "item": "q11",
+            "right": true
+          },
+          {
+            "item": "q12",
+            "right": true
+          },
+          {
+            "item": "q13",
+            "right": true
+          },
+          {
+            "item": "q14",
+            "right": true
+          }
+        ]
+      },
+      "out": {
+        "warmup": [
+          "K.5",
+          "1.0",
+          "1.5",
+          "2.0",
+          "2.5",
+          "2.0"
+        ],
+        "start": "1.5",
+        "play": [
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "2.0",
+          "2.0",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5"
+        ]
+      }
+    },
+    {
+      "id": "scripted child 12",
+      "fn": "levelTrace",
+      "in": {
+        "pick": "not_sure",
+        "warmup": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "play": [
+          {
+            "item": "q0",
+            "right": false
+          },
+          {
+            "item": "q1",
+            "right": false
+          },
+          {
+            "item": "q2",
+            "right": false
+          },
+          {
+            "item": "q3",
+            "right": false
+          },
+          {
+            "item": "q4",
+            "right": false
+          },
+          {
+            "item": "q5",
+            "right": true
+          },
+          {
+            "item": "q6",
+            "right": true
+          },
+          {
+            "item": "q7",
+            "right": true
+          },
+          {
+            "item": "q8",
+            "right": false
+          },
+          {
+            "item": "q9",
+            "right": true
+          },
+          {
+            "item": "q10",
+            "right": false
+          },
+          {
+            "item": "q11",
+            "right": true
+          },
+          {
+            "item": "q12",
+            "right": true
+          },
+          {
+            "item": "q13",
+            "right": true
+          },
+          {
+            "item": "q14",
+            "right": true
+          },
+          {
+            "item": "q0",
+            "right": true
+          },
+          {
+            "item": "q1",
+            "right": true
+          },
+          {
+            "item": "q2",
+            "right": true
+          },
+          {
+            "item": "q3",
+            "right": true
+          },
+          {
+            "item": "q4",
+            "right": true
+          },
+          {
+            "item": "q5",
+            "right": true
+          },
+          {
+            "item": "q6",
+            "right": true
+          },
+          {
+            "item": "q7",
+            "right": false
+          },
+          {
+            "item": "q8",
+            "right": false
+          },
+          {
+            "item": "q9",
+            "right": false
+          },
+          {
+            "item": "q10",
+            "right": true
+          },
+          {
+            "item": "q11",
+            "right": true
+          },
+          {
+            "item": "q12",
+            "right": true
+          },
+          {
+            "item": "q13",
+            "right": true
+          },
+          {
+            "item": "q14",
+            "right": true
+          }
+        ]
+      },
+      "out": {
+        "warmup": [
+          "1.5",
+          "2.5",
+          "3.5",
+          "4.5",
+          "5.5",
+          "5.0"
+        ],
+        "start": "4.5",
+        "play": [
+          "4.5",
+          "4.0",
+          "4.0",
+          "3.5",
+          "3.5",
+          "3.5",
+          "3.5",
+          "3.5",
+          "3.5",
+          "3.5",
+          "3.0",
+          "3.0",
+          "3.0",
+          "3.0",
+          "3.0",
+          "3.0",
+          "3.0",
+          "3.0",
+          "3.5",
+          "3.5",
+          "3.5",
+          "3.5",
+          "3.5",
+          "3.0",
+          "3.0",
+          "3.0",
+          "3.0",
+          "3.0",
+          "3.0",
+          "3.0"
+        ]
+      }
+    },
+    {
+      "id": "scripted child 13",
+      "fn": "levelTrace",
+      "in": {
+        "pick": "2",
+        "warmup": [
+          true,
+          false,
+          false,
+          true,
+          true,
+          false
+        ],
+        "play": [
+          {
+            "item": "q0",
+            "right": true
+          },
+          {
+            "item": "q1",
+            "right": true
+          },
+          {
+            "item": "q2",
+            "right": false
+          },
+          {
+            "item": "q3",
+            "right": true
+          },
+          {
+            "item": "q4",
+            "right": true
+          },
+          {
+            "item": "q5",
+            "right": true
+          },
+          {
+            "item": "q6",
+            "right": true
+          },
+          {
+            "item": "q7",
+            "right": true
+          },
+          {
+            "item": "q8",
+            "right": true
+          },
+          {
+            "item": "q9",
+            "right": false
+          },
+          {
+            "item": "q10",
+            "right": false
+          },
+          {
+            "item": "q11",
+            "right": true
+          },
+          {
+            "item": "q12",
+            "right": false
+          },
+          {
+            "item": "q13",
+            "right": true
+          },
+          {
+            "item": "q14",
+            "right": true
+          },
+          {
+            "item": "q0",
+            "right": false
+          },
+          {
+            "item": "q1",
+            "right": true
+          },
+          {
+            "item": "q2",
+            "right": true
+          },
+          {
+            "item": "q3",
+            "right": true
+          },
+          {
+            "item": "q4",
+            "right": true
+          },
+          {
+            "item": "q5",
+            "right": true
+          },
+          {
+            "item": "q6",
+            "right": true
+          },
+          {
+            "item": "q7",
+            "right": false
+          },
+          {
+            "item": "q8",
+            "right": true
+          },
+          {
+            "item": "q9",
+            "right": false
+          },
+          {
+            "item": "q10",
+            "right": true
+          },
+          {
+            "item": "q11",
+            "right": true
+          },
+          {
+            "item": "q12",
+            "right": true
+          },
+          {
+            "item": "q13",
+            "right": true
+          },
+          {
+            "item": "q14",
+            "right": true
+          }
+        ]
+      },
+      "out": {
+        "warmup": [
+          "2.5",
+          "2.0",
+          "1.5",
+          "2.0",
+          "2.5",
+          "2.0"
+        ],
+        "start": "1.5",
+        "play": [
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "2.0",
+          "2.0",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5"
+        ]
+      }
+    },
+    {
+      "id": "scripted child 14",
+      "fn": "levelTrace",
+      "in": {
+        "pick": "not_sure",
+        "warmup": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          false
+        ],
+        "play": [
+          {
+            "item": "q0",
+            "right": true
+          },
+          {
+            "item": "q1",
+            "right": false
+          },
+          {
+            "item": "q2",
+            "right": false
+          },
+          {
+            "item": "q3",
+            "right": true
+          },
+          {
+            "item": "q4",
+            "right": true
+          },
+          {
+            "item": "q5",
+            "right": true
+          },
+          {
+            "item": "q6",
+            "right": true
+          },
+          {
+            "item": "q7",
+            "right": true
+          },
+          {
+            "item": "q8",
+            "right": true
+          },
+          {
+            "item": "q9",
+            "right": true
+          },
+          {
+            "item": "q10",
+            "right": false
+          },
+          {
+            "item": "q11",
+            "right": true
+          },
+          {
+            "item": "q12",
+            "right": true
+          },
+          {
+            "item": "q13",
+            "right": false
+          },
+          {
+            "item": "q14",
+            "right": false
+          },
+          {
+            "item": "q0",
+            "right": true
+          },
+          {
+            "item": "q1",
+            "right": true
+          },
+          {
+            "item": "q2",
+            "right": true
+          },
+          {
+            "item": "q3",
+            "right": true
+          },
+          {
+            "item": "q4",
+            "right": true
+          },
+          {
+            "item": "q5",
+            "right": false
+          },
+          {
+            "item": "q6",
+            "right": true
+          },
+          {
+            "item": "q7",
+            "right": true
+          },
+          {
+            "item": "q8",
+            "right": true
+          },
+          {
+            "item": "q9",
+            "right": true
+          },
+          {
+            "item": "q10",
+            "right": true
+          },
+          {
+            "item": "q11",
+            "right": true
+          },
+          {
+            "item": "q12",
+            "right": false
+          },
+          {
+            "item": "q13",
+            "right": false
+          },
+          {
+            "item": "q14",
+            "right": false
+          }
+        ]
+      },
+      "out": {
+        "warmup": [
+          "1.5",
+          "2.5",
+          "3.5",
+          "3.0",
+          "3.5",
+          "3.0"
+        ],
+        "start": "2.5",
+        "play": [
+          "2.5",
+          "2.5",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.0",
+          "2.0"
+        ]
+      }
+    },
+    {
+      "id": "scripted child 15",
+      "fn": "levelTrace",
+      "in": {
+        "pick": "2",
+        "warmup": [
+          true,
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "play": [
+          {
+            "item": "q0",
+            "right": false
+          },
+          {
+            "item": "q1",
+            "right": false
+          },
+          {
+            "item": "q2",
+            "right": true
+          },
+          {
+            "item": "q3",
+            "right": false
+          },
+          {
+            "item": "q4",
+            "right": false
+          },
+          {
+            "item": "q5",
+            "right": true
+          },
+          {
+            "item": "q6",
+            "right": true
+          },
+          {
+            "item": "q7",
+            "right": true
+          },
+          {
+            "item": "q8",
+            "right": true
+          },
+          {
+            "item": "q9",
+            "right": false
+          },
+          {
+            "item": "q10",
+            "right": true
+          },
+          {
+            "item": "q11",
+            "right": true
+          },
+          {
+            "item": "q12",
+            "right": true
+          },
+          {
+            "item": "q13",
+            "right": true
+          },
+          {
+            "item": "q14",
+            "right": true
+          },
+          {
+            "item": "q0",
+            "right": true
+          },
+          {
+            "item": "q1",
+            "right": false
+          },
+          {
+            "item": "q2",
+            "right": true
+          },
+          {
+            "item": "q3",
+            "right": false
+          },
+          {
+            "item": "q4",
+            "right": true
+          },
+          {
+            "item": "q5",
+            "right": false
+          },
+          {
+            "item": "q6",
+            "right": true
+          },
+          {
+            "item": "q7",
+            "right": false
+          },
+          {
+            "item": "q8",
+            "right": false
+          },
+          {
+            "item": "q9",
+            "right": true
+          },
+          {
+            "item": "q10",
+            "right": true
+          },
+          {
+            "item": "q11",
+            "right": true
+          },
+          {
+            "item": "q12",
+            "right": true
+          },
+          {
+            "item": "q13",
+            "right": true
+          },
+          {
+            "item": "q14",
+            "right": true
+          }
+        ]
+      },
+      "out": {
+        "warmup": [
+          "2.5",
+          "3.5",
+          "3.0",
+          "3.5",
+          "3.0",
+          "3.5"
+        ],
+        "start": "3.0",
+        "play": [
+          "3.0",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.0",
+          "2.0",
+          "2.0",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5",
+          "1.5"
+        ]
+      }
+    },
+    {
+      "id": "scripted child 16",
+      "fn": "levelTrace",
+      "in": {
+        "pick": "4",
+        "warmup": [
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "play": [
+          {
+            "item": "q0",
+            "right": false
+          },
+          {
+            "item": "q1",
+            "right": false
+          },
+          {
+            "item": "q2",
+            "right": false
+          },
+          {
+            "item": "q3",
+            "right": true
+          },
+          {
+            "item": "q4",
+            "right": true
+          },
+          {
+            "item": "q5",
+            "right": true
+          },
+          {
+            "item": "q6",
+            "right": true
+          },
+          {
+            "item": "q7",
+            "right": false
+          },
+          {
+            "item": "q8",
+            "right": true
+          },
+          {
+            "item": "q9",
+            "right": true
+          },
+          {
+            "item": "q10",
+            "right": true
+          },
+          {
+            "item": "q11",
+            "right": false
+          },
+          {
+            "item": "q12",
+            "right": true
+          },
+          {
+            "item": "q13",
+            "right": true
+          },
+          {
+            "item": "q14",
+            "right": true
+          },
+          {
+            "item": "q0",
+            "right": true
+          },
+          {
+            "item": "q1",
+            "right": false
+          },
+          {
+            "item": "q2",
+            "right": true
+          },
+          {
+            "item": "q3",
+            "right": true
+          },
+          {
+            "item": "q4",
+            "right": true
+          },
+          {
+            "item": "q5",
+            "right": true
+          },
+          {
+            "item": "q6",
+            "right": false
+          },
+          {
+            "item": "q7",
+            "right": true
+          },
+          {
+            "item": "q8",
+            "right": true
+          },
+          {
+            "item": "q9",
+            "right": true
+          },
+          {
+            "item": "q10",
+            "right": true
+          },
+          {
+            "item": "q11",
+            "right": true
+          },
+          {
+            "item": "q12",
+            "right": true
+          },
+          {
+            "item": "q13",
+            "right": true
+          },
+          {
+            "item": "q14",
+            "right": true
+          }
+        ]
+      },
+      "out": {
+        "warmup": [
+          "4.5",
+          "5.5",
+          "5.0",
+          "5.5",
+          "5.5",
+          "5.5"
+        ],
+        "start": "5.0",
+        "play": [
+          "5.0",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5"
+        ]
+      }
+    },
+    {
+      "id": "scripted child 17",
+      "fn": "levelTrace",
+      "in": {
+        "pick": "3",
+        "warmup": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "play": [
+          {
+            "item": "q0",
+            "right": true
+          },
+          {
+            "item": "q1",
+            "right": true
+          },
+          {
+            "item": "q2",
+            "right": true
+          },
+          {
+            "item": "q3",
+            "right": true
+          },
+          {
+            "item": "q4",
+            "right": true
+          },
+          {
+            "item": "q5",
+            "right": true
+          },
+          {
+            "item": "q6",
+            "right": true
+          },
+          {
+            "item": "q7",
+            "right": true
+          },
+          {
+            "item": "q8",
+            "right": true
+          },
+          {
+            "item": "q9",
+            "right": true
+          },
+          {
+            "item": "q10",
+            "right": true
+          },
+          {
+            "item": "q11",
+            "right": true
+          },
+          {
+            "item": "q12",
+            "right": true
+          },
+          {
+            "item": "q13",
+            "right": true
+          },
+          {
+            "item": "q14",
+            "right": true
+          },
+          {
+            "item": "q0",
+            "right": true
+          },
+          {
+            "item": "q1",
+            "right": true
+          },
+          {
+            "item": "q2",
+            "right": false
+          },
+          {
+            "item": "q3",
+            "right": true
+          },
+          {
+            "item": "q4",
+            "right": true
+          },
+          {
+            "item": "q5",
+            "right": false
+          },
+          {
+            "item": "q6",
+            "right": true
+          },
+          {
+            "item": "q7",
+            "right": false
+          },
+          {
+            "item": "q8",
+            "right": true
+          },
+          {
+            "item": "q9",
+            "right": false
+          },
+          {
+            "item": "q10",
+            "right": true
+          },
+          {
+            "item": "q11",
+            "right": true
+          },
+          {
+            "item": "q12",
+            "right": true
+          },
+          {
+            "item": "q13",
+            "right": false
+          },
+          {
+            "item": "q14",
+            "right": true
+          }
+        ]
+      },
+      "out": {
+        "warmup": [
+          "1.5",
+          "2.0",
+          "2.5",
+          "3.0",
+          "3.5",
+          "3.0"
+        ],
+        "start": "2.5",
+        "play": [
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "3.0",
+          "3.0",
+          "3.0",
+          "3.0",
+          "3.0",
+          "3.0",
+          "3.0",
+          "3.0",
+          "3.5",
+          "3.5",
+          "3.5",
+          "3.5",
+          "3.5",
+          "3.5",
+          "3.5",
+          "3.0",
+          "3.0",
+          "3.0",
+          "3.0",
+          "3.0",
+          "3.0",
+          "3.0",
+          "3.0"
+        ]
+      }
+    },
+    {
+      "id": "scripted child 18",
+      "fn": "levelTrace",
+      "in": {
+        "pick": "2",
+        "warmup": [
+          true,
+          true,
+          false,
+          true,
+          false,
+          false
+        ],
+        "play": [
+          {
+            "item": "q0",
+            "right": false
+          },
+          {
+            "item": "q1",
+            "right": true
+          },
+          {
+            "item": "q2",
+            "right": true
+          },
+          {
+            "item": "q3",
+            "right": true
+          },
+          {
+            "item": "q4",
+            "right": true
+          },
+          {
+            "item": "q5",
+            "right": true
+          },
+          {
+            "item": "q6",
+            "right": true
+          },
+          {
+            "item": "q7",
+            "right": true
+          },
+          {
+            "item": "q8",
+            "right": true
+          },
+          {
+            "item": "q9",
+            "right": true
+          },
+          {
+            "item": "q10",
+            "right": true
+          },
+          {
+            "item": "q11",
+            "right": false
+          },
+          {
+            "item": "q12",
+            "right": true
+          },
+          {
+            "item": "q13",
+            "right": true
+          },
+          {
+            "item": "q14",
+            "right": true
+          },
+          {
+            "item": "q0",
+            "right": true
+          },
+          {
+            "item": "q1",
+            "right": true
+          },
+          {
+            "item": "q2",
+            "right": true
+          },
+          {
+            "item": "q3",
+            "right": false
+          },
+          {
+            "item": "q4",
+            "right": true
+          },
+          {
+            "item": "q5",
+            "right": false
+          },
+          {
+            "item": "q6",
+            "right": false
+          },
+          {
+            "item": "q7",
+            "right": true
+          },
+          {
+            "item": "q8",
+            "right": true
+          },
+          {
+            "item": "q9",
+            "right": false
+          },
+          {
+            "item": "q10",
+            "right": true
+          },
+          {
+            "item": "q11",
+            "right": true
+          },
+          {
+            "item": "q12",
+            "right": true
+          },
+          {
+            "item": "q13",
+            "right": false
+          },
+          {
+            "item": "q14",
+            "right": false
+          }
+        ]
+      },
+      "out": {
+        "warmup": [
+          "2.5",
+          "3.5",
+          "3.0",
+          "3.5",
+          "3.0",
+          "2.5"
+        ],
+        "start": "2.0",
+        "play": [
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.0",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "3.0",
+          "3.0",
+          "3.0",
+          "3.0",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.5",
+          "2.0"
+        ]
+      }
+    },
+    {
+      "id": "scripted child 19",
+      "fn": "levelTrace",
+      "in": {
+        "pick": "5",
+        "warmup": [
+          true,
+          true,
+          false,
+          true,
+          false,
+          false
+        ],
+        "play": [
+          {
+            "item": "q0",
+            "right": true
+          },
+          {
+            "item": "q1",
+            "right": true
+          },
+          {
+            "item": "q2",
+            "right": true
+          },
+          {
+            "item": "q3",
+            "right": true
+          },
+          {
+            "item": "q4",
+            "right": true
+          },
+          {
+            "item": "q5",
+            "right": true
+          },
+          {
+            "item": "q6",
+            "right": true
+          },
+          {
+            "item": "q7",
+            "right": true
+          },
+          {
+            "item": "q8",
+            "right": true
+          },
+          {
+            "item": "q9",
+            "right": true
+          },
+          {
+            "item": "q10",
+            "right": true
+          },
+          {
+            "item": "q11",
+            "right": true
+          },
+          {
+            "item": "q12",
+            "right": true
+          },
+          {
+            "item": "q13",
+            "right": true
+          },
+          {
+            "item": "q14",
+            "right": true
+          },
+          {
+            "item": "q0",
+            "right": true
+          },
+          {
+            "item": "q1",
+            "right": true
+          },
+          {
+            "item": "q2",
+            "right": true
+          },
+          {
+            "item": "q3",
+            "right": false
+          },
+          {
+            "item": "q4",
+            "right": true
+          },
+          {
+            "item": "q5",
+            "right": true
+          },
+          {
+            "item": "q6",
+            "right": true
+          },
+          {
+            "item": "q7",
+            "right": true
+          },
+          {
+            "item": "q8",
+            "right": false
+          },
+          {
+            "item": "q9",
+            "right": false
+          },
+          {
+            "item": "q10",
+            "right": true
+          },
+          {
+            "item": "q11",
+            "right": true
+          },
+          {
+            "item": "q12",
+            "right": true
+          },
+          {
+            "item": "q13",
+            "right": true
+          },
+          {
+            "item": "q14",
+            "right": true
+          }
+        ]
+      },
+      "out": {
+        "warmup": [
+          "5.5",
+          "5.5",
+          "5.0",
+          "5.5",
+          "5.0",
+          "4.5"
+        ],
+        "start": "4.0",
+        "play": [
+          "4.0",
+          "4.0",
+          "4.0",
+          "4.0",
+          "4.0",
+          "4.0",
+          "4.0",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "5.0",
+          "5.0",
+          "5.0",
+          "5.0",
+          "5.0",
+          "5.0",
+          "5.0",
+          "5.0",
+          "5.0",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5"
+        ]
+      }
+    },
+    {
+      "id": "scripted child 20",
+      "fn": "levelTrace",
+      "in": {
+        "pick": "5",
+        "warmup": [
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "play": [
+          {
+            "item": "q0",
+            "right": false
+          },
+          {
+            "item": "q1",
+            "right": false
+          },
+          {
+            "item": "q2",
+            "right": true
+          },
+          {
+            "item": "q3",
+            "right": true
+          },
+          {
+            "item": "q4",
+            "right": true
+          },
+          {
+            "item": "q5",
+            "right": true
+          },
+          {
+            "item": "q6",
+            "right": true
+          },
+          {
+            "item": "q7",
+            "right": true
+          },
+          {
+            "item": "q8",
+            "right": true
+          },
+          {
+            "item": "q9",
+            "right": true
+          },
+          {
+            "item": "q10",
+            "right": true
+          },
+          {
+            "item": "q11",
+            "right": true
+          },
+          {
+            "item": "q12",
+            "right": true
+          },
+          {
+            "item": "q13",
+            "right": true
+          },
+          {
+            "item": "q14",
+            "right": true
+          },
+          {
+            "item": "q0",
+            "right": true
+          },
+          {
+            "item": "q1",
+            "right": true
+          },
+          {
+            "item": "q2",
+            "right": false
+          },
+          {
+            "item": "q3",
+            "right": true
+          },
+          {
+            "item": "q4",
+            "right": true
+          },
+          {
+            "item": "q5",
+            "right": false
+          },
+          {
+            "item": "q6",
+            "right": true
+          },
+          {
+            "item": "q7",
+            "right": true
+          },
+          {
+            "item": "q8",
+            "right": true
+          },
+          {
+            "item": "q9",
+            "right": false
+          },
+          {
+            "item": "q10",
+            "right": false
+          },
+          {
+            "item": "q11",
+            "right": false
+          },
+          {
+            "item": "q12",
+            "right": true
+          },
+          {
+            "item": "q13",
+            "right": true
+          },
+          {
+            "item": "q14",
+            "right": true
+          }
+        ]
+      },
+      "out": {
+        "warmup": [
+          "5.5",
+          "5.0",
+          "5.5",
+          "5.0",
+          "5.5",
+          "5.0"
+        ],
+        "start": "4.5",
+        "play": [
+          "4.5",
+          "4.0",
+          "4.0",
+          "4.0",
+          "4.0",
+          "4.0",
+          "4.0",
+          "4.0",
+          "4.0",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "5.0",
+          "5.0",
+          "5.0",
+          "5.0",
+          "5.0",
+          "5.0",
+          "5.0",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5",
+          "4.5"
+        ]
+      }
+    },
+    {
+      "id": "a first miss alone is not a down move",
+      "fn": "levelAfterAnswer",
+      "in": {
+        "level": "2.0",
+        "window": [],
+        "answer": {
+          "item": "e1",
+          "right": false
+        }
+      },
+      "out": {
+        "level": "2.0",
+        "moved": null,
+        "window": [
+          {
+            "item": "e1",
+            "right": false
+          }
+        ]
       }
     }
   ]

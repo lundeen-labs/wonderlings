@@ -4,6 +4,9 @@ import { join } from "node:path";
 import { R, RULES } from "./constants";
 import { BKT_DEFAULTS, CPA_FALLBACK_MISSES, MASTERY_THRESHOLD, RECENT_ITEM_WINDOW, SUCCESS_BAND } from "../core/constants";
 
+/** The constants themselves, and the simulator, whose numbers are its random generator's (mulberry32, Box-Muller). */
+const NUMBERS_OF_THEIR_OWN = new Set(["constants.ts", "sim.ts"]);
+
 describe("the rules' one constants file", () => {
   it("tags every rule and says why", () => {
     for (const [name, rule] of Object.entries(RULES)) {
@@ -28,7 +31,7 @@ describe("the rules' one constants file", () => {
 
   it("keeps bare numbers out of the rules modules: every number other than 0 and 1 comes from here", () => {
     const dir = __dirname;
-    const modules = readdirSync(dir).filter((f) => f.endsWith(".ts") && !f.endsWith(".test.ts") && f !== "constants.ts");
+    const modules = readdirSync(dir).filter((f) => f.endsWith(".ts") && !f.endsWith(".test.ts") && !NUMBERS_OF_THEIR_OWN.has(f));
     for (const file of modules) {
       const code = readFileSync(join(dir, file), "utf8")
         .replace(/\/\*[\s\S]*?\*\//g, "") // block comments

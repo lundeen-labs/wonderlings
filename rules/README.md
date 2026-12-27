@@ -15,6 +15,7 @@ with Godot through `npm run godot:data` (`godot/data/rules.json` and `godot/data
 - `mix.ts`, `lookAlikes.ts` — a new skill alone for 6, then every 3rd question a held look-alike; no-mix groups (new letter sounds, new words).
 - `thinking.ts` — 1 in 5 thinking questions: the slot, the five steps in order, the answer form by grade, the line.
 - `rounds.ts` — practice rounds: facts and words once held, about a minute inside or 15 questions, the child's own count.
+- `sim.ts`, `sim.test.ts` — simulated children (seeded): 2,000 made-up children through the real warm-up and level rules; at least 90% settle within 15 questions and at most 10% end under 70% first try; `levelTrace` and the 20 scripted children shared as rule cases.
 - `cases.test.ts` — runs every case of `cases.json` through the web rules (the dispatcher table Godot mirrors).
 - `hooks.test.ts` — the helpers the session and later steps call (halves, peaks, step one, spot checks, round count, thinking line).
 - `lookAlikes.test.ts`, `underneath.test.ts` — the mixing data and board modes name real ids; the 28 rows with no skill underneath may not grow.

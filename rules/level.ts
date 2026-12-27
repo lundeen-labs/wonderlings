@@ -67,8 +67,9 @@ export interface LevelMove {
 export function levelAfterAnswer(level: LevelIndex, window: readonly Counted[], answer: Counted): LevelMove {
   const w = [...window, answer];
   const right = w.filter((c) => c.right).length;
-  const [prev, last] = w.slice(-R.LEVEL_DOWN_MISSES_IN_ROW);
-  const twoDifferentMisses = prev !== undefined && !prev.right && !last.right && prev.item !== last.item;
+  const tail = w.slice(-R.LEVEL_DOWN_MISSES_IN_ROW);
+  const twoDifferentMisses =
+    tail.length === R.LEVEL_DOWN_MISSES_IN_ROW && tail.every((c) => !c.right) && new Set(tail.map((c) => c.item)).size === tail.length;
   const lowShare = w.length >= R.LEVEL_DOWN_AFTER && right / w.length < R.LEVEL_DOWN_ACCURACY;
   if (twoDifferentMisses || lowShare) return { level: clampLevel(level - R.LEVEL_STEP), moved: "down", window: [] };
   if (right >= R.LEVEL_UP_RIGHT && right / w.length >= R.LEVEL_UP_ACCURACY) {
