@@ -16,7 +16,7 @@ with Godot through `npm run godot:data` (`godot/data/rules.json` and `godot/data
 - `thinking.ts` — 1 in 5 thinking questions: the slot, the five steps in order, the answer form by grade, the line.
 - `rounds.ts` — practice rounds: facts and words once held, about a minute inside or 15 questions, the child's own count.
 - `sim.ts`, `sim.test.ts` — simulated children (seeded): 2,000 made-up children through the real warm-up and level rules; at least 90% settle within 15 questions and at most 10% end under 70% first try; `levelTrace` and the 20 scripted children shared as rule cases.
-- `cases.test.ts` — runs every case of `cases.json` through the web rules (the dispatcher table Godot mirrors).
+- `cases.test.ts` — runs every case of `cases.json` through the web rules (the dispatcher table Godot mirrors in `godot/test/test_rule_cases.gd`) and fails if any case did not run.
 - `hooks.test.ts` — the helpers the session and later steps call (halves, peaks, step one, spot checks, round count, thinking line).
 - `lookAlikes.test.ts`, `underneath.test.ts` — the mixing data and board modes name real ids; the 28 rows with no skill underneath may not grow.
 - `cases.json` — the shared rule cases both engines run (copied to `godot/data/rule_cases.json` by `npm run godot:data`).
@@ -28,3 +28,4 @@ Depends on: `core`, `mastery` (types), `content` (types). `core` may read `const
 ### 2026-12-27
 - New domain: the constants file.
 - The pure level, warm-up, closest-row, miss-offer, CPA-order, check, share, mixing, thinking and round rules, with the shared rule cases.
+- Godot's half: `godot/scripts/rules/` runs every shared case; `ANSWER_BY_TYPE` and the retired half-life's two numbers moved into `constants.ts` so both engines read them.
