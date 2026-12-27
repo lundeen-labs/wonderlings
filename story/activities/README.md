@@ -8,6 +8,7 @@ Step 1 only lists the activities. Nothing here plays yet: live play still reads 
 
 - `types.ts` — `LandSubject`, `BoardUse`: the shapes the list is made of.
 - `boards.ts`, `boards.test.ts` — `BOARDS`: every board id (the 14 that play today and the 15 new ones), its words, its subject, the `Activity["type"]` it plays as today (null until built) and its modes; `BOARD_NAMES` maps the table's board words to a board and mode.
+- `findings.ts`, `findings.test.ts` — `FINDINGS`: the 78 research findings the table's evidence field names, each in the brief's words with its source.
 - `standards.ts`, `standards.test.ts` — `STANDARDS` (the three lists merged), `StandardEntry`, and how to read a code: `isStandardCode`, `standardGrade` (a grade or the bands `K-2`, `3-5`), `standardSubject`, `standardFitsGrade`.
 - `standardsMath.ts`, `standardsReading.ts`, `standardsScience.ts` — The Washington 2026 codes the table uses, one per line (172, 101, 84), each with the national code the plan gives (Common Core, NGSS; none for reading, none for Washington-only codes).
 
@@ -16,3 +17,4 @@ Step 1 only lists the activities. Nothing here plays yet: live play still reads 
 ### 2026-12-27
 - Added the folder with the board list (step 1 of the K-5 build).
 - Added the Washington 2026 standards list (357 codes).
+- Added the research findings list (78).
