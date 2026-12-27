@@ -80,7 +80,11 @@ export const settingsSchema = z.object({
  * (so a partial/legacy record still yields a complete, valid `Settings`).
  */
 export async function loadSettings(db: IDBPDatabase<WonderlingsDB>): Promise<Settings> {
-  const raw = await getSetting(db, SETTINGS_KEY);
+  return parseSettings(await getSetting(db, SETTINGS_KEY));
+}
+
+/** The settings in a saved record: valid fields over the defaults (see loadSettings). Input: the raw record. */
+export function parseSettings(raw: unknown): Settings {
   const parsed = settingsSchema.safeParse(raw);
   if (parsed.success) {
     return { ...DEFAULT_SETTINGS, ...parsed.data };
@@ -103,8 +107,11 @@ export async function loadSettings(db: IDBPDatabase<WonderlingsDB>): Promise<Set
   return { ...DEFAULT_SETTINGS };
 }
 
+/** Save the settings record. Keys already in the record that this build does not know are kept. */
 export async function saveSettings(db: IDBPDatabase<WonderlingsDB>, s: Settings): Promise<void> {
-  await putSetting(db, SETTINGS_KEY, s);
+  const raw: unknown = await Promise.resolve(getSetting(db, SETTINGS_KEY)).catch(() => undefined); // a failed read keeps nothing extra, and the save still runs
+  const kept = raw && typeof raw === "object" && !Array.isArray(raw) ? (raw as Record<string, unknown>) : {};
+  await putSetting(db, SETTINGS_KEY, { ...kept, ...s });
 }
 
 /**
