@@ -70,7 +70,7 @@ export function HintPanel({ hint, audioEnabled, onReplay, onSpeak }: HintPanelPr
           data-testid="hint-replay"
           aria-label="Hear the hint"
           onClick={onReplay}
-          className="flex min-h-12 min-w-12 cursor-pointer items-center justify-center rounded-full border-[3px] border-jg-ink bg-jg-lavender text-xl text-jg-ink transition-all duration-150 hover:scale-105 active:scale-95"
+          className="flex min-h-14 min-w-14 cursor-pointer items-center justify-center rounded-full border-[3px] border-jg-ink bg-jg-lavender text-xl text-jg-ink transition-all duration-150 hover:scale-105 active:scale-95"
         >
           <span aria-hidden="true">🔊</span>
         </button>

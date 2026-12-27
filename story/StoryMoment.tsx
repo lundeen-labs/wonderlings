@@ -67,7 +67,7 @@ export function StoryMoment({ beat, onDone, reducedMotion = false, calmMode = fa
   }, [audioEnabled, beat]);
   const titleId = `story-${beat.key.replace(/[^a-z0-9]/gi, "-")}`;
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(43, 35, 64, 0.35)" }}>
+    <div className="fixed inset-0 z-50 flex items-center-safe justify-center overflow-y-auto p-4 short:p-2" style={{ background: "rgba(43, 35, 64, 0.35)" }}>
       <section
         ref={card}
         role="dialog"
@@ -76,9 +76,9 @@ export function StoryMoment({ beat, onDone, reducedMotion = false, calmMode = fa
         data-testid="story-moment"
         data-beat={beat.key}
         data-kind={beat.kind}
-        className="jg-pop jg-plaque flex w-full max-w-2xl flex-col items-center gap-4 px-5 py-5 sm:flex-row sm:items-end"
+        className="jg-pop jg-plaque flex w-full max-w-2xl flex-col items-center gap-4 px-5 py-5 sm:flex-row sm:items-end compact:gap-2 compact:py-3 short:py-2"
       >
-        <span aria-hidden="true" className="-mb-2 block shrink-0">
+        <span aria-hidden="true" className="-mb-2 block shrink-0 compact:hidden">
           {beat.speaker === NARRATOR ? (
             <span data-testid="story-narrator" className="flex h-[96px] w-[96px] items-center justify-center"><BookIcon size={88} /></span> // the narrator: a storybook, no animal
           ) : isDrawn(beat.speaker) ? (
@@ -87,10 +87,10 @@ export function StoryMoment({ beat, onDone, reducedMotion = false, calmMode = fa
             <HostFace name={castInfo(beat.speaker).fullName} size={150} /> // a speaker not drawn yet: its name-tag face
           )}
         </span>
-        <div className="flex min-w-0 flex-1 flex-col gap-3">
+        <div className="flex min-w-0 flex-1 flex-col gap-3 short:gap-1.5">
           <div id={titleId} className="flex flex-col gap-1.5">
             {beat.lines.map((line) => (
-              <p key={line} className="m-0 text-xl font-black leading-snug sm:text-2xl">
+              <p key={line} className="m-0 text-xl font-black leading-snug sm:text-2xl compact:text-lg! short:text-base!">
                 {line}
               </p>
             ))}

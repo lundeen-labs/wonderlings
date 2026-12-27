@@ -24,6 +24,20 @@ export interface LandMap {
 /** A guide's height as a share of the painting's width (the Jungle's wide map uses 0.1). */
 export const LAND_GUIDE_SHARE = 0.09;
 
+/**
+ * The smallest painting a land's page stands its areas on, in CSS px (2026-12-27 fit pass). Held sideways on a phone
+ * the painting has to share the screen with the header, the host and up to six signposts, and on a short screen it
+ * shrank to 150-270 px tall: guides of 48 px with their name cards on top of one another, cards over signposts. Below
+ * this size the page shows its areas as cards over the painting instead, the way it does held upright (decision and
+ * the alternative weighed, a minimum painting with scrolling, in docs/agent-work-log.md).
+ */
+export const MIN_PAINTING = { width: 560, height: 315 };
+
+/** Whether a fitted painting is roomy enough to stand the areas on it (MIN_PAINTING). Input: the fitted rectangle. */
+export function paintingRoomy(rect: PaintRect): boolean {
+  return rect.width >= MIN_PAINTING.width && rect.height >= MIN_PAINTING.height;
+}
+
 /** Screen room a land's map keeps clear on each side, in CSS px (header and host above, signposts at the edges). */
 export interface LandInsets {
   top: number;

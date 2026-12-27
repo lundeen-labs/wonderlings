@@ -105,6 +105,8 @@ export interface SignpostsProps {
   compact?: boolean;
   /** Extra offsets for an edge's group (to clear a title, a sound button or a button bar). */
   edgeStyle?: Partial<Record<Edge, CSSProperties>>;
+  /** Edges whose plaques stand stacked (arrow over name) even off the side edges: a corner moved into a side lane. */
+  stackEdges?: readonly Edge[];
   calm?: boolean;
   reducedMotion?: boolean;
 }
@@ -121,6 +123,7 @@ function Arrow({
   reducedMotion,
   compact,
   edge,
+  stack = false,
 }: {
   from: string;
   sign: Signpost;
@@ -129,11 +132,12 @@ function Arrow({
   reducedMotion: boolean;
   compact: boolean;
   edge: Edge;
+  stack?: boolean;
 }) {
   const dest = mapLand(sign.to);
   const name = storyLand(sign.to).name;
   const color = SUBJECT_LOOK[dest.subject].colour;
-  const stacked = compact && (edge === "left" || edge === "right");
+  const stacked = stack || (compact && (edge === "left" || edge === "right"));
   const arrowOnRight = !stacked && (sign.dir === "east" || sign.dir === "north-east");
   const arrowFirst = stacked || !arrowOnRight;
 
@@ -157,7 +161,7 @@ function Arrow({
         stacked
           ? { width: 82, minHeight: 82, boxShadow: "0 4px 0 rgba(43,35,64,0.45)" }
           : compact
-            ? { minHeight: 52, minWidth: 132, boxShadow: "0 4px 0 rgba(43,35,64,0.45)" }
+            ? { minHeight: 56, minWidth: 132, boxShadow: "0 4px 0 rgba(43,35,64,0.45)" }
             : { minHeight: SIGNPOST_H, minWidth: 168, boxShadow: "0 4px 0 rgba(43,35,64,0.45)" }
       }
     >
@@ -196,7 +200,7 @@ function Arrow({
 /**
  * Every signpost plaque of one land, grouped by edge in a pass-through layer above foreground foliage.
  */
-export function Signposts({ landId, onGo, audioEnabled = false, compact = false, edgeStyle, calm = false, reducedMotion = false }: SignpostsProps) {
+export function Signposts({ landId, onGo, audioEnabled = false, compact = false, edgeStyle, stackEdges = [], calm = false, reducedMotion = false }: SignpostsProps) {
   const signs = shownSignposts(landId);
   const take = (sign: Signpost) => {
     if (audioEnabled) void speakText(signpostLine(sign.to), hostVoice(landId));
@@ -219,6 +223,7 @@ export function Signposts({ landId, onGo, audioEnabled = false, compact = false,
                 reducedMotion={reducedMotion}
                 compact={compact}
                 edge={edge}
+                stack={stackEdges.includes(edge)}
               />
             ))}
           </div>

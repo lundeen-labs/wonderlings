@@ -46,6 +46,8 @@ function WorldKey({ mastered }: { mastered: ReadonlySet<SkillId> }) {
         {total.subjects} subjects, {total.lands} lands and {total.areas} areas; {total.playable} areas can be played now. Children see one dot per
         area on the World map instead of these numbers.
       </p>
+      {/* On the narrowest phones the five columns are wider than the screen: the table scrolls inside its own box. */}
+      <div className="max-w-full overflow-x-auto">
       <table className="w-full border-collapse text-left text-sm">
         <caption className="pb-1 text-left text-xs leading-snug">
           {/* How every column is computed, in plain words. */}
@@ -79,6 +81,7 @@ function WorldKey({ mastered }: { mastered: ReadonlySet<SkillId> }) {
           ))}
         </tbody>
       </table>
+      </div>
     </section>
   );
 }

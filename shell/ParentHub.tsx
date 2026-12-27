@@ -47,7 +47,7 @@ export default function ParentHub(props: ParentHubProps) {
   const asking = kids.findIndex((k) => k.askGrade); // the first child whose grade the hub asks once, or -1
   if (restore.pending) {
     return (
-      <section data-testid="parent-hub" className="mx-auto flex max-w-3xl flex-col items-stretch gap-6">
+      <section data-testid="parent-hub" className="mx-auto flex w-full min-w-0 max-w-3xl flex-col items-stretch gap-6">
         <h1 className="jg-plaque m-0 self-center px-8 py-2 text-3xl font-black">Grown-ups</h1>
         <Suspense fallback={null}>
           <RestoreChooser kids={kids} onConfirm={(into) => void restore.confirm(into)} onCancel={restore.cancel} />
@@ -56,7 +56,7 @@ export default function ParentHub(props: ParentHubProps) {
     );
   }
   return (
-    <section data-testid="parent-hub" className="mx-auto flex max-w-3xl flex-col items-stretch gap-6">
+    <section data-testid="parent-hub" className="mx-auto flex w-full min-w-0 max-w-3xl flex-col items-stretch gap-6">
       <h1 className="jg-plaque m-0 self-center px-8 py-2 text-3xl font-black">Grown-ups</h1>
       <HostSpeech icon={<GearIcon size={84} />} state="welcome" size={120} reducedMotion={reducedMotion} calm={calm} testid="parent-host">
         <p className="m-0 text-xl font-bold leading-snug">

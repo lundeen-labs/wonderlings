@@ -654,7 +654,7 @@ export default function App() {
     return (
       // The World map stands on a calm sea, so the lands read as one continent.
       <Screen view="world" calm={calm} reducedMotion={reducedMotion} backdrop={<div aria-hidden="true" className="absolute inset-0" style={{ background: tint(OKABE_ITO.sky, 0.55) }} />}>
-        <div className="absolute top-0 right-0 z-30">{soundButton}</div> {/* the sound button, top-right as on every map */}
+        <div className="absolute top-0 right-0 z-40">{soundButton}</div> {/* the sound button, top-right as on every map, above the page's own header (z-30) so a long header never takes its taps */}
         <WorldView
           story={story}
           mastery={mastery}
@@ -678,7 +678,7 @@ export default function App() {
         reducedMotion={reducedMotion}
         backdrop={landMap(currentLandId) ? <div aria-hidden="true" className="absolute inset-0 bg-[#2f6f8f]" /> : <BiomePainting landId={currentLandId} muted={!landIsBuilt(currentLandId)} />}
       >
-        <div className="absolute top-0 right-0 z-30">{soundButton}</div> {/* the sound button, top-right as on every map */}
+        <div className="absolute top-0 right-0 z-40">{soundButton}</div> {/* the sound button, top-right as on every map, above the page's own header (z-30) so a long header never takes its taps */}
         <LandView
           key={currentLandId}
           landId={currentLandId}
@@ -702,7 +702,7 @@ export default function App() {
     <main className="relative">
       <div inert={beat !== null}>
       {/* The sound button in the map's top-right corner, clear of the title pill on the left. */}
-      <div className="absolute top-2 right-3 z-30 short:top-1">{soundButton}</div>
+      <div className="absolute top-2 right-3 z-40 short:top-1">{soundButton}</div>
       {kids.kids.length > 1 && <SwitchChildButton onSwitch={() => setView("who")} />}
       <WorldMapView
         mastery={mastery}

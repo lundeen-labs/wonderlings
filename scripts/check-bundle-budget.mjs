@@ -46,6 +46,7 @@
 //   howler-*.js                 9,982 B    11,480 B  (narration sprite player, loaded on first speech)
 //   workbox-window.*.js         2,357 B     2,710 B  (service-worker registration)
 //   index-*.css                 9,533 B    10,960 B  (Tailwind output, the activity screen's keyframes, the colour themes; 2026-11-02)
+//   index-*.css                11,055 B    12,710 B  (+ the fit pass's narrow-phone and short-screen variants; 2026-12-27)
 //   total JS                  291,803 B   335,570 B  (the entry, the lazy screen, board and character chunks, the sound engine, Howler, Workbox, native start-up; 2026-11-29)
 //   soundEngine-*.js            9,924 B    11,410 B  (music and sound effects, loaded on the first tap; 2026-11-29)
 //   effects-*.js                8,077 B     9,290 B  (the synthesized effects, audio/sfx/effects.ts, after the engine; 2026-11-29)
@@ -84,7 +85,7 @@ const CHUNK_BUDGETS = [
   { pattern: /^workbox-window.*\.js$/, budget: 2_710, label: "service-worker registration" },
   { pattern: /^soundEngine-.*\.js$/, budget: 11_410, label: "sound engine" }, // 9,924 B measured 2026-11-29, +15% (the spec's cap is 25 KB)
   { pattern: /^effects-.*\.js$/, budget: 9_290, label: "sound effects" }, // 8,077 B measured 2026-11-29, +15%
-  { pattern: /\.css$/, budget: 10_960, label: "stylesheet" }, // the one stylesheet, gzip bytes (9,533 B measured 2026-11-02, +15%)
+  { pattern: /\.css$/, budget: 12_710, label: "stylesheet" }, // the one stylesheet, gzip bytes (11,055 B measured 2026-12-27 after the fit pass, +15%)
   { pattern: new RegExp(`^(?:${BOARD_NAMES.join("|")})-[\\w-]+\\.js$`), budget: BOARD_CHUNK_BUDGET, label: "activity board" },
 ];
 

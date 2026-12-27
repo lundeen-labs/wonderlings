@@ -94,7 +94,7 @@ export default function JournalView({ story, onBack, reducedMotion = false, calm
   const index = Math.max(0, LANDS.findIndex((l) => l.id === landId)); // its place in the list
   const land = LANDS[index] ?? LANDS[0];
   const arrow = `${jungleButton.secondary} px-3 disabled:invisible`; // the big land arrows
-  const arrowBox = { minWidth: 56, minHeight: 48 };
+  const arrowBox = { minWidth: 56, minHeight: 56 }; // a child's smallest target both ways
   return (
     // One screen, no scrolling: a slim header, ◀ land ▶ arrows, then the land's page.
     <section data-testid="journal" aria-labelledby="journal-title" className="mx-auto flex h-full min-h-0 w-full max-w-5xl flex-col gap-2 text-jg-ink">

@@ -24,7 +24,7 @@ import type { StoryState } from "../story/progress";
 import type { Place } from "../story/types";
 import { SUBJECT_LOOK } from "./graph";
 import { LandLevelBadge } from "./LandLevelBadge"; // the child's level in this land (step 3)
-import { fitLandPlacement, LAND_GUIDE_SHARE, landMap } from "./landMaps";
+import { fitLandPlacement, paintingRoomy, LAND_GUIDE_SHARE, landMap } from "./landMaps";
 import { type Bleed, LandBackdrop, LandStation, NO_BLEED } from "./LandPainting";
 import { AreaDot, GlobeButton, HostFace, SubjectBadge, SubjectIcon } from "./pieces";
 import { EDGE_OF, edgesWithArrows, SIGNPOST_COMPACT_W, SIGNPOST_H, SIGNPOST_W, Signposts } from "./Signposts";
@@ -138,10 +138,10 @@ export default function LandView({ landId, story, mastery, onOpenWorld, onGo, on
   const place = mapLand(landId); // its subject and host
   const built = landIsBuilt(landId); // something here can be played
   const line = hostLine(landId); // what the host says
-  const wide = !useMediaQuery("(orientation: portrait)"); // held sideways: the header shares the top row with the north arrows
+  const sideways = !useMediaQuery("(orientation: portrait)"); // held sideways
   const edges = edgesWithArrows(landId); // which edges carry arrows
   const topCount = shownSignposts(landId).filter((s) => EDGE_OF[s.dir] === "top").length; // arrows on the top edge
-  const topWidth = topCount * SIGNPOST_W + Math.max(0, topCount - 1) * 8; // their row's width in CSS px (8 px gaps)
+  const topWidth = (compactTop: boolean) => topCount * (compactTop ? 132 : SIGNPOST_W) + Math.max(0, topCount - 1) * 8; // their row's width in CSS px (8 px gaps; a compact pill is at least 132 wide)
   const headerRef = useRef<HTMLElement | null>(null); // the header, measured so a north arrow never stands on it
   const [headerWidth, setHeaderWidth] = useState(0); // its width in CSS px
   useLayoutEffect(() => {
@@ -196,26 +196,20 @@ export default function LandView({ landId, story, mastery, onOpenWorld, onGo, on
 
   const top = edges.has("top") || edges.has("topRight"); // arrows along the top
   const bottom = edges.has("bottom") || edges.has("bottomLeft"); // arrows along the bottom
-  const gutterX = wide ? SIGNPOST_W + 12 : SIGNPOST_COMPACT_W + 6; // 236 px desktop / 90 px portrait side lanes
-  const pad = {
-    paddingTop: wide ? GUTTER_Y : top ? GUTTER_Y : 0, // sideways the header row is always there; upright only when arrows are
-    paddingBottom: bottom ? GUTTER_Y : 0, // clear of the bottom arrows
-    paddingLeft: edges.has("left") ? gutterX : 0, // clear of the west arrows
-    paddingRight: edges.has("right") ? gutterX : 0, // clear of the east arrows
-  };
-  const painted = map !== null && wide; // held sideways with a painting: the areas stand on the map itself
+  const wideGutter = SIGNPOST_W + 12; // 236 px side lanes beside a painting held sideways
+  const paddingBottom = bottom ? GUTTER_Y : 0; // clear of the bottom arrows
   const hasTopCenter = edges.has("top");
   const hasTopRight = edges.has("topRight");
   const hasBottomCenter = edges.has("bottom");
   const hasBottomLeft = edges.has("bottomLeft");
   const hasLeft = edges.has("left");
   const hasRight = edges.has("right");
-  const rect = useMemo(
+  const fitted = useMemo(
     () =>
-      painted && map
+      sideways && map
         ? fitLandPlacement(map, area.w, area.h, {
             top: area.hostBottom + 4,
-            bottom: pad.paddingBottom + 4,
+            bottom: paddingBottom + 4,
             hasTop: hasTopCenter,
             hasTopRight,
             hasBottom: hasBottomCenter,
@@ -223,12 +217,25 @@ export default function LandView({ landId, story, mastery, onOpenWorld, onGo, on
             headerWidth,
             hasLeft,
             hasRight,
-            sideGutter: gutterX,
+            sideGutter: wideGutter,
             signpostHeight: SIGNPOST_H,
           })
         : null,
-    [painted, map, area.w, area.h, area.hostBottom, pad.paddingBottom, hasTopCenter, hasTopRight, hasBottomCenter, hasBottomLeft, headerWidth, hasLeft, hasRight, gutterX],
+    [sideways, map, area.w, area.h, area.hostBottom, paddingBottom, hasTopCenter, hasTopRight, hasBottomCenter, hasBottomLeft, headerWidth, hasLeft, hasRight, wideGutter],
   ); // where the painting goes so every guide and its card fit between the host and the arrows
+  // Held sideways with a painting roomy enough, the areas stand on the map itself; on a short screen (a phone held
+  // sideways) the painting would shrink under MIN_PAINTING, so the page lays out as it does upright: compact
+  // signposts, the painting behind, the areas as cards.
+  const painted = fitted !== null && paintingRoomy(fitted);
+  const rect = painted ? fitted : null;
+  const wide = sideways && (painted || map === null); // the sideways layout: header in the top row, wide signposts
+  const gutterX = wide ? wideGutter : SIGNPOST_COMPACT_W + 6; // 236 px desktop / 90 px compact side lanes
+  const pad = {
+    paddingTop: sideways ? GUTTER_Y : top ? GUTTER_Y : 0, // sideways the header row is always there; upright only when arrows are
+    paddingBottom,
+    paddingLeft: edges.has("left") ? gutterX : 0, // clear of the west arrows
+    paddingRight: hasRight || (hasTopRight && sideways && !wide) ? gutterX : 0, // clear of the east arrows (and a north-east plaque moved into that lane)
+  };
   const guideSize = rect && map ? Math.max(48, Math.round(rect.width * LAND_GUIDE_SHARE)) : 0; // a guide's height on screen
   const still = usePoseOnly(reducedMotion, calmMode);
   const residents = useMemo<HabitatResident[]>(() => {
@@ -277,7 +284,7 @@ export default function LandView({ landId, story, mastery, onOpenWorld, onGo, on
     >
       {map && !wide && <LandBackdrop map={map} rect={null} bleed={bleed.section} calm={calmMode} reducedMotion={reducedMotion} ripplesRef={ripplesRef} gustRef={gustRef} habitats={habitats} />} {/* upright: the painting behind the cards */}
       {/* The slim header: the globe, the land's name and its subject. Sideways it floats in the top row beside the north arrows. */}
-      <header ref={headerRef} className={`z-30 flex h-14 shrink-0 items-center gap-2 ${wide ? "absolute top-0 left-0" : "pr-16"}`}>
+      <header ref={headerRef} className={`z-30 flex h-14 shrink-0 items-center gap-2 ${sideways ? "absolute top-0 left-0" : "pr-16"}`}>
         <GlobeButton onOpen={onOpenWorld} /> {/* back to the World map */}
         <h1 id="land-title" className="m-0 whitespace-nowrap rounded-2xl border-2 border-jg-ink/50 bg-white/85 px-2 py-0.5 text-lg font-black leading-tight text-jg-ink short:text-base">
           {land.name} {/* e.g. Coral Reef */}
@@ -293,13 +300,14 @@ export default function LandView({ landId, story, mastery, onOpenWorld, onGo, on
           onGo={onGo}
           audioEnabled={audioEnabled}
           compact={!wide}
+          stackEdges={sideways && !wide ? ["topRight"] : []} // a short screen held sideways: the north-east plaque stands in the east lane, under the sound button
           calm={calmMode}
           reducedMotion={reducedMotion}
           edgeStyle={
-            wide
+            sideways
               ? {
-                  topRight: { right: 76 }, // sideways, the north-east signpost stands left of the sound button
-                  top: { left: `max(calc(50% - ${topWidth / 2}px), ${headerWidth + 8}px)`, translate: "none" }, // and the north signposts stay centred unless the header reaches them, then stand just right of it
+                  topRight: wide ? { right: 76 } : { top: 64, right: 4 }, // sideways, the north-east signpost stands left of the sound button (under it on a short screen)
+                  top: { left: `max(calc(50% - ${topWidth(!wide) / 2}px), ${headerWidth + 8}px)`, translate: "none" }, // and the north signposts stay centred unless the header reaches them, then stand just right of it
                 }
               : undefined
           }
