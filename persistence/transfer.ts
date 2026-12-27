@@ -111,8 +111,9 @@ export async function importSnapshot(db: IDBPDatabase<WonderlingsDB>, raw: unkno
  * Write one child's backup into that child's database, in one transaction: mastery, facts, collection, settings,
  * attempts and rewards are replaced. The name and recording are replaced only when the file carries them, so a
  * backup made without the name does not erase the name already on this device. Choices are replaced by a v3 or v4
- * body and kept for older ones; a v4 body also replaces the learner row and the levels when it carries them, and a v5
- * body the check schedule (older bodies leave it to be derived lazily at the next session).
+ * body and kept for older ones; a v4 body also replaces the learner row and the levels when it carries them. The check
+ * schedule is always cleared: a v5 body writes its own, and an older body leaves it empty so the next session derives
+ * every check from the restored mastery and review dates (`checkFromLegacy`), never from this device's old rows.
  * Unknown skill ids are kept as they are. Input: the database and an already-validated body.
  */
 export async function writeChild(db: IDBPDatabase<WonderlingsDB>, snap: OlderSnapshot | ChildSnapshotV4 | ChildSnapshotV5): Promise<void> {
@@ -129,7 +130,7 @@ export async function writeChild(db: IDBPDatabase<WonderlingsDB>, snap: OlderSna
   const store = <N extends (typeof names)[number]>(n: N) => tx.objectStore(n); // shorthand
 
   const replaced = ["mastery", "facts", "collection", "settings", "attempts", "rewardsOwned"] as const; // stores a restore always replaces
-  await Promise.all([...replaced.map((n) => store(n).clear()), ...(full ? [store("choices").clear()] : []), ...(child?.levels ? [store("levels").clear()] : []), ...(checks ? [store("checks").clear()] : [])]); // true REPLACE: clear first
+  await Promise.all([...replaced.map((n) => store(n).clear()), ...(full ? [store("choices").clear()] : []), ...(child?.levels ? [store("levels").clear()] : []), store("checks").clear()]); // true REPLACE: clear first
   await Promise.all([
     ...snap.mastery.map((m) => store("mastery").put(m)), // mastery rows
     ...facts.map((f) => store("facts").put(f)), // facts

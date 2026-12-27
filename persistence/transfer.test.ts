@@ -3,6 +3,7 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { deleteDB } from "idb";
 import { openWonderlingsDB, putMastery, putFact, getMastery, getAllFacts, putSetting, getSetting, putAttempt, getAllAttempts, putProfile, getProfile, putNameAudio, getNameAudio } from "./db";
 import { exportSnapshot, importSnapshot } from "./transfer";
+import { getChecks, putCheck } from "./learner";
 
 beforeEach(async () => {
   await deleteDB("mathlings");
@@ -169,6 +170,17 @@ describe("persistence/transfer", () => {
     const db = await openWonderlingsDB(); // fresh
     await importSnapshot(db, { version: 2, mastery: [], facts: [], collection: [{ id: "tally", unlockedAt: 9 }], attempts: [] }); // an old file
     expect(await db.getAll("rewardsOwned")).toEqual([{ id: "tally", kind: "character", earnedAt: 9 }]); // rebuilt from the collection
+    db.close(); // tidy up
+  });
+
+  it("clears this device's check rows when an older backup is restored, so the next session derives them from its dates", async () => {
+    const db = await openWonderlingsDB(); // fresh
+    await putCheck(db, { skill: "number_sense.count", stage: "kept", dueAt: null, right: 0, wrong: 0, heldAt: 1, everHeld: true }); // a live row
+    await putCheck(db, { skill: "number_sense.compare", stage: "learning", dueAt: null, right: 0, wrong: 0, everHeld: true }); // another
+    const mastery = [{ skill: "number_sense.count", pKnown: 0.97, lastSeenAt: 5 }, { skill: "number_sense.compare", pKnown: 0.99, lastSeenAt: 5 }];
+    await importSnapshot(db, { version: 2, mastery, facts: [], collection: [], attempts: [], settings: [] }); // an old file
+    expect(await getChecks(db)).toEqual([]); // the backup's review dates decide, not the old rows
+    expect((await getMastery(db, "number_sense.compare"))?.lastSeenAt).toBe(5); // the dates the next session reads
     db.close(); // tidy up
   });
 });
