@@ -46,7 +46,7 @@ async function neutralTap(page: Page): Promise<void> {
 }
 
 /**
- * First launch with the preview on: a grown-up saves the name "Mia", the warm-up is skipped, Newton's prologue
+ * First launch with the preview on: a grown-up saves the name "Mia", the warm-up is skipped, the narrator's prologue
  * closes. Leaves the Jungle map on screen, unlocked (those were taps), with the land's music playing.
  */
 async function firstLaunch(page: Page): Promise<void> {
@@ -81,7 +81,7 @@ test.describe("music and sound effects", () => {
     await firstLaunch(page); // a grown-up set the child up on this device
     await page.close();
 
-    // The next launch: the Jungle map opens straight away and Newton tries to say "Welcome back, Mia!".
+    // The next launch: the Jungle map opens straight away and the narrator tries to say "Welcome back, Mia!".
     const next = await context.newPage();
     next.on("pageerror", (error) => errors.push(error.message));
     await instrumentSound(next);
@@ -122,6 +122,9 @@ test.describe("music and sound effects", () => {
 
   test("Music off keeps the music silent on the map, and on again plays it (the grown-ups' settings)", async ({ page }) => {
     test.skip(test.info().project.name !== "desktop-chromium", "levels are measured on the desktop project");
+    // Two trips through the gate and settings, each with a 1.5 s level reading: about 30 s on a slow machine, the
+    // default budget, so it gets 60 s (no-cover.spec.ts gives its walks 90 s). No step or level check is loosened.
+    test.setTimeout(60_000);
     await firstLaunch(page);
     await passGate(page);
     await expect(html(page)).toHaveAttribute("data-sound-scene", "quiet"); // the grown-ups' area: music fades out
@@ -156,7 +159,7 @@ test.describe("music and sound effects", () => {
     test.skip(test.info().project.name !== "desktop-chromium", "levels are measured on the desktop project");
     await firstLaunch(page);
     await expect(html(page)).toHaveAttribute("data-sound-motif", "on");
-    await expect(html(page)).toHaveAttribute("data-sound-ducked", "false", { timeout: 10_000 }); // Newton's greeting is over
+    await expect(html(page)).toHaveAttribute("data-sound-ducked", "false", { timeout: 10_000 }); // the narrator's greeting is over
     await page.waitForTimeout(2500); // the duck's release and the first fade-in settle
     const normal = await readings(page, "music");
     await passGate(page);

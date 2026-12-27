@@ -1,6 +1,6 @@
 /**
  * The sound engine's e2e fixture (critique M4): a complete music manifest in MUSIC's schema (audio/musicManifest.ts)
- * whose every file is a short, quiet WAV made here, plus a two-clip narration sprite for Newton's greeting. Routed
+ * whose every file is a short, quiet WAV made here, plus a two-clip narration sprite for the narrator's greeting. Routed
  * into the page with page.route, so the e2e never depends on MUSIC's renders or the 87 MB narration sprite being
  * present. Every tone is a whole number of cycles per loop, so the loops are seamless. Nothing here is heard by
  * anyone: the tests read the engine's diagnostics and its level probes.
@@ -9,6 +9,7 @@ import { createHash } from "node:crypto";
 import type { Page, Route } from "@playwright/test";
 import { musicManifestSchema } from "../audio/musicManifest";
 import { narrationLineId } from "../audio/lineId";
+import { WELCOME_BACK } from "../profile/nameLines"; // the greeting and who says it
 import { SOUND_LANDS, type SoundLandId } from "../audio/soundIds";
 
 const SOURCE_RATE = 48000; // the manifest's frame counts
@@ -119,12 +120,15 @@ export function buildMusicFixture(): Built {
   return { manifest, files };
 }
 
-/** The greeting's two sprite clips ("Welcome back," with a name, "Welcome back!" without), 1 s each. */
+/**
+ * The greeting's two sprite clips ("Welcome back," with a name, "Welcome back!" without), 1 s each, keyed to the
+ * greeting's own speaker (the narrator since no animal travels with the child, profile/nameLines.ts).
+ */
 function narrationFixture(): { manifest: Record<string, [number, number]>; audio: Buffer } {
   return {
     manifest: {
-      [narrationLineId("Welcome back,", "newton")]: [0, 1000],
-      [narrationLineId("Welcome back!", "newton")]: [0, 1000],
+      [narrationLineId("Welcome back,", WELCOME_BACK.speaker)]: [0, 1000],
+      [narrationLineId("Welcome back!", WELCOME_BACK.speaker)]: [0, 1000],
     },
     audio: sineWav(1.5, 300, 0.05),
   };

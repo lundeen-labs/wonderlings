@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
-import { openWorldMap } from "./helpers";
+import { openWorldMap, watchCelebration } from "./helpers";
 
 // The Coral Reef is the second open land: from the Jungle's globe to the World map, into the reef's page,
 // and Shell Beach plays with Shelly in the reef's words, on the reef's painting, with no axe violation.
@@ -66,10 +66,10 @@ test.describe("the Coral Reef", () => {
     await expect(inky).toHaveAccessibleName(`Inky the octopus, on ${start}`);
     const steps = target - start;
     const button = Math.abs(steps) === 10 ? (steps > 0 ? "step-down" : "step-up") : steps > 0 ? "step-on" : "step-back";
+    const celebrated = watchCelebration(page); // the right pearl answers by itself (player/autoCommit.ts)
     for (let i = 0; i < (Math.abs(steps) === 10 ? 1 : Math.abs(steps)); i++) await page.getByTestId(button).click();
     await expect(inky).toHaveAccessibleName(`Inky the octopus, on ${target}`);
-    await page.getByTestId("numberpath-done").click();
-    await expect(page.getByTestId("board")).toHaveAttribute("data-celebrating", "true");
+    await celebrated; // graded right, with no Done press
     if (process.env.REEF_SHOT) await page.screenshot({ path: `${process.env.REEF_SHOT}-cave-${test.info().project.name}.png` });
   });
 
@@ -102,13 +102,13 @@ test.describe("the Coral Reef", () => {
       const [p0, p1] = [await roomNumber(page, "bar-part-0"), await roomNumber(page, "bar-part-1")];
       key = whole === undefined ? (p0 ?? 0) + (p1 ?? 0) : whole - (p0 ?? p1 ?? 0);
     }
+    const celebrated = watchCelebration(page); // the right count answers by itself (player/autoCommit.ts)
     for (let i = 0; i < key; i++) {
       await pieces.nth(i).focus();
       await page.keyboard.press("Enter"); // pick up
       await page.keyboard.press("Enter"); // drop in the next open place
     }
-    await page.getByTestId(bar ? "barmodel-done" : "addthree-done").click();
-    await expect(page.getByTestId("board")).toHaveAttribute("data-celebrating", "true");
+    await celebrated; // graded right, with no Done press
   });
 });
 

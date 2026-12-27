@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { openWorldMap } from "./helpers";
+import { openWorldMap, watchCelebration } from "./helpers";
 
 // Toucan Treetops, the Jungle's fifth place, plays: Palette's station on the journey map opens her pattern strip,
 // she asks in her own words, the board is axe-clean, and copying her pattern by tapping the pieces in order is
@@ -24,13 +24,13 @@ test.describe("Toucan Treetops", () => {
     const nests = page.locator('[data-snap-id^="shown-nest-"]');
     const pattern = (await nests.evaluateAll((els) => els.map((el) => el.getAttribute("aria-label") ?? ""))).map((label) => /: (\w+):/.exec(label)?.[1] ?? "");
     expect(pattern.length).toBeGreaterThan(1);
+    const celebrated = watchCelebration(page); // the copied pattern answers by itself (player/autoCommit.ts)
     for (const piece of pattern) {
       const free = page.getByTestId("entity-node").filter({ hasText: new RegExp(`^${piece} \\d+, free$`) }).first();
       await free.click();
     }
     await expect(page.locator('[data-snap-id^="slot-"][aria-label*="filled"]')).toHaveCount(pattern.length);
-    await page.getByTestId("pattern-done").click();
-    await expect(page.getByTestId("board")).toHaveAttribute("data-celebrating", "true"); // graded right
+    await celebrated; // graded right, with no Done press
     if (process.env.TREETOPS_SHOT) await page.screenshot({ path: `${process.env.TREETOPS_SHOT}-done-${test.info().project.name}.png` });
   });
 });

@@ -109,6 +109,15 @@ export async function completeActivityByKeyboard(page: Page): Promise<void> {
   await page.locator('[data-feedback="celebrating"]').waitFor({ state: "visible", timeout: 10_000 }); // the board answered by itself
 }
 
+/**
+ * Start watching for the celebration before the last move of a right answer. A correct board answers by itself once
+ * it holds still (player/autoCommit.ts), so a test presses no Done; the beat can be short (reduced motion), so the
+ * watch begins before the answer and never polls past it. Await the returned promise after the move.
+ */
+export function watchCelebration(page: Page, timeout = 15_000): Promise<void> {
+  return page.locator('[data-testid="board"][data-celebrating="true"]').waitFor({ state: "attached", timeout });
+}
+
 /** Read the grown-up gate's question ("What is 4 × 7?") and return its answer. */
 export async function solveGate(page: Page): Promise<number> {
   const text = await page.getByTestId("parental-gate").innerText();

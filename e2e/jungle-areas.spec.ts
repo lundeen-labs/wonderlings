@@ -51,13 +51,14 @@ test.describe("the Jungle's opened areas", () => {
     const [whole, left, right] = [await tag("whole"), await tag("left"), await tag("right")];
     const key = whole === "?" ? Number(left) + Number(right) : Number(whole) - Number(left);
     const coconuts = page.getByRole("button", { name: /^coconut \d+/ });
+    // No Done press: the right bond answers by itself (player/autoCommit.ts). Watch for the praise from before the answer.
+    const praised = page.getByTestId("beat-praise").filter({ hasText: "make" }).waitFor({ state: "attached", timeout: 15_000 });
     for (let i = 0; i < key; i++) {
       await coconuts.nth(i).focus();
       await page.keyboard.press("Enter"); // pick up
       await page.keyboard.press("Enter"); // drop in the one open circle
     }
     await expect(page.getByTestId("bond-count")).toContainText(`${key} coconut`);
-    await page.getByTestId("bond-done").click();
-    await expect(page.getByTestId("beat-praise")).toContainText("make");
+    await praised; // the board answered by itself and Zen's praise names the bond
   });
 });
