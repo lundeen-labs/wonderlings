@@ -57,7 +57,8 @@ import { boardThemeFor } from "./guides";
 import { PALETTE } from "./palette";
 import { STATE_DURATION_MS } from "./characters";
 import "./jungle.css";
-import { artTransform, pieceShadow, pieceTransform, usePhysics, type LeverView, type StageLever } from "./usePhysics";
+import { usePhysics, type LeverView, type StageLever } from "./usePhysics";
+import { artTransform, pieceShadow, pieceTransform } from "./poseStyle"; // a pose as CSS
 import { useStageFit } from "./useStageFit"; // the fitted scale
 
 /** Scene-px floor for layout bounds. */

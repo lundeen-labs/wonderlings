@@ -7,7 +7,7 @@ import BaseTenBlocks from "../manipulatives/BaseTenBlocks";
 import NumberLine from "../manipulatives/NumberLine";
 import type { Activity } from "../core/types";
 import type { Answer } from "../player/kernel";
-import { artTransform, pieceShadow } from "./usePhysics";
+import { artTransform, pieceShadow } from "./poseStyle";
 import { buildTenFrameScene } from "../scenes/tenFrameScene";
 import { sceneBounds } from "./Stage";
 

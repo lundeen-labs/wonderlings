@@ -24,9 +24,12 @@
  *
  * `instant` (reduced motion or calm mode): every command jumps straight to its end state.
  */
+
 import { DT, GRAVITY, apexY, arrivalSpeed, dropSteps, hopSteps, jumpSteps, launchVelocity, type Vec } from "./ballistic";
 import { leverEquilibrium, panOffset, settleLever, stepLever, type Lever } from "./lever";
 import { stepSwing, swingMotions, type SwingMotion } from "./swing";
+import * as FEEL from "./tuning"; // the feel's numbers: springs, bounce, squash, stretch, wobble, flight limits
+
 export interface Bounds {
   x: number;
   y: number;
@@ -63,7 +66,8 @@ export type Motion =
       elapsed: number;
       delay: number;
       started: boolean;
-    } | SwingMotion; // Beaker's knot-to-knot swing on the vine (./swing.ts)
+    }
+  | SwingMotion; // Beaker's knot-to-knot swing on the vine (./swing.ts)
 
 export interface Body {
   id: string;
@@ -111,51 +115,6 @@ export interface World {
   /** Drops that touched down since the reader last drained this (for the landing puff). */
   landings: Array<{ id: string; x: number; y: number }>;
 }
-
-// ---- tuning (scene px, seconds) --------------------------------------------
-/** The drag spring: stiff enough to keep up with a finger, soft enough to feel weighty. */
-const FOLLOW_K = 1400;
-const FOLLOW_C = 2 * 0.8 * Math.sqrt(FOLLOW_K);
-/** The flight home to the tray: a looser spring with an upward kick, so it arcs and overshoots a little. */
-const HOME_K = 170;
-const HOME_C = 2 * 0.5 * Math.sqrt(HOME_K);
-const HOME_KICK = 380;
-/** A shuffle inside a zone when a neighbour leaves. */
-const GLIDE_K = 260;
-const GLIDE_C = 2 * 0.8 * Math.sqrt(GLIDE_K);
-/** A cube rushing into its ten-bundle. */
-const GATHER_K = 520;
-const GATHER_C = 2 * 0.7 * Math.sqrt(GATHER_K);
-/** A spring motion that has not settled after this long snaps onto its target (3 s). */
-const SPRING_MAX_STEPS = 360;
-/** Bounce: kept fraction of the landing speed, and the floor and ceiling of the bounce speed. */
-const RESTITUTION = 0.36;
-const BOUNCE_MIN = 210;
-const BOUNCE_MAX = 420;
-/** Squash: kick per unit landing speed, its cap, and its spring (a 3.3 Hz jiggle). */
-const SQUASH_GAIN = 0.01;
-const SQUASH_KICK_MAX = 6;
-const SQUASH_K = 420;
-const SQUASH_C = 2 * 0.3 * Math.sqrt(SQUASH_K);
-const SQUASH_LIMIT = 0.38;
-/** Stretch from drag speed. */
-const STRETCH_PER_SPEED = 1 / 4000;
-const STRETCH_MAX = 0.22;
-const STRETCH_RATE = 18;
-/** Angle spring (the tap wiggle; a 2.8 Hz wobble that dies out in about a second). */
-const ANGLE_K = 300;
-const ANGLE_C = 2 * 0.16 * Math.sqrt(ANGLE_K);
-/** Lean into the drag: radians per unit horizontal speed, and its cap. */
-const LEAN_PER_SPEED = 0.00022;
-const LEAN_MAX = 0.3;
-const LIFT_RATE = 14;
-/** A flight never takes fewer steps than this when it is shortened to stay on the board. */
-const MIN_FLIGHT_STEPS = 12;
-/** Nor more than this when it is lengthened to land falling (0.8 s). */
-const MAX_FLIGHT_STEPS = 96;
-/** A drop lands falling at least this fast (scene px / s), or at least the floor if the board is short. */
-const ARRIVE_SPEED = 320;
-const ARRIVE_FLOOR = 140;
 
 const EPS = 0.002;
 
@@ -218,7 +177,9 @@ function motionEnd(m: Motion, b: Body): Vec {
       return { x: b.x, y: b.y };
     case "follow":
       return { x: m.ax, y: m.ay };
-    case "flight": case "spring": case "swing": // a swing ends on its knot
+    case "flight":
+    case "spring":
+    case "swing": // a swing ends on its knot
       return { x: m.tx, y: m.ty };
     default: {
       const never: never = m;
@@ -369,20 +330,20 @@ export function drop(world: World, id: string, to: Vec, opts: { carrier?: string
 }
 
 /**
- * Choose a drop's length: long enough that it lands falling at {@link ARRIVE_SPEED} or
+ * Choose a drop's length: long enough that it lands falling at {@link FEEL.ARRIVE_SPEED} or
  * more (a slot above the piece is reached over the top of an arc, never from below), then
  * shortened again while its apex would leave the board, down to a gentler
- * {@link ARRIVE_FLOOR} landing speed.
+ * {@link FEEL.ARRIVE_FLOOR} landing speed.
  */
 function fitFlight(world: World, b: Body, from: Vec, to: Vec, steps: number): number {
   const dy = to.y - from.y;
   let n = steps;
-  while (n < MAX_FLIGHT_STEPS && arrivalSpeed(dy, n) < ARRIVE_SPEED) n++;
+  while (n < FEEL.MAX_FLIGHT_STEPS && arrivalSpeed(dy, n) < FEEL.ARRIVE_SPEED) n++;
   const l = limits(world, b, to);
   if (l === null) return n;
   while (
-    n > MIN_FLIGHT_STEPS &&
-    arrivalSpeed(dy, n - 1) >= ARRIVE_FLOOR &&
+    n > FEEL.MIN_FLIGHT_STEPS &&
+    arrivalSpeed(dy, n - 1) >= FEEL.ARRIVE_FLOOR &&
     apexY(from, launchVelocity(from, to, n), n) < l.y0
   ) {
     n--;
@@ -396,7 +357,7 @@ export function flyHome(world: World, id: string, to: Vec): void {
   if (b === undefined) return;
   leaveCarrier(world, b);
   b.held = false;
-  command(world, b, spring(to, HOME_K, HOME_C, HOME_KICK));
+  command(world, b, spring(to, FEEL.HOME_K, FEEL.HOME_C, FEEL.HOME_KICK));
 }
 
 /**
@@ -406,7 +367,7 @@ export function flyHome(world: World, id: string, to: Vec): void {
 export function glide(world: World, id: string, to: Vec): void {
   const b = world.bodies.get(id);
   if (b === undefined) return;
-  const slide = spring(to, GLIDE_K, GLIDE_C);
+  const slide = spring(to, FEEL.GLIDE_K, FEEL.GLIDE_C);
   if (b.motion.kind !== "rest" || b.queue.length > 0) {
     b.queue.push(slide);
     wake(b);
@@ -426,7 +387,8 @@ export function pop(world: World, id: string): void {
 
 /**
  * Hop along a path of points (the frog along its lily pads): one ballistic hop per point,
- * each landing on it with a squash, no bounce; it rests on the last. `swing`: knot to knot (./swing.ts).
+ * each landing exactly on it with a squash, no bounce. The last point is where it rests.
+ * `swing`: Beaker swings knot to knot instead (./swing.ts).
  */
 export function hopAlong(world: World, id: string, path: Vec[], opts: { carrier?: string | null; swing?: boolean } = {}): void {
   const b = world.bodies.get(id);
@@ -438,7 +400,11 @@ export function hopAlong(world: World, id: string, path: Vec[], opts: { carrier?
   const hops: Motion[] = opts.swing ? swingMotions({ x: b.x, y: b.y }, path) : path.map((p) => flight(p, n, false));
   command(world, b, hops[0], hops.slice(1));
 }
-export const swingAlong = (world: World, id: string, path: Vec[], opts: { carrier?: string | null } = {}): void => hopAlong(world, id, path, { ...opts, swing: true }); // Beaker on the vine
+
+/** Swing along a path of knots (Beaker on the vine): `hopAlong` with the swing (./swing.ts). */
+export function swingAlong(world: World, id: string, path: Vec[], opts: { carrier?: string | null } = {}): void {
+  hopAlong(world, id, path, { ...opts, swing: true });
+}
 
 /** Jump in place `height` px, `times` times, after `delay` steps (a celebration). */
 export function jump(world: World, id: string, height: number, times = 1, delay = 0): void {
@@ -469,7 +435,7 @@ export function ghostTo(world: World, id: string, to: Vec): void {
   if (b === undefined) return;
   b.ghost = true;
   b.held = false;
-  b.queue.push(spring(to, GATHER_K, GATHER_C, 0, 2));
+  b.queue.push(spring(to, FEEL.GATHER_K, FEEL.GATHER_C, 0, 2));
   wake(b);
   if (world.instant) {
     world.bodies.delete(id);
@@ -515,14 +481,14 @@ function land(world: World, b: Body, m: Extract<Motion, { kind: "flight" }>): vo
   const impact = Math.max(0, b.vy);
   b.x = m.tx;
   b.y = m.ty;
-  b.squashSpeed += Math.min(SQUASH_KICK_MAX, impact * SQUASH_GAIN);
+  b.squashSpeed += Math.min(FEEL.SQUASH_KICK_MAX, impact * FEEL.SQUASH_GAIN);
   if (b.carrier !== null) {
     b.carrierWeight = 1;
     b.landed = true;
   }
   if (m.bounce) {
     world.landings.push({ id: b.id, x: m.tx, y: m.ty });
-    const speed = Math.min(BOUNCE_MAX, Math.max(BOUNCE_MIN, impact * RESTITUTION));
+    const speed = Math.min(FEEL.BOUNCE_MAX, Math.max(FEEL.BOUNCE_MIN, impact * FEEL.RESTITUTION));
     const n = jumpSteps((speed * speed) / (2 * GRAVITY));
     b.vx = 0;
     b.vy = 0;
@@ -538,8 +504,8 @@ function stepMotion(world: World, b: Body): void {
     case "rest":
       return;
     case "follow": {
-      const ax = FOLLOW_K * (m.ax - b.x) - FOLLOW_C * b.vx;
-      const ay = FOLLOW_K * (m.ay - b.y) - FOLLOW_C * b.vy;
+      const ax = FEEL.FOLLOW_K * (m.ax - b.x) - FEEL.FOLLOW_C * b.vx;
+      const ay = FEEL.FOLLOW_K * (m.ay - b.y) - FEEL.FOLLOW_C * b.vy;
       b.vx += ax * DT;
       b.vy += ay * DT;
       b.x += b.vx * DT;
@@ -574,7 +540,10 @@ function stepMotion(world: World, b: Body): void {
       }
       return;
     }
-    case "swing": if (stepSwing(b, m, DT)) nextMotion(world, b); return; // on its knot: the next knot's swing, or rest
+    case "swing": {
+      if (stepSwing(b, m, DT)) nextMotion(world, b); // on its knot: the next knot's swing, or rest
+      return;
+    }
     case "spring": {
       if (m.delay > 0) {
         m.delay--;
@@ -593,7 +562,7 @@ function stepMotion(world: World, b: Body): void {
       b.y += b.vy * DT;
       clampToBoard(world, b, { x: m.tx, y: m.ty });
       const near = Math.hypot(m.tx - b.x, m.ty - b.y) < m.within && Math.hypot(b.vx, b.vy) < 12 + m.within * 20;
-      if (near || m.elapsed >= SPRING_MAX_STEPS) {
+      if (near || m.elapsed >= FEEL.SPRING_MAX_STEPS) {
         b.x = m.tx;
         b.y = m.ty;
         nextMotion(world, b);
@@ -610,20 +579,23 @@ function stepMotion(world: World, b: Body): void {
 function stepFeel(b: Body): void {
   const following = b.motion.kind === "follow";
   // angle: wiggle spring, leaning into a drag
-  const lean = following ? Math.max(-LEAN_MAX, Math.min(LEAN_MAX, b.vx * LEAN_PER_SPEED)) : 0;
-  if (b.motion.kind !== "swing") b.spin += (-ANGLE_K * (b.angle - lean) - ANGLE_C * b.spin) * DT; // a swing sets the angle itself
-  if (b.motion.kind !== "swing") b.angle += b.spin * DT;
+  const lean = following ? Math.max(-FEEL.LEAN_MAX, Math.min(FEEL.LEAN_MAX, b.vx * FEEL.LEAN_PER_SPEED)) : 0;
+  if (b.motion.kind !== "swing") {
+    // a swing sets the angle itself
+    b.spin += (-FEEL.ANGLE_K * (b.angle - lean) - FEEL.ANGLE_C * b.spin) * DT;
+    b.angle += b.spin * DT;
+  }
   // squash spring
-  b.squashSpeed += (-SQUASH_K * b.squash - SQUASH_C * b.squashSpeed) * DT;
-  b.squash = Math.max(-SQUASH_LIMIT, Math.min(SQUASH_LIMIT, b.squash + b.squashSpeed * DT));
+  b.squashSpeed += (-FEEL.SQUASH_K * b.squash - FEEL.SQUASH_C * b.squashSpeed) * DT;
+  b.squash = Math.max(-FEEL.SQUASH_LIMIT, Math.min(FEEL.SQUASH_LIMIT, b.squash + b.squashSpeed * DT));
   // stretch from speed while dragged
   const speed = Math.hypot(b.vx, b.vy);
-  const target = following ? Math.min(STRETCH_MAX, speed * STRETCH_PER_SPEED) : 0;
-  b.stretch += (target - b.stretch) * (1 - Math.exp(-STRETCH_RATE * DT));
+  const target = following ? Math.min(FEEL.STRETCH_MAX, speed * FEEL.STRETCH_PER_SPEED) : 0;
+  b.stretch += (target - b.stretch) * (1 - Math.exp(-FEEL.STRETCH_RATE * DT));
   if (following && speed > 40) b.stretchDir = Math.atan2(b.vy, b.vx);
   // lift
   const liftTarget = b.held || following ? 1 : 0;
-  b.lift += (liftTarget - b.lift) * (1 - Math.exp(-LIFT_RATE * DT));
+  b.lift += (liftTarget - b.lift) * (1 - Math.exp(-FEEL.LIFT_RATE * DT));
   if (Math.abs(b.lift - liftTarget) < EPS) b.lift = liftTarget;
 }
 
