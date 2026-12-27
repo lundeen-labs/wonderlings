@@ -226,7 +226,8 @@ static func side_label(side) -> String:
 
 ## The near twin of a question (web content/twin.ts): a different, similar question the animal works step by
 ## step after a second miss, before the child goes back to their own. Same type and skills, the nearest item
-## on that ladder (content order) that poses a different problem; {} when there is none.
+## on that ladder (content order) that poses a different problem, never one worked in the same steps, and one
+## asking for another number whenever there is one, so the twin never shows the child's answer; {} when none.
 static func near_twin(item: Dictionary, pool: Array = []) -> Dictionary:
 	var from := pool if not pool.is_empty() else all_items()
 	var ladder := from.filter(func(c): return c.type == item.type and c.skills == item.skills)
@@ -236,13 +237,37 @@ static func near_twin(item: Dictionary, pool: Array = []) -> Dictionary:
 			at = i
 	var best := {}
 	var best_d := INF
+	var best_rank := 0
 	for i in ladder.size():
 		var c: Dictionary = ladder[i]
+		var rank := _twin_rank(item, c)
 		var d := float(i if at < 0 else absi(i - at))
-		if c.id != item.id and _problem(c) != _problem(item) and d < best_d:
+		if rank > 0 and (rank > best_rank or (rank == best_rank and d < best_d)):
 			best = c
 			best_d = d
+			best_rank = rank
 	return best
+
+
+## How a candidate twin compares with `item`: 0 the same problem (the item itself, the same fields or the
+## same worked steps), 1 a different problem asking for the same number, 2 different (web content/twin.ts).
+static func _twin_rank(item: Dictionary, c: Dictionary) -> int:
+	if c.id == item.id or _problem(c) == _problem(item) or Worked.steps(c) == Worked.steps(item):
+		return 0
+	var asked: Variant = _number_asked(item)
+	return 1 if asked != null and _number_asked(c) == asked else 2
+
+
+## The number a counting or facts board asks for, or null: a twin asking for it would show the answer.
+static func _number_asked(a: Dictionary) -> Variant:
+	match a.type:
+		"ten_frame_build":
+			return int(a.target)
+		"make_ten":
+			return 10 - int(a.addend)
+		"fact_recall":
+			return int(Story.fact_value(a))
+	return null
 
 
 ## The problem an item poses, without its id, as text.

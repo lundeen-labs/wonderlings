@@ -234,3 +234,6 @@ func test_every_godot_item_has_a_worked_text_and_a_twin_where_its_ladder_has_one
 		if not twin.is_empty():
 			assert_ne(twin.id, item.id)
 			assert_eq(twin.skills, item.skills)
+			assert_ne(Worked.steps(twin), Worked.steps(item), "%s's twin is worked in other steps" % item.id)
+			if item.type == "fact_recall":
+				assert_ne(Story.fact_value(twin), Story.fact_value(item), "%s's twin asks for another number" % item.id)

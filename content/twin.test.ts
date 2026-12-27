@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { factAnswer } from "../core/answerKey";
 import { selectHint } from "../player/hints";
 import { CONTENT } from "./index";
 import { nearTwin } from "./twin";
@@ -22,6 +23,19 @@ describe("nearTwin: a different, similar question to work after a second miss", 
     const twin = item && nearTwin(item);
     expect(twin).toBeTruthy();
     expect(JSON.stringify({ ...twin, id: "", promptAudio: "" })).not.toBe(JSON.stringify({ ...item, id: "", promptAudio: "" }));
+  });
+
+  it("is never the same problem in other clothes: other worked words, and another number when one exists (4+3 is not twinned with 3+4)", () => {
+    for (const item of CONTENT) {
+      const twin = nearTwin(item);
+      if (!twin) continue;
+      expect(selectHint(twin, "worked").speech, item.id).not.toBe(selectHint(item, "worked").speech);
+      if (item.type === "fact_recall" && twin.type === "fact_recall") expect(factAnswer(twin), item.id).not.toBe(factAnswer(item));
+    }
+    const fact = CONTENT.find((c) => c.id === "fact:4+3");
+    expect(fact && nearTwin(fact)?.id).not.toBe("fact:3+4");
+    const six = CONTENT.find((c) => c.id === "ten_frame_build:6");
+    expect(six && nearTwin(six)?.id).not.toBe("ten_frame_build:chain-6");
   });
 
   it("takes the nearest question on the skill's ladder", () => {
