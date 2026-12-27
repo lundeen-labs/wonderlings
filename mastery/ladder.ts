@@ -1,7 +1,7 @@
 /**
  * Adaptive Endless-Level Ladder (Kaernbach 1991 weighted 80%-target up-down staircase).
  *
- * Design principles (aligned with Mathlings non-negotiables):
+ * Design principles (aligned with Wonderlings non-negotiables):
  *  - Visible `level` is strictly monotone non-decreasing (`1 + Math.floor(solved / roundSize)`),
  *    so a child's celebratory milestone never drops backwards after a miss.
  *  - Hidden `skillFloat` in `[1, MAX_ENDLESS_TIER]` walks +0.25 on first-try success and -1.0 on a
