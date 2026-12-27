@@ -1,0 +1,43 @@
+import "fake-indexeddb/auto";
+import { describe, it, expect, beforeEach } from "vitest";
+import { deleteDB } from "idb";
+import { GRADES } from "../core/grade";
+import { openWonderlingsDB } from "./db";
+import { DEFAULT_LEARNER, getLearner, getLevels, LEARNER_KEY, playedGrade, putLearner, putLevel } from "./learner";
+
+beforeEach(async () => {
+  await deleteDB("mathlings");
+});
+
+describe("persistence/learner", () => {
+  it("starts with grade not asked, read-aloud by grade, no held lands and no levels", async () => {
+    const db = await openWonderlingsDB();
+    expect(await getLearner(db)).toEqual({ gradePicked: null, readAloud: "auto", heldLands: [], updatedAt: 0 });
+    expect(await getLevels(db)).toEqual([]);
+    db.close();
+  });
+
+  it("accepts every grade and not sure, which plays as 1st grade", async () => {
+    const db = await openWonderlingsDB();
+    for (const g of [...GRADES, "not_sure"] as const) expect((await putLearner(db, { gradePicked: g })).gradePicked).toBe(g);
+    expect(playedGrade("not_sure")).toBe("1");
+    expect(playedGrade("3")).toBe("3");
+    expect(playedGrade(null)).toBeNull();
+    db.close();
+  });
+
+  it("changes one field and keeps the rest, including a field this build does not know", async () => {
+    const db = await openWonderlingsDB();
+    await db.put("learner", { ...DEFAULT_LEARNER, heldLands: ["reef"], futureField: 5 } as never, LEARNER_KEY);
+    const row = await putLearner(db, { readAloud: "tap" }, 99);
+    expect(row).toMatchObject({ readAloud: "tap", heldLands: ["reef"], futureField: 5, updatedAt: 99 });
+    db.close();
+  });
+
+  it("keeps a level for a skill id this build does not know", async () => {
+    const db = await openWonderlingsDB();
+    await putLevel(db, "future.skill", "4.2", 3);
+    expect(await getLevels(db)).toEqual([{ skill: "future.skill", level: "4.2", setAt: 3 }]);
+    db.close();
+  });
+});
