@@ -20,6 +20,12 @@ const NUDGE := {
 	"picture_match_market": Vector2(-66.0, 0.0), # the market's lamp post stood behind the raccoon
 	"oasis": Vector2(45.0, 40.0), # off the water, onto the oasis's grass
 	"weather_tower": Vector2(100.0, 158.0), # off the tower's railing, onto its deck
+	"star_bridge": Vector2(-45.0, -72.0), # off the rope, onto the bridge's planks
+	"igloo_village": Vector2(-34.0, -20.0), # off the tip of a small tree, onto the path
+	"water_map_bay": Vector2(-115.0, -4.0), # off the walkway's railing, onto the wide deck
+	"waterhole": Vector2(30.0, 40.0), # off the pool's rim, onto the grass
+	"sight_word_stones": Vector2(78.0, -20.0), # off the edge of the top step, onto the path
+	"kelp_forest": Vector2(0.0, -24.0), # off the pool's rocks, into the water the otter floats in
 }
 
 var land: Dictionary = {}

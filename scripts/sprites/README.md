@@ -7,7 +7,7 @@ Active local ComfyUI character animation, world map extension, extended gesture 
 - **Specs & Prompts**: `cast.py` (core animal definitions and prompt templates), `cast_extras.py` (extended variant sequences).
 - **Generation & Extension**: `generate.py` (drives local ComfyUI workflow), `extend.py` (extends wide/portrait world maps beyond viewport bleed).
 - **Packing & QC Sheets**: `pack.py` (foot/center registration, breathing stretch frames, WebP export), `pack_extras.py` (extended library manifests), `land_sheet.py` (per-land visual QC contact sheets).
-- **Godot**: `godot_blinks.py` (an animal's standing picture with only its eyes shut, `shut_01.webp`; needs scipy).
+- **Godot**: `godot_blinks.py` (an animal's standing picture with only its eyes shut, `shut_01.webp`; needs scipy), `godot_land_pieces.py` (lifts a land's moving pieces whole out of its painting and paints in behind them; needs scipy).
 - **Runner Scripts**: `queue_natives.sh`, `repack.ps1`, `reroll.ps1`, `ship_animal.sh`, `ship_extras.ps1`, `ship_natives.ps1`.
 
 ## Tried, Superseded & Do-Not-Duplicate
@@ -17,6 +17,7 @@ Active local ComfyUI character animation, world map extension, extended gesture 
 ## Progress Log
 
 ### 2026-12-27
+- Added `godot_land_pieces.py` and ran it on 9 lands (space, sky, grove, town, canyon, wetlands, reef, polar, orchard). The first cut had left star tips, petal and bee parts, a gear and a book's edge in the paintings, and had lifted bits of rock, bush, ice and pearls as if they moved. Three ways to paint in: `copy` (a near patch), `grow` (patch by patch, best on grass and paths) and `smooth` (soft blend, best on sky). `grow` copies fences and flags into the hole when they are near, so look at each result.
 - Added `godot_blinks.py`. The painted blink frames change most animals' colours and some bodies. Moss and Shelly get no closed eyes: their blink frames show another body.
 
 ### 2026-12-25

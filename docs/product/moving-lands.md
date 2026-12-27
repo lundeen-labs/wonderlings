@@ -55,6 +55,7 @@ Ids: canopy (the Jungle's treetops), waterfall, reef, desert, wetlands, jungle, 
 
 - Changed a place, guide or stage: `npm run godot:data`, then `npm run godot:assets`.
 - Repainted an animal: `npm run godot:assets`, then `python3 scripts/sprites/godot_blinks.py <animal>`, and look at the result.
+- A mark left behind a moving piece, or a piece that was cut wrong: add or change its row in `LANDS` in `scripts/sprites/godot_land_pieces.py`, run it for that land, and look at the land running.
 - Changed a land's files: run `godot/tools/land_thumbs.gd` (the command is at the top of the file).
 - Then `godot --headless --path godot --import`, and commit the `.import` files.
 
@@ -89,5 +90,6 @@ What cost the time, and what changed:
 - Speed has not been timed on a tablet or phone (see Speed above for a computer with no graphics card).
 - The finished Web and Windows builds were not made. An exported Web pack runs in the desktop engine and shows all 14 lands.
 - Starlit Space still says Math, because `world/graph.ts` does. Tyler picked Science for it on 2026-12-26; change it there and run `npm run godot:data`.
-- `LandScene.NUDGE` moves the raccoon in Storybook Town off a painted lamp post, the camel in Sunny Desert onto the grass, and the heron in Rainy Wetlands onto the tower's deck. The web app still has them where they were.
+- `LandScene.NUDGE` moves 9 animals onto something solid: the raccoon off a painted lamp post and the pigeon off a step's edge (Storybook Town), the camel onto the grass (Sunny Desert), the heron onto the tower's deck and the damselfly onto the wide deck (Rainy Wetlands), the firefly onto the bridge's planks (Starlit Space), the fox onto the path (Polar), the giraffe onto the grass (Savanna) and the otter into the pool it floats in (Coral Reef). The web app still has them where they were.
+- Behind the turning sails in Storybook Town the hill is a soft blend, plainer than the painting around it.
 - Moss the turtle and Shelly the hermit crab do not blink (see `scripts/sprites/README.md`).
