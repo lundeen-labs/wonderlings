@@ -82,21 +82,16 @@ func save_game() -> void:
 		save_to(SAVE_PATH)
 
 
-## Write the whole save to `path` (tests pass a temp file). A v1 file there is first copied beside it
-## as .v1.json (once); a later version's save is never written over. Returns true when written.
+## Write the whole save to `path` (tests pass a temp file), through a temporary file renamed over it
+## (SaveFile.write_atomic), so a crash mid-write cannot truncate it. A v1 file there is first copied
+## beside it as .v1.json (once); a later version's save is never written over. Returns true when written.
 func save_to(path: String) -> bool:
 	if read_only:
 		push_warning("Wonderlings: this save was written by a newer version; it is not written over")
 		return false
 	_store_live()
 	SaveFile.backup_v1(path)
-	var f := FileAccess.open(path, FileAccess.WRITE)
-	if f == null:
-		push_warning("Wonderlings: could not write save (%s)" % FileAccess.get_open_error())
-		return false
-	f.store_string(JSON.stringify(save_root))
-	f.close()
-	return true
+	return SaveFile.write_atomic(path, JSON.stringify(save_root))
 
 
 ## Every profile in the save, in order.
@@ -167,14 +162,17 @@ func switch_profile(id: String) -> bool:
 	return false
 
 
-## Add a profile (ids count up, never reused) and return its id. The live profile does not change.
-func add_profile() -> String:
+## Add a profile (ids count up, never reused) with the grade a grown-up picked ("K" to "5" or
+## "not_sure"; null = never asked) and return its id. The live profile does not change.
+func add_profile(grade: Variant = null) -> String:
 	var list: Array = save_root.get("profiles", [])
 	var top := 0
 	for p in list:
 		top = maxi(top, int(str(p.get("id", "child-0")).trim_prefix("child-")))
 	var id := "child-%d" % (top + 1)
-	list.append(SaveFile.new_profile(id, list.size()))
+	var profile := SaveFile.new_profile(id, list.size())
+	profile["grade_picked"] = grade
+	list.append(profile)
 	save_root["profiles"] = list
 	save_game()
 	return id
@@ -194,12 +192,15 @@ func load_game() -> void:
 
 ## Read a save file into the live state: any version becomes a v2 root (SaveFile.normalize) and the
 ## active profile is played. Unknown skills and keys stay in the save; a later version's file is
-## played from memory and never written over.
+## played from memory and never written over. A file that does not read (cut short, or not JSON) is
+## first copied aside (SaveFile.keep_broken), so the next save, which starts fresh, cannot lose it.
 func load_from(path: String) -> void:
 	if not FileAccess.file_exists(path):
 		return
 	var json := JSON.new()
 	if json.parse(FileAccess.get_file_as_string(path)) != OK or typeof(json.data) != TYPE_DICTIONARY:
+		push_warning("Wonderlings: the save could not be read; a copy is kept beside it")
+		SaveFile.keep_broken(path)
 		return
 	var n := SaveFile.normalize(json.data)
 	save_root = n.root

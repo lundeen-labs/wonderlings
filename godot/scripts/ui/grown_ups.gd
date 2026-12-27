@@ -2,7 +2,8 @@ class_name GrownUps
 extends Control
 ## Grown-ups area, behind a parental question a pre-reader can't answer (a × b).
 ## Settings: reduce motion, calm mode, unlock every place (for the child playing now), and the
-## children: add a child, switch child. Everything stays on this device.
+## children: add a child (its grade is asked first, as on the web; nothing is added until one is
+## picked), switch child. Everything stays on this device.
 
 signal closed
 signal switch_requested
@@ -13,6 +14,15 @@ var gate: VBoxContainer
 var panel: VBoxContainer
 var answer_box: LineEdit
 var gate_msg: Label
+var add_button: Button
+var grade_row: HFlowContainer
+var kids_label: Label
+
+## The grade choices for a new child, as on the web (profile/grades.ts GRADE_CHOICES): value, label.
+const GRADE_CHOICES := [
+	["K", "Kindergarten"], ["1", "1st grade"], ["2", "2nd grade"], ["3", "3rd grade"],
+	["4", "4th grade"], ["5", "5th grade"], ["not_sure", "Not sure"],
+]
 
 
 func _ready() -> void:
@@ -60,16 +70,15 @@ func _ready() -> void:
 	_toggle("reduced_motion", "Reduce motion (no bouncing or sliding)")
 	_toggle("calm_mode", "Calm mode (no confetti, quieter screens)")
 	_toggle("bypass_locks", "Unlock every place")
-	var kids := Label.new()
-	kids.text = "Children: %d on this device" % Game.profiles().size()
-	panel.add_child(kids)
-	var add := Button.new()
-	add.text = "Add a child"
-	add.custom_minimum_size = Vector2(280, 64)
-	add.pressed.connect(func():
-		Game.add_profile()
-		kids.text = "Children: %d on this device" % Game.profiles().size())
-	panel.add_child(add)
+	kids_label = Label.new()
+	kids_label.text = "Children: %d on this device" % Game.profiles().size()
+	panel.add_child(kids_label)
+	add_button = Button.new()
+	add_button.text = "Add a child"
+	add_button.custom_minimum_size = Vector2(280, 64)
+	add_button.pressed.connect(_ask_grade)
+	panel.add_child(add_button)
+	_build_grade_row()
 	var switch := Button.new()
 	switch.text = "Switch child"
 	switch.custom_minimum_size = Vector2(280, 64)
@@ -82,6 +91,46 @@ func _ready() -> void:
 	back.pressed.connect(func(): closed.emit())
 	stack.add_child(back)
 	answer_box.grab_focus.call_deferred()
+
+
+## The new child's grade question: seven choices and Back, hidden until "Add a child" is pressed.
+func _build_grade_row() -> void:
+	grade_row = HFlowContainer.new()
+	grade_row.visible = false
+	var q := Label.new()
+	q.text = "Which grade is the new child in?"
+	grade_row.add_child(q)
+	for choice in GRADE_CHOICES:
+		var b := Button.new()
+		b.text = choice[1]
+		b.custom_minimum_size = Vector2(160, 64)
+		var value: String = choice[0]
+		b.pressed.connect(func(): add_child_with_grade(value))
+		grade_row.add_child(b)
+	var back := Button.new()
+	back.text = "Back"
+	back.custom_minimum_size = Vector2(120, 64)
+	back.pressed.connect(func():
+		grade_row.visible = false
+		add_button.visible = true
+		add_button.grab_focus())
+	grade_row.add_child(back)
+	panel.add_child(grade_row)
+
+
+func _ask_grade() -> void:
+	add_button.visible = false
+	grade_row.visible = true
+	grade_row.get_child(1).grab_focus()
+
+
+## Add the child with the grade picked (a stray tap on "Add a child" alone adds nobody).
+func add_child_with_grade(grade: String) -> String:
+	var id := Game.add_profile(grade)
+	kids_label.text = "Children: %d on this device" % Game.profiles().size()
+	grade_row.visible = false
+	add_button.visible = true
+	return id
 
 
 func _toggle(key: String, text: String) -> void:

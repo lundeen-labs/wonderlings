@@ -132,8 +132,9 @@ static func to_v1_profile(profile: Dictionary) -> Dictionary:
 
 
 ## Any save as a v2 root: v1 (or no version) migrates, v2 is filled in where a field is missing and
-## an unknown top-level key goes into `extra`. Returns {root, read_only}: a file of a later version
-## is kept as it is and marked read-only, so this build never writes over it.
+## an unknown top-level key stays where it is, untouched (only V2_KEYS are read). Returns {root,
+## read_only}: a file of a later version is kept as it is and marked read-only, so this build never
+## writes over it.
 static func normalize(data: Dictionary) -> Dictionary:
 	var version := int(data.get("version", 1))
 	if version > SAVE_VERSION:
@@ -143,10 +144,6 @@ static func normalize(data: Dictionary) -> Dictionary:
 	var root := data.duplicate(true)
 	if typeof(root.get("extra")) != TYPE_DICTIONARY:
 		root["extra"] = {}
-	for k in data.keys():
-		if not (k in V2_KEYS):
-			root.extra[k] = root[k]
-			root.erase(k)
 	if typeof(root.get("device")) != TYPE_DICTIONARY:
 		root["device"] = {}
 	var profiles: Array = []
@@ -198,3 +195,39 @@ static func backup_v1(path: String) -> String:
 		push_warning("Wonderlings: could not keep a copy of the old save")
 		return ""
 	return backup
+
+
+## Keep an unreadable save before anything can write over it: copied beside it as
+## <name>.broken-<unix time>.json (the original stays too). Returns the copy's path, or "" when
+## there was nothing to keep or the copy failed.
+static func keep_broken(path: String) -> String:
+	if not FileAccess.file_exists(path):
+		return ""
+	var copy := "%s.broken-%d.json" % [path.get_basename(), int(Time.get_unix_time_from_system())]
+	if DirAccess.copy_absolute(path, copy) != OK:
+		push_warning("Wonderlings: could not keep a copy of the unreadable save")
+		return ""
+	return copy
+
+
+## Write `text` to `path` through a temporary file renamed over it, so a crash or power loss part
+## way through leaves the old save whole instead of a truncated one. Returns true when written.
+static func write_atomic(path: String, text: String) -> bool:
+	var tmp := path + ".tmp"
+	var f := FileAccess.open(tmp, FileAccess.WRITE)
+	if f == null:
+		push_warning("Wonderlings: could not write save (%s)" % FileAccess.get_open_error())
+		return false
+	f.store_string(text)
+	f.flush()
+	var ok := f.get_error() == OK
+	f.close()
+	if not ok:
+		push_warning("Wonderlings: the save did not finish writing; the old save is kept")
+		DirAccess.remove_absolute(tmp)
+		return false
+	if DirAccess.rename_absolute(tmp, path) != OK:
+		push_warning("Wonderlings: could not put the new save in place; the old save is kept")
+		DirAccess.remove_absolute(tmp)
+		return false
+	return true

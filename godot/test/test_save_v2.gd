@@ -72,6 +72,48 @@ func test_the_v1_file_is_copied_once_as_v1_json_and_never_removed() -> void:
 	assert_eq(FileAccess.get_file_as_string(backup), original, "a second save leaves the backup as it was")
 
 
+func test_a_v2_unknown_top_level_key_stays_at_the_top_and_extra_is_untouched() -> void:
+	var path := _dir.path_join("w.json")
+	var root := SaveFile.migrate_v1({"mastery": {"number_sense.count": 0.3}})
+	root["sync_token"] = "abc"
+	root["extra"] = {"sync_token": "old"}
+	var f := FileAccess.open(path, FileAccess.WRITE)
+	f.store_string(JSON.stringify(root))
+	f.close()
+	Game.load_from(path)
+	assert_true(Game.save_to(path))
+	var back := _read(path)
+	assert_eq(back.sync_token, "abc", "kept where it was")
+	assert_eq(back.extra, {"sync_token": "old"}, "extra is not overwritten")
+
+
+func test_a_truncated_save_is_copied_aside_before_the_next_save() -> void:
+	var path := _dir.path_join("wonderlings_save.json")
+	var root := SaveFile.migrate_v1({"mastery": {"number_sense.count": 0.9}})
+	Game.save_root = root
+	Game.add_profile()
+	var whole := JSON.stringify(Game.save_root)
+	var cut := whole.substr(0, whole.length() / 2)
+	var f := FileAccess.open(path, FileAccess.WRITE)
+	f.store_string(cut)
+	f.close()
+	Game.reset_for_tests()
+	Game.load_from(path)
+	assert_true(Game.save_to(path), "the game goes on")
+	var kept := Array(DirAccess.get_files_at(_dir)).filter(func(n: String) -> bool: return n.begins_with("wonderlings_save.broken-"))
+	assert_eq(kept.size(), 1, "one copy of the unreadable file")
+	assert_eq(FileAccess.get_file_as_string(_dir.path_join(kept[0])), cut, "byte for byte")
+
+
+func test_saving_leaves_no_temporary_file_and_a_whole_save() -> void:
+	var path := _dir.path_join("wonderlings_save.json")
+	Game.mastery["number_sense.count"] = 0.4
+	assert_true(Game.save_to(path))
+	assert_true(Game.save_to(path), "a second save replaces the first")
+	assert_false(FileAccess.file_exists(path + ".tmp"))
+	assert_almost_eq(float(_read(path).profiles[0].mastery["number_sense.count"]), 0.4, 0.0001)
+
+
 func test_a_save_after_load_keeps_unknown_keys() -> void:
 	var path := _copy_fixture("save_v1_unknown.json", _dir.path_join("w.json"))
 	Game.load_from(path)
@@ -164,3 +206,16 @@ func test_the_picker_lists_each_child_and_switches() -> void:
 	picker.buttons[1].pressed.emit()
 	assert_signal_emitted_with_parameters(picker, "chosen", ["child-2"])
 	assert_eq(str(Game.active_profile().id), "child-2")
+
+
+func test_a_child_added_in_the_grown_ups_area_is_asked_its_grade_first() -> void:
+	var g := GrownUps.new()
+	add_child_autofree(g)
+	assert_false(g.grade_row.visible, "no grade question until Add a child")
+	g.add_button.pressed.emit()
+	assert_true(g.grade_row.visible)
+	assert_eq(Game.profiles().size(), 1, "pressing Add a child alone adds nobody")
+	var id := g.add_child_with_grade("3")
+	assert_eq(Game.profiles().size(), 2)
+	var added: Dictionary = Game.profiles().filter(func(p): return str(p.id) == id)[0]
+	assert_eq(added.grade_picked, "3", "the new child has the grade picked")
