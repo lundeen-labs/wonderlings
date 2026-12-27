@@ -1,8 +1,9 @@
 import { z } from "zod/mini";
+import { GRADES } from "../core/grade";
 
 /**
  * The Zod schemas for every backup version the app can read (zod/mini). v1 carries SM-2 facts, v2
- * the continuous-learning state, v3 the child's profile and rewards. A file is checked against the
+ * the continuous-learning state, v3 the child's profile and rewards, v4 every child on the device. A file is checked against the
  * one schema its `version` names before anything is written.
  */
 
@@ -93,7 +94,47 @@ const v3SnapshotSchema = z.extend(v2SnapshotSchema, {
   choices: z.array(keyValueSchema), // the child's picks
 });
 
-export const snapshotSchema = z.discriminatedUnion("version", [v1SnapshotSchema, v2SnapshotSchema, v3SnapshotSchema]); // any supported version
+/** The formats that hold one child (v1 to v3): they restore into the child who is playing. */
+export const olderSnapshotSchema = z.discriminatedUnion("version", [v1SnapshotSchema, v2SnapshotSchema, v3SnapshotSchema]);
+
+// v4: the learner row is loose, so fields a later build adds pass through.
+const learnerSchema = z.looseObject({
+  gradePicked: z.nullable(z.enum([...GRADES, "not_sure"])), // the grade picked, "not sure", or never asked
+  readAloud: z.enum(["auto", "always", "tap"]), // read-aloud preference
+  heldLands: z.array(z.string()), // land ids
+  updatedAt: z.number(), // epoch ms of the last change
+});
+
+const levelSchema = z.object({
+  skill: z.string(), // any skill id
+  level: z.string(), // the level as text
+  setAt: z.number(), // epoch ms it was set
+});
+
+/** One child in a v4 file: a v3 body (no version) plus the child's id, order, learner row and levels. */
+const childV4Schema = z.extend(z.omit(v3SnapshotSchema, { version: true }), {
+  id: z.string().check(z.regex(/^child-\d+$/)), // "child-1", "child-2", ... (never a name)
+  order: z.number(), // picker order
+  learner: z.optional(learnerSchema), // grade, read-aloud, held lands
+  levels: z.optional(z.array(levelSchema)), // level per skill
+});
+
+const v4SnapshotSchema = z.object({
+  version: z.literal(4), // the every-child format
+  exportedAt: z.optional(z.string()), // when the file was written
+  device: z.optional(z.looseObject({})), // the device's sound settings (checked again when loaded)
+  activeChild: z.optional(z.string()), // who was playing
+  children: z.array(childV4Schema), // every child
+});
+
+export const snapshotSchema = z.discriminatedUnion("version", [v1SnapshotSchema, v2SnapshotSchema, v3SnapshotSchema, v4SnapshotSchema]); // any supported version
+
+/** A file in one of the one-child formats (v1 to v3). */
+export type OlderSnapshot = z.infer<typeof olderSnapshotSchema>;
+/** One child's part of a v4 file. */
+export type ChildSnapshotV4 = z.infer<typeof childV4Schema>;
+/** A whole v4 file. */
+export type SnapshotV4 = z.infer<typeof v4SnapshotSchema>;
 
 /** A v1 fact row in the retired SM-2 shape. */
 export type Sm2Fact = z.infer<typeof sm2FactSchema>;

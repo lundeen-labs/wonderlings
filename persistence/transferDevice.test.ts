@@ -1,0 +1,122 @@
+import "fake-indexeddb/auto";
+import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { deleteDB, type IDBPDatabase } from "idb";
+import { openWonderlingsDB, getMastery, getProfile, putMastery, putProfile, type WonderlingsDB } from "./db";
+import { addChild, ensureFirstChild, listChildren, openChildDB, setActiveChild } from "./children";
+import { getLearner, getLevels, putLearner, putLevel } from "./learner";
+import type { ChildRow } from "./learnerTypes";
+import { exportBackup, importBackup } from "./transferDevice";
+import { dumpStores, FUTURE_SKILL } from "./fixtures/oldDatabases";
+import snapshotV1 from "./fixtures/snapshot-v1.json";
+import snapshotV2 from "./fixtures/snapshot-v2.json";
+import snapshotV3 from "./fixtures/snapshot-v3.json";
+
+const NAMES = ["mathlings", "mathlings.child.child-2", "mathlings.child.child-3"];
+
+/** Every connection a test opens, closed after it even when it fails (an open one would block the next deleteDB). */
+const opened: IDBPDatabase<WonderlingsDB>[] = [];
+const track = <T extends IDBPDatabase<WonderlingsDB>>(db: T): T => {
+  opened.push(db);
+  return db;
+};
+
+beforeEach(async () => {
+  for (const name of NAMES) await deleteDB(name);
+});
+
+afterEach(() => {
+  for (const db of opened.splice(0)) db.close();
+});
+
+/** A device with two children: child 1 ("Mia", one skill) and child 2 ("Leo", grade 3, a level, the unknown skill). */
+async function twoChildren(): Promise<{ device: IDBPDatabase<WonderlingsDB>; two: ChildRow; db2: IDBPDatabase<WonderlingsDB> }> {
+  const device = track(await openWonderlingsDB());
+  await ensureFirstChild(device, 1);
+  await putProfile(device, { name: "Mia", updatedAt: 1 });
+  await putMastery(device, "number_sense.count", { pKnown: 0.9 });
+  const two = await addChild(device, 2);
+  const db2 = track(await openChildDB(two));
+  await putProfile(db2, { name: "Leo", updatedAt: 2 });
+  await putMastery(db2, FUTURE_SKILL, { pKnown: 0.3 });
+  await putLearner(db2, { gradePicked: "3", heldLands: ["reef"] }, 5);
+  await putLevel(db2, FUTURE_SKILL, "3.1", 6);
+  return { device, two, db2 };
+}
+
+describe("persistence/transferDevice: older files restore into the playing child only", () => {
+  for (const [label, file] of [["v1", snapshotV1], ["v2", snapshotV2], ["v3", snapshotV3]] as const) {
+    it(`restores a ${label} file into child 2 and leaves child 1 untouched`, async () => {
+      const { device, two, db2 } = await twoChildren();
+      const before = await dumpStores(device as never);
+      expect(await importBackup(device, { row: two, db: db2 }, file)).toEqual({ kind: "one", childId: "child-2" });
+      expect(await getMastery(db2, FUTURE_SKILL)).toEqual({ skill: FUTURE_SKILL, pKnown: 0.4 }); // the file's value
+      expect((await db2.getAllKeys("mastery")).sort()).toEqual(file.mastery.map((m) => m.skill).sort()); // replaced, not merged
+      expect(await dumpStores(device as never)).toEqual(before); // child 1 and the device: byte for byte
+      expect((await getLearner(db2)).gradePicked).toBe("3"); // an older file does not touch the learner row
+      db2.close();
+      device.close();
+    });
+  }
+});
+
+describe("persistence/transferDevice: v4 holds every child", () => {
+  it("round-trips two children through a file and a wiped device", async () => {
+    const { device, db2 } = await twoChildren();
+    await setActiveChild(device, "child-2");
+    const file = JSON.parse(JSON.stringify(await exportBackup(device)));
+    expect(file.version).toBe(4);
+    expect(file.activeChild).toBe("child-2");
+    expect(file.children.map((c: { id: string }) => c.id)).toEqual(["child-1", "child-2"]);
+    db2.close();
+    device.close();
+    for (const name of NAMES) await deleteDB(name);
+
+    const fresh = track(await openWonderlingsDB());
+    const [one] = await ensureFirstChild(fresh);
+    expect(await importBackup(fresh, { row: one, db: fresh }, file)).toEqual({ kind: "all", childIds: ["child-1", "child-2"] });
+    expect((await listChildren(fresh)).map((c) => c.id)).toEqual(["child-1", "child-2"]);
+    expect(await getProfile(fresh)).toEqual({ name: "Mia", updatedAt: 1 });
+    const back2 = track(await openChildDB((await listChildren(fresh))[1]));
+    expect(await getProfile(back2)).toEqual({ name: "Leo", updatedAt: 2 });
+    expect(await getMastery(back2, FUTURE_SKILL)).toEqual({ skill: FUTURE_SKILL, pKnown: 0.3 }); // unknown skill kept
+    expect(await getLearner(back2)).toEqual({ gradePicked: "3", readAloud: "auto", heldLands: ["reef"], updatedAt: 5 });
+    expect(await getLevels(back2)).toEqual([{ skill: FUTURE_SKILL, level: "3.1", setAt: 6 }]);
+    back2.close();
+    fresh.close();
+  });
+
+  it("never deletes a child the file lacks", async () => {
+    const { device, two, db2 } = await twoChildren();
+    const file = JSON.parse(JSON.stringify(await exportBackup(device)));
+    const three = await addChild(device);
+    const db3 = track(await openChildDB(three));
+    await putMastery(db3, "number_sense.count", { pKnown: 0.5 });
+    await importBackup(device, { row: two, db: db2 }, file);
+    expect((await listChildren(device)).map((c) => c.id)).toEqual(["child-1", "child-2", "child-3"]);
+    expect(await getMastery(db3, "number_sense.count")).toMatchObject({ pKnown: 0.5 });
+    db3.close();
+    db2.close();
+    device.close();
+  });
+
+  it("keeps names only inside each child's profile", async () => {
+    const { device, db2 } = await twoChildren();
+    const file = await exportBackup(device);
+    const withoutProfiles = file.children.map(({ profile: _p, ...rest }) => rest);
+    const text = JSON.stringify({ ...file, children: withoutProfiles });
+    expect(text).not.toContain("Mia");
+    expect(text).not.toContain("Leo");
+    expect(file.children.map((c) => c.profile?.name)).toEqual(["Mia", "Leo"]);
+    db2.close();
+    device.close();
+  });
+
+  it("rejects a file of a later version, writing nothing", async () => {
+    const { device, two, db2 } = await twoChildren();
+    const before = await dumpStores(db2 as never);
+    await expect(importBackup(device, { row: two, db: db2 }, { version: 5, children: [] })).rejects.toThrow();
+    expect(await dumpStores(db2 as never)).toEqual(before);
+    db2.close();
+    device.close();
+  });
+});
