@@ -7,7 +7,7 @@ Active local ComfyUI character animation, world map extension, extended gesture 
 - **Specs & Prompts**: `cast.py` (core animal definitions and prompt templates), `cast_extras.py` (extended variant sequences).
 - **Generation & Extension**: `generate.py` (drives local ComfyUI workflow), `extend.py` (extends wide/portrait world maps beyond viewport bleed).
 - **Packing & QC Sheets**: `pack.py` (foot/center registration, breathing stretch frames, WebP export), `pack_extras.py` (extended library manifests), `land_sheet.py` (per-land visual QC contact sheets).
-- **Godot**: `godot_land_thumbs.py` (small land pictures for the game's "All lands" page).
+- **Godot**: `godot_blinks.py` (an animal's standing picture with only its eyes shut, `shut_01.webp`; needs scipy).
 - **Runner Scripts**: `queue_natives.sh`, `repack.ps1`, `reroll.ps1`, `ship_animal.sh`, `ship_extras.ps1`, `ship_natives.ps1`.
 
 ## Tried, Superseded & Do-Not-Duplicate
@@ -15,6 +15,9 @@ Active local ComfyUI character animation, world map extension, extended gesture 
 - **Baked-In Orphan Branches in Prompts (Superseded 2026-12-10)**: Replaced floating branch clauses for `palette`, `zen`, `pixel`, and `echo` in `cast.py` with prop-free feet/seated descriptions (and explicit single curled tail for `pixel`) so perches come from world scenery rather than floating sprite cutouts.
 
 ## Progress Log
+
+### 2026-12-27
+- Added `godot_blinks.py`. The painted blink frames change most animals' colours and some bodies. Moss and Shelly get no closed eyes: their blink frames show another body.
 
 ### 2026-12-25
 - Hardened fish prompts (`clementine`, `sal`, `bella`) in `cast.py` (added `KEEP["clementine"]`, `VIEW["clementine"]`, species-neutral `support_heart`, fish-safe `idle`/`support`/`frame_prompt`, and fin-only `_BODY["fin"]` replacing `wave`/`point` cues), regenerated and packed 56 swimming clownfish action frames for `clementine` from `base0` (61/67 clean fish; 6 action frames `welcome_03/04`, `demonstrate_04`, `encourage_03`, `hint_05`, `support_06` still show fingered hands and await regeneration when ComfyUI is running), and cleared the blurry grass patch over Atlas in `fg_map_landscape_wide.webp`.

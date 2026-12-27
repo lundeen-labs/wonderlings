@@ -32,11 +32,12 @@ with `winget install GodotEngine.GodotEngine`.
 | `test/` | GUT 9.7.1 tests: core logic, every board, the activity flow, map locks, and living 2.5D world engine |
 | `tools/verify.sh` | import + all tests + a windowed autoplay of every region with screenshots |
 | `tools/time_jungle.gd` | frame time of both Jungle maps (windowed, vsync off) |
+| `tools/land_thumbs.gd` | takes the "All lands" pictures from the moving maps |
 
 ## Progress Log
 
 ### 2026-12-26
-- All 14 lands move in the game: the Jungle trail map under its stations, and the other 13 behind an "All lands" button, each with its animals on their stages. Those 13 have no activities here yet. The Web pack grows from 36 MB to 65 MB. Not timed on a tablet or phone.
+- All 14 lands move in the game: the Jungle trail map under its stations, and the other 13 behind an "All lands" button, each with its animals on their stages. Those 13 have no activities here yet. The Web pack grows from 36 MB to 51 MB. Not timed on a tablet or phone.
 
 ### 2026-12-10
 - Upgraded `godot/` into a unified 2.5D engine (`shaders/`, `scripts/world/`, `assets/`) combining painted Jungle Trail & Canopy Glade habitats, animated prop-free sprites, terrain-tinted rim/bounce shaders, foreground foliage occlusion, pollen particles, default-live motion (`Game.play_motion = true`), and full `test_parity.gd` / `test_living_world.gd` coverage.

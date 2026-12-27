@@ -12,12 +12,14 @@ The 14 land maps Tyler approved on 2026-12-26, moving inside the Godot 4.7.2 bui
 | `godot/assets/lands/<id>/` | 7 files a land, plus `thumb.webp` for its button |
 | `godot/data/lands.json` | Places, guides, hello words and stages, exported from `story/lands.ts` and `world/land-maps.json` |
 | `godot/scripts/world/lands.gd`, `land_scene.gd`, `godot/scripts/ui/lands_page.gd` | The lands data, one land's screen, and the "All lands" page |
-| `godot/assets/sprites/<animal>/` | 21 frames for each of the 57 guides outside the Jungle, copied from `public/sprites/` |
+| `godot/assets/sprites/<animal>/` | One standing picture for each of the 57 guides outside the Jungle, copied from `public/sprites/`, and `shut_01.webp`, the same picture with its eyes shut |
+| `godot/scripts/world/animal_moves.gd` | `AnimalMoves`: the hop, lean and swell of each move, worked out in code every frame |
 
 ## What shows today
 
 - **Wonderlings Jungle:** both maps move under their stations: the trail (`assets/lands/jungle/`) and the treetops (`assets/lands/canopy/`: river, waterfall and mist, leaves and orchids, vines, sun rays, dragonflies). The canopy is the Jungle's second map, so it is not in `lands.json` or on the "All lands" page.
-- **The other 13 lands:** each opens from "All lands" with its animals on their stages. A tap makes the animal wave and say hello. They have no activities in Godot yet.
+- **The other 13 lands:** each opens from "All lands" with its animals on their stages. A tap makes the animal hop and say hello on a card beside it. They have no activities in Godot yet.
+- **Every animal is one picture.** The painted move, blink and mouth frames change an animal's colours and sometimes its body, so none are played, the Jungle's included. The Jungle's painted frames stay in `godot/assets/sprites/` until the animals are painted again.
 
 ## Hooking a land up
 
@@ -47,20 +49,20 @@ Ids: canopy (the Jungle's treetops), waterfall, reef, desert, wetlands, jungle, 
 ## Import settings that matter
 
 - `mask.png`, `wave1.png`, `wave2.png`, `sway.png` and `atlas.webp` stay **Lossless**, mipmaps off. The PNGs hold numbers, so a lossy import makes the water crawl.
-- `plate.webp`, `thumb.webp` and the 57 guides' frames import as Lossy 0.92. Lossless made the Web pack 132 MB; this makes it 65 MB (it was 36 MB).
+- `plate.webp`, `thumb.webp` and the 57 guides' frames import as Lossy 0.92. Lossless made the Web pack 132 MB; this makes it 51 MB (it was 36 MB before the lands).
 
 ## Refreshing
 
 - Changed a place, guide or stage: `npm run godot:data`, then `npm run godot:assets`.
-- Repainted an animal: `npm run godot:assets`.
-- Changed a plate: `python3 scripts/sprites/godot_land_thumbs.py`.
+- Repainted an animal: `npm run godot:assets`, then `python3 scripts/sprites/godot_blinks.py <animal>`, and look at the result.
+- Changed a land's files: run `godot/tools/land_thumbs.gd` (the command is at the top of the file).
 - Then `godot --headless --path godot --import`, and commit the `.import` files.
 
 A repainted map needs new flow and sway data. The tools that make it are not in this repository: they are in the Wonderlings project files, `land-motion/source/` (`lands_canopy.py` makes the treetops).
 
 ## Joining with other branches
 
-This branch is `claude/moving-lands-ye3pmu`, two commits on `main` 39bc31c. A trial join with `claude/cool-mayer-anbxg7` (903685b) stops at the same 47 files as joining `main` with it, and none are new. So join `main` first, then this branch, and expect these:
+This branch is `claude/moving-lands-ye3pmu`, commits on `main` 39bc31c. A trial join with `claude/cool-mayer-anbxg7` (903685b) stops at the same 47 files as joining `main` with it, and none are new. So join `main` first, then this branch, and expect these:
 
 - `godot/scripts/ui/world_map.gd`: keep the `lands_requested` signal and the "All lands" button in `_build_bottom_bar`.
 - `godot/README.md`: keep both rows and both log entries.
@@ -87,4 +89,5 @@ What cost the time, and what changed:
 - Speed has not been timed on a tablet or phone (see Speed above for a computer with no graphics card).
 - The finished Web and Windows builds were not made. An exported Web pack runs in the desktop engine and shows all 14 lands.
 - Starlit Space still says Math, because `world/graph.ts` does. Tyler picked Science for it on 2026-12-26; change it there and run `npm run godot:data`.
-- `LandScene.NUDGE` moves the raccoon in Storybook Town 66 px left, off a painted lamp post. The web app still has it on the post.
+- `LandScene.NUDGE` moves the raccoon in Storybook Town off a painted lamp post, the camel in Sunny Desert onto the grass, and the heron in Rainy Wetlands onto the tower's deck. The web app still has them where they were.
+- Moss the turtle and Shelly the hermit crab do not blink (see `scripts/sprites/README.md`).

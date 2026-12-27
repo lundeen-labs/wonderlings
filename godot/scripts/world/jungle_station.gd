@@ -6,6 +6,9 @@ extends Button
 
 signal stage_disturbed(u: float, v: float, animal_id: String)
 
+## The card's lower edge, just above the animal's head.
+const CARD_BOTTOM := 41.0
+
 var region: Dictionary = {}
 var stage_uv := Vector2(0.5, 0.5)
 var guide_id := "beaker"
@@ -24,6 +27,7 @@ var _lock_sub: Label
 var _focused_or_hovered := false
 var _wiggle_tween: Tween
 var _card_room := Vector2(-INF, INF)
+var _card_scale := 1.0
 
 
 func setup_station(
@@ -114,20 +118,32 @@ func _position_banner() -> void:
 	if _banner == null:
 		return
 	_banner.reset_size()
-	var bw := _banner.size.x
+	_banner.scale = Vector2.ONE * _card_scale
+	var bw := _banner.size.x * _card_scale
 	var bx := (size.x - bw) * 0.5
 	# Align inward near horizontal painting edges so long labels never clip off screen
 	if stage_uv.x > 0.73:
 		bx = size.x - bw + 6.0
 	elif stage_uv.x < 0.28:
 		bx = -6.0
-	_banner.position = Vector2(maxf(minf(bx, _card_room.y - bw), _card_room.x), 4.0)
+	_banner.position = Vector2(maxf(minf(bx, _card_room.y - bw), _card_room.x), CARD_BOTTOM - _banner.size.y * _card_scale)
 
 
-## Keeps the card on the screen. `left` and `right` are the screen's edges, measured from this station.
-func keep_card_between(left: float, right: float) -> void:
+## Keeps the card on the screen, `card_scale` times its size. `left` and `right` are the screen's edges,
+## measured from this station.
+func keep_card_between(left: float, right: float, card_scale := 1.0) -> void:
 	_card_room = Vector2(left + 8.0, right - 8.0)
-	_position_banner.call_deferred()
+	_card_scale = card_scale
+	_position_banner()
+	_position_lock_pill()
+
+
+## Where the animal and its card are, measured like this station's own `position`.
+func covered_boxes() -> Array[Rect2]:
+	return [
+		Rect2(position + rig.position + rig.size * Vector2(0.06, 0.1), rig.size * Vector2(0.88, 0.9)),
+		Rect2(position + _banner.position, _banner.size * _banner.scale),
+	]
 
 
 ## Draws the card and the lock note in front of leaves painted over the animals, so the words stay clear.
@@ -149,6 +165,12 @@ func _build_lock_badge() -> void:
 	_lock_sub.add_theme_color_override("font_color", Art.INK)
 	_lock_pill.add_child(_lock_sub)
 	add_child(_lock_pill)
+
+
+func _position_lock_pill() -> void:
+	_lock_pill.reset_size()
+	_lock_pill.scale = Vector2.ONE * _card_scale
+	_lock_pill.position.x = (size.x - _lock_pill.size.x * _card_scale) * 0.5
 
 
 func unlocked() -> bool:
@@ -176,8 +198,7 @@ func refresh() -> void:
 		var waiter := Skills.blocking_region_name(id, Game.mastery)
 		_lock_sub.text = "After %s" % waiter if waiter != "" else "Locked"
 		_lock_pill.visible = true
-		_lock_pill.reset_size()
-		_lock_pill.position.x = (size.x - _lock_pill.size.x) * 0.5
+		_position_lock_pill()
 		set("accessibility_name", "%s, locked: finish %s first" % [name_str, waiter])
 
 

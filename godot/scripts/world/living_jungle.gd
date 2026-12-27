@@ -22,6 +22,8 @@ const UNDER_LAND := Rect2(
 ## Room round an animal's feet, in screen pixels: its own width, its card and the title above, its lock note and the buttons below.
 const ROOM_BEFORE := Vector2(96.0, 252.0)
 const ROOM_AFTER := Vector2(96.0, 124.0)
+const CARD_H := 40.0
+const LOCK_H := 26.0
 ## Everything one map is made of. `land` is its moving map; `front` lists the painted parts of the
 ## foreground picture (in its pixels) that stand in front of the animals.
 const ZONES := {
@@ -117,6 +119,7 @@ const CANOPY_STATIONS := [
 var zone := "trail"
 var cards: Dictionary = {}
 var active_stations: Array = []
+var card_scale := 1.0 # the place cards grow on a small screen
 
 var _paint_root: Control
 var _backdrop: PatchPicture
@@ -177,6 +180,8 @@ func _ready() -> void:
 
 	_apply_env_shader()
 	resized.connect(_layout_canvas)
+	get_viewport().size_changed.connect(_on_window)
+	card_scale = MapFit.card_scale(MapFit.pixels(get_viewport()))
 	_rebuild_zone()
 	_layout_canvas.call_deferred()
 
@@ -271,6 +276,11 @@ func _rects(list: Array) -> Array[Rect2]:
 	return typed
 
 
+func _on_window() -> void:
+	card_scale = MapFit.card_scale(MapFit.pixels(get_viewport()))
+	_layout_canvas()
+
+
 func _layout_canvas() -> void:
 	if _paint_root == null or size.x <= 0.0 or size.y <= 0.0:
 		return
@@ -278,7 +288,9 @@ func _layout_canvas() -> void:
 	var vh := size.y
 	var stages := active_stations.map(func(st: JungleStation) -> Vector2: return st.get_meta("stage_px"))
 	var box := MapFit.place(
-		size, LandMotion.MAP_SIZE, stages, ROOM_BEFORE, ROOM_AFTER, Vector2(PAD_X, PAD_Y), Vector2(0.0, 8.0)
+		size, LandMotion.MAP_SIZE, stages,
+		ROOM_BEFORE + Vector2(0.0, (card_scale - 1.0) * CARD_H), ROOM_AFTER + Vector2(0.0, (card_scale - 1.0) * LOCK_H),
+		Vector2(PAD_X, PAD_Y), Vector2(0.0, 8.0)
 	)
 	var k := box.size.x / PAINT_W
 	_paint_root.position = box.position - Vector2(PAD_X, PAD_Y) * k
@@ -290,7 +302,7 @@ func _layout_canvas() -> void:
 		var st: JungleStation = active_stations[i]
 		var feet: Vector2 = (stages[i] + Vector2(PAD_X, PAD_Y)) * k
 		st.position = feet - Vector2(st.size.x * 0.5, st.size.y * 0.94)
-		st.keep_card_between(-_paint_root.position.x - st.position.x, vw - _paint_root.position.x - st.position.x)
+		st.keep_card_between(-_paint_root.position.x - st.position.x, vw - _paint_root.position.x - st.position.x, card_scale)
 
 	if _pollen != null:
 		_pollen.position = Vector2(vw * 0.5, vh * 0.45)

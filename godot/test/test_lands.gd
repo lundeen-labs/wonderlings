@@ -28,12 +28,16 @@ func test_all_fourteen_lands_load() -> void:
 		assert_not_null(Lands.thumb(land.land_id), "%s has a button picture" % land.land_id)
 
 
-func test_every_guide_has_its_frames() -> void:
+func test_every_guide_has_its_picture_and_almost_all_blink() -> void:
+	var no_blink := []
 	for land: Dictionary in Lands.all():
 		for place: Dictionary in land.places:
-			for frame: String in ["idle_01", "blink_01", "mouth_B", "welcome_06"]:
-				var path := "res://assets/sprites/%s/%s.webp" % [place.guide_id, frame]
-				assert_true(ResourceLoader.exists(path), path)
+			var dir := "res://assets/sprites/%s/" % place.guide_id
+			assert_true(ResourceLoader.exists(dir + JungleCharacter.STILL + ".webp"), dir)
+			if not ResourceLoader.exists(dir + JungleCharacter.SHUT + ".webp"):
+				no_blink.append(place.guide_id)
+	no_blink.sort()
+	assert_eq(no_blink, ["moss", "shelly"], "their blink frames show another body")
 
 
 func test_every_animal_stays_on_screen_above_the_bar() -> void:
@@ -49,6 +53,50 @@ func test_every_animal_stays_on_screen_above_the_bar() -> void:
 				var where := "%s in %s at %s" % [id, land.land_id, view]
 				assert_between(feet.x, LandScene.GUIDE_PX * 0.5, view.x - LandScene.GUIDE_PX * 0.5, where)
 				assert_between(feet.y, LandScene.GUIDE_PX, view.y - LandScene.BAR_PX + 0.5, where)
+
+
+## 1280x800, 1024x768, 844x390 and 1920x1080 windows, as the layout sees them, with the card size each gets.
+const WINDOWS := [
+	[Vector2(1280, 800), 1.0], [Vector2(1280, 960), 1.0], [Vector2(1731, 800), 1.5], [Vector2(1422, 800), 1.0],
+]
+
+
+func test_every_card_stays_on_screen_and_off_the_animals() -> void:
+	for land: Dictionary in Lands.all().slice(1):
+		var s := _scene(land.land_id)
+		for window: Array in WINDOWS:
+			s.size = window[0]
+			s.card_scale = window[1]
+			s._layout()
+			var screen := Rect2(Vector2.ZERO, window[0])
+			for id: String in s.stations:
+				var boxes: Array[Rect2] = s.stations[id].covered_boxes()
+				var where := "%s in %s at %s" % [id, land.land_id, window[0]]
+				assert_true(screen.encloses(boxes[1]), "card of " + where)
+				for other: String in s.stations:
+					if other == id:
+						continue
+					var theirs: Array[Rect2] = s.stations[other].covered_boxes()
+					assert_false(boxes[1].intersects(theirs[0]), "%s: card over %s" % [where, other])
+					assert_false(boxes[1].intersects(theirs[1]), "%s: card over the card of %s" % [where, other])
+
+
+func test_the_hello_card_never_covers_an_animal() -> void:
+	for land: Dictionary in Lands.all().slice(1):
+		var s := _scene(land.land_id)
+		for window: Array in WINDOWS:
+			s.size = window[0]
+			s.card_scale = window[1]
+			s._layout()
+			var free := Rect2(Vector2.ZERO, window[0] - Vector2(0.0, LandScene.BAR_PX))
+			for place: Dictionary in land.places:
+				s._on_place(place)
+				var card := Rect2(s._hello_card.position, s._hello_card.size * s._hello_card.scale)
+				var where := "%s in %s at %s" % [place.place_id, land.land_id, window[0]]
+				assert_true(free.encloses(card), "on the screen, above the bar: " + where)
+				for id: String in s.stations:
+					for box: Rect2 in s.stations[id].covered_boxes():
+						assert_false(card.intersects(box), "%s: hello over %s" % [where, id])
 
 
 func test_a_tap_gets_a_hello_and_a_ring() -> void:
@@ -99,8 +147,10 @@ func test_every_jungle_place_fits_on_every_screen() -> void:
 	for zone: String in LivingJungle.ZONES:
 		var lj := _jungle(zone)
 		await wait_process_frames(2)
-		for view: Vector2 in VIEWS:
+		for window: Array in WINDOWS:
+			var view: Vector2 = window[0]
 			lj.size = view
+			lj.card_scale = window[1]
 			lj._layout_canvas()
 			await wait_process_frames(2)
 			assert_eq(lj.cards.size(), LivingJungle.ZONES[zone].stations.size())
@@ -112,7 +162,11 @@ func test_every_jungle_place_fits_on_every_screen() -> void:
 				assert_gt(top_left.y, 68.0, "clear of the title: " + where)
 				assert_lt(top_left.y + st.size.y + 30.0, view.y - 80.0, "clear of the buttons: " + where)
 				var card := top_left.x + st._banner.position.x
-				assert_between(card, 0.0, view.x - st._banner.size.x, "card of " + where)
+				assert_between(card, 0.0, view.x - st._banner.size.x * st._banner.scale.x, "card of " + where)
+				for other: String in lj.cards:
+					if other != id:
+						for box: Rect2 in lj.cards[other].covered_boxes():
+							assert_false(st.covered_boxes()[1].intersects(box), "%s: card over %s" % [where, other])
 			var painted := Rect2(lj._paint_root.position, lj._paint_root.size).grow(0.5)
 			assert_true(painted.encloses(Rect2(Vector2.ZERO, view)), "the painting reaches every edge at %s" % view)
 

@@ -30,13 +30,13 @@ const FRAME_PREFIX = /^(?:idle|blink|mouth|gesture|demonstrate|welcome|attention
 
 /**
  * The other lands' guides, read from the exported `godot/data/lands.json` (run `npm run godot:data` first).
- * They stand on their stages and say hello, so they need only the frames `AnimalAI`'s default profile plays.
+ * `AnimalMoves` moves them from their one standing picture; `scripts/sprites/godot_blinks.py` adds the shut eyes.
  */
 const LANDS = JSON.parse(readFileSync(join(ROOT, "godot", "data", "lands.json"), "utf8")).lands;
 const LAND_CAST = [...new Set(LANDS.flatMap((land) => land.places.map((place) => place.guide_id)))].filter(
   (animal) => !JUNGLE_CAST.includes(animal),
 );
-const LAND_FRAMES = /^(?:(?:idle|blink|gesture|welcome|attention)_\d+|mouth_[BE])\.webp$/;
+const LAND_FRAMES = /^idle_01\.webp$/;
 
 let copied = 0;
 
