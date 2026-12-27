@@ -59,6 +59,8 @@ export const RULES = {
   PROBABLY_KNOWN_PKNOWN: rule(0.6, "kept", "skills below the warm-up's start are seeded at 60%, never marked held"),
   BUILD_MIN_SHARE: rule(0.5, "E+O", "at least half of the questions are answered by building, not picking"),
   BUILD_WINDOW: rule(10, "O", "the build share is counted over the last 10 questions"),
+  BUILD_PICK_COST: rule(0.05, "O", "while building is short of half, a pick question costs this much more in the item choice"),
+  LEVEL_COST_PER_HALF: rule(0.05, "O", "each half grade a question sits above the place's level costs this much in the item choice"),
   ROUND_MAX_MS: rule(60000, "E", "a practice round lasts about a minute, measured inside and never shown"),
   ROUND_MAX_QUESTIONS: rule(15, "O", "or 15 questions, whichever comes first"),
   THINK_EVERY: rule(5, "E+O", "about 1 question in 5 is a thinking question"),

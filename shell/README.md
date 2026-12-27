@@ -13,7 +13,12 @@ between the DOM app and the engine.
   `Session` exposes `current` / `submit` / `mastery` / `owned` / `close`. **Note:** when given a shared
   `db`, the session reuses that connection, so the shell does **not** call `close()` on it (that would
   close the shared db) — the shell closes the db once on unmount.
-- **`sessionPick.ts`** — the session's picker, split from `session.ts` (step 3, no change in behaviour): new learning, then due reviews interleaved, then stretch and endless play past mastery.
+- **`sessionPick.ts`** — the session's picker (step 3): a new skill's worked rounds (its example worked beside a near twin), a due check or fact at most once in any 5 questions (oldest due first), practice by band, Elo, rung, the place's level and the build share with a held look-alike mixed in on its turn, a thinking line on about 1 practice question in 5 (K-1 form), then stretch and endless play past mastery. Returns what was served (`Served`).
+- **`sessionChecks.ts`** — the live check schedule (`rules/checks.ts`): writes an old save's mastered skills their check rows once (`checkFromLegacy`, keeping their review dates), moves rows on check answers and implicit reviews, starts the 3-question check 7 days after step one.
+- **`sessionLevels.ts`** — the live levels of one place (`rules/level.ts`): the place's target level, the level cost of an item, and practice answers moving a skill's level, saved with its peak.
+- `sessionRules.test.ts` — the session by the step 3 rules: worked rounds, attempt kinds, thinking answers touching nothing, checks at 7 days, old review dates kept, at most 1 check in 5, a drop never reported.
+- **`ThinkingCaption.tsx`**, `ThinkingCaption.test.tsx` — the thinking question's line on the play screen, on screen only.
+- **`EmptyPlace.tsx`** — a place with nothing to play right now: its animal's words and the way back to the map (split from `App.tsx`).
 - **`App.tsx`** — a dep-free **view-state machine** over one shared IndexedDB connection. Views:
   `home` (world map), `activity` (region session through `<ActivityPlayer>`), `collection`
   (kid-facing, ungated), and a grown-up area (`parent` hub → `settings` / export-restore) **guarded by
@@ -35,7 +40,7 @@ Every domain: `content/`, `mastery/`, `persistence/` (db + transfer), `player/`,
 
 Transitioned to active multi-land shell (`App.tsx`, `App.test.tsx`, `session.ts`, `session.test.ts`, `treetopsSession.test.ts`).
 
-- **`boot.ts`**, `boot.test.ts` — one child's state for the shell (`loadChildState`: settings, mastery, rewards, name, story memory and the first screen), read at boot, after a restore and on a switch; `bootDevice` (open "mathlings", make sure child 1 is listed, open the active child, falling back to child 1), `openChild`, `loadChildSummaries` (name, recording, grade); also `loadStoryMemory` and the `nameAsked` / `storySeen` settings keys.
+- **`boot.ts`**, `boot.test.ts` — one child's state for the shell (`loadChildState`: settings, mastery, rewards, name, story memory and the first screen), read at boot, after a restore and on a switch; `bootDevice` (open "mathlings", make sure child 1 is listed, open the active child, falling back to child 1), `openChild`, `loadChildSummaries` (name, recording, grade); also `loadStoryMemory` (review visits due by the check schedule since step 3) and the `nameAsked` / `storySeen` settings keys.
 - **`useChildren.ts`** — the shell's hook over the children: boot, `switchTo`, `addChild`, `setGrade`, settings saves (sound for the device), whole-device backup and restore. Keeps the shell's `dbRef` on the playing child's database; child 1's is the device connection, closed once.
 - **`AppChildren.test.tsx`** — one child boots as before; two children ask who is playing; switching from the map and the hub reloads each child; a setting saved while child 2 plays lands in child 2's database only; a grown-up adds a child.
 - **`ParentHub.tsx`** — the grown-ups' hub (settings, the name, the Children card, play-together cards, backup and restore, with the line saying an older backup restores into the playing child).
@@ -55,3 +60,6 @@ Past a place's mastery the session serves endless adaptive items (`content/endle
 
 ### 2026-12-10
 - Synced `shell/README.md` inventory (`App.test.tsx`, `session.test.ts`, `treetopsSession.test.ts`).
+
+### 2026-12-27 (step 3)
+- The session plays by the level and practice rules: `served()` gives the current question's kind (practice, review, check, twin, thinking) and its beats (thinking line, worked example, a level-up just before); every attempt is logged with its kind and feeds only what its kind feeds (`FEEDS` in `session.ts`); checks at 7, 21 and 56 days replace the 14-day half-life as the review scheduler.

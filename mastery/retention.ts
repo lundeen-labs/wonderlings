@@ -14,6 +14,10 @@ import { isMastered } from "./bkt";
  * decay only governs whether a mastered skill resurfaces for spaced *review*, so a
  * decayed skill is revisited, not re-locked.
  *
+ * Step 3 (2026-12-27): this model no longer schedules reviews. The check schedule at 7, 21 and 56 days
+ * (`rules/checks.ts`) does, and an old save's mastered skill gets its first check no later than this model
+ * would have reviewed it (`legacyReviewDueAt`), so no saved review date is lost. Kept for that conversion.
+ *
  * Model: exponential relaxation of pKnown toward the prior (the floor), with a
  * half-life. At one half-life the retrievable estimate is the midpoint between the
  * learned pKnown and the prior; it asymptotes to the prior, never below.

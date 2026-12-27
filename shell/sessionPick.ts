@@ -1,21 +1,40 @@
-import type { Activity, Attempt, SkillId } from "../core/types";
+import type { Activity, Attempt, AttemptKind, SkillId } from "../core/types";
 import { generateEndlessActivity } from "../content/endless"; // endless adaptive play past a place's mastery
+import { nearTwin } from "../content/twin"; // the near twin a new skill's worked example is paired with
 import { rungCost, type Ladders, type Solved } from "../mastery/evidence";
 import { computeLadderState, type LadderState } from "../mastery/ladder"; // the endless staircase and its level
 import { selectNextItem, masteredSet, type MasteryState } from "../mastery/select";
-import { retrievability, isDueForReview } from "../mastery/retention";
-import { factRetrievability, type FactState } from "../mastery/facts";
+import type { FactState } from "../mastery/facts";
 import { expectedSuccess, type EloModel } from "../mastery/calibration";
+import { R } from "../rules/constants";
+import { isNoMix, lookAlikesOf } from "../rules/lookAlikes";
+import { mixSlot } from "../rules/mix";
+import { answerMode, buildPreferred, reviewAllowed, type AnswerMode, type ServedKind } from "../rules/share";
+import { type ThinkStep, thinkingForm, thinkingLine, thinkingSlot, thinkingStep } from "../rules/thinking";
+import type { CheckBook } from "./sessionChecks";
+import type { LevelBook, PlaceRow } from "./sessionLevels";
 
-/** Serve a spaced review roughly every Nth new-learning item while reviews are
- *  due, so practice interleaves old and new (the spacing/interleaving that makes
- *  review effective) instead of front-loading or starving either. */
-const REVIEW_CADENCE = 4;
+/** A thinking question riding on a practice question (step 3): its step, the line asked and how it is answered. */
+export interface Thinking {
+  step: ThinkStep;
+  line: string;
+  form: "tap_or_move";
+}
+
+/** What was served: the item, its kind and the beats around it (design section 4). */
+export interface Served {
+  item: Activity;
+  kind: AttemptKind;
+  thinking?: Thinking;
+  /** A new skill's worked example: shown worked step by step while the child plays `item`, its near twin. */
+  workedExample?: Activity;
+}
 
 /** The live session state the picker reads (owned by `createSession`, mutated by its `submit`). */
 export interface PickContext {
   basePool: readonly Activity[];
   placeSkills: readonly SkillId[];
+  placeRows: readonly PlaceRow[];
   regionId?: string;
   mastery: MasteryState;
   lastSeen: Record<SkillId, number>;
@@ -25,58 +44,46 @@ export interface PickContext {
   ladders: Ladders;
   keptLadders: Ladders;
   recent: string[];
+  checks: CheckBook;
+  levels: LevelBook;
   bypassLocks?: boolean;
   now: () => number;
   rand: () => number;
   elo: () => EloModel;
 }
 
-/** The picker: the next item, and the endless staircase of the place. */
+/** The picker: the next served question, the endless staircase of the place, and what was served so far. */
 export interface Picker {
-  pick(tieBreak?: () => number): Activity | null;
+  pick(tieBreak?: () => number): Served | null;
   ladderState(): LadderState | null;
 }
 
+/** Kinds that count as questions on a skill for its "alone first" stretch (design section 3.9). */
+const COUNTED: ReadonlySet<AttemptKind | undefined> = new Set(["practice", undefined]);
+
 /** Build the picker over a session's live state. */
 export function createPicker(ctx: PickContext): Picker {
-  let sinceReview = 0;
+  const served: ServedKind[] = []; // every kind served this session, for the 1-in-5 review share and thinking
+  const modes: AnswerMode[] = []; // how each question was answered, for the build share
+  const usedSteps: ThinkStep[] = []; // thinking steps used, in order
+  const worked = new Map<SkillId, number>(); // a new skill's worked rounds still to show
+  let sinceMix = 0;
+  let sinceThinking = 0;
 
-  /** Staleness of a candidate as a review item (lower = more urgent), or null if
-   *  it is not review-eligible right now. Facts are due by their DSR schedule;
-   *  non-fact items are due when a mastered skill they exercise has decayed. */
-  function reviewScore(c: Activity, nowMs: number): number | null {
-    if (ctx.recent.includes(c.id)) return null;
-    if (c.type === "fact_recall") {
-      const fs = ctx.factStates.get(c.id);
-      if (fs && fs.reps > 0 && fs.dueAt <= nowMs) return factRetrievability(fs, nowMs);
-      return null;
+  /** The due review now, oldest due first: a check of a held skill, or a fact whose slot has come round. */
+  function pickReview(nowMs: number): { item: Activity; kind: "check" | "review" } | null {
+    const due: { item: Activity; kind: "check" | "review"; at: number }[] = [];
+    for (const row of ctx.checks.due(nowMs)) {
+      const items = ctx.basePool.filter((c) => c.skills.includes(row.skill) && !ctx.recent.includes(c.id));
+      const best = items.sort((a, b) => cost(a) - cost(b) || (a.id < b.id ? -1 : 1))[0];
+      if (best) due.push({ item: best, kind: "check", at: row.dueAt ?? nowMs });
     }
-    let best: number | null = null;
-    for (const s of c.skills) {
-      const st = ctx.mastery[s];
-      if (!st) continue;
-      const elapsed = nowMs - (ctx.lastSeen[s] ?? nowMs);
-      if (isDueForReview(st, elapsed)) {
-        const r = retrievability(st, elapsed);
-        best = best === null ? r : Math.min(best, r);
-      }
-    }
-    return best;
-  }
-
-  function pickReview(nowMs: number): Activity | null {
-    let best: Activity | null = null;
-    let bestScore = Infinity;
     for (const c of ctx.basePool) {
-      const score = reviewScore(c, nowMs);
-      if (score === null) continue;
-      // Most-forgotten first; ties broken by id so selection is deterministic.
-      if (score < bestScore || (score === bestScore && best !== null && c.id < best.id)) {
-        bestScore = score;
-        best = c;
-      }
+      const fs = c.type === "fact_recall" ? ctx.factStates.get(c.id) : undefined;
+      if (fs && fs.reps > 0 && fs.dueAt <= nowMs && !ctx.recent.includes(c.id)) due.push({ item: c, kind: "review", at: fs.dueAt });
     }
-    return best;
+    due.sort((a, b) => a.at - b.at || (a.item.id < b.item.id ? -1 : 1));
+    return due[0] ?? null;
   }
 
   /** The endless staircase of the place being played, or null with no place (`mastery/ladder.ts`). */
@@ -99,34 +106,76 @@ export function createPicker(ctx: PickContext): Picker {
     return open.find((c) => !c.skills.every((s) => ctx.solved.get(s)?.has(c.id))) ?? open[0] ?? null;
   }
 
-  /** Pick the next item; `tieBreak` draws among equally good candidates (`mastery/select.ts`). */
-  function pick(tieBreak: () => number = ctx.rand): Activity | null {
-    const nowMs = ctx.now();
+  /** An item's extra choice cost: its ladder rung, the place's level, and the build share. */
+  function cost(a: Activity): number {
+    const pick = buildPreferred(modes) && answerMode(a) === "pick" ? R.BUILD_PICK_COST : 0;
+    return rungCost(a, ctx.solved, ctx.ladders, ctx.keptLadders) + ctx.levels.cost(a) + pick;
+  }
+
+  /** The practice question by the band, Elo, rung, level and build costs, with a held look-alike mixed in on its turn. */
+  function pickPractice(tieBreak: () => number): Activity | null {
     const pool = ctx.basePool.filter((c) => !ctx.recent.includes(c.id));
     const elo = ctx.elo();
-    const newItem = selectNextItem(
-      pool,
-      ctx.mastery,
-      undefined,
-      (a) => expectedSuccess(elo, a.id),
-      ctx.bypassLocks,
-      (a) => rungCost(a, ctx.solved, ctx.ladders, ctx.keptLadders),
-      tieBreak,
-    );
-    const reviewItem = pickReview(nowMs);
+    const best = selectNextItem(pool, ctx.mastery, undefined, (a) => expectedSuccess(elo, a.id), ctx.bypassLocks, cost, tieBreak);
+    if (!best) return null;
+    const skill = best.skills[0];
+    const counted = ctx.attempts.filter((a) => a.skills.includes(skill) && COUNTED.has(a.kind)).length;
+    const held = (s: SkillId) => ctx.checks.row(s)?.everHeld === true;
+    const byAge = lookAlikesOf(skill).sort((a, b) => (ctx.lastSeen[a] ?? 0) - (ctx.lastSeen[b] ?? 0));
+    const mixed = mixSlot(counted, sinceMix, byAge, isNoMix(skill), isNoMix, held);
+    const mixItem = mixed ? pool.find((c) => c.skills.includes(mixed)) : undefined;
+    sinceMix = mixItem ? 0 : sinceMix + 1;
+    return mixItem ?? best;
+  }
 
-    // Inject a review when one is due and either new learning is exhausted or the
-    // interleave cadence has come round; otherwise keep teaching new material.
-    if (reviewItem && (newItem === null || sinceReview >= REVIEW_CADENCE)) {
-      sinceReview = 0;
-      return reviewItem;
-    }
+  /** A skill's first served question opens with worked rounds, unless it is probably known (design section 3.5). */
+  function workedFor(item: Activity): Activity | undefined {
+    const skill = item.skills[0];
+    const fresh = !ctx.attempts.some((a) => a.skills.includes(skill)) && !worked.has(skill);
+    if (fresh && ctx.checks.row(skill)?.stage !== "probably") worked.set(skill, R.NEW_SKILL_WORKED_ROUNDS);
+    return (worked.get(skill) ?? 0) > 0 ? item : undefined;
+  }
+
+  /** The thinking question a practice question carries on its turn (today the K-1 form only: tap or move). */
+  function thinkingFor(item: Activity): Thinking | undefined {
+    if (!thinkingSlot(sinceThinking, "practice")) return undefined;
+    const grade = ctx.levels.gradeOf(item);
+    const row = ctx.placeRows.find((r) => r.grade === grade);
+    if (!grade || !row || thinkingForm(grade) !== "tap_or_move") return undefined;
+    const held = ctx.checks.row(item.skills[0])?.everHeld === true;
+    const step = thinkingStep(grade, held, usedSteps, false);
+    usedSteps.push(step);
+    return { step, line: thinkingLine(step, row.childThinks), form: "tap_or_move" };
+  }
+
+  /** Note what was served, for the shares; returns it. */
+  function note(s: Served): Served {
+    served.push(s.thinking ? "thinking" : s.kind);
+    modes.push(answerMode(s.item));
+    sinceThinking = s.thinking ? 0 : s.kind === "practice" ? sinceThinking + 1 : sinceThinking;
+    return s;
+  }
+
+  /** Pick the next question; `tieBreak` draws among equally good candidates (`mastery/select.ts`). */
+  function pick(tieBreak: () => number = ctx.rand): Served | null {
+    const nowMs = ctx.now();
+    const newItem = pickPractice(tieBreak);
+    const review = pickReview(nowMs);
+    // A due check or fact at most once in any 5 questions, or whenever there is nothing new to learn.
+    if (review && (newItem === null || reviewAllowed(served))) return note(review);
     if (newItem) {
-      sinceReview += 1;
-      return newItem;
+      const example = workedFor(newItem);
+      const twin = example ? nearTwin(example, ctx.basePool.filter((c) => !ctx.recent.includes(c.id)), ctx.rand) : null; // never one just played
+      if (example && twin) {
+        worked.set(example.skills[0], (worked.get(example.skills[0]) ?? 1) - 1);
+        return note({ item: twin, kind: "twin", workedExample: example });
+      }
+      const thinking = thinkingFor(newItem);
+      return note({ item: newItem, kind: thinking ? "thinking" : "practice", ...(thinking ? { thinking } : {}) });
     }
     // Nothing learnable or due: keep practising the region's mastered skills.
-    return reviewItem ?? pickStretch();
+    const stretch = pickStretch();
+    return stretch ? note({ item: stretch, kind: "practice" }) : null;
   }
 
   return { pick, ladderState };

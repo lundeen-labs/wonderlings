@@ -64,6 +64,8 @@ export interface ActivityPlayerProps {
    * "Activity Start: demonstration animation, 3 seconds").
    */
   firstOfSession?: boolean;
+  /** A new skill's worked example (step 3): its steps show before the first try, while the child plays its near twin. */
+  workedExample?: Activity;
   /**
    * Whether a correct answer now would master a skill (given whether it was a first try). A
    * mastered skill gets the big celebration: confetti and the place's guide's biggest cheer. Read-only: the
@@ -192,6 +194,7 @@ export function ActivityPlayer({
   calmMode,
   skillMastery,
   firstOfSession = false,
+  workedExample,
   masteredBy,
   onAnswered,
   onComplete,
@@ -418,6 +421,8 @@ export function ActivityPlayer({
           </button>
         )}
       </>
+    ) : workedExample && phase.name === "awaitingAttempt" && phase.missCount === 0 ? (
+      <WorkedTwin twin hint={selectHint(workedExample, "worked")} audioEnabled={audioEnabled} onSpeak={speak} />
     ) : null;
 
   const praiseCard =

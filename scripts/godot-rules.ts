@@ -2,11 +2,14 @@
  * The level and practice rules for Godot: `godot/data/rules.json` (every constant of `rules/constants.ts` with
  * its tag and reason) and `godot/data/rule_cases.json` (the shared rule cases, `rules/cases.json`, copied as
  * they are). Godot reads them through `godot/scripts/rules/`. Written by `npm run godot:data`; the drift guard
- * is `godot-rules.test.ts`.
+ * is `godot-rules.test.ts`. The same script writes `story/activities/placeRows.json`, the slim per-place rows the
+ * web session reads for levels and thinking lines (grade, skill, covered skills, "child thinks" line), so the
+ * full curriculum table never has to be fetched to play.
  */
 
 import cases from "../rules/cases.json";
 import { RULES } from "../rules/constants";
+import { ACTIVITIES } from "../story/activities/index";
 
 /** Bump when the shape of rules.json changes. */
 export const RULES_EXPORT_VERSION = 1;
@@ -17,4 +20,14 @@ export function buildRulesExport(): unknown {
 
 export function buildRuleCasesExport(): unknown {
   return cases;
+}
+
+/** One place's rows as the web session reads them (`shell/sessionLevels.ts` PlaceRow), in table order. */
+export function buildPlaceRowsExport(): Record<string, { grade: string; skill: string; covers?: string[]; childThinks: string }[]> {
+  const out: Record<string, { grade: string; skill: string; covers?: string[]; childThinks: string }[]> = {};
+  for (const r of ACTIVITIES) {
+    out[r.place] ??= [];
+    out[r.place].push({ grade: r.grade, skill: r.skill, ...(r.covers?.length ? { covers: [...r.covers] } : {}), childThinks: r.childThinks });
+  }
+  return out;
 }

@@ -31,3 +31,4 @@ The activity-playing engine that sits between the app shell and the manipulative
 
 ### 2026-12-27 (step 3)
 - The miss ladder changed on purpose: miss 1 nudge (with the diagnosed correction), miss 2 a worked example of a different, similar question (`useMissBeats.ts`, `content/twin.ts`, `feedback/WorkedTwin.tsx`), then back to the child's own; miss 3+ narrowed. `lifecycle.test.ts` and `hints.test.ts` changed with it.
+- `ActivityPlayer` takes `workedExample` (step 3): a new skill's worked example, shown in the hint area before the first try while the child plays its near twin.

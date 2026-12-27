@@ -30,8 +30,9 @@ import WorldMapView from "../worldmap/WorldMapView";
 import { FriendshipMoment } from "../rewards/FriendshipMoment";
 import { REGION_VARIANT } from "../game/environment";
 import { Screen } from "./Screen"; // every screen's frame and backdrop
+import { EmptyPlace } from "./EmptyPlace"; // a place with nothing to play right now
 import { ProfileScreens, SwitchChildButton } from "./ProfileScreens"; // who is playing, adding a child, the grade question
-import { HostSpeech, jungleButton, useTapWiggle } from "../game/environment/ui";
+import { jungleButton, useTapWiggle } from "../game/environment/ui";
 import { seedPlacement } from "../placement/placement";
 import type { MasteryState } from "../mastery/select";
 import { localDay, nextBeat, storyState } from "../story/progress";
@@ -40,13 +41,14 @@ import type { Beat } from "../story/types";
 import { regionUnlocked } from "../worldmap/WorldMapView";
 import { usePlaceSuggestion } from "./usePlaceSuggestion"; // the suggested place and the on-ramp offer
 import { LevelBanner } from "./LevelBanner"; // the endless-play cue on the play screen
+import { ThinkingCaption } from "./ThinkingCaption"; // the thinking question's line, on screen only
 import { OnRampOffer } from "./OnRampOffer"; // the on-ramp offer card
 import type { Wonderling } from "../rewards/index";
 import { WONDERLINGS } from "../rewards/catalog";
 import { REGIONS } from "../rewards/catalog";
 import type { SkillId } from "../core/types";
 import type { SoundLandId } from "../audio/soundIds";
-import { ALL_AREAS_OPEN, AUDIO_FEATURE_ENABLED, SHOW_PLAY_GUIDES } from "../core/constants";
+import { ALL_AREAS_OPEN, AUDIO_FEATURE_ENABLED } from "../core/constants";
 import { masteredSkills } from "../story/progress"; // the skills at or above the mastery bar, for the grown-ups' World key
 import { HOME_LAND } from "../world/graph"; // the Jungle, where the child starts
 import { BiomePainting, OKABE_ITO, tint } from "../world/pieces"; // a land's painting and the World map's sea colours
@@ -606,16 +608,7 @@ export default function App() {
       const placeAnimal = regionId ? (REGIONS.find((r) => r.id === regionId)?.guide ?? openPlaceById(regionId)?.place.guide.sprite) : undefined; // the animal of the place the child tapped; no place known: no animal (no companion)
       return (
         <Screen background={backgroundId} view="activity-empty" variant={variant} backdrop={awayBackdrop} calm={calm} reducedMotion={reducedMotion}>
-          <div className="mx-auto flex max-w-2xl flex-col items-center gap-6">
-            <HostSpeech animal={placeAnimal ?? "beaker"} state="celebrate1" reducedMotion={reducedMotion} calm={calm} figure={SHOW_PLAY_GUIDES && placeAnimal !== undefined}>
-              <output className="block text-xl font-bold leading-snug">
-                Nothing to practise here right now. Come back later and there will be more to review!
-              </output>
-            </HostSpeech>
-            <button type="button" data-wiggle="" onClick={goHome} className={jungleButton.primary}>
-              Back to the map
-            </button>
-          </div>
+          <EmptyPlace placeAnimal={placeAnimal} reducedMotion={reducedMotion} calm={calm} onHome={goHome} />
         </Screen>
       );
     }
@@ -635,6 +628,7 @@ export default function App() {
           <span aria-hidden="true">← </span>Map
         </button>
         <LevelBanner ladder={sessionRef.current?.ladder() ?? null} /> {/* endless play past mastery: a calm cue, never a count */}
+        <ThinkingCaption thinking={sessionRef.current?.served()?.thinking} /> {/* step 3: about 1 question in 5 asks the child to think */}
         <FriendshipMoment earned={celebration} owned={owned} reducedMotion={reducedMotion} calmMode={calm} />
         <OnRampOffer offer={onRamp} speak={AUDIO_FEATURE_ENABLED && settings.audio} onGo={(id) => void startRegion(id)} onStay={stay} />
         <ActivityPlayer
@@ -645,6 +639,7 @@ export default function App() {
           calmMode={calm}
           skillMastery={activity.skills.length ? mastery[activity.skills[0]]?.pKnown : undefined}
           firstOfSession={served === 0}
+          workedExample={sessionRef.current?.served()?.workedExample} // a new skill's worked example beside its near twin
           masteredBy={(firstTry) => {
             const pending = pendingRef.current;
             if (pending?.id === activity.id) return firstTry && pending.mastered;

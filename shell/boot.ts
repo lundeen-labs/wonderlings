@@ -14,10 +14,10 @@ import { loadSettings, type Settings } from "../settings/settings";
 import { loadChildSettings } from "../settings/deviceSettings";
 import { DB_NAME, openWonderlingsDB } from "../persistence/db";
 import { ensureFirstChild, getActiveChild, openChildDB } from "../persistence/children";
-import { getLearner } from "../persistence/learner";
+import { getChecks, getLearner } from "../persistence/learner";
 import type { ChildRow, GradePick } from "../persistence/learnerTypes";
 import type { MasteryState } from "../mastery/select";
-import { isDueForReview } from "../mastery/retention";
+import { checkFromLegacy, dueChecks } from "../rules/checks"; // reviews are due by the check schedule (step 3)
 import { dueBeats } from "../story/progress";
 import { WONDERLINGS } from "../rewards/catalog";
 import { needsPlacement } from "../placement/placement";
@@ -41,9 +41,12 @@ export async function loadStoryMemory(
 ): Promise<{ seen: Set<string>; due: Set<SkillId> }> {
   const raw = await getSetting(db, STORY_SEEN_KEY);
   const now = Date.now();
-  const due = new Set(
-    masteryRows.filter((r) => r.lastSeenAt !== undefined && isDueForReview({ pKnown: r.pKnown }, now - (r.lastSeenAt ?? now))).map((r) => r.skill),
-  );
+  // Due by the step 3 check schedule; a mastered skill an older save holds without a check row yet is read as
+  // the row the first session will write for it (checkFromLegacy), so its old review date still counts.
+  const saved = await getChecks(db);
+  const have = new Set(saved.map((r) => r.skill));
+  const legacy = masteryRows.filter((r) => !have.has(r.skill) && r.lastSeenAt !== undefined).flatMap((r) => checkFromLegacy(r, now) ?? []);
+  const due = new Set(dueChecks([...saved, ...legacy], now).map((r) => r.skill));
   if (Array.isArray(raw)) return { seen: new Set(raw.filter((k): k is string => typeof k === "string")), due };
   const pKnown = Object.fromEntries(masteryRows.map((r) => [r.skill, r.pKnown]));
   const earned = new Set(WONDERLINGS.filter((m) => ownedIds.includes(m.id)).map((m) => m.skill));

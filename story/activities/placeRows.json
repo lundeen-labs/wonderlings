@@ -1,0 +1,1282 @@
+{
+  "number_meadow": [
+    {
+      "grade": "K",
+      "skill": "number_sense.count",
+      "covers": [
+        "number_sense.one_more_less",
+        "number_sense.cardinality"
+      ],
+      "childThinks": "Which basket will have more when we finish? Then count to check."
+    },
+    {
+      "grade": "4",
+      "skill": "number.factors_multiples",
+      "childThinks": "Can this number be made another way? Is every way found?"
+    }
+  ],
+  "jaguar_rocks": [
+    {
+      "grade": "K",
+      "skill": "number_sense.compare",
+      "covers": [
+        "number_sense.subitize"
+      ],
+      "childThinks": "How did you see it: 3 and 2, or 4 and 1?"
+    },
+    {
+      "grade": "4",
+      "skill": "compare.more_or_times",
+      "childThinks": "Is it more by adding, or by times? How can you tell?"
+    },
+    {
+      "grade": "5",
+      "skill": "decimals.compare",
+      "childThinks": "Does a longer decimal always mean a bigger number?"
+    }
+  ],
+  "toucan_treetops": [
+    {
+      "grade": "K",
+      "skill": "data.sort_classify",
+      "covers": [
+        "number_sense.match",
+        "patterns.repeat",
+        "patterns.extend_create",
+        "patterns.growing"
+      ],
+      "childThinks": "What rule did you sort by? Can you sort them a new way?"
+    },
+    {
+      "grade": "3",
+      "skill": "operations.patterns",
+      "childThinks": "Will the next one be even or odd? What makes it always work?"
+    },
+    {
+      "grade": "4",
+      "skill": "patterns.rule",
+      "childThinks": "What will the 10th one be, without drawing them all?"
+    },
+    {
+      "grade": "5",
+      "skill": "patterns.two_rules",
+      "childThinks": "How do the two patterns compare at every step?"
+    }
+  ],
+  "hammock_hollow": [
+    {
+      "grade": "K",
+      "skill": "operations.join_separate_10",
+      "covers": [
+        "operations.story_problems_10",
+        "operations.number_bonds_10",
+        "fluency.within_5"
+      ],
+      "childThinks": "How many are hiding under the leaf?"
+    },
+    {
+      "grade": "1",
+      "skill": "operations.properties",
+      "childThinks": "Which two would you add first, and why?"
+    },
+    {
+      "grade": "4",
+      "skill": "fractions.decompose",
+      "childThinks": "Can you split it another way and still have the same amount?"
+    }
+  ],
+  "fact_forest": [
+    {
+      "grade": "K",
+      "skill": "fluency.make_ten",
+      "childThinks": "What goes with 7 to make ten? How do you know?"
+    },
+    {
+      "grade": "1",
+      "skill": "fluency.add_within_20",
+      "childThinks": "Which way was quicker: counting on or making ten?"
+    },
+    {
+      "grade": "2",
+      "skill": "fluency.add_within_20",
+      "childThinks": "Which fact that you know helps with this one?"
+    }
+  ],
+  "place_valley": [
+    {
+      "grade": "K",
+      "skill": "place_value.teen",
+      "childThinks": "How is 14 the same as 10 and 4?"
+    },
+    {
+      "grade": "1",
+      "skill": "place_value.two_digit",
+      "childThinks": "Which is further along, 47 or 74? Why?"
+    }
+  ],
+  "butterfly_meadow": [
+    {
+      "grade": "K",
+      "skill": "measurement.compare_weight",
+      "childThinks": "Which side will go down?"
+    },
+    {
+      "grade": "3",
+      "skill": "measurement.weight_units",
+      "childThinks": "Is it closer to a paper clip or to a big book?"
+    },
+    {
+      "grade": "5",
+      "skill": "equality.mystery_weights",
+      "childThinks": "What could you take off both sides and keep it level?"
+    }
+  ],
+  "parrot_perch": [
+    {
+      "grade": "K",
+      "skill": "geometry.position",
+      "childThinks": "Where will Echo be after flying behind the log?"
+    },
+    {
+      "grade": "3",
+      "skill": "ready.turn_flip",
+      "childThinks": "What will it look like after a half turn?"
+    },
+    {
+      "grade": "5",
+      "skill": "volume.views",
+      "childThinks": "How many cubes can't you see?"
+    }
+  ],
+  "balance_bay": [
+    {
+      "grade": "1",
+      "skill": "equality.relation",
+      "covers": [
+        "equality.unknown_position"
+      ],
+      "childThinks": "Is 5 = 2 + 3 true? Fix the ones that aren't."
+    },
+    {
+      "grade": "3",
+      "skill": "equality.times_unknown",
+      "childThinks": "What must the hidden stone be, and how can you check?"
+    },
+    {
+      "grade": "5",
+      "skill": "expressions.parentheses",
+      "childThinks": "What changes if the parentheses move?"
+    }
+  ],
+  "shell_beach": [
+    {
+      "grade": "K",
+      "skill": "subtraction.take_away_10",
+      "covers": [
+        "subtraction.part_whole"
+      ],
+      "childThinks": "Is this a story about getting more, or having some leave?"
+    },
+    {
+      "grade": "2",
+      "skill": "stories.make_up",
+      "childThinks": "What question could this number sentence answer?"
+    },
+    {
+      "grade": "4",
+      "skill": "stories.makes_sense",
+      "childThinks": "Is that answer about right, or way off?"
+    }
+  ],
+  "coral_garden": [
+    {
+      "grade": "1",
+      "skill": "operations.story_problems_20",
+      "covers": [
+        "operations.add_three"
+      ],
+      "childThinks": "What kind of story is this one?"
+    },
+    {
+      "grade": "2",
+      "skill": "operations.two_step",
+      "childThinks": "What do we need to find out first?"
+    },
+    {
+      "grade": "3",
+      "skill": "multiplication.story_problems",
+      "covers": [
+        "operations.two_step_four_ops"
+      ],
+      "childThinks": "What's happening: equal groups, or comparing?"
+    },
+    {
+      "grade": "4",
+      "skill": "stories.multistep",
+      "childThinks": "Does this answer make sense for boats, or people?"
+    },
+    {
+      "grade": "5",
+      "skill": "stories.fractions",
+      "childThinks": "Should the answer be more or less than 1?"
+    }
+  ],
+  "kelp_forest": [
+    {
+      "grade": "1",
+      "skill": "subtraction.missing_addend",
+      "childThinks": "How could adding help you take away?"
+    },
+    {
+      "grade": "2",
+      "skill": "subtraction.within_20",
+      "childThinks": "Which adding fact is hiding in this one?"
+    }
+  ],
+  "octopus_cave": [
+    {
+      "grade": "1",
+      "skill": "number_sense.count_120",
+      "covers": [
+        "place_value.ten_more_less",
+        "base_ten.subtract_tens"
+      ],
+      "childThinks": "What changes when you go ten more? What stays the same?"
+    },
+    {
+      "grade": "2",
+      "skill": "number_sense.empty_line",
+      "childThinks": "What number is in the middle? Is yours before it or after it?"
+    },
+    {
+      "grade": "5",
+      "skill": "fractions.empty_line",
+      "childThinks": "Is it more or less than one half? How do you know?"
+    }
+  ],
+  "kite_ridge": [
+    {
+      "grade": "K",
+      "skill": "measurement.compare_length",
+      "childThinks": "Which kite is longer if one starts further along?"
+    },
+    {
+      "grade": "1",
+      "skill": "measurement.length_units",
+      "childThinks": "Why did your count come out different from mine?"
+    },
+    {
+      "grade": "2",
+      "skill": "measurement.ruler",
+      "covers": [
+        "measurement.two_units",
+        "measurement.estimate"
+      ],
+      "childThinks": "About how long is it? How close were you?"
+    },
+    {
+      "grade": "3",
+      "skill": "measurement.mass_volume",
+      "childThinks": "Which holds more: tall and thin, or short and wide?"
+    },
+    {
+      "grade": "4",
+      "skill": "measurement.convert",
+      "childThinks": "Will there be more centimeters or more meters? Why?"
+    },
+    {
+      "grade": "5",
+      "skill": "measurement.convert_multistep",
+      "childThinks": "Which step should come first?"
+    }
+  ],
+  "cloud_meadow": [
+    {
+      "grade": "K",
+      "skill": "data.k",
+      "childThinks": "What do you think most birds will say?"
+    },
+    {
+      "grade": "1",
+      "skill": "data.picture_graph",
+      "childThinks": "How many more? What can't this graph tell us?"
+    },
+    {
+      "grade": "2",
+      "skill": "data.bar_graph",
+      "covers": [
+        "data.line_plot_whole"
+      ],
+      "childThinks": "Which graph shows it better?"
+    },
+    {
+      "grade": "3",
+      "skill": "data.line_plot",
+      "covers": [
+        "data.scaled_graph"
+      ],
+      "childThinks": "What does one cloud stand for here?"
+    },
+    {
+      "grade": "4",
+      "skill": "data.claims",
+      "childThinks": "Does the graph back that up, or not?"
+    },
+    {
+      "grade": "5",
+      "skill": "data.compare_graphs",
+      "childThinks": "What makes this graph misleading?"
+    }
+  ],
+  "sundial_peak": [
+    {
+      "grade": "1",
+      "skill": "time.hour_half",
+      "childThinks": "What will the clock look like in one hour?"
+    },
+    {
+      "grade": "2",
+      "skill": "time.five_minutes",
+      "childThinks": "Is it closer to 3 or 4 o'clock?"
+    },
+    {
+      "grade": "3",
+      "skill": "time.elapsed",
+      "covers": [
+        "time.one_minute"
+      ],
+      "childThinks": "Can you get there in fewer jumps?"
+    }
+  ],
+  "balloon_port": [
+    {
+      "grade": "2",
+      "skill": "skip_count.fives_tens",
+      "covers": [
+        "measurement.length_problems",
+        "skip_count.hundreds"
+      ],
+      "childThinks": "Which jump gets you there fastest?"
+    },
+    {
+      "grade": "3",
+      "skill": "multiplication.equal_jumps",
+      "childThinks": "Which fact you know gets you close?"
+    },
+    {
+      "grade": "5",
+      "skill": "fractions.how_many_fit",
+      "childThinks": "Why is the answer bigger than 3?"
+    }
+  ],
+  "oasis": [
+    {
+      "grade": "K",
+      "skill": "geometry.shapes_2d",
+      "covers": [
+        "geometry.shapes_3d"
+      ],
+      "childThinks": "Will it roll, slide or both?"
+    },
+    {
+      "grade": "5",
+      "skill": "geometry.coordinates",
+      "childThinks": "Which move swaps the two numbers by mistake?"
+    }
+  ],
+  "dune_ridge": [
+    {
+      "grade": "K",
+      "skill": "geometry.compose",
+      "childThinks": "Will this piece fit if you turn it?"
+    },
+    {
+      "grade": "1",
+      "skill": "geometry.compose",
+      "childThinks": "What will these two make together?"
+    },
+    {
+      "grade": "2",
+      "skill": "geometry.rows_columns",
+      "childThinks": "How many squares fit, before we draw them all?"
+    }
+  ],
+  "cactus_garden": [
+    {
+      "grade": "1",
+      "skill": "geometry.attributes",
+      "childThinks": "This one is long and tilted. Is it still a triangle?"
+    },
+    {
+      "grade": "2",
+      "skill": "geometry.quadrilaterals",
+      "childThinks": "What shape is it if it has 4 corners?"
+    },
+    {
+      "grade": "3",
+      "skill": "geometry.quadrilateral_kinds",
+      "childThinks": "Is a square also a rectangle?"
+    },
+    {
+      "grade": "4",
+      "skill": "geometry.lines_symmetry",
+      "childThinks": "Where would it fold in half?"
+    },
+    {
+      "grade": "5",
+      "skill": "geometry.hierarchy",
+      "childThinks": "Which family fits both of these?"
+    }
+  ],
+  "sunset_tent": [
+    {
+      "grade": "1",
+      "skill": "fractions.halves_quarters",
+      "childThinks": "Is that cut fair? How do you know?"
+    },
+    {
+      "grade": "2",
+      "skill": "fractions.thirds",
+      "childThinks": "Which is bigger: a half or a third?"
+    },
+    {
+      "grade": "3",
+      "skill": "geometry.equal_area",
+      "childThinks": "Can parts be equal if they aren't the same shape?"
+    },
+    {
+      "grade": "4",
+      "skill": "geometry.angles",
+      "childThinks": "Is it more or less than a square corner?"
+    }
+  ],
+  "switchback_trail": [
+    {
+      "grade": "K",
+      "skill": "number_sense.count_tens",
+      "childThinks": "Where will 40 be on the trail?"
+    },
+    {
+      "grade": "2",
+      "skill": "place_value.hundreds",
+      "covers": [
+        "place_value.expanded_form",
+        "place_value.compare_three_digit",
+        "place_value.mental_ten_hundred"
+      ],
+      "childThinks": "Which digit matters most here?"
+    },
+    {
+      "grade": "3",
+      "skill": "base_ten.round",
+      "childThinks": "Which marker is closer, and what is halfway?"
+    },
+    {
+      "grade": "4",
+      "skill": "place_value.million",
+      "childThinks": "About where does it go between 0 and a million?"
+    },
+    {
+      "grade": "5",
+      "skill": "place_value.decimals",
+      "childThinks": "Is 0.35 bigger than 0.4?"
+    }
+  ],
+  "pine_hollow": [
+    {
+      "grade": "1",
+      "skill": "base_ten.add_100",
+      "childThinks": "Do we have enough for another bundle?"
+    },
+    {
+      "grade": "2",
+      "skill": "base_ten.add_100_regroup",
+      "covers": [
+        "base_ten.add_several"
+      ],
+      "childThinks": "Which two piles would you add first?"
+    }
+  ],
+  "snow_lodge": [
+    {
+      "grade": "2",
+      "skill": "base_ten.subtract_100",
+      "covers": [
+        "base_ten.add_1000",
+        "base_ten.subtract_1000"
+      ],
+      "childThinks": "Do you need to break a ten this time?"
+    },
+    {
+      "grade": "3",
+      "skill": "base_ten.fluency_1000",
+      "childThinks": "About how much will be left?"
+    },
+    {
+      "grade": "4",
+      "skill": "base_ten.add_subtract_big",
+      "childThinks": "Does the answer fit your estimate?"
+    }
+  ],
+  "summit_market": [
+    {
+      "grade": "2",
+      "skill": "money.coins",
+      "covers": [
+        "money.amounts"
+      ],
+      "childThinks": "Can you pay it with fewer coins?"
+    },
+    {
+      "grade": "5",
+      "skill": "decimals.operations",
+      "childThinks": "Where did the dot go wrong?"
+    }
+  ],
+  "acacia_shade": [
+    {
+      "grade": "K",
+      "skill": "ready.equal_groups",
+      "childThinks": "Did everyone get the same?"
+    },
+    {
+      "grade": "1",
+      "skill": "ready.doubles",
+      "childThinks": "Will anyone be left without a partner?"
+    },
+    {
+      "grade": "2",
+      "skill": "multiplication.arrays",
+      "covers": [
+        "multiplication.odd_even"
+      ],
+      "childThinks": "What changes if you turn the rows into columns?"
+    }
+  ],
+  "waterhole": [
+    {
+      "grade": "2",
+      "skill": "multiplication.add_groups",
+      "childThinks": "What happens to the total if one more group comes?"
+    },
+    {
+      "grade": "3",
+      "skill": "multiplication.equal_groups",
+      "childThinks": "Are these groups equal?"
+    },
+    {
+      "grade": "5",
+      "skill": "fractions.fair_share_leftover",
+      "childThinks": "Does each friend get more or less than one melon?"
+    }
+  ],
+  "termite_towers": [
+    {
+      "grade": "3",
+      "skill": "division.share_group",
+      "covers": [
+        "division.missing_factor"
+      ],
+      "childThinks": "Are we finding how many each, or how many groups?"
+    },
+    {
+      "grade": "4",
+      "skill": "division.multidigit",
+      "childThinks": "What does the leftover mean here?"
+    },
+    {
+      "grade": "5",
+      "skill": "division.two_digit",
+      "childThinks": "Is your first guess too big or too small?"
+    }
+  ],
+  "baobab_bridge": [
+    {
+      "grade": "3",
+      "skill": "multiplication.fluency_100",
+      "covers": [
+        "multiplication.facts_2_5_10",
+        "multiplication.facts_3_4_6",
+        "multiplication.distributive",
+        "multiplication.facts_7_8_9",
+        "multiplication.tens"
+      ],
+      "childThinks": "Which easy facts make this hard one?"
+    },
+    {
+      "grade": "4",
+      "skill": "multiplication.multidigit",
+      "childThinks": "Which part of the picture is missing?"
+    },
+    {
+      "grade": "5",
+      "skill": "multiplication.big",
+      "childThinks": "Is that answer about the right size?"
+    }
+  ],
+  "igloo_village": [
+    {
+      "grade": "K",
+      "skill": "ready.cover",
+      "childThinks": "Which tile fits this gap?"
+    },
+    {
+      "grade": "2",
+      "skill": "ready.tiles",
+      "childThinks": "Can you count them without counting every one?"
+    },
+    {
+      "grade": "3",
+      "skill": "area.multiply",
+      "covers": [
+        "area.tile",
+        "area.perimeter",
+        "area.decompose"
+      ],
+      "childThinks": "Can two floors have the same area but different fences?"
+    },
+    {
+      "grade": "4",
+      "skill": "area.formulas",
+      "childThinks": "What do we know, and what is missing?"
+    },
+    {
+      "grade": "5",
+      "skill": "volume.cubes",
+      "childThinks": "How many cubes are hidden behind?"
+    }
+  ],
+  "puffin_cliffs": [
+    {
+      "grade": "1",
+      "skill": "ready.fair_shares",
+      "childThinks": "Is that fair?"
+    },
+    {
+      "grade": "3",
+      "skill": "fractions.unit",
+      "covers": [
+        "fractions.build"
+      ],
+      "childThinks": "Is one third bigger than one fourth?"
+    },
+    {
+      "grade": "4",
+      "skill": "fractions.like_ops",
+      "childThinks": "Why doesn't the bottom number change?"
+    },
+    {
+      "grade": "5",
+      "skill": "fractions.multiply_divide",
+      "childThinks": "Will half of a third be bigger or smaller?"
+    }
+  ],
+  "aurora_pond": [
+    {
+      "grade": "3",
+      "skill": "fractions.number_line",
+      "childThinks": "Where is three halves?"
+    },
+    {
+      "grade": "4",
+      "skill": "decimals.hundredths",
+      "childThinks": "Is 0.3 or 0.25 bigger?"
+    }
+  ],
+  "whale_bay": [
+    {
+      "grade": "3",
+      "skill": "fractions.equivalent",
+      "covers": [
+        "fractions.compare",
+        "fractions.whole_numbers"
+      ],
+      "childThinks": "How can two fractions be the same amount?"
+    },
+    {
+      "grade": "4",
+      "skill": "fractions.compare_any",
+      "childThinks": "Are they more or less than one half?"
+    },
+    {
+      "grade": "5",
+      "skill": "fractions.unlike",
+      "childThinks": "Why can't we add them yet?"
+    }
+  ],
+  "comet_slide": [
+    {
+      "grade": "K",
+      "skill": "science.engineering.define_k2",
+      "childThinks": "What is the problem? What might fix it?"
+    },
+    {
+      "grade": "2",
+      "skill": "science.engineering.test_k2",
+      "childThinks": "Which will go further? What makes you think so?"
+    },
+    {
+      "grade": "3",
+      "skill": "science.engineering.criteria",
+      "childThinks": "What must it do, and what can't we use?"
+    },
+    {
+      "grade": "4",
+      "skill": "science.engineering.compare",
+      "childThinks": "Which design would you choose, and why?"
+    },
+    {
+      "grade": "5",
+      "skill": "science.engineering.fair_test",
+      "childThinks": "What is the one thing to change?"
+    }
+  ],
+  "star_bridge": [
+    {
+      "grade": "K",
+      "skill": "ready.shadows",
+      "childThinks": "Where will the shadow go if the light moves?"
+    },
+    {
+      "grade": "4",
+      "skill": "science.phys.circuits",
+      "childThinks": "Where is the gap that stops the light?"
+    },
+    {
+      "grade": "5",
+      "skill": "science.space.shadows_seasons",
+      "childThinks": "How long will the shadow be at noon?"
+    }
+  ],
+  "moon_garden": [
+    {
+      "grade": "1",
+      "skill": "science.space.sky_patterns",
+      "childThinks": "What will the moon look like next?"
+    },
+    {
+      "grade": "3",
+      "skill": "ready.day_night",
+      "childThinks": "Is the sun moving, or are we?"
+    },
+    {
+      "grade": "4",
+      "skill": "ready.moon_shapes",
+      "childThinks": "Which side is lit? Where must the sun be?"
+    }
+  ],
+  "planet_parade": [
+    {
+      "grade": "1",
+      "skill": "ready.round_earth",
+      "childThinks": "Which way is down for a friend on the other side?"
+    },
+    {
+      "grade": "3",
+      "skill": "science.phys.falling",
+      "childThinks": "Will the heavy one win? What does the slow replay show?"
+    },
+    {
+      "grade": "5",
+      "skill": "science.space.stars_gravity",
+      "childThinks": "Which way will it fall on the other side?"
+    }
+  ],
+  "rhyme_rocks": [
+    {
+      "grade": "K",
+      "skill": "reading.pa.rhyme",
+      "childThinks": "Which one doesn't rhyme?"
+    },
+    {
+      "grade": "3",
+      "skill": "reading.language.nonliteral",
+      "childThinks": "Which one fits this sentence?"
+    }
+  ],
+  "drum_ledge": [
+    {
+      "grade": "K",
+      "skill": "reading.pa.syllable",
+      "childThinks": "Which word has more beats?"
+    },
+    {
+      "grade": "4",
+      "skill": "reading.language.figurative_4",
+      "childThinks": "What does the writer really mean?"
+    },
+    {
+      "grade": "5",
+      "skill": "reading.language.poems",
+      "childThinks": "Which words made you feel that?"
+    }
+  ],
+  "sound_pools": [
+    {
+      "grade": "K",
+      "skill": "reading.pa.initial",
+      "covers": [
+        "reading.pa.final",
+        "reading.pa.medial"
+      ],
+      "childThinks": "Where do you hear the /m/?"
+    },
+    {
+      "grade": "2",
+      "skill": "reading.spelling.long_short",
+      "childThinks": "What in the spelling tells you the vowel is long?"
+    },
+    {
+      "grade": "3",
+      "skill": "reading.spelling.endings",
+      "childThinks": "What has to change before \"-ing\" goes on? Why?"
+    }
+  ],
+  "slide_rapids": [
+    {
+      "grade": "K",
+      "skill": "reading.pa.blend",
+      "childThinks": "What word do these make?"
+    },
+    {
+      "grade": "1",
+      "skill": "reading.pa.blend_phonemes",
+      "childThinks": "What word do these sounds make?"
+    }
+  ],
+  "swap_spring": [
+    {
+      "grade": "K",
+      "skill": "reading.pa.substitute",
+      "childThinks": "What if /k/ becomes /h/?"
+    },
+    {
+      "grade": "1",
+      "skill": "reading.pa.substitute_1",
+      "childThinks": "Which sound changed?"
+    },
+    {
+      "grade": "2",
+      "skill": "reading.pa.syllables_2",
+      "childThinks": "What does the word become without that part?"
+    }
+  ],
+  "box_bridge": [
+    {
+      "grade": "1",
+      "skill": "reading.pa.segment",
+      "childThinks": "How many sounds, not letters?"
+    },
+    {
+      "grade": "2",
+      "skill": "reading.words.compounds",
+      "childThinks": "Which letters did the little mark take away?"
+    },
+    {
+      "grade": "4",
+      "skill": "reading.sentences.combine",
+      "childThinks": "Which joining word fits the meaning: because, but or so?"
+    }
+  ],
+  "letter_garden": [
+    {
+      "grade": "K",
+      "skill": "reading.phon.letter_sound",
+      "covers": [
+        "reading.print.letters"
+      ],
+      "childThinks": "Which letter makes that sound?"
+    },
+    {
+      "grade": "1",
+      "skill": "reading.writing.letters_words",
+      "childThinks": "Which letters start the same way?"
+    },
+    {
+      "grade": "4",
+      "skill": "reading.writing.paragraph",
+      "childThinks": "Which sentence doesn't belong here?"
+    }
+  ],
+  "tile_workshop": [
+    {
+      "grade": "K",
+      "skill": "reading.phon.cvc_build",
+      "childThinks": "Read it back. Is it a real word?"
+    },
+    {
+      "grade": "4",
+      "skill": "reading.words.roots_4",
+      "childThinks": "What could \"telescope\" mean from its parts?"
+    },
+    {
+      "grade": "5",
+      "skill": "reading.words.roots_5",
+      "childThinks": "Does that meaning fit the sentence?"
+    }
+  ],
+  "vowel_switch": [
+    {
+      "grade": "1",
+      "skill": "reading.phon.vowels",
+      "covers": [
+        "reading.phon.vowel_teams"
+      ],
+      "childThinks": "What happens to cap with an e?"
+    },
+    {
+      "grade": "2",
+      "skill": "reading.phon.vowel_r",
+      "childThinks": "Does \"ow\" say what it says in \"cow\" or in \"snow\"?"
+    },
+    {
+      "grade": "3",
+      "skill": "reading.phon.flex",
+      "childThinks": "That isn't a word I know. What else could this letter say?"
+    }
+  ],
+  "digraph_docks": [
+    {
+      "grade": "1",
+      "skill": "reading.phon.digraphs",
+      "childThinks": "Which two letters stick together here?"
+    },
+    {
+      "grade": "2",
+      "skill": "reading.phon.silent",
+      "childThinks": "Which letter is keeping quiet?"
+    },
+    {
+      "grade": "3",
+      "skill": "reading.words.endings_3",
+      "childThinks": "What does the ending do to the word?"
+    }
+  ],
+  "word_ladder": [
+    {
+      "grade": "1",
+      "skill": "reading.phon.word_chain",
+      "childThinks": "Which one letter has to change?"
+    },
+    {
+      "grade": "2",
+      "skill": "reading.phon.affixes_2",
+      "childThinks": "What does un- do to the word?"
+    },
+    {
+      "grade": "3",
+      "skill": "reading.words.parts_3",
+      "childThinks": "Which part tells you the meaning?"
+    }
+  ],
+  "sight_word_stones": [
+    {
+      "grade": "K",
+      "skill": "reading.words.sight",
+      "childThinks": "Which part plays fair, and which part breaks the rule?"
+    },
+    {
+      "grade": "2",
+      "skill": "reading.words.odd_2",
+      "childThinks": "Which part plays fair, and which part breaks the rule?"
+    },
+    {
+      "grade": "5",
+      "skill": "reading.text.fluency_5",
+      "childThinks": "Where would you pause, and why there?"
+    }
+  ],
+  "act_it_out_stage": [
+    {
+      "grade": "K",
+      "skill": "reading.text.sentences",
+      "childThinks": "What happened first?"
+    },
+    {
+      "grade": "1",
+      "skill": "reading.text.predict",
+      "childThinks": "What in the story made you think so?"
+    },
+    {
+      "grade": "2",
+      "skill": "reading.text.act_out",
+      "childThinks": "Who is where now? Did anything change?"
+    }
+  ],
+  "picture_match_market": [
+    {
+      "grade": "1",
+      "skill": "reading.words.decode",
+      "childThinks": "Which picture matches the word you read?"
+    },
+    {
+      "grade": "3",
+      "skill": "reading.words.two_meanings",
+      "childThinks": "Which meaning fits this sentence? What told you?"
+    },
+    {
+      "grade": "5",
+      "skill": "reading.words.context",
+      "childThinks": "Which words in the sentence gave it away?"
+    }
+  ],
+  "syllable_mill": [
+    {
+      "grade": "1",
+      "skill": "reading.words.multisyllable",
+      "childThinks": "Where would you split it?"
+    },
+    {
+      "grade": "4",
+      "skill": "reading.text.gist",
+      "childThinks": "Who or what is it about, and what matters most?"
+    },
+    {
+      "grade": "5",
+      "skill": "reading.text.ask",
+      "childThinks": "What do you still wonder? Is the answer here?"
+    }
+  ],
+  "echo_library": [
+    {
+      "grade": "1",
+      "skill": "reading.text.fluency",
+      "childThinks": "Does that make sense? Read it again."
+    },
+    {
+      "grade": "2",
+      "skill": "reading.text.lesson_2",
+      "childThinks": "What did the character learn?"
+    },
+    {
+      "grade": "3",
+      "skill": "reading.text.evidence_3",
+      "childThinks": "Which words prove it?"
+    },
+    {
+      "grade": "4",
+      "skill": "reading.text.summary_4",
+      "childThinks": "What did both writers agree on?"
+    },
+    {
+      "grade": "5",
+      "skill": "reading.text.quote_5",
+      "childThinks": "Which quote proves it best?"
+    }
+  ],
+  "needs_garden": [
+    {
+      "grade": "K",
+      "skill": "science.life.needs",
+      "childThinks": "What will happen if it gets no water?"
+    },
+    {
+      "grade": "5",
+      "skill": "science.life.food_web",
+      "childThinks": "What happens if the plants are gone?"
+    }
+  ],
+  "habitat_hills": [
+    {
+      "grade": "K",
+      "skill": "science.life.habitats",
+      "covers": [
+        "science.life.change_home"
+      ],
+      "childThinks": "Could it live over here? What would it be missing?"
+    },
+    {
+      "grade": "2",
+      "skill": "science.life.diversity",
+      "childThinks": "Which place has more kinds? How sure are you?"
+    },
+    {
+      "grade": "3",
+      "skill": "science.life.fossils_survival",
+      "childThinks": "What does this clue tell us about long ago?"
+    }
+  ],
+  "seed_trail": [
+    {
+      "grade": "K",
+      "skill": "science.life.alive",
+      "childThinks": "A plant can't walk. How do you know it's alive?"
+    },
+    {
+      "grade": "2",
+      "skill": "science.life.plant_growth",
+      "covers": [
+        "science.life.seeds_pollen"
+      ],
+      "childThinks": "What is the only thing we changed?"
+    },
+    {
+      "grade": "5",
+      "skill": "science.life.plant_matter",
+      "childThinks": "If it isn't the soil, where did all that plant come from?"
+    }
+  ],
+  "family_nest": [
+    {
+      "grade": "1",
+      "skill": "science.life.parents_young",
+      "covers": [
+        "science.life.body_parts"
+      ],
+      "childThinks": "How are they alike, and how are they different?"
+    },
+    {
+      "grade": "3",
+      "skill": "science.life.cycles_traits",
+      "childThinks": "What do all of these life cycles share?"
+    },
+    {
+      "grade": "4",
+      "skill": "science.life.structures",
+      "childThinks": "What couldn't it do without that part?"
+    }
+  ],
+  "push_park": [
+    {
+      "grade": "K",
+      "skill": "science.phys.push_pull",
+      "covers": [
+        "science.phys.ramps"
+      ],
+      "childThinks": "Will a harder push go further?"
+    },
+    {
+      "grade": "3",
+      "skill": "science.phys.forces_magnets",
+      "childThinks": "What will happen if both push the same?"
+    }
+  ],
+  "warm_ledge": [
+    {
+      "grade": "K",
+      "skill": "science.phys.sun_warmth",
+      "childThinks": "Which rock will be warmer?"
+    },
+    {
+      "grade": "2",
+      "skill": "science.matter.heat_change",
+      "childThinks": "Can we get it back the way it was?"
+    },
+    {
+      "grade": "4",
+      "skill": "science.phys.heat_flow",
+      "childThinks": "Does the blanket make heat, or keep it in?"
+    }
+  ],
+  "glow_cave": [
+    {
+      "grade": "1",
+      "skill": "science.phys.light",
+      "covers": [
+        "science.phys.light_materials"
+      ],
+      "childThinks": "Which one will let the light through?"
+    },
+    {
+      "grade": "4",
+      "skill": "science.phys.waves",
+      "childThinks": "Which code would be easier to read?"
+    }
+  ],
+  "drum_hollow": [
+    {
+      "grade": "1",
+      "skill": "science.phys.sound",
+      "covers": [
+        "science.phys.signals"
+      ],
+      "childThinks": "What do you feel when it's loud?"
+    },
+    {
+      "grade": "4",
+      "skill": "science.phys.energy",
+      "childThinks": "Where did the ball's energy go?"
+    }
+  ],
+  "materials_market": [
+    {
+      "grade": "2",
+      "skill": "science.matter.properties",
+      "covers": [
+        "science.matter.choose",
+        "science.matter.rebuild"
+      ],
+      "childThinks": "Which is best for a raincoat? What was your test?"
+    },
+    {
+      "grade": "5",
+      "skill": "science.matter.particles",
+      "childThinks": "Will it weigh more, less or the same?"
+    }
+  ],
+  "weather_tower": [
+    {
+      "grade": "K",
+      "skill": "science.earth.weather",
+      "childThinks": "What do you think tomorrow will be like?"
+    },
+    {
+      "grade": "3",
+      "skill": "science.earth.climate",
+      "childThinks": "Which place is this, going by its weather?"
+    }
+  ],
+  "cleanup_creek": [
+    {
+      "grade": "K",
+      "skill": "science.earth.care",
+      "childThinks": "What would happen if nobody did this?"
+    },
+    {
+      "grade": "5",
+      "skill": "science.earth.care_5",
+      "childThinks": "Which plan helps most? What's your proof?"
+    }
+  ],
+  "sun_moon_hill": [
+    {
+      "grade": "1",
+      "skill": "science.earth.daylight",
+      "childThinks": "Will it be dark at dinner in winter?"
+    },
+    {
+      "grade": "2",
+      "skill": "ready.sun_path",
+      "childThinks": "Where will the sun be at lunch?"
+    },
+    {
+      "grade": "5",
+      "skill": "science.space.stick_shadow",
+      "childThinks": "When is the shadow shortest, and why then?"
+    }
+  ],
+  "water_map_bay": [
+    {
+      "grade": "2",
+      "skill": "science.earth.water_maps",
+      "childThinks": "Which way would the river flow?"
+    },
+    {
+      "grade": "5",
+      "skill": "science.earth.systems",
+      "childThinks": "How much of it could we drink?"
+    }
+  ],
+  "washaway_banks": [
+    {
+      "grade": "2",
+      "skill": "science.earth.erosion",
+      "childThinks": "Which wall will hold? What did you change?"
+    },
+    {
+      "grade": "4",
+      "skill": "science.earth.landscape",
+      "childThinks": "Which layer is oldest? How do you know?"
+    }
+  ]
+}

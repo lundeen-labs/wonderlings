@@ -3,6 +3,11 @@
 //
 // Budgets are measured sizes plus 15% headroom (rounded to the nearest 10 B), so a new dependency or an
 // accidental import of a heavy library fails here instead of reaching a child's tablet.
+// Re-baselined 2026-12-27, a second time (total JS only) for the step 3 level and practice rules: the rules
+// modules, the check schedule, levels, the worked twin and the session's slot order grew the entry 4,074 B
+// (199,411 to 203,485 B, inside its 222,870 B budget), and the slim per-place rows (story/activities/placeRows.json,
+// fetched lazily when a place opens, 6,878 B) replaced the full curriculum table (25,102 B) the session first
+// loaded. The total reached 341,861 B, over its 335,570 B budget, so it is re-baselined to measured + 15%.
 // Re-baselined 2026-12-27 (app entry and unnamed chunks only) for the restored curriculum-wave commit acf9defc:
 // endless adaptive play (content/endless*.ts, mastery/ladder.ts, the Bonus play cue), painting video loops and
 // the board and piece craft, with no new dependency. The entry measured 190,177 B before and 193,798 B after,
@@ -57,7 +62,7 @@ import { gzipSync } from "node:zlib";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const ASSETS_DIR = join(ROOT, "dist", "assets");
 
-const TOTAL_JS_BUDGET = 335_570; // every built script together, gzip bytes (291,803 B measured 2026-11-29 with the sound engine, +15%)
+const TOTAL_JS_BUDGET = 393_140; // every built script together, gzip bytes (341,861 B measured 2026-12-27 with the step 3 rules, +15%)
 
 /**
  * Every activity board is its own lazy chunk, named after its renderer (manipulatives/*.tsx) or the shared board

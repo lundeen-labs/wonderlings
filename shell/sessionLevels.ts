@@ -1,0 +1,82 @@
+import type { IDBPDatabase } from "idb";
+import type { ActivityGrade } from "../core/grade";
+import type { Activity, SkillId } from "../core/types";
+import type { WonderlingsDB } from "../persistence/db";
+import { getLearner, getLevels, putLevel } from "../persistence/learner";
+import type { LevelRow } from "../persistence/learnerTypes";
+import { type Counted, type LevelIndex, levelAfterAnswer, levelCost, levelIndex, levelText, peakAfter, placeTarget } from "../rules/level";
+import { playStart, startLevelForPick } from "../rules/warmup";
+
+/** The levels of one child at one place, live in a session (rules in `rules/level.ts`, design section 3.2). */
+export interface LevelBook {
+  /** The level the place plays at now, or null before any start is known. */
+  target(): LevelIndex | null;
+  /** The extra choice cost of an item at this place's level (`levelCost`). */
+  cost(item: Activity): number;
+  /** The grade of the place's activity row an item belongs to, or null when the place has no row for it. */
+  gradeOf(item: Activity): ActivityGrade | null;
+  /**
+   * Count one practice answer on the item's primary skill: the level moves up or down by the rules and is
+   * saved with its peak (the shown level, so a drop is never seen). Returns which way it moved.
+   */
+  record(item: Activity, correct: boolean, now: number): Promise<"up" | "down" | null>;
+}
+
+/** One place's activity rows, as `story/activities` holds them (only the fields the levels read). */
+export interface PlaceRow {
+  grade: ActivityGrade;
+  skill: SkillId;
+  covers?: readonly SkillId[];
+  childThinks: string; // the thinking question's line
+}
+
+/**
+ * The subject start of a child: the warm-up's saved start for math, else play from the grade the grown-up
+ * picked (one notch easier, as after a warm-up), else null.
+ */
+function subjectStartOf(learner: { gradePicked: unknown; subjectStart?: Partial<Record<string, string>> }): LevelIndex | null {
+  const saved = learner.subjectStart?.math;
+  const fromWarmup = saved === undefined ? null : levelIndex(saved);
+  if (fromWarmup !== null) return fromWarmup;
+  const picked = learner.gradePicked as Parameters<typeof startLevelForPick>[0];
+  const start = startLevelForPick(picked ?? null);
+  return start === null ? null : playStart(start);
+}
+
+/** Open the level book of one place: its rows, the child's saved levels and the subject start. */
+export async function openLevelBook(
+  db: IDBPDatabase<WonderlingsDB>,
+  placeSkills: readonly SkillId[],
+  placeRows: readonly PlaceRow[],
+): Promise<LevelBook> {
+  const rows = new Map<string, LevelRow>((await getLevels(db)).map((r) => [r.skill, r]));
+  const start = subjectStartOf(await getLearner(db));
+  const windows = new Map<SkillId, Counted[]>(); // answers since each skill's level last moved, this session
+
+  const target = () => placeTarget(placeSkills, [...rows.values()], start);
+
+  function gradeOf(item: Activity): ActivityGrade | null {
+    const skill = item.skills[0];
+    const row = placeRows.find((r) => r.skill === skill || r.covers?.includes(skill));
+    return row?.grade ?? null;
+  }
+
+  return {
+    target,
+    gradeOf,
+    cost: (item) => levelCost(gradeOf(item), target()),
+    async record(item, correct, now) {
+      const skill = item.skills[0];
+      const saved = rows.get(skill);
+      const level = (saved ? levelIndex(saved.level) : null) ?? target();
+      if (level === null) return null; // no start known yet: nothing to move
+      const move = levelAfterAnswer(level, windows.get(skill) ?? [], { item: item.id, right: correct });
+      windows.set(skill, move.window);
+      if (move.moved === null) return null;
+      const row: LevelRow = { skill, level: levelText(move.level), setAt: now, peak: peakAfter(saved ?? { level: levelText(level) }, move.level) }; // never below the level before
+      rows.set(skill, row);
+      await putLevel(db, skill, row.level, now, row.peak);
+      return move.moved;
+    },
+  };
+}

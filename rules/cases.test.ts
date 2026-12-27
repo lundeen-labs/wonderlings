@@ -6,7 +6,7 @@ import fixture from "./cases.json";
 import { type CheckRow, checkAfterAnswer, checkFromLegacy, dueChecks, learnedForGood, onHeld } from "./checks";
 import { closestActivity } from "./closest";
 import { cpaStage } from "./cpa";
-import { type Counted, landLevels, levelAfterAnswer, levelIndex, levelText, placeTarget, shownLevel } from "./level";
+import { type Counted, landLevels, levelAfterAnswer, levelCost, levelIndex, levelText, placeTarget, shownLevel } from "./level";
 import { offerAfterMiss, underneathSkill } from "./miss";
 import { mixSlot } from "./mix";
 import { roundEnds, roundOffered } from "./rounds";
@@ -69,6 +69,7 @@ export const DISPATCH: Record<string, (input: Json) => unknown> = {
   roundOffered: (i) => ({ offered: roundOffered("any", i.kind, i.held, i.offered) }),
   levelTrace: (i) => levelTrace(i as Script),
   ladderStep: (i) => ({ step: ladderStep(i.misses) }),
+  levelCost: (i) => ({ cost: Number(levelCost(i.grade, i.target === null ? null : idx(i.target)).toFixed(6)) }),
 };
 
 describe("shared rule cases (rules/cases.json, also run by Godot)", () => {

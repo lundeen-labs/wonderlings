@@ -123,3 +123,13 @@ export function placeTarget(placeSkills: readonly SkillId[], rows: readonly Leve
   }
   return best?.level ?? subjectStart;
 }
+
+/**
+ * The extra choice cost of a question at `itemGrade` when the place plays at `target`: each half grade the
+ * grade's first level sits above the target. Easier questions and unknown grades or targets cost nothing.
+ */
+export function levelCost(itemGrade: ActivityGrade | null, target: LevelIndex | null): number {
+  if (itemGrade === null || target === null) return 0;
+  const above = bandOf(itemGrade)[0] - target;
+  return above > 0 ? above * R.LEVEL_COST_PER_HALF : 0;
+}

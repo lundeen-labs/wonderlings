@@ -1,5 +1,5 @@
 import type { IDBPDatabase } from "idb";
-import type { Activity, Attempt, SkillId } from "../core/types";
+import type { Activity, Attempt, AttemptKind, SkillId } from "../core/types";
 import { CONTENT, RETIRED_CONTENT, WAITING_CONTENT } from "../content/index";
 import { BKT_DEFAULTS, RECENT_ITEM_WINDOW } from "../core/constants";
 import { type BktParams, initBkt, isMastered, updateBkt } from "../mastery/bkt";
@@ -9,7 +9,9 @@ import { evidenceFor } from "../mastery/strategy"; // strategy skills learn only
 import { predictSuccess, type MasteryState } from "../mastery/select";
 import { initFact, reviewFact, type FactState } from "../mastery/facts";
 import { fromAttempts, updateElo, type EloModel } from "../mastery/calibration";
-import { createPicker } from "./sessionPick"; // the slot order: new learning, reviews, stretch
+import { createPicker, type Served, type Thinking } from "./sessionPick"; // the slot order: worked rounds, reviews, practice, stretch
+import { openCheckBook } from "./sessionChecks"; // learned step two: checks at 7, 21 and 56 days
+import { openLevelBook, type PlaceRow } from "./sessionLevels"; // half-grade levels per skill
 import {
   openWonderlingsDB,
   putMastery,
@@ -43,9 +45,34 @@ export function bktParamsFor(item: Activity): BktParams {
   return { ...BKT_DEFAULTS, pGuess: 0.1 };
 }
 
+/** What the current question is, for the player (design section 4): its kind and the beats around it. */
+export interface ServedInfo {
+  kind: AttemptKind;
+  thinking?: Thinking;
+  workedExample?: Activity;
+  /** The answer before this question moved the child's level up (a drop is never reported). */
+  levelUp?: true;
+}
+
+/**
+ * What each kind of answer feeds (design section 3.13): the level window, BKT, the step-one range. Elo and the
+ * attempt log take every kind; the check schedule is `sessionChecks.ts`.
+ */
+const FEEDS: Readonly<Record<AttemptKind, { level: boolean; bkt: boolean; range: boolean }>> = {
+  practice: { level: true, bkt: true, range: true },
+  review: { level: false, bkt: true, range: true },
+  check: { level: false, bkt: true, range: false },
+  twin: { level: false, bkt: true, range: false },
+  thinking: { level: false, bkt: false, range: false },
+  round: { level: false, bkt: true, range: false },
+  warmup: { level: false, bkt: false, range: false },
+};
+
 export interface Session {
   /** The activity the learner should see now, or null if nothing is playable. */
   current(): Activity | null;
+  /** The kind of the current question and its beats (thinking line, worked example, a level-up just before). */
+  served(): ServedInfo | null;
   /**
    * Record the outcome of the current activity: update BKT + the spaced-review
    * schedule, log the attempt, persist, award, advance. Returns any Wonderlings
@@ -86,6 +113,7 @@ export async function createSession(
   const database = db ?? (await openWonderlingsDB());
 
   const rows = await database.getAll("mastery");
+  const checks = await openCheckBook(database, rows, now()); // old saves' mastered skills get their check rows once
   const mastery: MasteryState = {};
   const lastSeen: Record<SkillId, number> = {};
   for (const row of rows) {
@@ -125,6 +153,11 @@ export async function createSession(
   // The place's skills its served items teach (a place may also list charted skills, never mastered here).
   const placeSkills = regionSkills ? [...regionSkills].filter((s) => basePool.some((c) => c.skills.includes(s))) : [];
 
+  // The place's activity rows (one per grade), slim and loaded lazily so they stay out of the first screen.
+  const byPlace = (await import("../story/activities/placeRows.json")).default as Record<string, PlaceRow[]>;
+  const placeRows: readonly PlaceRow[] = (regionId && byPlace[regionId]) || [];
+  const levels = await openLevelBook(database, placeSkills, placeRows);
+
   const ladders = skillLadders(CONTENT);
   // Items a save can hold that are no longer served (waiting or retired): their right answers still count
   // toward their skill's range, so no player loses headway when an item stops being served.
@@ -149,6 +182,7 @@ export async function createSession(
   const picker = createPicker({
     basePool,
     placeSkills,
+    placeRows,
     regionId,
     mastery,
     lastSeen,
@@ -158,32 +192,47 @@ export async function createSession(
     ladders,
     keptLadders,
     recent,
+    checks,
+    levels,
     bypassLocks,
     now,
     rand,
     elo: () => elo,
   });
-  const pick = picker.pick;
   const ladderState = picker.ladderState;
+  let servedNow: Served | null = null;
+  let levelUp = false;
+  function pick(tieBreak?: () => number): Activity | null {
+    servedNow = picker.pick(tieBreak);
+    return servedNow?.item ?? null;
+  }
 
   // A place opens on its first board as authored (the same opening every visit); ties are drawn only after that.
   let current = pick(KEEP_FIRST_TIE);
 
   return {
     current: () => current,
+    served() {
+      if (!servedNow) return null;
+      const { kind, thinking, workedExample } = servedNow;
+      return { kind, ...(thinking ? { thinking } : {}), ...(workedExample ? { workedExample } : {}), ...(levelUp ? { levelUp: true as const } : {}) };
+    },
     mastery: () => mastery,
     ladder: () => (current && isEndlessId(current.id) ? ladderState() : null),
     owned: () => owned,
     close: () => database.close(),
     wouldMaster(correct) {
-      if (!current || !correct) return false;
+      const feeds = FEEDS[servedNow?.kind ?? "practice"];
+      if (!current || !correct || !feeds.bkt) return false;
       const item = current;
-      const after = solvedAfter(item, true);
+      const after = feeds.range ? solvedAfter(item, true) : solved;
       return item.skills.some((s) => !isMastered(mastery[s] ?? initBkt()) && isMastered(nextState(s, item, true, after)));
     },
     async submit(grade) {
       if (!current) return [];
       const answered = current;
+      const kind: AttemptKind = servedNow?.kind ?? "practice";
+      const feeds = FEEDS[kind];
       const nowMs = now();
 
       // Predicted success at serve time (mean over the item's skills) — logged so
@@ -191,9 +240,9 @@ export async function createSession(
       const preds = answered.skills.map((s) => predictSuccess(mastery[s] ?? initBkt()));
       const predicted = preds.reduce((a, b) => a + b, 0) / preds.length;
 
-      const solvedNow = solvedAfter(answered, grade.correct);
+      const solvedNow = feeds.range ? solvedAfter(answered, grade.correct) : solved;
       // Each skill's evidence: correctness, except that a strategy skill gains a right answer only by its efficient route.
-      for (const ev of evidenceFor(answered.skills, grade.correct, grade.strategy)) {
+      for (const ev of feeds.bkt ? evidenceFor(answered.skills, grade.correct, grade.strategy) : []) {
         lastSeen[ev.skill] = nowMs; // practised now, whatever the evidence
         if ("skip" in ev) continue; // right by an inefficient route: no evidence for this strategy skill
         const next = nextState(ev.skill, answered, ev.correct, solvedNow);
@@ -201,8 +250,13 @@ export async function createSession(
         await putMastery(database, ev.skill, next, nowMs);
       }
 
+      // The check schedule: a check answer, a right answer that also passes a due skill, a skill reaching step one.
+      for (const skill of await checks.record(answered, kind, grade.correct, nowMs, mastery)) await putMastery(database, skill, mastery[skill], nowMs);
+      // The level window: practice answers only, never past the land's last row (endless play).
+      levelUp = feeds.level && !isEndlessId(answered.id) && (await levels.record(answered, grade.correct, nowMs)) === "up";
+
       // Fact_recall items also advance their DSR spaced-repetition slot.
-      if (answered.type === "fact_recall") {
+      if (answered.type === "fact_recall" && feeds.bkt) {
         const prev = factStates.get(answered.id) ?? initFact(answered.id, nowMs);
         const updated = reviewFact(prev, grade.correct, nowMs);
         factStates.set(answered.id, updated);
@@ -216,6 +270,7 @@ export async function createSession(
         correct: grade.correct,
         predicted,
         ts: nowMs,
+        kind, // what the question was (design section 3.13)
         ...(grade.strategy !== undefined ? { strategy: grade.strategy } : {}), // the strategy tag, only when the board derived one
       };
       attempts.push(entry); // the endless staircase reads the live trace
@@ -224,7 +279,7 @@ export async function createSession(
       // Advance the online Elo model with this outcome (Birdbrain-style).
       elo = updateElo(elo, answered.id, grade.correct);
 
-      if (grade.correct) recordSolved(solved, answered.id, answered.skills);
+      if (grade.correct && feeds.range) recordSolved(solved, answered.id, answered.skills);
       recent.push(answered.id);
       if (recent.length > RECENT_WINDOW) recent.shift();
 

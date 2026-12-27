@@ -582,6 +582,18 @@ describe("ActivityPlayer — CPA tiers on the real renderers", () => {
     expect(screen.getByTestId("hint-panel")).not.toHaveTextContent(selectHint(own, "worked").caption);
   });
 
+  it("shows a new skill's worked example before the first try, beside the near twin the child plays", () => {
+    const own = CONTENT.find((c) => c.type === "ten_frame_build" && c.target > 3);
+    const twin = own ? nearTwin(own) : null;
+    if (!own || !twin || twin.type !== "ten_frame_build") throw new Error("no ten-frame pair");
+    render(<ActivityPlayer activity={twin} workedExample={own} reducedMotion audioEnabled={false} calmMode={false} onComplete={() => {}} />);
+    act(() => {
+      vi.advanceTimersByTime(5000); // past the prompt: the child may try now
+    });
+    expect(screen.getByTestId("worked-twin")).toHaveTextContent("Let's do one like it");
+    expect(screen.getByTestId("hint-panel")).toHaveTextContent(selectHint(own, "worked").caption);
+  });
+
   it("Done on an untouched board opens a nudge instead of grading a miss", () => {
     play(item);
     for (let i = 0; i < 4; i++) fireEvent.click(screen.getByTestId("tenframe-done"));

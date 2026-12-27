@@ -199,6 +199,16 @@
       "tag": "O",
       "why": "the build share is counted over the last 10 questions"
     },
+    "BUILD_PICK_COST": {
+      "value": 0.05,
+      "tag": "O",
+      "why": "while building is short of half, a pick question costs this much more in the item choice"
+    },
+    "LEVEL_COST_PER_HALF": {
+      "value": 0.05,
+      "tag": "O",
+      "why": "each half grade a question sits above the place's level costs this much in the item choice"
+    },
     "ROUND_MAX_MS": {
       "value": 60000,
       "tag": "E",

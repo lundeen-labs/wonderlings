@@ -1,0 +1,161 @@
+import "fake-indexeddb/auto";
+import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { deleteDB } from "idb";
+import { createSession, type Session } from "./session";
+import { getAllAttempts, openWonderlingsDB, putMastery } from "../persistence/db";
+import { getChecks, getLevels, putLearner } from "../persistence/learner";
+import { legacyReviewDueAt } from "../rules/checks";
+import { R } from "../rules/constants";
+import type { AttemptKind } from "../core/types";
+import { openLevelBook } from "./sessionLevels";
+
+const DAY = 86_400_000;
+const T0 = 1_000_000_000_000;
+const open: Session[] = [];
+const track = (s: Session): Session => (open.push(s), s);
+
+beforeEach(async () => {
+  await deleteDB("mathlings");
+});
+afterEach(() => {
+  while (open.length) open.pop()!.close();
+});
+
+/** Answer until the current question is of `kind` (or give up), answering right. */
+async function until(s: Session, kind: AttemptKind, limit = 80): Promise<boolean> {
+  for (let i = 0; i < limit && s.current(); i += 1) {
+    if (s.served()?.kind === kind) return true;
+    await s.submit({ correct: true });
+  }
+  return s.served()?.kind === kind;
+}
+
+describe("the session plays by the step 3 rules", () => {
+  it("opens a new skill with a worked example and its near twin, twice, then plays the skill itself", async () => {
+    const s = track(await createSession(undefined, "number_meadow", () => T0, true));
+    const kinds: AttemptKind[] = [];
+    for (let i = 0; i < 3; i += 1) {
+      const info = s.served();
+      kinds.push(info!.kind);
+      if (info!.kind === "twin") {
+        expect(info!.workedExample?.id).not.toBe(s.current()!.id); // the example is worked, the child plays its twin
+        expect(info!.workedExample?.skills).toEqual(s.current()!.skills);
+      }
+      await s.submit({ correct: true });
+    }
+    expect(kinds.slice(0, R.NEW_SKILL_WORKED_ROUNDS)).toEqual(["twin", "twin"]);
+    expect(kinds[R.NEW_SKILL_WORKED_ROUNDS]).not.toBe("twin");
+  });
+
+  it("logs every attempt with its kind", async () => {
+    const s = track(await createSession(undefined, "number_meadow", () => T0, true));
+    for (let i = 0; i < 4; i += 1) await s.submit({ correct: true });
+    const db = await openWonderlingsDB();
+    const kinds = (await getAllAttempts(db)).map((a) => a.kind);
+    db.close();
+    expect(kinds.slice(0, 2)).toEqual(["twin", "twin"]);
+    expect(kinds.every((k) => k !== undefined)).toBe(true);
+  });
+
+  it("a thinking answer, right or wrong, never touches level, mastery or checks", async () => {
+    const db = await openWonderlingsDB();
+    await putLearner(db, { gradePicked: "K" });
+    db.close();
+    const s = track(await createSession(undefined, "number_meadow", () => T0, true));
+    expect(await until(s, "thinking")).toBe(true);
+    expect(s.served()?.thinking?.line).toMatch(/^(Guess first|Show why|Compare two|Change one thing|Find the mistake): ./);
+    const peek = await openWonderlingsDB();
+    const before = { levels: await getLevels(peek), checks: await getChecks(peek), mastery: JSON.stringify(s.mastery()) };
+    await s.submit({ correct: false });
+    const after = { levels: await getLevels(peek), checks: await getChecks(peek), mastery: JSON.stringify(s.mastery()) };
+    peek.close();
+    expect(after).toEqual(before);
+  });
+
+  it("a skill that reaches step one gets its 3-question check in 7 days, and the check comes back then", async () => {
+    let clock = T0;
+    const s1 = track(await createSession(undefined, "number_meadow", () => clock, true));
+    for (let i = 0; i < 80 && (s1.mastery()["number_sense.count"]?.pKnown ?? 0) < 0.95; i += 1) await s1.submit({ correct: true });
+    const db = await openWonderlingsDB();
+    const row = (await getChecks(db)).find((r) => r.skill === "number_sense.count");
+    db.close();
+    expect(row?.stage).toBe("check3");
+    expect(row?.dueAt).toBe(T0 + R.CHECK_FIRST_DAYS * DAY);
+    s1.close();
+
+    clock = T0 + R.CHECK_FIRST_DAYS * DAY;
+    const s2 = track(await createSession(undefined, "number_meadow", () => clock, true));
+    expect(await until(s2, "check", 10)).toBe(true);
+    expect(s2.current()!.skills).toContain(s2.current()!.skills.find((k) => k.startsWith("number_sense")));
+  });
+
+  it("an old save's mastered skill keeps its review date: a check row no later than the 14-day half-life's, mastery untouched", async () => {
+    const db = await openWonderlingsDB();
+    await putMastery(db, "number_sense.count", { pKnown: 0.97 }, T0 - 3 * DAY);
+    await putMastery(db, "future.skill", { pKnown: 0.99 }, T0 - 30 * DAY); // a skill this build does not know
+    db.close();
+    const s = track(await createSession(undefined, "number_meadow", () => T0, true));
+    const peek = await openWonderlingsDB();
+    const rows = await getChecks(peek);
+    const kept = await peek.get("mastery", "future.skill");
+    peek.close();
+    const count = rows.find((r) => r.skill === "number_sense.count");
+    expect(count).toMatchObject({ stage: "check3", from: "legacy", everHeld: true });
+    expect(count!.dueAt).toBe(Math.min(T0 - 3 * DAY + 7 * DAY, legacyReviewDueAt(0.97, T0 - 3 * DAY)));
+    expect(rows.find((r) => r.skill === "future.skill")).toBeDefined();
+    expect(kept).toMatchObject({ pKnown: 0.99, lastSeenAt: T0 - 30 * DAY });
+    expect(s.mastery()["number_sense.count"].pKnown).toBe(0.97);
+  });
+
+  it("serves at most one due check in any five questions while there is new work", async () => {
+    const db = await openWonderlingsDB();
+    for (const skill of ["number_sense.count", "number_sense.cardinality"]) await putMastery(db, skill, { pKnown: 0.97 }, T0 - 60 * DAY);
+    db.close();
+    const s = track(await createSession(undefined, "number_meadow", () => T0, true));
+    const kinds: AttemptKind[] = [];
+    for (let i = 0; i < 20 && s.current(); i += 1) {
+      kinds.push(s.served()!.kind);
+      await s.submit({ correct: i % 2 === 0 });
+    }
+    expect(kinds).toContain("check");
+    for (let i = 0; i + 5 <= kinds.length; i += 1) {
+      expect(kinds.slice(i, i + 5).filter((k) => k === "check" || k === "review").length).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it("a drop lowers the saved level but keeps the peak shown, and is never reported", async () => {
+    const db = await openWonderlingsDB();
+    await putLearner(db, { gradePicked: "1" }); // plays from K.5 (one notch under 1st grade)
+    db.close();
+    const s = track(await createSession(undefined, "number_meadow", () => T0, true));
+    expect(await until(s, "practice")).toBe(true);
+    let reported = false;
+    for (let i = 0; i < 6; i += 1) {
+      await s.submit({ correct: false });
+      reported ||= s.served()?.levelUp === true;
+    }
+    const peek = await openWonderlingsDB();
+    const rows = await getLevels(peek);
+    peek.close();
+    expect(reported).toBe(false);
+    expect(rows.length).toBeGreaterThan(0);
+    for (const r of rows) expect(r.peak).toBe("K.5");
+    for (const r of rows) expect(r.level < "K.5").toBe(true);
+  });
+});
+
+describe("shell/sessionLevels", () => {
+  it("moves a skill up after 8 right at 85% or more, saving the new level as its peak", async () => {
+    const db = await openWonderlingsDB();
+    await putLearner(db, { gradePicked: "K" }); // plays from K.0
+    const book = await openLevelBook(db, ["a"], [{ grade: "K", skill: "a", childThinks: "x" }]);
+    const item = (n: number) => ({ id: `i${n}`, skills: ["a"] }) as never;
+    const moves = [];
+    for (let i = 0; i < 8; i += 1) moves.push(await book.record(item(i), true, T0 + i));
+    expect(moves).toEqual([null, null, null, null, null, null, null, "up"]);
+    expect(await getLevels(db)).toEqual([{ skill: "a", level: "K.5", setAt: T0 + 7, peak: "K.5" }]);
+    expect(book.target()).toBe(1);
+    expect(book.cost({ id: "z", skills: ["a"] } as never)).toBe(0);
+    db.close();
+  });
+});

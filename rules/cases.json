@@ -33,7 +33,8 @@
     "roundEnds",
     "roundOffered",
     "levelTrace",
-    "ladderStep"
+    "ladderStep",
+    "levelCost"
   ],
   "cases": [
     {
@@ -6354,6 +6355,50 @@
       },
       "out": {
         "step": "nudge"
+      }
+    },
+    {
+      "id": "a question above the level costs per half grade",
+      "fn": "levelCost",
+      "in": {
+        "grade": "2",
+        "target": "K.5"
+      },
+      "out": {
+        "cost": 0.15
+      }
+    },
+    {
+      "id": "a question at or below the level costs nothing",
+      "fn": "levelCost",
+      "in": {
+        "grade": "K",
+        "target": "1.5"
+      },
+      "out": {
+        "cost": 0
+      }
+    },
+    {
+      "id": "no known grade costs nothing",
+      "fn": "levelCost",
+      "in": {
+        "grade": null,
+        "target": "1.5"
+      },
+      "out": {
+        "cost": 0
+      }
+    },
+    {
+      "id": "no target yet costs nothing",
+      "fn": "levelCost",
+      "in": {
+        "grade": "3",
+        "target": null
+      },
+      "out": {
+        "cost": 0
       }
     }
   ]
