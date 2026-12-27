@@ -134,3 +134,24 @@ export async function passGate(page: Page): Promise<void> {
   await page.getByTestId("gate-submit").click();
   await expect(page.getByTestId("parent-hub")).toBeVisible();
 }
+
+/**
+ * Place a wrong number of pieces for the asked count: one too many (one too few when the ask is the full ten).
+ * One too many passes through the right count on the way, and a right board answers by itself after holding still
+ * for `AUTO_COMMIT_SETTLE_MS` (player/autoCommit.ts), so a slow machine could see the board answer before the extra
+ * piece lands. The page's clock is held while the pieces go down, so the settle wait cannot run out between two
+ * moves; the next move cancels it, as a child counting past the target is never cut off. Call `installHeldClock`
+ * before the page loads. Returns the number placed.
+ */
+export async function placeWrongByKeyboard(page: Page, asked: number): Promise<number> {
+  const wrong = asked < 10 ? asked + 1 : asked - 1;
+  await page.clock.pauseAt(new Date(Date.now() + 1000)); // hold the page's timers while the pieces go down
+  await placeByKeyboard(page, wrong);
+  await page.clock.resume(); // the board is wrong now, so no answer is waiting to fire
+  return wrong;
+}
+
+/** Let `placeWrongByKeyboard` hold the page's clock later: install Playwright's clock before the page loads. */
+export async function installHeldClock(page: Page): Promise<void> {
+  await page.clock.install();
+}

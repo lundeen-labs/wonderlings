@@ -2,7 +2,9 @@ import { expect, test } from "@playwright/test";
 import {
   askedCount,
   completeActivityByKeyboard,
+  installHeldClock,
   placeByKeyboard,
+  placeWrongByKeyboard,
   pressDoneByKeyboard,
   startNumberMeadow,
 } from "./helpers";
@@ -44,11 +46,11 @@ test.describe("playing a ten-frame activity", () => {
   });
 
   test("a wrong answer shows the hint panel and never solves it for the child", async ({ page }) => {
+    await installHeldClock(page);
     await startNumberMeadow(page);
     const asked = await askedCount(page);
     // One berry too many (or one too few when the ask is already the full ten).
-    const wrong = asked < 10 ? asked + 1 : asked - 1;
-    await placeByKeyboard(page, wrong);
+    const wrong = await placeWrongByKeyboard(page, asked);
     await pressDoneByKeyboard(page);
 
     const hint = page.getByTestId("hint-panel");

@@ -7,7 +7,8 @@ import {
   openWorldMap,
   passGate,
   pickSandboxBoard, // opens a free-play board through the paged picker
-  placeByKeyboard,
+  installHeldClock,
+  placeWrongByKeyboard,
   pressDoneByKeyboard,
   startNumberMeadow,
 } from "./helpers";
@@ -94,9 +95,9 @@ test.describe("accessibility: axe, WCAG 2.1 A and AA", () => {
   });
 
   test("the hint panel after a wrong answer", async ({ page }) => {
+    await installHeldClock(page);
     await startNumberMeadow(page);
-    const asked = await askedCount(page);
-    await placeByKeyboard(page, asked < 10 ? asked + 1 : asked - 1);
+    await placeWrongByKeyboard(page, await askedCount(page));
     await pressDoneByKeyboard(page);
     await expect(page.getByTestId("hint-panel")).toBeVisible();
     await expectNoViolations(page);
