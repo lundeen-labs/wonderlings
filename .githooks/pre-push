@@ -1,10 +1,5 @@
 #!/bin/sh
-set -e
-
-echo "[pre-push] Running full verification pipeline before push..."
-npm run typecheck
-npm run lint
-npm run knip
-npm run standards
-npm run build
-npm run budget
+# Runs the same checks as `npm run verify` (type check, lint, Knip, standards, unit tests, build, then the
+# bundle budget) side by side before anything leaves this machine. Skip it once, deliberately: git push --no-verify
+echo "pre-push: npm run verify:fast (skip once with git push --no-verify)"
+exec npm run --silent verify:fast

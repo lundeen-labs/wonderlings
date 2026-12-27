@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "build:bundle": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -26,7 +27,8 @@
     "music:build": "python3 scripts/music/build.py",
     "music:check": "python3 scripts/music/check.py",
     "sfx:preview": "tsx scripts/sfx/preview.ts",
-    "verify": "npm run typecheck && npm test && npm run lint && npm run knip && npm run standards && npm run build && npm run budget",
+    "verify": "npm run typecheck && npm test && npm run lint && npm run knip && npm run standards && npm run build:bundle && npm run budget",
+    "verify:fast": "node scripts/verify-fast.mjs",
     "mobile:sync": "npm run build && cap sync && node scripts/mobile/prune-native-audio.mjs",
     "mobile:android": "cap open android",
     "mobile:ios": "cap open ios",

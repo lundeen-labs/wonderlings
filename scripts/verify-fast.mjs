@@ -1,6 +1,6 @@
-// Fast local gate: the same checks as CI's "Verify" job, run side by side instead of one after another.
+// Fast local gate: the same checks as `npm run verify`, run side by side instead of one after another.
 //
-// Type check, lint, dead-code scan, unit tests and the Vite build do not depend on each other, so they run
+// Type check, lint, dead-code scan, repo standards, unit tests and the Vite build do not depend on each other, so they run
 // at once (the tests take longest and set the pace); the bundle budget reads the build's output, so it runs
 // after the build. Each check's output is held back and printed only if that check fails, so a green run
 // stays quiet. Exits non-zero on the first failing check's report.
@@ -14,6 +14,7 @@ const PARALLEL = [
   { label: "types", script: "typecheck" },
   { label: "lint", script: "lint" },
   { label: "dead code", script: "knip" },
+  { label: "standards", script: "standards" },
   { label: "unit tests", script: "test" },
   { label: "build", script: "build:bundle", then: { label: "bundle budget", script: "budget" } },
 ];
