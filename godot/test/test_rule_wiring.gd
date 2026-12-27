@@ -30,8 +30,9 @@ func test_a_new_child_warms_up_then_starts_one_notch_below() -> void:
 		Game.record(a, true)
 	var p := Game.active_profile()
 	assert_true(bool(p.warmup_done.math))
-	# 2nd grade starts at 1.5; six right answers climb a grade each (clamped at 5.5); play starts one notch below
-	assert_eq(str(p.subject_start.math), "5.0")
+	# 2nd grade starts at 1.5; right answers climb no higher than 2.0, half a grade above the hardest
+	# warm-up questions (1.5); play starts one notch below
+	assert_eq(str(p.subject_start.math), "1.5")
 	assert_eq(p.attempts.size(), 6)
 	assert_true(p.attempts.all(func(x): return x.kind == "warmup"))
 	assert_eq(Game.earned, [], "the warm-up earns nothing")
@@ -46,7 +47,8 @@ func test_a_new_child_warms_up_then_starts_one_notch_below() -> void:
 
 func test_the_warm_up_staircase_matches_the_rules() -> void:
 	var run := WarmupRun.new("1")
-	var expected := WarmupRules.warmup_start("1")
+	var expected := WarmupRules.capped_warmup_start("1", [0, 1, 2, 3])
+	assert_eq(int(expected.ceiling), 4, "the warm-up stops at 2.0, half a grade above its 1.5 questions")
 	for right in [true, false, true, true, false, true]:
 		var item := run.next_item()
 		assert_false(item.is_empty())

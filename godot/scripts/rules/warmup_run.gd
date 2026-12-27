@@ -18,7 +18,8 @@ var answers: Array = []
 
 
 func _init(pick: Variant) -> void:
-	state = WarmupRules.warmup_start(pick)
+	var levels: Array = (data().get("items", {}) as Dictionary).keys().map(func(t): return LevelRules.level_index(t))
+	state = WarmupRules.capped_warmup_start(pick, levels)
 
 
 ## warmup.json, loaded once: {items: {level text: [item ids]}, acks}. Empty when missing or of another version.

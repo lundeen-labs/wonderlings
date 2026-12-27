@@ -32,6 +32,7 @@ export const RULES = {
   WARMUP_START_OFFSET: rule(-1, "O", "the warm-up starts half a grade below the grade picked"),
   WARMUP_STEP_BEFORE_TURN: rule(2, "O", "a whole grade per answer until the first change of direction"),
   WARMUP_STEP_AFTER_TURN: rule(1, "O", "half a grade per answer after the first change of direction"),
+  WARMUP_CEILING_ABOVE_ITEMS: rule(1, "O", "the warm-up climbs at most half a grade above the hardest level it has questions at (or stays where it started, when that is higher)"),
   PLAY_START_OFFSET: rule(-1, "O", "play begins one half-grade notch easier than where the warm-up ended"),
   SUCCESS_BAND: rule({ min: 0.75, max: 0.85 } as const, "E+O", "items picked so a child gets about 4 in 5 right first try"),
   LEVEL_UP_RIGHT: rule(8, "O", "at least 8 first-try right answers since the last level change to move up"),
@@ -121,9 +122,13 @@ export const RULES = {
       traceAnswers: 30,
       under70: 0.7,
       under70MaxShare: 0.1,
+      warmupLevels: [0, 1, 2, 3],
+      placeableGrades: 3,
+      steepnessSweep: [1.0, 1.2, 1.4, 1.6],
+      exactShareMin: 0.5,
     } as const,
     "O",
-    "the simulated children: 9 in 10 settle within 15 questions, at most 1 in 10 under 70% first try",
+    "the simulated children: of K-2 children (the grades the math warm-up and content reach), 9 in 10 settle within 6 warm-up + 15 play questions across steepness 1.0-1.6, at most 1 in 10 under 70% first try (also K-5), at least half of play at the exact target",
   ),
 } as const;
 

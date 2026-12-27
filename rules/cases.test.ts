@@ -13,7 +13,7 @@ import { roundEnds, roundOffered } from "./rounds";
 import { levelTrace, type Script } from "./sim";
 import { answerMode, buildPreferred, implicitReview, reviewAllowed, type ServedKind } from "./share";
 import { thinkingForm, thinkingSlot, thinkingStep, type ThinkStep } from "./thinking";
-import { type GradePick, inferredStart, playStart, probablyKnown, startLevelForPick, warmupItemLevel, warmupStart, warmupStep, type WarmupState } from "./warmup";
+import { type GradePick, inferredStart, playStart, probablyKnown, startLevelForPick, warmupCeiling, warmupItemLevel, warmupStart, warmupStep, type WarmupState } from "./warmup";
 
 /** Plain JSON in, plain JSON out: levels travel as text, the rules work on indices. */
 type Json = any; // biome-ignore lint/suspicious/noExplicitAny: fixture rows are plain JSON of every shape
@@ -23,8 +23,8 @@ const idx = (text: string): number => {
   return i;
 };
 const textOrNull = (i: number | null) => (i === null ? null : levelText(i));
-const stateIn = (s: Json): WarmupState => ({ ...s, level: idx(s.level) });
-const stateOut = (s: WarmupState) => ({ ...s, level: levelText(s.level) });
+const stateIn = (s: Json): WarmupState => ({ ...s, level: idx(s.level), ...(s.ceiling ? { ceiling: idx(s.ceiling) } : {}) });
+const stateOut = (s: WarmupState) => ({ ...s, level: levelText(s.level), ...(s.ceiling === undefined ? {} : { ceiling: levelText(s.ceiling) }) });
 const lookup = (table: Record<string, SkillId[]>) => (s: SkillId) => table[s] ?? [];
 
 /** Every rule function the fixture names, adapted to plain JSON. Godot keeps the same table in GDScript. */
@@ -40,6 +40,7 @@ export const DISPATCH: Record<string, (input: Json) => unknown> = {
   startLevelForPick: (i) => ({ level: textOrNull(startLevelForPick(i.pick as GradePick)) }),
   warmupStart: (i) => stateOut(warmupStart(i.pick as GradePick)),
   warmupStep: (i) => stateOut(warmupStep(stateIn(i.state), i.right)),
+  warmupCeiling: (i) => ({ level: textOrNull(warmupCeiling(i.pick as GradePick, (i.available as string[]).map(idx))) }),
   playStart: (i) => ({ level: levelText(playStart(idx(i.end))) }),
   warmupItemLevel: (i) => ({ level: textOrNull(warmupItemLevel(stateIn(i.state), (i.available as string[]).map(idx))) }),
   probablyKnown: (i) => ({ skills: probablyKnown(i.skills, idx(i.start)) }),

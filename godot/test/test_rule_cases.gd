@@ -30,6 +30,9 @@ func _dispatchers() -> Dictionary:
 		"startLevelForPick": func(i): return {"level": _text(WarmupRules.start_level_for_pick(i.pick))},
 		"warmupStart": func(i): return _state_out(WarmupRules.warmup_start(i.pick)),
 		"warmupStep": func(i): return _state_out(WarmupRules.warmup_step(_state_in(i.state), i.right)),
+		"warmupCeiling": func(i):
+			var levels: Array = i.available.map(func(t): return _idx(t))
+			return {"level": _text(WarmupRules.warmup_ceiling(i.pick, levels))},
 		"playStart": func(i): return {"level": LevelRules.level_text(WarmupRules.play_start(_idx(i.end)))},
 		"warmupItemLevel": func(i):
 			var levels: Array = i.available.map(func(t): return _idx(t))
@@ -98,12 +101,16 @@ static func _state_in(s: Dictionary) -> Dictionary:
 	out.level = _idx(s.level)
 	out.asked = int(s.asked)
 	out.last_dir = int(s.last_dir)
+	if s.has("ceiling"):
+		out.ceiling = _idx(s.ceiling)
 	return out
 
 
 static func _state_out(s: Dictionary) -> Dictionary:
 	var out := s.duplicate()
 	out.level = LevelRules.level_text(s.level)
+	if s.has("ceiling"):
+		out.ceiling = LevelRules.level_text(s.ceiling)
 	return out
 
 

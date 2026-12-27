@@ -100,7 +100,7 @@ describe("PlacementView — the silent warm-up", () => {
     expect(onFinish).not.toHaveBeenCalled();
   });
 
-  it("all right from kindergarten: six questions climbing the staircase at the concrete level, then the end state and answers", async () => {
+  it("all right from kindergarten: six questions climbing the staircase at the concrete level, capped half a grade above the hardest questions (2.0)", async () => {
     const { onFinish, user } = setup();
     await user.click(screen.getByTestId("placement-start"));
     const seen: string[] = [];
@@ -114,7 +114,7 @@ describe("PlacementView — the silent warm-up", () => {
     expect(screen.getByTestId("placement-end")).toBeInTheDocument();
     await user.click(screen.getByTestId("placement-finish"));
     const [state, answers] = onFinish.mock.calls[0];
-    expect(state).toMatchObject({ done: true, asked: 6, level: 11 });
+    expect(state).toMatchObject({ done: true, asked: 6, level: 4 }); // 2.0, not 5.5: the warm-up has no questions above 1.5
     expect(answers.map((a: { item: Activity; correct: boolean }) => [a.item.id, a.correct])).toEqual(seen.map((id) => [id, true]));
   });
 

@@ -1,7 +1,8 @@
 /**
  * The start level and the per-subject warm-up (step 3, design section 3.3). The warm-up is a six-question
  * staircase: it starts half a grade below the grade a grown-up picked, moves a whole grade per answer until the
- * first change of direction, then half a grade, and play begins one notch easier than where it ended. It never
+ * first change of direction, then half a grade, and play begins one notch easier than where it ended. It climbs
+ * no higher than half a grade above its hardest questions (`warmupCeiling`). It never
  * says right or wrong. Skills whose grade lies wholly below the start are "probably known": seeded at 60% and
  * given one spot check, never marked held.
  */
@@ -25,13 +26,17 @@ export function startLevelForPick(pick: GradePick): LevelIndex | null {
   return pick === null ? null : bandOf(playedAs(pick))[0];
 }
 
-/** Where the warm-up is: its level, questions asked, the last direction and whether it has turned yet. */
+/**
+ * Where the warm-up is: its level, questions asked, the last direction and whether it has turned yet, plus the
+ * highest level it may reach (`warmupCeiling`; absent = no cap).
+ */
 export interface WarmupState {
   level: LevelIndex;
   asked: number;
   lastDir: -1 | 0 | 1;
   turned: boolean;
   done: boolean;
+  ceiling?: LevelIndex;
 }
 
 /** The warm-up's first state: half a grade below the grade picked (a null pick starts as "not sure"). */
@@ -40,14 +45,31 @@ export function warmupStart(pick: GradePick): WarmupState {
   return { level: clampLevel(start + R.WARMUP_START_OFFSET), asked: 0, lastDir: 0, turned: false, done: false };
 }
 
-/** One warm-up answer: up on right, down on wrong; a grade per step until the first turn, then half a grade. */
+/**
+ * The highest level a warm-up may reach: half a grade above the hardest level it has questions at, or where it
+ * starts when that is higher. Right answers on easier questions never claim more than they show. Null with no levels.
+ */
+export function warmupCeiling(pick: GradePick, available: readonly LevelIndex[]): LevelIndex | null {
+  if (available.length === 0) return null;
+  return clampLevel(Math.max(warmupStart(pick).level, Math.max(...available) + R.WARMUP_CEILING_ABOVE_ITEMS));
+}
+
+/** The warm-up's first state with its ceiling over the levels that have questions (`placement/placement.ts`, the simulated children). */
+export function cappedWarmupStart(pick: GradePick, available: readonly LevelIndex[]): WarmupState {
+  const ceiling = warmupCeiling(pick, available);
+  return { ...warmupStart(pick), ...(ceiling === null ? {} : { ceiling }) };
+}
+
+/** One warm-up answer: up on right, down on wrong; a grade per step until the first turn, then half a grade; never above the ceiling. */
 export function warmupStep(s: WarmupState, right: boolean): WarmupState {
   if (s.done) return s;
   const dir: -1 | 1 = right ? 1 : -1;
   const turned = s.turned || (s.lastDir !== 0 && dir !== s.lastDir);
   const step = turned ? R.WARMUP_STEP_AFTER_TURN : R.WARMUP_STEP_BEFORE_TURN;
   const asked = s.asked + 1;
-  return { level: clampLevel(s.level + dir * step), asked, lastDir: dir, turned, done: asked >= R.WARMUP_QUESTIONS };
+  const level = Math.min(clampLevel(s.level + dir * step), s.ceiling ?? Infinity);
+  const capped = s.ceiling === undefined ? {} : { ceiling: s.ceiling };
+  return { level, asked, lastDir: dir, turned, done: asked >= R.WARMUP_QUESTIONS, ...capped };
 }
 
 /** Where play begins after a warm-up that ended at `end`: one notch easier. */

@@ -2,7 +2,8 @@
  * The math warm-up (step 3, design section 3.3) — the first-launch probe's pure logic and its one save. It is a
  * six-question staircase over `rules/warmup.ts`: it starts half a grade below the grade the grown-up picked ("not
  * sure" plays as 1st), goes up a grade on a right answer and down on a wrong one until the first turn, then half
- * a grade at a time. Play starts one notch below where it ends.
+ * a grade at a time, never more than half a grade above its hardest questions (1.5 today, so 2.0). Play starts one
+ * notch below where it ends.
  *
  * "Silent" is still the point: the warm-up never says right or wrong, never shows a score or a level, and its
  * output is a start level for math and a conservative nudge for the skills wholly below it (probably known:
@@ -19,7 +20,7 @@ import type { MasteryState } from "../mastery/select";
 import { R } from "../rules/constants"; // the probably-known seed
 import { type LevelIndex, levelText } from "../rules/level";
 import { probablyRow } from "../rules/checks";
-import { type GradePick, playStart, probablyKnown, type SubjectSkill, type WarmupState, warmupItemLevel, warmupStart, warmupStep } from "../rules/warmup";
+import { type GradePick, playStart, probablyKnown, type SubjectSkill, type WarmupState, cappedWarmupStart, warmupItemLevel, warmupStep } from "../rules/warmup";
 import { getMastery, putAttempt, putMastery, type WonderlingsDB } from "../persistence/db";
 import { getChecks, putCheck, putLearner } from "../persistence/learner";
 import placeRows from "../story/activities/placeRows.json"; // each place's rows: the grade of every Jungle skill
@@ -58,9 +59,9 @@ export function jungleSkills(): SubjectSkill[] {
   return [...new Set(REGIONS.flatMap((r) => r.skills))].flatMap((skill) => (grade.has(skill) ? [{ skill, grade: grade.get(skill)! }] : []));
 }
 
-/** The warm-up's first state for the grade the grown-up picked (none picked: "not sure"). */
+/** The warm-up's first state for the grade the grown-up picked (none picked: "not sure"), capped half a grade above its hardest questions. */
 export function startWarmup(pick: GradePick): WarmupState {
-  return warmupStart(pick);
+  return cappedWarmupStart(pick, LEVELS);
 }
 
 /** The question to ask now: one not asked yet at the nearest level with questions (easier first on a tie), or null when done. */

@@ -5,7 +5,7 @@ with Godot through `npm run godot:data` (`godot/data/rules.json` and `godot/data
 
 - `constants.ts`, `constants.test.ts` — the one constants file: every number the rules use, each with an `E`/`O`/`E+O`/`kept` tag and a reason; `core/constants.ts` re-exports the names that lived there. Imports nothing.
 - `level.ts` — the half-grade scale (K.0-5.5 as indices 0..11, text at the edges), `levelAfterAnswer` (up: 8 right and 85%; down: two different misses in a row, or under 60% after 6), the peak shown so a drop is never seen, a land's levels, a place's target level and `levelCost` (each half grade a question sits above the target).
-- `warmup.ts` — the start level from the grade picked, the six-question staircase (a grade per step, half a grade after the first turn), play one notch easier, probably-known skills and the inferred start of a child with progress and no grade.
+- `warmup.ts` — the start level from the grade picked, the six-question staircase (a grade per step, half a grade after the first turn, never above half a grade over its hardest questions), play one notch easier, probably-known skills and the inferred start of a child with progress and no grade.
 - `closest.ts` — the place's row closest to the child's level (easier on a tie), played as level, review or new.
 - `miss.ts` — the offers after misses on two different questions (picture version, then the skill underneath) and `underneathSkill` (builds-on, code prerequisite, the place's lower row).
 - `cpa.ts` — objects, pictures, numbers by first-try right answers in a skill, clamped to what the board draws.
@@ -15,7 +15,7 @@ with Godot through `npm run godot:data` (`godot/data/rules.json` and `godot/data
 - `mix.ts`, `lookAlikes.ts` — a new skill alone for 6, then every 3rd question a held look-alike; no-mix groups (new letter sounds, new words).
 - `thinking.ts` — 1 in 5 thinking questions: the slot, the five steps in order, the answer form by grade, the line.
 - `rounds.ts` — practice rounds: facts and words once held, about a minute inside or 15 questions, the child's own count.
-- `sim.ts`, `sim.test.ts` — simulated children (seeded): 2,000 made-up children through the real warm-up and level rules; at least 90% settle within 15 questions and at most 10% end under 70% first try; `levelTrace` and the 20 scripted children shared as rule cases.
+- `sim.ts`, `sim.test.ts` — simulated children (seeded): 2,000 made-up children through the real warm-up (questions only at the levels that have them, capped like the app's) and level rules; of K-2 children at least 90% settle within 6 warm-up + 15 play questions at model steepness 1.0-1.6, at most 10% end under 70% first try (K-5 too), and at least half of play sits at the exact target; `levelTrace` and the 20 scripted children shared as rule cases.
 - `cases.test.ts` — runs every case of `cases.json` through the web rules (the dispatcher table Godot mirrors in `godot/test/test_rule_cases.gd`) and fails if any case did not run.
 - `hooks.test.ts` — the helpers the session and later steps call (halves, peaks, step one, spot checks, round count, thinking line).
 - `lookAlikes.test.ts`, `underneath.test.ts` — the mixing data and board modes name real ids; the 28 rows with no skill underneath may not grow.

@@ -2,8 +2,9 @@ class_name WarmupRules
 extends RefCounted
 ## The start level and the per-subject warm-up (web rules/warmup.ts): a six-question staircase that starts
 ## half a grade below the grade picked, moves a whole grade per answer until the first change of direction,
-## then half a grade; play begins one notch easier than where it ended. It never says right or wrong.
-## A pick is "PK", "K" ... "5", "not_sure", or null (never asked). State: {level, asked, last_dir, turned, done}.
+## then half a grade; play begins one notch easier than where it ended. It climbs no higher than half a grade
+## above its hardest questions (warmup_ceiling). It never says right or wrong. A pick is "PK", "K" ... "5",
+## "not_sure", or null (never asked). State: {level, asked, last_dir, turned, done} plus an optional ceiling.
 
 const NONE := LevelRules.NONE
 
@@ -27,7 +28,29 @@ static func warmup_start(pick: Variant) -> Dictionary:
 		"last_dir": 0, "turned": false, "done": false}
 
 
-## One warm-up answer: up on right, down on wrong; a grade per step until the first turn, then half a grade.
+## The highest level a warm-up may reach: half a grade above the hardest level it has questions at, or
+## where it starts when that is higher. NONE with no levels.
+static func warmup_ceiling(pick: Variant, available: Array) -> int:
+	if available.is_empty():
+		return NONE
+	var top := -1
+	for level in available:
+		top = maxi(top, int(level))
+	var start := int(warmup_start(pick).level)
+	return LevelRules.clamp_level(maxi(start, top + Rules.num("WARMUP_CEILING_ABOVE_ITEMS")))
+
+
+## The warm-up's first state with its ceiling over the levels that have questions.
+static func capped_warmup_start(pick: Variant, available: Array) -> Dictionary:
+	var s := warmup_start(pick)
+	var ceiling := warmup_ceiling(pick, available)
+	if ceiling != NONE:
+		s["ceiling"] = ceiling
+	return s
+
+
+## One warm-up answer: up on right, down on wrong; a grade per step until the first turn, then half a
+## grade; never above the ceiling.
 static func warmup_step(s: Dictionary, right: bool) -> Dictionary:
 	if bool(s.done):
 		return s.duplicate()
@@ -35,8 +58,13 @@ static func warmup_step(s: Dictionary, right: bool) -> Dictionary:
 	var turned := bool(s.turned) or (int(s.last_dir) != 0 and dir != int(s.last_dir))
 	var step := Rules.num("WARMUP_STEP_AFTER_TURN") if turned else Rules.num("WARMUP_STEP_BEFORE_TURN")
 	var asked := int(s.asked) + 1
-	return {"level": LevelRules.clamp_level(int(s.level) + dir * step), "asked": asked, "last_dir": dir,
+	var level := LevelRules.clamp_level(int(s.level) + dir * step)
+	var out := {"level": level, "asked": asked, "last_dir": dir,
 		"turned": turned, "done": asked >= Rules.num("WARMUP_QUESTIONS")}
+	if s.has("ceiling"):
+		out["ceiling"] = int(s.ceiling)
+		out.level = mini(level, int(s.ceiling))
+	return out
 
 
 ## Where play begins after a warm-up that ended at `end`: one notch easier.
@@ -82,9 +110,12 @@ static func inferred_start(subject_skills: Array, held: Callable) -> int:
 
 
 ## Replay a scripted child (web rules/sim.ts levelTrace): the level after each warm-up and play answer.
-## `script`: {pick, warmup: [bool], play: [{item, right}]}.
+## `script`: {pick, warmup: [bool], play: [{item, right}], available?: [level text]} (available caps the warm-up).
 static func level_trace(script: Dictionary) -> Dictionary:
 	var w := warmup_start(script.pick)
+	if script.has("available"):
+		var levels: Array = script.available.map(func(t): return LevelRules.level_index(t))
+		w = capped_warmup_start(script.pick, levels)
 	var warm := []
 	for right in script.warmup:
 		w = warmup_step(w, bool(right))

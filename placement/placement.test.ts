@@ -11,7 +11,7 @@ import { getAllAttempts, openWonderlingsDB, putMastery } from "../persistence/db
 import { getChecks, getLearner } from "../persistence/learner";
 import { gradeOfLevel, levelText } from "../rules/level";
 import { R } from "../rules/constants";
-import type { GradePick, WarmupState } from "../rules/warmup";
+import { type GradePick, playStart, type WarmupState } from "../rules/warmup";
 
 beforeEach(async () => {
   await deleteDB("mathlings");
@@ -64,6 +64,16 @@ describe("the math warm-up", () => {
   it("climbs a grade per right answer until the first turn, then half a grade", () => {
     const { state } = run("K", [true, true, false, true, false, true]);
     expect(state.level).toBe(4); // 0 -> 2 -> 4 -> (turn) 3 -> 4 -> 3 -> 4
+  });
+
+  it("never climbs past half a grade above its hardest questions: all right from K, 1st, 3rd or 5th starts no higher than the pick allows", () => {
+    for (const pick of ["K", "1", "not_sure"] as const) expect(playStart(run(pick, Array(6).fill(true)).state.level), pick).toBeLessThanOrEqual(3); // ends at 2.0, plays from 1.5
+    expect(run("3", Array(6).fill(true)).state.level).toBe(5); // a 3rd-grade pick keeps its own start, 2.5
+    expect(run("5", Array(6).fill(true)).state.level).toBe(9); // a 5th-grade pick keeps 4.5: right answers on easier questions cannot raise it
+  });
+
+  it("simulates the same levels it has questions at (rules/constants.ts SIM.warmupLevels)", () => {
+    expect([...R.SIM.warmupLevels]).toEqual(Object.keys(WARMUP_ITEMS).map(Number));
   });
 });
 
