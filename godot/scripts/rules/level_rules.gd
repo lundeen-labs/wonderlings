@@ -95,6 +95,41 @@ static func peak_after(row: Dictionary, next: int) -> String:
 	return level_text(maxi(before, next))
 
 
+## One counted answer applied to a skill's saved row (web rules/levelRecord.ts levelRecord): {row, moved,
+## new_peak, window}. `saved` is {} or null for no row; `fallback` the place's level (NONE: no start yet). A row
+## whose level or peak this build cannot read is left as it is (row null); a move keeps the row's other
+## fields, and new_peak is true only past the old peak.
+static func level_record(skill: String, saved: Variant, fallback: int, window: Array, answer: Dictionary, now: int) -> Dictionary:
+	var has_row: bool = saved is Dictionary and not (saved as Dictionary).is_empty()
+	var level := level_index(saved.get("level")) if has_row else fallback
+	var unreadable: bool = has_row and (level == NONE or (saved.has("peak") and level_index(saved.peak) == NONE))
+	if unreadable or level == NONE:
+		return {"row": null, "moved": null, "new_peak": false, "window": window.duplicate(true)}
+	var move := after_answer(level, window, answer)
+	if move.moved == null:
+		return {"row": null, "moved": null, "new_peak": false, "window": move.window}
+	var before: Dictionary = saved if has_row else {"level": level_text(level)}
+	var row: Dictionary = (saved as Dictionary).duplicate(true) if has_row else {}
+	row["skill"] = skill
+	row["level"] = level_text(int(move.level))
+	row["set_at"] = now
+	row["peak"] = peak_after(before, int(move.level))
+	var new_peak := int(move.level) > level_index(shown_level(before))
+	return {"row": row, "moved": move.moved, "new_peak": new_peak, "window": move.window}
+
+
+## A skill's window rebuilt from the attempt log (web windowFromAttempts): its practice answers (primary
+## skill) after the row was last set, oldest first; answers with no kind predate the levels and never count.
+static func window_from_attempts(skill: String, saved: Variant, attempts: Array) -> Array:
+	var since := -INF
+	if saved is Dictionary and saved.has("set_at"):
+		since = float(saved.set_at)
+	var mine := attempts.filter(func(a): return a is Dictionary and str(a.get("kind", "")) == "practice" \
+		and not (a.skills as Array).is_empty() and str(a.skills[0]) == skill and float(a.ts) > since)
+	mine.sort_custom(func(a, b): return float(a.ts) < float(b.ts))
+	return mine.map(func(a): return {"item": str(a.get("activity_id", a.get("id"))), "right": bool(a.correct)})
+
+
 ## A land's own skills with their shown levels (peaks only), in the land's order; unplayed skills left out.
 static func land_levels(land_skills: Array, rows: Array) -> Array:
 	var by_skill := {}

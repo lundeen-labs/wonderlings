@@ -20,7 +20,8 @@ var mastery: Dictionary
 var region_id: String
 var place_rows: Array
 var current: Dictionary = {}
-## True when the answer before the current question moved its skill's level up (a drop is never reported).
+## True when the answer before the current question set a new peak level (a drop, and climbing back after
+## one, are never reported).
 var level_up := false
 var warmup: WarmupRun = null
 var _warmup_checked := false
@@ -29,6 +30,8 @@ var _modes: Array = []
 var _used_steps: Array = []
 var _since_thinking := 0
 var _windows := {}
+## The attempt log as it was when the book opened (this book's answers live in _windows).
+var _history: Array = []
 
 
 ## Open a place's book over a profile and the live mastery. A mastered skill with no check row gets its
@@ -39,6 +42,7 @@ static func open(p_profile: Dictionary, p_mastery: Dictionary, p_region: String,
 	book.mastery = p_mastery
 	book.region_id = p_region
 	book.place_rows = ActivityData.for_place(p_region)
+	book._history = SaveFile.profile_attempts(p_profile).duplicate()
 	var checks := SaveFile.profile_table(p_profile, "checks")
 	for skill in p_mastery.keys():
 		if not checks.has(skill):
@@ -214,20 +218,22 @@ func _record_checks(item: Dictionary, kind: String, correct: bool, now: int) -> 
 			checks[s] = CheckRules.on_held(s, now)
 
 
-## The level window (practice only): the level moves by the rules and is saved with its peak.
+## The level window (practice only, web sessionLevels.ts): rebuilt from the profile's attempt log the first
+## time a skill is answered in this book, so it carries over between visits; the level moves by the rules and
+## is saved with its peak. A level this build cannot read is left as it is. Returns "up" only for a new peak.
 func _record_level(item: Dictionary, correct: bool, now: int) -> Variant:
 	var skill: String = item.skills[0]
 	var levels := SaveFile.profile_table(profile, "levels")
 	var saved: Dictionary = levels.get(skill, {}) if levels.get(skill) is Dictionary else {}
-	var level := LevelRules.level_index(saved.get("level"))
-	if level == LevelRules.NONE:
-		level = target()
-	if level == LevelRules.NONE:
+	if not _windows.has(skill):
+		_windows[skill] = LevelRules.window_from_attempts(skill, saved, _history)
+	var result := LevelRules.level_record(skill, saved, target(), _windows[skill], {"item": item.id, "right": correct}, now)
+	_windows[skill] = result.window
+	if result.row == null:
 		return null
-	var move := LevelRules.after_answer(level, _windows.get(skill, []), {"item": item.id, "right": correct})
-	_windows[skill] = move.window
-	if move.moved == null:
-		return null
-	var before := saved if not saved.is_empty() else {"level": LevelRules.level_text(level)}
-	levels[skill] = {"level": LevelRules.level_text(move.level), "set_at": now, "peak": LevelRules.peak_after(before, move.level)}
-	return move.moved
+	var row: Dictionary = result.row
+	row.erase("skill")
+	levels[skill] = row
+	if result.moved == "up" and not bool(result.new_peak):
+		return "regained"
+	return result.moved

@@ -24,6 +24,12 @@ func _dispatchers() -> Dictionary:
 			var move := LevelRules.after_answer(_idx(i.level), i.window, i.answer)
 			move.level = LevelRules.level_text(move.level)
 			return move,
+		"levelRecord": func(i):
+			return LevelRules.level_record(i.skill, _row_in(i.saved) if i.saved is Dictionary else null,
+				_idx_or_none(i.fallback), i.window, i.answer, int(i.now)),
+		"windowFromAttempts": func(i):
+			var saved: Variant = _row_in(i.saved) if i.saved is Dictionary else null
+			return {"window": LevelRules.window_from_attempts(i.skill, saved, i.attempts)},
 		"shownLevel": func(i): return {"shown": LevelRules.shown_level(i.row)},
 		"landLevels": func(i): return LevelRules.land_levels(i.skills, i.rows),
 		"placeTarget": func(i): return {"level": _text(LevelRules.place_target(i.skills, i.rows, _idx_or_none(i.start)))},
@@ -117,7 +123,7 @@ static func _state_out(s: Dictionary) -> Dictionary:
 ## A check row from the fixture: whole numbers as ints (JSON numbers arrive as floats).
 static func _row_in(r: Dictionary) -> Dictionary:
 	var out := r.duplicate()
-	for k in ["due_at", "right", "wrong", "held_at"]:
+	for k in ["due_at", "right", "wrong", "held_at", "set_at"]:
 		if out.get(k) != null:
 			out[k] = int(out[k])
 	return out

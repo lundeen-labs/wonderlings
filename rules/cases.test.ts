@@ -7,6 +7,7 @@ import { type CheckRow, checkAfterAnswer, checkFromLegacy, dueChecks, learnedFor
 import { closestActivity } from "./closest";
 import { cpaStage } from "./cpa";
 import { type Counted, landLevels, levelAfterAnswer, levelCost, levelIndex, levelText, placeTarget, shownLevel } from "./level";
+import { levelRecord, windowFromAttempts } from "./levelRecord";
 import { offerAfterMiss, underneathSkill } from "./miss";
 import { mixSlot } from "./mix";
 import { roundEnds, roundOffered } from "./rounds";
@@ -34,6 +35,8 @@ export const DISPATCH: Record<string, (input: Json) => unknown> = {
     const move = levelAfterAnswer(idx(i.level), i.window as Counted[], i.answer as Counted);
     return { ...move, level: levelText(move.level) };
   },
+  levelRecord: (i) => levelRecord(i.skill, i.saved ?? undefined, i.fallback === null ? null : idx(i.fallback), i.window as Counted[], i.answer as Counted, i.now),
+  windowFromAttempts: (i) => ({ window: windowFromAttempts(i.skill, i.saved ?? undefined, i.attempts) }),
   shownLevel: (i) => ({ shown: shownLevel(i.row) }),
   landLevels: (i) => landLevels(i.skills, i.rows),
   placeTarget: (i) => ({ level: textOrNull(placeTarget(i.skills, i.rows, i.start === null ? null : idx(i.start))) }),

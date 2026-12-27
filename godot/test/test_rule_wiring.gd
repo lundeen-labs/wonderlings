@@ -172,6 +172,47 @@ func test_levels_move_per_skill_and_a_drop_keeps_the_peak() -> void:
 	assert_eq(LevelRules.shown_level(levels["number_sense.count"]), "1.0")
 
 
+func _count_item(n: int) -> Dictionary:
+	return {"id": "ten_frame_build:%d" % n, "type": "ten_frame_build", "target": n, "frames": 1, "skills": ["number_sense.count"]}
+
+
+func _answer(book: PlayBook, a: Dictionary, right: bool, now: int) -> void:
+	book.current = {"item": a, "kind": "practice"}
+	book.record(a, right, now)
+
+
+func test_the_level_window_carries_over_between_visits_and_climbing_back_is_not_a_level_up() -> void:
+	_skip_warmup()
+	var p := Game.active_profile()
+	p["grade_picked"] = "1"  # play starts at K.5
+	var first := PlayBook.open(p, Game.mastery, "number_meadow", T0)
+	for n in 5:
+		_answer(first, _count_item(n + 1), true, T0 + n)
+	assert_false(p.levels.has("number_sense.count"), "5 right do not move a level")
+	var second := PlayBook.open(p, Game.mastery, "number_meadow", T0 + DAY)
+	for n in 3:
+		_answer(second, _count_item(n + 6), true, T0 + DAY + n)
+	assert_eq(str(p.levels["number_sense.count"].level), "1.0", "the next visit's 3 right complete the 8")
+	assert_true(second.level_up)
+	p.levels["number_sense.count"] = {"level": "K.5", "set_at": T0 + DAY + 9, "peak": "1.0", "later": 1}
+	var third := PlayBook.open(p, Game.mastery, "number_meadow", T0 + 2 * DAY)
+	for n in 8:
+		_answer(third, _count_item(n + 1), true, T0 + 2 * DAY + n)
+	assert_eq(str(p.levels["number_sense.count"].level), "1.0")
+	assert_false(third.level_up, "climbing back to a level already reached is never reported")
+	assert_eq(int(p.levels["number_sense.count"].later), 1, "the row's other fields are kept")
+
+
+func test_a_level_this_build_cannot_read_is_left_as_it_is() -> void:
+	_skip_warmup()
+	var p := Game.active_profile()
+	p["levels"] = {"number_sense.count": {"level": "9.9", "set_at": 11, "peak": "9.9"}}
+	var book := PlayBook.open(p, Game.mastery, "number_meadow", T0)
+	_answer(book, _count_item(1), false, T0)
+	_answer(book, _count_item(2), false, T0 + 1)
+	assert_eq(p.levels["number_sense.count"], {"level": "9.9", "set_at": 11, "peak": "9.9"})
+
+
 func test_thinking_answers_touch_no_level_mastery_or_check() -> void:
 	_skip_warmup()
 	Game.next_activity("number_meadow")

@@ -3,6 +3,8 @@
   "fns": [
     "levelIndex",
     "levelAfterAnswer",
+    "levelRecord",
+    "windowFromAttempts",
     "shownLevel",
     "landLevels",
     "placeTarget",
@@ -6536,6 +6538,424 @@
             "right": false
           }
         ]
+      }
+    },
+    {
+      "id": "practice answers on the skill after the row was set, oldest first",
+      "fn": "windowFromAttempts",
+      "in": {
+        "skill": "a",
+        "saved": {
+          "skill": "a",
+          "level": "K.5",
+          "setAt": 10
+        },
+        "attempts": [
+          {
+            "activityId": "x3",
+            "skills": [
+              "a"
+            ],
+            "correct": true,
+            "ts": 13,
+            "kind": "practice"
+          },
+          {
+            "activityId": "x1",
+            "skills": [
+              "a"
+            ],
+            "correct": false,
+            "ts": 10,
+            "kind": "practice"
+          },
+          {
+            "activityId": "x2",
+            "skills": [
+              "a"
+            ],
+            "correct": false,
+            "ts": 12,
+            "kind": "practice"
+          }
+        ]
+      },
+      "out": {
+        "window": [
+          {
+            "item": "x2",
+            "right": false
+          },
+          {
+            "item": "x3",
+            "right": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "other kinds, other primary skills and answers with no kind never count",
+      "fn": "windowFromAttempts",
+      "in": {
+        "skill": "a",
+        "saved": null,
+        "attempts": [
+          {
+            "activityId": "x1",
+            "skills": [
+              "a"
+            ],
+            "correct": true,
+            "ts": 1
+          },
+          {
+            "activityId": "x2",
+            "skills": [
+              "a"
+            ],
+            "correct": true,
+            "ts": 2,
+            "kind": "check"
+          },
+          {
+            "activityId": "x3",
+            "skills": [
+              "b",
+              "a"
+            ],
+            "correct": true,
+            "ts": 3,
+            "kind": "practice"
+          },
+          {
+            "activityId": "x4",
+            "skills": [
+              "a",
+              "b"
+            ],
+            "correct": true,
+            "ts": 4,
+            "kind": "practice"
+          },
+          {
+            "activityId": "x5",
+            "skills": [
+              "a"
+            ],
+            "correct": true,
+            "ts": 5,
+            "kind": "thinking"
+          }
+        ]
+      },
+      "out": {
+        "window": [
+          {
+            "item": "x4",
+            "right": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "no attempts: an empty window",
+      "fn": "windowFromAttempts",
+      "in": {
+        "skill": "a",
+        "saved": null,
+        "attempts": []
+      },
+      "out": {
+        "window": []
+      }
+    },
+    {
+      "id": "a level this build cannot read is left as it is",
+      "fn": "levelRecord",
+      "in": {
+        "skill": "a",
+        "saved": {
+          "skill": "a",
+          "level": "9.9",
+          "setAt": 11,
+          "peak": "9.9"
+        },
+        "fallback": "K.0",
+        "window": [
+          {
+            "item": "i1",
+            "right": false
+          }
+        ],
+        "answer": {
+          "item": "i2",
+          "right": false
+        },
+        "now": 20
+      },
+      "out": {
+        "row": null,
+        "moved": null,
+        "newPeak": false,
+        "window": [
+          {
+            "item": "i1",
+            "right": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "an unreadable peak keeps the row too",
+      "fn": "levelRecord",
+      "in": {
+        "skill": "a",
+        "saved": {
+          "skill": "a",
+          "level": "1.0",
+          "setAt": 11,
+          "peak": "6.0"
+        },
+        "fallback": null,
+        "window": [
+          {
+            "item": "i0",
+            "right": true
+          },
+          {
+            "item": "i1",
+            "right": true
+          },
+          {
+            "item": "i2",
+            "right": true
+          },
+          {
+            "item": "i3",
+            "right": true
+          },
+          {
+            "item": "i4",
+            "right": true
+          },
+          {
+            "item": "i5",
+            "right": true
+          },
+          {
+            "item": "i6",
+            "right": true
+          }
+        ],
+        "answer": {
+          "item": "i7",
+          "right": true
+        },
+        "now": 20
+      },
+      "out": {
+        "row": null,
+        "moved": null,
+        "newPeak": false,
+        "window": [
+          {
+            "item": "i0",
+            "right": true
+          },
+          {
+            "item": "i1",
+            "right": true
+          },
+          {
+            "item": "i2",
+            "right": true
+          },
+          {
+            "item": "i3",
+            "right": true
+          },
+          {
+            "item": "i4",
+            "right": true
+          },
+          {
+            "item": "i5",
+            "right": true
+          },
+          {
+            "item": "i6",
+            "right": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "the eighth right moves up past the peak, keeping the row's other fields",
+      "fn": "levelRecord",
+      "in": {
+        "skill": "a",
+        "saved": {
+          "skill": "a",
+          "level": "1.0",
+          "setAt": 11,
+          "peak": "1.0",
+          "extra": 1
+        },
+        "fallback": null,
+        "window": [
+          {
+            "item": "i0",
+            "right": true
+          },
+          {
+            "item": "i1",
+            "right": true
+          },
+          {
+            "item": "i2",
+            "right": true
+          },
+          {
+            "item": "i3",
+            "right": true
+          },
+          {
+            "item": "i4",
+            "right": true
+          },
+          {
+            "item": "i5",
+            "right": true
+          },
+          {
+            "item": "i6",
+            "right": true
+          }
+        ],
+        "answer": {
+          "item": "i7",
+          "right": true
+        },
+        "now": 20
+      },
+      "out": {
+        "row": {
+          "skill": "a",
+          "level": "1.5",
+          "setAt": 20,
+          "peak": "1.5",
+          "extra": 1
+        },
+        "moved": "up",
+        "newPeak": true,
+        "window": []
+      }
+    },
+    {
+      "id": "climbing back to a level already reached is no new peak",
+      "fn": "levelRecord",
+      "in": {
+        "skill": "a",
+        "saved": {
+          "skill": "a",
+          "level": "K.5",
+          "setAt": 11,
+          "peak": "1.0"
+        },
+        "fallback": null,
+        "window": [
+          {
+            "item": "i0",
+            "right": true
+          },
+          {
+            "item": "i1",
+            "right": true
+          },
+          {
+            "item": "i2",
+            "right": true
+          },
+          {
+            "item": "i3",
+            "right": true
+          },
+          {
+            "item": "i4",
+            "right": true
+          },
+          {
+            "item": "i5",
+            "right": true
+          },
+          {
+            "item": "i6",
+            "right": true
+          }
+        ],
+        "answer": {
+          "item": "i7",
+          "right": true
+        },
+        "now": 20
+      },
+      "out": {
+        "row": {
+          "skill": "a",
+          "level": "1.0",
+          "setAt": 20,
+          "peak": "1.0"
+        },
+        "moved": "up",
+        "newPeak": false,
+        "window": []
+      }
+    },
+    {
+      "id": "no row: the place's level is used, and no move writes nothing",
+      "fn": "levelRecord",
+      "in": {
+        "skill": "a",
+        "saved": null,
+        "fallback": "K.5",
+        "window": [],
+        "answer": {
+          "item": "i1",
+          "right": true
+        },
+        "now": 20
+      },
+      "out": {
+        "row": null,
+        "moved": null,
+        "newPeak": false,
+        "window": [
+          {
+            "item": "i1",
+            "right": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "no row and no start known: nothing moves",
+      "fn": "levelRecord",
+      "in": {
+        "skill": "a",
+        "saved": null,
+        "fallback": null,
+        "window": [],
+        "answer": {
+          "item": "i1",
+          "right": false
+        },
+        "now": 20
+      },
+      "out": {
+        "row": null,
+        "moved": null,
+        "newPeak": false,
+        "window": []
       }
     },
     {

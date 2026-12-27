@@ -5,6 +5,7 @@ with Godot through `npm run godot:data` (`godot/data/rules.json` and `godot/data
 
 - `constants.ts`, `constants.test.ts` — the one constants file: every number the rules use, each with an `E`/`O`/`E+O`/`kept` tag and a reason; `core/constants.ts` re-exports the names that lived there. Imports nothing.
 - `level.ts` — the half-grade scale (K.0-5.5 as indices 0..11, text at the edges), `levelAfterAnswer` (up: 8 right and 85%; down: two different misses in a row, or under 60% after 6), the peak shown so a drop is never seen, a land's levels, a place's target level and `levelCost` (each half grade a question sits above the target).
+- `levelRecord.ts` — one counted answer applied to a skill's saved level row (a level or peak this build cannot read is left as it is; a move keeps the row's other fields; "up" past the old peak only) and the window since the level last moved, rebuilt from the attempt log so it carries over between visits.
 - `warmup.ts` — the start level from the grade picked, the six-question staircase (a grade per step, half a grade after the first turn, never above half a grade over its hardest questions), play one notch easier, probably-known skills and the inferred start of a child with progress and no grade.
 - `closest.ts` — the place's row closest to the child's level (easier on a tie), played as level, review or new.
 - `miss.ts` — the offers after misses on two different questions (picture version, then the skill underneath) and `underneathSkill` (builds-on, code prerequisite, the place's lower row).

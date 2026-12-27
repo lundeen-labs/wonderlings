@@ -164,7 +164,7 @@ export async function createSession(
   // The place's activity rows (one per grade), slim and loaded lazily so they stay out of the first screen.
   const byPlace = (await import("../story/activities/placeRows.json")).default as Record<string, PlaceRow[]>;
   const placeRows: readonly PlaceRow[] = (regionId && byPlace[regionId]) || [];
-  const levels = await openLevelBook(database, placeSkills, placeRows);
+  const levels = await openLevelBook(database, placeSkills, placeRows, attempts);
 
   const ladders = skillLadders(CONTENT);
   // Items a save can hold that are no longer served (waiting or retired): their right answers still count

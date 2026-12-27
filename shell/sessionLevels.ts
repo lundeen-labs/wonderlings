@@ -2,9 +2,11 @@ import type { IDBPDatabase } from "idb";
 import type { ActivityGrade } from "../core/grade";
 import type { Activity, SkillId } from "../core/types";
 import type { WonderlingsDB } from "../persistence/db";
-import { getLearner, getLevels, putLevel } from "../persistence/learner";
+import { getLearner, getLevels, putLevelRow } from "../persistence/learner";
 import type { LevelRow } from "../persistence/learnerTypes";
-import { type Counted, type LevelIndex, levelAfterAnswer, levelCost, levelIndex, levelText, peakAfter, placeTarget } from "../rules/level";
+import { isEndlessId } from "../mastery/ladder";
+import { type Counted, type LevelIndex, levelCost, levelIndex, placeTarget } from "../rules/level";
+import { type LoggedAnswer, levelRecord, windowFromAttempts } from "../rules/levelRecord";
 import { playStart, startLevelForPick } from "../rules/warmup";
 
 /** The levels of one child at one place, live in a session (rules in `rules/level.ts`, design section 3.2). */
@@ -17,9 +19,10 @@ export interface LevelBook {
   gradeOf(item: Activity): ActivityGrade | null;
   /**
    * Count one practice answer on the item's primary skill: the level moves up or down by the rules and is
-   * saved with its peak (the shown level, so a drop is never seen). Returns which way it moved.
+   * saved with its peak (the shown level, so a drop is never seen). Returns "up" only for a new peak,
+   * "regained" for climbing back to a level already reached, "down", or null.
    */
-  record(item: Activity, correct: boolean, now: number): Promise<"up" | "down" | null>;
+  record(item: Activity, correct: boolean, now: number): Promise<"up" | "regained" | "down" | null>;
 }
 
 /** One place's activity rows, as `story/activities` holds them (only the fields the levels read). */
@@ -43,15 +46,21 @@ function subjectStartOf(learner: { gradePicked: unknown; subjectStart?: Partial<
   return start === null ? null : playStart(start);
 }
 
-/** Open the level book of one place: its rows, the child's saved levels and the subject start. */
+/**
+ * Open the level book of one place: its rows, the child's saved levels, the subject start and the attempt log
+ * as it was at the start of the session (each skill's window since its level last moved is rebuilt from it, so
+ * it carries over between visits).
+ */
 export async function openLevelBook(
   db: IDBPDatabase<WonderlingsDB>,
   placeSkills: readonly SkillId[],
   placeRows: readonly PlaceRow[],
+  attempts: readonly LoggedAnswer[] = [],
 ): Promise<LevelBook> {
   const rows = new Map<string, LevelRow>((await getLevels(db)).map((r) => [r.skill, r]));
   const start = subjectStartOf(await getLearner(db));
-  const windows = new Map<SkillId, Counted[]>(); // answers since each skill's level last moved, this session
+  const history = [...attempts]; // the log before this session; this session's answers live in `windows`
+  const windows = new Map<SkillId, Counted[]>(); // answers since each skill's level last moved
 
   const target = () => placeTarget(placeSkills, [...rows.values()], start);
 
@@ -68,15 +77,14 @@ export async function openLevelBook(
     async record(item, correct, now) {
       const skill = item.skills[0];
       const saved = rows.get(skill);
-      const level = (saved ? levelIndex(saved.level) : null) ?? target();
-      if (level === null) return null; // no start known yet: nothing to move
-      const move = levelAfterAnswer(level, windows.get(skill) ?? [], { item: item.id, right: correct });
-      windows.set(skill, move.window);
-      if (move.moved === null) return null;
-      const row: LevelRow = { skill, level: levelText(move.level), setAt: now, peak: peakAfter(saved ?? { level: levelText(level) }, move.level) }; // never below the level before
-      rows.set(skill, row);
-      await putLevel(db, skill, row.level, now, row.peak);
-      return move.moved;
+      const window = windows.get(skill) ?? windowFromAttempts(skill, saved, history, (a) => !isEndlessId(a.activityId));
+      const result = levelRecord(skill, saved, target(), window, { item: item.id, right: correct }, now);
+      windows.set(skill, result.window);
+      if (result.row === null) return null; // no move, no start known yet, or a level this build cannot read (kept as it is)
+      rows.set(skill, result.row);
+      await putLevelRow(db, result.row);
+      if (result.moved === "up") return result.newPeak ? "up" : "regained";
+      return result.moved;
     },
   };
 }

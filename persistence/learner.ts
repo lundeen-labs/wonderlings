@@ -49,6 +49,11 @@ export async function putLevel(db: IDBPDatabase<WonderlingsDB>, skill: string, l
   await db.put("levels", { skill, level, setAt: now, ...(peak === undefined ? {} : { peak }) });
 }
 
+/** Save a whole level row as it is (any field a later build added to it stays). */
+export async function putLevelRow(db: IDBPDatabase<WonderlingsDB>, row: LevelRow): Promise<void> {
+  await db.put("levels", row);
+}
+
 /** Every check row saved for a child (v5; empty before the first session of step 3). */
 export function getChecks(db: IDBPDatabase<WonderlingsDB>): Promise<CheckRow[]> {
   return db.getAll("checks");
