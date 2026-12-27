@@ -66,7 +66,7 @@ export const CHARTED_SKILLS: readonly ChartedSkill[] = [
   s("base_ten.subtract_tens", "Subtract tens", "1", ["place_value.ten_more_less"], "base-ten blocks"), // Snow Lodge: 1.NBT.C.6
 
   // Sky Isles: length, time, graphs, skip counting.
-  s("measurement.compare_length", "Compare and order lengths", "1", ["number_sense.compare"], "number line"),
+  s("measurement.compare_length", "Compare and order lengths", "K", ["number_sense.compare"], "number line"), // K.MD.A.2 (direct comparison) first, as the K-5 table has it; was 1 until 2026-12-27
   s("measurement.length_units", "Measure with units end to end", "1", ["measurement.compare_length"], "number line"),
   s("measurement.ruler", "Measure with a ruler", "2", ["measurement.length_units", "fluency.add_within_20"], "number line"),
   s("measurement.two_units", "Measure one length in two units", "2", ["measurement.ruler"], "number line"), // Kite Ridge: 2.MD.A.2
@@ -156,7 +156,7 @@ export const CHARTED_SKILLS: readonly ChartedSkill[] = [
   s("reading.print.letters", "Name every letter, big and small", "K", [], "letter cards"), // Letter Garden: RF.K.1.d
   s("reading.phon.letter_sound", "The sound each letter makes", "K", ["reading.print.letters", "reading.pa.initial"], "letter cards"), // Letter Garden: RF.K.3.a
   s("reading.phon.cvc_build", "Build short words from letter sounds", "K", ["reading.phon.letter_sound", "reading.pa.medial"], "letter tiles", true), // Tile Workshop: RF.K.3.a-b and RF.1.3.b; the land's gateway (needs the K middle sound, not Grade 1 segmenting)
-  s("reading.phon.word_chain", "Change one letter, read a new word", "K", ["reading.phon.cvc_build", "reading.pa.substitute"], "word ladder"), // Word Ladder: RF.K.3.d
+  s("reading.phon.word_chain", "Change one letter, read a new word", "1", ["reading.phon.cvc_build", "reading.pa.substitute"], "word ladder"), // Word Ladder: RF.K.3.d; grade 1 as the K-5 table has it (was K until 2026-12-27)
   s("reading.phon.vowels", "Long and short vowels", "1", ["reading.phon.cvc_build"], "vowel switch"), // Vowel Switch: the long-vowel half of RF.K.3.b, RF.1.2.a, RF.1.3.c (final e) and RF.2.3.a
   s("reading.phon.vowel_teams", "Two vowels, one sound", "1", ["reading.phon.vowels"], "vowel switch"), // Vowel Switch: the vowel-team half of RF.1.3.c, RF.2.3.b and RF.2.3.e
   s("reading.phon.digraphs", "Two letters, one sound", "1", ["reading.phon.cvc_build"], "letter magnets"), // Digraph Docks: RF.1.3.a

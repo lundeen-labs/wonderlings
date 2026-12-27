@@ -10,6 +10,7 @@ Step 1 only lists the activities. Nothing here plays yet: live play still reads 
 - `jungleK2.ts`, `jungle35.ts` — The Jungle's 26 rows, kindergarten to 2nd grade and 3rd to 5th (two files to stay under 400 lines).
 - `reef.ts`, `sky.ts`, `desert.ts`, `mountains.ts`, `savanna.ts`, `polar.ts`, `space.ts`, `waterfall.ts`, `orchard.ts`, `town.ts`, `grove.ts`, `canyon.ts`, `wetlands.ts` — One land's rows each (11 to 18), one field per line. Written once by `scripts/curriculum/import-activities.ts`; now the source.
 - `activities.test.ts` — The list against the table (204 rows, every field word for word, through `scripts/curriculum/psv.ts`) and its rules: every land has a required activity at every grade K-5, every animal has an activity and teaches only in its own place and subject, no skill has two homes at one grade, every standard code is listed and fits the row's grade and subject, the six extras (`ready.turn_flip`, `ready.day_night`, `ready.moon_shapes`, `ready.round_earth`, `ready.shadows`, `ready.sun_path`) have no standard and are never required, getting-ready rows point at a home elsewhere, boards and findings are known and all used, every row has its thinking line, NEW rows build on a known skill.
+- `consistency.test.ts` — The list against the shipped skills: a charted skill has the grade of the first row that teaches it.
 - `types.ts` — `ActivityRow` (one activity), `BoardUse`, `Evidence`, `EvidenceRating`, `LandSubject`.
 - `boards.ts`, `boards.test.ts` — `BOARDS`: every board id (the 14 that play today and the 15 new ones), its words, its subject, the `Activity["type"]` it plays as today (null until built) and its modes; `BOARD_NAMES` maps the table's board words to a board and mode.
 - `findings.ts`, `findings.test.ts` — `FINDINGS`: the 78 research findings the table's evidence field names, each in the brief's words with its source.
@@ -23,3 +24,4 @@ Step 1 only lists the activities. Nothing here plays yet: live play still reads 
 - Added the Washington 2026 standards list (357 codes).
 - Added the research findings list (78).
 - Added the 204 rows, one file per land, with `index.ts` and its tests. Ids: 83 kept, 5 reuse an existing id, 1 renamed (`base_ten.fluency_1000`, not the retired `base_ten.add_subtract_1000`), 39 new ids with their `reading.` or `science.` prefix, 76 new as proposed; 55 existing ids attached through `covers`.
+- Set two charted grades to the table's: `measurement.compare_length` 1 to K (K.MD.A.2), `reading.phon.word_chain` K to 1. A grade is not an id; no id changed.
