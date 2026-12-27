@@ -32,7 +32,7 @@ async function until(s: Session, kind: AttemptKind, limit = 80): Promise<boolean
 
 describe("the session plays by the step 3 rules", () => {
   it("opens a new skill with a worked example and its near twin, twice, then plays the skill itself", async () => {
-    const s = track(await createSession(undefined, "number_meadow", () => T0, true));
+    const s = track(await createSession(undefined, "number_meadow", () => T0, true, Math.random, { workedRounds: true }));
     const kinds: AttemptKind[] = [];
     for (let i = 0; i < 3; i += 1) {
       const info = s.served();
@@ -47,8 +47,24 @@ describe("the session plays by the step 3 rules", () => {
     expect(kinds[R.NEW_SKILL_WORKED_ROUNDS]).not.toBe("twin");
   });
 
-  it("logs every attempt with its kind", async () => {
+  it("serves no worked rounds unless asked (off in the app until the teacher step)", async () => {
     const s = track(await createSession(undefined, "number_meadow", () => T0, true));
+    expect(s.served()?.kind).toBe("practice");
+    expect(s.served()?.workedExample).toBeUndefined();
+  });
+
+  it("opens on the place's own board even when a check is due, then serves the check", async () => {
+    const db = await openWonderlingsDB();
+    await putMastery(db, "number_sense.count", { pKnown: 0.99 }); // no last-seen time: its check is due now
+    db.close();
+    const s = track(await createSession(undefined, "number_meadow", () => T0, true));
+    expect(s.served()?.kind).toBe("practice");
+    await s.submit({ correct: true });
+    expect(s.served()?.kind).toBe("check");
+  });
+
+  it("logs every attempt with its kind", async () => {
+    const s = track(await createSession(undefined, "number_meadow", () => T0, true, Math.random, { workedRounds: true }));
     for (let i = 0; i < 4; i += 1) await s.submit({ correct: true });
     const db = await openWonderlingsDB();
     const kinds = (await getAllAttempts(db)).map((a) => a.kind);

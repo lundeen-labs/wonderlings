@@ -47,6 +47,8 @@ export interface PickContext {
   checks: CheckBook;
   levels: LevelBook;
   bypassLocks?: boolean;
+  /** Whether a new skill opens with worked rounds (off in the app until the teacher step shows the example). */
+  workedRounds?: boolean;
   now: () => number;
   rand: () => number;
   elo: () => EloModel;
@@ -130,6 +132,7 @@ export function createPicker(ctx: PickContext): Picker {
 
   /** A skill's first served question opens with worked rounds, unless it is probably known (design section 3.5). */
   function workedFor(item: Activity): Activity | undefined {
+    if (!ctx.workedRounds) return undefined;
     const skill = item.skills[0];
     const fresh = !ctx.attempts.some((a) => a.skills.includes(skill)) && !worked.has(skill);
     if (fresh && ctx.checks.row(skill)?.stage !== "probably") worked.set(skill, R.NEW_SKILL_WORKED_ROUNDS);
@@ -161,8 +164,9 @@ export function createPicker(ctx: PickContext): Picker {
     const nowMs = ctx.now();
     const newItem = pickPractice(tieBreak);
     const review = pickReview(nowMs);
-    // A due check or fact at most once in any 5 questions, or whenever there is nothing new to learn.
-    if (review && (newItem === null || reviewAllowed(served))) return note(review);
+    // A due check or fact at most once in any 5 questions, or whenever there is nothing new to learn; a place
+    // still opens on its own first board when it has new work (the same opening every visit).
+    if (review && (newItem === null || (served.length > 0 && reviewAllowed(served)))) return note(review);
     if (newItem) {
       const example = workedFor(newItem);
       const twin = example ? nearTwin(example, ctx.basePool.filter((c) => !ctx.recent.includes(c.id)), ctx.rand) : null; // never one just played

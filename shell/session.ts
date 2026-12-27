@@ -68,6 +68,13 @@ const FEEDS: Readonly<Record<AttemptKind, { level: boolean; bkt: boolean; range:
   warmup: { level: false, bkt: false, range: false },
 };
 
+/** Session switches. `workedRounds`: a new skill opens with two worked rounds (design section 4, slot 1). Off in
+ * the app for now: the worked example on the opening screen pushed a sideways phone's board controls off screen
+ * (the no-cover e2e), so it waits for the teacher step's own beat; the rule is wired and tested here. */
+export interface SessionOptions {
+  workedRounds?: boolean;
+}
+
 export interface Session {
   /** The activity the learner should see now, or null if nothing is playable. */
   current(): Activity | null;
@@ -109,6 +116,7 @@ export async function createSession(
   now: () => number = () => Date.now(),
   bypassLocks?: boolean,
   rand: () => number = Math.random, // tie-breaks and endless choices; injectable for deterministic tests
+  options: SessionOptions = {},
 ): Promise<Session> {
   const database = db ?? (await openWonderlingsDB());
 
@@ -195,6 +203,7 @@ export async function createSession(
     checks,
     levels,
     bypassLocks,
+    workedRounds: options.workedRounds === true,
     now,
     rand,
     elo: () => elo,
