@@ -6,6 +6,7 @@
  * Pure: no filesystem access, so the export script and the drift guard share one builder.
  */
 
+import { EXTRA_SKILLS } from "../story/finished";
 import { LANDS } from "../story/lands";
 import type { Place } from "../story/types";
 import { SUBJECT_LOOK, worldLand } from "../world/graph";
@@ -21,6 +22,10 @@ interface PlaceRecord {
   hello: string;
   /** Where the guide's feet rest, in pixels of the 1664 x 928 painting. Null in the Jungle (`living_jungle.gd` has its own). */
   stage: { x: number; y: number } | null;
+  /** The skills the place teaches, the six extras left out (`story/finished.ts`): Godot's finished rule reads them. */
+  skills: string[];
+  /** True on a designed area not playable yet: it counts toward nothing, as on the web (`livePlaces`). */
+  charted: boolean;
 }
 
 interface LandRecord {
@@ -28,6 +33,8 @@ interface LandRecord {
   name: string;
   subject: string;
   subject_colour: string;
+  /** "open" or "charted" (being built): only an open land can be finished. */
+  status: string;
   places: PlaceRecord[];
 }
 
@@ -54,6 +61,8 @@ function placeRecord(landId: string, stages: Stages | null, place: Place): Place
     guide_name: place.guide.name,
     hello: `${place.guide.sound} I am ${place.guide.name}. ${place.guide.catchphrase}`, // the same words as `guideHello` in world/state.ts
     stage,
+    skills: place.skills.filter((s) => !EXTRA_SKILLS.has(s)),
+    charted: place.charted === true,
   };
 }
 
@@ -70,6 +79,7 @@ export function buildLandsExport(): LandsExport {
         name: land.name,
         subject: look.word,
         subject_colour: look.colour,
+        status: land.status,
         places: land.places.map((place) => placeRecord(land.id, stages, place)),
       };
     }),

@@ -15,7 +15,7 @@
 - `map_fit.gd`, `map_fit.gd.uid` — `MapFit`: where a painted map goes on a screen so every animal, its card and the buttons fit (`place`), how much bigger the cards get on a phone (`card_scale`), and a free spot for a hello (`beside`).
 - `patch_picture.gd`, `patch_picture.gd.uid` — `PatchPicture`: a stretched picture that draws only the patches you name.
 - `activities.gd`, `activities.gd.uid` — `ActivityData`: the K-5 activity list from `data/activities.json` (`rows`, `by_id`, `for_place`, `for_grade`, `for_place_grade`, `required` without the extras, `land_subject`, `GRADE_RANK`). Read only; nothing plays from it yet.
-- `lands.gd`, `lands.gd.uid` — `Lands`: the 14 lands' names, places, guides and stages from `data/lands.json`.
+- `lands.gd`, `lands.gd.uid` — `Lands`: the 14 lands' names, places, guides and stages from `data/lands.json`; `finished(held)` and `held_after` are the held-lands rule (web `story/finished.ts`: an open land with every live place's skills held, extras left out by the export, the list only grows).
 
 ## Progress Log
 

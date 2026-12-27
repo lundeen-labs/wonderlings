@@ -76,6 +76,7 @@ func record(activity: Dictionary, first_try: bool) -> Array:
 	recent.append(activity.id)
 	while recent.size() > Mastery.RECENT_WINDOW:
 		recent.pop_front()
+	sync_held_lands()
 	save_game()
 	return newly
 
@@ -136,6 +137,21 @@ func ever_held() -> Dictionary:
 	return out
 
 
+## Fill the active child's `held_lands` from the finished rule (Lands.finished) and what they hold: skills
+## mastered, Wonderlings earned and checks ever held. Run on load, on a switch and after every answer, so an
+## old save gets its held lands the first time it opens. Only adds. Returns the held lands.
+func sync_held_lands() -> Array:
+	var held := Skills.mastered_set(mastery)
+	for s in earned:
+		held[s] = true
+	for s in ever_held():
+		held[s] = true
+	var p := active_profile()
+	var saved := SaveFile.profile_list(p, "held_lands")
+	p["held_lands"] = Lands.held_after(saved, Lands.finished(held))
+	return p.held_lands
+
+
 func active_profile() -> Dictionary:
 	var list: Array = save_root.get("profiles", [])
 	for p in list:
@@ -190,6 +206,7 @@ func switch_profile(id: String) -> bool:
 			_store_live()
 			save_root["active_profile"] = id
 			_apply_profile(p)
+			sync_held_lands()
 			save_game()
 			settings_changed.emit()
 			return true
@@ -245,6 +262,7 @@ func load_from(path: String) -> void:
 		_apply_profile(list[0] if typeof(list) == TYPE_ARRAY and not list.is_empty() and typeof(list[0]) == TYPE_DICTIONARY else {})
 		return
 	_apply_profile(active_profile())
+	sync_held_lands()  # kept in memory; written with the next save
 
 
 func reset_for_tests() -> void:

@@ -194,16 +194,22 @@ static func profile_table(profile: Dictionary, key: String) -> Dictionary:
 
 ## A profile's attempt log as an Array to append to; another shape moves into `extra`, like profile_table.
 static func profile_attempts(profile: Dictionary) -> Array:
-	var v: Variant = profile.get("attempts")
+	return profile_list(profile, "attempts")
+
+
+## One of a profile's lists (attempts, held_lands) as an Array; a value of another shape (from a later build)
+## moves into the profile's `extra` under the same key, never dropped, and a fresh list takes its place.
+static func profile_list(profile: Dictionary, key: String) -> Array:
+	var v: Variant = profile.get(key)
 	if typeof(v) == TYPE_ARRAY:
 		return v
 	if v != null:
 		if typeof(profile.get("extra")) != TYPE_DICTIONARY:
 			profile["extra"] = {}
-		if not profile.extra.has("attempts"):
-			profile.extra["attempts"] = v
-	profile["attempts"] = []
-	return profile["attempts"]
+		if not profile.extra.has(key):
+			profile.extra[key] = v
+	profile[key] = []
+	return profile[key]
 
 
 static func _has_profile(profiles: Array, id: String) -> bool:

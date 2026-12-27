@@ -31,6 +31,39 @@ static func neighbour(id: String, step: int) -> String:
 	return ids[posmod(ids.find(id) + step, ids.size())] if id in ids else ""
 
 
+## The lands a child has finished, in story order (the web's story/finished.ts): an open land whose every live
+## place (not `charted`) has every skill in `held` (skill -> true: mastered, earned or ever held). The six
+## extras are already out of each place's `skills` (the export leaves them out), so they never count.
+static func finished(held: Dictionary) -> Array:
+	var out: Array = []
+	for land: Dictionary in all():
+		if str(land.get("status", "")) == "open" and _all_places_held(land, held):
+			out.append(land.land_id)
+	return out
+
+
+## True when the land has a live place and every live place has skills, all of them held.
+static func _all_places_held(land: Dictionary, held: Dictionary) -> bool:
+	var live := (land.get("places", []) as Array).filter(func(p: Dictionary) -> bool: return not bool(p.get("charted", false)))
+	if live.is_empty():
+		return false
+	for p: Dictionary in live:
+		var skills: Array = p.get("skills", [])
+		if skills.is_empty() or not skills.all(func(s) -> bool: return held.has(s)):
+			return false
+	return true
+
+
+## The held lands to keep: every saved id (unknown ones too), then each newly finished land in order. The list
+## only grows, so a review slip never takes a finished land away.
+static func held_after(saved: Array, finished_ids: Array) -> Array:
+	var out := saved.duplicate()
+	for id in finished_ids:
+		if not (id in out):
+			out.append(id)
+	return out
+
+
 ## The still picture of a land for a button.
 static func thumb(id: String) -> Texture2D:
 	return load(LandMotion.LAND_DIR + id + "/thumb.webp") as Texture2D

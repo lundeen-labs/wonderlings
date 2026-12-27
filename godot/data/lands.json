@@ -5,6 +5,7 @@
       "name": "Wonderlings Jungle",
       "subject": "Math",
       "subject_colour": "#0072B2",
+      "status": "open",
       "places": [
         {
           "place_id": "number_meadow",
@@ -13,7 +14,14 @@
           "guide_id": "beaker",
           "guide_name": "Beaker the Monkey",
           "hello": "Ooh! I am Beaker the Monkey. Wow, let's count!",
-          "stage": null
+          "stage": null,
+          "skills": [
+            "number_sense.count",
+            "number_sense.one_more_less",
+            "number_sense.cardinality",
+            "number_sense.compare"
+          ],
+          "charted": false
         },
         {
           "place_id": "fact_forest",
@@ -22,7 +30,12 @@
           "guide_id": "rhythm",
           "guide_name": "Rhythm the Frog",
           "hello": "Plip, plop! I am Rhythm the Frog. Hop, hop, hooray!",
-          "stage": null
+          "stage": null,
+          "skills": [
+            "fluency.make_ten",
+            "fluency.add_within_20"
+          ],
+          "charted": false
         },
         {
           "place_id": "place_valley",
@@ -31,7 +44,12 @@
           "guide_id": "atlas",
           "guide_name": "Atlas the Gorilla",
           "hello": "Hmm-hmm. I am Atlas the Gorilla. Let's build it together.",
-          "stage": null
+          "stage": null,
+          "skills": [
+            "place_value.teen",
+            "place_value.two_digit"
+          ],
+          "charted": false
         },
         {
           "place_id": "balance_bay",
@@ -40,7 +58,12 @@
           "guide_id": "pixel",
           "guide_name": "Pixel the Chameleon",
           "hello": "Blink, blink! I am Pixel the Chameleon. A puzzle for us!",
-          "stage": null
+          "stage": null,
+          "skills": [
+            "equality.relation",
+            "equality.unknown_position"
+          ],
+          "charted": false
         },
         {
           "place_id": "jaguar_rocks",
@@ -49,7 +72,11 @@
           "guide_id": "sage",
           "guide_name": "Sage the Jaguar",
           "hello": "Mrrr. I am Sage the Jaguar. One quick look!",
-          "stage": null
+          "stage": null,
+          "skills": [
+            "number_sense.subitize"
+          ],
+          "charted": false
         },
         {
           "place_id": "toucan_treetops",
@@ -58,7 +85,15 @@
           "guide_id": "palette",
           "guide_name": "Palette the Toucan",
           "hello": "Kraa! I am Palette the Toucan. What comes next?",
-          "stage": null
+          "stage": null,
+          "skills": [
+            "number_sense.match",
+            "patterns.repeat",
+            "patterns.extend_create",
+            "patterns.growing",
+            "data.sort_classify"
+          ],
+          "charted": false
         },
         {
           "place_id": "hammock_hollow",
@@ -67,7 +102,14 @@
           "guide_id": "zen",
           "guide_name": "Zen the Sloth",
           "hello": "Mmm, slowly. I am Zen the Sloth. Slowly, one at a time.",
-          "stage": null
+          "stage": null,
+          "skills": [
+            "operations.join_separate_10",
+            "operations.story_problems_10",
+            "operations.number_bonds_10",
+            "fluency.within_5"
+          ],
+          "charted": false
         },
         {
           "place_id": "butterfly_meadow",
@@ -76,7 +118,11 @@
           "guide_id": "journey",
           "guide_name": "Journey the Butterfly",
           "hello": "Flutter, flutter! I am Journey the Butterfly. Which one is heavier?",
-          "stage": null
+          "stage": null,
+          "skills": [
+            "measurement.compare_weight"
+          ],
+          "charted": true
         },
         {
           "place_id": "parrot_perch",
@@ -85,7 +131,11 @@
           "guide_id": "echo",
           "guide_name": "Echo the Parrot",
           "hello": "Squawk! Squawk! I am Echo the Parrot. Where does it go? Where does it go?",
-          "stage": null
+          "stage": null,
+          "skills": [
+            "geometry.position"
+          ],
+          "charted": true
         }
       ]
     },
@@ -94,6 +144,7 @@
       "name": "Coral Reef",
       "subject": "Math",
       "subject_colour": "#0072B2",
+      "status": "open",
       "places": [
         {
           "place_id": "shell_beach",
@@ -105,7 +156,12 @@
           "stage": {
             "x": 310,
             "y": 735
-          }
+          },
+          "skills": [
+            "subtraction.take_away_10",
+            "subtraction.part_whole"
+          ],
+          "charted": false
         },
         {
           "place_id": "kelp_forest",
@@ -117,7 +173,12 @@
           "stage": {
             "x": 465,
             "y": 315
-          }
+          },
+          "skills": [
+            "subtraction.missing_addend",
+            "subtraction.within_20"
+          ],
+          "charted": false
         },
         {
           "place_id": "coral_garden",
@@ -129,7 +190,13 @@
           "stage": {
             "x": 1210,
             "y": 300
-          }
+          },
+          "skills": [
+            "operations.story_problems_20",
+            "operations.add_three",
+            "operations.properties"
+          ],
+          "charted": false
         },
         {
           "place_id": "octopus_cave",
@@ -141,7 +208,12 @@
           "stage": {
             "x": 1330,
             "y": 745
-          }
+          },
+          "skills": [
+            "number_sense.count_120",
+            "place_value.ten_more_less"
+          ],
+          "charted": false
         }
       ]
     },
@@ -150,6 +222,7 @@
       "name": "Sky Isles",
       "subject": "Math",
       "subject_colour": "#0072B2",
+      "status": "charted",
       "places": [
         {
           "place_id": "cloud_meadow",
@@ -161,7 +234,12 @@
           "stage": {
             "x": 380,
             "y": 640
-          }
+          },
+          "skills": [
+            "data.picture_graph",
+            "data.bar_graph"
+          ],
+          "charted": false
         },
         {
           "place_id": "kite_ridge",
@@ -173,7 +251,16 @@
           "stage": {
             "x": 470,
             "y": 255
-          }
+          },
+          "skills": [
+            "measurement.compare_length",
+            "measurement.length_units",
+            "measurement.ruler",
+            "measurement.two_units",
+            "measurement.estimate",
+            "measurement.length_problems"
+          ],
+          "charted": false
         },
         {
           "place_id": "balloon_port",
@@ -185,7 +272,11 @@
           "stage": {
             "x": 1130,
             "y": 330
-          }
+          },
+          "skills": [
+            "skip_count.fives_tens"
+          ],
+          "charted": false
         },
         {
           "place_id": "sundial_peak",
@@ -197,7 +288,13 @@
           "stage": {
             "x": 1250,
             "y": 690
-          }
+          },
+          "skills": [
+            "time.hour_half",
+            "time.five_minutes",
+            "time.one_minute"
+          ],
+          "charted": false
         }
       ]
     },
@@ -206,6 +303,7 @@
       "name": "Sunny Desert",
       "subject": "Math",
       "subject_colour": "#0072B2",
+      "status": "charted",
       "places": [
         {
           "place_id": "oasis",
@@ -217,7 +315,12 @@
           "stage": {
             "x": 330,
             "y": 730
-          }
+          },
+          "skills": [
+            "geometry.shapes_2d",
+            "geometry.shapes_3d"
+          ],
+          "charted": false
         },
         {
           "place_id": "cactus_garden",
@@ -229,7 +332,13 @@
           "stage": {
             "x": 470,
             "y": 360
-          }
+          },
+          "skills": [
+            "geometry.attributes",
+            "geometry.quadrilaterals",
+            "geometry.quadrilateral_kinds"
+          ],
+          "charted": false
         },
         {
           "place_id": "dune_ridge",
@@ -241,7 +350,12 @@
           "stage": {
             "x": 1200,
             "y": 360
-          }
+          },
+          "skills": [
+            "geometry.compose",
+            "geometry.rows_columns"
+          ],
+          "charted": false
         },
         {
           "place_id": "sunset_tent",
@@ -253,7 +367,12 @@
           "stage": {
             "x": 1270,
             "y": 760
-          }
+          },
+          "skills": [
+            "fractions.halves_quarters",
+            "fractions.thirds"
+          ],
+          "charted": false
         }
       ]
     },
@@ -262,6 +381,7 @@
       "name": "Snowy Mountains",
       "subject": "Math",
       "subject_colour": "#0072B2",
+      "status": "charted",
       "places": [
         {
           "place_id": "switchback_trail",
@@ -273,7 +393,15 @@
           "stage": {
             "x": 350,
             "y": 650
-          }
+          },
+          "skills": [
+            "place_value.hundreds",
+            "place_value.expanded_form",
+            "place_value.compare_three_digit",
+            "place_value.mental_ten_hundred",
+            "skip_count.hundreds"
+          ],
+          "charted": false
         },
         {
           "place_id": "pine_hollow",
@@ -285,7 +413,14 @@
           "stage": {
             "x": 540,
             "y": 380
-          }
+          },
+          "skills": [
+            "base_ten.add_100",
+            "base_ten.add_100_regroup",
+            "base_ten.add_several",
+            "base_ten.add_1000"
+          ],
+          "charted": false
         },
         {
           "place_id": "snow_lodge",
@@ -297,7 +432,13 @@
           "stage": {
             "x": 1110,
             "y": 380
-          }
+          },
+          "skills": [
+            "base_ten.subtract_tens",
+            "base_ten.subtract_100",
+            "base_ten.subtract_1000"
+          ],
+          "charted": false
         },
         {
           "place_id": "summit_market",
@@ -309,7 +450,13 @@
           "stage": {
             "x": 1250,
             "y": 690
-          }
+          },
+          "skills": [
+            "money.coins",
+            "money.amounts",
+            "operations.two_step"
+          ],
+          "charted": false
         }
       ]
     },
@@ -318,6 +465,7 @@
       "name": "Sunny Savanna",
       "subject": "Math",
       "subject_colour": "#0072B2",
+      "status": "charted",
       "places": [
         {
           "place_id": "acacia_shade",
@@ -329,7 +477,12 @@
           "stage": {
             "x": 420,
             "y": 720
-          }
+          },
+          "skills": [
+            "multiplication.odd_even",
+            "multiplication.arrays"
+          ],
+          "charted": false
         },
         {
           "place_id": "waterhole",
@@ -341,7 +494,12 @@
           "stage": {
             "x": 520,
             "y": 380
-          }
+          },
+          "skills": [
+            "multiplication.equal_groups",
+            "multiplication.facts_2_5_10"
+          ],
+          "charted": false
         },
         {
           "place_id": "termite_towers",
@@ -353,7 +511,13 @@
           "stage": {
             "x": 1080,
             "y": 360
-          }
+          },
+          "skills": [
+            "division.share_group",
+            "division.missing_factor",
+            "multiplication.story_problems"
+          ],
+          "charted": false
         },
         {
           "place_id": "baobab_bridge",
@@ -365,7 +529,16 @@
           "stage": {
             "x": 1150,
             "y": 790
-          }
+          },
+          "skills": [
+            "multiplication.facts_3_4_6",
+            "multiplication.distributive",
+            "multiplication.facts_7_8_9",
+            "multiplication.fluency_100",
+            "multiplication.tens",
+            "operations.two_step_four_ops"
+          ],
+          "charted": false
         }
       ]
     },
@@ -374,6 +547,7 @@
       "name": "Polar Ice",
       "subject": "Math",
       "subject_colour": "#0072B2",
+      "status": "charted",
       "places": [
         {
           "place_id": "igloo_village",
@@ -385,7 +559,14 @@
           "stage": {
             "x": 560,
             "y": 775
-          }
+          },
+          "skills": [
+            "area.tile",
+            "area.multiply",
+            "area.perimeter",
+            "area.decompose"
+          ],
+          "charted": false
         },
         {
           "place_id": "puffin_cliffs",
@@ -397,7 +578,12 @@
           "stage": {
             "x": 400,
             "y": 280
-          }
+          },
+          "skills": [
+            "fractions.unit",
+            "fractions.build"
+          ],
+          "charted": false
         },
         {
           "place_id": "aurora_pond",
@@ -409,7 +595,12 @@
           "stage": {
             "x": 1230,
             "y": 310
-          }
+          },
+          "skills": [
+            "fractions.number_line",
+            "fractions.compare"
+          ],
+          "charted": false
         },
         {
           "place_id": "whale_bay",
@@ -421,7 +612,12 @@
           "stage": {
             "x": 1220,
             "y": 680
-          }
+          },
+          "skills": [
+            "fractions.equivalent",
+            "fractions.whole_numbers"
+          ],
+          "charted": false
         }
       ]
     },
@@ -430,6 +626,7 @@
       "name": "Starlit Space",
       "subject": "Math",
       "subject_colour": "#0072B2",
+      "status": "charted",
       "places": [
         {
           "place_id": "moon_garden",
@@ -441,7 +638,11 @@
           "stage": {
             "x": 460,
             "y": 790
-          }
+          },
+          "skills": [
+            "base_ten.round"
+          ],
+          "charted": false
         },
         {
           "place_id": "planet_parade",
@@ -453,7 +654,11 @@
           "stage": {
             "x": 590,
             "y": 360
-          }
+          },
+          "skills": [
+            "time.elapsed"
+          ],
+          "charted": false
         },
         {
           "place_id": "comet_slide",
@@ -465,7 +670,13 @@
           "stage": {
             "x": 1150,
             "y": 370
-          }
+          },
+          "skills": [
+            "data.line_plot_whole",
+            "data.line_plot",
+            "data.scaled_graph"
+          ],
+          "charted": false
         },
         {
           "place_id": "star_bridge",
@@ -477,7 +688,11 @@
           "stage": {
             "x": 1180,
             "y": 700
-          }
+          },
+          "skills": [
+            "operations.patterns"
+          ],
+          "charted": false
         }
       ]
     },
@@ -486,6 +701,7 @@
       "name": "Word Waterfall",
       "subject": "Reading",
       "subject_colour": "#E69F00",
+      "status": "charted",
       "places": [
         {
           "place_id": "rhyme_rocks",
@@ -497,7 +713,11 @@
           "stage": {
             "x": 310,
             "y": 640
-          }
+          },
+          "skills": [
+            "reading.pa.rhyme"
+          ],
+          "charted": false
         },
         {
           "place_id": "drum_ledge",
@@ -509,7 +729,11 @@
           "stage": {
             "x": 300,
             "y": 255
-          }
+          },
+          "skills": [
+            "reading.pa.syllable"
+          ],
+          "charted": false
         },
         {
           "place_id": "sound_pools",
@@ -521,7 +745,13 @@
           "stage": {
             "x": 850,
             "y": 230
-          }
+          },
+          "skills": [
+            "reading.pa.initial",
+            "reading.pa.final",
+            "reading.pa.medial"
+          ],
+          "charted": false
         },
         {
           "place_id": "box_bridge",
@@ -533,7 +763,11 @@
           "stage": {
             "x": 850,
             "y": 700
-          }
+          },
+          "skills": [
+            "reading.pa.segment"
+          ],
+          "charted": false
         },
         {
           "place_id": "slide_rapids",
@@ -545,7 +779,12 @@
           "stage": {
             "x": 1300,
             "y": 575
-          }
+          },
+          "skills": [
+            "reading.pa.blend",
+            "reading.pa.blend_phonemes"
+          ],
+          "charted": false
         },
         {
           "place_id": "swap_spring",
@@ -557,7 +796,11 @@
           "stage": {
             "x": 1390,
             "y": 320
-          }
+          },
+          "skills": [
+            "reading.pa.substitute"
+          ],
+          "charted": false
         }
       ]
     },
@@ -566,6 +809,7 @@
       "name": "Alphabet Orchard",
       "subject": "Reading",
       "subject_colour": "#E69F00",
+      "status": "charted",
       "places": [
         {
           "place_id": "letter_garden",
@@ -577,7 +821,12 @@
           "stage": {
             "x": 290,
             "y": 725
-          }
+          },
+          "skills": [
+            "reading.print.letters",
+            "reading.phon.letter_sound"
+          ],
+          "charted": false
         },
         {
           "place_id": "tile_workshop",
@@ -589,7 +838,11 @@
           "stage": {
             "x": 420,
             "y": 325
-          }
+          },
+          "skills": [
+            "reading.phon.cvc_build"
+          ],
+          "charted": false
         },
         {
           "place_id": "word_ladder",
@@ -601,7 +854,11 @@
           "stage": {
             "x": 900,
             "y": 575
-          }
+          },
+          "skills": [
+            "reading.phon.word_chain"
+          ],
+          "charted": false
         },
         {
           "place_id": "vowel_switch",
@@ -613,7 +870,12 @@
           "stage": {
             "x": 1200,
             "y": 370
-          }
+          },
+          "skills": [
+            "reading.phon.vowels",
+            "reading.phon.vowel_teams"
+          ],
+          "charted": false
         },
         {
           "place_id": "digraph_docks",
@@ -625,7 +887,11 @@
           "stage": {
             "x": 1370,
             "y": 745
-          }
+          },
+          "skills": [
+            "reading.phon.digraphs"
+          ],
+          "charted": false
         }
       ]
     },
@@ -634,6 +900,7 @@
       "name": "Storybook Town",
       "subject": "Reading",
       "subject_colour": "#E69F00",
+      "status": "charted",
       "places": [
         {
           "place_id": "sight_word_stones",
@@ -645,7 +912,11 @@
           "stage": {
             "x": 330,
             "y": 650
-          }
+          },
+          "skills": [
+            "reading.words.sight"
+          ],
+          "charted": false
         },
         {
           "place_id": "picture_match_market",
@@ -657,7 +928,11 @@
           "stage": {
             "x": 380,
             "y": 335
-          }
+          },
+          "skills": [
+            "reading.words.decode"
+          ],
+          "charted": false
         },
         {
           "place_id": "syllable_mill",
@@ -669,7 +944,11 @@
           "stage": {
             "x": 830,
             "y": 555
-          }
+          },
+          "skills": [
+            "reading.words.multisyllable"
+          ],
+          "charted": false
         },
         {
           "place_id": "act_it_out_stage",
@@ -681,7 +960,11 @@
           "stage": {
             "x": 1250,
             "y": 360
-          }
+          },
+          "skills": [
+            "reading.text.sentences"
+          ],
+          "charted": false
         },
         {
           "place_id": "echo_library",
@@ -693,7 +976,11 @@
           "stage": {
             "x": 1350,
             "y": 775
-          }
+          },
+          "skills": [
+            "reading.text.fluency"
+          ],
+          "charted": false
         }
       ]
     },
@@ -702,6 +989,7 @@
       "name": "Discovery Grove",
       "subject": "Science",
       "subject_colour": "#009E73",
+      "status": "charted",
       "places": [
         {
           "place_id": "needs_garden",
@@ -713,7 +1001,11 @@
           "stage": {
             "x": 350,
             "y": 680
-          }
+          },
+          "skills": [
+            "science.life.needs"
+          ],
+          "charted": false
         },
         {
           "place_id": "habitat_hills",
@@ -725,7 +1017,13 @@
           "stage": {
             "x": 420,
             "y": 330
-          }
+          },
+          "skills": [
+            "science.life.habitats",
+            "science.life.change_home",
+            "science.life.diversity"
+          ],
+          "charted": false
         },
         {
           "place_id": "seed_trail",
@@ -737,7 +1035,12 @@
           "stage": {
             "x": 1220,
             "y": 380
-          }
+          },
+          "skills": [
+            "science.life.plant_growth",
+            "science.life.seeds_pollen"
+          ],
+          "charted": false
         },
         {
           "place_id": "family_nest",
@@ -749,7 +1052,12 @@
           "stage": {
             "x": 1420,
             "y": 755
-          }
+          },
+          "skills": [
+            "science.life.parents_young",
+            "science.life.body_parts"
+          ],
+          "charted": false
         }
       ]
     },
@@ -758,6 +1066,7 @@
       "name": "Tinker Canyon",
       "subject": "Science",
       "subject_colour": "#009E73",
+      "status": "charted",
       "places": [
         {
           "place_id": "push_park",
@@ -769,7 +1078,12 @@
           "stage": {
             "x": 300,
             "y": 740
-          }
+          },
+          "skills": [
+            "science.phys.push_pull",
+            "science.phys.ramps"
+          ],
+          "charted": false
         },
         {
           "place_id": "warm_ledge",
@@ -781,7 +1095,11 @@
           "stage": {
             "x": 380,
             "y": 320
-          }
+          },
+          "skills": [
+            "science.phys.sun_warmth"
+          ],
+          "charted": false
         },
         {
           "place_id": "glow_cave",
@@ -793,7 +1111,12 @@
           "stage": {
             "x": 830,
             "y": 530
-          }
+          },
+          "skills": [
+            "science.phys.light",
+            "science.phys.light_materials"
+          ],
+          "charted": false
         },
         {
           "place_id": "drum_hollow",
@@ -805,7 +1128,12 @@
           "stage": {
             "x": 1360,
             "y": 400
-          }
+          },
+          "skills": [
+            "science.phys.sound",
+            "science.phys.signals"
+          ],
+          "charted": false
         },
         {
           "place_id": "materials_market",
@@ -817,7 +1145,14 @@
           "stage": {
             "x": 1300,
             "y": 760
-          }
+          },
+          "skills": [
+            "science.matter.properties",
+            "science.matter.choose",
+            "science.matter.rebuild",
+            "science.matter.heat_change"
+          ],
+          "charted": false
         }
       ]
     },
@@ -826,6 +1161,7 @@
       "name": "Rainy Wetlands",
       "subject": "Science",
       "subject_colour": "#009E73",
+      "status": "charted",
       "places": [
         {
           "place_id": "weather_tower",
@@ -837,7 +1173,11 @@
           "stage": {
             "x": 215,
             "y": 545
-          }
+          },
+          "skills": [
+            "science.earth.weather"
+          ],
+          "charted": false
         },
         {
           "place_id": "sun_moon_hill",
@@ -849,7 +1189,11 @@
           "stage": {
             "x": 450,
             "y": 290
-          }
+          },
+          "skills": [
+            "science.space.sky_patterns"
+          ],
+          "charted": false
         },
         {
           "place_id": "water_map_bay",
@@ -861,7 +1205,11 @@
           "stage": {
             "x": 1300,
             "y": 360
-          }
+          },
+          "skills": [
+            "science.earth.water_maps"
+          ],
+          "charted": false
         },
         {
           "place_id": "washaway_banks",
@@ -873,7 +1221,11 @@
           "stage": {
             "x": 1350,
             "y": 770
-          }
+          },
+          "skills": [
+            "science.earth.erosion"
+          ],
+          "charted": false
         },
         {
           "place_id": "cleanup_creek",
@@ -885,7 +1237,11 @@
           "stage": {
             "x": 900,
             "y": 700
-          }
+          },
+          "skills": [
+            "science.earth.care"
+          ],
+          "charted": false
         }
       ]
     }
