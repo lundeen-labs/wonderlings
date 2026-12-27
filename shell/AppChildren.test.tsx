@@ -89,6 +89,13 @@ describe("App with child profiles", () => {
     expect(screen.getByTestId("child-row-child-2")).toHaveTextContent("Playing now");
     await user.click(screen.getByTestId("play-as-child-1"));
     expect(await screen.findByTestId("map-greeting")).toHaveTextContent("Mia");
+    await passGate(user); // a name changed in the hub shows on the picker
+    await user.click(screen.getByTestId("parent-open-name"));
+    const field = await screen.findByTestId("name-input");
+    await user.clear(field);
+    await user.type(field, "Mira");
+    await user.click(screen.getByTestId("name-save"));
+    await vi.waitFor(() => expect(screen.getByTestId("child-row-child-1")).toHaveTextContent("Mira"));
   });
 
   it("saves a setting changed while child 2 plays into child 2's database only", async () => {

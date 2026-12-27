@@ -456,16 +456,10 @@ export default function App() {
     void speakTextWithName(WELCOME_BACK.template, childName, nameAudio, WELCOME_BACK.speaker); // "Welcome back," + the name
   }, [ready, view, beat, childName, nameAudio, settings.audio]);
 
-  const handleExport = useCallback(async () => {
-    const text = await kids.exportText(); // every child on the device (snapshot v4)
-    if (!text) return;
-    const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "wonderlings-backup.json"; // never the child's name
-    a.click();
-    URL.revokeObjectURL(url);
-  }, [kids.exportText]);
+  // Who is playing and each child's name and grade can change in the hub, so the picker and the hub read them afresh.
+  useEffect(() => {
+    if (view === "who" || view === "parent") void kids.refreshKids();
+  }, [view, kids.refreshKids]);
 
   const handleRestoreFile = useCallback(async (file: File) => {
     const state = await kids.restore(JSON.parse(await file.text())); // v4: every child; older files: the playing child
@@ -612,7 +606,7 @@ export default function App() {
           onAddChild={() => setView("addChild")}
           onPlayAs={(id) => void playAs(id)}
           onChangeGrade={(id, grade) => void kids.setGrade(id, grade)}
-          onExport={handleExport}
+          onExport={() => void kids.downloadBackup()}
           onRestoreFile={handleRestoreFile}
           onBack={goHome}
           story={story}

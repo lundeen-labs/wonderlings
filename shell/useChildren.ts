@@ -1,7 +1,7 @@
 import { type RefObject, useCallback, useRef, useState } from "react";
 import type { IDBPDatabase } from "idb";
 import { DB_NAME, putNameAudio, putProfile, putSetting, type WonderlingsDB } from "../persistence/db";
-import { addChild as addChildRow, ensureFirstChild, FIRST_CHILD_ID, getActiveChild, listChildren, openChildDB, setActiveChild } from "../persistence/children";
+import { addChild as addChildRow, FIRST_CHILD_ID, getActiveChild, listChildren, openChildDB, setActiveChild } from "../persistence/children";
 import { putLearner } from "../persistence/learner";
 import type { ChildRow, GradePick } from "../persistence/learnerTypes";
 import { exportBackup, importBackup } from "../persistence/transferDevice";
@@ -30,7 +30,12 @@ export function useChildren(dbRef: RefObject<IDBPDatabase<WonderlingsDB> | null>
   /** Re-read the picker's list (after adding a child, a restore or a name or grade change). */
   const refreshKids = useCallback(async () => {
     const device = deviceRef.current;
-    if (device) setKids(await loadChildSummaries(device, await listChildren(device)));
+    if (!device) return;
+    try {
+      setKids(await loadChildSummaries(device, await listChildren(device)));
+    } catch (err) {
+      console.warn("Could not re-read the children (the app may be closing):", err); // never logs a name
+    }
   }, []);
 
   /** Boot: open everything. Returns the playing child's state and whether to ask who is playing (2+ children). */
@@ -111,12 +116,17 @@ export function useChildren(dbRef: RefObject<IDBPDatabase<WonderlingsDB> | null>
     if (deviceRef.current && dbRef.current) await saveChildSettings(deviceRef.current, dbRef.current, s);
   }, [dbRef]);
 
-  /** The whole device's backup file (every child), as JSON text. */
-  const exportText = useCallback(async (): Promise<string | null> => {
+  /** Download the whole device's backup file (every child, snapshot v4). The file name never holds a child's name. */
+  const downloadBackup = useCallback(async () => {
     const device = deviceRef.current;
-    if (!device) return null;
-    await ensureFirstChild(device);
-    return JSON.stringify(await exportBackup(device), null, 2);
+    if (!device) return;
+    const text = JSON.stringify(await exportBackup(device), null, 2);
+    const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "wonderlings-backup.json";
+    a.click();
+    URL.revokeObjectURL(url);
   }, []);
 
   /** Restore a backup file; returns the playing child's state, re-read. */
@@ -133,5 +143,5 @@ export function useChildren(dbRef: RefObject<IDBPDatabase<WonderlingsDB> | null>
     [dbRef, refreshKids],
   );
 
-  return { kids, activeId, boot, switchTo, addChild, setGrade, saveSettings, exportText, restore, refreshKids };
+  return { kids, activeId, boot, switchTo, addChild, setGrade, saveSettings, downloadBackup, restore, refreshKids };
 }
