@@ -1,7 +1,8 @@
-import { type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { CELEBRATE_MS_CALM, NARRATION_RATE, SHOW_PLAY_GUIDES } from "../core/constants";
 import type { Activity, CpaLevel } from "../core/types";
-import type { Grade } from "./kernel";
+import { gradeAnswer, type Answer, type Grade } from "./kernel"; // the one grader, used for the auto-commit check
+import { AutoCommitContext } from "./autoCommit"; // lets a correct, settled board answer by itself
 import { getRenderer } from "./registry";
 import { useActivityMachine } from "./useActivityMachine";
 import { FeedbackBeat } from "./feedback/FeedbackBeat";
@@ -239,6 +240,10 @@ export function ActivityPlayer({
   const machine = useActivityMachine({ activity, audioEnabled, reducedMotion, calmMode, beatHoldMs, beatMs, winSound, onAnswered, onComplete });
   const Renderer = getRenderer(activity.type);
   const { phase } = machine;
+  // While the player takes an attempt (waiting, or showing a hint), a board whose answer is correct answers by
+  // itself once it holds still (player/autoCommit.ts); in the celebration and after, nothing auto-commits.
+  const taking = phase.name === "awaitingAttempt" || phase.name === "hinting"; // the phases that accept a commit
+  const autoCheck = useMemo(() => (taking ? (a: Answer) => gradeAnswer(activity, a).correct : null), [taking, activity]); // the grader's verdict, or none
 
   // ---- the character director: lifecycle -> the spec's animation states ----
   const director = useCharacterDirector();
@@ -472,6 +477,7 @@ export function ActivityPlayer({
       {/* The board fills the room left below (or beside) the words. */}
       <div className={`relative flex min-h-0 min-w-0 flex-1 flex-col pt-2 ${wideBoard ? "short:pt-0" : "short:pt-1"}`}>
         <BoardFitContext.Provider value={boardRef}>
+        <AutoCommitContext.Provider value={autoCheck}>
           <div
             ref={boardRef}
             data-testid="board"
@@ -496,6 +502,7 @@ export function ActivityPlayer({
               />
             </FitToBox>
           </div>
+        </AutoCommitContext.Provider>
         </BoardFitContext.Provider>
 
       </div>

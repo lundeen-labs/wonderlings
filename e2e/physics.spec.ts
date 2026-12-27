@@ -41,9 +41,10 @@ test.describe("physics with motion on", () => {
   test("a dragged banana falls into its cell, settles exactly on it, and the physics frame loop stops", async ({ page }) => {
     await recordPhysics(page);
     await openWorldMap(page);
-    // The map's islands bob, so the region is opened from the keyboard rather than clicked.
-    await page.getByTestId("region-number_meadow").press("Enter");
-    await expect(page.getByTestId("board")).toBeVisible();
+    // Free play's basket: the same board and physics as a lesson, but ungraded, so a full basket does not answer by
+    // itself and move on (player/autoCommit.ts) while the landing is being measured.
+    await page.getByTestId("open-sandbox").click(); // free play
+    await pickSandboxBoard(page, "ten_frame"); // the basket board
 
     const piece = page.getByTestId("entity-node").first();
     const cell = page.locator("[data-snap-id]").first();
@@ -52,8 +53,9 @@ test.describe("physics with motion on", () => {
     if (!from || !to) throw new Error("piece or cell has no box");
     await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
     await page.mouse.down();
-    // Release a little above the cell: the banana falls the rest of the way.
-    await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2 - 30, { steps: 12 });
+    // Release a little above the cell (a third of its height, so it stays inside the catch radius however small the
+    // board is drawn): the banana falls the rest of the way.
+    await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2 - to.height / 3, { steps: 12 });
     await page.mouse.up();
 
     // The scene (and so the screen-reader label) changes at once.

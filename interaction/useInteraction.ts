@@ -26,6 +26,7 @@ import type { Answer } from "../player/kernel";
 import { createPointerStore, reducePointer, type PointerSample } from "./pointer";
 import { createArena, type Arena, type GestureThresholds, type HitResult } from "./arena";
 import type { DomBackendProps, PixiBackendProps, PointerHandlers } from "./backends/backend";
+import { useAutoCommit } from "../player/autoCommit"; // a correct, settled board answers by itself
 
 export interface UseInteractionOpts {
   reducedMotion: boolean;
@@ -183,6 +184,15 @@ export function useInteraction(
     onAnswer(scene.deriveAnswer(scene));
   }, [onAnswer, scene]);
 
+  // Answer by itself once the board is right and has held still (player/autoCommit.ts): only after the child has
+  // changed it, never mid-drag (a piece still in the hand waits; its drop is a change that restarts the wait).
+  const touched = version !== builtAt.current; // whether the child has changed the board
+  useAutoCommit(touched ? scene.deriveAnswer(scene) : null, version, touched, () => {
+    if (dragId.current !== null) return false; // a piece is still being carried: wait for its drop
+    commit(); // the same commit Done makes
+    return true; // answered
+  });
+
   /** Tap-to-place from a non-pointer surface (the stage's keyboard / click path). */
   const tap = useCallback(
     (entityId: string) => {
@@ -224,5 +234,5 @@ export function useInteraction(
     [scene, version, pointerHandlers, opts.reducedMotion, opts.calmMode],
   );
 
-  return { scene, version, domProps, pixiProps, commit, touched: version !== builtAt.current, pointerHandlers, tap };
+  return { scene, version, domProps, pixiProps, commit, touched, pointerHandlers, tap };
 }

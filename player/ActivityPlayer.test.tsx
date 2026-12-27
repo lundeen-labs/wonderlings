@@ -78,8 +78,6 @@ describe("ActivityPlayer", () => {
     vi.useFakeTimers();
     clearRenderers();
     registerRenderer("ten_frame_build", StubRenderer);
-    // Earlier keyboard tests leave the last input as the keyboard, which holds the beat open.
-    fireEvent.pointerDown(document.body);
     vi.mocked(speakPrompt).mockClear();
     vi.mocked(speakText).mockClear();
     vi.mocked(narrationDurationMs).mockReset().mockReturnValue(null);
@@ -132,15 +130,12 @@ describe("ActivityPlayer", () => {
     expect(screen.getByTestId("beat-continue")).toBeInTheDocument();
   });
 
-  it("on the keyboard the beat waits for Keep going instead of timing out", () => {
-    const onComplete = renderPlayer(vi.fn(), false);
-    fireEvent.keyDown(document.body, { key: "Enter" });
-    fireEvent.click(screen.getByText("right"));
-    act(() => { vi.advanceTimersByTime(FIRST_TRY_BEAT * 4); });
-    expect(onComplete).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByTestId("beat-continue"));
-    expect(onComplete).toHaveBeenCalledTimes(1);
-    fireEvent.pointerDown(document.body);
+  it("on the keyboard too, the beat moves on by itself: nobody has to press Next", () => { // proves a keyboard win advances on its own
+    const onComplete = renderPlayer(vi.fn(), false); // a fresh player
+    fireEvent.keyDown(document.body, { key: "Enter" }); // the child is on the keyboard
+    fireEvent.click(screen.getByText("right")); // a correct answer
+    act(() => { vi.advanceTimersByTime(FIRST_TRY_BEAT * 4); }); // well past the beat
+    expect(onComplete).toHaveBeenCalledTimes(1); // the next item came without a press
   });
 
   it("tap-to-continue advances immediately and onComplete fires exactly once", () => {
@@ -571,8 +566,6 @@ describe("ActivityPlayer — the jungle cast follows the lifecycle", () => {
     vi.useFakeTimers();
     clearRenderers();
     registerRenderer("ten_frame_build", StubRenderer);
-    // Earlier keyboard tests leave the last input as the keyboard, which holds the beat open.
-    fireEvent.pointerDown(document.body);
   });
 
   afterEach(() => {

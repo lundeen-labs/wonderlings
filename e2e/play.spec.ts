@@ -8,11 +8,22 @@ import {
 } from "./helpers";
 
 test.describe("playing a ten-frame activity", () => {
-  test("keyboard only: place every berry, press Done, reach the celebration", async ({ page }) => {
+  test("keyboard only: place every berry and the board celebrates by itself", async ({ page }) => {
     await startNumberMeadow(page);
-    await completeActivityByKeyboard(page);
-    // The beat is held on screen (the flashcard fix) and the board is locked while it plays.
-    await expect(page.getByTestId("board")).toHaveAttribute("data-celebrating", "true");
+    const locked = page.locator('[data-testid="board"][data-celebrating="true"]'); // the board, locked while the praise plays
+    const lockedSeen = locked.waitFor({ state: "attached", timeout: 15_000 }); // watched continuously from before the answer
+    await completeActivityByKeyboard(page); // the right berries; the board answers by itself
+    await lockedSeen; // the beat was held on screen (the flashcard fix) with the board locked under it
+  });
+
+  test("the right answer moves on by itself: no Done, no Next", async ({ page }) => { // auto-advance (Tyler, 2026-11-05)
+    await startNumberMeadow(page); // the first ten-frame item
+    const firstAsk = (await page.getByTestId("story-ask").innerText()).trim(); // what the guide asked
+    await placeByKeyboard(page, await askedCount(page)); // exactly the berries asked for, and no Done
+    // It answers by itself, the praise plays and ends on its own, and the next item is on screen. (The celebration
+    // itself can be over between two polls on a busy machine, so the test checks where the child ends up.)
+    await expect(page.getByTestId("story-ask")).not.toHaveText(firstAsk, { timeout: 20_000 }); // the next item, with no press
+    await expect(page.getByTestId("board")).not.toHaveAttribute("data-celebrating", "true"); // and it is ready to play
   });
 
   test("pointer: dragging one berry into a cell fills that cell", async ({ page }) => {

@@ -3,7 +3,6 @@ import { CELEBRATE_MS, CELEBRATE_MS_CALM } from "../core/constants";
 import type { Activity } from "../core/types";
 import { playSfx } from "../audio/sound";
 import { gradeAnswer, type Answer, type Grade } from "./kernel";
-import { lastInputWasKeyboard } from "./lastInput";
 import { initialPhase, reduceActivity, type ActivityPhase } from "./lifecycle";
 
 /**
@@ -98,8 +97,8 @@ export function useActivityMachine(args: {
     // The win's sound, as the beat opens (before the praise asks to speak, so the praise waits for its first notes).
     if (audioRef.current) playSfx(winSoundRef.current?.(phase.firstTry) ?? "correct");
     onAnsweredRef.current?.(phase.grade, phase.firstTry);
-    // On the keyboard the beat waits for "Keep going" (no time limit on reading the praise).
-    if (lastInputWasKeyboard()) return;
+    // Every win moves on by itself once the praise has been heard (Tyler, 2026-11-05: "They don't need to press
+    // next"), keyboard included; "Keep going" still ends the beat early, and the praise is spoken as well as shown.
     const baseMs =
       beatLengthRef.current?.(phase.firstTry) ?? (reducedMotion || calmMode ? CELEBRATE_MS_CALM : CELEBRATE_MS);
     const beatMs = Math.max(baseMs, beatHoldRef.current?.(phase.firstTry) ?? 0);

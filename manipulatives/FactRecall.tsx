@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import type { Activity } from "../core/types";
 import type { Answer, RendererProps } from "../player/kernel";
+import { useAutoCommit } from "../player/autoCommit"; // the right number, typed and left alone, answers by itself
 import { PALETTE } from "../game/palette";
 import { type NumberLook, NUMERAL_HALO, NumberShape, NumberShapeArt, numberLookFor } from "../game/padArt"; // each place's numbers: lily pads, clams, bubbles
 
@@ -110,6 +111,12 @@ export default function FactRecall({ activity, onAnswer, cpaLevel }: FactRecallP
     const value = input === "" ? -1 : parseInt(input, 10);
     onAnswer({ kind: "count", value } satisfies Answer);
   }, [onAnswer, input]);
+
+  // The right number typed and left alone a moment answers by itself (player/autoCommit.ts); a wrong one waits for Done.
+  useAutoCommit(input === "" ? null : { kind: "count", value: parseInt(input, 10) }, input, input !== "", () => {
+    handleDone(); // the same commit Done makes
+    return true; // answered
+  });
 
   const opSymbol = op === "+" ? "+" : "−";
   const look = numberLookFor(activity); // the place's numbers

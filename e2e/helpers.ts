@@ -97,12 +97,16 @@ export async function pressDoneByKeyboard(page: Page): Promise<void> {
   await page.keyboard.press("Enter");
 }
 
-/** Finish the current ten-frame correctly, keyboard only, and wait for the celebration beat. */
+/**
+ * Finish the current ten-frame correctly, keyboard only, and wait for the celebration beat. No Done press: a correct
+ * board answers by itself once it holds still (player/autoCommit.ts), as it does for a child.
+ */
 export async function completeActivityByKeyboard(page: Page): Promise<void> {
-  const count = await askedCount(page);
-  await placeByKeyboard(page, count);
-  await pressDoneByKeyboard(page);
-  await expect(page.locator('[data-feedback="celebrating"]')).toBeVisible();
+  const count = await askedCount(page); // how many the guide asked for
+  await placeByKeyboard(page, count); // place exactly that many
+  // locator.waitFor watches without backing off, so a short praise beat (reduced motion) is never missed between
+  // two polls the way expect's 100-250-500-1000 ms retries can miss it.
+  await page.locator('[data-feedback="celebrating"]').waitFor({ state: "visible", timeout: 10_000 }); // the board answered by itself
 }
 
 /** Read the grown-up gate's question ("What is 4 × 7?") and return its answer. */

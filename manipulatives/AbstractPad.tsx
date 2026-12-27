@@ -22,6 +22,7 @@
 import { useCallback, useMemo, useState } from "react";
 import type { RendererProps } from "../player/kernel";
 import DoneButton from "../game/DoneButton";
+import { useAutoCommit } from "../player/autoCommit"; // the right number, typed and left alone, answers by itself
 import { PALETTE } from "../game/palette";
 import { abstractSentence, answerFromEntry, spokenSentence } from "./abstractSentence";
 
@@ -85,6 +86,11 @@ export default function AbstractPad({
     if (entry === "" || celebrating) return;
     onAnswer(answerFromEntry(activity, Number.parseInt(entry, 10)));
   }, [activity, entry, celebrating, onAnswer]);
+  // The right number typed and left alone a moment answers by itself (player/autoCommit.ts); a wrong one waits for Done.
+  useAutoCommit(entry === "" ? null : answerFromEntry(activity, Number.parseInt(entry, 10)), entry, entry !== "" && !celebrating, () => {
+    commit(); // the same commit Done makes
+    return true; // answered
+  });
 
   const onKeyDown = (ev: React.KeyboardEvent) => {
     if (celebrating) return;

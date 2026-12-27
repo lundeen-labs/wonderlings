@@ -39,6 +39,9 @@ export const WORKED_EXAMPLE_THRESHOLD = 4;
  */
 export const CELEBRATE_MS = 1400;
 export const CELEBRATE_MS_CALM = 900;
+/** How long a correct board must stay still before it answers by itself (player/autoCommit.ts): long enough
+ * for a piece to land and for a child counting past the target to keep going, short enough to feel instant. */
+export const AUTO_COMMIT_SETTLE_MS = 900; // milliseconds of no change on a correct board before it commits
 
 export const BKT_DEFAULTS = {
   pInit: 0.2,
