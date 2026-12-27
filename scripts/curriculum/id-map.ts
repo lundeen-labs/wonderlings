@@ -1,5 +1,5 @@
 /**
- * How the activity table's names become the list's ids (design: k5 steps 1-2, section 1.3). Read only by
+ * How the activity table's names become the list's ids. Read only by
  * `import-activities.ts`. Rules, in order: keep an id that exists; reuse an existing id that teaches the same
  * standard (`REUSE`); rename a retired id (`RENAME`); give a brand-new id in a reading or science land its
  * subject prefix; otherwise keep the proposed id. A shipped id is never changed or dropped.
@@ -29,7 +29,7 @@ export const REUSE: Readonly<Record<string, string>> = {
   "cactus_garden.g3": "geometry.quadrilateral_kinds", // proposed geometry.families; 3.G.1, same place
   "coral_garden.g3": "multiplication.story_problems", // proposed stories.times_divide; 3.OA.3
   "warm_ledge.g2": "science.matter.heat_change", // proposed matter.undo; 2-PS1-4
-  "balance_bay.g3": "division.missing_factor", // proposed equality.times_unknown; 3.OA.4 (judgment call, see design)
+  "balance_bay.g3": "division.missing_factor", // proposed equality.times_unknown; 3.OA.4; a judgment call: the row frames it as an equation with a box, the charted id as division
 };
 
 /** Proposed ids that are retired ids: a retired id never comes back with a new meaning. */

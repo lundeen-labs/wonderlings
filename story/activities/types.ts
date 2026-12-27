@@ -1,7 +1,7 @@
 /**
  * The shape of one row of the K-5 activity list (`index.ts`): one activity, taught by one animal in its own
  * place at one grade. The fields follow the plan's table (`docs/curriculum/k5-activities.psv`) in order, with
- * the final skill id and the ids it also serves added (design: k5 steps 1-2, section 1.2).
+ * the final skill id and the ids it also serves added.
  */
 
 import type { ActivityGrade } from "../../core/grade";
@@ -41,7 +41,7 @@ export interface ActivityRow {
   /** The place's own guide, the one animal who teaches here (passed to the board as a value later). */
   animal: CastId;
   grade: ActivityGrade;
-  /** The final skill id: the table's proposal, or the existing id it maps to (design section 1.3). */
+  /** The final skill id: the table's proposal, or the existing id it maps to (`scripts/curriculum/id-map.ts`). */
   skill: SkillId;
   /** The table's proposed id, present only when the final id differs. */
   proposedSkill?: string;

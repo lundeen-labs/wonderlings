@@ -169,7 +169,7 @@ function renderFile(spec: (typeof LAND_FILES)[number], rows: readonly ActivityRo
   const count = rows.length === landTotal ? `its ${landTotal} activities` : `${rows.length} of its ${landTotal} activities`;
   return `/**
  * ${land?.name ?? spec.land}, ${span}: ${count}, from the K-5 table (\`docs/curriculum/k5-activities.psv\`).
- * Written by \`scripts/curriculum/import-activities.ts\`; this file is now the source. Ids: design section 1.3.
+ * Written by \`scripts/curriculum/import-activities.ts\`; this file is now the source. Id rules: \`scripts/curriculum/id-map.ts\`.
  */
 
 import type { ActivityRow } from "./types";
