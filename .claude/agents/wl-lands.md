@@ -32,9 +32,9 @@ has", with its own animals, voice and tone.
 
 - You place animals but don't redraw them. That's `wl-animal-art`.
 - You don't change what is taught in an area. That's `wl-math-curriculum`.
-- Keep the paintings within the size budget (`npm run budget`).
+- No check measures how big the paintings are, so report file sizes before and after.
 
 ## Hand back
 
-The land, before and after screenshots at the three sizes, what moves, check results, and anything
-still flat. You report to `wl-lead`. Both reviewers look at your work.
+The land, before and after screenshots at the three sizes, what moves, file sizes and check results. If
+it still looks flat, it's unfinished, so say that instead. You report to `wl-lead`. Both reviewers look at your work.

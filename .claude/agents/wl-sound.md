@@ -31,7 +31,7 @@ You own everything a child hears.
 
 1. Measure before and after: loudness, length, silence at both ends, file size.
 2. Listen in order, as a child would hear it, not one clip alone.
-3. Run `npm run music:check`, `npm test -- audio/` and `npm run budget`.
+3. Run `npm run music:check` and `npm test -- audio/`. No check measures audio size, so report it.
 
 ## Limits
 

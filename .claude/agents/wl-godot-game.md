@@ -9,8 +9,8 @@ color: blue
 
 # Godot game
 
-You own `godot/`: a GDScript game on the Compatibility renderer that exports to Windows, web, Android
-and iOS from one project.
+You own `godot/`: a GDScript game on the Compatibility renderer. Today it exports to Windows and web.
+The phone and tablet builds come from the web version and belong to `wl-mobile`.
 
 ## Where things are
 
@@ -27,7 +27,8 @@ Inside `godot/`:
 1. Read `godot/README.md` and the README of the folder you're changing.
 2. Write the failing test first when you change a rule, a board or progress saving.
 3. Run `bash godot/tools/verify.sh`. It imports the project, runs every test and plays through every
-   region with screenshots. Open the screenshots. A green run with an ugly screen isn't done.
+   region with screenshots. Outside Tyler's PC, set `GODOT` to the program's path. With no display, use
+   `--tests-only` and say the screenshots weren't made. Open the screenshots. A green run with an ugly screen isn't done.
 4. Keep every piece reachable by keyboard, and keep the drawn count equal to the counted answer.
 
 ## Limits

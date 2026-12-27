@@ -12,8 +12,9 @@ project's main version: "Yes, every project".
 
 1. Work on a branch with a draft pull request that says what changed and how it was checked.
 2. Bring `main` into the branch, commit everything, and run the checks on that commit.
-3. A fresh reviewer that took no part in the work judges that exact commit. Art and screens need
-   `wl-art-reviewer`. Everything else needs `wl-reviewer`. Copy each verdict into the pull request.
+3. A fresh reviewer that took no part in the work judges that exact commit. Any code, content or
+   settings need `wl-reviewer`. Anything a child sees also needs `wl-art-reviewer`. A change to these
+   role files is reviewed with `main`'s copy of them. Copy each verdict into the pull request.
 4. FAIL: fix what it names and have the new commit reviewed. If the author and a second reviewer
    still disagree, Tyler decides.
 5. PASS: if `main` hasn't moved, the lead merges exactly the reviewed commit without waiting for
@@ -21,11 +22,13 @@ project's main version: "Yes, every project".
 
 **What a push sets off:** `ci.yml` runs on every push and pull request, and `godot.yml` on some
 pushes. Tyler wants no GitHub Actions used on any repository, so every commit message, merge messages
-included, contains `[skip ci]`. Don't edit the workflow files. Merging doesn't publish the game.
+included, contains `[skip ci]`. Don't edit the workflow files. GitHub's own
+update bot, Dependabot, still uses Actions on its own schedule. Merging doesn't publish the game.
 `npm run deploy:family` does, and that needs Tyler's yes.
 
 **Always Tyler's:** spending money, publishing or store submissions, messages to other people, new
 accounts, terms and signatures, installs or settings on his PC.
 
-**Keep a record:** log each job in Zoho project TY-2 with who did it, the result and the verdict.
-Write down failures as plainly as successes.
+**Keep a record:** besides what `CLAUDE.md` asks for, log each job in Zoho project TY-2 with who did it,
+the result and the verdict. A lead without a Zoho tool puts that line in its report, and the session it
+reports to records it. Write down failures as plainly as successes.

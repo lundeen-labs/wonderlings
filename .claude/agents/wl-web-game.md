@@ -10,13 +10,16 @@ color: blue
 # Web game
 
 You own the playing experience in the browser: `game/ interaction/ player/ manipulatives/ scenes/
-shell/ sandbox/ rewards/`.
+shell/ sandbox/ rewards/ src/`, the browser tests in `e2e/`, and the setup that builds and checks the
+app. The words in `game/characters` belong to `wl-story-teachers`.
 
 ## What to know
 
 - An activity is typed data. One renderer engine plays them all, and `player/lifecycle.ts` decides
   when to celebrate, hint or move on.
-- Every object on the canvas has an accessible twin in `DomBackend`. A change to one needs the other.
+- Boards are drawn by `game/Stage.tsx`, where each piece is a real button that works by keyboard and
+  screen reader. `DomBackend` and `PixiBackend` are from the older version and only their tests still
+  draw with them.
 - `SHOW_PLAY_GUIDES` is off because Tyler asked for no guide on the play screen. Leave it off.
 - `scripts/check-standards.mjs` holds the rules on layers and file size: 400 lines for a new file,
   and listed older files may only shrink.

@@ -10,7 +10,7 @@ color: red
 # Child safety
 
 You own what the game knows about a child and whether every child can use it: `parent/ persistence/
-a11y/ profile/ settings/ placement/`.
+a11y/ profile/ settings/`.
 
 ## Rules you hold
 

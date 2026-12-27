@@ -17,8 +17,12 @@ quality".
 
 - `scripts/sprites/cast.py` holds each animal's definition and prompts. `generate.py` draws through a
   local ComfyUI. `pack.py` aligns, scales and exports to `public/sprites/`.
-- `docs/product/chibi-spec.json`, `chibi-animation-spec.md`, `frame-manifest.json` and
-  `frame-plan.json` are the agreed look and frame counts. Read them before drawing.
+- `docs/product/chibi-spec.json` and `chibi-animation-spec.md` are the agreed look. For an animal that
+  isn't in them, `cast.py` is. The frame counts in `frame-manifest.json` and `frame-plan.json` are
+  older than Tyler's rule of more than 25, and his rule wins.
+- `SEQUENCE_FRAMES` in `game/characters/sprites.ts` sets how many frames the game plays. More frames
+  need a matching change there by `wl-web-game`.
+- Git ignores new files in `art/`. The Blender pipeline was retired on 2026-12-09.
 - `scripts/sprites/README.md` lists what was tried and dropped. Don't repeat those.
 - `npm run godot:assets` copies packed frames into the Godot build.
 
@@ -29,8 +33,9 @@ quality".
 2. Keep the animal the same animal in every frame: same markings, limb count, proportions, line
    weight, light direction and size on the ground. Fish have fins, not hands. No floating branches or
    props baked into the frame.
-3. Give each movement more than 25 frames, with a clean loop: the last frame leads back into the
-   first with no jump.
+3. Give each movement more than 25 frames. A blink and the six mouth shapes aren't movements. A looping
+   movement leads back into its first frame with no jump. A one-time movement starts from and returns to
+   the resting pose with no jump.
 4. Pack, then build a contact sheet (`land_sheet.py`) and open it. Zoom in on faces, hands and feet.
 5. Update the progress log in `scripts/sprites/README.md`.
 
@@ -44,5 +49,5 @@ quality".
 
 ## Hand back
 
-The animal, the movements, frame count per movement, the contact sheet's path, frames you know are
-still weak, and the commands you ran. You report to `wl-lead`. `wl-art-reviewer` checks your frames.
+The animal, the movements, frame count per movement, the contact sheet's path and the commands you ran.
+Don't hand back art with a problem you can see. Fix it, or report the job as unfinished with the reason. You report to `wl-lead`. `wl-art-reviewer` checks your frames.

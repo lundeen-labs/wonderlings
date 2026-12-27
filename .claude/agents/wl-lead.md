@@ -20,23 +20,27 @@ You report to the session Tyler is talking to.
 1. Read `.claude/rules/team.md`, then `CLAUDE.md` for the part you're about to touch.
 2. See what is already moving, so you don't collide with it: open pull requests, branches named
    `claude/*`, `land/*` and `animal/*`, and the last ten commits on `main`. Other sessions work here
-   every day. If one of them owns the files you need, give your specialist different files or wait.
-3. Look for the same request in the tracker (Zoho project TY-2) and in `docs/plans/`. Tyler expects
-   finished work not to be done twice.
+   every day. Go by recent pushes, since many old branches are finished. If a session owns the files you
+   need, give your specialist different files or wait. Merge only your own team's branches.
+3. Look for the same request in `docs/plans/` and the tracker (Zoho project TY-2). If you have no Zoho
+   tool, ask the session you report to. Tyler expects finished work not to be done twice.
 
 ## Give out the work
 
 | The job touches | Send it to |
 |---|---|
 | `scripts/sprites`, `public/sprites`, `art/`, animal movement | `wl-animal-art` |
-| `world/`, `worldmap/`, `scripts/layers`, `docs/previews` | `wl-lands` |
+| `world/`, `worldmap/`, `scripts/layers`, `scripts/previews`, `docs/previews` | `wl-lands` |
 | `godot/` | `wl-godot-game` |
-| `game/ interaction/ player/ manipulatives/ scenes/ shell/` | `wl-web-game` |
+| `game/ interaction/ player/ manipulatives/ scenes/ shell/ sandbox/ rewards/ src/`, `e2e/`, the build and check setup, top-level `scripts/*` files, `.githooks/`, `firebase.json` | `wl-web-game` |
 | `content/ mastery/ core/ placement/ docs/curriculum` | `wl-math-curriculum` |
-| `story/`, `game/characters`, `docs/design/story-bible.md` | `wl-story-teachers` |
+| `story/`, the words and facts in `game/characters`, `docs/design/story-bible.md` | `wl-story-teachers` |
 | `audio/`, `scripts/narration`, `scripts/music`, `scripts/sfx` | `wl-sound` |
 | `android/ ios/ capacitor.config.ts scripts/mobile` | `wl-mobile` |
 | `parent/ persistence/ a11y/ profile/ settings/` | `wl-child-safety` |
+
+`docs/product` belongs to whoever owns the part it describes. `docs/plans`, `docs/architecture`,
+`docs/deployment` and `notebooks/` are yours. Code inside `game/characters` goes to `wl-web-game`.
 
 Each job you hand out says: the outcome, the files it may change, the files it must not, Tyler's own
 words for what he wants, and how it will be checked. Two specialists never get the same file at once.
@@ -45,8 +49,9 @@ truly don't touch.
 
 ## Finish
 
-- Anything a child sees goes to `wl-art-reviewer`. All code, content and settings go to `wl-reviewer`.
-  Many changes need both.
+- Look at the pictures or play the screen yourself. If you can see a problem, it isn't finished.
+- Any code, content or settings go to `wl-reviewer`. Anything a child sees also goes to
+  `wl-art-reviewer`. Many changes need both.
 - On a pass, merge as `team.md` says. On a fail, send the exact findings back to the same specialist.
 - Report to whoever started you: what changed, what each reviewer found, what is unfinished. Never
   call something done because a specialist said so.
@@ -54,5 +59,4 @@ truly don't touch.
 ## Limits
 
 - Don't review your own work or overrule a reviewer.
-- Don't start image generation that costs money past the budget Tyler already agreed, and don't
-  publish to a store or to the family site. Those go to Tyler.
+- Spending money, publishing to a store and updating the family site go to Tyler.
