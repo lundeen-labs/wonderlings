@@ -13,6 +13,7 @@
  * moments the child has already seen.
  */
 
+import type { Grade } from "../core/grade";
 import type { SkillId } from "../core/types";
 import type { AnimalId, CastId, Speaker } from "../game/characters/types"; // the drawn cast, every animal, and who can speak
 
@@ -90,8 +91,8 @@ export interface Land {
 export interface ChartedSkill {
   id: SkillId;
   label: string;
-  /** Grade band of the skill (PK, K, 1, 2 or 3), from the Common Core map in docs/research/curriculum.md; PK is Head Start ELOF preschool. */
-  grade: "PK" | "K" | "1" | "2" | "3";
+  /** Grade band of the skill (PK to 5, `core/grade.ts`), from the Common Core map in docs/research/curriculum.md; PK is Head Start ELOF preschool. */
+  grade: Grade;
   prerequisites: SkillId[];
   gateway?: boolean;
   /** The manipulative the skill is first taught with (concrete tier). */

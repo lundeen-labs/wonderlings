@@ -36,9 +36,10 @@
  * finale still waits on hundreds and on subtracting within 100 without a second flag.
  */
 
+import type { Grade } from "../core/grade";
 import type { ChartedSkill } from "./types";
 
-const s = (id: string, label: string, grade: ChartedSkill["grade"], prerequisites: string[], tool: string, gateway = false): ChartedSkill => ({
+const s = (id: string, label: string, grade: Grade, prerequisites: string[], tool: string, gateway = false): ChartedSkill => ({
   id,
   label,
   grade,

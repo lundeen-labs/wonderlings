@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { GRADE_RANK, GRADES } from "../core/grade"; // grade order, PK to 5
 import { ANIMALS, castInfo } from "../game/characters/roster"; // every animal's card and role
 import { JUNGLE_IDS } from "../game/characters/types"; // the ten drawn spec animals
 import { SKILL_DAG } from "../mastery/dag";
@@ -272,23 +273,21 @@ describe("the charted curriculum fixes (2026-12-25, docs/curriculum/land-alignme
     expect(charted.get("geometry.compose")).toMatchObject({ grade: "K", prerequisites: ["geometry.shapes_2d"] });
     expect(charted.get("reading.pa.segment")?.grade).toBe("1"); // RF.1.2.d only
     for (const id of ["number_sense.subitize", "number_sense.match", "patterns.repeat", "patterns.extend_create"]) expect(SKILL_DAG[id], id).toBeDefined(); // live PK skills (main's graph)
-    for (const s of CHARTED_SKILLS) expect(["PK", "K", "1", "2", "3"], s.id).toContain(s.grade);
+    for (const s of CHARTED_SKILLS) expect(GRADES, s.id).toContain(s.grade);
   });
 
   it("never makes a skill need a prerequisite of a later grade", () => {
-    const rank = { PK: 0, K: 1, "1": 2, "2": 3, "3": 4 } as const;
     for (const s of CHARTED_SKILLS) {
       for (const pre of s.prerequisites) {
         const p = charted.get(pre); // live SKILL_DAG nodes carry no grade; they are all PK-2 Jungle skills
-        if (p) expect(rank[p.grade], `${s.id} (${s.grade}) needs ${pre} (${p.grade})`).toBeLessThanOrEqual(rank[s.grade]);
+        if (p) expect(GRADE_RANK[p.grade], `${s.id} (${s.grade}) needs ${pre} (${p.grade})`).toBeLessThanOrEqual(GRADE_RANK[s.grade]);
       }
     }
   });
 
   it("lists each place's skills in grade order", () => {
-    const rank = { PK: 0, K: 1, "1": 2, "2": 3, "3": 4 } as const;
     for (const p of LANDS.flatMap((l) => l.places)) {
-      const grades = p.skills.map((id) => charted.get(id)).filter((s) => s !== undefined).map((s) => rank[s.grade]);
+      const grades = p.skills.map((id) => charted.get(id)).filter((s) => s !== undefined).map((s) => GRADE_RANK[s.grade]);
       expect(grades, p.id).toEqual([...grades].sort((a, b) => a - b));
     }
   });
