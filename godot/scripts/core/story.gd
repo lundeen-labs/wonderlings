@@ -21,6 +21,7 @@ static func region_by_type(a: Dictionary) -> String:
 		"ten_frame_build":
 			return "place_valley" if a.target > 10 else "number_meadow"
 		"number_line_jump":
+			# Leap Frog crosses ten at Lily Pond; the grove's vines stay within 10.
 			return "fact_forest" if a.target > 10 else "number_meadow"
 		"compare_quantity":
 			return "number_meadow"
@@ -55,7 +56,7 @@ static func ask(a: Dictionary) -> String:
 		"ten_frame_build":
 			if a.target > 10:
 				return "Let's fill my crates with %d nuts together. Ten nuts fill one crate." % a.target
-			if a.get("layout", "") == "chain":
+			if is_chain(a):
 				return "Ooh! A barrel of monkeys! Hook %d %s onto the branch!" % [a.target, _plural(a.target, "monkey", "monkeys")]
 			return "Ooh, bananas! Put %d %s in my basket!" % [a.target, _plural(a.target, "banana", "bananas")]
 		"make_ten":
@@ -97,7 +98,7 @@ static func praise(a: Dictionary, first_try: bool) -> String:
 		"ten_frame_build":
 			if a.target > 10:
 				return lead + "You filled the crates with %d nuts, one at a time!" % a.target
-			if a.get("layout", "") == "chain":
+			if is_chain(a):
 				return lead + "You hooked %d %s, one at a time!" % [a.target, _plural(a.target, "monkey", "monkeys")]
 			return lead + "You put in %d %s, one at a time!" % [a.target, _plural(a.target, "banana", "bananas")]
 		"make_ten":
@@ -123,6 +124,16 @@ static func praise(a: Dictionary, first_try: bool) -> String:
 		"fact_recall":
 			return lead + "%d %s %d = %d!" % [a.a, a.op, a.b, fact_value(a)]
 	return lead + "You did it!"
+
+
+## Leap Frog (web numberLineTheme "pond"): a hop that lives at Lily Pond, past 10.
+static func is_leap(a: Dictionary) -> bool:
+	return a.type == "number_line_jump" and region_by_type(a) == "fact_forest"
+
+
+## Barrel of Monkeys (web layout "chain"): a Banana Grove ten-frame built as chains of monkeys.
+static func is_chain(a: Dictionary) -> bool:
+	return a.type == "ten_frame_build" and str(a.get("layout", "")) == "chain"
 
 
 static func fact_value(a: Dictionary) -> int:

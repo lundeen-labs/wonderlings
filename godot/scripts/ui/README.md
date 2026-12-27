@@ -9,6 +9,7 @@ Control nodes and themes powering the Godot app shell, world map, region cards, 
 - `region_card.gd`, `region_card.gd.uid` — Legacy region progress card widget preserved for reference.
 - `activity_screen.gd`, `activity_screen.gd.uid` — Hosts painted Jungle backdrops, boards, hint ladder, and celebration beats.
 - `place_guide.gd`, `place_guide.gd.uid` — The animal of the place being played (no companion), animated and honoring reduced motion.
+- `animal_actor.gd`, `animal_actor.gd.uid` — `AnimalActor`: any animal's idle routine and signature action (painted frames or a chibi stand-in).
 - `grown_ups.gd`, `grown_ups.gd.uid` — Parental gate and accessibility settings panel (including `play_motion`).
 - `ui_theme.gd`, `ui_theme.gd.uid` — Accessible high-contrast theme builder in GDScript.
 

@@ -6,7 +6,7 @@ Automation utilities for bundle budgeting, coding standards & SOLID verification
 
 - **Quality & Standards**: `check-bundle-budget.mjs`, `check-standards.mjs`, `check-standards.d.mts`, `check-standards.test.ts`, `check-commit-msg.mjs`, `check-commit-msg.d.mts`, `setup-hooks.mjs`, `setup-hooks.d.mts`, `verify-fast.mjs`
 - **Cross-Engine Data & Asset Export**: `export-godot-data.ts`, `godot-data.ts`, `godot-data.test.ts`, `sync-godot-assets.mjs`
-- **Pipeline Subfolders**: `layers/`, `mobile/`, `music/`, `narration/`, `previews/`, `sfx/`, `sprites/`
+- **Pipeline Subfolders**: `docs/`, `layers/`, `mobile/`, `music/`, `narration/`, `previews/`, `sfx/`, `sprites/`
 
 ## Tried, Superseded & Do-Not-Duplicate
 

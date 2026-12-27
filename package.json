@@ -31,7 +31,9 @@
     "mobile:android": "cap open android",
     "mobile:ios": "cap open ios",
     "deploy:family": "node scripts/mobile/deploy-family.mjs",
-    "check:fit": "npx vite build && node scripts/mobile/fit-check.mjs"
+    "check:fit": "npx vite build && node scripts/mobile/fit-check.mjs",
+    "docs:chibi": "node scripts/docs/build-chibi-spec.mjs",
+    "sprites:test": "node scripts/sprites/run-python-tests.mjs"
   },
   "dependencies": {
     "@capacitor/android": "8.6.0",

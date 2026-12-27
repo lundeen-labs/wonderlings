@@ -3,7 +3,7 @@ extends RefCounted
 ## Every activity as plain data — the same item families, ids and skill tags as the
 ## web build (content/generators.ts). An activity is a Dictionary:
 ##   {id, type, skills: Array[String], ...type fields}
-## Types: ten_frame_build {target, frames}, make_ten {addend},
+## Types: ten_frame_build {target, frames, layout?: "chain"}, make_ten {addend},
 ##        number_line_jump {start, target}, base_ten_compose {value},
 ##        balance_equation {left: {a, op, b} | int, right: {a, op, b} | int,
 ##                          missing: "left"|"right"|"neither", unknown?: "left"|"right"},
@@ -37,9 +37,12 @@ static func ten_frame_items() -> Array:
 			else ("number_sense.cardinality" if target <= 10 else "place_value.teen")
 		out.append({"id": "ten_frame_build:%d" % target, "type": "ten_frame_build",
 			"target": target, "frames": 2 if target > 10 else 1, "skills": [skill]})
+		# Barrel of Monkeys beside the basket at the same size: the same count, built as two
+		# chains of five monkeys hooked from a branch (Banana Grove's own game, same grading).
 		if target >= 3 and target <= 10:
 			out.append({"id": "ten_frame_build:chain-%d" % target, "type": "ten_frame_build",
-				"target": target, "frames": 1, "layout": "chain", "skills": [skill]})
+				"target": target, "frames": 1, "layout": "chain",
+				"skills": ["number_sense.count" if target <= 5 else "number_sense.cardinality"]})
 	return out
 
 

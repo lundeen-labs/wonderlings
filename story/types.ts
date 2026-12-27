@@ -45,7 +45,7 @@ export interface Place {
   stage: string;
   /** What in the place is the math: the props the favours are made of. */
   props: string;
-  /** The skills practised here, one to five, in teaching order (world-design §3 gives Toucan Treetops five). */
+  /** The skills practised here, one to six, in teaching order (Kite Ridge and Baobab Bridge carry six since 2026-12-25). */
   skills: SkillId[];
   /** The adventure: what the place needs, and what changes when the child has helped. */
   need: string;
@@ -90,8 +90,8 @@ export interface Land {
 export interface ChartedSkill {
   id: SkillId;
   label: string;
-  /** Grade band of the skill (K, 1, 2 or 3), from the Common Core map in docs/research/curriculum.md. */
-  grade: "K" | "1" | "2" | "3";
+  /** Grade band of the skill (PK, K, 1, 2 or 3), from the Common Core map in docs/research/curriculum.md; PK is Head Start ELOF preschool. */
+  grade: "PK" | "K" | "1" | "2" | "3";
   prerequisites: SkillId[];
   gateway?: boolean;
   /** The manipulative the skill is first taught with (concrete tier). */

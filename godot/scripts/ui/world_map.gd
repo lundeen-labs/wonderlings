@@ -19,7 +19,6 @@ var notice: Label
 var found_label: Label
 var zone_button: Button
 var _notice_card: PanelContainer
-var _newton: JungleCharacter
 
 
 func _ready() -> void:
@@ -53,9 +52,6 @@ func _build_header() -> void:
 	title.add_theme_font_size_override("font_size", 24)
 	title.add_theme_color_override("font_color", Art.INK)
 	row.add_child(title)
-
-	_newton = JungleCharacter.new().setup("newton", 34.0, Color(0.42, 0.55, 0.36), false)
-	row.add_child(_newton)
 
 	var sub := Label.new()
 	sub.text = "Tap a place to play!"

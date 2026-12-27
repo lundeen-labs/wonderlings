@@ -17,7 +17,7 @@
    "name": "Beaker",
    "species": "Monkey",
    "land": "jungle",
-   "land_name": "Mathlings Jungle",
+   "land_name": "Wonderlings Jungle",
    "sequences": [
     {
      "name": "base",
@@ -516,7 +516,7 @@
    "name": "Rhythm",
    "species": "Frog",
    "land": "jungle",
-   "land_name": "Mathlings Jungle",
+   "land_name": "Wonderlings Jungle",
    "sequences": [
     {
      "name": "base",
@@ -1015,7 +1015,7 @@
    "name": "Atlas",
    "species": "Gorilla",
    "land": "jungle",
-   "land_name": "Mathlings Jungle",
+   "land_name": "Wonderlings Jungle",
    "sequences": [
     {
      "name": "base",
@@ -1514,7 +1514,7 @@
    "name": "Pixel",
    "species": "Chameleon",
    "land": "jungle",
-   "land_name": "Mathlings Jungle",
+   "land_name": "Wonderlings Jungle",
    "sequences": [
     {
      "name": "base",

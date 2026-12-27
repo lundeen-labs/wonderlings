@@ -1,0 +1,4492 @@
+{
+ "animals": [
+  {
+   "id": "beaker",
+   "body": {
+    "color": "#8B5A2B",
+    "belly": "#F3DDB3",
+    "accent": "#3A7BD5",
+    "shape": "round"
+   },
+   "prop": {
+    "label": "Bananas",
+    "color": "#F5D033",
+    "shape": "oval"
+   },
+   "idle": [
+    {
+     "beat": "Scratches his head and spots a banana in a basket",
+     "motion": "tilt_left",
+     "prop": "none",
+     "effect": "question"
+    },
+    {
+     "beat": "Pulls his goggles down and peers at it very closely",
+     "motion": "lean_forward",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Pushes the goggles up with a silent 'Ooh!'",
+     "motion": "stretch",
+     "prop": "none",
+     "effect": "exclaim"
+    },
+    {
+     "beat": "Does a little double-bounce of excitement",
+     "motion": "bounce",
+     "prop": "none",
+     "effect": "sparkles"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Grabs three bananas from a basket",
+     "motion": "crouch",
+     "prop": "appear",
+     "effect": "none"
+    },
+    {
+     "beat": "Juggles them in a high arc, tongue poking out in concentration",
+     "motion": "sway",
+     "prop": "juggle",
+     "effect": "none"
+    },
+    {
+     "beat": "Catches one mid-air with his curly tail",
+     "motion": "stretch",
+     "prop": "catch",
+     "effect": "exclaim"
+    },
+    {
+     "beat": "Drops all three neatly back in the basket and flashes a big grin",
+     "motion": "nod",
+     "prop": "drop",
+     "effect": "sparkles"
+    }
+   ]
+  },
+  {
+   "id": "rhythm",
+   "body": {
+    "color": "#7ED957",
+    "belly": "#EAF7C8",
+    "accent": "#F2A900",
+    "shape": "round"
+   },
+   "prop": {
+    "label": "Lily pads",
+    "color": "#2E8B57",
+    "shape": "leaf"
+   },
+   "idle": [
+    {
+     "beat": "Taps his foot on his giant lily pad: plip, plop",
+     "motion": "bounce",
+     "prop": "none",
+     "effect": "notes"
+    },
+    {
+     "beat": "His throat bubble puffs in and out twice",
+     "motion": "puff",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Sways side to side with his eyes closed",
+     "motion": "sway",
+     "prop": "none",
+     "effect": "notes"
+    },
+    {
+     "beat": "Opens his eyes with a wink",
+     "motion": "tilt_right",
+     "prop": "none",
+     "effect": "sparkles"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Crouches and wiggles his bottom",
+     "motion": "wiggle",
+     "prop": "appear",
+     "effect": "none"
+    },
+    {
+     "beat": "Hops pad to pad along the row of five, each pad bobbing with a ripple and a soft drum note",
+     "motion": "hop",
+     "prop": "hold",
+     "effect": "ripple"
+    },
+    {
+     "beat": "Lands on the last pad with a spin",
+     "motion": "spin",
+     "prop": "hold",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "Bounces back to his giant lily pad and strikes a pose: 'Hop, hop, hooray!'",
+     "motion": "jump",
+     "prop": "hide",
+     "effect": "notes"
+    }
+   ]
+  },
+  {
+   "id": "atlas",
+   "body": {
+    "color": "#3E3E44",
+    "belly": "#9A9AA2",
+    "accent": "#C9CCD1",
+    "shape": "round"
+   },
+   "prop": {
+    "label": "Bamboo tens",
+    "color": "#C8B560",
+    "shape": "stick"
+   },
+   "idle": [
+    {
+     "beat": "Sits back on the ledge and picks up a single nut",
+     "motion": "crouch",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Turns it over and sniffs it gently",
+     "motion": "tilt_left",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Sets it carefully on a small pile",
+     "motion": "lean_forward",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Pats his tummy and gives a slow content nod",
+     "motion": "nod",
+     "prop": "none",
+     "effect": "hearts"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Lifts a bamboo bundle of ten and sets it on top of his tower",
+     "motion": "stretch",
+     "prop": "appear",
+     "effect": "none"
+    },
+    {
+     "beat": "Steps back and looks it up and down",
+     "motion": "lean_back",
+     "prop": "hold",
+     "effect": "question"
+    },
+    {
+     "beat": "Stands tall and thumps his chest softly, pok-pok-pok, little sparkle rings puffing off",
+     "motion": "puff",
+     "prop": "hold",
+     "effect": "ripple"
+    },
+    {
+     "beat": "A few leaves drift down; he grins and gives the tower a thumbs-up",
+     "motion": "nod",
+     "prop": "hold",
+     "effect": "sparkles"
+    }
+   ]
+  },
+  {
+   "id": "pixel",
+   "body": {
+    "color": "#8FE3C4",
+    "belly": "#E4F8EF",
+    "accent": "#F59AC0",
+    "shape": "tiny"
+   },
+   "prop": {
+    "label": "Log seesaw",
+    "color": "#8B6B47",
+    "shape": "stick"
+   },
+   "idle": [
+    {
+     "beat": "Left eye looks at the seesaw, right eye at the river",
+     "motion": "tilt_left",
+     "prop": "none",
+     "effect": "question"
+    },
+    {
+     "beat": "Both eyes snap to the front and blink",
+     "motion": "freeze",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "A colour ripple passes over him until he matches the mossy rock",
+     "motion": "wobble",
+     "prop": "none",
+     "effect": "ripple"
+    },
+    {
+     "beat": "His tail curls tighter, content",
+     "motion": "squash",
+     "prop": "none",
+     "effect": "none"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "A round, smiling cartoon fly lands on the high end of the log seesaw",
+     "motion": "peek",
+     "prop": "appear",
+     "effect": "none"
+    },
+    {
+     "beat": "Pixel creeps out along the log; it tips level under him and he holds perfectly still, both eyes locked on",
+     "motion": "freeze",
+     "prop": "hold",
+     "effect": "none"
+    },
+    {
+     "beat": "Thwip! His tongue zips out in a springy curl and snaps back",
+     "motion": "stretch",
+     "prop": "hold",
+     "effect": "exclaim"
+    },
+    {
+     "beat": "Cheeks puff in a cute gulp, then a big happy blink as his colours flash pink",
+     "motion": "puff",
+     "prop": "hold",
+     "effect": "sparkles"
+    }
+   ]
+  },
+  {
+   "id": "palette",
+   "body": {
+    "color": "#1F1F24",
+    "belly": "#FFFFFF",
+    "accent": "#FF8A1F",
+    "shape": "round"
+   },
+   "prop": {
+    "label": "Feather prints",
+    "color": "#2F6FDE",
+    "shape": "leaf"
+   },
+   "idle": [
+    {
+     "beat": "Hops sideways along the painted perch",
+     "motion": "hop",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Spots a paint drip on her beak and wipes it with a wing",
+     "motion": "tilt_left",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Fluffs up into a perfectly round ball",
+     "motion": "puff",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Shakes out with a happy flutter",
+     "motion": "wiggle",
+     "prop": "none",
+     "effect": "sparkles"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Dips her beak tip in a squashed berry",
+     "motion": "lean_forward",
+     "prop": "appear",
+     "effect": "none"
+    },
+    {
+     "beat": "Dabs feather prints along the perch: red, blue, red, blue",
+     "motion": "nod",
+     "prop": "hold",
+     "effect": "none"
+    },
+    {
+     "beat": "Stops, tilts her head: what comes next?",
+     "motion": "tilt_right",
+     "prop": "hold",
+     "effect": "question"
+    },
+    {
+     "beat": "Dabs the next red feather, then bows with a wing flourish as little colour sparkles pop off the perch",
+     "motion": "lean_forward",
+     "prop": "hold",
+     "effect": "sparkles"
+    }
+   ]
+  },
+  {
+   "id": "zen",
+   "body": {
+    "color": "#C9A77C",
+    "belly": "#F1E3C8",
+    "accent": "#6BAA4F",
+    "shape": "long"
+   },
+   "prop": {
+    "label": "Coconut",
+    "color": "#7A5230",
+    "shape": "circle"
+   },
+   "idle": [
+    {
+     "beat": "Rocks very slowly in the hammock",
+     "motion": "sway",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Takes a long breath in; her belly puffs up",
+     "motion": "puff",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Breathes out with a sigh, eyes closing",
+     "motion": "sleepy",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Gives a tiny slow wave without opening her eyes",
+     "motion": "tilt_right",
+     "prop": "none",
+     "effect": "hearts"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "A coconut drops softly from the tree",
+     "motion": "idle",
+     "prop": "drop",
+     "effect": "none"
+    },
+    {
+     "beat": "Zen reaches out very, very slowly",
+     "motion": "stretch",
+     "prop": "hold",
+     "effect": "none"
+    },
+    {
+     "beat": "The coconut lands gently in her hammock and rocks it",
+     "motion": "sway",
+     "prop": "catch",
+     "effect": "none"
+    },
+    {
+     "beat": "She hugs it, rolls slowly to hang upside down holding it, and smiles",
+     "motion": "flip",
+     "prop": "hold",
+     "effect": "hearts"
+    }
+   ]
+  },
+  {
+   "id": "echo",
+   "body": {
+    "color": "#E0322B",
+    "belly": "#FFFFFF",
+    "accent": "#2C6FD1",
+    "shape": "winged"
+   },
+   "prop": {
+    "label": "Hollow log",
+    "color": "#8A5A33",
+    "shape": "oval"
+   },
+   "idle": [
+    {
+     "beat": "Shuffles along her branch above the hollow log",
+     "motion": "dash_left",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Tilts her head, listening to the birdsong",
+     "motion": "tilt_left",
+     "prop": "none",
+     "effect": "notes"
+    },
+    {
+     "beat": "Bobs her head to it twice",
+     "motion": "nod",
+     "prop": "none",
+     "effect": "notes"
+    },
+    {
+     "beat": "Preens one wing feather and settles",
+     "motion": "squash",
+     "prop": "none",
+     "effect": "none"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Hops onto the hollow log and says 'Above! Above!', beak moving",
+     "motion": "hop",
+     "prop": "appear",
+     "effect": "exclaim"
+    },
+    {
+     "beat": "Flutters up and sets a feather on the branch above the log",
+     "motion": "jump",
+     "prop": "hold",
+     "effect": "none"
+    },
+    {
+     "beat": "Says 'Below! Below!' and tucks a berry in the hollow under the log, her words bouncing back smaller from the trees",
+     "motion": "crouch",
+     "prop": "hold",
+     "effect": "ripple"
+    },
+    {
+     "beat": "Claps her wings as the feather and the berry give a little sparkle in their places",
+     "motion": "bounce",
+     "prop": "hold",
+     "effect": "sparkles"
+    }
+   ]
+  },
+  {
+   "id": "sage",
+   "body": {
+    "color": "#E3A940",
+    "belly": "#F6E6C4",
+    "accent": "#5B4632",
+    "shape": "long"
+   },
+   "prop": {
+    "label": "Spot card",
+    "color": "#FFF3D6",
+    "shape": "square"
+   },
+   "idle": [
+    {
+     "beat": "Stretches out on the warm rock, front paws forward",
+     "motion": "stretch",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Kneads the rock twice",
+     "motion": "squash",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "His tail tip flicks up and down",
+     "motion": "wiggle",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Pushes his glasses up and settles with a purr",
+     "motion": "nod",
+     "prop": "none",
+     "effect": "hearts"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Sits up on the sunny rock with a paw raised dramatically",
+     "motion": "stretch",
+     "prop": "appear",
+     "effect": "none"
+    },
+    {
+     "beat": "Flips a spot card: its dots glow for a moment, matching a patch of his own spots",
+     "motion": "lean_forward",
+     "prop": "hold",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "The glow fades and he covers the card with his paw",
+     "motion": "crouch",
+     "prop": "hide",
+     "effect": "none"
+    },
+    {
+     "beat": "Peeks over his glasses with a wink: 'One quick look!'",
+     "motion": "peek",
+     "prop": "hide",
+     "effect": "sparkles"
+    }
+   ]
+  },
+  {
+   "id": "journey",
+   "body": {
+    "color": "#F7A1C4",
+    "belly": "#FFE3A3",
+    "accent": "#7EC8F0",
+    "shape": "winged"
+   },
+   "prop": {
+    "label": "Flower scale",
+    "color": "#F2C94C",
+    "shape": "leaf"
+   },
+   "idle": [
+    {
+     "beat": "Rests on the big daisy, wings folded",
+     "motion": "idle",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Opens her wings slowly to catch the sun",
+     "motion": "stretch",
+     "prop": "none",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "Her antennae wiggle as a petal drifts past",
+     "motion": "wiggle",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Folds her wings again, smiling",
+     "motion": "squash",
+     "prop": "none",
+     "effect": "hearts"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "A pebble drops onto one petal pan and a berry onto the other",
+     "motion": "peek",
+     "prop": "appear",
+     "effect": "none"
+    },
+    {
+     "beat": "The scale tips down on the pebble's side; Journey flutters up and points at it: heavier!",
+     "motion": "jump",
+     "prop": "hold",
+     "effect": "exclaim"
+    },
+    {
+     "beat": "She lands softly on the berry's pan, so light the scale does not move",
+     "motion": "squash",
+     "prop": "hold",
+     "effect": "none"
+    },
+    {
+     "beat": "She opens her wings proudly as a little ring of flowers pops open around the scale",
+     "motion": "stretch",
+     "prop": "hold",
+     "effect": "sparkles"
+    }
+   ]
+  },
+  {
+   "id": "shelly",
+   "body": {
+    "color": "#F28C4B",
+    "belly": "#FFF1DC",
+    "accent": "#F59AB8",
+    "shape": "round"
+   },
+   "prop": {
+    "label": "shiny shell",
+    "color": "#FFD3E2",
+    "shape": "oval"
+   },
+   "idle": [
+    {
+     "beat": "Shelly looks left, then right, eye stalks swivelling",
+     "motion": "peek",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "She ducks into her shell with a little hop and the shell wobbles",
+     "motion": "hop",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Her eyes pop back out one at a time, then the rest of her",
+     "motion": "peek",
+     "prop": "none",
+     "effect": "question"
+    },
+    {
+     "beat": "She clicks her claws twice and smiles",
+     "motion": "nod",
+     "prop": "none",
+     "effect": "sparkles"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Shelly spots a shiny spiral shell in a tide pool and her eyes go big",
+     "motion": "stretch",
+     "prop": "appear",
+     "effect": "exclaim"
+    },
+    {
+     "beat": "She scuttles sideways to it, click-clack, and wriggles into it (her cream body-sock always covered, never bare)",
+     "motion": "dash_right",
+     "prop": "hold",
+     "effect": "none"
+    },
+    {
+     "beat": "The new shell is far too big: it slides down over her eyes and she wobbles, giggling",
+     "motion": "wobble",
+     "prop": "hold",
+     "effect": "none"
+    },
+    {
+     "beat": "She pops back into her own shell, pats it and clicks her claws: just right!",
+     "motion": "bounce",
+     "prop": "drop",
+     "effect": "sparkles"
+    }
+   ]
+  },
+  {
+   "id": "otto",
+   "body": {
+    "color": "#7B4A2A",
+    "belly": "#F5E6CC",
+    "accent": "#F4A0B0",
+    "shape": "long"
+   },
+   "prop": {
+    "label": "kelp ribbon",
+    "color": "#5BB07A",
+    "shape": "leaf"
+   },
+   "idle": [
+    {
+     "beat": "Otto floats on his back beside the rock ring, bobbing gently",
+     "motion": "sway",
+     "prop": "none",
+     "effect": "ripple"
+    },
+    {
+     "beat": "He rubs his face with both paws, whiskers bouncing",
+     "motion": "wiggle",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "He rolls over once in the water with a splish",
+     "motion": "spin",
+     "prop": "none",
+     "effect": "splash"
+    },
+    {
+     "beat": "He comes back up on his back and pats his tummy, content",
+     "motion": "nod",
+     "prop": "none",
+     "effect": "hearts"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Otto grabs a long kelp ribbon and spins round and round so it wraps loosely over his tummy like a blanket",
+     "motion": "spin",
+     "prop": "appear",
+     "effect": "ripple"
+    },
+    {
+     "beat": "He floats on his back, snug, paws held together, and gives a big slow yawn with a tiny bubble",
+     "motion": "sleepy",
+     "prop": "hold",
+     "effect": "zzz"
+    },
+    {
+     "beat": "A little otter friend floats over and Otto holds its paw",
+     "motion": "lean_forward",
+     "prop": "hold",
+     "effect": "hearts"
+    },
+    {
+     "beat": "He winks one eye open and waves: hold on, float together!",
+     "motion": "tilt_right",
+     "prop": "hold",
+     "effect": "sparkles"
+    }
+   ]
+  },
+  {
+   "id": "clementine",
+   "body": {
+    "color": "#F7801E",
+    "belly": "#FFFFFF",
+    "accent": "#F48FA0",
+    "shape": "finned"
+   },
+   "prop": {
+    "label": "brain coral",
+    "color": "#F2A6B6",
+    "shape": "circle"
+   },
+   "idle": [
+    {
+     "beat": "Clementine hovers by her pink anemone, fins fluttering",
+     "motion": "sway",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "She ducks into the tentacles and peeks out: bloop, peekaboo!",
+     "motion": "peek",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "She blows three bubbles and watches them rise",
+     "motion": "puff",
+     "prop": "none",
+     "effect": "ripple"
+    },
+    {
+     "beat": "She gives a tiny wiggle",
+     "motion": "wiggle",
+     "prop": "none",
+     "effect": "none"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Clementine bloops a call from the top of the brain-coral dome",
+     "motion": "stretch",
+     "prop": "appear",
+     "effect": "notes"
+    },
+    {
+     "beat": "Three small groups of chibi fish swim in one after another and line up behind her",
+     "motion": "nod",
+     "prop": "orbit",
+     "effect": "none"
+    },
+    {
+     "beat": "She leads the whole parade in a happy loop around the brain coral",
+     "motion": "dash_right",
+     "prop": "orbit",
+     "effect": "ripple"
+    },
+    {
+     "beat": "The groups split off and wave goodbye as she spins and sparkles: swim with me!",
+     "motion": "spin",
+     "prop": "hide",
+     "effect": "sparkles"
+    }
+   ]
+  },
+  {
+   "id": "inky",
+   "body": {
+    "color": "#B49CDB",
+    "belly": "#D9CCF0",
+    "accent": "#F4A3C0",
+    "shape": "round"
+   },
+   "prop": {
+    "label": "pearl string",
+    "color": "#FFF6E0",
+    "shape": "ring"
+   },
+   "idle": [
+    {
+     "beat": "Inky sits on the cave ledge and waves her eight arms one after another like a ripple",
+     "motion": "wiggle",
+     "prop": "none",
+     "effect": "ripple"
+    },
+    {
+     "beat": "She hugs herself with a few arms",
+     "motion": "squash",
+     "prop": "none",
+     "effect": "hearts"
+    },
+    {
+     "beat": "She blushes pink, then back to lavender",
+     "motion": "shrink",
+     "prop": "none",
+     "effect": "hearts"
+    },
+    {
+     "beat": "She gives a little wiggle, wiggle bounce",
+     "motion": "bounce",
+     "prop": "none",
+     "effect": "none"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Inky scoops glowing pearls off the path with her arm tips",
+     "motion": "lean_forward",
+     "prop": "appear",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "She threads them onto a string one by one, a number sparkle popping up for each, 1 to 10",
+     "motion": "nod",
+     "prop": "hold",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "The full string of ten glows brighter all at once",
+     "motion": "freeze",
+     "prop": "hold",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "She holds it up high with two arms and claps the other six: ten!",
+     "motion": "stretch",
+     "prop": "hold",
+     "effect": "exclaim"
+    }
+   ]
+  },
+  {
+   "id": "bluebell",
+   "body": {
+    "color": "#3D8FE0",
+    "belly": "#FFFFFF",
+    "accent": "#E07A3A",
+    "shape": "winged"
+   },
+   "prop": {
+    "label": "cloud puffs",
+    "color": "#F4F8FF",
+    "shape": "circle"
+   },
+   "idle": [
+    {
+     "beat": "Hops twice across the cloud platform, boing-boing",
+     "motion": "hop",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Tilts her head at a loose cloud puff and boops it with her beak, and it bounces like a soft ball",
+     "motion": "tilt_left",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Fluffs into a round ball, then smooths her feathers",
+     "motion": "puff",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Sings three notes that float up as music symbols",
+     "motion": "stretch",
+     "prop": "none",
+     "effect": "notes"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Bluebell spots three cloud puffs drifting by and gasps happily",
+     "motion": "jump",
+     "prop": "appear",
+     "effect": "exclaim"
+    },
+    {
+     "beat": "She hops under each one and boops it with her head: boop, boop, boop",
+     "motion": "bounce",
+     "prop": "juggle",
+     "effect": "none"
+    },
+    {
+     "beat": "The puffs float over and stack neatly into a graph column, and she taps each one with her wing to count it",
+     "motion": "nod",
+     "prop": "catch",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "She puffs her chest and sings a bright trill as the column sparkles",
+     "motion": "puff",
+     "prop": "hold",
+     "effect": "notes"
+    }
+   ]
+  },
+  {
+   "id": "albert",
+   "body": {
+    "color": "#F7F1E3",
+    "belly": "#FFFFFF",
+    "accent": "#8A7A6A",
+    "shape": "winged"
+   },
+   "prop": {
+    "label": "striped kite",
+    "color": "#5AAEE0",
+    "shape": "square"
+   },
+   "idle": [
+    {
+     "beat": "Stands tall by the kite post, eyes softly closed in the breeze",
+     "motion": "sleepy",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Opens one eye and slowly stretches one long wing out, then the other",
+     "motion": "stretch",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Folds them back like a cape with a satisfied nod",
+     "motion": "nod",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Lets out a slow, happy 'whoosh' breath",
+     "motion": "lean_back",
+     "prop": "none",
+     "effect": "puff_cloud"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Albert takes the kite string gently in his beak on the grassy lip of the ridge",
+     "motion": "lean_forward",
+     "prop": "hold",
+     "effect": "none"
+    },
+    {
+     "beat": "He spreads his enormous wings end to end and the breeze lifts him a little",
+     "motion": "stretch",
+     "prop": "hold",
+     "effect": "puff_cloud"
+    },
+    {
+     "beat": "He glides one slow, smooth loop around the kite post with his wings held still, and the kite tail traces a long ribbon behind him",
+     "motion": "dash_right",
+     "prop": "orbit",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "He lands softly, loops the string back on the post and gives a grand little bow",
+     "motion": "nod",
+     "prop": "drop",
+     "effect": "sparkles"
+    }
+   ]
+  },
+  {
+   "id": "hummy",
+   "body": {
+    "color": "#1FAF6E",
+    "belly": "#E8F7EE",
+    "accent": "#E0457F",
+    "shape": "tiny"
+   },
+   "prop": {
+    "label": "balloon bunch",
+    "color": "#F5C842",
+    "shape": "circle"
+   },
+   "idle": [
+    {
+     "beat": "Zips into view and stops dead, hovering",
+     "motion": "freeze",
+     "prop": "none",
+     "effect": "exclaim"
+    },
+    {
+     "beat": "Darts left, right, left, leaving a sparkle trail",
+     "motion": "dash_left",
+     "prop": "none",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "Flies backward a little, delighted with herself",
+     "motion": "lean_back",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Perches on the basket rim for one blink, then buzzes off with a hum",
+     "motion": "crouch",
+     "prop": "none",
+     "effect": "notes"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Hummy zooms to five loose balloons bobbing by the basket",
+     "motion": "dash_right",
+     "prop": "appear",
+     "effect": "none"
+    },
+    {
+     "beat": "She zips round and round them in a blur, gathering their ropes into one neat bow",
+     "motion": "spin",
+     "prop": "orbit",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "The bunch of five floats up over the basket with a happy wobble, and the basket gives a tiny hop",
+     "motion": "bounce",
+     "prop": "toss_up",
+     "effect": "none"
+    },
+    {
+     "beat": "Hummy hovers in front, throat glowing, and does a sparkly spin",
+     "motion": "spin",
+     "prop": "hold",
+     "effect": "sparkles"
+    }
+   ]
+  },
+  {
+   "id": "gus",
+   "body": {
+    "color": "#C9CCD1",
+    "belly": "#FFFFFF",
+    "accent": "#F08A24",
+    "shape": "winged"
+   },
+   "prop": {
+    "label": "sundial",
+    "color": "#E8D9A8",
+    "shape": "circle"
+   },
+   "idle": [
+    {
+     "beat": "Waddles a few steps along the flat peak: left, right, left",
+     "motion": "sway",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Stops, straightens his neckerchief with a wingtip",
+     "motion": "nod",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Flaps his big wings twice, fluffing up",
+     "motion": "puff",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Gives one friendly 'Honk!' with a happy grin",
+     "motion": "bounce",
+     "prop": "none",
+     "effect": "notes"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Gus steps up to the sundial and peeks at its shadow",
+     "motion": "peek",
+     "prop": "appear",
+     "effect": "question"
+    },
+    {
+     "beat": "He waddles along the shadow line, one orange foot after the other",
+     "motion": "dash_right",
+     "prop": "hold",
+     "effect": "none"
+    },
+    {
+     "beat": "At the shadow's tip he taps it with his foot, and the cloud clock's hour hand glows",
+     "motion": "nod",
+     "prop": "hold",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "He spreads his wings and gives a happy 'Honk!' as a soft chime rings: right on time",
+     "motion": "stretch",
+     "prop": "hold",
+     "effect": "notes"
+    }
+   ]
+  },
+  {
+   "id": "cammie",
+   "body": {
+    "color": "#E2C08D",
+    "belly": "#F5E3C3",
+    "accent": "#2BA8A0",
+    "shape": "tall"
+   },
+   "prop": {
+    "label": "oasis pool",
+    "color": "#3CBFB4",
+    "shape": "drop"
+   },
+   "idle": [
+    {
+     "beat": "Shifts her weight from one front hoof to the other in a slow sway",
+     "motion": "sway",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Gives a huge slow yawn, lips flapping",
+     "motion": "stretch",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Long blink with fluttering lashes, then a soft 'Hrrumph!'",
+     "motion": "sleepy",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Settles back into her sway with a sleepy smile",
+     "motion": "sway",
+     "prop": "none",
+     "effect": "none"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Lowers her long neck slowly to the teal oasis pool",
+     "motion": "lean_forward",
+     "prop": "appear",
+     "effect": "ripple"
+    },
+    {
+     "beat": "Takes a long, noisy slurp, cheeks puffing up round",
+     "motion": "puff",
+     "prop": "hold",
+     "effect": "splash"
+    },
+    {
+     "beat": "Lifts her head and blows a gentle spout of water into the air",
+     "motion": "lean_back",
+     "prop": "toss_up",
+     "effect": "splash"
+    },
+    {
+     "beat": "The drops land as sparkly circle, square and triangle splashes on the pool",
+     "motion": "freeze",
+     "prop": "drop",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "Licks her lips and gives a proud, sleepy 'Hrrumph!' with a happy squint",
+     "motion": "nod",
+     "prop": "hide",
+     "effect": "sparkles"
+    }
+   ]
+  },
+  {
+   "id": "rosie",
+   "body": {
+    "color": "#9A6B45",
+    "belly": "#F2E2C8",
+    "accent": "#3A7BD5",
+    "shape": "tall"
+   },
+   "prop": {
+    "label": "saguaro cactus",
+    "color": "#4E9A5E",
+    "shape": "stick"
+   },
+   "idle": [
+    {
+     "beat": "Peeks left, then right with quick head turns",
+     "motion": "peek",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Crest springs up with a tiny 'Beep!'",
+     "motion": "stretch",
+     "prop": "none",
+     "effect": "exclaim"
+    },
+    {
+     "beat": "Runs on the spot, legs a blur, without going anywhere",
+     "motion": "wiggle",
+     "prop": "none",
+     "effect": "puff_cloud"
+    },
+    {
+     "beat": "Skids still, tail bobbing, and catches her breath with a grin",
+     "motion": "freeze",
+     "prop": "none",
+     "effect": "none"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Crouches on her flat stone, crest flat, tail up, eyes on the saguaro",
+     "motion": "crouch",
+     "prop": "appear",
+     "effect": "none"
+    },
+    {
+     "beat": "'Beep, beep!' and she zooms a dusty loop around the saguaro",
+     "motion": "dash_right",
+     "prop": "orbit",
+     "effect": "puff_cloud"
+    },
+    {
+     "beat": "Each chubby cactus arm she passes gets a little sparkle, one after another",
+     "motion": "dash_left",
+     "prop": "orbit",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "Skids to a stop back on her stone, leaving a long sandy skid mark",
+     "motion": "freeze",
+     "prop": "hold",
+     "effect": "puff_cloud"
+    },
+    {
+     "beat": "Pants, beams and fans her face with a wing while the sparkles fade",
+     "motion": "wobble",
+     "prop": "none",
+     "effect": "none"
+    }
+   ]
+  },
+  {
+   "id": "finn",
+   "body": {
+    "color": "#F3E3C3",
+    "belly": "#FFF8EA",
+    "accent": "#F2A7B5",
+    "shape": "round"
+   },
+   "prop": {
+    "label": "shape tiles",
+    "color": "#F5B942",
+    "shape": "square"
+   },
+   "idle": [
+    {
+     "beat": "Sits on the dune crest and closes his eyes",
+     "motion": "sleepy",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Swivels his left ear, then his right ear, listening",
+     "motion": "tilt_right",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Tilts his head with a soft 'Yip?'",
+     "motion": "tilt_left",
+     "prop": "none",
+     "effect": "question"
+    },
+    {
+     "beat": "Smiles and curls his tail around his paws",
+     "motion": "squash",
+     "prop": "none",
+     "effect": "hearts"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Folds his ears back and tucks his tail in tight",
+     "motion": "shrink",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Slides down the smooth dune crest on his tummy, ears flapping behind him",
+     "motion": "dash_right",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Lands in a soft puff of sand at the bottom and shakes himself off",
+     "motion": "shake_head",
+     "prop": "none",
+     "effect": "puff_cloud"
+    },
+    {
+     "beat": "Digs fast with his front paws and uncovers a neat row of bright square tiles that fit together",
+     "motion": "wiggle",
+     "prop": "appear",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "Sits back, ears springing up tall, and gives a happy 'Yip!'",
+     "motion": "stretch",
+     "prop": "hold",
+     "effect": "exclaim"
+    }
+   ]
+  },
+  {
+   "id": "tilly",
+   "body": {
+    "color": "#8A9A4A",
+    "belly": "#C9B06A",
+    "accent": "#8E5BB5",
+    "shape": "round"
+   },
+   "prop": {
+    "label": "round flatbread",
+    "color": "#E9C27A",
+    "shape": "circle"
+   },
+   "idle": [
+    {
+     "beat": "Pulls her head gently into her shell, only her eyes peeking out",
+     "motion": "shrink",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Slowly stretches her neck all the way out",
+     "motion": "stretch",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Pushes up her little spectacles",
+     "motion": "nod",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Looks up at the lavender sky and gives a slow, happy blink",
+     "motion": "tilt_left",
+     "prop": "none",
+     "effect": "hearts"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Nudges a round flatbread to the middle of the rug with her nose",
+     "motion": "lean_forward",
+     "prop": "appear",
+     "effect": "none"
+    },
+    {
+     "beat": "Draws one line down the middle with a stubby toe, then one across",
+     "motion": "nod",
+     "prop": "hold",
+     "effect": "none"
+    },
+    {
+     "beat": "The flatbread pops into four equal pieces with a soft sparkle",
+     "motion": "freeze",
+     "prop": "hold",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "She slides one piece to each corner of the rug",
+     "motion": "sway",
+     "prop": "drop",
+     "effect": "none"
+    },
+    {
+     "beat": "Nods slowly, 'Fair shares for all!', and smiles with her eyes closed",
+     "motion": "nod",
+     "prop": "hide",
+     "effect": "hearts"
+    }
+   ]
+  },
+  {
+   "id": "gracie",
+   "body": {
+    "color": "#FAFAFA",
+    "belly": "#FFFFFF",
+    "accent": "#6FB7E8",
+    "shape": "round"
+   },
+   "prop": {
+    "label": "trail markers",
+    "color": "#B5835A",
+    "shape": "stick"
+   },
+   "idle": [
+    {
+     "beat": "Stands on the ledge with her tail flicking",
+     "motion": "idle",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Stretches her neck to peek up the trail, ears perked",
+     "motion": "stretch",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Does one small springy hop in place and lands with a sure tap of all four hooves",
+     "motion": "hop",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Shakes a snowflake off her nose and grins",
+     "motion": "shake_head",
+     "prop": "none",
+     "effect": "sparkles"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Crouches, wiggles her rump and eyes the big 100 marker",
+     "motion": "crouch",
+     "prop": "appear",
+     "effect": "none"
+    },
+    {
+     "beat": "Springs up in a floaty arc and lands neatly on top of the 100 marker, which wobbles",
+     "motion": "jump",
+     "prop": "hold",
+     "effect": "exclaim"
+    },
+    {
+     "beat": "Bounces to the 10 marker, then the tiny 1 marker, each hop smaller",
+     "motion": "hop",
+     "prop": "hold",
+     "effect": "none"
+    },
+    {
+     "beat": "Balances on the 1 marker on one hoof, then hops back to the ledge and bows",
+     "motion": "tilt_right",
+     "prop": "hold",
+     "effect": "sparkles"
+    }
+   ]
+  },
+  {
+   "id": "marty",
+   "body": {
+    "color": "#C08A3E",
+    "belly": "#F2DFC0",
+    "accent": "#FFFFFF",
+    "shape": "round"
+   },
+   "prop": {
+    "label": "log bundle",
+    "color": "#8B5A2B",
+    "shape": "stick"
+   },
+   "idle": [
+    {
+     "beat": "Sits on the log nibbling a little flower",
+     "motion": "nod",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Pops up tall and looks left, then right",
+     "motion": "stretch",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Drops back down and scratches behind one ear with a back foot",
+     "motion": "crouch",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Wiggles comfortably on the log and sighs",
+     "motion": "wiggle",
+     "prop": "none",
+     "effect": "none"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Rolls one small log toward his stack with his nose",
+     "motion": "lean_forward",
+     "prop": "appear",
+     "effect": "none"
+    },
+    {
+     "beat": "Heaves it on top: ten loose logs pop together into a neat bundle and a ribbon ties around it",
+     "motion": "squash",
+     "prop": "hold",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "Climbs onto the bundle and stands up tall like a lookout",
+     "motion": "stretch",
+     "prop": "hold",
+     "effect": "none"
+    },
+    {
+     "beat": "Cups his paws, gives a big happy 'Wheep!' and slides down the stack on his tummy",
+     "motion": "dash_right",
+     "prop": "drop",
+     "effect": "exclaim"
+    }
+   ]
+  },
+  {
+   "id": "luna",
+   "body": {
+    "color": "#E6E2DA",
+    "belly": "#F7F5F0",
+    "accent": "#5E5E66",
+    "shape": "long"
+   },
+   "prop": {
+    "label": "snowball",
+    "color": "#F2F7FF",
+    "shape": "circle"
+   },
+   "idle": [
+    {
+     "beat": "Sits by the lodge door, her tail swishing slowly",
+     "motion": "sway",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Curls her long fluffy tail around her front paws",
+     "motion": "squash",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Gives a slow blink and a soft 'Prrr.'",
+     "motion": "sleepy",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Licks one paw and smooths an ear",
+     "motion": "tilt_left",
+     "prop": "none",
+     "effect": "none"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Gently pats one snowball off the snow bank with a paw",
+     "motion": "lean_forward",
+     "prop": "appear",
+     "effect": "none"
+    },
+    {
+     "beat": "It rolls down the bank and grows a little bigger while she watches with wide eyes",
+     "motion": "freeze",
+     "prop": "drop",
+     "effect": "exclaim"
+    },
+    {
+     "beat": "She pads after it and stops it softly with her big fluffy tail",
+     "motion": "dash_right",
+     "prop": "catch",
+     "effect": "puff_cloud"
+    },
+    {
+     "beat": "Nudges it back into its row, then wraps her tail around herself with a contented purr",
+     "motion": "squash",
+     "prop": "hide",
+     "effect": "hearts"
+    }
+   ]
+  },
+  {
+   "id": "yuki",
+   "body": {
+    "color": "#5A3B26",
+    "belly": "#8A6A50",
+    "accent": "#F7E05A",
+    "shape": "round"
+   },
+   "prop": {
+    "label": "cocoa pot",
+    "color": "#7A4A2A",
+    "shape": "oval"
+   },
+   "idle": [
+    {
+     "beat": "Stands by the stall, swaying gently",
+     "motion": "sway",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Puffs air up so her fringe floats and settles",
+     "motion": "puff",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Gives a big slow shake and snow poofs off her coat",
+     "motion": "shake_head",
+     "prop": "none",
+     "effect": "puff_cloud"
+    },
+    {
+     "beat": "Hums 'Mmmrr' and settles",
+     "motion": "nod",
+     "prop": "none",
+     "effect": "notes"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Tips the steaming cocoa pot and fills a round mug, and a heart of steam rises",
+     "motion": "lean_forward",
+     "prop": "hold",
+     "effect": "hearts"
+    },
+    {
+     "beat": "Sets the mug on the counter beside a pair of mittens",
+     "motion": "nod",
+     "prop": "drop",
+     "effect": "none"
+    },
+    {
+     "beat": "Drops a coin into the tray, where it lands with a cheerful jingle",
+     "motion": "nod",
+     "prop": "drop",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "Sniffs the warm steam, blows up her fringe and gives a happy shaggy wiggle",
+     "motion": "wiggle",
+     "prop": "none",
+     "effect": "hearts"
+    }
+   ]
+  },
+  {
+   "id": "mo",
+   "body": {
+    "color": "#D9B47A",
+    "belly": "#F3E3C3",
+    "accent": "#4A3526",
+    "shape": "tall"
+   },
+   "prop": {
+    "label": "Weaver nests",
+    "color": "#B08A4A",
+    "shape": "oval"
+   },
+   "idle": [
+    {
+     "beat": "Ducks down behind the root mound so only his ears show",
+     "motion": "crouch",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Pops up tall in a springy jump",
+     "motion": "jump",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Looks left, then right, with quick head turns",
+     "motion": "peek",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Gives a bright 'Peep!' and settles back to sitting",
+     "motion": "nod",
+     "prop": "none",
+     "effect": "notes"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Scampers up the root mound and stands tall under the low row of hanging nests",
+     "motion": "stretch",
+     "prop": "appear",
+     "effect": "none"
+    },
+    {
+     "beat": "Taps the nests one by one along the row with a paw; each swings and a weaver bird peeks out with a cheep",
+     "motion": "nod",
+     "prop": "hold",
+     "effect": "notes"
+    },
+    {
+     "beat": "At the end of the row he turns to the child and holds up his paws, proud",
+     "motion": "puff",
+     "prop": "hold",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "Hops back down onto the mound with a puffed-out chest",
+     "motion": "hop",
+     "prop": "hold",
+     "effect": "none"
+    }
+   ]
+  },
+  {
+   "id": "gigi",
+   "body": {
+    "color": "#F5E6C8",
+    "belly": "#FFF4DE",
+    "accent": "#D9822B",
+    "shape": "tall"
+   },
+   "prop": {
+    "label": "Waterhole",
+    "color": "#5BA3D0",
+    "shape": "drop"
+   },
+   "idle": [
+    {
+     "beat": "Gazes dreamily up at a passing cloud",
+     "motion": "lean_back",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Stretches her neck up tall toward the treetops in a slow yawn",
+     "motion": "stretch",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Lets her head sway back down like a lazy swing",
+     "motion": "sway",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Flutters her eyelashes and hums a soft 'Hmm-mmm.'",
+     "motion": "idle",
+     "prop": "none",
+     "effect": "notes"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Steps up onto the muddy rock at the water's edge",
+     "motion": "hop",
+     "prop": "appear",
+     "effect": "none"
+    },
+    {
+     "beat": "Spreads her front legs wide in a wobbly, funny splits",
+     "motion": "wobble",
+     "prop": "hold",
+     "effect": "none"
+    },
+    {
+     "beat": "Curves her long neck down and takes a sip; ripples ring out and drops sparkle",
+     "motion": "lean_forward",
+     "prop": "hold",
+     "effect": "ripple"
+    },
+    {
+     "beat": "Swings her head back up with a droplet dangling on her chin and giggles",
+     "motion": "lean_back",
+     "prop": "hold",
+     "effect": "splash"
+    }
+   ]
+  },
+  {
+   "id": "ziggy",
+   "body": {
+    "color": "#F7F7F2",
+    "belly": "#E8E2D6",
+    "accent": "#222222",
+    "shape": "round"
+   },
+   "prop": {
+    "label": "Mound blocks",
+    "color": "#D9773A",
+    "shape": "square"
+   },
+   "idle": [
+    {
+     "beat": "Paws the ground twice with a front hoof",
+     "motion": "bounce",
+     "prop": "none",
+     "effect": "puff_cloud"
+    },
+    {
+     "beat": "Spins once, chasing his own swishy tail",
+     "motion": "spin",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Stops, wobbles a little dizzy",
+     "motion": "wobble",
+     "prop": "none",
+     "effect": "question"
+    },
+    {
+     "beat": "Giggles 'Neigh!' with his cheeks puffed",
+     "motion": "puff",
+     "prop": "none",
+     "effect": "notes"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Trots up to the step at the foot of the termite tower where six round mound blocks sit in a heap",
+     "motion": "dash_right",
+     "prop": "appear",
+     "effect": "none"
+    },
+    {
+     "beat": "Nose-bumps them, boop boop, into three equal stacks of two, each landing with a soft puff of orange dust",
+     "motion": "nod",
+     "prop": "hold",
+     "effect": "puff_cloud"
+    },
+    {
+     "beat": "Looks from stack to stack and nods: all the same",
+     "motion": "nod",
+     "prop": "hold",
+     "effect": "none"
+    },
+    {
+     "beat": "Kicks up his heels in celebration; the stacks wobble but stay standing",
+     "motion": "jump",
+     "prop": "hold",
+     "effect": "sparkles"
+    }
+   ]
+  },
+  {
+   "id": "leo",
+   "body": {
+    "color": "#E8B04B",
+    "belly": "#F7DFA5",
+    "accent": "#C9772E",
+    "shape": "round"
+   },
+   "prop": {
+    "label": "Plank bridge",
+    "color": "#A9743F",
+    "shape": "stick"
+   },
+   "idle": [
+    {
+     "beat": "Sits in the baobab hollow and licks one big paw",
+     "motion": "tilt_right",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Stretches with his bottom up and a wide yawn",
+     "motion": "stretch",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Shakes his small mane so it fluffs out",
+     "motion": "wiggle",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Lets out a tiny squeaky roar, then looks very pleased with himself",
+     "motion": "puff",
+     "prop": "none",
+     "effect": "exclaim"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Hops out of the baobab hollow onto the plank bridge",
+     "motion": "hop",
+     "prop": "appear",
+     "effect": "none"
+    },
+    {
+     "beat": "Marches across with big proud paws; each plank bounces down and up like a piano key",
+     "motion": "bounce",
+     "prop": "hold",
+     "effect": "notes"
+    },
+    {
+     "beat": "Stops in the middle with paws on hips as the planks settle into a neat row",
+     "motion": "puff",
+     "prop": "hold",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "A baobab leaf flutters onto his nose and he sneezes a happy little 'Choo!'",
+     "motion": "squash",
+     "prop": "hold",
+     "effect": "exclaim"
+    }
+   ]
+  },
+  {
+   "id": "frost",
+   "body": {
+    "color": "#FAFAFF",
+    "belly": "#E9E4F5",
+    "accent": "#BFEBD8",
+    "shape": "round"
+   },
+   "prop": {
+    "label": "Ice square",
+    "color": "#BDEFF0",
+    "shape": "square"
+   },
+   "idle": [
+    {
+     "beat": "Sits on the ice-block step and licks one paw",
+     "motion": "tilt_left",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Fluffs out its big tail and gives it a little shake",
+     "motion": "puff",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Snowflakes fall off the tail in a sparkly puff",
+     "motion": "wiggle",
+     "prop": "none",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "Wraps the tail around its feet and sighs happily",
+     "motion": "sleepy",
+     "prop": "none",
+     "effect": "hearts"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Crouches beside a gap in the igloo floor, bottom wiggling and tail swishing",
+     "motion": "crouch",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Leaps up high and dives nose-first into a snowdrift with a soft poof",
+     "motion": "jump",
+     "prop": "none",
+     "effect": "puff_cloud"
+    },
+    {
+     "beat": "Pops back up with snow on its nose, holding a shiny ice square",
+     "motion": "peek",
+     "prop": "appear",
+     "effect": "exclaim"
+    },
+    {
+     "beat": "Nudges the square with its nose into the gap, and it clicks into place with a sparkle",
+     "motion": "lean_forward",
+     "prop": "drop",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "Shakes off the snow and grins",
+     "motion": "wiggle",
+     "prop": "none",
+     "effect": "puff_cloud"
+    }
+   ]
+  },
+  {
+   "id": "poppy",
+   "body": {
+    "color": "#222831",
+    "belly": "#FFFFFF",
+    "accent": "#F28C28",
+    "shape": "winged"
+   },
+   "prop": {
+    "label": "Fish bar",
+    "color": "#E9A774",
+    "shape": "square"
+   },
+   "idle": [
+    {
+     "beat": "Waddles to the edge of the grassy ledge and peeks over",
+     "motion": "peek",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Fluffs every feather until she is a round ball",
+     "motion": "puff",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Shakes them flat again with a wiggle from head to tail",
+     "motion": "wiggle",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Gives one happy chirp",
+     "motion": "bounce",
+     "prop": "none",
+     "effect": "notes"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Flutters up to the grassy ledge with her tiny wings beating fast and lands with a bounce",
+     "motion": "hop",
+     "prop": "appear",
+     "effect": "none"
+    },
+    {
+     "beat": "Her beak holds a neat stack of fish-bar pieces, all the same size",
+     "motion": "nod",
+     "prop": "hold",
+     "effect": "none"
+    },
+    {
+     "beat": "Sets the pieces down on the grass one by one in a row: one, two, three, four",
+     "motion": "lean_forward",
+     "prop": "drop",
+     "effect": "none"
+    },
+    {
+     "beat": "The pieces slide together into one whole bar with a soft sparkle",
+     "motion": "idle",
+     "prop": "hold",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "Bobs her bright beak three times, proud",
+     "motion": "nod",
+     "prop": "hold",
+     "effect": "none"
+    }
+   ]
+  },
+  {
+   "id": "bo",
+   "body": {
+    "color": "#FBF6EA",
+    "belly": "#F6CDB5",
+    "accent": "#1E1E1E",
+    "shape": "round"
+   },
+   "prop": {
+    "label": "Ice floes",
+    "color": "#CDEFF2",
+    "shape": "oval"
+   },
+   "idle": [
+    {
+     "beat": "Sits down on his wide floe with a soft plop",
+     "motion": "squash",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Breathes out a round puff of breath and watches it float up",
+     "motion": "lean_back",
+     "prop": "none",
+     "effect": "puff_cloud"
+    },
+    {
+     "beat": "Reaches up with both paws to catch it",
+     "motion": "stretch",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Misses, giggles and rubs his nose",
+     "motion": "wobble",
+     "prop": "none",
+     "effect": "notes"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Crouches on the 0 floe and wiggles",
+     "motion": "crouch",
+     "prop": "appear",
+     "effect": "none"
+    },
+    {
+     "beat": "Hops from floe to floe, and each floe dips and bobs when he lands",
+     "motion": "hop",
+     "prop": "hold",
+     "effect": "ripple"
+    },
+    {
+     "beat": "Lands on the one-half floe, wobbles, and holds out his paws to balance",
+     "motion": "wobble",
+     "prop": "hold",
+     "effect": "none"
+    },
+    {
+     "beat": "Flops onto his tummy and slides back across the smooth ice, paws stretched out in front",
+     "motion": "dash_left",
+     "prop": "hold",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "Spins to a stop at 0, sits up and laughs",
+     "motion": "spin",
+     "prop": "hold",
+     "effect": "notes"
+    }
+   ]
+  },
+  {
+   "id": "bella",
+   "body": {
+    "color": "#F7FAFF",
+    "belly": "#E3EEFA",
+    "accent": "#F4B8C4",
+    "shape": "finned"
+   },
+   "prop": {
+    "label": "Bubble rings",
+    "color": "#7FD6D0",
+    "shape": "ring"
+   },
+   "idle": [
+    {
+     "beat": "Rests her chin on the edge of the sea ice",
+     "motion": "lean_forward",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Squishes her forehead flat, then tall, then round, like making funny faces",
+     "motion": "squash",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Gives a slow, happy blink",
+     "motion": "idle",
+     "prop": "none",
+     "effect": "hearts"
+    },
+    {
+     "beat": "Slides back into the water with a gentle bloop",
+     "motion": "shrink",
+     "prop": "none",
+     "effect": "ripple"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Pops up beside the sea-ice edge and takes a big breath",
+     "motion": "peek",
+     "prop": "appear",
+     "effect": "none"
+    },
+    {
+     "beat": "Sings a sing-song 'wheee-oo!', and her forehead wobbles with each note",
+     "motion": "wobble",
+     "prop": "hold",
+     "effect": "notes"
+    },
+    {
+     "beat": "Dips her head and blows three bubble rings that float up past the ice edge: one big, then two smaller",
+     "motion": "lean_forward",
+     "prop": "toss_up",
+     "effect": "none"
+    },
+    {
+     "beat": "Each ring pops at the surface with a soft chime and a teal and magenta glow",
+     "motion": "lean_back",
+     "prop": "hide",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "Claps her flippers, splashes with her tail and dips under with a happy blink",
+     "motion": "shrink",
+     "prop": "none",
+     "effect": "splash"
+    }
+   ]
+  },
+  {
+   "id": "lumi",
+   "body": {
+    "color": "#D7F2DF",
+    "belly": "#FFFFFF",
+    "accent": "#A8DDA0",
+    "shape": "winged"
+   },
+   "prop": {
+    "label": "Moon crater",
+    "color": "#E4E1F0",
+    "shape": "circle"
+   },
+   "idle": [
+    {
+     "beat": "Lumi hovers over the crater rim, wings fanning slowly",
+     "motion": "sway",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "she drifts in one slow moonlit circle, wing tails trailing",
+     "motion": "spin",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "she does a tiny yawn and her antennae droop",
+     "motion": "sleepy",
+     "prop": "none",
+     "effect": "zzz"
+    },
+    {
+     "beat": "a floating moon-flower petal brushes her nose and she perks up with a soft giggle",
+     "motion": "bounce",
+     "prop": "none",
+     "effect": "exclaim"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Lumi floats between two craters and looks from one to the other with a curious tilt",
+     "motion": "tilt_left",
+     "prop": "appear",
+     "effect": "question"
+    },
+    {
+     "beat": "she points an antenna at the closer one and drifts down into it; the crater glows soft white as she lands",
+     "motion": "crouch",
+     "prop": "hold",
+     "effect": "ripple"
+    },
+    {
+     "beat": "she twirls once inside it and the moon flowers round its rim open one by one",
+     "motion": "spin",
+     "prop": "hold",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "she lifts out with a happy flutter, sprinkling glowing pollen dust, and gives a proud wing-hug",
+     "motion": "puff",
+     "prop": "hold",
+     "effect": "sparkles"
+    }
+   ]
+  },
+  {
+   "id": "orbit",
+   "body": {
+    "color": "#3B3A5A",
+    "belly": "#F2E6CF",
+    "accent": "#F2A93B",
+    "shape": "round"
+   },
+   "prop": {
+    "label": "Planet ring",
+    "color": "#F6D365",
+    "shape": "ring"
+   },
+   "idle": [
+    {
+     "beat": "Orbit sits on the planet ring, eyes half closed",
+     "motion": "sleepy",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "he slowly turns his head most of the way round to look behind him",
+     "motion": "tilt_right",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "he turns it back with a little bounce and a slow wise blink",
+     "motion": "bounce",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "he fluffs into a round feather ball, then smooths down",
+     "motion": "puff",
+     "prop": "none",
+     "effect": "none"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Orbit lifts one wing and says a soft 'Hoo-hoo!' to start",
+     "motion": "stretch",
+     "prop": "appear",
+     "effect": "notes"
+    },
+    {
+     "beat": "he hops onto the ring and it carries him round like a slow merry-go-round",
+     "motion": "hop",
+     "prop": "orbit",
+     "effect": "none"
+    },
+    {
+     "beat": "as he passes behind the planet only his ear tufts show, then he peeks out the other side",
+     "motion": "peek",
+     "prop": "orbit",
+     "effect": "none"
+    },
+    {
+     "beat": "back at his start spot he gives the ring a gentle tap and it chimes like a soft music-box note",
+     "motion": "nod",
+     "prop": "hold",
+     "effect": "notes"
+    },
+    {
+     "beat": "he puffs up proudly and gives a slow wise nod",
+     "motion": "puff",
+     "prop": "hold",
+     "effect": "sparkles"
+    }
+   ]
+  },
+  {
+   "id": "nova",
+   "body": {
+    "color": "#6B3E7A",
+    "belly": "#F4B6C9",
+    "accent": "#C8A6E8",
+    "shape": "winged"
+   },
+   "prop": {
+    "label": "Comet tail",
+    "color": "#FFE680",
+    "shape": "star"
+   },
+   "idle": [
+    {
+     "beat": "Nova hangs upside down from the comet's glowing head",
+     "motion": "flip",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "she swings gently back and forth",
+     "motion": "sway",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "her ears swivel at a tiny sparkle drifting by",
+     "motion": "tilt_left",
+     "prop": "none",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "she wraps up in her wings, wiggles, and pops one wing open to wave with an 'Eep!'",
+     "motion": "wiggle",
+     "prop": "none",
+     "effect": "exclaim"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Nova lets go of her perch with an excited 'Eep, eep!'",
+     "motion": "jump",
+     "prop": "appear",
+     "effect": "exclaim"
+    },
+    {
+     "beat": "she lands at the top of the comet tail and slides down it like a playground slide, sparkles spraying behind her",
+     "motion": "dash_right",
+     "prop": "hold",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "at the end she pops off and does one swooping loop",
+     "motion": "spin",
+     "prop": "hold",
+     "effect": "none"
+    },
+    {
+     "beat": "she flips and hangs upside down from the comet again, ears wiggling, with a proud grin",
+     "motion": "flip",
+     "prop": "hold",
+     "effect": "sparkles"
+    }
+   ]
+  },
+  {
+   "id": "twinkle",
+   "body": {
+    "color": "#3A2F3A",
+    "belly": "#F2B8BE",
+    "accent": "#FFE45C",
+    "shape": "winged"
+   },
+   "prop": {
+    "label": "Star planks",
+    "color": "#FFE45C",
+    "shape": "star"
+   },
+   "idle": [
+    {
+     "beat": "Twinkle hovers beside the bridge rail",
+     "motion": "sway",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "her tail blinks on, off, on, off",
+     "motion": "idle",
+     "prop": "none",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "she buzzes a tiny figure-eight",
+     "motion": "wiggle",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "she taps her antennae together and her tail settles to a warm steady glow",
+     "motion": "nod",
+     "prop": "none",
+     "effect": "none"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Twinkle lands on the first star plank and her tail flashes once",
+     "motion": "squash",
+     "prop": "appear",
+     "effect": "exclaim"
+    },
+    {
+     "beat": "she hops along the deck by a rule, one plank then skip one, and each plank she touches lights up lemon-yellow",
+     "motion": "hop",
+     "prop": "hold",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "at the end she turns and all the lit planks twinkle back at her in the same on-off pattern",
+     "motion": "tilt_left",
+     "prop": "hold",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "she holds her glowing tail up like a lantern with a proud sparkle",
+     "motion": "stretch",
+     "prop": "hold",
+     "effect": "hearts"
+    }
+   ]
+  },
+  {
+   "id": "dash",
+   "body": {
+    "color": "#6E7682",
+    "belly": "#F2F2F2",
+    "accent": "#F0A3B0",
+    "shape": "round"
+   },
+   "prop": {
+    "label": "Rhyme stones",
+    "color": "#A7B7B3",
+    "shape": "oval"
+   },
+   "idle": [
+    {
+     "beat": "Stands on the flat rock and does three quick body bobs",
+     "motion": "bounce",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Flashes her white eyelids twice",
+     "motion": "idle",
+     "prop": "none",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "Tilts her head toward the waterfall as if hearing its song",
+     "motion": "tilt_left",
+     "prop": "none",
+     "effect": "notes"
+    },
+    {
+     "beat": "One big bob, then settles with a smile",
+     "motion": "squash",
+     "prop": "none",
+     "effect": "none"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Spots a picture stone that has rolled into the shallows and gives two bobs",
+     "motion": "bounce",
+     "prop": "appear",
+     "effect": "exclaim"
+    },
+    {
+     "beat": "Hops in and walks underwater, a wobbly round shape under the teal ripples with bubbles rising",
+     "motion": "crouch",
+     "prop": "hold",
+     "effect": "ripple"
+    },
+    {
+     "beat": "Pops back up with the stone in her beak and fluffs off the droplets",
+     "motion": "puff",
+     "prop": "catch",
+     "effect": "splash"
+    },
+    {
+     "beat": "Sets it beside its rhyming partner on the flat rock; both stones glow together",
+     "motion": "lean_forward",
+     "prop": "drop",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "Proud double bob and a white-eyelid blink",
+     "motion": "bounce",
+     "prop": "none",
+     "effect": "none"
+    }
+   ]
+  },
+  {
+   "id": "kip",
+   "body": {
+    "color": "#5B7FA6",
+    "belly": "#FFFFFF",
+    "accent": "#3C6FC2",
+    "shape": "winged"
+   },
+   "prop": {
+    "label": "Log drums",
+    "color": "#8B5A2B",
+    "shape": "circle"
+   },
+   "idle": [
+    {
+     "beat": "Perches on a drum stone and taps one foot to a beat",
+     "motion": "nod",
+     "prop": "none",
+     "effect": "notes"
+    },
+    {
+     "beat": "Crest springs straight up, then he smooths it down with a wing",
+     "motion": "stretch",
+     "prop": "none",
+     "effect": "exclaim"
+    },
+    {
+     "beat": "Swivels his head left and right with a cheeky grin",
+     "motion": "peek",
+     "prop": "none",
+     "effect": "none"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Hops onto the row of log drums and looks left and right",
+     "motion": "hop",
+     "prop": "appear",
+     "effect": "none"
+    },
+    {
+     "beat": "Taps a slow beat with his beak, tap, tap, tap, each drum bouncing a little",
+     "motion": "nod",
+     "prop": "hold",
+     "effect": "notes"
+    },
+    {
+     "beat": "Speeds into a happy drum roll, crest bouncing with every hit",
+     "motion": "bounce",
+     "prop": "hold",
+     "effect": "notes"
+    },
+    {
+     "beat": "Ends with one big tap and a 'Rattle-tat!' call, beak in the air",
+     "motion": "lean_back",
+     "prop": "hold",
+     "effect": "exclaim"
+    },
+    {
+     "beat": "Bows with his crest flopped forward, then pops back up proudly",
+     "motion": "lean_forward",
+     "prop": "hold",
+     "effect": "sparkles"
+    }
+   ]
+  },
+  {
+   "id": "paddle",
+   "body": {
+    "color": "#7A5236",
+    "belly": "#C9A27E",
+    "accent": "#A9C1D3",
+    "shape": "long"
+   },
+   "prop": {
+    "label": "Picture pebble",
+    "color": "#B7AFA3",
+    "shape": "oval"
+   },
+   "idle": [
+    {
+     "beat": "Sits on the smooth stone and pats the nearest pool with one webbed foot",
+     "motion": "lean_forward",
+     "prop": "none",
+     "effect": "ripple"
+    },
+    {
+     "beat": "Watches the round ripple rings spread and nods along with each one",
+     "motion": "nod",
+     "prop": "none",
+     "effect": "ripple"
+    },
+    {
+     "beat": "Taps her bill with a foot, thinking",
+     "motion": "tilt_right",
+     "prop": "none",
+     "effect": "question"
+    },
+    {
+     "beat": "Gives her flat tail a happy wiggle",
+     "motion": "wiggle",
+     "prop": "none",
+     "effect": "none"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Slides into the first pool with a soft plop, eyes shut tight",
+     "motion": "shrink",
+     "prop": "none",
+     "effect": "splash"
+    },
+    {
+     "beat": "Sweeps her bill along the bottom and finds a picture pebble",
+     "motion": "lean_forward",
+     "prop": "appear",
+     "effect": "ripple"
+    },
+    {
+     "beat": "Pops up balancing the pebble on her bill tip",
+     "motion": "peek",
+     "prop": "hold",
+     "effect": "exclaim"
+    },
+    {
+     "beat": "Paddles over and drops it into the right pool, which glows with a ring of ripples",
+     "motion": "dash_right",
+     "prop": "drop",
+     "effect": "ripple"
+    },
+    {
+     "beat": "Climbs back onto her stone, shakes off a spray of droplets and smiles",
+     "motion": "wiggle",
+     "prop": "none",
+     "effect": "splash"
+    }
+   ]
+  },
+  {
+   "id": "sal",
+   "body": {
+    "color": "#D9C2C8",
+    "belly": "#F2E6EA",
+    "accent": "#E8829A",
+    "shape": "finned"
+   },
+   "prop": {
+    "label": "Bridge planks",
+    "color": "#A6783E",
+    "shape": "stick"
+   },
+   "idle": [
+    {
+     "beat": "Swims a slow circle in the water below the rope bridge",
+     "motion": "spin",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Pokes her head up and gazes upstream with a determined face",
+     "motion": "peek",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Puffs her cheeks and does a fin-pump",
+     "motion": "puff",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Flicks her tail and sinks back down",
+     "motion": "shrink",
+     "prop": "none",
+     "effect": "ripple"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Takes a deep, cheek-puffed breath in the river beside the bridge",
+     "motion": "puff",
+     "prop": "appear",
+     "effect": "none"
+    },
+    {
+     "beat": "Leaps up in a sparkly arc and, at the top, nose-boops a counter onto the first plank, which lights up",
+     "motion": "jump",
+     "prop": "drop",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "Leaps again, one step further along, lighting the next plank",
+     "motion": "hop",
+     "prop": "drop",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "Third leap lights the last plank and the whole bridge glows",
+     "motion": "jump",
+     "prop": "drop",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "Lands with a neat 'Swish!' splash and pops up with a proud fin wave",
+     "motion": "squash",
+     "prop": "hold",
+     "effect": "splash"
+    }
+   ]
+  },
+  {
+   "id": "ripple",
+   "body": {
+    "color": "#7A4E2D",
+    "belly": "#F2E2C4",
+    "accent": "#5E3A20",
+    "shape": "long"
+   },
+   "prop": {
+    "label": "Sound rafts",
+    "color": "#B5834F",
+    "shape": "square"
+   },
+   "idle": [
+    {
+     "beat": "Rolls onto her back on the wet rock",
+     "motion": "flip",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Holds her tail and wiggles her toes in the air",
+     "motion": "wiggle",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Giggles with her whiskers twitching",
+     "motion": "bounce",
+     "prop": "none",
+     "effect": "notes"
+    },
+    {
+     "beat": "Rolls back onto her tummy and peeks down the slide eagerly",
+     "motion": "peek",
+     "prop": "none",
+     "effect": "none"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Rubs her paws together at the top of the slide",
+     "motion": "wiggle",
+     "prop": "appear",
+     "effect": "none"
+    },
+    {
+     "beat": "Flops onto her belly and whooshes down, arms forward, with a happy 'Wheee!'",
+     "motion": "dash_right",
+     "prop": "hold",
+     "effect": "exclaim"
+    },
+    {
+     "beat": "Bumps the two rafts gently so they slide together and click into one",
+     "motion": "lean_forward",
+     "prop": "hold",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "Splashes into the pool and pops up floating on her back",
+     "motion": "flip",
+     "prop": "hold",
+     "effect": "splash"
+    },
+    {
+     "beat": "Claps her paws on her tummy, giggling",
+     "motion": "bounce",
+     "prop": "hold",
+     "effect": "notes"
+    }
+   ]
+  },
+  {
+   "id": "nell",
+   "body": {
+    "color": "#E8643A",
+    "belly": "#F7B9A0",
+    "accent": "#3A2A2A",
+    "shape": "tiny"
+   },
+   "prop": {
+    "label": "Sound bubble",
+    "color": "#9FD8F0",
+    "shape": "circle"
+   },
+   "idle": [
+    {
+     "beat": "Peeks out from behind her curled tail on the mossy stone",
+     "motion": "peek",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Does a slow, shy blink",
+     "motion": "sleepy",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Tucks her front feet under her chin with a small smile",
+     "motion": "squash",
+     "prop": "none",
+     "effect": "hearts"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Leans over the edge of her mossy stone and watches a sound bubble rise",
+     "motion": "lean_forward",
+     "prop": "appear",
+     "effect": "none"
+    },
+    {
+     "beat": "Gently boops it with her nose and it pops with a soft 'Blip!'",
+     "motion": "nod",
+     "prop": "hide",
+     "effect": "notes"
+    },
+    {
+     "beat": "A new bubble of a different colour floats up in its place",
+     "motion": "lean_back",
+     "prop": "toss_up",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "She jumps a little in surprise, then covers her cheeks shyly",
+     "motion": "jump",
+     "prop": "hold",
+     "effect": "exclaim"
+    },
+    {
+     "beat": "Slow happy blink and a gentle tail wriggle",
+     "motion": "wiggle",
+     "prop": "hold",
+     "effect": "hearts"
+    }
+   ]
+  },
+  {
+   "id": "bea",
+   "body": {
+    "color": "#F6C945",
+    "belly": "#FFE9A8",
+    "accent": "#CFE8F7",
+    "shape": "winged"
+   },
+   "prop": {
+    "label": "letter fruit",
+    "color": "#E4572E",
+    "shape": "circle"
+   },
+   "idle": [
+    {
+     "beat": "hovers above the painted bench with a gentle up-down bob",
+     "motion": "bounce",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "rubs her antennae clean with her front legs",
+     "motion": "wiggle",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "gives a happy wing-buzz and settles back on the bench",
+     "motion": "squash",
+     "prop": "none",
+     "effect": "sparkles"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "lands on the painted bench beside a fallen letter fruit and wiggles her bottom",
+     "motion": "wiggle",
+     "prop": "appear",
+     "effect": "none"
+    },
+    {
+     "beat": "waggle-dances a big figure eight on the bench, wings buzzing",
+     "motion": "spin",
+     "prop": "orbit",
+     "effect": "notes"
+    },
+    {
+     "beat": "ends the dance pointing her whole body at the matching picture basket, which gives a little bounce",
+     "motion": "lean_forward",
+     "prop": "toss_up",
+     "effect": "exclaim"
+    },
+    {
+     "beat": "claps her front legs and beams at the child",
+     "motion": "bounce",
+     "prop": "hold",
+     "effect": "hearts"
+    }
+   ]
+  },
+  {
+   "id": "nutmeg",
+   "body": {
+    "color": "#C8553D",
+    "belly": "#F6E3C6",
+    "accent": "#D9784F",
+    "shape": "round"
+   },
+   "prop": {
+    "label": "letter tiles",
+    "color": "#C99A5B",
+    "shape": "square"
+   },
+   "idle": [
+    {
+     "beat": "sits up on the workbench and looks left and right with quick head turns",
+     "motion": "peek",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "pulls a nut from her cheek, turns it in her paws and nibbles twice",
+     "motion": "nod",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "tucks it back with a puffy-cheek grin and one big tail flick",
+     "motion": "wiggle",
+     "prop": "none",
+     "effect": "none"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "scurries along the workbench and scoops up three wooden letter tiles in a blur",
+     "motion": "dash_right",
+     "prop": "appear",
+     "effect": "puff_cloud"
+    },
+    {
+     "beat": "slides them one, two, three into the word slots with a click on each",
+     "motion": "nod",
+     "prop": "drop",
+     "effect": "exclaim"
+    },
+    {
+     "beat": "the picture above the slots pops with a sparkle",
+     "motion": "lean_back",
+     "prop": "hold",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "holds her nut in her paws and flicks her tail high, chattering proudly",
+     "motion": "bounce",
+     "prop": "none",
+     "effect": "notes"
+    }
+   ]
+  },
+  {
+   "id": "inchy",
+   "body": {
+    "color": "#8BCF5A",
+    "belly": "#D4F0B5",
+    "accent": "#4E9A3A",
+    "shape": "long"
+   },
+   "prop": {
+    "label": "word ladder",
+    "color": "#B07D4B",
+    "shape": "stick"
+   },
+   "idle": [
+    {
+     "beat": "rests along a ladder rung in a straight line",
+     "motion": "idle",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "slowly bunches his back end up into a tall loop",
+     "motion": "squash",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "stretches out again with a contented sigh and straightens his leaf cap",
+     "motion": "stretch",
+     "prop": "none",
+     "effect": "none"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "bunches up and stretches onto the next rung with a soft bounce, and that rung's word glows",
+     "motion": "hop",
+     "prop": "appear",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "bunch, stretch, up one more rung, and the next word glows",
+     "motion": "hop",
+     "prop": "hold",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "stands tall on the top rung, front feet raised in a tiny cheer",
+     "motion": "stretch",
+     "prop": "hold",
+     "effect": "exclaim"
+    },
+    {
+     "beat": "slides his leaf cap back on with a calm, proud smile",
+     "motion": "nod",
+     "prop": "hold",
+     "effect": "hearts"
+    }
+   ]
+  },
+  {
+   "id": "hazel",
+   "body": {
+    "color": "#A0612F",
+    "belly": "#F6C9A5",
+    "accent": "#F4A3B4",
+    "shape": "round"
+   },
+   "prop": {
+    "label": "stone switch",
+    "color": "#9AA0A6",
+    "shape": "square"
+   },
+   "idle": [
+    {
+     "beat": "sits by the stone switch, nose twitching at the pond air",
+     "motion": "wiggle",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "a blossom lands on her spines and she goes cross-eyed looking at it",
+     "motion": "tilt_left",
+     "prop": "none",
+     "effect": "question"
+    },
+    {
+     "beat": "gives a little shake so it floats off, then giggles behind her paws",
+     "motion": "shake_head",
+     "prop": "none",
+     "effect": "hearts"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "tucks her nose and curls into a round, soft pom-pom ball",
+     "motion": "shrink",
+     "prop": "appear",
+     "effect": "none"
+    },
+    {
+     "beat": "rolls in a little arc and bumps the stone switch, which flips with a soft click",
+     "motion": "spin",
+     "prop": "hold",
+     "effect": "exclaim"
+    },
+    {
+     "beat": "the word sign beside it swaps from cap to cape with a gentle glow",
+     "motion": "idle",
+     "prop": "hold",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "uncurls with a sparkle and gives a shy happy wave",
+     "motion": "stretch",
+     "prop": "hold",
+     "effect": "sparkles"
+    }
+   ]
+  },
+  {
+   "id": "dabble",
+   "body": {
+    "color": "#FAFAF5",
+    "belly": "#FFF4D6",
+    "accent": "#3A7BD5",
+    "shape": "round"
+   },
+   "prop": {
+    "label": "name boat",
+    "color": "#E9A23B",
+    "shape": "oval"
+   },
+   "idle": [
+    {
+     "beat": "waddles to the end of the wooden dock and back, feet slapping",
+     "motion": "sway",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "preens a wing feather with his bill",
+     "motion": "tilt_right",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "gives a big quacky yawn",
+     "motion": "sleepy",
+     "prop": "none",
+     "effect": "none"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "plops off the dock beside a little toy boat with a blank name",
+     "motion": "hop",
+     "prop": "appear",
+     "effect": "splash"
+    },
+    {
+     "beat": "tips tail-up so only his wiggling bottom and flappy feet show",
+     "motion": "flip",
+     "prop": "hold",
+     "effect": "ripple"
+    },
+    {
+     "beat": "pops back up wearing a water-droplet crown, an sh letter-magnet pair stuck together in his bill",
+     "motion": "jump",
+     "prop": "hold",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "clicks the pair onto the boat, which bobs happily, and he shakes dry in a giggly wiggle",
+     "motion": "wiggle",
+     "prop": "drop",
+     "effect": "splash"
+    }
+   ]
+  },
+  {
+   "id": "penny",
+   "body": {
+    "color": "#9EA3AB",
+    "belly": "#D8DADF",
+    "accent": "#F7D154",
+    "shape": "round"
+   },
+   "prop": {
+    "label": "word stones",
+    "color": "#C9B79C",
+    "shape": "oval"
+   },
+   "idle": [
+    {
+     "beat": "Takes three head-bobbing steps along the sunny step",
+     "motion": "nod",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Stops and ruffles all her feathers into a round ball",
+     "motion": "puff",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Smooths back down and gives a little coo with a happy squint",
+     "motion": "squash",
+     "prop": "none",
+     "effect": "notes"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Penny peeks along the line of word stones, head tilted",
+     "motion": "peek",
+     "prop": "appear",
+     "effect": "question"
+    },
+    {
+     "beat": "Head-bobbing, she hops onto the first stone; it glows lamplight yellow and she coos its word",
+     "motion": "hop",
+     "prop": "hold",
+     "effect": "notes"
+    },
+    {
+     "beat": "She hops stone to stone, each word lighting up in turn",
+     "motion": "dash_right",
+     "prop": "hold",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "On her sunny step she spins once and settles, fluffed and proud, as all the stones twinkle together",
+     "motion": "spin",
+     "prop": "hold",
+     "effect": "sparkles"
+    }
+   ]
+  },
+  {
+   "id": "roxie",
+   "body": {
+    "color": "#8E9399",
+    "belly": "#F2F2F2",
+    "accent": "#B5483B",
+    "shape": "round"
+   },
+   "prop": {
+    "label": "word label",
+    "color": "#F3E5C0",
+    "shape": "square"
+   },
+   "idle": [
+    {
+     "beat": "Dabbles both front paws in a tiny water bowl on the counter",
+     "motion": "lean_forward",
+     "prop": "none",
+     "effect": "ripple"
+    },
+    {
+     "beat": "Shakes her paws dry with a quick wiggle, droplets sparkling",
+     "motion": "wiggle",
+     "prop": "none",
+     "effect": "splash"
+    },
+    {
+     "beat": "Swishes her ringed tail and smooths her apron with a pleased chirr",
+     "motion": "sway",
+     "prop": "none",
+     "effect": "notes"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Roxie dips both paws into a basket under the striped awning, eyes looking up as she feels around",
+     "motion": "lean_forward",
+     "prop": "hide",
+     "effect": "question"
+    },
+    {
+     "beat": "She pulls out a word label, 'apple', and reads it with a happy chirr",
+     "motion": "lean_back",
+     "prop": "appear",
+     "effect": "exclaim"
+    },
+    {
+     "beat": "She pats the label onto the matching apple picture on the stall and it gives a soft bounce",
+     "motion": "squash",
+     "prop": "drop",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "She rubs her paws together and winks, tail swishing",
+     "motion": "wiggle",
+     "prop": "none",
+     "effect": "hearts"
+    }
+   ]
+  },
+  {
+   "id": "millie",
+   "body": {
+    "color": "#E5A24A",
+    "belly": "#F9E2C0",
+    "accent": "#5B4B8A",
+    "shape": "tiny"
+   },
+   "prop": {
+    "label": "word sack",
+    "color": "#D9C29A",
+    "shape": "oval"
+   },
+   "idle": [
+    {
+     "beat": "Pokes her head out of the mill door, whiskers twitching",
+     "motion": "peek",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Sneezes a tiny puff of flour and blinks in surprise",
+     "motion": "lean_back",
+     "prop": "none",
+     "effect": "puff_cloud"
+    },
+    {
+     "beat": "Wipes her nose with both paws and gives a squeaky giggle",
+     "motion": "wiggle",
+     "prop": "none",
+     "effect": "notes"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Millie rolls a big word sack out of the mill door, tiny legs scurrying, the sails turning behind her",
+     "motion": "dash_right",
+     "prop": "appear",
+     "effect": "none"
+    },
+    {
+     "beat": "She twitches her whiskers along the word 'pumpkin' to feel where it splits",
+     "motion": "lean_forward",
+     "prop": "hold",
+     "effect": "question"
+    },
+    {
+     "beat": "She gives a squeak and a tug, and the sack pops softly into two smaller sacks, 'pump' and 'kin', with a puff of flour",
+     "motion": "lean_back",
+     "prop": "toss_up",
+     "effect": "puff_cloud"
+    },
+    {
+     "beat": "She stands between them, paws on hips, and gives a squeaky cheer",
+     "motion": "bounce",
+     "prop": "hold",
+     "effect": "sparkles"
+    }
+   ]
+  },
+  {
+   "id": "ollie",
+   "body": {
+    "color": "#A7A9AC",
+    "belly": "#FAF7F2",
+    "accent": "#F7D154",
+    "shape": "round"
+   },
+   "prop": {
+    "label": "sentence card",
+    "color": "#F3E9D2",
+    "shape": "square"
+   },
+   "idle": [
+    {
+     "beat": "Strikes a pose with a paw on his chest, gazing up at the sky",
+     "motion": "lean_back",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Practises a tiny bow, then a bigger bow",
+     "motion": "lean_forward",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Wobbles, catches himself with his curly tail, and laughs",
+     "motion": "wobble",
+     "prop": "none",
+     "effect": "notes"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "The ink-purple curtain swishes open, a lamplight spotlight finds Ollie, and he holds up the card 'The cat naps.'",
+     "motion": "stretch",
+     "prop": "appear",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "He flops into a pretend nap, eyes curved shut, a little 'z' bubble floating up",
+     "motion": "sleepy",
+     "prop": "hold",
+     "effect": "zzz"
+    },
+    {
+     "beat": "He opens one eye, grins, and springs up with jazz-hands 'Ta-da!'",
+     "motion": "jump",
+     "prop": "hold",
+     "effect": "exclaim"
+    },
+    {
+     "beat": "Paper flowers float down as he bows and the curtain swishes closed",
+     "motion": "lean_forward",
+     "prop": "hide",
+     "effect": "hearts"
+    }
+   ]
+  },
+  {
+   "id": "mimi",
+   "body": {
+    "color": "#A3A8AD",
+    "belly": "#F2EBDA",
+    "accent": "#C9A227",
+    "shape": "winged"
+   },
+   "prop": {
+    "label": "story books",
+    "color": "#7A5EA8",
+    "shape": "square"
+   },
+   "idle": [
+    {
+     "beat": "Turns a page of the little story book in her nook with her beak",
+     "motion": "lean_forward",
+     "prop": "hold",
+     "effect": "none"
+    },
+    {
+     "beat": "Her glasses slip; she pushes them up with a wingtip",
+     "motion": "tilt_left",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Flicks her tail twice and snuggles back down, eyes closed",
+     "motion": "sleepy",
+     "prop": "none",
+     "effect": "none"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Mimi hops to the edge of her reading nook and puffs up her chest",
+     "motion": "puff",
+     "prop": "appear",
+     "effect": "none"
+    },
+    {
+     "beat": "She sings a little line and a coloured music note floats out of her beak",
+     "motion": "stretch",
+     "prop": "hold",
+     "effect": "notes"
+    },
+    {
+     "beat": "One by one the books on her shelf tip open and sing the same line back, each with its own matching note",
+     "motion": "tilt_right",
+     "prop": "juggle",
+     "effect": "notes"
+    },
+    {
+     "beat": "She flashes her white wing patches, takes a showy bow, and the books close softly",
+     "motion": "lean_forward",
+     "prop": "hide",
+     "effect": "sparkles"
+    }
+   ]
+  },
+  {
+   "id": "dottie",
+   "body": {
+    "color": "#E23B3B",
+    "belly": "#FBEFD9",
+    "accent": "#222222",
+    "shape": "round"
+   },
+   "prop": {
+    "label": "dewdrop",
+    "color": "#8FD3F4",
+    "shape": "drop"
+   },
+   "idle": [
+    {
+     "beat": "Sits on the big flower's petal, gently rocking",
+     "motion": "sway",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Notices a dew bead, leans in and sees her own reflection",
+     "motion": "lean_forward",
+     "prop": "appear",
+     "effect": "none"
+    },
+    {
+     "beat": "Polishes one of her spots with a front leg until it gleams",
+     "motion": "tilt_right",
+     "prop": "none",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "Little satisfied wiggle and back to rocking",
+     "motion": "wiggle",
+     "prop": "none",
+     "effect": "none"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "The big flower opens its petals like a stage curtain and Dottie pops up in the middle",
+     "motion": "jump",
+     "prop": "none",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "She opens her spotted shell and lifts off in a little buzzing hover",
+     "motion": "bounce",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "She scoops a round dewdrop off a petal and carries it like a balloon",
+     "motion": "sway",
+     "prop": "catch",
+     "effect": "none"
+    },
+    {
+     "beat": "Drops it on a droopy sprout below; the sprout drinks, perks up and pops open a tiny pink bloom",
+     "motion": "lean_forward",
+     "prop": "drop",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "Dottie lands on the new bloom, closes her shell and does a proud tip-tap",
+     "motion": "squash",
+     "prop": "none",
+     "effect": "hearts"
+    }
+   ]
+  },
+  {
+   "id": "clover",
+   "body": {
+    "color": "#D9B48A",
+    "belly": "#FFF5E6",
+    "accent": "#5FA84A",
+    "shape": "tall"
+   },
+   "prop": {
+    "label": "sunny rock",
+    "color": "#D8B26E",
+    "shape": "oval"
+   },
+   "idle": [
+    {
+     "beat": "Sits on the sunny rock, ears up",
+     "motion": "idle",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Washes her face with both front paws in little circles",
+     "motion": "wiggle",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Smooths one long ear down with her paws; it springs back up",
+     "motion": "stretch",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Shakes her head so both ears flop, then settles",
+     "motion": "shake_head",
+     "prop": "none",
+     "effect": "none"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Clover stands tall on the sunny rock, ears up, and thumps her big back foot twice",
+     "motion": "stretch",
+     "prop": "appear",
+     "effect": "exclaim"
+    },
+    {
+     "beat": "Hops off and dives into a round hole in the hill, pom-pom tail wiggling last",
+     "motion": "shrink",
+     "prop": "hold",
+     "effect": "puff_cloud"
+    },
+    {
+     "beat": "Little grass bumps travel along the hill as she zips through her tunnel",
+     "motion": "dash_right",
+     "prop": "none",
+     "effect": "ripple"
+    },
+    {
+     "beat": "She pops up out of another hole across the hill with a dandelion in her mouth",
+     "motion": "peek",
+     "prop": "none",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "Shakes off, hops back onto the sunny rock and does a happy binky",
+     "motion": "jump",
+     "prop": "hold",
+     "effect": "hearts"
+    }
+   ]
+  },
+  {
+   "id": "chip",
+   "body": {
+    "color": "#9B5B2E",
+    "belly": "#F3E1C7",
+    "accent": "#5E9E4C",
+    "shape": "tiny"
+   },
+   "prop": {
+    "label": "seed pots",
+    "color": "#C96F45",
+    "shape": "circle"
+   },
+   "idle": [
+    {
+     "beat": "Hops up onto the rim of a clay pot on the potting bench",
+     "motion": "hop",
+     "prop": "hold",
+     "effect": "none"
+    },
+    {
+     "beat": "Peeks inside and sniffs the soil, whiskers twitching",
+     "motion": "peek",
+     "prop": "hold",
+     "effect": "none"
+    },
+    {
+     "beat": "Pokes the soil with one finger, checking if it is damp",
+     "motion": "lean_forward",
+     "prop": "hold",
+     "effect": "question"
+    },
+    {
+     "beat": "Hops down, rubs his paws together and flicks his tail",
+     "motion": "wiggle",
+     "prop": "none",
+     "effect": "none"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Chip scurries along the potting bench, stuffing seeds into his cheeks until they are hilariously round",
+     "motion": "puff",
+     "prop": "appear",
+     "effect": "none"
+    },
+    {
+     "beat": "He stops at three clay pots and squeaks 'Chip, chip!'",
+     "motion": "freeze",
+     "prop": "hold",
+     "effect": "exclaim"
+    },
+    {
+     "beat": "He puffs one seed into each pot (pop, pop, pop), his cheeks shrinking each time",
+     "motion": "shrink",
+     "prop": "drop",
+     "effect": "puff_cloud"
+    },
+    {
+     "beat": "He tips a tiny watering can over the pots",
+     "motion": "lean_forward",
+     "prop": "hold",
+     "effect": "splash"
+    },
+    {
+     "beat": "Three sprouts pop up one after another and Chip bounces, tail flicking",
+     "motion": "bounce",
+     "prop": "hold",
+     "effect": "sparkles"
+    }
+   ]
+  },
+  {
+   "id": "rory",
+   "body": {
+    "color": "#8A7560",
+    "belly": "#F07A2E",
+    "accent": "#F2C230",
+    "shape": "winged"
+   },
+   "prop": {
+    "label": "woven nest",
+    "color": "#A67B4F",
+    "shape": "oval"
+   },
+   "idle": [
+    {
+     "beat": "Hops twice along the wide branch",
+     "motion": "hop",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Stops and cocks his head, listening",
+     "motion": "tilt_right",
+     "prop": "none",
+     "effect": "question"
+    },
+    {
+     "beat": "Fluffs up all his feathers into a ball, then smooths them down",
+     "motion": "puff",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Sings a short 'Cheer-up!' with his beak tipped up",
+     "motion": "lean_back",
+     "prop": "none",
+     "effect": "notes"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Rory hops along the wide branch to the rim of the big nest, a red berry in his beak",
+     "motion": "hop",
+     "prop": "appear",
+     "effect": "none"
+    },
+    {
+     "beat": "He sings a bright 'Cheer-up!' with his chest puffed",
+     "motion": "puff",
+     "prop": "hold",
+     "effect": "notes"
+    },
+    {
+     "beat": "Three fluffy baby robins pop their heads up one at a time, beaks open, cheeping",
+     "motion": "tilt_left",
+     "prop": "hold",
+     "effect": "exclaim"
+    },
+    {
+     "beat": "He gives each baby a tiny bite of berry, one, two, three",
+     "motion": "nod",
+     "prop": "hold",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "Rory spreads one wing over them like a blanket and all four blink happily together",
+     "motion": "squash",
+     "prop": "hold",
+     "effect": "hearts"
+    }
+   ]
+  },
+  {
+   "id": "bruno",
+   "body": {
+    "color": "#C9A274",
+    "belly": "#F4E6CF",
+    "accent": "#B07A2E",
+    "shape": "round"
+   },
+   "prop": {
+    "label": "push cart",
+    "color": "#B5733F",
+    "shape": "square"
+   },
+   "idle": [
+    {
+     "beat": "Looks left at the ramp, then right at the flag",
+     "motion": "peek",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Puffs out his chest and does a tiny proud hop",
+     "motion": "hop",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Paws his flat rock twice with one hoof",
+     "motion": "lean_forward",
+     "prop": "none",
+     "effect": "puff_cloud"
+    },
+    {
+     "beat": "Settles with a satisfied huff",
+     "motion": "squash",
+     "prop": "none",
+     "effect": "none"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Lines up behind a cart at the bottom of the ramp and lowers his curly horns",
+     "motion": "crouch",
+     "prop": "appear",
+     "effect": "none"
+    },
+    {
+     "beat": "Pushes with his horns, little hooves scrabbling, cheeks puffed",
+     "motion": "lean_forward",
+     "prop": "hold",
+     "effect": "puff_cloud"
+    },
+    {
+     "beat": "The cart rolls up the ramp and gently bumps the flag, which waves",
+     "motion": "freeze",
+     "prop": "hold",
+     "effect": "exclaim"
+    },
+    {
+     "beat": "Bruno bounces with a proud 'Baa-bump!' and a strongman flex",
+     "motion": "bounce",
+     "prop": "none",
+     "effect": "sparkles"
+    }
+   ]
+  },
+  {
+   "id": "sunny",
+   "body": {
+    "color": "#EFCB5C",
+    "belly": "#F8E7A6",
+    "accent": "#3D4058",
+    "shape": "long"
+   },
+   "prop": {
+    "label": "little umbrella",
+    "color": "#4FA3C7",
+    "shape": "oval"
+   },
+   "idle": [
+    {
+     "beat": "Lies flat on the ledge with a happy sigh",
+     "motion": "sleepy",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Does two slow push-ups",
+     "motion": "bounce",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Lifts one front foot in a lazy wave",
+     "motion": "tilt_right",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Flicks his sunglasses down and settles back",
+     "motion": "squash",
+     "prop": "none",
+     "effect": "none"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Basks on the sunny ledge until his cheeks glow pink",
+     "motion": "sleepy",
+     "prop": "none",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "Pops open a small striped umbrella",
+     "motion": "lean_back",
+     "prop": "appear",
+     "effect": "exclaim"
+    },
+    {
+     "beat": "Scoots into the shade of the shady rock with a relieved 'Ahh, sunshine!'",
+     "motion": "dash_left",
+     "prop": "hold",
+     "effect": "none"
+    },
+    {
+     "beat": "His colour cools back to calm yellow and he gives a slow happy blink",
+     "motion": "nod",
+     "prop": "hold",
+     "effect": "hearts"
+    }
+   ]
+  },
+  {
+   "id": "ringo",
+   "body": {
+    "color": "#A89B88",
+    "belly": "#F5F0E6",
+    "accent": "#2B2B2B",
+    "shape": "round"
+   },
+   "prop": {
+    "label": "lantern",
+    "color": "#F2B33D",
+    "shape": "circle"
+   },
+   "idle": [
+    {
+     "beat": "Peeks out from behind his fluffy tail",
+     "motion": "peek",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Blinks his big eyes at the cave mouth",
+     "motion": "tilt_left",
+     "prop": "none",
+     "effect": "question"
+    },
+    {
+     "beat": "Swishes his tail in a slow happy arc",
+     "motion": "sway",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Hugs his tail and settles down",
+     "motion": "squash",
+     "prop": "none",
+     "effect": "none"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Tiptoes to the lantern and gently turns its little knob",
+     "motion": "lean_forward",
+     "prop": "appear",
+     "effect": "none"
+    },
+    {
+     "beat": "The lantern glows and warm gold light spills into the cave",
+     "motion": "lean_back",
+     "prop": "hold",
+     "effect": "ripple"
+    },
+    {
+     "beat": "Soft sparkles and little glowing crystals twinkle on the cave walls",
+     "motion": "tilt_right",
+     "prop": "hold",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "Ringo gasps 'Peep, peep!' with sparkling eyes and twirls his striped tail",
+     "motion": "spin",
+     "prop": "hold",
+     "effect": "exclaim"
+    }
+   ]
+  },
+  {
+   "id": "tucker",
+   "body": {
+    "color": "#2F2F35",
+    "belly": "#FFFFFF",
+    "accent": "#D7263D",
+    "shape": "winged"
+   },
+   "prop": {
+    "label": "log drum",
+    "color": "#9C6B3F",
+    "shape": "oval"
+   },
+   "idle": [
+    {
+     "beat": "Bobs his head to the canyon banjo",
+     "motion": "nod",
+     "prop": "none",
+     "effect": "notes"
+    },
+    {
+     "beat": "Taps one foot in time",
+     "motion": "bounce",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Leans back on his stiff tail feathers",
+     "motion": "lean_back",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Preens his red cap with a quick fluff and grins",
+     "motion": "puff",
+     "prop": "none",
+     "effect": "sparkles"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Hops onto the hollow log drum and braces on his tail feathers",
+     "motion": "hop",
+     "prop": "appear",
+     "effect": "none"
+    },
+    {
+     "beat": "Drums 'Rat-a-tat!' with his beak, the log shaking with round visible sound rings",
+     "motion": "nod",
+     "prop": "hold",
+     "effect": "ripple"
+    },
+    {
+     "beat": "The rings travel across the canyon and bounce back as a soft echo",
+     "motion": "idle",
+     "prop": "hold",
+     "effect": "notes"
+    },
+    {
+     "beat": "Tucker listens, then flaps both wings in a happy cheer",
+     "motion": "jump",
+     "prop": "hold",
+     "effect": "sparkles"
+    }
+   ]
+  },
+  {
+   "id": "patch",
+   "body": {
+    "color": "#B98B5E",
+    "belly": "#F3E2C9",
+    "accent": "#5C7FA3",
+    "shape": "round"
+   },
+   "prop": {
+    "label": "shiny gear",
+    "color": "#C0C4CC",
+    "shape": "ring"
+   },
+   "idle": [
+    {
+     "beat": "Twitches his whiskers and sniffs a crate",
+     "motion": "lean_forward",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Peeks inside it on tiptoe",
+     "motion": "stretch",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "Gives a tiny dusty sneeze",
+     "motion": "shake_head",
+     "prop": "none",
+     "effect": "puff_cloud"
+    },
+    {
+     "beat": "Giggles and pats his satchel",
+     "motion": "wiggle",
+     "prop": "none",
+     "effect": "notes"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Scurries along the crate stall scooping up a jumble of pieces",
+     "motion": "dash_right",
+     "prop": "juggle",
+     "effect": "none"
+    },
+    {
+     "beat": "Drops each into its own crate (wood thud, metal clink, cloth flop, plastic tap)",
+     "motion": "nod",
+     "prop": "drop",
+     "effect": "notes"
+    },
+    {
+     "beat": "Spots one last shiny metal gear at the bottom",
+     "motion": "lean_forward",
+     "prop": "appear",
+     "effect": "exclaim"
+    },
+    {
+     "beat": "Holds it high with star eyes, 'Ooh, shiny!', and it gleams",
+     "motion": "stretch",
+     "prop": "hold",
+     "effect": "sparkles"
+    }
+   ]
+  },
+  {
+   "id": "hattie",
+   "body": {
+    "color": "#7E99B8",
+    "belly": "#FFFFFF",
+    "accent": "#2A2A33",
+    "shape": "tall"
+   },
+   "prop": {
+    "label": "weather card",
+    "color": "#8FC7E8",
+    "shape": "square"
+   },
+   "idle": [
+    {
+     "beat": "Hattie stands tall on two legs on the top step",
+     "motion": "idle",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "She slowly lifts one leg and tucks it up, balancing very still",
+     "motion": "freeze",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "A raindrop plinks onto her crest; she blinks up at it",
+     "motion": "lean_back",
+     "prop": "none",
+     "effect": "splash"
+    },
+    {
+     "beat": "She gives her crest a quick shake and a calm smile, then sets the leg back down",
+     "motion": "shake_head",
+     "prop": "none",
+     "effect": "none"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Hattie leans over to her weather chart, where the picture card shows a rainy cloud",
+     "motion": "lean_forward",
+     "prop": "appear",
+     "effect": "none"
+    },
+    {
+     "beat": "She peeks up at the sky, crest perked, thinking face",
+     "motion": "lean_back",
+     "prop": "hold",
+     "effect": "question"
+    },
+    {
+     "beat": "She flips the card with her beak to the sunny picture and pecks one neat tally mark beside it",
+     "motion": "nod",
+     "prop": "toss_up",
+     "effect": "exclaim"
+    },
+    {
+     "beat": "A sunbeam pops through the clouds and lights her up",
+     "motion": "freeze",
+     "prop": "hold",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "She spreads both wings wide in a proud, sunny pose, then folds them",
+     "motion": "stretch",
+     "prop": "hold",
+     "effect": "hearts"
+    }
+   ]
+  },
+  {
+   "id": "moss",
+   "body": {
+    "color": "#3E6B3A",
+    "belly": "#8AA34A",
+    "accent": "#E46A3A",
+    "shape": "round"
+   },
+   "prop": {
+    "label": "sun and moon",
+    "color": "#F7C948",
+    "shape": "circle"
+   },
+   "idle": [
+    {
+     "beat": "Moss lies stretched out on his log, warm in the sun",
+     "motion": "squash",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "He gives a big slow yawn",
+     "motion": "sleepy",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "A ladybug lands on his nose; he opens one eye and goes cross-eyed at it",
+     "motion": "tilt_left",
+     "prop": "none",
+     "effect": "question"
+    },
+    {
+     "beat": "He smiles, the ladybug flies off, and he settles with a content sigh",
+     "motion": "idle",
+     "prop": "none",
+     "effect": "hearts"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Moss watches a smiling sun slide over the hill and follows it with a slow nod",
+     "motion": "nod",
+     "prop": "appear",
+     "effect": "none"
+    },
+    {
+     "beat": "As it sets, he pulls his head and legs into his shell",
+     "motion": "shrink",
+     "prop": "drop",
+     "effect": "none"
+    },
+    {
+     "beat": "A smiling crescent moon and twinkling stars pop up and twirl once over his log",
+     "motion": "freeze",
+     "prop": "orbit",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "The sun peeks up again on the other side, turning the sky golden",
+     "motion": "freeze",
+     "prop": "toss_up",
+     "effect": "none"
+    },
+    {
+     "beat": "Moss pokes his head out, blinks at the morning and does a happy shuffle",
+     "motion": "wiggle",
+     "prop": "hold",
+     "effect": "hearts"
+    }
+   ]
+  },
+  {
+   "id": "zip",
+   "body": {
+    "color": "#2E9BD6",
+    "belly": "#3FD0D4",
+    "accent": "#DDEFF8",
+    "shape": "winged"
+   },
+   "prop": {
+    "label": "map card",
+    "color": "#F3E6C4",
+    "shape": "square"
+   },
+   "idle": [
+    {
+     "beat": "Zip sits on his boardwalk post and polishes one big eye with a front leg",
+     "motion": "tilt_left",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "His wings blur and he lifts off to hover",
+     "motion": "bounce",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "He darts forward a short way, then zips straight backward to the post",
+     "motion": "dash_right",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "He lands with a little bounce and a grin",
+     "motion": "squash",
+     "prop": "none",
+     "effect": "none"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Zip lifts off from his post and hovers, looking down at the bay",
+     "motion": "bounce",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "He loops around a pond, leaving a sparkly dotted trail that draws its round outline",
+     "motion": "spin",
+     "prop": "none",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "He swoops along the river, and the trail draws a wiggly blue line beside a green patch of land",
+     "motion": "dash_right",
+     "prop": "none",
+     "effect": "ripple"
+    },
+    {
+     "beat": "The glowing lines shrink into a little round map card that floats down onto his post",
+     "motion": "freeze",
+     "prop": "drop",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "Zip lands beside it and gives a tiny salute",
+     "motion": "nod",
+     "prop": "hold",
+     "effect": "hearts"
+    }
+   ]
+  },
+  {
+   "id": "benny",
+   "body": {
+    "color": "#8B5A2B",
+    "belly": "#E8C39A",
+    "accent": "#4E3A2A",
+    "shape": "round"
+   },
+   "prop": {
+    "label": "river rock",
+    "color": "#9AA0A6",
+    "shape": "circle"
+   },
+   "idle": [
+    {
+     "beat": "Benny sits on the muddy bank and nibbles a stick like corn on the cob",
+     "motion": "nod",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "He spins the stick between his paws as he nibbles",
+     "motion": "wiggle",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "He looks at the stick, pleased, tucks it under his arm and gives his tail a little wag",
+     "motion": "sway",
+     "prop": "none",
+     "effect": "hearts"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "Benny rolls a round rock to the edge of the bank and sets it in his little wall",
+     "motion": "dash_right",
+     "prop": "appear",
+     "effect": "none"
+    },
+    {
+     "beat": "He pats wet mud over it with both paws, squish, squish",
+     "motion": "squash",
+     "prop": "hold",
+     "effect": "splash"
+    },
+    {
+     "beat": "He tucks a small green plant into the top, and it gives a happy wiggle",
+     "motion": "lean_forward",
+     "prop": "hold",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "A little wave rolls up, bumps the wall and slides back; the bank holds",
+     "motion": "freeze",
+     "prop": "hold",
+     "effect": "ripple"
+    },
+    {
+     "beat": "He slaps his tail on the water for a sparkly splash and gives a proud thumbs-up",
+     "motion": "jump",
+     "prop": "hold",
+     "effect": "splash"
+    }
+   ]
+  },
+  {
+   "id": "newton",
+   "body": {
+    "color": "#A8ADB4",
+    "belly": "#C9CDD2",
+    "accent": "#6DBE4B",
+    "shape": "round"
+   },
+   "prop": {
+    "label": "bottle",
+    "color": "#7EC8E3",
+    "shape": "oval"
+   },
+   "idle": [
+    {
+     "beat": "Fans himself slowly with both big ears",
+     "motion": "sway",
+     "prop": "none",
+     "effect": "none"
+    },
+    {
+     "beat": "A drop of water drips from the tap beside the deck; he notices it",
+     "motion": "tilt_left",
+     "prop": "none",
+     "effect": "question"
+    },
+    {
+     "beat": "He reaches over with his trunk and turns the tap off with a little squeak",
+     "motion": "lean_forward",
+     "prop": "none",
+     "effect": "exclaim"
+    },
+    {
+     "beat": "Settles with a slow, happy nod",
+     "motion": "nod",
+     "prop": "none",
+     "effect": "hearts"
+    }
+   ],
+   "signature": [
+    {
+     "beat": "A plastic bottle bobs along the creek towards the deck",
+     "motion": "idle",
+     "prop": "appear",
+     "effect": "ripple"
+    },
+    {
+     "beat": "Newton dips his trunk in and lifts the bottle out with a gentle slurp",
+     "motion": "lean_forward",
+     "prop": "catch",
+     "effect": "splash"
+    },
+    {
+     "beat": "He looks at the three bins, thinking face, trunk wavering between them",
+     "motion": "sway",
+     "prop": "hold",
+     "effect": "question"
+    },
+    {
+     "beat": "He drops the bottle into the recycling bin with a soft clunk; the bin's arrows glow",
+     "motion": "nod",
+     "prop": "drop",
+     "effect": "sparkles"
+    },
+    {
+     "beat": "The creek sparkles clean behind him and he trumpets a happy little Pfoo-woo",
+     "motion": "lean_back",
+     "prop": "none",
+     "effect": "notes"
+    }
+   ]
+  }
+ ]
+}

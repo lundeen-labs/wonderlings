@@ -38,12 +38,12 @@ function childLines(): string[] {
 }
 
 describe("the saga's lands", () => {
-  it("are fourteen lands in story order, one to nine places each, one to five skills a place", () => {
+  it("are fourteen lands in story order, one to nine places each, one to six skills a place", () => {
     expect(LANDS.map((l) => l.order)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]); // world-design §1: 14 lands
     for (const land of LANDS) {
       expect(land.places.length, land.name).toBeGreaterThanOrEqual(1); // every land has an area
       expect(land.places.length, land.name).toBeLessThanOrEqual(9); // and at most nine (the Jungle, with Butterfly Meadow and Parrot Perch)
-      for (const p of land.places) expect(p.skills.length, p.id).toBeGreaterThanOrEqual(1), expect(p.skills.length, p.id).toBeLessThanOrEqual(5); // Toucan Treetops carries five
+      for (const p of land.places) expect(p.skills.length, p.id).toBeGreaterThanOrEqual(1), expect(p.skills.length, p.id).toBeLessThanOrEqual(6); // Kite Ridge (all of length) and Baobab Bridge (all times facts) carry six (2026-12-25)
     }
   });
 
@@ -192,6 +192,112 @@ describe("the saga's lands", () => {
       for (const w of BANNED_CHILD_WORDS) expect(line.toLowerCase(), line).not.toMatch(new RegExp(`\\b${w}\\b`));
       expect(line).not.toMatch(/\d\.\d/);
     }
+  });
+});
+
+describe("the charted curriculum fixes (2026-12-25, docs/curriculum/land-alignment.md)", () => {
+  const charted = new Map(CHARTED_SKILLS.map((s) => [s.id, s] as const));
+  const placeOf = (skill: string) => LANDS.flatMap((l) => l.places.filter((p) => p.skills.includes(skill)).map((p) => p.id));
+  const place = (id: string) => LANDS.flatMap((l) => l.places).find((p) => p.id === id);
+  const REMOVED = ["base_ten.add_subtract_1000"]; // split into add_1000 and subtract_1000 (charted only, no save holds it)
+  // The audit also dropped take_away_10 and patterns.growing, but both are live on main (a shipped save can hold them),
+  // so the joined graph keeps them, each in the one place that plays it (merged 2026-12-27).
+  const KEPT_LIVE: Record<string, string> = { "subtraction.take_away_10": "shell_beach", "patterns.growing": "toucan_treetops" };
+
+  it("references no removed skill id anywhere in the skill graph or the places", () => {
+    for (const id of REMOVED) {
+      expect(ALL_SKILLS.has(id), id).toBe(false); // not a skill any more
+      expect(placeOf(id), id).toEqual([]); // no place teaches it
+      for (const [skill, pre] of ALL_SKILLS) expect(pre, `${skill} needs removed ${id}`).not.toContain(id); // no prerequisite points at it
+    }
+  });
+
+  it("keeps the live skills the audit dropped, each in the one place that plays it", () => {
+    for (const [id, placeId] of Object.entries(KEPT_LIVE)) {
+      expect(SKILL_DAG[id], id).toBeDefined(); // still live: saves keep their progress
+      expect(charted.has(id), id).toBe(false);
+      expect(placeOf(id), id).toEqual([placeId]);
+    }
+  });
+
+  it("gives each new or moved skill its one place", () => {
+    const home: Record<string, string> = {
+      "base_ten.add_100": "pine_hollow", // live Octopus Cave plays only live skills, so the charted tens wait elsewhere
+      "base_ten.subtract_tens": "snow_lodge",
+      "base_ten.add_1000": "pine_hollow",
+      "base_ten.add_several": "pine_hollow",
+      "base_ten.subtract_1000": "snow_lodge",
+      "skip_count.hundreds": "switchback_trail",
+      "place_value.expanded_form": "switchback_trail",
+      "measurement.length_problems": "kite_ridge",
+      "measurement.two_units": "kite_ridge",
+      "measurement.estimate": "kite_ridge",
+      "time.one_minute": "sundial_peak",
+      "geometry.quadrilateral_kinds": "cactus_garden",
+      "multiplication.facts_3_4_6": "baobab_bridge",
+      "multiplication.tens": "baobab_bridge",
+      "operations.two_step_four_ops": "baobab_bridge",
+      "multiplication.story_problems": "termite_towers",
+      "area.decompose": "igloo_village",
+      "data.line_plot_whole": "comet_slide",
+      "data.scaled_graph": "comet_slide",
+      "reading.pa.blend_phonemes": "slide_rapids",
+      "reading.phon.vowel_teams": "vowel_switch",
+      "science.life.change_home": "habitat_hills",
+      "science.life.body_parts": "family_nest",
+      "science.matter.heat_change": "materials_market",
+    };
+    for (const [skill, placeId] of Object.entries(home)) {
+      expect(charted.has(skill), skill).toBe(true);
+      expect(placeOf(skill), skill).toEqual([placeId]);
+    }
+  });
+
+  it("keeps Balloon Port on skip counting, Termite Towers on division and live Shell Beach on taking away and parts", () => {
+    expect(place("balloon_port")?.skills).toEqual(["skip_count.fives_tens"]);
+    expect(place("termite_towers")?.skills.every((s) => s.startsWith("division.") || s === "multiplication.story_problems")).toBe(true);
+    expect(place("shell_beach")).toMatchObject({ topic: "Taking Away", skills: ["subtraction.take_away_10", "subtraction.part_whole"] });
+    expect(place("octopus_cave")).toMatchObject({ topic: "Counting to 120", skills: ["number_sense.count_120", "place_value.ten_more_less"] });
+    expect(place("pine_hollow")?.topic).toBe("Adding to 1000");
+    expect(place("snow_lodge")?.topic).toBe("Subtracting to 1000");
+    expect(place("pine_hollow")?.skills).toContain("base_ten.add_100_regroup"); // Pine Hollow keeps two-digit + two-digit
+  });
+
+  it("applies the audit's prerequisite and grade changes", () => {
+    expect(SKILL_DAG["subtraction.part_whole"]?.prerequisites.length).toBeGreaterThan(0); // live: main's graph decides its gate
+    expect(charted.get("base_ten.round")?.prerequisites).toEqual(["place_value.hundreds", "place_value.compare_three_digit"]);
+    expect(charted.get("science.space.sky_patterns")?.prerequisites).toEqual([]);
+    expect(charted.get("science.matter.choose")?.prerequisites).toContain("measurement.length_units");
+    expect(charted.get("science.life.plant_growth")?.prerequisites).toContain("measurement.compare_length");
+    expect(charted.get("geometry.compose")).toMatchObject({ grade: "K", prerequisites: ["geometry.shapes_2d"] });
+    expect(charted.get("reading.pa.segment")?.grade).toBe("1"); // RF.1.2.d only
+    for (const id of ["number_sense.subitize", "number_sense.match", "patterns.repeat", "patterns.extend_create"]) expect(SKILL_DAG[id], id).toBeDefined(); // live PK skills (main's graph)
+    for (const s of CHARTED_SKILLS) expect(["PK", "K", "1", "2", "3"], s.id).toContain(s.grade);
+  });
+
+  it("never makes a skill need a prerequisite of a later grade", () => {
+    const rank = { PK: 0, K: 1, "1": 2, "2": 3, "3": 4 } as const;
+    for (const s of CHARTED_SKILLS) {
+      for (const pre of s.prerequisites) {
+        const p = charted.get(pre); // live SKILL_DAG nodes carry no grade; they are all PK-2 Jungle skills
+        if (p) expect(rank[p.grade], `${s.id} (${s.grade}) needs ${pre} (${p.grade})`).toBeLessThanOrEqual(rank[s.grade]);
+      }
+    }
+  });
+
+  it("lists each place's skills in grade order", () => {
+    const rank = { PK: 0, K: 1, "1": 2, "2": 3, "3": 4 } as const;
+    for (const p of LANDS.flatMap((l) => l.places)) {
+      const grades = p.skills.map((id) => charted.get(id)).filter((s) => s !== undefined).map((s) => rank[s.grade]);
+      expect(grades, p.id).toEqual([...grades].sort((a, b) => a - b));
+    }
+  });
+
+  it("gives Snowy Mountains one gateway, subtract_1000, which depends on hundreds and on subtracting within 100", () => {
+    const mountains = LANDS.find((l) => l.id === "mountains");
+    const gates = (mountains?.places ?? []).flatMap((p) => p.skills).filter((s) => charted.get(s)?.gateway);
+    expect(gates).toEqual(["base_ten.subtract_1000"]);
+    expect(charted.get("base_ten.subtract_1000")?.prerequisites).toEqual(expect.arrayContaining(["place_value.hundreds", "base_ten.subtract_100"]));
   });
 });
 

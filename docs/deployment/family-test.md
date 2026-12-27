@@ -25,8 +25,8 @@ npm run mobile:sync            # build the web app, copy it into android/ and io
 # signed release APK (key and password from Tools/dotfiles/secrets, never committed):
 cd android && MATHLINGS_ANDROID_KEYSTORE_PATH=<path to mathlings-upload.jks> MATHLINGS_ANDROID_KEYSTORE_PASSWORD=<from secrets.env> ./gradlew assembleRelease
 cd .. && npm run build && npm run deploy:family   # deploys dist/ to the "family" preview channel for 30 days
-rclone copyto android/app/build/outputs/apk/release/app-release.apk gdrive:Wonderlings/Wonderlings-family-test-<date>.apk
-rclone link gdrive:Wonderlings/Wonderlings-family-test-<date>.apk   # anyone-with-the-link download URL
+rclone copyto android/app/build/outputs/apk/release/app-release.apk gdrive:Mathlings/Wonderlings-family-test-<date>.apk
+rclone link gdrive:Mathlings/Wonderlings-family-test-<date>.apk   # anyone-with-the-link download URL
 ```
 
 Current build (2026-11-02 late, `main` at `7e02b50`: every land has its own animals and voices, all 13 lands painted

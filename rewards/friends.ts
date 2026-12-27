@@ -5,7 +5,7 @@
  * genuine progress and is the same on every device for the same progress (no randomness, no loot,
  * no timers).
  *
- * The earned ids stored on devices are the eight Wonderling ids (`WONDERLINGS`, one per skill), so
+ * The earned ids stored on devices are the Wonderling ids (`WONDERLINGS`, one per skill), so
  * every friendship is read from those ids: progress saved before the jungle revamp still loads and
  * shows the same friendships.
  *

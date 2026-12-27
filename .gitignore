@@ -17,6 +17,7 @@ test-results/
 .vitest/
 .playwright-mcp/
 wonderlings-*.png
+mathlings-*.png
 !public/wonderlings-icon-*.png
 
 # Env / secrets
@@ -77,3 +78,7 @@ art/animals/sheets/preview-*.png
 Mathlings-*/
 .remember/
 art/
+# Godot 4 copies of the packed sprites (scripts/sprites/godot_import.py rebuilds them from public/sprites in seconds);
+# godot/data/sprites.json, which lists them, stays tracked
+godot/assets/animals/
+godot/assets/lands/

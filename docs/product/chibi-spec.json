@@ -1,7 +1,7 @@
 [
  {
   "land": "jungle",
-  "land_name": "Mathlings Jungle",
+  "land_name": "Wonderlings Jungle",
   "look": "Chibi storybook jungle where everything is round and squashy: gumdrop-shaped trees with puffy leaf clumps, fat curling vines, bean-shaped boulders, a lily pond with pillow-soft pads in neat rows of five, chunky sandstone cliffs with rounded ledges, a log seesaw with rounded ends over a gentle river, banana bunches drawn as plump smiles, a hammock slung in a quiet hollow and a sunny rock on a soft rocky hill. Thick clean warm-brown outline on every shape, flat fills with one soft highlight and one soft shadow. Palette straight from lands.ts: leaf green, banana yellow, pond blue, warm sand, with small pops of toucan orange and flower pink. Mood: sunny, safe, cosy morning; soft god-rays, nothing dark or tangled, no thorns, no scary shadows.",
   "ambient_loops": [
    {
@@ -2085,6 +2085,48 @@
     }
    },
    {
+    "id": "kip",
+    "name": "Kip",
+    "species": "Kingfisher",
+    "home": "Drum Ledge (a ledge of drum-shaped stones beside the spray)",
+    "chibi_look": "A big-headed blue-grey bird with a shaggy spiky crest like messy hair, a white collar ring, a blue belly band, and an oversized but rounded dark beak. Small body, tiny feet, bright confident eyes.",
+    "expressions": [
+     "happy",
+     "determined",
+     "surprised",
+     "proud",
+     "cheeky grin",
+     "listening"
+    ],
+    "gestures": [
+     "Raises his shaggy crest straight up when excited",
+     "Taps one foot in a steady beat",
+     "Points with his beak like a drumstick",
+     "Puffs his chest out with a short rattle call"
+    ],
+    "idle_routine": {
+     "beats": [
+      "Perches on a drum stone and taps one foot to a beat",
+      "Crest springs straight up, then he smooths it down with a wing",
+      "Swivels his head left and right with a cheeky grin"
+     ],
+     "length_s": 3,
+     "every_s": "10-16"
+    },
+    "signature_action": {
+     "name": "Log drum roll",
+     "home_prop": "the log drums on Drum Ledge",
+     "beats": [
+      "Hops onto the row of log drums and looks left and right",
+      "Taps a slow beat with his beak, tap, tap, tap, each drum bouncing a little",
+      "Speeds into a happy drum roll, crest bouncing with every hit",
+      "Ends with one big tap and a 'Rattle-tat!' call, beak in the air",
+      "Bows with his crest flopped forward, then pops back up proudly"
+     ],
+     "length_s": 5
+    }
+   },
+   {
     "id": "paddle",
     "name": "Paddle",
     "species": "Platypus",
@@ -2123,6 +2165,49 @@
       "Pops up balancing the pebble on her bill tip",
       "Paddles over and drops it into the right pool, which glows with a ring of ripples",
       "Climbs back onto her stone, shakes off a spray of droplets and smiles"
+     ],
+     "length_s": 5
+    }
+   },
+   {
+    "id": "sal",
+    "name": "Sal",
+    "species": "Salmon",
+    "home": "Box Bridge (the end of a rope bridge across the river)",
+    "chibi_look": "A short, round, bean-shaped silver-pink fish with a giant head, a rosy blush stripe along her side, small rounded fins she uses like hands, and big determined eyes with a tiny brave smile.",
+    "expressions": [
+     "determined",
+     "brave",
+     "happy",
+     "proud",
+     "surprised",
+     "focused"
+    ],
+    "gestures": [
+     "A fin-pump like a little fist of effort",
+     "Waves one side fin hello",
+     "Flicks her tail to splash a few drops",
+     "Puffs her cheeks with a deep breath before a leap"
+    ],
+    "idle_routine": {
+     "beats": [
+      "Swims a slow circle in the water below the rope bridge",
+      "Pokes her head up and gazes upstream with a determined face",
+      "Puffs her cheeks and does a fin-pump",
+      "Flicks her tail and sinks back down"
+     ],
+     "length_s": 3.5,
+     "every_s": "12-18"
+    },
+    "signature_action": {
+     "name": "Plank-by-plank leap",
+     "home_prop": "the rope bridge's planks and the counters pushed into them",
+     "beats": [
+      "Takes a deep, cheek-puffed breath in the river beside the bridge",
+      "Leaps up in a sparkly arc and, at the top, nose-boops a counter onto the first plank, which lights up",
+      "Leaps again, one step further along, lighting the next plank",
+      "Third leap lights the last plank and the whole bridge glows",
+      "Lands with a neat 'Swish!' splash and pops up with a proud fin wave"
      ],
      "length_s": 5
     }
@@ -2345,6 +2430,47 @@
       "holds her nut in her paws and flicks her tail high, chattering proudly"
      ],
      "length_s": 4
+    }
+   },
+   {
+    "id": "inchy",
+    "name": "Inchy",
+    "species": "Inchworm",
+    "home": "Word Ladder (a strong ladder leaning on an apple tree; each rung changes one letter: cat, cot, dot)",
+    "chibi_look": "A soft spring-green chibi inchworm with a big round head that is half his length, wide gentle eyes with long lashes, a tiny calm smile and two stubby nub-antennae. A short chain of pale-green segments with little sucker-feet ends in a round bottom, and he wears a tiny apple leaf like a cap.",
+    "expressions": [
+     "thoughtful (half-lidded eyes, small smile)",
+     "happy (eyes curve shut, cheeks pink)",
+     "curious (head stretches tall and tilts)",
+     "surprised (whole body goes straight as a stick, eyes wide)",
+     "proud (stands upright on his back feet, smiling)",
+     "sleepy (curls into a C-shape and yawns)"
+    ],
+    "gestures": [
+     "bunches into a loop as a slow nod",
+     "stretches up tall to peek at the next rung",
+     "waves his front feet gently",
+     "points his whole body forward like an arrow"
+    ],
+    "idle_routine": {
+     "beats": [
+      "rests along a ladder rung in a straight line",
+      "slowly bunches his back end up into a tall loop",
+      "stretches out again with a contented sigh and straightens his leaf cap"
+     ],
+     "length_s": 5,
+     "every_s": "14-20"
+    },
+    "signature_action": {
+     "name": "Rung-by-Rung Inch",
+     "home_prop": "the rungs of the Word Ladder leaning on the apple tree",
+     "beats": [
+      "bunches up and stretches onto the next rung with a soft bounce, and that rung's word glows",
+      "bunch, stretch, up one more rung, and the next word glows",
+      "stands tall on the top rung, front feet raised in a tiny cheer",
+      "slides his leaf cap back on with a calm, proud smile"
+     ],
+     "length_s": 5
     }
    },
    {
@@ -2643,6 +2769,47 @@
       "He flops into a pretend nap, eyes curved shut, a little 'z' bubble floating up",
       "He opens one eye, grins, and springs up with jazz-hands 'Ta-da!'",
       "Paper flowers float down as he bows and the curtain swishes closed"
+     ],
+     "length_s": 5
+    }
+   },
+   {
+    "id": "mimi",
+    "name": "Mimi",
+    "species": "Mockingbird",
+    "home": "Echo Library (a cosy reading nook in the library)",
+    "chibi_look": "Round soft-grey mockingbird head bigger than her body, with a pale cream face, bright yellow-gold eyes and a thin dark beak. A small slim body, a long tail she flicks up, white wing patches that flash when she opens her wings, and little round reading glasses.",
+    "expressions": [
+     "sing-song bright (beak open, music notes)",
+     "show-off (eyes half closed, chin up)",
+     "listening (head tilted, one wingtip cupped to her head)",
+     "delighted (eyes sparkling, wings fluttered)",
+     "surprised (feathers fluffed, glasses askew)",
+     "cosy content (eyes closed, settled in her nook)"
+    ],
+    "gestures": [
+     "Flashes her white wing patches open and shut",
+     "Flicks her long tail up and down",
+     "Puffs her chest out before singing",
+     "Pushes her reading glasses up with a wingtip"
+    ],
+    "idle_routine": {
+     "beats": [
+      "Turns a page of the little story book in her nook with her beak",
+      "Her glasses slip; she pushes them up with a wingtip",
+      "Flicks her tail twice and snuggles back down, eyes closed"
+     ],
+     "length_s": 3.5,
+     "every_s": "12-18"
+    },
+    "signature_action": {
+     "name": "Echo read-along",
+     "home_prop": "the short story books on the shelf of her cosy reading nook",
+     "beats": [
+      "Mimi hops to the edge of her reading nook and puffs up her chest",
+      "She sings a little line and a coloured music note floats out of her beak",
+      "One by one the books on her shelf tip open and sing the same line back, each with its own matching note",
+      "She flashes her white wing patches, takes a showy bow, and the books close softly"
      ],
      "length_s": 5
     }
@@ -3047,6 +3214,48 @@
       "The lantern glows and warm gold light spills into the cave",
       "Soft sparkles and little glowing crystals twinkle on the cave walls",
       "Ringo gasps 'Peep, peep!' with sparkling eyes and twirls his striped tail"
+     ],
+     "length_s": 5
+    }
+   },
+   {
+    "id": "tucker",
+    "name": "Tucker",
+    "species": "Woodpecker",
+    "home": "Drum Hollow",
+    "chibi_look": "A big round black-and-white checkered head with a bright red cap, a short rounded beak and big lively eyes; a small round body with white-spotted black wings and stiff tail feathers he leans on.",
+    "expressions": [
+     "excited beaming",
+     "focused rhythm face with tongue poking out",
+     "surprised with feathers puffed",
+     "proud chest-out grin",
+     "listening with one eye closed",
+     "dizzy happy wobble"
+    ],
+    "gestures": [
+     "taps his beak in a quick rhythm",
+     "bobs his head to a beat",
+     "cups a wing to his ear to listen",
+     "flaps both wings in a mini cheer"
+    ],
+    "idle_routine": {
+     "beats": [
+      "Bobs his head to the canyon banjo",
+      "Taps one foot in time",
+      "Leans back on his stiff tail feathers",
+      "Preens his red cap with a quick fluff and grins"
+     ],
+     "length_s": 4,
+     "every_s": "12-18"
+    },
+    "signature_action": {
+     "name": "Echo drum message",
+     "home_prop": "the hollow log drum in the canyon wall at Drum Hollow",
+     "beats": [
+      "Hops onto the hollow log drum and braces on his tail feathers",
+      "Drums 'Rat-a-tat!' with his beak, the log shaking with round visible sound rings",
+      "The rings travel across the canyon and bounce back as a soft echo",
+      "Tucker listens, then flaps both wings in a happy cheer"
      ],
      "length_s": 5
     }

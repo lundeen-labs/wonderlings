@@ -5,6 +5,10 @@ standing on its painted stage, and each animal drawn and animated in the jungle 
 local ComfyUI (Qwen-Image 2512 and Qwen-Image-Edit Lightning, 127.0.0.1:8188). It costs nothing, and it keeps the
 style of the existing cast (Tyler, 2026-11-02: "Keep it local").
 
+**Chibi repaint (2026-12-11):** the whole set (land maps, jungle backgrounds, every animal's base and frames, plus
+the new routine and signature moves) is repainted chibi by one resumable queue with its own raw folder. Runbook:
+[`chibi-repaint.md`](chibi-repaint.md); handoff prompt for a local session: [`chibi-repaint-handoff.md`](chibi-repaint-handoff.md).
+
 ## The four steps
 
 | Step | Command | Output | Who checks it |

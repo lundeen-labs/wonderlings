@@ -49,7 +49,7 @@ export interface OwnedReward {
 
 type StoreName = "mastery" | "facts" | "settings" | "collection" | "attempts" | "profile" | "nameAudio" | "rewardsOwned" | "choices";
 
-const DB_NAME = "mathlings";
+const DB_NAME = "mathlings"; // kept from before the Wonderlings rename (2026-12-26): renaming the database would leave every saved game behind
 const DB_VERSION = 3; // v3 adds profile, nameAudio, rewardsOwned and choices
 
 /** The single key the profile and name-recording stores use (one child per device). */

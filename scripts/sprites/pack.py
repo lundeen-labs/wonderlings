@@ -16,9 +16,18 @@ Usage:
   python scripts/sprites/pack.py background grove   # the scene's 4 sunbeam frames
   python scripts/sprites/pack.py world grove scene_number_meadow_1   # a designed scene's 4 light frames
   python scripts/sprites/pack.py masks all   # the motion masks the living painting animates
+
+The chibi repaint (docs/product/chibi-repaint.md):
+  python scripts/sprites/pack.py animal beaker --chibi    # frames from SPRITE_RAW (default E:/tmp/sprites-chibi), with
+  python scripts/sprites/pack.py mouths beaker --chibi    # the idle routine (routine_NN) and signature action (signature_NN)
+  python scripts/sprites/pack.py animal beaker --chibi --out E:/tmp/sprites-chibi/_packed   # a review copy, not the app's
+  python scripts/sprites/pack.py world grove chibi_background_grove_1   # a painting whose stem starts chibi_ is read from
+  python scripts/sprites/pack.py land reef                              # the chibi folder by itself (land-maps.json names it)
+Nothing is written to public/sprites unless one of these commands is run (with no --out).
 """
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
@@ -27,10 +36,35 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).parent))
 import cast  # noqa: E402
-from generate import FRAMES, REF_FILL  # noqa: E402
+from generate import CHIBI_RAW, FRAMES, REF_FILL, raw_root  # noqa: E402
 
-RAW = Path(r"E:\tmp\sprites-raw")
-OUT = Path(__file__).resolve().parents[2] / "public" / "sprites"
+RAW = raw_root(chibi=False)  # E:/tmp/sprites-raw, or SPRITE_RAW; --chibi switches to the repaint's folder
+OUT = Path(__file__).resolve().parents[2] / "public" / "sprites"  # the app's sprites; --out packs a review copy elsewhere
+CHIBI = False  # --chibi: the repaint's sequences (chibi.py), with the idle routine and the signature action
+
+
+def sequences(animal: str) -> dict[str, list[str]]:
+    """The sequences to pack: the repaint's (chibi.py) with --chibi, else the shipped set (cast.py)."""
+    if CHIBI:
+        import chibi
+
+        return chibi.sequences(animal)
+    return cast.sequences(animal)
+
+
+def raw_for(stem: str) -> Path:
+    """The raw folder a painting lives in: the repaint's for a chibi_ stem, so land-maps.json can name either kind."""
+    return Path(os.environ.get("SPRITE_RAW") or CHIBI_RAW) if stem.startswith("chibi_") else RAW
+
+
+def chosen_number(src: Path) -> str:
+    """The chosen base's number: the first line of <animal>/chosen.txt (repaint.py's auto-choose adds a second line saying
+    the pick was automatic), or 0 when nothing is chosen."""
+    f = src / "chosen.txt"
+    lines = f.read_text(encoding="utf-8").strip().splitlines() if f.exists() else []
+    return lines[0].strip() if lines and lines[0].strip() else "0"
+
+
 SIZE = 264
 # The idle loop: the base stretched upward from its feet line by these amounts, one per frame.
 BREATH = (0.0, 0.012, 0.022, 0.012)
@@ -101,7 +135,7 @@ def pack_animal(animal: str, seqs: dict | None = None) -> None:
     """Register and export `animal`'s frames into public/sprites/<animal>/: the core sequences, or only `seqs`
     ({name: phrases}) when given (pack_extras passes the extended library). Prints RE-ROLL lines for bad frames."""
     src = RAW / animal
-    chosen = (src / "chosen.txt").read_text().strip() if (src / "chosen.txt").exists() else "0"
+    chosen = chosen_number(src)
     base = clean(Image.open(src / f"base{chosen}.cut.png").convert("RGBA"))
     bcx, bfeet, bh = anchor(base)
     hx, htop, hw = head(base)
@@ -110,7 +144,7 @@ def pack_animal(animal: str, seqs: dict | None = None) -> None:
     dest.mkdir(parents=True, exist_ok=True)
     total = 0
     problems: list[str] = []
-    for seq, phrases in (seqs if seqs is not None else cast.sequences(animal)).items():  # core sequences unless told otherwise
+    for seq, phrases in (seqs if seqs is not None else sequences(animal)).items():  # core sequences unless told otherwise
         if seq == "mouth":
             continue  # packed by pack_mouths
         for i in range(1, len(phrases) + 1):
@@ -168,6 +202,10 @@ def pack_animal(animal: str, seqs: dict | None = None) -> None:
                     problems.append(f"{f.name}: drawn at {tall(out):.0%} of the base's height")
             out.save(p, "WEBP", quality=82, method=6)
             total += p.stat().st_size
+        # Frames left over from an earlier, longer pack of this sequence (a shortened length_s) would be played on.
+        for old in dest.glob(f"{seq}_[0-9][0-9].webp"):
+            if int(old.stem.rsplit("_", 1)[1]) > len(phrases):
+                old.unlink()
     print(f"{animal}: {total // 1024} KB")
     for line in problems:
         print(f"  RE-ROLL {line}")
@@ -281,8 +319,9 @@ def pack_world(variant: str, painting: str) -> None:
     a jungle scene: `journey` (every screen off the map) or a region's place (grove, pond, cliffs, river)."""
     from PIL import ImageEnhance
 
-    im = Image.open(RAW / "world" / f"{painting}.raw.png").convert("RGB")
+    im = Image.open(raw_for(painting) / "world" / f"{painting}.raw.png").convert("RGB")
     dest = OUT / "jungle"
+    dest.mkdir(parents=True, exist_ok=True)
     total = 0
     for i, k in enumerate(LIGHT, 1):
         p = dest / f"{variant}_{i:02d}.webp"
@@ -373,7 +412,7 @@ def pack_land(land: str) -> None:
     maps = {k: v for k, v in json.loads(LAND_MAPS.read_text(encoding="utf-8")).items() if not k.startswith("_")}  # the lands with a chosen map
     for land_id in maps if land == "all" else [land]:  # each land asked for
         m = maps[land_id]  # its painting and stages
-        im = Image.open(RAW / "world" / f"{m['painting']}.raw.png").convert("RGB")  # the chosen render
+        im = Image.open(raw_for(m["painting"]) / "world" / f"{m['painting']}.raw.png").convert("RGB")  # the chosen render
         if im.size != (m["width"], m["height"]):  # the stages were measured on a painting of this size
             raise ValueError(f"{m['painting']} is {im.size}, land-maps.json says {m['width']}x{m['height']}")
         dest = OUT / "lands" / land_id  # its folder
@@ -401,7 +440,7 @@ def pack_mouths(animal: str) -> None:
     from scipy import ndimage
 
     src = RAW / animal
-    chosen = (src / "chosen.txt").read_text().strip() if (src / "chosen.txt").exists() else "0"
+    chosen = chosen_number(src)
     base = clean(Image.open(src / f"base{chosen}.cut.png").convert("RGBA"))
     bcx, bfeet, bh = anchor(base)
     hx, htop, hw = head(base)
@@ -413,6 +452,7 @@ def pack_mouths(animal: str) -> None:
     y0, y1 = int(ftop + fw * 0.25), int(min(SIZE, ftop + fw * 1.15))
     x0, x1 = int(max(0, fx - fw * 0.55)), int(min(SIZE, fx + fw * 0.55))
     dest = OUT / animal
+    dest.mkdir(parents=True, exist_ok=True)
     total = 0
     for i, shape in enumerate(MOUTHS, 1):
         f = src / FRAMES / f"{animal}_mouth_{i:02d}.cut.png"
@@ -475,7 +515,15 @@ if __name__ == "__main__":
     ap.add_argument("what", choices=["animal", "background", "world", "masks", "mouths", "land", "extras"])  # "land": a land's painted map and mask; "extras": the extended library
     ap.add_argument("id")
     ap.add_argument("painting", nargs="?", help="world: the chosen painting, e.g. scene_fact_forest_1")
+    ap.add_argument("--chibi", action="store_true", help="the chibi repaint: its raw folder and sequences")
+    ap.add_argument("--out", default="", help="pack into this folder instead of public/sprites (a review copy)")
+    ap.add_argument("--only", default="", help="animal: pack only these sequences (repaint.py: routine,signature over shipped frames)")
     a = ap.parse_args()
+    if a.chibi:
+        CHIBI = True
+        RAW = raw_root(chibi=True)
+    if a.out:
+        OUT = Path(a.out)
     if a.what == "extras":  # the extended library and its manifest (pack_extras.py)
         import pack_extras  # imported here: it imports this module
         pack_extras.pack_extras(a.id)  # pack what is drawn, write extras.json
@@ -487,5 +535,8 @@ if __name__ == "__main__":
         pack_land(a.id)
     elif a.what == "world":
         pack_world(a.id, a.painting)
+    elif a.what == "animal" and a.only:  # only these sequences; every other packed file stays as it is
+        keep = [x for x in a.only.split(",") if x]
+        pack_animal(a.id, {k: v for k, v in sequences(a.id).items() if k in keep})
     else:
         {"animal": pack_animal, "background": pack_background}[a.what](a.id)
