@@ -23,6 +23,7 @@ var _lock_pill: PanelContainer
 var _lock_sub: Label
 var _focused_or_hovered := false
 var _wiggle_tween: Tween
+var _card_room := Vector2(-INF, INF)
 
 
 func setup_station(
@@ -74,7 +75,7 @@ func _build_banner() -> void:
 	_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_banner.add_theme_stylebox_override(
 		"panel",
-		UiTheme.box(Color(1, 1, 1, 0.90), Color("#2b2340", 0.65), 14, 2, 8),
+		UiTheme.box(Color(1, 1, 1, 0.97), Color("#2b2340", 0.65), 14, 2, 8),
 	)
 	_banner_row = HBoxContainer.new()
 	_banner_row.add_theme_constant_override("separation", 6)
@@ -120,7 +121,19 @@ func _position_banner() -> void:
 		bx = size.x - bw + 6.0
 	elif stage_uv.x < 0.28:
 		bx = -6.0
-	_banner.position = Vector2(bx, 4.0)
+	_banner.position = Vector2(maxf(minf(bx, _card_room.y - bw), _card_room.x), 4.0)
+
+
+## Keeps the card on the screen. `left` and `right` are the screen's edges, measured from this station.
+func keep_card_between(left: float, right: float) -> void:
+	_card_room = Vector2(left + 8.0, right - 8.0)
+	_position_banner.call_deferred()
+
+
+## Draws the card and the lock note in front of leaves painted over the animals, so the words stay clear.
+func lift_labels() -> void:
+	_banner.z_index = 1
+	_lock_pill.z_index = 1
 
 
 func _build_lock_badge() -> void:
@@ -128,7 +141,7 @@ func _build_lock_badge() -> void:
 	_lock_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_lock_pill.add_theme_stylebox_override(
 		"panel",
-		UiTheme.box(Color(1, 0.99, 0.96, 0.95), Color("#9b958a"), 12, 2, 6),
+		UiTheme.box(Color(1, 0.99, 0.96), Color("#9b958a"), 12, 2, 6),
 	)
 	_lock_pill.position = Vector2(size.x * 0.14, size.y * 0.98)
 	_lock_sub = Label.new()

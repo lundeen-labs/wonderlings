@@ -55,21 +55,10 @@ func _exit_tree() -> void:
 ## Where the painting goes in a `view`: it fills the view when every animal, its card and
 ## the bar still fit, and otherwise shrinks and slides just until they do.
 static func placement(view: Vector2, stages: Array) -> Rect2:
-	var map := LandMotion.MAP_SIZE
-	var low: Vector2 = stages[0]
-	var high: Vector2 = stages[0]
-	for s: Vector2 in stages:
-		low = low.min(s)
-		high = high.max(s)
 	# Room an animal needs around its feet: half its width each side, its card above, the bar below
 	var before := Vector2(GUIDE_PX * 0.5 + 8.0, GUIDE_PX + BANNER_PX)
 	var after := Vector2(GUIDE_PX * 0.5 + 8.0, BAR_PX)
-	var cover := maxf(view.x / map.x, view.y / map.y)
-	var fit := (view - before - after) / (high - low).max(Vector2.ONE)
-	var k := minf(cover, minf(fit.x, fit.y))
-	var at := (view - map * k) / 2.0
-	at = at.min(view - after - high * k).max(before - low * k)
-	return Rect2(at, map * k)
+	return MapFit.place(view, LandMotion.MAP_SIZE, stages, before, after)
 
 
 func _build_picture() -> void:

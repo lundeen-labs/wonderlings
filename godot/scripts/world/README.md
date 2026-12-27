@@ -10,12 +10,17 @@
 - `jungle_character.gd`, `jungle_character.gd.uid` — Cached WebP sprite frame player (`idle`, `blink`, lively `mouth_B/E`, states) grounded solidly at neutral transforms (`0,0`, no wobble), grounded contact shadow, `AnimalAI`, and terrain-tinted shader material.
 - `land_motion.gd`, `land_motion.gd.uid` — `LandMotion`: draws one moving land from `assets/lands/<id>/` (`load_land(id)`, `still`, `edge_fade`, `set_loop`, `tap`).
 - `land_scene.gd`, `land_scene.gd.uid` — `LandScene`: a land outside the Jungle, its moving map with each place's animal on its stage, a hello on tap, and arrows to the next land.
+- `map_fit.gd`, `map_fit.gd.uid` — `MapFit.place`: where a painted map goes on a screen so every animal, its card and the buttons fit.
+- `patch_picture.gd`, `patch_picture.gd.uid` — `PatchPicture`: a stretched picture that draws only the patches you name.
 - `lands.gd`, `lands.gd.uid` — `Lands`: the 14 lands' names, places, guides and stages from `data/lands.json`.
 
 ## Progress Log
 
+### 2026-12-27
+- Both Jungle maps move, draw faster and fit every screen shape: `map_fit.gd` (`MapFit`, shared with `LandScene`) places the map, `patch_picture.gd` (`PatchPicture`) draws only what can be seen, and cards and lock notes stand in front of the foreground leaves (`JungleStation.lift_labels`). Zen's stage moved to (1226, 737), so Zen's back no longer shows under the hammock; `worldmap/journey.ts` keeps (1212, 752).
+
 ### 2026-12-26
-- Added `LandMotion`, `LandScene` and `Lands`, and put the moving Jungle map under the trail stations in `living_jungle.gd` (the canopy has no motion data and keeps `living_environment.gdshader`). `JungleStation.subject` replaces the fixed "MATH" tag.
+- Added `LandMotion`, `LandScene` and `Lands`, and put the moving Jungle map under the trail stations in `living_jungle.gd` (the canopy followed on 2026-12-27). `JungleStation.subject` replaces the fixed "MATH" tag.
 - See `docs/product/moving-lands.md` for hooking a land up.
 
 ### 2026-12-25

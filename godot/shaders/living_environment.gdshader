@@ -9,7 +9,6 @@ uniform float time_sec = 0.0;
 uniform float wind_gust = 0.0;
 uniform float still_mode = 0.0;
 uniform vec4 ripples[4]; // (u, v, age_sec, strength)
-uniform vec4 covered = vec4(2.0, 2.0, -1.0, -1.0); // UV rect (left, top, right, bottom) hidden behind LandMotion: not worth drawing
 varying vec4 v_mod;
 
 void vertex() {
@@ -18,9 +17,6 @@ void vertex() {
 
 void fragment() {
 	vec2 uv = UV;
-	if (uv.x > covered.x && uv.y > covered.y && uv.x < covered.z && uv.y < covered.w) {
-		discard;
-	}
 	vec3 m = texture(mask_tex, uv).rgb;
 	float water = m.r;
 	float foliage = m.g * (1.0 - water);

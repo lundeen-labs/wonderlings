@@ -8,6 +8,7 @@ The 14 land maps Tyler approved on 2026-12-26, moving inside the Godot 4.7.2 bui
 |---|---|
 | `godot/shaders/land.gdshader`, `land_pieces.gdshader` | One pair of shaders for every land |
 | `godot/scripts/world/land_motion.gd` | `LandMotion`: draws one moving land |
+| `godot/scripts/world/map_fit.gd`, `patch_picture.gd` | `MapFit`: fits a map, its animals and the buttons on any screen. `PatchPicture`: draws only the parts of a picture that can be seen |
 | `godot/assets/lands/<id>/` | 7 files a land, plus `thumb.webp` for its button |
 | `godot/data/lands.json` | Places, guides, hello words and stages, exported from `story/lands.ts` and `world/land-maps.json` |
 | `godot/scripts/world/lands.gd`, `land_scene.gd`, `godot/scripts/ui/lands_page.gd` | The lands data, one land's screen, and the "All lands" page |
@@ -15,7 +16,7 @@ The 14 land maps Tyler approved on 2026-12-26, moving inside the Godot 4.7.2 bui
 
 ## What shows today
 
-- **Wonderlings Jungle:** the trail map moves under its four playable stations. The canopy map has no motion data, so it keeps `living_environment.gdshader`.
+- **Wonderlings Jungle:** both maps move under their stations: the trail (`assets/lands/jungle/`) and the treetops (`assets/lands/canopy/`: river, waterfall and mist, leaves and orchids, vines, sun rays, dragonflies). The canopy is the Jungle's second map, so it is not in `lands.json` or on the "All lands" page.
 - **The other 13 lands:** each opens from "All lands" with its animals on their stages. A tap makes the animal wave and say hello. They have no activities in Godot yet.
 
 ## Hooking a land up
@@ -41,7 +42,7 @@ land.tap(Vector2(800, 400))         # a ring, in map pixels
 
 It ignores taps, so put the animals and buttons above it. Over a wider painting, set `edge_fade` to 40 to hide the join, as `living_jungle.gd` does.
 
-Ids: waterfall, reef, desert, wetlands, jungle, savanna, polar, orchard, mountains, sky, space, town, grove, canyon.
+Ids: canopy (the Jungle's treetops), waterfall, reef, desert, wetlands, jungle, savanna, polar, orchard, mountains, sky, space, town, grove, canyon.
 
 ## Import settings that matter
 
@@ -55,21 +56,35 @@ Ids: waterfall, reef, desert, wetlands, jungle, savanna, polar, orchard, mountai
 - Changed a plate: `python3 scripts/sprites/godot_land_thumbs.py`.
 - Then `godot --headless --path godot --import`, and commit the `.import` files.
 
-A repainted map needs new flow and sway data. The tools that make it are not in this repository.
+A repainted map needs new flow and sway data. The tools that make it are not in this repository: they are in the Wonderlings project files, `land-motion/source/` (`lands_canopy.py` makes the treetops).
 
 ## Joining with other branches
 
-This branch is `claude/moving-lands-ye3pmu`, one commit on `main` 39bc31c. A trial join with `claude/cool-mayer-anbxg7` (903685b) stops at the same 47 files as joining `main` with it, and none are new. So join `main` first, then this branch, and expect these:
+This branch is `claude/moving-lands-ye3pmu`, two commits on `main` 39bc31c. A trial join with `claude/cool-mayer-anbxg7` (903685b) stops at the same 47 files as joining `main` with it, and none are new. So join `main` first, then this branch, and expect these:
 
 - `godot/scripts/ui/world_map.gd`: keep the `lands_requested` signal and the "All lands" button in `_build_bottom_bar`.
 - `godot/README.md`: keep both rows and both log entries.
 - `.gitignore`: that branch ignores `godot/assets/lands/`. Remove that line, or a changed land file is silently left out of a commit. Its `scripts/sprites/godot_import.py` writes `map.webp` into the same folders, which clashes with nothing here.
 - `scripts/sync-godot-assets.mjs` and `scripts/sprites/godot_import.py` both copy animal frames. This branch reads `godot/assets/sprites/<animal>/`, the other `godot/assets/animals/<id>/`. Keep one.
 
+## Speed
+
+Middle frame of 60, 1280 x 800, on a cloud computer with no graphics card, middle of three runs each, taken in turn on 2026-12-27 (`godot/tools/time_jungle.gd`):
+
+| Map | `main` (still lands) | First version of the moving maps | Now |
+|---|---|---|---|
+| Jungle trail | 22.9 ms | 47.3 ms | 25.7 ms |
+| Jungle treetops | 23.4 ms | 24.0 ms (not moving yet) | 20.5 ms |
+
+What cost the time, and what changed:
+
+- `land.gdshader` did its water, ring and waterfall sums for every pixel, dry land too. It now skips them where they do nothing. In all 14 lands the picture is the same to 1 step in 255 (2 pixels in one land differ by 2).
+- The wide painting was drawn in full under the moving map that hides it. Only its border is drawn now.
+- The foreground picture was blended over the whole screen for leaves that fill 0.2% of it. Only those patches are drawn now (`LivingJungle.ZONES`, `front`; a test checks that no painted pixel is left out).
+
 ## Known gaps
 
-- Speed has not been timed on a tablet or phone. On a cloud computer with no graphics card, the Jungle map went from about 18 ms to about 39 ms a frame.
+- Speed has not been timed on a tablet or phone (see Speed above for a computer with no graphics card).
 - The finished Web and Windows builds were not made. An exported Web pack runs in the desktop engine and shows all 14 lands.
-- On a 4:3 screen the Jungle map still cuts off Pixel at the right edge, as it did before this change. The other lands fit.
 - Starlit Space still says Math, because `world/graph.ts` does. Tyler picked Science for it on 2026-12-26; change it there and run `npm run godot:data`.
 - `LandScene.NUDGE` moves the raccoon in Storybook Town 66 px left, off a painted lamp post. The web app still has it on the post.

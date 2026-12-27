@@ -12,7 +12,7 @@ Unified 2D shaders so painted scenes, moving foliage/water, interactive tap ripp
 ## Progress Log
 
 ### 2026-12-26
-- Added the two moving-land shaders. `living_environment.gdshader` skips the pixels a moving land covers (`covered`).
+- Added the two moving-land shaders. `land.gdshader` skips the water, ring and waterfall sums where they do nothing.
 
 ### 2026-12-25
 - Zeroed residual calm-air foliage sway floor in `living_environment.gdshader` so leaves hold completely still between periodic breezes and tap gusts.

@@ -72,17 +72,67 @@ func test_lands_move_and_calm_mode_holds_them_still() -> void:
 	assert_eq(s.motion.time_s, held)
 
 
-func test_jungle_trail_moves_and_canopy_keeps_its_own_shader() -> void:
+func _jungle(zone: String, view := Vector2(1280, 800)) -> LivingJungle:
 	var lj := LivingJungle.new()
-	lj.size = Vector2(1280, 800)
+	lj.zone = zone
 	add_child_autofree(lj)
+	lj.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	lj.size = view
+	return lj
+
+
+func test_both_jungle_maps_move() -> void:
+	var lj := _jungle("trail")
 	await wait_process_frames(2)
 	assert_eq(lj._land.land_id, "jungle")
 	assert_true(lj._land.visible)
 	lj.emit_disturbance(0.5, 0.5)
 	assert_almost_eq(lj._land._taps[0].x, 832.0, 0.5, "the ring lands where the finger did")
 	lj.set_zone("canopy")
-	assert_false(lj._land.visible)
+	assert_eq(lj._land.land_id, "canopy")
+	assert_true(lj._land.visible)
+	for loop: String in ["water", "falls", "leaves", "vines"]:
+		assert_true(lj._land.loops.any(func(l: Array) -> bool: return l[0] == loop), loop)
+
+
+func test_every_jungle_place_fits_on_every_screen() -> void:
+	for zone: String in LivingJungle.ZONES:
+		var lj := _jungle(zone)
+		await wait_process_frames(2)
+		for view: Vector2 in VIEWS:
+			lj.size = view
+			lj._layout_canvas()
+			await wait_process_frames(2)
+			assert_eq(lj.cards.size(), LivingJungle.ZONES[zone].stations.size())
+			for id: String in lj.cards:
+				var st: JungleStation = lj.cards[id]
+				var where := "%s at %s" % [id, view]
+				var top_left := lj._paint_root.position + st.position
+				assert_between(top_left.x, 0.0, view.x - st.size.x, "animal of " + where)
+				assert_gt(top_left.y, 68.0, "clear of the title: " + where)
+				assert_lt(top_left.y + st.size.y + 30.0, view.y - 80.0, "clear of the buttons: " + where)
+				var card := top_left.x + st._banner.position.x
+				assert_between(card, 0.0, view.x - st._banner.size.x, "card of " + where)
+			var painted := Rect2(lj._paint_root.position, lj._paint_root.size).grow(0.5)
+			assert_true(painted.encloses(Rect2(Vector2.ZERO, view)), "the painting reaches every edge at %s" % view)
+
+
+func test_labels_stand_in_front_of_the_painted_leaves() -> void:
+	var lj := _jungle("trail")
+	for st: JungleStation in lj.active_stations:
+		assert_gt(st._banner.z_index, lj._foreground.z_index)
+		assert_gt(st._lock_pill.z_index, lj._foreground.z_index)
+
+
+func test_the_front_patches_hold_every_painted_pixel() -> void:
+	for zone: String in LivingJungle.ZONES:
+		var look: Dictionary = LivingJungle.ZONES[zone]
+		var picture: Image = (load("res://assets/sprites/jungle/" + look.foreground) as Texture2D).get_image()
+		picture.decompress()
+		for patch: Rect2 in look.front:
+			assert_true(picture.get_region(patch).get_used_rect().has_area(), "each patch has leaves in it")
+			picture.fill_rect(patch, Color.TRANSPARENT)
+		assert_false(picture.get_used_rect().has_area(), "%s: nothing is left out of the patches" % zone)
 
 
 func test_arrows_walk_round_every_land() -> void:

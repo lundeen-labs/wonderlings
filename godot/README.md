@@ -31,6 +31,7 @@ with `winget install GodotEngine.GodotEngine`.
 | `scripts/ui/` | `main.gd` (shell + autoplay driver), `world_map.gd`, `region_card.gd`, `activity_screen.gd` (celebration beat, hints), `pip.gd` (the companion), `grown_ups.gd` (gated settings), `ui_theme.gd` |
 | `test/` | GUT 9.7.1 tests: core logic, every board, the activity flow, map locks, and living 2.5D world engine |
 | `tools/verify.sh` | import + all tests + a windowed autoplay of every region with screenshots |
+| `tools/time_jungle.gd` | frame time of both Jungle maps (windowed, vsync off) |
 
 ## Progress Log
 
