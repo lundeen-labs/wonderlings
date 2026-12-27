@@ -24,6 +24,11 @@
       "tag": "O",
       "why": "one index is half a grade"
     },
+    "LEVELS_PER_GRADE": {
+      "value": 2,
+      "tag": "O",
+      "why": "two levels per grade: x.0 plays the easier half of a skill's questions, x.5 the harder half"
+    },
     "NOT_SURE_GRADE": {
       "value": "1",
       "tag": "O",

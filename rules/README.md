@@ -4,6 +4,20 @@ The level and practice rules (step 3 of the 2026-12-27 plan): pure functions, no
 with Godot through `npm run godot:data` (`godot/data/rules.json` and `godot/data/rule_cases.json`).
 
 - `constants.ts`, `constants.test.ts` — the one constants file: every number the rules use, each with an `E`/`O`/`E+O`/`kept` tag and a reason; `core/constants.ts` re-exports the names that lived there. Imports nothing.
+- `level.ts` — the half-grade scale (K.0-5.5 as indices 0..11, text at the edges), `levelAfterAnswer` (up: 8 right and 85%; down: two different misses in a row, or under 60% after 6), the peak shown so a drop is never seen, a land's levels and a place's target level.
+- `warmup.ts` — the start level from the grade picked, the six-question staircase (a grade per step, half a grade after the first turn), play one notch easier, probably-known skills and the inferred start of a child with progress and no grade.
+- `closest.ts` — the place's row closest to the child's level (easier on a tie), played as level, review or new.
+- `miss.ts` — the offers after misses on two different questions (picture version, then the skill underneath) and `underneathSkill` (builds-on, code prerequisite, the place's lower row).
+- `cpa.ts` — objects, pictures, numbers by first-try right answers in a skill, clamped to what the board draws.
+- `checks.ts` — learned step one (the web rule) and step two (3-question check at 7 days, then 21 and 56), the review schedule that replaces the 14-day half-life, and `checkFromLegacy` for old saves.
+- `share.ts` — at most 1 review or check in 5, implicit review on right answers, build or pick per question and the half-build share.
+- `boardModes.ts` — build or pick for every board of the activity list.
+- `mix.ts`, `lookAlikes.ts` — a new skill alone for 6, then every 3rd question a held look-alike; no-mix groups (new letter sounds, new words).
+- `thinking.ts` — 1 in 5 thinking questions: the slot, the five steps in order, the answer form by grade, the line.
+- `rounds.ts` — practice rounds: facts and words once held, about a minute inside or 15 questions, the child's own count.
+- `cases.test.ts` — runs every case of `cases.json` through the web rules (the dispatcher table Godot mirrors).
+- `hooks.test.ts` — the helpers the session and later steps call (halves, peaks, step one, spot checks, round count, thinking line).
+- `lookAlikes.test.ts`, `underneath.test.ts` — the mixing data and board modes name real ids; the 28 rows with no skill underneath may not grow.
 - `cases.json` — the shared rule cases both engines run (copied to `godot/data/rule_cases.json` by `npm run godot:data`).
 
 Depends on: `core`, `mastery` (types), `content` (types). `core` may read `constants.ts` only.
@@ -12,3 +26,4 @@ Depends on: `core`, `mastery` (types), `content` (types). `core` may read `const
 
 ### 2026-12-27
 - New domain: the constants file.
+- The pure level, warm-up, closest-row, miss-offer, CPA-order, check, share, mixing, thinking and round rules, with the shared rule cases.

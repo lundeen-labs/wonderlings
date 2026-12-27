@@ -26,6 +26,7 @@ export const RULES = {
     "half-grade steps from the start of kindergarten to the second half of 5th grade; index 0..11, stored as text",
   ),
   LEVEL_STEP: rule(1, "O", "one index is half a grade"),
+  LEVELS_PER_GRADE: rule(2, "O", "two levels per grade: x.0 plays the easier half of a skill's questions, x.5 the harder half"),
   NOT_SURE_GRADE: rule("1" as const, "O", "a grown-up who is not sure plays as 1st grade, like playedGrade"),
   WARMUP_QUESTIONS: rule(6, "O", "six warm-up questions per subject"),
   WARMUP_START_OFFSET: rule(-1, "O", "the warm-up starts half a grade below the grade picked"),

@@ -1,5 +1,2696 @@
 {
   "version": 1,
-  "fns": [],
-  "cases": []
+  "fns": [
+    "levelIndex",
+    "levelAfterAnswer",
+    "shownLevel",
+    "landLevels",
+    "placeTarget",
+    "startLevelForPick",
+    "warmupStart",
+    "warmupStep",
+    "playStart",
+    "warmupItemLevel",
+    "probablyKnown",
+    "inferredStart",
+    "closestActivity",
+    "offerAfterMiss",
+    "underneathSkill",
+    "cpaStage",
+    "mixSlot",
+    "checkAfterAnswer",
+    "onHeld",
+    "learnedForGood",
+    "dueChecks",
+    "checkFromLegacy",
+    "reviewAllowed",
+    "implicitReview",
+    "answerMode",
+    "buildPreferred",
+    "thinkingSlot",
+    "thinkingStep",
+    "thinkingForm",
+    "roundEnds",
+    "roundOffered"
+  ],
+  "cases": [
+    {
+      "id": "K.0 is 0",
+      "fn": "levelIndex",
+      "in": {
+        "text": "K.0"
+      },
+      "out": {
+        "index": 0
+      }
+    },
+    {
+      "id": "1.5 is 3",
+      "fn": "levelIndex",
+      "in": {
+        "text": "1.5"
+      },
+      "out": {
+        "index": 3
+      }
+    },
+    {
+      "id": "5.5 is 11",
+      "fn": "levelIndex",
+      "in": {
+        "text": "5.5"
+      },
+      "out": {
+        "index": 11
+      }
+    },
+    {
+      "id": "unknown text is null",
+      "fn": "levelIndex",
+      "in": {
+        "text": "6.0"
+      },
+      "out": {
+        "index": null
+      }
+    },
+    {
+      "id": "up after 8 of 8",
+      "fn": "levelAfterAnswer",
+      "in": {
+        "level": "1.0",
+        "window": [
+          {
+            "item": "a1",
+            "right": true
+          },
+          {
+            "item": "a2",
+            "right": true
+          },
+          {
+            "item": "a3",
+            "right": true
+          },
+          {
+            "item": "a4",
+            "right": true
+          },
+          {
+            "item": "a5",
+            "right": true
+          },
+          {
+            "item": "a6",
+            "right": true
+          },
+          {
+            "item": "a7",
+            "right": true
+          }
+        ],
+        "answer": {
+          "item": "a8",
+          "right": true
+        }
+      },
+      "out": {
+        "level": "1.5",
+        "moved": "up",
+        "window": []
+      }
+    },
+    {
+      "id": "7 right is not yet up",
+      "fn": "levelAfterAnswer",
+      "in": {
+        "level": "1.0",
+        "window": [
+          {
+            "item": "a1",
+            "right": true
+          },
+          {
+            "item": "a2",
+            "right": true
+          },
+          {
+            "item": "a3",
+            "right": true
+          },
+          {
+            "item": "a4",
+            "right": true
+          },
+          {
+            "item": "a5",
+            "right": true
+          },
+          {
+            "item": "a6",
+            "right": true
+          }
+        ],
+        "answer": {
+          "item": "a7",
+          "right": true
+        }
+      },
+      "out": {
+        "level": "1.0",
+        "moved": null,
+        "window": [
+          {
+            "item": "a1",
+            "right": true
+          },
+          {
+            "item": "a2",
+            "right": true
+          },
+          {
+            "item": "a3",
+            "right": true
+          },
+          {
+            "item": "a4",
+            "right": true
+          },
+          {
+            "item": "a5",
+            "right": true
+          },
+          {
+            "item": "a6",
+            "right": true
+          },
+          {
+            "item": "a7",
+            "right": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "up at 8 of 9 (89%)",
+      "fn": "levelAfterAnswer",
+      "in": {
+        "level": "2.0",
+        "window": [
+          {
+            "item": "x1",
+            "right": false
+          },
+          {
+            "item": "a1",
+            "right": true
+          },
+          {
+            "item": "a2",
+            "right": true
+          },
+          {
+            "item": "a3",
+            "right": true
+          },
+          {
+            "item": "a4",
+            "right": true
+          },
+          {
+            "item": "a5",
+            "right": true
+          },
+          {
+            "item": "a6",
+            "right": true
+          },
+          {
+            "item": "a7",
+            "right": true
+          }
+        ],
+        "answer": {
+          "item": "a8",
+          "right": true
+        }
+      },
+      "out": {
+        "level": "2.5",
+        "moved": "up",
+        "window": []
+      }
+    },
+    {
+      "id": "9 right of 11 (82%) stays",
+      "fn": "levelAfterAnswer",
+      "in": {
+        "level": "2.0",
+        "window": [
+          {
+            "item": "x1",
+            "right": false
+          },
+          {
+            "item": "a1",
+            "right": true
+          },
+          {
+            "item": "x2",
+            "right": false
+          },
+          {
+            "item": "a2",
+            "right": true
+          },
+          {
+            "item": "a3",
+            "right": true
+          },
+          {
+            "item": "a4",
+            "right": true
+          },
+          {
+            "item": "a5",
+            "right": true
+          },
+          {
+            "item": "a6",
+            "right": true
+          },
+          {
+            "item": "a7",
+            "right": true
+          },
+          {
+            "item": "a8",
+            "right": true
+          }
+        ],
+        "answer": {
+          "item": "a9",
+          "right": true
+        }
+      },
+      "out": {
+        "level": "2.0",
+        "moved": null,
+        "window": [
+          {
+            "item": "x1",
+            "right": false
+          },
+          {
+            "item": "a1",
+            "right": true
+          },
+          {
+            "item": "x2",
+            "right": false
+          },
+          {
+            "item": "a2",
+            "right": true
+          },
+          {
+            "item": "a3",
+            "right": true
+          },
+          {
+            "item": "a4",
+            "right": true
+          },
+          {
+            "item": "a5",
+            "right": true
+          },
+          {
+            "item": "a6",
+            "right": true
+          },
+          {
+            "item": "a7",
+            "right": true
+          },
+          {
+            "item": "a8",
+            "right": true
+          },
+          {
+            "item": "a9",
+            "right": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "down on 2 different misses in a row",
+      "fn": "levelAfterAnswer",
+      "in": {
+        "level": "2.5",
+        "window": [
+          {
+            "item": "b1",
+            "right": false
+          }
+        ],
+        "answer": {
+          "item": "b2",
+          "right": false
+        }
+      },
+      "out": {
+        "level": "2.0",
+        "moved": "down",
+        "window": []
+      }
+    },
+    {
+      "id": "same item missed twice is not a down move",
+      "fn": "levelAfterAnswer",
+      "in": {
+        "level": "2.5",
+        "window": [
+          {
+            "item": "b1",
+            "right": false
+          }
+        ],
+        "answer": {
+          "item": "b1",
+          "right": false
+        }
+      },
+      "out": {
+        "level": "2.5",
+        "moved": null,
+        "window": [
+          {
+            "item": "b1",
+            "right": false
+          },
+          {
+            "item": "b1",
+            "right": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "down under 60% once 6 answers",
+      "fn": "levelAfterAnswer",
+      "in": {
+        "level": "3.0",
+        "window": [
+          {
+            "item": "c1",
+            "right": false
+          },
+          {
+            "item": "c2",
+            "right": true
+          },
+          {
+            "item": "c3",
+            "right": false
+          },
+          {
+            "item": "c4",
+            "right": true
+          },
+          {
+            "item": "c5",
+            "right": false
+          }
+        ],
+        "answer": {
+          "item": "c5",
+          "right": false
+        }
+      },
+      "out": {
+        "level": "2.5",
+        "moved": "down",
+        "window": []
+      }
+    },
+    {
+      "id": "down clamps at K.0",
+      "fn": "levelAfterAnswer",
+      "in": {
+        "level": "K.0",
+        "window": [
+          {
+            "item": "d1",
+            "right": false
+          }
+        ],
+        "answer": {
+          "item": "d2",
+          "right": false
+        }
+      },
+      "out": {
+        "level": "K.0",
+        "moved": "down",
+        "window": []
+      }
+    },
+    {
+      "id": "up clamps at 5.5",
+      "fn": "levelAfterAnswer",
+      "in": {
+        "level": "5.5",
+        "window": [
+          {
+            "item": "a1",
+            "right": true
+          },
+          {
+            "item": "a2",
+            "right": true
+          },
+          {
+            "item": "a3",
+            "right": true
+          },
+          {
+            "item": "a4",
+            "right": true
+          },
+          {
+            "item": "a5",
+            "right": true
+          },
+          {
+            "item": "a6",
+            "right": true
+          },
+          {
+            "item": "a7",
+            "right": true
+          }
+        ],
+        "answer": {
+          "item": "a8",
+          "right": true
+        }
+      },
+      "out": {
+        "level": "5.5",
+        "moved": "up",
+        "window": []
+      }
+    },
+    {
+      "id": "a drop shows the peak",
+      "fn": "shownLevel",
+      "in": {
+        "row": {
+          "level": "1.5",
+          "peak": "2.0"
+        }
+      },
+      "out": {
+        "shown": "2.0"
+      }
+    },
+    {
+      "id": "no peak shows the level",
+      "fn": "shownLevel",
+      "in": {
+        "row": {
+          "level": "1.5"
+        }
+      },
+      "out": {
+        "shown": "1.5"
+      }
+    },
+    {
+      "id": "an old peak below the level shows the level",
+      "fn": "shownLevel",
+      "in": {
+        "row": {
+          "level": "3.0",
+          "peak": "2.5"
+        }
+      },
+      "out": {
+        "shown": "3.0"
+      }
+    },
+    {
+      "id": "unknown text is shown as it is",
+      "fn": "shownLevel",
+      "in": {
+        "row": {
+          "level": "9.9"
+        }
+      },
+      "out": {
+        "shown": "9.9"
+      }
+    },
+    {
+      "id": "the land's own skills, peaks only",
+      "fn": "landLevels",
+      "in": {
+        "skills": [
+          "b",
+          "a"
+        ],
+        "rows": [
+          {
+            "skill": "a",
+            "level": "1.0",
+            "setAt": 1,
+            "peak": "1.5"
+          },
+          {
+            "skill": "b",
+            "level": "K.5",
+            "setAt": 2
+          },
+          {
+            "skill": "z",
+            "level": "2.0",
+            "setAt": 3
+          }
+        ]
+      },
+      "out": [
+        {
+          "skill": "b",
+          "shown": "K.5"
+        },
+        {
+          "skill": "a",
+          "shown": "1.5"
+        }
+      ]
+    },
+    {
+      "id": "an unplayed skill is left out",
+      "fn": "landLevels",
+      "in": {
+        "skills": [
+          "a",
+          "c"
+        ],
+        "rows": [
+          {
+            "skill": "a",
+            "level": "1.0",
+            "setAt": 1,
+            "peak": "1.5"
+          },
+          {
+            "skill": "b",
+            "level": "K.5",
+            "setAt": 2
+          },
+          {
+            "skill": "z",
+            "level": "2.0",
+            "setAt": 3
+          }
+        ]
+      },
+      "out": [
+        {
+          "skill": "a",
+          "shown": "1.5"
+        }
+      ]
+    },
+    {
+      "id": "no rows, nothing shown",
+      "fn": "landLevels",
+      "in": {
+        "skills": [
+          "a"
+        ],
+        "rows": []
+      },
+      "out": []
+    },
+    {
+      "id": "latest row of the place wins",
+      "fn": "placeTarget",
+      "in": {
+        "skills": [
+          "a",
+          "b"
+        ],
+        "rows": [
+          {
+            "skill": "a",
+            "level": "1.0",
+            "setAt": 1,
+            "peak": "1.5"
+          },
+          {
+            "skill": "b",
+            "level": "K.5",
+            "setAt": 2
+          },
+          {
+            "skill": "z",
+            "level": "2.0",
+            "setAt": 3
+          }
+        ],
+        "start": null
+      },
+      "out": {
+        "level": "K.5"
+      }
+    },
+    {
+      "id": "no row: the subject start",
+      "fn": "placeTarget",
+      "in": {
+        "skills": [
+          "q"
+        ],
+        "rows": [
+          {
+            "skill": "a",
+            "level": "1.0",
+            "setAt": 1,
+            "peak": "1.5"
+          },
+          {
+            "skill": "b",
+            "level": "K.5",
+            "setAt": 2
+          },
+          {
+            "skill": "z",
+            "level": "2.0",
+            "setAt": 3
+          }
+        ],
+        "start": "2.0"
+      },
+      "out": {
+        "level": "2.0"
+      }
+    },
+    {
+      "id": "no row and no start: null",
+      "fn": "placeTarget",
+      "in": {
+        "skills": [
+          "q"
+        ],
+        "rows": [
+          {
+            "skill": "a",
+            "level": "1.0",
+            "setAt": 1,
+            "peak": "1.5"
+          },
+          {
+            "skill": "b",
+            "level": "K.5",
+            "setAt": 2
+          },
+          {
+            "skill": "z",
+            "level": "2.0",
+            "setAt": 3
+          }
+        ],
+        "start": null
+      },
+      "out": {
+        "level": null
+      }
+    },
+    {
+      "id": "K starts at K.0",
+      "fn": "startLevelForPick",
+      "in": {
+        "pick": "K"
+      },
+      "out": {
+        "level": "K.0"
+      }
+    },
+    {
+      "id": "not sure starts at 1.0",
+      "fn": "startLevelForPick",
+      "in": {
+        "pick": "not_sure"
+      },
+      "out": {
+        "level": "1.0"
+      }
+    },
+    {
+      "id": "5th starts at 5.0",
+      "fn": "startLevelForPick",
+      "in": {
+        "pick": "5"
+      },
+      "out": {
+        "level": "5.0"
+      }
+    },
+    {
+      "id": "preschool starts at K.0",
+      "fn": "startLevelForPick",
+      "in": {
+        "pick": "PK"
+      },
+      "out": {
+        "level": "K.0"
+      }
+    },
+    {
+      "id": "never asked is null",
+      "fn": "startLevelForPick",
+      "in": {
+        "pick": null
+      },
+      "out": {
+        "level": null
+      }
+    },
+    {
+      "id": "2nd grade starts at 1.5",
+      "fn": "warmupStart",
+      "in": {
+        "pick": "2"
+      },
+      "out": {
+        "level": "1.5",
+        "asked": 0,
+        "lastDir": 0,
+        "turned": false,
+        "done": false
+      }
+    },
+    {
+      "id": "not sure starts at K.5",
+      "fn": "warmupStart",
+      "in": {
+        "pick": "not_sure"
+      },
+      "out": {
+        "level": "K.5",
+        "asked": 0,
+        "lastDir": 0,
+        "turned": false,
+        "done": false
+      }
+    },
+    {
+      "id": "K clamps at K.0",
+      "fn": "warmupStart",
+      "in": {
+        "pick": "K"
+      },
+      "out": {
+        "level": "K.0",
+        "asked": 0,
+        "lastDir": 0,
+        "turned": false,
+        "done": false
+      }
+    },
+    {
+      "id": "a grade up before the first turn",
+      "fn": "warmupStep",
+      "in": {
+        "state": {
+          "level": "1.5",
+          "asked": 0,
+          "lastDir": 0,
+          "turned": false,
+          "done": false
+        },
+        "right": true
+      },
+      "out": {
+        "level": "2.5",
+        "asked": 1,
+        "lastDir": 1,
+        "turned": false,
+        "done": false
+      }
+    },
+    {
+      "id": "the first turn moves half a grade",
+      "fn": "warmupStep",
+      "in": {
+        "state": {
+          "level": "3.5",
+          "asked": 2,
+          "lastDir": 1,
+          "turned": false,
+          "done": false
+        },
+        "right": false
+      },
+      "out": {
+        "level": "3.0",
+        "asked": 3,
+        "lastDir": -1,
+        "turned": true,
+        "done": false
+      }
+    },
+    {
+      "id": "after the turn half a grade, done at 6",
+      "fn": "warmupStep",
+      "in": {
+        "state": {
+          "level": "3.0",
+          "asked": 5,
+          "lastDir": -1,
+          "turned": true,
+          "done": false
+        },
+        "right": true
+      },
+      "out": {
+        "level": "3.5",
+        "asked": 6,
+        "lastDir": 1,
+        "turned": true,
+        "done": true
+      }
+    },
+    {
+      "id": "a done warm-up does not move",
+      "fn": "warmupStep",
+      "in": {
+        "state": {
+          "level": "3.5",
+          "asked": 6,
+          "lastDir": 1,
+          "turned": true,
+          "done": true
+        },
+        "right": false
+      },
+      "out": {
+        "level": "3.5",
+        "asked": 6,
+        "lastDir": 1,
+        "turned": true,
+        "done": true
+      }
+    },
+    {
+      "id": "clamps at K.0",
+      "fn": "warmupStep",
+      "in": {
+        "state": {
+          "level": "K.0",
+          "asked": 1,
+          "lastDir": -1,
+          "turned": false,
+          "done": false
+        },
+        "right": false
+      },
+      "out": {
+        "level": "K.0",
+        "asked": 2,
+        "lastDir": -1,
+        "turned": false,
+        "done": false
+      }
+    },
+    {
+      "id": "one notch easier",
+      "fn": "playStart",
+      "in": {
+        "end": "3.5"
+      },
+      "out": {
+        "level": "3.0"
+      }
+    },
+    {
+      "id": "clamps at K.0",
+      "fn": "playStart",
+      "in": {
+        "end": "K.0"
+      },
+      "out": {
+        "level": "K.0"
+      }
+    },
+    {
+      "id": "from 5.5",
+      "fn": "playStart",
+      "in": {
+        "end": "5.5"
+      },
+      "out": {
+        "level": "5.0"
+      }
+    },
+    {
+      "id": "the level itself when it has items",
+      "fn": "warmupItemLevel",
+      "in": {
+        "state": {
+          "level": "1.5",
+          "asked": 0,
+          "lastDir": 0,
+          "turned": false,
+          "done": false
+        },
+        "available": [
+          "K.0",
+          "1.5",
+          "2.0"
+        ]
+      },
+      "out": {
+        "level": "1.5"
+      }
+    },
+    {
+      "id": "easier first on a tie",
+      "fn": "warmupItemLevel",
+      "in": {
+        "state": {
+          "level": "1.5",
+          "asked": 0,
+          "lastDir": 0,
+          "turned": false,
+          "done": false
+        },
+        "available": [
+          "1.0",
+          "2.0"
+        ]
+      },
+      "out": {
+        "level": "1.0"
+      }
+    },
+    {
+      "id": "nothing available skips",
+      "fn": "warmupItemLevel",
+      "in": {
+        "state": {
+          "level": "1.5",
+          "asked": 0,
+          "lastDir": 0,
+          "turned": false,
+          "done": false
+        },
+        "available": []
+      },
+      "out": {
+        "level": null
+      }
+    },
+    {
+      "id": "skills wholly below the start",
+      "fn": "probablyKnown",
+      "in": {
+        "skills": [
+          {
+            "skill": "k1",
+            "grade": "K"
+          },
+          {
+            "skill": "g1",
+            "grade": "1"
+          },
+          {
+            "skill": "g2",
+            "grade": "2"
+          },
+          {
+            "skill": "k1",
+            "grade": "K"
+          }
+        ],
+        "start": "2.0"
+      },
+      "out": {
+        "skills": [
+          "g1",
+          "k1"
+        ]
+      }
+    },
+    {
+      "id": "a start inside a grade keeps that grade",
+      "fn": "probablyKnown",
+      "in": {
+        "skills": [
+          {
+            "skill": "k1",
+            "grade": "K"
+          },
+          {
+            "skill": "g1",
+            "grade": "1"
+          },
+          {
+            "skill": "g2",
+            "grade": "2"
+          },
+          {
+            "skill": "k1",
+            "grade": "K"
+          }
+        ],
+        "start": "1.5"
+      },
+      "out": {
+        "skills": [
+          "k1"
+        ]
+      }
+    },
+    {
+      "id": "K.0 start: none",
+      "fn": "probablyKnown",
+      "in": {
+        "skills": [
+          {
+            "skill": "k1",
+            "grade": "K"
+          },
+          {
+            "skill": "g1",
+            "grade": "1"
+          },
+          {
+            "skill": "g2",
+            "grade": "2"
+          },
+          {
+            "skill": "k1",
+            "grade": "K"
+          }
+        ],
+        "start": "K.0"
+      },
+      "out": {
+        "skills": []
+      }
+    },
+    {
+      "id": "the lowest grade with a skill not held",
+      "fn": "inferredStart",
+      "in": {
+        "skills": [
+          {
+            "skill": "k1",
+            "grade": "K"
+          },
+          {
+            "skill": "g1",
+            "grade": "1"
+          },
+          {
+            "skill": "g2",
+            "grade": "2"
+          },
+          {
+            "skill": "k1",
+            "grade": "K"
+          }
+        ],
+        "held": [
+          "k1"
+        ]
+      },
+      "out": {
+        "level": "1.0"
+      }
+    },
+    {
+      "id": "nothing held: K.0",
+      "fn": "inferredStart",
+      "in": {
+        "skills": [
+          {
+            "skill": "k1",
+            "grade": "K"
+          },
+          {
+            "skill": "g1",
+            "grade": "1"
+          },
+          {
+            "skill": "g2",
+            "grade": "2"
+          },
+          {
+            "skill": "k1",
+            "grade": "K"
+          }
+        ],
+        "held": []
+      },
+      "out": {
+        "level": "K.0"
+      }
+    },
+    {
+      "id": "all held: the grade after the highest",
+      "fn": "inferredStart",
+      "in": {
+        "skills": [
+          {
+            "skill": "k1",
+            "grade": "K"
+          },
+          {
+            "skill": "g1",
+            "grade": "1"
+          },
+          {
+            "skill": "g2",
+            "grade": "2"
+          },
+          {
+            "skill": "k1",
+            "grade": "K"
+          }
+        ],
+        "held": [
+          "k1",
+          "g1",
+          "g2"
+        ]
+      },
+      "out": {
+        "level": "3.0"
+      }
+    },
+    {
+      "id": "no skills: null",
+      "fn": "inferredStart",
+      "in": {
+        "skills": [],
+        "held": []
+      },
+      "out": {
+        "level": null
+      }
+    },
+    {
+      "id": "the row at the level",
+      "fn": "closestActivity",
+      "in": {
+        "rows": [
+          {
+            "id": "p.g1",
+            "grade": "1"
+          },
+          {
+            "id": "p.g3",
+            "grade": "3"
+          }
+        ],
+        "target": "3.5"
+      },
+      "out": {
+        "rowId": "p.g3",
+        "mode": "level"
+      }
+    },
+    {
+      "id": "a tie goes to the easier row, played as review",
+      "fn": "closestActivity",
+      "in": {
+        "rows": [
+          {
+            "id": "p.g1",
+            "grade": "1"
+          },
+          {
+            "id": "p.g3",
+            "grade": "3"
+          }
+        ],
+        "target": "2.0"
+      },
+      "out": {
+        "rowId": "p.g1",
+        "mode": "review"
+      }
+    },
+    {
+      "id": "a row above plays as new",
+      "fn": "closestActivity",
+      "in": {
+        "rows": [
+          {
+            "id": "p.g1",
+            "grade": "1"
+          },
+          {
+            "id": "p.g3",
+            "grade": "3"
+          }
+        ],
+        "target": "K.5"
+      },
+      "out": {
+        "rowId": "p.g1",
+        "mode": "new"
+      }
+    },
+    {
+      "id": "no rows: null",
+      "fn": "closestActivity",
+      "in": {
+        "rows": [],
+        "target": "K.5"
+      },
+      "out": null
+    },
+    {
+      "id": "one item missed twice: no offer",
+      "fn": "offerAfterMiss",
+      "in": {
+        "misses": [
+          "a",
+          "a"
+        ],
+        "cpa": "abstract",
+        "underneath": "u"
+      },
+      "out": null
+    },
+    {
+      "id": "two items: the picture version first",
+      "fn": "offerAfterMiss",
+      "in": {
+        "misses": [
+          "a",
+          "b"
+        ],
+        "cpa": "abstract",
+        "underneath": "u"
+      },
+      "out": {
+        "kind": "picture",
+        "level": "pictorial"
+      }
+    },
+    {
+      "id": "pictures go to objects",
+      "fn": "offerAfterMiss",
+      "in": {
+        "misses": [
+          "a",
+          "b"
+        ],
+        "cpa": "pictorial",
+        "underneath": "u"
+      },
+      "out": {
+        "kind": "picture",
+        "level": "concrete"
+      }
+    },
+    {
+      "id": "objects: the skill underneath",
+      "fn": "offerAfterMiss",
+      "in": {
+        "misses": [
+          "a",
+          "b"
+        ],
+        "cpa": "concrete",
+        "underneath": "u"
+      },
+      "out": {
+        "kind": "underneath",
+        "skill": "u"
+      }
+    },
+    {
+      "id": "objects and nothing underneath: no offer",
+      "fn": "offerAfterMiss",
+      "in": {
+        "misses": [
+          "a",
+          "b"
+        ],
+        "cpa": "concrete",
+        "underneath": null
+      },
+      "out": null
+    },
+    {
+      "id": "builds-on first",
+      "fn": "underneathSkill",
+      "in": {
+        "row": {
+          "skill": "s.3",
+          "grade": "3",
+          "buildsOn": "b"
+        },
+        "prerequisites": {
+          "s.3": [
+            "p"
+          ]
+        },
+        "placeRows": [
+          {
+            "skill": "s.k",
+            "grade": "K"
+          },
+          {
+            "skill": "s.1",
+            "grade": "1"
+          },
+          {
+            "skill": "s.3",
+            "grade": "3"
+          }
+        ]
+      },
+      "out": {
+        "skill": "b"
+      }
+    },
+    {
+      "id": "then the first code prerequisite",
+      "fn": "underneathSkill",
+      "in": {
+        "row": {
+          "skill": "s.3",
+          "grade": "3",
+          "buildsOn": null
+        },
+        "prerequisites": {
+          "s.3": [
+            "p",
+            "q"
+          ]
+        },
+        "placeRows": [
+          {
+            "skill": "s.k",
+            "grade": "K"
+          },
+          {
+            "skill": "s.1",
+            "grade": "1"
+          },
+          {
+            "skill": "s.3",
+            "grade": "3"
+          }
+        ]
+      },
+      "out": {
+        "skill": "p"
+      }
+    },
+    {
+      "id": "then the place's next lower row",
+      "fn": "underneathSkill",
+      "in": {
+        "row": {
+          "skill": "s.3",
+          "grade": "3"
+        },
+        "prerequisites": {},
+        "placeRows": [
+          {
+            "skill": "s.k",
+            "grade": "K"
+          },
+          {
+            "skill": "s.1",
+            "grade": "1"
+          },
+          {
+            "skill": "s.3",
+            "grade": "3"
+          }
+        ]
+      },
+      "out": {
+        "skill": "s.1"
+      }
+    },
+    {
+      "id": "the lowest row has none",
+      "fn": "underneathSkill",
+      "in": {
+        "row": {
+          "skill": "s.k",
+          "grade": "K"
+        },
+        "prerequisites": {},
+        "placeRows": [
+          {
+            "skill": "s.k",
+            "grade": "K"
+          },
+          {
+            "skill": "s.1",
+            "grade": "1"
+          },
+          {
+            "skill": "s.3",
+            "grade": "3"
+          }
+        ]
+      },
+      "out": {
+        "skill": null
+      }
+    },
+    {
+      "id": "objects first",
+      "fn": "cpaStage",
+      "in": {
+        "right": 2,
+        "renderable": [
+          "concrete",
+          "pictorial",
+          "abstract"
+        ]
+      },
+      "out": {
+        "stage": "concrete"
+      }
+    },
+    {
+      "id": "pictures after 3 right",
+      "fn": "cpaStage",
+      "in": {
+        "right": 3,
+        "renderable": [
+          "concrete",
+          "pictorial",
+          "abstract"
+        ]
+      },
+      "out": {
+        "stage": "pictorial"
+      }
+    },
+    {
+      "id": "numbers after 6 right",
+      "fn": "cpaStage",
+      "in": {
+        "right": 9,
+        "renderable": [
+          "concrete",
+          "pictorial",
+          "abstract"
+        ]
+      },
+      "out": {
+        "stage": "abstract"
+      }
+    },
+    {
+      "id": "a number-only board stays on numbers",
+      "fn": "cpaStage",
+      "in": {
+        "right": 0,
+        "renderable": [
+          "abstract"
+        ]
+      },
+      "out": {
+        "stage": "abstract"
+      }
+    },
+    {
+      "id": "a board without pictures stays on objects",
+      "fn": "cpaStage",
+      "in": {
+        "right": 4,
+        "renderable": [
+          "concrete",
+          "abstract"
+        ]
+      },
+      "out": {
+        "stage": "concrete"
+      }
+    },
+    {
+      "id": "alone for the first 6",
+      "fn": "mixSlot",
+      "in": {
+        "counted": 5,
+        "since": 9,
+        "lookAlikes": [
+          "x"
+        ],
+        "newIsNoMix": false,
+        "noMix": [],
+        "held": [
+          "x"
+        ]
+      },
+      "out": {
+        "skill": null
+      }
+    },
+    {
+      "id": "every 3rd after that",
+      "fn": "mixSlot",
+      "in": {
+        "counted": 6,
+        "since": 2,
+        "lookAlikes": [
+          "x",
+          "y"
+        ],
+        "newIsNoMix": false,
+        "noMix": [],
+        "held": [
+          "y"
+        ]
+      },
+      "out": {
+        "skill": "y"
+      }
+    },
+    {
+      "id": "not yet the 3rd",
+      "fn": "mixSlot",
+      "in": {
+        "counted": 8,
+        "since": 1,
+        "lookAlikes": [
+          "x"
+        ],
+        "newIsNoMix": false,
+        "noMix": [],
+        "held": [
+          "x"
+        ]
+      },
+      "out": {
+        "skill": null
+      }
+    },
+    {
+      "id": "no-mix groups never interleave",
+      "fn": "mixSlot",
+      "in": {
+        "counted": 8,
+        "since": 2,
+        "lookAlikes": [
+          "x"
+        ],
+        "newIsNoMix": true,
+        "noMix": [
+          "x"
+        ],
+        "held": [
+          "x"
+        ]
+      },
+      "out": {
+        "skill": null
+      }
+    },
+    {
+      "id": "3-question check passes at 2 right",
+      "fn": "checkAfterAnswer",
+      "in": {
+        "row": {
+          "skill": "s",
+          "stage": "check3",
+          "dueAt": 86400000000,
+          "right": 1,
+          "wrong": 0,
+          "everHeld": true
+        },
+        "right": true,
+        "now": 86400000000
+      },
+      "out": {
+        "skill": "s",
+        "stage": "spot21",
+        "dueAt": 88214400000,
+        "right": 0,
+        "wrong": 0,
+        "everHeld": true
+      }
+    },
+    {
+      "id": "3-question check fails at 2 wrong, back to learning",
+      "fn": "checkAfterAnswer",
+      "in": {
+        "row": {
+          "skill": "s",
+          "stage": "check3",
+          "dueAt": 86400000000,
+          "right": 1,
+          "wrong": 1,
+          "everHeld": true
+        },
+        "right": false,
+        "now": 86400000000
+      },
+      "out": {
+        "skill": "s",
+        "stage": "learning",
+        "dueAt": null,
+        "right": 0,
+        "wrong": 0,
+        "everHeld": true
+      }
+    },
+    {
+      "id": "3-question check counts on",
+      "fn": "checkAfterAnswer",
+      "in": {
+        "row": {
+          "skill": "s",
+          "stage": "check3",
+          "dueAt": 86400000000,
+          "right": 0,
+          "wrong": 0,
+          "everHeld": true
+        },
+        "right": false,
+        "now": 86400000000
+      },
+      "out": {
+        "skill": "s",
+        "stage": "check3",
+        "dueAt": 86400000000,
+        "right": 0,
+        "wrong": 1,
+        "everHeld": true
+      }
+    },
+    {
+      "id": "21-day right moves to 56",
+      "fn": "checkAfterAnswer",
+      "in": {
+        "row": {
+          "skill": "s",
+          "stage": "spot21",
+          "dueAt": 86400000000,
+          "right": 0,
+          "wrong": 0,
+          "everHeld": true
+        },
+        "right": true,
+        "now": 86400000000
+      },
+      "out": {
+        "skill": "s",
+        "stage": "spot56",
+        "dueAt": 91238400000,
+        "right": 0,
+        "wrong": 0,
+        "everHeld": true
+      }
+    },
+    {
+      "id": "21-day miss brings back the check",
+      "fn": "checkAfterAnswer",
+      "in": {
+        "row": {
+          "skill": "s",
+          "stage": "spot21",
+          "dueAt": 86400000000,
+          "right": 0,
+          "wrong": 0,
+          "everHeld": true
+        },
+        "right": false,
+        "now": 86400000000
+      },
+      "out": {
+        "skill": "s",
+        "stage": "check3",
+        "dueAt": 86400000000,
+        "right": 0,
+        "wrong": 0,
+        "everHeld": true
+      }
+    },
+    {
+      "id": "56-day right is kept",
+      "fn": "checkAfterAnswer",
+      "in": {
+        "row": {
+          "skill": "s",
+          "stage": "spot56",
+          "dueAt": 86400000000,
+          "right": 0,
+          "wrong": 0,
+          "everHeld": true
+        },
+        "right": true,
+        "now": 86400000000
+      },
+      "out": {
+        "skill": "s",
+        "stage": "kept",
+        "dueAt": null,
+        "right": 0,
+        "wrong": 0,
+        "everHeld": true
+      }
+    },
+    {
+      "id": "probably known, right",
+      "fn": "checkAfterAnswer",
+      "in": {
+        "row": {
+          "skill": "s",
+          "stage": "probably",
+          "dueAt": 86400000000,
+          "right": 0,
+          "wrong": 0,
+          "everHeld": false
+        },
+        "right": true,
+        "now": 86400000000
+      },
+      "out": {
+        "skill": "s",
+        "stage": "spot56",
+        "dueAt": 91238400000,
+        "right": 0,
+        "wrong": 0,
+        "everHeld": true
+      }
+    },
+    {
+      "id": "probably known, miss",
+      "fn": "checkAfterAnswer",
+      "in": {
+        "row": {
+          "skill": "s",
+          "stage": "probably",
+          "dueAt": 86400000000,
+          "right": 0,
+          "wrong": 0,
+          "everHeld": false
+        },
+        "right": false,
+        "now": 86400000000
+      },
+      "out": {
+        "skill": "s",
+        "stage": "check3",
+        "dueAt": 86400000000,
+        "right": 0,
+        "wrong": 0,
+        "everHeld": false
+      }
+    },
+    {
+      "id": "a learning row is unchanged",
+      "fn": "checkAfterAnswer",
+      "in": {
+        "row": {
+          "skill": "s",
+          "stage": "learning",
+          "dueAt": null,
+          "right": 0,
+          "wrong": 0,
+          "everHeld": true
+        },
+        "right": true,
+        "now": 86400000000
+      },
+      "out": {
+        "skill": "s",
+        "stage": "learning",
+        "dueAt": null,
+        "right": 0,
+        "wrong": 0,
+        "everHeld": true
+      }
+    },
+    {
+      "id": "check 7 days after held",
+      "fn": "onHeld",
+      "in": {
+        "skill": "s",
+        "now": 86400000000
+      },
+      "out": {
+        "skill": "s",
+        "stage": "check3",
+        "dueAt": 87004800000,
+        "right": 0,
+        "wrong": 0,
+        "heldAt": 86400000000,
+        "everHeld": true
+      }
+    },
+    {
+      "id": "at time zero",
+      "fn": "onHeld",
+      "in": {
+        "skill": "t",
+        "now": 0
+      },
+      "out": {
+        "skill": "t",
+        "stage": "check3",
+        "dueAt": 604800000,
+        "right": 0,
+        "wrong": 0,
+        "heldAt": 0,
+        "everHeld": true
+      }
+    },
+    {
+      "id": "another skill",
+      "fn": "onHeld",
+      "in": {
+        "skill": "u",
+        "now": 86400000
+      },
+      "out": {
+        "skill": "u",
+        "stage": "check3",
+        "dueAt": 691200000,
+        "right": 0,
+        "wrong": 0,
+        "heldAt": 86400000,
+        "everHeld": true
+      }
+    },
+    {
+      "id": "never before the 7-day check",
+      "fn": "learnedForGood",
+      "in": {
+        "row": {
+          "skill": "s",
+          "stage": "check3",
+          "dueAt": 86400000000,
+          "right": 0,
+          "wrong": 0,
+          "everHeld": true
+        }
+      },
+      "out": {
+        "forGood": false
+      }
+    },
+    {
+      "id": "after it",
+      "fn": "learnedForGood",
+      "in": {
+        "row": {
+          "skill": "s",
+          "stage": "spot21",
+          "dueAt": 86400000000,
+          "right": 0,
+          "wrong": 0,
+          "everHeld": true
+        }
+      },
+      "out": {
+        "forGood": true
+      }
+    },
+    {
+      "id": "kept",
+      "fn": "learnedForGood",
+      "in": {
+        "row": {
+          "skill": "s",
+          "stage": "kept",
+          "dueAt": null,
+          "right": 0,
+          "wrong": 0,
+          "everHeld": true
+        }
+      },
+      "out": {
+        "forGood": true
+      }
+    },
+    {
+      "id": "probably known is not",
+      "fn": "learnedForGood",
+      "in": {
+        "row": {
+          "skill": "s",
+          "stage": "probably",
+          "dueAt": 86400000000,
+          "right": 0,
+          "wrong": 0,
+          "everHeld": false
+        }
+      },
+      "out": {
+        "forGood": false
+      }
+    },
+    {
+      "id": "oldest due first, ties by id",
+      "fn": "dueChecks",
+      "in": {
+        "rows": [
+          {
+            "skill": "b",
+            "stage": "check3",
+            "dueAt": 5,
+            "right": 0,
+            "wrong": 0,
+            "everHeld": true
+          },
+          {
+            "skill": "c",
+            "stage": "spot21",
+            "dueAt": 3,
+            "right": 0,
+            "wrong": 0,
+            "everHeld": true
+          },
+          {
+            "skill": "a",
+            "stage": "check3",
+            "dueAt": 5,
+            "right": 0,
+            "wrong": 0,
+            "everHeld": true
+          },
+          {
+            "skill": "d",
+            "stage": "kept",
+            "dueAt": null,
+            "right": 0,
+            "wrong": 0,
+            "everHeld": true
+          },
+          {
+            "skill": "e",
+            "stage": "spot56",
+            "dueAt": 99,
+            "right": 0,
+            "wrong": 0,
+            "everHeld": true
+          }
+        ],
+        "now": 10
+      },
+      "out": {
+        "skills": [
+          "c",
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "id": "nothing due yet",
+      "fn": "dueChecks",
+      "in": {
+        "rows": [
+          {
+            "skill": "b",
+            "stage": "check3",
+            "dueAt": 5,
+            "right": 0,
+            "wrong": 0,
+            "everHeld": true
+          },
+          {
+            "skill": "c",
+            "stage": "spot21",
+            "dueAt": 3,
+            "right": 0,
+            "wrong": 0,
+            "everHeld": true
+          },
+          {
+            "skill": "a",
+            "stage": "check3",
+            "dueAt": 5,
+            "right": 0,
+            "wrong": 0,
+            "everHeld": true
+          },
+          {
+            "skill": "d",
+            "stage": "kept",
+            "dueAt": null,
+            "right": 0,
+            "wrong": 0,
+            "everHeld": true
+          },
+          {
+            "skill": "e",
+            "stage": "spot56",
+            "dueAt": 99,
+            "right": 0,
+            "wrong": 0,
+            "everHeld": true
+          }
+        ],
+        "now": 2
+      },
+      "out": {
+        "skills": []
+      }
+    },
+    {
+      "id": "due exactly now counts",
+      "fn": "dueChecks",
+      "in": {
+        "rows": [
+          {
+            "skill": "b",
+            "stage": "check3",
+            "dueAt": 5,
+            "right": 0,
+            "wrong": 0,
+            "everHeld": true
+          },
+          {
+            "skill": "c",
+            "stage": "spot21",
+            "dueAt": 3,
+            "right": 0,
+            "wrong": 0,
+            "everHeld": true
+          },
+          {
+            "skill": "a",
+            "stage": "check3",
+            "dueAt": 5,
+            "right": 0,
+            "wrong": 0,
+            "everHeld": true
+          },
+          {
+            "skill": "d",
+            "stage": "kept",
+            "dueAt": null,
+            "right": 0,
+            "wrong": 0,
+            "everHeld": true
+          },
+          {
+            "skill": "e",
+            "stage": "spot56",
+            "dueAt": 99,
+            "right": 0,
+            "wrong": 0,
+            "everHeld": true
+          }
+        ],
+        "now": 3
+      },
+      "out": {
+        "skills": [
+          "c"
+        ]
+      }
+    },
+    {
+      "id": "not mastered: none",
+      "fn": "checkFromLegacy",
+      "in": {
+        "mastery": {
+          "skill": "s",
+          "pKnown": 0.9,
+          "lastSeenAt": 0
+        },
+        "now": 86400000000
+      },
+      "out": null
+    },
+    {
+      "id": "no last seen: due now",
+      "fn": "checkFromLegacy",
+      "in": {
+        "mastery": {
+          "skill": "s",
+          "pKnown": 0.97
+        },
+        "now": 86400000000
+      },
+      "out": {
+        "skill": "s",
+        "stage": "check3",
+        "dueAt": 86400000000,
+        "right": 0,
+        "wrong": 0,
+        "everHeld": true,
+        "from": "legacy"
+      }
+    },
+    {
+      "id": "0.95 due when the half-life would have reviewed it",
+      "fn": "checkFromLegacy",
+      "in": {
+        "mastery": {
+          "skill": "s",
+          "pKnown": 0.95,
+          "lastSeenAt": 86400000
+        },
+        "now": 86400000000
+      },
+      "out": {
+        "skill": "s",
+        "stage": "check3",
+        "dueAt": 475804224,
+        "right": 0,
+        "wrong": 0,
+        "heldAt": 86400000,
+        "everHeld": true,
+        "from": "legacy"
+      }
+    },
+    {
+      "id": "0.999 still due before a week (the old date is always the earlier)",
+      "fn": "checkFromLegacy",
+      "in": {
+        "mastery": {
+          "skill": "s",
+          "pKnown": 0.999,
+          "lastSeenAt": 86400000
+        },
+        "now": 86400000000
+      },
+      "out": {
+        "skill": "s",
+        "stage": "check3",
+        "dueAt": 586246640,
+        "right": 0,
+        "wrong": 0,
+        "heldAt": 86400000,
+        "everHeld": true,
+        "from": "legacy"
+      }
+    },
+    {
+      "id": "a review in the last 4 blocks",
+      "fn": "reviewAllowed",
+      "in": {
+        "last": [
+          "practice",
+          "review",
+          "practice",
+          "practice"
+        ]
+      },
+      "out": {
+        "allowed": false
+      }
+    },
+    {
+      "id": "4 practice since the last review",
+      "fn": "reviewAllowed",
+      "in": {
+        "last": [
+          "review",
+          "practice",
+          "practice",
+          "practice",
+          "practice"
+        ]
+      },
+      "out": {
+        "allowed": true
+      }
+    },
+    {
+      "id": "worked examples and rounds do not count",
+      "fn": "reviewAllowed",
+      "in": {
+        "last": [
+          "check",
+          "practice",
+          "worked",
+          "round",
+          "practice",
+          "practice"
+        ]
+      },
+      "out": {
+        "allowed": false
+      }
+    },
+    {
+      "id": "a fresh session may review",
+      "fn": "reviewAllowed",
+      "in": {
+        "last": []
+      },
+      "out": {
+        "allowed": true
+      }
+    },
+    {
+      "id": "a thinking question counts as a question",
+      "fn": "reviewAllowed",
+      "in": {
+        "last": [
+          "check",
+          "thinking",
+          "practice",
+          "twin",
+          "practice"
+        ]
+      },
+      "out": {
+        "allowed": true
+      }
+    },
+    {
+      "id": "tagged, prerequisite and underneath skills",
+      "fn": "implicitReview",
+      "in": {
+        "item": {
+          "skills": [
+            "m",
+            "a"
+          ]
+        },
+        "primary": "m",
+        "due": [
+          "a",
+          "b",
+          "c",
+          "p"
+        ],
+        "prerequisites": {
+          "m": [
+            "p"
+          ]
+        },
+        "underneath": "c"
+      },
+      "out": {
+        "skills": [
+          "a",
+          "c",
+          "p"
+        ]
+      }
+    },
+    {
+      "id": "never the primary itself",
+      "fn": "implicitReview",
+      "in": {
+        "item": {
+          "skills": [
+            "a"
+          ]
+        },
+        "primary": "a",
+        "due": [
+          "a",
+          "b",
+          "c",
+          "p"
+        ],
+        "prerequisites": {},
+        "underneath": null
+      },
+      "out": {
+        "skills": []
+      }
+    },
+    {
+      "id": "nothing due",
+      "fn": "implicitReview",
+      "in": {
+        "item": {
+          "skills": [
+            "m",
+            "a"
+          ]
+        },
+        "primary": "m",
+        "due": [],
+        "prerequisites": {
+          "m": [
+            "p"
+          ]
+        },
+        "underneath": "c"
+      },
+      "out": {
+        "skills": []
+      }
+    },
+    {
+      "id": "a ten-frame is built",
+      "fn": "answerMode",
+      "in": {
+        "item": {
+          "type": "ten_frame_build"
+        }
+      },
+      "out": {
+        "mode": "build"
+      }
+    },
+    {
+      "id": "compare is picked",
+      "fn": "answerMode",
+      "in": {
+        "item": {
+          "type": "compare_quantity"
+        }
+      },
+      "out": {
+        "mode": "pick"
+      }
+    },
+    {
+      "id": "the true-or-false seesaw is picked",
+      "fn": "answerMode",
+      "in": {
+        "item": {
+          "type": "balance_equation",
+          "missing": "neither"
+        }
+      },
+      "out": {
+        "mode": "pick"
+      }
+    },
+    {
+      "id": "the missing-weight seesaw is built",
+      "fn": "answerMode",
+      "in": {
+        "item": {
+          "type": "balance_equation",
+          "missing": "right"
+        }
+      },
+      "out": {
+        "mode": "build"
+      }
+    },
+    {
+      "id": "fewer than half built",
+      "fn": "buildPreferred",
+      "in": {
+        "modes": [
+          "pick",
+          "pick",
+          "build"
+        ]
+      },
+      "out": {
+        "build": true
+      }
+    },
+    {
+      "id": "half built is enough",
+      "fn": "buildPreferred",
+      "in": {
+        "modes": [
+          "pick",
+          "build"
+        ]
+      },
+      "out": {
+        "build": false
+      }
+    },
+    {
+      "id": "only the last 10 count",
+      "fn": "buildPreferred",
+      "in": {
+        "modes": [
+          "pick",
+          "pick",
+          "pick",
+          "pick",
+          "pick",
+          "build",
+          "build",
+          "build",
+          "build",
+          "build",
+          "pick",
+          "pick",
+          "pick",
+          "pick",
+          "pick"
+        ]
+      },
+      "out": {
+        "build": false
+      }
+    },
+    {
+      "id": "nothing yet",
+      "fn": "buildPreferred",
+      "in": {
+        "modes": []
+      },
+      "out": {
+        "build": false
+      }
+    },
+    {
+      "id": "after 4 questions",
+      "fn": "thinkingSlot",
+      "in": {
+        "since": 4,
+        "kind": "practice"
+      },
+      "out": {
+        "thinking": true
+      }
+    },
+    {
+      "id": "not after 3",
+      "fn": "thinkingSlot",
+      "in": {
+        "since": 3,
+        "kind": "practice"
+      },
+      "out": {
+        "thinking": false
+      }
+    },
+    {
+      "id": "never on a worked twin",
+      "fn": "thinkingSlot",
+      "in": {
+        "since": 9,
+        "kind": "twin"
+      },
+      "out": {
+        "thinking": false
+      }
+    },
+    {
+      "id": "never on a check",
+      "fn": "thinkingSlot",
+      "in": {
+        "since": 9,
+        "kind": "check"
+      },
+      "out": {
+        "thinking": false
+      }
+    },
+    {
+      "id": "starts with guess first",
+      "fn": "thinkingStep",
+      "in": {
+        "grade": "1",
+        "held": false,
+        "used": [],
+        "visibleMistake": false
+      },
+      "out": {
+        "step": "guess_first"
+      }
+    },
+    {
+      "id": "skips find the mistake in K-3",
+      "fn": "thinkingStep",
+      "in": {
+        "grade": "2",
+        "held": true,
+        "used": [
+          "change_one"
+        ],
+        "visibleMistake": false
+      },
+      "out": {
+        "step": "guess_first"
+      }
+    },
+    {
+      "id": "find the mistake in 4-5 once held",
+      "fn": "thinkingStep",
+      "in": {
+        "grade": "4",
+        "held": true,
+        "used": [
+          "change_one"
+        ],
+        "visibleMistake": false
+      },
+      "out": {
+        "step": "find_mistake"
+      }
+    },
+    {
+      "id": "not before held in 4-5",
+      "fn": "thinkingStep",
+      "in": {
+        "grade": "5",
+        "held": false,
+        "used": [
+          "change_one"
+        ],
+        "visibleMistake": false
+      },
+      "out": {
+        "step": "guess_first"
+      }
+    },
+    {
+      "id": "K-3 with a visible mistake",
+      "fn": "thinkingStep",
+      "in": {
+        "grade": "K",
+        "held": false,
+        "used": [
+          "change_one"
+        ],
+        "visibleMistake": true
+      },
+      "out": {
+        "step": "find_mistake"
+      }
+    },
+    {
+      "id": "K taps or moves",
+      "fn": "thinkingForm",
+      "in": {
+        "grade": "K"
+      },
+      "out": {
+        "form": "tap_or_move"
+      }
+    },
+    {
+      "id": "3rd picks a reason",
+      "fn": "thinkingForm",
+      "in": {
+        "grade": "3"
+      },
+      "out": {
+        "form": "pick_reason"
+      }
+    },
+    {
+      "id": "5th builds the reason",
+      "fn": "thinkingForm",
+      "in": {
+        "grade": "5"
+      },
+      "out": {
+        "form": "build_reason"
+      }
+    },
+    {
+      "id": "a minute inside",
+      "fn": "roundEnds",
+      "in": {
+        "elapsedMs": 60000,
+        "answered": 3
+      },
+      "out": {
+        "ends": true
+      }
+    },
+    {
+      "id": "15 questions",
+      "fn": "roundEnds",
+      "in": {
+        "elapsedMs": 1000,
+        "answered": 15
+      },
+      "out": {
+        "ends": true
+      }
+    },
+    {
+      "id": "not yet",
+      "fn": "roundEnds",
+      "in": {
+        "elapsedMs": 59999,
+        "answered": 14
+      },
+      "out": {
+        "ends": false
+      }
+    },
+    {
+      "id": "facts once held",
+      "fn": "roundOffered",
+      "in": {
+        "kind": "facts",
+        "held": true,
+        "offered": false
+      },
+      "out": {
+        "offered": true
+      }
+    },
+    {
+      "id": "never before held",
+      "fn": "roundOffered",
+      "in": {
+        "kind": "words",
+        "held": false,
+        "offered": false
+      },
+      "out": {
+        "offered": false
+      }
+    },
+    {
+      "id": "once per session",
+      "fn": "roundOffered",
+      "in": {
+        "kind": "facts",
+        "held": true,
+        "offered": true
+      },
+      "out": {
+        "offered": false
+      }
+    },
+    {
+      "id": "not for other skills",
+      "fn": "roundOffered",
+      "in": {
+        "kind": "other",
+        "held": true,
+        "offered": false
+      },
+      "out": {
+        "offered": false
+      }
+    }
+  ]
 }
