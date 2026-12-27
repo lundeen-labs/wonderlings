@@ -2,6 +2,8 @@
 
 **Status:** design, 2026-10-31. **Repo grounding:** `mastery/dag.ts` (8 live skills), `story/skills.ts` (59 charted skills), `story/lands.ts` (8 lands), `core/types.ts` (7 activity kinds), `content/generators.ts`, `player/diagnose.ts` (`PRODUCIBLE_TAGS`), `worldmap/WorldMapView.tsx` (`regionUnlocked`, `regionProgress`, `STATION_LOOK`), `placement/placement.ts`.
 
+**K-5 activity list (2026-12-27):** the grade-by-grade list of activities from kindergarten to 5th grade, one per place and grade with its animal, skill, Washington 2026 standards and boards, now lives in `story/activities/` (the table as written: `k5-activities.psv`). Where this document and that list disagree on a place or grade, the list is newer; the skills it moves are listed in `story/activities/moves.ts`.
+
 **Fixed 2026-12-10:** weight comparison (#67 "Which Is Heavier?", the weight half of K.MD.A.1-2, ELOF P-MATH 8) has one home, Butterfly Meadow (`butterfly_meadow`, Journey the Butterfly, charted skill `measurement.compare_weight`). Kite Ridge keeps direct length comparison only, Seesaw River keeps equality only, and `measurement.attributes` is no longer planned. See docs/curriculum/land-alignment.md.
 
 **Fixed 2026-12-10 (Echo's place):** position words (#87, CCSS K.G.A.1: above, below, beside, in front of, behind, next to; Head Start ELOF P-MATH 10, "Child explores the positions of objects in space", corrected from P-MATH 11) have one home, Parrot Perch (`parrot_perch`, Echo the Parrot, charted skill `geometry.position`, grade K), the Jungle's ninth place. The Oasis keeps flat and solid shapes only. #87 is renamed "Echo Says Where" and uses Echo's own props, so Sage no longer appears outside Jaguar Rocks.

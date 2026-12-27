@@ -14,7 +14,7 @@ Pedagogical standards alignment, competitor analysis datasets, and voice/narrati
 ## Progress Log
 
 ### 2026-12-27
-- Added `k5-activities.psv`, the 204-row K-5 activity table, word for word.
+- Added `k5-activities.psv`, the 204-row K-5 activity table, word for word; `story/activities/` is the typed list built from it, and `architecture.md` points there.
 
 ### 2026-12-13
 - Integrated `standards.md` from `feat/curriculum-waves`.

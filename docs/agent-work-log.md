@@ -90,3 +90,16 @@ Branch `claude/wonderlings-integration`, made from main 39bc31cc. It holds main,
   - whether Godot maps may show one picture per animal until the repaint;
   - Beaker's hanging pose (art still in git at acf9defc);
   - Reef/Waterfall land pages on sideways phones.
+
+## 2026-12-27 · MA1-T65 · Step 1: one activity list (`claude/wonderlings-integration`)
+
+The 204 activities of the plan's table are one typed list that the web app and Godot both read. Nothing plays from it yet; step 5 wires the Jungle.
+
+- **The list:** `story/activities/`, one file per land (the Jungle in two), one field per line. Each row: id `place.gGrade`, land, place, the place's own animal, grade, skill, standards, boards, what the animal does (Dec 26 wording), what the child thinks about, research change, builds-on, evidence, plus `covers`, `homeSkill` and `extra`. The table itself is kept word for word in `docs/curriculum/k5-activities.psv`, and a test compares every row to it field by field.
+- **Also new:** `core/grade.ts` (grades PK, K, 1-5), the 357 Washington 2026 codes with their national codes where the plan gives one, the 29 boards (15 new), the 78 research findings, and the importer `scripts/curriculum/import-activities.ts`.
+- **Ids:** 83 rows keep an existing id, 5 reuse one, 1 is renamed (`base_ten.fluency_1000`, because `base_ten.add_subtract_1000` is retired), 39 new reading and science ids get their subject prefix, 76 new ids are kept as proposed. 55 existing ids are attached through `covers`, so all 141 ids a save may hold have a home. No id was changed or deleted.
+- **Recorded, not moved:** `PENDING_MOVES` lists the 20 skills the code keeps at another place than the table's home (2 play today); `PENDING_SUBJECT` holds Starlit Space (math on the map, science in the table). Tests fail if either goes stale.
+- **Changed:** two charted grades follow the table (`measurement.compare_length` 1 to K, `reading.phon.word_chain` K to 1).
+- **Godot:** `godot/data/activities.json` (exported by `npm run godot:data`, drift-guarded), read by `ActivityData` (`godot/scripts/world/activities.gd`), with `test_activities.gd`.
+- **Checks:** verify:fast passes (2043 vitest / 200 files, types, Biome, knip, standards, build, budget); GUT 91/91; godot:data and narration drift: none.
+- **Waits on Tyler:** the id choices that cannot be undone once shipped (the `reading.`/`science.` prefixes, `base_ten.fluency_1000`, `division.missing_factor` for the Seesaw River 3rd-grade row, `multiplication.add_groups` beside the arrays on 2.OA.4).
