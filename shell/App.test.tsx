@@ -28,9 +28,10 @@ afterEach(() => {
 
 type User = ReturnType<typeof userEvent.setup>;
 
-/** A fresh install first asks a grown-up for the child's name: "Skip for now" goes on without one. */
+/** A fresh install first asks a grown-up for the child's name, then the grade: "Skip for now" on both goes on without them. */
 async function skipName(user: User) {
   await user.click(await screen.findByTestId("name-skip")); // no name: lines are said without it
+  await user.click(await screen.findByTestId("grade-skip")); // the grade is asked with or without a name
 }
 
 /** A fresh install opens on the name screen, then the warm-up; skip both to reach the map. */

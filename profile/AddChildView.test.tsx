@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import AddChildView from "./AddChildView";
 
 function setup() {
-  const onSave = vi.fn(async () => {});
+  const onSave = vi.fn(async () => "child-3");
   const onDone = vi.fn();
   const onCancel = vi.fn();
   render(<AddChildView onSave={onSave} onDone={onDone} onCancel={onCancel} />);
@@ -33,7 +33,7 @@ describe("AddChildView", () => {
     expect(onSave).toHaveBeenCalledWith({ name: "Leo", audio: null, grade: "not_sure" });
     await waitFor(() => expect(screen.getByTestId("add-child-done")).toHaveTextContent("Play now as Leo?"));
     fireEvent.click(screen.getByTestId("add-child-play"));
-    expect(onDone).toHaveBeenCalledWith(true);
+    expect(onDone).toHaveBeenCalledWith(true, "child-3"); // the id the save gave, not a guess from the list
   });
 
   it("goes back from the grade to the name, and cancels from the name", () => {

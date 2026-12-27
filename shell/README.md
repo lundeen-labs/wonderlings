@@ -38,6 +38,8 @@ Transitioned to active multi-land shell (`App.tsx`, `App.test.tsx`, `session.ts`
 - **`useChildren.ts`** — the shell's hook over the children: boot, `switchTo`, `addChild`, `setGrade`, settings saves (sound for the device), whole-device backup and restore. Keeps the shell's `dbRef` on the playing child's database; child 1's is the device connection, closed once.
 - **`AppChildren.test.tsx`** — one child boots as before; two children ask who is playing; switching from the map and the hub reloads each child; a setting saved while child 2 plays lands in child 2's database only; a grown-up adds a child.
 - **`ParentHub.tsx`** — the grown-ups' hub (settings, the name, the Children card, play-together cards, backup and restore, with the line saying an older backup restores into the playing child).
+- **`ProfileScreens.tsx`** — the child-profile screens in one frame (`ProfileScreens`: "who is playing?", adding a child, the first-launch grade question, asked whether or not a name was saved) and the map's `SwitchChildButton` (two faces and the word).
+- **`useChildName.ts`** — the playing child's name and recording (`childName`, `nameAudio`) and the name screen's save, skip and remove, writing only the playing child's database.
 - **`Screen.tsx`** — every screen's frame and backdrop (`Screen`, `ChosenBackdrop`), moved out of `App.tsx`.
 - **`usePlaceSuggestion.ts`**, `usePlaceSuggestion.test.tsx` — the map's suggested place and the on-ramp offer (`mastery/pick.ts`); reads the two places played last from the attempt log once.
 - **`OnRampOffer.tsx`**, `OnRampOffer.test.tsx` — the offer card in play, said by the animal of the place being played.

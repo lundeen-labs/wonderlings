@@ -1,6 +1,6 @@
 /**
  * The jungle screens' shared pieces: a host animal with a speech bubble, the sparkle-filling
- * progress bar, the padlock, heart, book, blocks, gear and star icons, the button styles and the tap wiggle. The look
+ * progress bar, the padlock, heart, book, blocks, friends, gear and star icons, the button styles and the tap wiggle. The look
  * and motion follow Tyler's age-band animation preferences (soft pop-ups, softly pulsing buttons,
  * wiggle on tap, sparkles, progress bars filling with sparkles); every animation lives in
  * `src/index.css` under "Jungle world", where reduced motion and calm mode stop it.
@@ -137,6 +137,18 @@ export function BlocksIcon({ size = 22 }: { size?: number }) {
       <rect x={2.5} y={12.5} width={9} height={9} rx={2} fill={PALETTE.coral} />
       <rect x={12.5} y={12.5} width={9} height={9} rx={2} fill={PALETTE.golden} />
       <rect x={7.5} y={2.5} width={9} height={9} rx={2} fill={PALETTE.mint} />
+    </svg>
+  );
+}
+
+/** Two smiling faces: the map's Switch button (back to "who is playing?"; no animal). */
+export function FriendsIcon({ size = 22 }: { size?: number }) {
+  return (
+    <svg aria-hidden="true" focusable="false" width={size} height={size} viewBox="0 0 24 24" data-icon="friends" stroke={PALETTE.ink} strokeWidth={1.8} strokeLinecap="round">
+      <circle cx={8} cy={12} r={6} fill={PALETTE.peach} />
+      <circle cx={16.5} cy={12} r={6} fill={PALETTE.sky} />
+      <path d="M5.5 13.8q2.5 2.2 5 0M14 13.8q2.5 2.2 5 0" fill="none" />
+      <path d="M6.2 10.4h.1M9.8 10.4h.1M14.7 10.4h.1M18.3 10.4h.1" strokeWidth={2.4} />
     </svg>
   );
 }

@@ -54,6 +54,9 @@ async function openMap(page, rows, vp) {
     await page.waitForTimeout(800); // let it settle
     rows?.push({ vp: vp.name, screen: "name", ...(await measure(page)) }); // the grown-up's name screen must fit too
     await nameSkip.press("Enter"); // go on without a name
+    await page.getByTestId("grade-skip").waitFor(); // the grade question comes next, with or without a name
+    rows?.push({ vp: vp.name, screen: "grade", ...(await measure(page)) });
+    await page.getByTestId("grade-skip").press("Enter"); // go on without a grade
   }
   const skip = page.getByTestId("placement-skip"); // the first-launch warm-up's Skip button
   if (await skip.waitFor({ timeout: 4000 }).then(() => true, () => false)) { // first launch only

@@ -18,10 +18,10 @@ export interface NewChild {
 }
 
 export interface AddChildViewProps {
-  /** Save the new child. Resolves once it is stored; then the screen asks whether to play now. */
-  onSave: (child: NewChild) => Promise<void>;
-  /** After saving: play as the new child now (true) or go back to the grown-ups (false). */
-  onDone: (playNow: boolean) => void;
+  /** Save the new child. Resolves with the new child's id once it is stored (null if it could not be); then the screen asks whether to play now. */
+  onSave: (child: NewChild) => Promise<string | null>;
+  /** After saving: play as the new child now (true) or go back to the grown-ups (false), with the id `onSave` gave. */
+  onDone: (playNow: boolean, id: string | null) => void;
   /** Leave without adding anyone. */
   onCancel: () => void;
 }
@@ -29,18 +29,18 @@ export interface AddChildViewProps {
 /** The add-a-child flow described above. Returns the current step's screen. */
 export default function AddChildView({ onSave, onDone, onCancel }: AddChildViewProps) {
   const [entered, setEntered] = useState<{ name: string; audio: NameAudioRow | null } | null>(null); // after the name step
-  const [saved, setSaved] = useState(false); // after the grade step
+  const [savedId, setSavedId] = useState<string | null | undefined>(undefined); // after the grade step: the new child's id
 
   if (!entered) {
     return <NameView onSave={(name, audio) => setEntered({ name, audio })} onSkip={onCancel} skipLabel="Back" />;
   }
-  if (!saved) {
+  if (savedId === undefined) {
     return (
       <GradeView
         title={`Which grade is ${entered.name} in?`}
         skipLabel="Back"
         onSkip={() => setEntered(null)}
-        onPick={(grade) => void onSave({ ...entered, grade }).then(() => setSaved(true))}
+        onPick={(grade) => void onSave({ ...entered, grade }).then((id) => setSavedId(id))}
       />
     );
   }
@@ -48,10 +48,10 @@ export default function AddChildView({ onSave, onDone, onCancel }: AddChildViewP
     <div data-testid="add-child-done" className="mx-auto flex h-full flex-col items-center justify-center gap-4 px-4">
       <p className="jg-plaque m-0 px-6 py-3 text-center text-2xl font-black">Play now as {entered.name}?</p>
       <div className="flex flex-wrap justify-center gap-3">
-        <button type="button" data-testid="add-child-play" data-wiggle="" onClick={() => onDone(true)} className={jungleButton.primary}>
+        <button type="button" data-testid="add-child-play" data-wiggle="" onClick={() => onDone(true, savedId)} className={jungleButton.primary}>
           Play now
         </button>
-        <button type="button" data-testid="add-child-later" data-wiggle="" onClick={() => onDone(false)} className={jungleButton.secondary}>
+        <button type="button" data-testid="add-child-later" data-wiggle="" onClick={() => onDone(false, savedId)} className={jungleButton.secondary}>
           Not now
         </button>
       </div>
