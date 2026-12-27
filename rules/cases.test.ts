@@ -3,7 +3,8 @@ import type { ActivityGrade } from "../core/grade";
 import type { Activity, CpaLevel, SkillId } from "../core/types";
 import { ladderStep } from "../player/lifecycle";
 import fixture from "./cases.json";
-import { type CheckRow, checkAfterAnswer, checkFromLegacy, dueChecks, learnedForGood, onHeld } from "./checks";
+import { gatedPKnown, solvedSince } from "../mastery/evidence";
+import { type CheckRow, checkAfterAnswer, checkFromLegacy, dueChecks, learnedForGood, onHeld, pKnownAfterFailedCheck, stepOneHeld } from "./checks";
 import { closestActivity } from "./closest";
 import { cpaStage } from "./cpa";
 import { type Counted, landLevels, levelAfterAnswer, levelCost, levelIndex, levelText, placeTarget, shownLevel } from "./level";
@@ -56,6 +57,10 @@ export const DISPATCH: Record<string, (input: Json) => unknown> = {
     skill: mixSlot(i.counted, i.since, i.lookAlikes, i.newIsNoMix, (s) => i.noMix.includes(s), (s) => i.held.includes(s)),
   }),
   checkAfterAnswer: (i) => checkAfterAnswer(i.row as CheckRow, i.right, i.now),
+  stepOneHeld: (i) => ({ held: stepOneHeld("s", i.pKnown, new Map([["s", new Set<string>(i.solved)]]), new Map([["s", i.ladder]]), new Map()) }),
+  gatedPKnown: (i) => ({ pKnown: gatedPKnown(i.before, i.after, i.shown) }),
+  pKnownAfterFailedCheck: (i) => ({ pKnown: Number(pKnownAfterFailedCheck(i.pKnown).toFixed(9)) }),
+  solvedSince: (i) => ({ solved: [...(solvedSince(i.skill, i.attempts, i.since ?? undefined).get(i.skill) ?? [])].sort() }),
   onHeld: (i) => onHeld(i.skill, i.now),
   learnedForGood: (i) => ({ forGood: learnedForGood(i.row as CheckRow) }),
   dueChecks: (i) => ({ skills: dueChecks(i.rows as CheckRow[], i.now).map((r) => r.skill) }),

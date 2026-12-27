@@ -10,7 +10,7 @@ with Godot through `npm run godot:data` (`godot/data/rules.json` and `godot/data
 - `closest.ts` — the place's row closest to the child's level (easier on a tie), played as level, review or new.
 - `miss.ts` — the offers after misses on two different questions (picture version, then the skill underneath) and `underneathSkill` (builds-on, code prerequisite, the place's lower row).
 - `cpa.ts` — objects, pictures, numbers by first-try right answers in a skill, clamped to what the board draws.
-- `checks.ts` — learned step one (the web rule) and step two (3-question check at 7 days, then 21 and 56), the review schedule that replaces the 14-day half-life, and `checkFromLegacy` for old saves.
+- `checks.ts` — learned step one (the web rule) and step two (3-question check at 7 days, then 21 and 56; a failed check marks `failedAt`, so step one needs fresh right answers after it, `mastery/evidence.ts` `solvedSince`), the review schedule that replaces the 14-day half-life, and `checkFromLegacy` for old saves.
 - `share.ts` — at most 1 review or check in 5, implicit review on right answers, build or pick per question and the half-build share.
 - `boardModes.ts` — build or pick for every board of the activity list.
 - `mix.ts`, `lookAlikes.ts` — a new skill alone for 6, then every 3rd question a held look-alike; no-mix groups (new letter sounds, new words).

@@ -22,6 +22,10 @@
     "cpaStage",
     "mixSlot",
     "checkAfterAnswer",
+    "stepOneHeld",
+    "gatedPKnown",
+    "pKnownAfterFailedCheck",
+    "solvedSince",
     "onHeld",
     "learnedForGood",
     "dueChecks",
@@ -1722,7 +1726,7 @@
       }
     },
     {
-      "id": "3-question check fails at 2 wrong, back to learning",
+      "id": "3-question check fails at 2 wrong, back to learning, marked failed now",
       "fn": "checkAfterAnswer",
       "in": {
         "row": {
@@ -1742,7 +1746,8 @@
         "dueAt": null,
         "right": 0,
         "wrong": 0,
-        "everHeld": true
+        "everHeld": true,
+        "failedAt": 86400000000
       }
     },
     {
@@ -1962,6 +1967,328 @@
         "wrong": 0,
         "heldAt": 86400000,
         "everHeld": true
+      }
+    },
+    {
+      "id": "after a failed check only rights after it count, so one right is no range",
+      "fn": "solvedSince",
+      "in": {
+        "skill": "s",
+        "since": 100,
+        "attempts": [
+          {
+            "activityId": "q1",
+            "skills": [
+              "s"
+            ],
+            "correct": true,
+            "ts": 50
+          },
+          {
+            "activityId": "q5",
+            "skills": [
+              "s"
+            ],
+            "correct": true,
+            "ts": 90
+          },
+          {
+            "activityId": "q2",
+            "skills": [
+              "s"
+            ],
+            "correct": false,
+            "ts": 100
+          },
+          {
+            "activityId": "q3",
+            "skills": [
+              "s"
+            ],
+            "correct": true,
+            "ts": 120
+          }
+        ]
+      },
+      "out": {
+        "solved": [
+          "q3"
+        ]
+      }
+    },
+    {
+      "id": "misses and other skills never count",
+      "fn": "solvedSince",
+      "in": {
+        "skill": "s",
+        "since": 0,
+        "attempts": [
+          {
+            "activityId": "q1",
+            "skills": [
+              "t"
+            ],
+            "correct": true,
+            "ts": 5
+          },
+          {
+            "activityId": "q2",
+            "skills": [
+              "s"
+            ],
+            "correct": false,
+            "ts": 6
+          },
+          {
+            "activityId": "q3",
+            "skills": [
+              "t",
+              "s"
+            ],
+            "correct": true,
+            "ts": 7
+          }
+        ]
+      },
+      "out": {
+        "solved": [
+          "q3"
+        ]
+      }
+    },
+    {
+      "id": "no failed check: every right answer counts, each item once",
+      "fn": "solvedSince",
+      "in": {
+        "skill": "s",
+        "since": null,
+        "attempts": [
+          {
+            "activityId": "q1",
+            "skills": [
+              "s"
+            ],
+            "correct": true,
+            "ts": 5
+          },
+          {
+            "activityId": "q1",
+            "skills": [
+              "s"
+            ],
+            "correct": true,
+            "ts": 6
+          },
+          {
+            "activityId": "q2",
+            "skills": [
+              "s"
+            ],
+            "correct": true,
+            "ts": 7
+          }
+        ]
+      },
+      "out": {
+        "solved": [
+          "q1",
+          "q2"
+        ]
+      }
+    },
+    {
+      "id": "a failed check sets 0.99 just under step one",
+      "fn": "pKnownAfterFailedCheck",
+      "in": {
+        "pKnown": 0.99
+      },
+      "out": {
+        "pKnown": 0.94
+      }
+    },
+    {
+      "id": "a failed check keeps a lower value",
+      "fn": "pKnownAfterFailedCheck",
+      "in": {
+        "pKnown": 0.8
+      },
+      "out": {
+        "pKnown": 0.8
+      }
+    },
+    {
+      "id": "a failed check at exactly 95% drops to 94%",
+      "fn": "pKnownAfterFailedCheck",
+      "in": {
+        "pKnown": 0.95
+      },
+      "out": {
+        "pKnown": 0.94
+      }
+    },
+    {
+      "id": "crossing without the range is held just under 95%",
+      "fn": "gatedPKnown",
+      "in": {
+        "before": 0.94,
+        "after": 0.986,
+        "shown": false
+      },
+      "out": {
+        "pKnown": 0.94
+      }
+    },
+    {
+      "id": "crossing with the range is kept",
+      "fn": "gatedPKnown",
+      "in": {
+        "before": 0.94,
+        "after": 0.986,
+        "shown": true
+      },
+      "out": {
+        "pKnown": 0.986
+      }
+    },
+    {
+      "id": "a skill already held stays held",
+      "fn": "gatedPKnown",
+      "in": {
+        "before": 0.97,
+        "after": 0.99,
+        "shown": false
+      },
+      "out": {
+        "pKnown": 0.99
+      }
+    },
+    {
+      "id": "4 different rights with a hard one at 95%: held",
+      "fn": "stepOneHeld",
+      "in": {
+        "pKnown": 0.96,
+        "ladder": [
+          "q1",
+          "q2",
+          "q3",
+          "q4",
+          "q5",
+          "q6",
+          "q7"
+        ],
+        "solved": [
+          "q1",
+          "q2",
+          "q3",
+          "q5"
+        ]
+      },
+      "out": {
+        "held": true
+      }
+    },
+    {
+      "id": "4 rights but none hard: not held",
+      "fn": "stepOneHeld",
+      "in": {
+        "pKnown": 0.99,
+        "ladder": [
+          "q1",
+          "q2",
+          "q3",
+          "q4",
+          "q5",
+          "q6",
+          "q7"
+        ],
+        "solved": [
+          "q1",
+          "q2",
+          "q3",
+          "q4"
+        ]
+      },
+      "out": {
+        "held": false
+      }
+    },
+    {
+      "id": "the range shown but under 95%: not held",
+      "fn": "stepOneHeld",
+      "in": {
+        "pKnown": 0.94,
+        "ladder": [
+          "q1",
+          "q2",
+          "q3",
+          "q4",
+          "q5",
+          "q6",
+          "q7"
+        ],
+        "solved": [
+          "q1",
+          "q2",
+          "q3",
+          "q7"
+        ]
+      },
+      "out": {
+        "held": false
+      }
+    },
+    {
+      "id": "3 rights, one hard: not held",
+      "fn": "stepOneHeld",
+      "in": {
+        "pKnown": 0.99,
+        "ladder": [
+          "q1",
+          "q2",
+          "q3",
+          "q4",
+          "q5",
+          "q6",
+          "q7"
+        ],
+        "solved": [
+          "q1",
+          "q2",
+          "q6"
+        ]
+      },
+      "out": {
+        "held": false
+      }
+    },
+    {
+      "id": "a skill with fewer questions than 4 needs all of them",
+      "fn": "stepOneHeld",
+      "in": {
+        "pKnown": 0.97,
+        "ladder": [
+          "a",
+          "b"
+        ],
+        "solved": [
+          "a",
+          "b"
+        ]
+      },
+      "out": {
+        "held": true
+      }
+    },
+    {
+      "id": "a skill with no questions here is held on 95% alone",
+      "fn": "stepOneHeld",
+      "in": {
+        "pKnown": 0.95,
+        "ladder": [],
+        "solved": []
+      },
+      "out": {
+        "held": true
       }
     },
     {

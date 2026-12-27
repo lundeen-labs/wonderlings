@@ -151,6 +151,19 @@
       "tag": "kept",
       "why": "learned step one: 4 different questions right first try, one from the hardest third"
     },
+    "MASTERY_HARD_FROM": {
+      "value": {
+        "num": 2,
+        "den": 3
+      },
+      "tag": "kept",
+      "why": "the hard question of step one comes from the last third of the skill's questions (index from floor((n-1)*2/3))"
+    },
+    "STEP_ONE_MARGIN": {
+      "value": 0.01,
+      "tag": "kept",
+      "why": "a skill short of its range (or just failed its check) is held this far under 95%"
+    },
     "CHECK_FIRST_DAYS": {
       "value": 7,
       "tag": "E+O",

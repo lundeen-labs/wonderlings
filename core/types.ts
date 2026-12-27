@@ -119,6 +119,7 @@ export interface CheckRow {
   heldAt?: number; // when step one was reached
   everHeld: boolean; // once held, later skills stay unlocked even if a check fails
   from?: "legacy" | "warmup"; // made from an old save, or by the warm-up
+  failedAt?: number; // when its 3-question check last failed: step one needs fresh right answers after this
 }
 
 /**

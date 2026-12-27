@@ -3,7 +3,7 @@ import type { Activity, Attempt, AttemptKind, SkillId } from "../core/types";
 import { CONTENT, RETIRED_CONTENT, WAITING_CONTENT } from "../content/index";
 import { BKT_DEFAULTS, RECENT_ITEM_WINDOW } from "../core/constants";
 import { type BktParams, initBkt, isMastered, updateBkt } from "../mastery/bkt";
-import { gatedPKnown, rangeShown, recordSolved, skillLadders, solvedFromAttempts } from "../mastery/evidence";
+import { gatedPKnown, rangeShown, recordSolved, skillLadders, solvedFromAttempts, solvedSince } from "../mastery/evidence";
 import { isEndlessId, type LadderState } from "../mastery/ladder"; // the endless staircase and its level
 import { evidenceFor } from "../mastery/strategy"; // strategy skills learn only from efficient routes
 import { predictSuccess, type MasteryState } from "../mastery/select";
@@ -172,11 +172,18 @@ export async function createSession(
   const keptLadders = skillLadders([...WAITING_CONTENT, ...RETIRED_CONTENT]);
   const recent: string[] = [];
 
-  /** BKT's update for one skill, held under the threshold until its range is shown. */
-  function nextState(skill: SkillId, item: Activity, correct: boolean, solvedNow: typeof solved) {
+  /**
+   * BKT's update for one skill, held under the threshold until its range is shown. After a failed check the
+   * range counts only right answers since the failure (`failedAt`): step one needs fresh evidence.
+   */
+  function nextState(skill: SkillId, item: Activity, correct: boolean, solvedNow: typeof solved, counts = true) {
     const before = mastery[skill] ?? initBkt();
     const after = updateBkt(before, correct, bktParamsFor(item));
-    return { pKnown: gatedPKnown(before.pKnown, after.pKnown, rangeShown(skill, solvedNow, ladders, keptLadders)) };
+    const failedAt = checks.row(skill)?.failedAt;
+    const live = counts ? [{ activityId: item.id, skills: item.skills, correct, ts: Number.POSITIVE_INFINITY }] : [];
+    const logged = attempts.map((a) => ({ ...a, skills: skillsNow.get(a.activityId) ?? a.skills })); // as the range reads them
+    const evidence = failedAt === undefined ? solvedNow : solvedSince(skill, [...logged, ...live], failedAt);
+    return { pKnown: gatedPKnown(before.pKnown, after.pKnown, rangeShown(skill, evidence, ladders, keptLadders)) };
   }
 
   /** The solved sets as they would be after `item` is answered (right or not). */
@@ -235,7 +242,7 @@ export async function createSession(
       if (!current || !correct || !feeds.bkt) return false;
       const item = current;
       const after = feeds.range ? solvedAfter(item, true) : solved;
-      return item.skills.some((s) => !isMastered(mastery[s] ?? initBkt()) && isMastered(nextState(s, item, true, after)));
+      return item.skills.some((s) => !isMastered(mastery[s] ?? initBkt()) && isMastered(nextState(s, item, true, after, feeds.range)));
     },
     async submit(grade) {
       if (!current) return [];
@@ -254,7 +261,7 @@ export async function createSession(
       for (const ev of feeds.bkt ? evidenceFor(answered.skills, grade.correct, grade.strategy) : []) {
         lastSeen[ev.skill] = nowMs; // practised now, whatever the evidence
         if ("skip" in ev) continue; // right by an inefficient route: no evidence for this strategy skill
-        const next = nextState(ev.skill, answered, ev.correct, solvedNow);
+        const next = nextState(ev.skill, answered, ev.correct, solvedNow, feeds.range);
         mastery[ev.skill] = next;
         await putMastery(database, ev.skill, next, nowMs);
       }

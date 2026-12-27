@@ -58,6 +58,13 @@ func _dispatchers() -> Dictionary:
 			return {"skill": ShareRules.mix_slot(int(i.counted), int(i.since), i.look_alikes, i.new_is_no_mix,
 				func(s): return s in i.no_mix, func(s): return s in i.held)},
 		"checkAfterAnswer": func(i): return CheckRules.after_answer(_row_in(i.row), i.right, int(i.now)),
+		"stepOneHeld": func(i): return {"held": CheckRules.step_one_held(float(i.p_known), i.ladder, i.solved)},
+		"gatedPKnown": func(i): return {"p_known": CheckRules.gated_p_known(float(i.before), float(i.after), i.shown)},
+		"pKnownAfterFailedCheck": func(i): return {"p_known": CheckRules.p_known_after_failed_check(float(i.p_known))},
+		"solvedSince": func(i):
+			var solved := CheckRules.solved_since(i.skill, i.attempts, i.since)
+			solved.sort()
+			return {"solved": solved},
 		"onHeld": func(i): return CheckRules.on_held(i.skill, int(i.now)),
 		"learnedForGood": func(i): return {"for_good": CheckRules.learned_for_good(i.row)},
 		"dueChecks": func(i):
@@ -123,7 +130,7 @@ static func _state_out(s: Dictionary) -> Dictionary:
 ## A check row from the fixture: whole numbers as ints (JSON numbers arrive as floats).
 static func _row_in(r: Dictionary) -> Dictionary:
 	var out := r.duplicate()
-	for k in ["due_at", "right", "wrong", "held_at", "set_at"]:
+	for k in ["due_at", "right", "wrong", "held_at", "set_at", "failed_at"]:
 		if out.get(k) != null:
 			out[k] = int(out[k])
 	return out

@@ -143,7 +143,9 @@ func test_right_work_that_uses_a_due_skill_counts_as_its_check() -> void:
 func test_reaching_step_one_starts_the_7_day_check() -> void:
 	_skip_warmup()
 	Game.mastery["fluency.make_ten"] = 0.94
-	Game.record({"id": "make_ten:3", "type": "make_ten", "addend": 3, "skills": ["fluency.make_ten"]}, true)
+	for id in ["make_ten:1", "make_ten:2", "make_ten:3"]:  # three different rights already, none hard
+		SaveFile.profile_attempts(Game.active_profile()).append({"id": id, "skills": ["fluency.make_ten"], "correct": true, "ts": T0 - 1, "kind": "practice"})
+	Game.record({"id": "make_ten:7", "type": "make_ten", "addend": 7, "skills": ["fluency.make_ten"]}, true)  # the fourth, from the hardest third
 	var row: Dictionary = Game.active_profile().checks["fluency.make_ten"]
 	assert_eq(str(row.stage), "check3")
 	assert_eq(int(row.due_at), T0 + 7 * DAY)
@@ -201,6 +203,30 @@ func test_the_level_window_carries_over_between_visits_and_climbing_back_is_not_
 	assert_eq(str(p.levels["number_sense.count"].level), "1.0")
 	assert_false(third.level_up, "climbing back to a level already reached is never reported")
 	assert_eq(int(p.levels["number_sense.count"].later), 1, "the row's other fields are kept")
+
+
+func test_step_one_needs_four_different_rights_one_hard_and_a_failed_check_needs_fresh_ones() -> void:
+	_skip_warmup()
+	Game.mastery["fluency.make_ten"] = 0.94
+	var easy := {"id": "make_ten:1", "type": "make_ten", "addend": 1, "skills": ["fluency.make_ten"]}
+	Game.record(easy, true)
+	assert_lt(float(Game.mastery["fluency.make_ten"]), Skills.MASTERY_THRESHOLD, "one easy question is no range")
+	assert_false(Game.active_profile().checks.has("fluency.make_ten"), "and starts no check")
+	var p := Game.active_profile()
+	p.checks["fluency.make_ten"] = {"skill": "fluency.make_ten", "stage": "check3", "due_at": T0, "right": 0, "wrong": 1, "ever_held": true}
+	Game.mastery["fluency.make_ten"] = 0.99
+	var book := PlayBook.open(p, Game.mastery, "fact_forest", T0)
+	var hard := {"id": "make_ten:8", "type": "make_ten", "addend": 8, "skills": ["fluency.make_ten"]}
+	book.current = {"item": hard, "kind": "check"}
+	book.record(hard, false, T0)
+	assert_eq(str(p.checks["fluency.make_ten"].stage), "learning", "the second miss fails the check")
+	assert_eq(int(p.checks["fluency.make_ten"].failed_at), T0)
+	for id in ["make_ten:2", "make_ten:3", "make_ten:9"]:
+		var a := {"id": id, "type": "make_ten", "addend": int(id.split(":")[1]), "skills": ["fluency.make_ten"]}
+		book.current = {"item": a, "kind": "practice"}
+		book.record(a, true, T0 + 1)
+	assert_lt(float(Game.mastery["fluency.make_ten"]), Skills.MASTERY_THRESHOLD, "three fresh rights are not yet step one")
+	assert_eq(str(p.checks["fluency.make_ten"].stage), "learning")
 
 
 func test_a_level_this_build_cannot_read_is_left_as_it_is() -> void:

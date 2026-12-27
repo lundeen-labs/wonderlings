@@ -1,5 +1,5 @@
 import type { Activity, SkillId } from "../core/types";
-import { MASTERY_MIN_ITEMS as MIN_ITEMS, MASTERY_THRESHOLD } from "../core/constants";
+import { MASTERY_HARD_FROM, MASTERY_MIN_ITEMS as MIN_ITEMS, MASTERY_THRESHOLD, STEP_ONE_MARGIN } from "../core/constants";
 
 /**
  * Evidence of range behind a mastery claim. BKT keeps one probability per skill, so three right
@@ -37,6 +37,15 @@ export function solvedFromAttempts(attempts: readonly { activityId: string; skil
   const solved: Solved = new Map();
   for (const a of attempts) if (a.correct) recordSolved(solved, a.activityId, a.skills);
   return solved;
+}
+
+/**
+ * One skill's items answered right on the first try after `since` (all of them when `since` is undefined): the
+ * fresh evidence step one needs again after a failed check (`rules/checks.ts`).
+ */
+export function solvedSince(skill: SkillId, attempts: readonly { activityId: string; skills: readonly SkillId[]; correct: boolean; ts: number }[], since: number | undefined): Solved {
+  const fresh = attempts.filter((a) => a.correct && a.skills.includes(skill) && (since === undefined || a.ts > since));
+  return new Map([[skill, new Set(fresh.map((a) => a.activityId))]]);
 }
 
 export function recordSolved(solved: Solved, activityId: string, skills: readonly SkillId[]): void {
@@ -80,7 +89,7 @@ export function rangeShown(skill: SkillId, solved: Solved, ladders: Ladders, kep
   if (!done) return false;
   const need = Math.min(MASTERY_MIN_ITEMS, ladder.length);
   if (solvedWithKept(skill, solved, ladder, kept) < need) return false;
-  const hardFrom = Math.floor(((ladder.length - 1) * 2) / 3);
+  const hardFrom = Math.floor(((ladder.length - 1) * MASTERY_HARD_FROM.num) / MASTERY_HARD_FROM.den);
   return ladder.some((id, i) => i >= hardFrom && done.has(id));
 }
 
@@ -90,7 +99,7 @@ export function rangeShown(skill: SkillId, solved: Solved, ladders: Ladders, kep
  */
 export function gatedPKnown(before: number, after: number, shown: boolean): number {
   if (before >= MASTERY_THRESHOLD || shown) return after;
-  return Math.min(after, MASTERY_THRESHOLD - 0.01);
+  return Math.min(after, MASTERY_THRESHOLD - STEP_ONE_MARGIN);
 }
 
 /**

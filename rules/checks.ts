@@ -3,7 +3,8 @@
  * section 3.7). Step one is the web rule, unchanged (`mastery/evidence.ts`: range shown and 95%); it makes a skill
  * "held" and starts step two: a 3-question check 7 days later (2 right pass, 2 wrong end it), then one question at
  * 21 days and one at 56. A miss at 21 or 56 brings the 3-question check back. A failed 3-question check returns
- * the skill to normal learning; rewards stay and `everHeld` keeps later skills unlocked. "Learned for good" is
+ * the skill to normal learning (its row keeps `failedAt`, so step one needs 4 fresh different right answers,
+ * one hard); rewards stay and `everHeld` keeps later skills unlocked. "Learned for good" is
  * never true before the 7-day check passes. Old saves keep their dates: `checkFromLegacy` makes a mastered skill
  * due no later than the old half-life would have reviewed it.
  */
@@ -45,7 +46,7 @@ export function checkAfterAnswer(row: CheckRow, right: boolean, now: number): Ch
     case "check3": {
       const next = { ...row, right: row.right + (right ? 1 : 0), wrong: row.wrong + (right ? 0 : 1) };
       if (next.right >= R.CHECK_PASS) return moved(next, "spot21", now + days(SPOT_FIRST));
-      if (next.wrong >= R.CHECK_PASS) return moved(next, "learning", null);
+      if (next.wrong >= R.CHECK_PASS) return { ...moved(next, "learning", null), failedAt: now }; // step one needs fresh evidence after this
       return next;
     }
     case "spot21":
@@ -59,7 +60,11 @@ export function checkAfterAnswer(row: CheckRow, right: boolean, now: number): Ch
   }
 }
 
-/** The P(known) a skill keeps after its 3-question check fails: just under step one, so it is learned again. */
+/**
+ * The P(known) a skill keeps after its 3-question check fails: just under step one, so it is learned again. It
+ * stays there until step one is shown again on answers after the failure (`failedAt`, `solvedSince`): one lucky
+ * right answer never makes it held.
+ */
 export function pKnownAfterFailedCheck(pKnown: number): number {
   return gatedPKnown(0, pKnown, false);
 }

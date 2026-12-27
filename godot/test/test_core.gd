@@ -113,5 +113,9 @@ func test_game_record_earns_a_wonderling_on_mastery() -> void:
 	var newly := []
 	for i in 30:
 		newly += Game.record(a, true)
-	assert_eq(newly, ["number_sense.count"], "earned exactly once, when mastery is crossed")
+	assert_eq(newly, [], "one question answered again and again is no range: held just under 95%")
+	var items := Content.all_items().filter(func(c): return "number_sense.count" in c.skills)
+	for i in 30:
+		newly += Game.record(items[i % items.size()], true)
+	assert_eq(newly, ["number_sense.count"], "earned exactly once, when step one is reached across the skill")
 	assert_true("number_sense.count" in Game.earned)

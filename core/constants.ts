@@ -29,6 +29,10 @@ export const SUCCESS_BAND = R.SUCCESS_BAND;
 /** Learned step one also needs this many different questions right first try (rules/constants.ts). */
 export const MASTERY_MIN_ITEMS = R.MASTERY_MIN_ITEMS;
 
+/** The hard question's third and the margin under 95% a skill is held at (rules/constants.ts). */
+export const MASTERY_HARD_FROM = R.MASTERY_HARD_FROM;
+export const STEP_ONE_MARGIN = R.STEP_ONE_MARGIN;
+
 /**
  * Miss count at which the hint ladder works an example (step 3, changed on purpose on 2026-12-27): the second
  * miss on a question shows a DIFFERENT, similar question (`content/twin.ts`) worked step by step, then the child

@@ -50,6 +50,8 @@ export const RULES = {
   MIX_EVERY: rule(3, "O", "after that every 3rd practice question is a held look-alike"),
   MASTERY_THRESHOLD: rule(0.95, "kept", "learned step one: chance known at or above 95%"),
   MASTERY_MIN_ITEMS: rule(4, "kept", "learned step one: 4 different questions right first try, one from the hardest third"),
+  MASTERY_HARD_FROM: rule({ num: 2, den: 3 } as const, "kept", "the hard question of step one comes from the last third of the skill's questions (index from floor((n-1)*2/3))"),
+  STEP_ONE_MARGIN: rule(0.01, "kept", "a skill short of its range (or just failed its check) is held this far under 95%"),
   CHECK_FIRST_DAYS: rule(7, "E+O", "the first check comes 7 days after step one"),
   CHECK_QUESTIONS: rule(3, "O", "the first check asks up to 3 questions"),
   CHECK_PASS: rule(2, "O", "2 right pass it, 2 wrong end it"),

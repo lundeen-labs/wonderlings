@@ -123,6 +123,7 @@ const checkSchema = z.object({
   heldAt: z.optional(z.number()), // when step one was reached
   everHeld: z.boolean(), // later skills stay unlocked
   from: z.optional(z.enum(["legacy", "warmup"])), // made from an old save or by the warm-up
+  failedAt: z.optional(z.number()), // when its 3-question check last failed
 });
 
 /** One child in a v4 file: a v3 body (no version) plus the child's id, order, learner row and levels. */

@@ -3,7 +3,7 @@ import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { deleteDB } from "idb";
 import { createSession, type Session } from "./session";
 import { getAllAttempts, openWonderlingsDB, putMastery } from "../persistence/db";
-import { getChecks, getLevels, putLearner, putLevelRow } from "../persistence/learner";
+import { getChecks, getLevels, putCheck, putLearner, putLevelRow } from "../persistence/learner";
 import { legacyReviewDueAt } from "../rules/checks";
 import { R } from "../rules/constants";
 import type { AttemptKind } from "../core/types";
@@ -103,6 +103,28 @@ describe("the session plays by the step 3 rules", () => {
     const s2 = track(await createSession(undefined, "number_meadow", () => clock, true));
     expect(await until(s2, "check", 10)).toBe(true);
     expect(s2.current()!.skills).toContain(s2.current()!.skills.find((k) => k.startsWith("number_sense")));
+  });
+
+  it("a failed 3-question check makes it a normal skill again: one right answer after it never re-holds it", async () => {
+    const db = await openWonderlingsDB();
+    await putMastery(db, "number_sense.count", { pKnown: 0.99 }, T0 - 8 * DAY);
+    await putCheck(db, { skill: "number_sense.count", stage: "check3", dueAt: T0 - DAY, right: 0, wrong: 1, heldAt: T0 - 8 * DAY, everHeld: true });
+    for (const skill of ["number_sense.one_more_less", "number_sense.cardinality"]) {
+      await putMastery(db, skill, { pKnown: 0.99 }, T0 - DAY);
+      await putCheck(db, { skill, stage: "kept", dueAt: null, right: 0, wrong: 0, everHeld: true });
+    }
+    db.close();
+    const s = track(await createSession(undefined, "number_meadow", () => T0, true));
+    expect(await until(s, "check", 10)).toBe(true);
+    expect(s.current()!.skills).toContain("number_sense.count");
+    await s.submit({ correct: false }); // the second miss: the check fails
+    expect(s.mastery()["number_sense.count"].pKnown).toBeLessThan(0.95);
+    for (let i = 0; i < 3 && s.current(); i += 1) await s.submit({ correct: true }); // three fresh rights: not yet four
+    const peek = await openWonderlingsDB();
+    const row = (await getChecks(peek)).find((r) => r.skill === "number_sense.count");
+    peek.close();
+    expect(s.mastery()["number_sense.count"].pKnown).toBeLessThan(0.95);
+    expect(row).toMatchObject({ stage: "learning", failedAt: T0, everHeld: true });
   });
 
   it("an old save's mastered skill keeps its review date: a check row no later than the 14-day half-life's, mastery untouched", async () => {

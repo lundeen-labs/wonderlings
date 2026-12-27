@@ -30,6 +30,8 @@ var _modes: Array = []
 var _used_steps: Array = []
 var _since_thinking := 0
 var _windows := {}
+## Each skill's item ids in content order (step one's range), built once per book.
+var _ladders := {}
 ## The attempt log as it was when the book opened (this book's answers live in _windows).
 var _history: Array = []
 
@@ -186,13 +188,46 @@ func record(item: Dictionary, correct: bool, now: int) -> Array:
 			warmup.finish(profile, mastery, now)
 			warmup = null
 		return []
-	SaveFile.profile_attempts(profile).append({"id": item.id, "skills": item.skills, "correct": correct, "ts": now, "kind": kind})
+	var log := SaveFile.profile_attempts(profile)
+	var before := {}
+	for s in item.skills:
+		before[s] = Mastery.p_known(mastery, s)
 	var newly: Array = Mastery.record(mastery, item, correct) if feeds.bkt else []
+	if feeds.bkt:
+		newly = _gate_step_one(item, correct, kind, before, log)
+	log.append({"id": item.id, "skills": item.skills, "correct": correct, "ts": now, "kind": kind})
 	if feeds.checks:
 		_record_checks(item, kind, correct, now)
 	if feeds.level:
 		level_up = _record_level(item, correct, now) == "up"
 	return newly
+
+
+## Learned step one, the web rule (rules/checks.ts stepOneHeld): a skill crossing 95% without 4 different
+## first-try rights (one from the hardest third) is held just under it. After a failed check only right answers
+## since the failure count. A check answer is no range evidence. Returns the skills newly held.
+func _gate_step_one(item: Dictionary, correct: bool, kind: String, before: Dictionary, log: Array) -> Array:
+	var newly := []
+	var bar := Rules.real("MASTERY_THRESHOLD")
+	var checks := SaveFile.profile_table(profile, "checks")
+	for s in item.skills:
+		var row: Variant = checks.get(s)
+		var since: Variant = row.get("failed_at") if row is Dictionary else null
+		var evidence := log.duplicate()
+		if correct and kind != "check":
+			evidence.append({"id": item.id, "skills": item.skills, "correct": true, "ts": INF})
+		var shown := CheckRules.range_shown(_ladder(s), CheckRules.solved_since(s, evidence, since))
+		mastery[s] = CheckRules.gated_p_known(float(before[s]), float(mastery[s]), shown)
+		if float(before[s]) < bar and float(mastery[s]) >= bar:
+			newly.append(s)
+	return newly
+
+
+## A skill's item ids in content order, easiest first (web skillLadders).
+func _ladder(skill: String) -> Array:
+	if not _ladders.has(skill):
+		_ladders[skill] = Content.all_items().filter(func(c): return skill in c.skills).map(func(c): return c.id)
+	return _ladders[skill]
 
 
 ## The check schedule (web sessionChecks.ts record): a check answer moves its skills' rows; a right practice
