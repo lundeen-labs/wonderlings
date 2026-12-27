@@ -1,18 +1,19 @@
 /**
  * npm run godot:data — regenerate godot/data/*.json from the TypeScript source of truth
  * (skill DAG, regions, content, story copy). Run it after changing any of those; the
- * vitest drift guard (scripts/godot-data.test.ts) fails until the committed files match.
+ * vitest drift guards (scripts/godot-data.test.ts, scripts/godot-lands.test.ts) fail until the committed files match.
  */
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildGodotData, serializeGodotData } from "./godot-data";
+import { buildLandsExport } from "./godot-lands";
 
 const outputDirectory = join(dirname(fileURLToPath(import.meta.url)), "..", "godot", "data");
 mkdirSync(outputDirectory, { recursive: true });
 
-for (const [fileName, data] of Object.entries(buildGodotData())) {
+for (const [fileName, data] of Object.entries({ ...buildGodotData(), "lands.json": buildLandsExport() })) {
   const text = serializeGodotData(data);
   writeFileSync(join(outputDirectory, fileName), text, "utf8");
   console.log(`godot:data wrote godot/data/${fileName} (${text.length} bytes)`);

@@ -6,10 +6,14 @@ extends Button
 
 signal stage_disturbed(u: float, v: float, animal_id: String)
 
+## The card's lower edge, just above the animal's head.
+const CARD_BOTTOM := 41.0
+
 var region: Dictionary = {}
 var stage_uv := Vector2(0.5, 0.5)
 var guide_id := "beaker"
 var topic_title := ""
+var subject := "Math"
 var dot_color := Color("#E69F00")
 var ground_tint := Color(0.38, 0.62, 0.34)
 var guide_size := 148.0
@@ -22,6 +26,8 @@ var _lock_pill: PanelContainer
 var _lock_sub: Label
 var _focused_or_hovered := false
 var _wiggle_tween: Tween
+var _card_room := Vector2(-INF, INF)
+var _card_scale := 1.0
 
 
 func setup_station(
@@ -73,7 +79,7 @@ func _build_banner() -> void:
 	_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_banner.add_theme_stylebox_override(
 		"panel",
-		UiTheme.box(Color(1, 1, 1, 0.90), Color("#2b2340", 0.65), 14, 2, 8),
+		UiTheme.box(Color(1, 1, 1, 0.97), Color("#2b2340", 0.65), 14, 2, 8),
 	)
 	_banner_row = HBoxContainer.new()
 	_banner_row.add_theme_constant_override("separation", 6)
@@ -88,7 +94,7 @@ func _build_banner() -> void:
 	_banner_row.add_child(_dot)
 
 	var tag := Label.new()
-	tag.text = "MATH"
+	tag.text = subject.to_upper()
 	tag.add_theme_font_size_override("font_size", 11)
 	tag.add_theme_color_override("font_color", Color.WHITE)
 	var tag_box := PanelContainer.new()
@@ -112,14 +118,38 @@ func _position_banner() -> void:
 	if _banner == null:
 		return
 	_banner.reset_size()
-	var bw := _banner.size.x
+	_banner.scale = Vector2.ONE * _card_scale
+	var bw := _banner.size.x * _card_scale
 	var bx := (size.x - bw) * 0.5
 	# Align inward near horizontal painting edges so long labels never clip off screen
 	if stage_uv.x > 0.73:
 		bx = size.x - bw + 6.0
 	elif stage_uv.x < 0.28:
 		bx = -6.0
-	_banner.position = Vector2(bx, 4.0)
+	_banner.position = Vector2(maxf(minf(bx, _card_room.y - bw), _card_room.x), CARD_BOTTOM - _banner.size.y * _card_scale)
+
+
+## Keeps the card on the screen, `card_scale` times its size. `left` and `right` are the screen's edges,
+## measured from this station.
+func keep_card_between(left: float, right: float, card_scale := 1.0) -> void:
+	_card_room = Vector2(left + 8.0, right - 8.0)
+	_card_scale = card_scale
+	_position_banner()
+	_position_lock_pill()
+
+
+## Where the animal and its card are, measured like this station's own `position`.
+func covered_boxes() -> Array[Rect2]:
+	return [
+		Rect2(position + rig.position + rig.size * Vector2(0.06, 0.1), rig.size * Vector2(0.88, 0.9)),
+		Rect2(position + _banner.position, _banner.size * _banner.scale),
+	]
+
+
+## Draws the card and the lock note in front of leaves painted over the animals, so the words stay clear.
+func lift_labels() -> void:
+	_banner.z_index = 1
+	_lock_pill.z_index = 1
 
 
 func _build_lock_badge() -> void:
@@ -127,7 +157,7 @@ func _build_lock_badge() -> void:
 	_lock_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_lock_pill.add_theme_stylebox_override(
 		"panel",
-		UiTheme.box(Color(1, 0.99, 0.96, 0.95), Color("#9b958a"), 12, 2, 6),
+		UiTheme.box(Color(1, 0.99, 0.96), Color("#9b958a"), 12, 2, 6),
 	)
 	_lock_pill.position = Vector2(size.x * 0.14, size.y * 0.98)
 	_lock_sub = Label.new()
@@ -135,6 +165,12 @@ func _build_lock_badge() -> void:
 	_lock_sub.add_theme_color_override("font_color", Art.INK)
 	_lock_pill.add_child(_lock_sub)
 	add_child(_lock_pill)
+
+
+func _position_lock_pill() -> void:
+	_lock_pill.reset_size()
+	_lock_pill.scale = Vector2.ONE * _card_scale
+	_lock_pill.position.x = (size.x - _lock_pill.size.x * _card_scale) * 0.5
 
 
 func unlocked() -> bool:
@@ -155,15 +191,14 @@ func refresh() -> void:
 		if not Skills.region(id).is_empty():
 			var done := Skills.region_progress(id, Game.mastery)
 			var total: int = region.get("skills", []).size()
-			set("accessibility_name", "%s: Math, %s (%d of %d)" % [name_str, topic_title, done, total])
+			set("accessibility_name", "%s: %s, %s (%d of %d)" % [name_str, subject, topic_title, done, total])
 		else:
-			set("accessibility_name", "%s: Math, %s" % [name_str, topic_title])
+			set("accessibility_name", "%s: %s, %s" % [name_str, subject, topic_title])
 	else:
 		var waiter := Skills.blocking_region_name(id, Game.mastery)
 		_lock_sub.text = "After %s" % waiter if waiter != "" else "Locked"
 		_lock_pill.visible = true
-		_lock_pill.reset_size()
-		_lock_pill.position.x = (size.x - _lock_pill.size.x) * 0.5
+		_position_lock_pill()
 		set("accessibility_name", "%s, locked: finish %s first" % [name_str, waiter])
 
 

@@ -14,6 +14,38 @@ const PAD_X := 576.0
 const PAD_Y := 144.0
 const FULL_W := PAINT_W + PAD_X * 2.0
 const FULL_H := PAINT_H + PAD_Y * 2.0
+## The moving map melts into the wide painting over this border. Further in it hides the painting completely.
+const LAND_EDGE := 40.0
+const UNDER_LAND := Rect2(
+	PAD_X + LAND_EDGE, PAD_Y + LAND_EDGE, PAINT_W - LAND_EDGE * 2.0, PAINT_H - LAND_EDGE * 2.0
+)
+## Room round an animal's feet, in screen pixels: its own width, its card and the title above, its lock note and the buttons below.
+const ROOM_BEFORE := Vector2(96.0, 252.0)
+const ROOM_AFTER := Vector2(96.0, 124.0)
+const CARD_H := 40.0
+const LOCK_H := 26.0
+## Everything one map is made of. `land` is its moving map; `front` lists the painted parts of the
+## foreground picture (in its pixels) that stand in front of the animals.
+const ZONES := {
+	"trail": {
+		"stations": TRAIL_STATIONS,
+		"land": "jungle",
+		"map": "map_landscape_wide.webp",
+		"mask": "mask_map_landscape.webp",
+		"foreground": "fg_map_landscape_wide.webp",
+		"front": [Rect2(944, 396, 146, 54), Rect2(2015, 815, 86, 50)],
+		"guide_share": 0.10,
+	},
+	"canopy": {
+		"stations": CANOPY_STATIONS,
+		"land": "canopy",
+		"map": "map_canopy_wide.webp",
+		"mask": "mask_map_canopy.webp",
+		"foreground": "fg_map_canopy_wide.webp",
+		"front": [Rect2(1378, 380, 110, 48), Rect2(979, 668, 144, 54), Rect2(1681, 786, 350, 109)],
+		"guide_share": 0.11,
+	},
+}
 
 const TRAIL_STATIONS := [
 	{
@@ -80,18 +112,20 @@ const CANOPY_STATIONS := [
 		"topic": "Adding & Taking Away",
 		"dot": Color("#009E73"),
 		"ground": Color(0.56, 0.44, 0.28),
-		"stage": Vector2(1212.0, 752.0),
+		"stage": Vector2(1226.0, 737.0),
 	},
 ]
 
 var zone := "trail"
 var cards: Dictionary = {}
 var active_stations: Array = []
+var card_scale := 1.0 # the place cards grow on a small screen
 
 var _paint_root: Control
-var _backdrop: TextureRect
+var _backdrop: PatchPicture
+var _land: LandMotion # the moving map, over the inner 1664 x 928 of the wide backdrop
 var _stations_layer: Control
-var _foreground: TextureRect
+var _foreground: PatchPicture
 var _pollen: CPUParticles2D
 var _env_shader: Shader
 var _env_mat: ShaderMaterial
@@ -109,23 +143,23 @@ func _ready() -> void:
 	_paint_root.mouse_filter = Control.MOUSE_FILTER_PASS
 	add_child(_paint_root)
 
-	_backdrop = TextureRect.new()
+	_backdrop = PatchPicture.new()
 	_backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_backdrop.stretch_mode = TextureRect.STRETCH_SCALE
 	_backdrop.mouse_filter = Control.MOUSE_FILTER_PASS
 	_backdrop.gui_input.connect(_on_backdrop_input)
 	_paint_root.add_child(_backdrop)
+
+	_land = LandMotion.new()
+	_land.edge_fade = LAND_EDGE
+	_paint_root.add_child(_land)
 
 	_stations_layer = Control.new()
 	_stations_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_stations_layer.mouse_filter = Control.MOUSE_FILTER_PASS
 	_paint_root.add_child(_stations_layer)
 
-	_foreground = TextureRect.new()
+	_foreground = PatchPicture.new()
 	_foreground.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_foreground.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_foreground.stretch_mode = TextureRect.STRETCH_SCALE
 	_foreground.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_paint_root.add_child(_foreground)
 
@@ -146,6 +180,8 @@ func _ready() -> void:
 
 	_apply_env_shader()
 	resized.connect(_layout_canvas)
+	get_viewport().size_changed.connect(_on_window)
+	card_scale = MapFit.card_scale(MapFit.pixels(get_viewport()))
 	_rebuild_zone()
 	_layout_canvas.call_deferred()
 
@@ -174,6 +210,7 @@ func emit_disturbance(u: float, v: float, animal_id := "") -> void:
 	_ripples.append(Vector4(clampf(u, 0.0, 1.0), clampf(v, 0.0, 1.0), 0.0, 0.95))
 	if _ripples.size() > 4:
 		_ripples.pop_front()
+	_land.tap(Vector2(u * FULL_W - PAD_X, v * FULL_H - PAD_Y))
 	if Game.motion_allowed():
 		_tap_gust = minf(0.65, _tap_gust + 0.18)
 	if animal_id != "":
@@ -190,20 +227,24 @@ func _rebuild_zone() -> void:
 	for c in _stations_layer.get_children():
 		c.queue_free()
 
-	var is_canopy := zone == "canopy"
-	var map_name := "map_canopy_wide.webp" if is_canopy else "map_landscape_wide.webp"
-	var mask_name := "mask_map_canopy.webp" if is_canopy else "mask_map_landscape.webp"
-	var fg_name := "fg_map_canopy_wide.webp" if is_canopy else "fg_map_landscape_wide.webp"
-
-	_backdrop.texture = JungleCharacter.load_sprite_texture("res://assets/sprites/jungle/" + map_name)
-	_foreground.texture = JungleCharacter.load_sprite_texture("res://assets/sprites/jungle/" + fg_name)
-	var mask_tex := JungleCharacter.load_sprite_texture("res://assets/sprites/jungle/" + mask_name)
+	var look: Dictionary = ZONES[zone]
+	const PICTURES := "res://assets/sprites/jungle/"
+	_backdrop.texture = JungleCharacter.load_sprite_texture(PICTURES + look.map)
+	_foreground.texture = JungleCharacter.load_sprite_texture(PICTURES + look.foreground)
+	_foreground.patches = _rects(look.front)
+	var mask_tex := JungleCharacter.load_sprite_texture(PICTURES + look.mask)
 	if _env_mat != null and mask_tex != null:
 		_env_mat.set_shader_parameter("mask_tex", mask_tex)
 
-	var defs := CANOPY_STATIONS if is_canopy else TRAIL_STATIONS
+	# Without its motion files a map still shows, whole, through living_environment.gdshader
+	var whole := Vector2(FULL_W, FULL_H)
+	_land.visible = _land.land_id == look.land or _land.load_land(look.land)
+	_backdrop.patches = (
+		PatchPicture.around(whole, UNDER_LAND) if _land.visible else _rects([Rect2(Vector2.ZERO, whole)])
+	)
+
 	# Y-sort stations so characters lower on screen sit in front naturally
-	var sorted := defs.duplicate()
+	var sorted: Array = look.stations.duplicate()
 	sorted.sort_custom(func(a, b): return a.stage.y < b.stage.y)
 	for def in sorted:
 		var reg: Dictionary = Skills.region(def.id)
@@ -211,7 +252,6 @@ func _rebuild_zone() -> void:
 			reg = {"id": def.id, "name": def.name, "skills": []}
 		var u: float = (def.stage.x + PAD_X) / FULL_W
 		var v: float = (def.stage.y + PAD_Y) / FULL_H
-		var g_share := 0.11 if is_canopy else 0.10
 		var st := JungleStation.new().setup_station(
 			reg,
 			def.guide,
@@ -219,14 +259,26 @@ func _rebuild_zone() -> void:
 			def.dot,
 			def.ground,
 			Vector2(u, v),
-			PAINT_W * g_share * 0.82,
+			PAINT_W * look.guide_share * 0.82,
 		)
 		st.set_meta("stage_px", def.stage)
 		st.pressed.connect(func(): station_pressed.emit(def.id))
 		st.stage_disturbed.connect(func(su, sv, gid): emit_disturbance(su, sv, gid))
 		_stations_layer.add_child(st)
+		st.lift_labels()
 		cards[def.id] = st
 		active_stations.append(st)
+
+
+func _rects(list: Array) -> Array[Rect2]:
+	var typed: Array[Rect2] = []
+	typed.assign(list)
+	return typed
+
+
+func _on_window() -> void:
+	card_scale = MapFit.card_scale(MapFit.pixels(get_viewport()))
+	_layout_canvas()
 
 
 func _layout_canvas() -> void:
@@ -234,19 +286,23 @@ func _layout_canvas() -> void:
 		return
 	var vw := size.x
 	var vh := size.y
-	# Cover the viewport while centering the inner 1664x928 stage rectangle inside Chrome insets
-	var inner_scale := maxf(vw / PAINT_W, vh / PAINT_H)
-	inner_scale = minf(inner_scale, minf(vw / 1200.0, vh / 640.0) * 1.08)
-	inner_scale = maxf(inner_scale, maxf(vw / FULL_W, vh / FULL_H))
-	var full_draw := Vector2(FULL_W * inner_scale, FULL_H * inner_scale)
-	var center_y_offset := 8.0
-	_paint_root.position = Vector2((vw - full_draw.x) * 0.5, (vh - full_draw.y) * 0.5 + center_y_offset)
-	_paint_root.size = full_draw
+	var stages := active_stations.map(func(st: JungleStation) -> Vector2: return st.get_meta("stage_px"))
+	var box := MapFit.place(
+		size, LandMotion.MAP_SIZE, stages,
+		ROOM_BEFORE + Vector2(0.0, (card_scale - 1.0) * CARD_H), ROOM_AFTER + Vector2(0.0, (card_scale - 1.0) * LOCK_H),
+		Vector2(PAD_X, PAD_Y), Vector2(0.0, 8.0)
+	)
+	var k := box.size.x / PAINT_W
+	_paint_root.position = box.position - Vector2(PAD_X, PAD_Y) * k
+	_paint_root.size = Vector2(FULL_W, FULL_H) * k
+	_land.position = Vector2(PAD_X, PAD_Y) * k
+	_land.size = box.size
 
-	for st in active_stations:
-		var pt: Vector2 = st.get_meta("stage_px", Vector2(PAINT_W * 0.5, PAINT_H * 0.5))
-		var full_pt := Vector2(pt.x + PAD_X, pt.y + PAD_Y) * inner_scale
-		st.position = Vector2(full_pt.x - st.size.x * 0.5, full_pt.y - st.size.y * 0.94)
+	for i in active_stations.size():
+		var st: JungleStation = active_stations[i]
+		var feet: Vector2 = (stages[i] + Vector2(PAD_X, PAD_Y)) * k
+		st.position = feet - Vector2(st.size.x * 0.5, st.size.y * 0.94)
+		st.keep_card_between(-_paint_root.position.x - st.position.x, vw - _paint_root.position.x - st.position.x, card_scale)
 
 	if _pollen != null:
 		_pollen.position = Vector2(vw * 0.5, vh * 0.45)
@@ -300,6 +356,7 @@ func step_motion(delta: float) -> void:
 		_tap_gust = 0.0
 		_ripples.clear()
 
+	_land.still = still
 	if _env_mat != null:
 		_env_mat.set_shader_parameter("time_sec", _phase_s)
 		_env_mat.set_shader_parameter("wind_gust", _wind_gust)
