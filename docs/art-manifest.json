@@ -1,0 +1,783 @@
+{
+  "repository": "lundeen-labs/wonderlings-art",
+  "commit": "c7f3d67aaa859c3e1a0738d9b219f6fc49d93b27",
+  "recordedAt": "2026-12-27",
+  "tracking": "git-lfs",
+  "summary": {
+    "aiStudioCurrent": {
+      "files": 152,
+      "bytes": 351488560
+    },
+    "aiStudioEarlier": {
+      "files": 29,
+      "bytes": 69873106
+    },
+    "legacyAnimals": {
+      "files": 1056,
+      "dirs": 68,
+      "bytes": 13743440
+    }
+  },
+  "sheets": [
+    {
+      "path": "ai-studio/ws-albert-rest-1.webp",
+      "bytes": 1748086,
+      "sha256": "e0ded9db1be3469115c64eb01474cef680d3ae404682d9c456378bb863e54812"
+    },
+    {
+      "path": "ai-studio/ws-albert-tap-1.webp",
+      "bytes": 1732830,
+      "sha256": "94096c29e61aca772c88017d00dcc06f4e2361661c9b64463ac6fe01639b917f"
+    },
+    {
+      "path": "ai-studio/ws-atlas-rest-1.webp",
+      "bytes": 2460010,
+      "sha256": "ae8db7abbfd6b0ee1e58fd870170e09de8d9a22db521841f65bc9ab80dd6edc1"
+    },
+    {
+      "path": "ai-studio/ws-atlas-tap-1.webp",
+      "bytes": 2325410,
+      "sha256": "b7d6777c235c2caff3055a3950e60485df84e2d589a5b7de5de4bbcb10bc89b5"
+    },
+    {
+      "path": "ai-studio/ws-bea-rest-1.webp",
+      "bytes": 2581292,
+      "sha256": "eef2afb9933ac5e54c32036a8b7d2452fefe3e721ba89448caac326060cbf711"
+    },
+    {
+      "path": "ai-studio/ws-bea-tap-1.webp",
+      "bytes": 2311792,
+      "sha256": "5516e512f03eeec45383820a9ac46ecd2c8db0aa00e6e940afb954dd4ec9eda3"
+    },
+    {
+      "path": "ai-studio/ws-beaker-dance-1.webp",
+      "bytes": 2706092,
+      "sha256": "92a042e6f87affcf42925006698dfc6a753ebde6ff954294fc1fd0b2002ff175"
+    },
+    {
+      "path": "ai-studio/ws-beaker-idle-1.webp",
+      "bytes": 2423654,
+      "sha256": "b4b56a3b80defcd87d09786ec9fc29556217e558339c8654babda356674993a6"
+    },
+    {
+      "path": "ai-studio/ws-beaker-jump-1.webp",
+      "bytes": 2347080,
+      "sha256": "9364ce24e3628268734ae9fbea3e0e994c31cd3075447cc11e29fca354f9f968"
+    },
+    {
+      "path": "ai-studio/ws-beaker-notebook-1.webp",
+      "bytes": 2632724,
+      "sha256": "c022108af3748c9e9f042beae5a4c4a7381bdca7bca59cea628e97163af42dd6"
+    },
+    {
+      "path": "ai-studio/ws-beaker-proud-1.webp",
+      "bytes": 2661832,
+      "sha256": "ee8fec6675e7c29d699439aa579c8418ac9b48368b9d85b7de087de60d2108cc"
+    },
+    {
+      "path": "ai-studio/ws-beaker-rest-1.webp",
+      "bytes": 2529038,
+      "sha256": "501aa07a1c12ece97195a962d59ddb8577c6cf70a9ae03141931035f7b213767"
+    },
+    {
+      "path": "ai-studio/ws-beaker-slow_breath-clap-1.webp",
+      "bytes": 2672436,
+      "sha256": "e123c33aa7d56b2456b043fa8aa3aaa392530adc65c63f78a1f563bd952b930a"
+    },
+    {
+      "path": "ai-studio/ws-beaker-surprise-1.webp",
+      "bytes": 2700612,
+      "sha256": "79bf8959d2ed960a134a3fb1b224788dfdc92593e1ef7e27482d167b95bc3e86"
+    },
+    {
+      "path": "ai-studio/ws-beaker-tap-1.webp",
+      "bytes": 2458084,
+      "sha256": "0385e2e8efce9a295c11c3c4211c01bf2d80c15dc9b6bc5167f4c0004d9dd4a4"
+    },
+    {
+      "path": "ai-studio/ws-beaker-welcome-1.webp",
+      "bytes": 2973288,
+      "sha256": "b86fecb07bce5ac19089a86e8fafbca5cd9df3d4069988eab3df91853c1c1035"
+    },
+    {
+      "path": "ai-studio/ws-bella-rest-1.webp",
+      "bytes": 1801142,
+      "sha256": "2299e4a4b699149dafa8ea58750febb207f90ec588ed1c96d47427f51164ed4d"
+    },
+    {
+      "path": "ai-studio/ws-bella-tap-1.webp",
+      "bytes": 1862864,
+      "sha256": "8e692b06a8916bea2591602524ed2b80eca31967b0c456ad5e3eeb5e34664f6a"
+    },
+    {
+      "path": "ai-studio/ws-benny-rest-1.webp",
+      "bytes": 1992334,
+      "sha256": "37d4eebd254f2562860347e60ebdc20126b69dae5b2fc79018cd3a8b02f76e63"
+    },
+    {
+      "path": "ai-studio/ws-benny-tap-1.webp",
+      "bytes": 1933650,
+      "sha256": "e0c621bba0f6041cc37381d2759c199b3b26e8cab88dbbaa37cae6d9c3a70d46"
+    },
+    {
+      "path": "ai-studio/ws-bluebell-rest-1.webp",
+      "bytes": 2086344,
+      "sha256": "132c21ba716466c2b4b990b66dd9395142015cf1da3a8c7e08b90281e4807297"
+    },
+    {
+      "path": "ai-studio/ws-bluebell-tap-1.webp",
+      "bytes": 2122600,
+      "sha256": "a67e4311dcd98713b090576bec90a63e625b4d8aba01186fadc06ad44df20cd3"
+    },
+    {
+      "path": "ai-studio/ws-bo-rest-1.webp",
+      "bytes": 1904370,
+      "sha256": "a0ad941dbc5f315180b86ed91eced50fa2720c20aedfd04f71d225a5ec1c43b5"
+    },
+    {
+      "path": "ai-studio/ws-bo-tap-1.webp",
+      "bytes": 1830384,
+      "sha256": "4e52ef6bd6a82f108c4de774665ded92959b642f2dccae2e86781caec5971d2e"
+    },
+    {
+      "path": "ai-studio/ws-bruno-rest-1.webp",
+      "bytes": 2741096,
+      "sha256": "0601559806c4410f90200a91d8f92c520b6c9ccbc1610cd9b275e33d48f5912e"
+    },
+    {
+      "path": "ai-studio/ws-bruno-tap-1.webp",
+      "bytes": 2728618,
+      "sha256": "64d57d516af36c2da80750de42319df9c04a183e07badd1ec07f77d8c120d04b"
+    },
+    {
+      "path": "ai-studio/ws-cammie-rest-1.webp",
+      "bytes": 2273978,
+      "sha256": "092ae9d1743e015195a2b70b18b90b575c7d57a1132c495aa4865aec95680496"
+    },
+    {
+      "path": "ai-studio/ws-cammie-tap-1.webp",
+      "bytes": 2195932,
+      "sha256": "847717b0a651b79b31a9a2cf68e5eb0fff2098e9abfdaa2fe0fecef6025d9604"
+    },
+    {
+      "path": "ai-studio/ws-chip-rest-1.webp",
+      "bytes": 2394784,
+      "sha256": "fdb1faf01cced366b24b955ecc76900d4a27e020d1ffad736cf89d44d432ebb4"
+    },
+    {
+      "path": "ai-studio/ws-chip-tap-1.webp",
+      "bytes": 2351532,
+      "sha256": "e408a46fd9f1c69b4bf43c85a4243732d1600c197c9782f622d5d27e844b2627"
+    },
+    {
+      "path": "ai-studio/ws-clementine-rest-1.webp",
+      "bytes": 2317022,
+      "sha256": "84f8a2e0673fdc56df17c46b049311c8fbe828e18b76ceadfc19e17a41955cba"
+    },
+    {
+      "path": "ai-studio/ws-clementine-tap-1.webp",
+      "bytes": 2217724,
+      "sha256": "a72157735b1b8a2f6e9674ab3a80bef22d057ce49a21c974deb03a689c5ab613"
+    },
+    {
+      "path": "ai-studio/ws-clover-rest-1.webp",
+      "bytes": 2306036,
+      "sha256": "be5937a70c34f46daafe34b4570f95eeb4630270d6d8d4bd5ba14a4c165a0960"
+    },
+    {
+      "path": "ai-studio/ws-clover-tap-1.webp",
+      "bytes": 2244648,
+      "sha256": "71e17ca306c42eed0c7f866b1da2762281451a92bc5438594a53d06bec5ffe3a"
+    },
+    {
+      "path": "ai-studio/ws-dabble-rest-1.webp",
+      "bytes": 1896712,
+      "sha256": "dfc11fa89d8fc1b648cd0bd67e0d2edc977c4d0ba680f8ca5e4783492e0648a5"
+    },
+    {
+      "path": "ai-studio/ws-dabble-tap-1.webp",
+      "bytes": 1888550,
+      "sha256": "f3afd3649297a51147e8e1c1184a923e35cab85389fbd58e41656393b1797993"
+    },
+    {
+      "path": "ai-studio/ws-dash-rest-1.webp",
+      "bytes": 1926386,
+      "sha256": "7d8b3bc7ac2a405d48e346c4588ca7a428b0150e291d627cba1c58a1bac1582c"
+    },
+    {
+      "path": "ai-studio/ws-dash-tap-1.webp",
+      "bytes": 1802872,
+      "sha256": "f8acd30beb697b6bbcc2f099647b4147c29a5cfd841db1bc842485de7ea8ffc0"
+    },
+    {
+      "path": "ai-studio/ws-dottie-rest-1.webp",
+      "bytes": 2167516,
+      "sha256": "337de2ff12a67be7bfd910de3d013c7c9dadadb684df61210d49a74a7aca9f8c"
+    },
+    {
+      "path": "ai-studio/ws-dottie-tap-1.webp",
+      "bytes": 2024602,
+      "sha256": "964035848f68fe7a36d5827f119ebbebd804952bc887e6252d64f85b53d02696"
+    },
+    {
+      "path": "ai-studio/ws-echo-rest-1.webp",
+      "bytes": 2061512,
+      "sha256": "82fff6036841c976074a4f055abe0288dc1e2d4e15cb9a477d86c2347cc9c052"
+    },
+    {
+      "path": "ai-studio/ws-echo-tap-1.webp",
+      "bytes": 2067678,
+      "sha256": "358b59936e112de1e7a232e3172070f0709e03a5ab3cff0f566c8b9d4265c885"
+    },
+    {
+      "path": "ai-studio/ws-finn-rest-1.webp",
+      "bytes": 2464164,
+      "sha256": "d69b82dfa125e628b102d784c59e6f75d9343c6f333723d385eb5e8af101bac5"
+    },
+    {
+      "path": "ai-studio/ws-finn-tap-1.webp",
+      "bytes": 2333926,
+      "sha256": "09ab2ac82f1cf3fc4d9b15d7aa567989b40bdaeccb8d2e8731f3899f26639c6c"
+    },
+    {
+      "path": "ai-studio/ws-frost-rest-1.webp",
+      "bytes": 2422782,
+      "sha256": "16151acfe9e553fd71c404a073dc2622f256dfd75ec452714a42200ec9ed5561"
+    },
+    {
+      "path": "ai-studio/ws-frost-tap-1.webp",
+      "bytes": 2391828,
+      "sha256": "edd43c54afc5eaf7eafed7d8313d1f4718acd47b02514a9037c04dc82792b9e5"
+    },
+    {
+      "path": "ai-studio/ws-gigi-rest-1.webp",
+      "bytes": 2011034,
+      "sha256": "2dbdd078997809a5bf6195123473c01a3d2cd03db6410dbca0729c3932ec3158"
+    },
+    {
+      "path": "ai-studio/ws-gigi-tap-1.webp",
+      "bytes": 1950880,
+      "sha256": "a4cb8dfae529f6ce1c18232118a717ee4c77a5537eb862b9b30b6519f8233a38"
+    },
+    {
+      "path": "ai-studio/ws-gracie-rest-1.webp",
+      "bytes": 2202440,
+      "sha256": "9c3bbb5a7d852d8feef8c36a866e91f113a4072c36b3d147d2c0c101d46c071b"
+    },
+    {
+      "path": "ai-studio/ws-gracie-tap-1.webp",
+      "bytes": 2118084,
+      "sha256": "34d3e1b3a43c95b4a082c5dc2168647e550fdbd9c5711b772c743a13cc44a0eb"
+    },
+    {
+      "path": "ai-studio/ws-gus-rest-1.webp",
+      "bytes": 1749652,
+      "sha256": "09259bf09b5130879f46a47db9591ca523a7eb9af82589489e2de4011bbcb2ab"
+    },
+    {
+      "path": "ai-studio/ws-gus-tap-1.webp",
+      "bytes": 1745898,
+      "sha256": "e8097889ce8286e01e914523866d5a52df1327fe60b17d5e516e9326ce7464f6"
+    },
+    {
+      "path": "ai-studio/ws-hattie-rest-1.webp",
+      "bytes": 2286454,
+      "sha256": "15dc98f5a3800a0cd1eb133ade82e49d82f919509d0ff8ba8d364869bcaef029"
+    },
+    {
+      "path": "ai-studio/ws-hattie-tap-1.webp",
+      "bytes": 2059484,
+      "sha256": "7f002f9a80bd134c62ec540dec00fecbd7d6232d863351b06e34438083e9ec7e"
+    },
+    {
+      "path": "ai-studio/ws-hazel-rest-1.webp",
+      "bytes": 2559846,
+      "sha256": "48e8f1812b770689dadf5e691648cf864374433f5601e69b6e8618087e7cd7f8"
+    },
+    {
+      "path": "ai-studio/ws-hazel-tap-1.webp",
+      "bytes": 2431322,
+      "sha256": "db95d80e0d63ba80b1fa81d9004bda50b0ce8fd353fa2c1ecb67e48e24d19190"
+    },
+    {
+      "path": "ai-studio/ws-hummy-rest-1.webp",
+      "bytes": 2173782,
+      "sha256": "7bf90e45b28c6ab5a75bffa4e4c3088daca3b705ca48d8350125a9c173af0fb2"
+    },
+    {
+      "path": "ai-studio/ws-hummy-tap-1.webp",
+      "bytes": 2032232,
+      "sha256": "37c6fd811e0693a187452332e146702255616e83276abc9d02320ad46e9a5c17"
+    },
+    {
+      "path": "ai-studio/ws-inchy-rest-1.webp",
+      "bytes": 1901306,
+      "sha256": "f6238956e1a4772cb156ec21e4b725883feeb7259c1c952d95a583d95384e225"
+    },
+    {
+      "path": "ai-studio/ws-inchy-tap-1.webp",
+      "bytes": 1886728,
+      "sha256": "d0ab11295c9e24eab4b31b13fc0352b294b9aa17c1d8c220888b5170e8ada4fe"
+    },
+    {
+      "path": "ai-studio/ws-inky-rest-1.webp",
+      "bytes": 2724428,
+      "sha256": "4f979facd126788bb47571c12799a1fec652831826d53ba712d782e36ccd0ec1"
+    },
+    {
+      "path": "ai-studio/ws-inky-tap-1.webp",
+      "bytes": 2603420,
+      "sha256": "fe7f160a2ffb33805075ea725418586aea6d158b9780c030d8e568e43ecd3ab8"
+    },
+    {
+      "path": "ai-studio/ws-journey-rest-1.webp",
+      "bytes": 2541726,
+      "sha256": "3a7602fee52fdd3c19fde3f93023d8bec9399b414d30e1978b3d61b788b6849a"
+    },
+    {
+      "path": "ai-studio/ws-journey-tap-1.webp",
+      "bytes": 2488454,
+      "sha256": "2d5e725cdd3b9c3085117c4eee1b4f0c14a43754ca19dd53655e70d894b90052"
+    },
+    {
+      "path": "ai-studio/ws-kip-rest-1.webp",
+      "bytes": 2380542,
+      "sha256": "26bb0cd94fa51783365a57bb93026426283c91f841a19c4024777b4dafc971f0"
+    },
+    {
+      "path": "ai-studio/ws-kip-tap-1.webp",
+      "bytes": 2427278,
+      "sha256": "4f8c85f3636ef777b99ae660911b069a45414db3d01f638a7d235e5ec70dd646"
+    },
+    {
+      "path": "ai-studio/ws-leo-rest-1.webp",
+      "bytes": 3056034,
+      "sha256": "03d037ae692666361f8618c423012780677926740cfaecf95b130a8c45e03e35"
+    },
+    {
+      "path": "ai-studio/ws-leo-tap-1.webp",
+      "bytes": 2899732,
+      "sha256": "e8324614b8aa1a0f022d463022b639b2395764bb92a7a5e32b4e181118bd9307"
+    },
+    {
+      "path": "ai-studio/ws-lumi-rest-1.webp",
+      "bytes": 2523370,
+      "sha256": "fd0784977a01a54af677ca035eb68b1e5a217499a3afc227d5d08732ac640acd"
+    },
+    {
+      "path": "ai-studio/ws-lumi-tap-1.webp",
+      "bytes": 2442052,
+      "sha256": "3ff0f877db4b9b095c3fe4c5b5d42c0456d28dd66d2a0ccc52c590f18e54aa6b"
+    },
+    {
+      "path": "ai-studio/ws-luna-rest-1.webp",
+      "bytes": 3184028,
+      "sha256": "a706e673bb0f52082783e20a112a27b49b75394a69a8f072cd83afda40d9017d"
+    },
+    {
+      "path": "ai-studio/ws-luna-tap-1.webp",
+      "bytes": 3032898,
+      "sha256": "7d91ee30ff156fec395771f65ce8a3846170d5c4926efaa279abd730b8347a99"
+    },
+    {
+      "path": "ai-studio/ws-marty-rest-1.webp",
+      "bytes": 1990518,
+      "sha256": "2c567d8b1f7285037b216e8334ae37b6d4e04ce38178f0f2e3c80e539d3748bb"
+    },
+    {
+      "path": "ai-studio/ws-marty-tap-1.webp",
+      "bytes": 1900490,
+      "sha256": "df77c7b892596b9b82bebc03edb806fbae80f5b4d61eaa0375516c7eb50f578f"
+    },
+    {
+      "path": "ai-studio/ws-millie-rest-1.webp",
+      "bytes": 2351726,
+      "sha256": "5f117712e93dfe3434f0bd38c27a262b273a59231334d7b4151366d5114b3cd2"
+    },
+    {
+      "path": "ai-studio/ws-millie-tap-1.webp",
+      "bytes": 2262664,
+      "sha256": "2fcbc2723118c94e38d1bc808e48f6cd4973fa5fca015fc0311077338be8e722"
+    },
+    {
+      "path": "ai-studio/ws-mimi-rest-1.webp",
+      "bytes": 2058446,
+      "sha256": "8e5f4ca6074533a5946ba8fa61f6bb35616c862f644f9d14a46df7767271d9c4"
+    },
+    {
+      "path": "ai-studio/ws-mimi-tap-1.webp",
+      "bytes": 1949118,
+      "sha256": "d8f307167ae7c1558a5573500b5a3cb24a4103ebc3cf00fe62398161cb3c45ec"
+    },
+    {
+      "path": "ai-studio/ws-mo-rest-1.webp",
+      "bytes": 1915134,
+      "sha256": "378fbe9c27e45df10e9ca9ddf6ce886d8957793eec541fbac5445c149f1a0f7e"
+    },
+    {
+      "path": "ai-studio/ws-mo-tap-1.webp",
+      "bytes": 1932230,
+      "sha256": "b3c6b4f415143cf3f00c4143ff9923c3b9e289d0311ce5277e45e21592823e4c"
+    },
+    {
+      "path": "ai-studio/ws-moss-rest-1.webp",
+      "bytes": 2291306,
+      "sha256": "78282c913b6f4f4ba32ce6434daddb781d660cc02e4a762a2aa4b879a5672e5c"
+    },
+    {
+      "path": "ai-studio/ws-moss-tap-1.webp",
+      "bytes": 2249714,
+      "sha256": "203eb6089075de19f6b2703d7089dff57620b6286aa2183551cc7c5f8468413b"
+    },
+    {
+      "path": "ai-studio/ws-nell-rest-1.webp",
+      "bytes": 2443392,
+      "sha256": "f98bdb02bb383e95d66ced1ac04a58e273d8039ed777add007818f95f7b12de7"
+    },
+    {
+      "path": "ai-studio/ws-nell-tap-1.webp",
+      "bytes": 2419152,
+      "sha256": "a437d29f3522fb4c70a60722a07e543cfe380e0f96b2b7f6aa63afd7e3f52d7f"
+    },
+    {
+      "path": "ai-studio/ws-newton-rest-1.webp",
+      "bytes": 2490686,
+      "sha256": "0607a272348332bb16050305b73a5c8dfac55e645e2a582589767bea02612cfa"
+    },
+    {
+      "path": "ai-studio/ws-newton-tap-1.webp",
+      "bytes": 2332096,
+      "sha256": "d1549cb94eeedb0233cda4f2aa56816786c48eeffd77e7db89324b60af8ccbe5"
+    },
+    {
+      "path": "ai-studio/ws-nova-rest-1.webp",
+      "bytes": 2462118,
+      "sha256": "bf16763beaa698751647baf91f4b20485a49bb786205d8617d920551d19c1374"
+    },
+    {
+      "path": "ai-studio/ws-nova-tap-1.webp",
+      "bytes": 2314396,
+      "sha256": "355d0387eb9a4f1b007d08bb66b9cc445049432248c049d8ba5402c07a783b79"
+    },
+    {
+      "path": "ai-studio/ws-nutmeg-rest-1.webp",
+      "bytes": 2267738,
+      "sha256": "35cb2d340bb4a50f6fd5905c00a8de921780dd786a96e2fac2d92d0ac3b040fc"
+    },
+    {
+      "path": "ai-studio/ws-nutmeg-tap-1.webp",
+      "bytes": 2344440,
+      "sha256": "bcd73cb8008fb2109dd5a951545525f7a8527a0bd873bae579c336fdc48db219"
+    },
+    {
+      "path": "ai-studio/ws-ollie-rest-1.webp",
+      "bytes": 2273134,
+      "sha256": "866731dfb114f9d559870437e2cc35dab148a89e13f94a165bc500b0e13e9570"
+    },
+    {
+      "path": "ai-studio/ws-ollie-tap-1.webp",
+      "bytes": 2102186,
+      "sha256": "e57ef9a9e898fdb4ab6fb843a1025ffe3f8ff0469ebaf8f2587076cde9b2a087"
+    },
+    {
+      "path": "ai-studio/ws-orbit-rest-1.webp",
+      "bytes": 2251142,
+      "sha256": "51a2b74e9331797fbafbd1556d77d92a58634db4d2ad8f187665b486e154764d"
+    },
+    {
+      "path": "ai-studio/ws-orbit-tap-1.webp",
+      "bytes": 2171202,
+      "sha256": "420b9aae239be2beb1aaa6a3ae5f5bf167becf715d5846962b16a178bb0556f4"
+    },
+    {
+      "path": "ai-studio/ws-otto-rest-1.webp",
+      "bytes": 1892120,
+      "sha256": "d35c1ec2073916cbad8826b2d603fffc4edc24708ce2db0c5c274ad9add105f9"
+    },
+    {
+      "path": "ai-studio/ws-otto-tap-1.webp",
+      "bytes": 1944226,
+      "sha256": "0f42f5e7db4b25e38bf3b34f5f74aaedb224f239cb827120a634c2b77d522273"
+    },
+    {
+      "path": "ai-studio/ws-paddle-rest-1.webp",
+      "bytes": 1882780,
+      "sha256": "4a2902c121b74465b13ba6443ade9df3c497bc3129e37bcc8bad8a0de3b2bcd5"
+    },
+    {
+      "path": "ai-studio/ws-paddle-tap-1.webp",
+      "bytes": 1809540,
+      "sha256": "f01a9d24fe17bca84eef7b1bc8d00b0143056ee0aa957237a8d6f0945d37c712"
+    },
+    {
+      "path": "ai-studio/ws-palette-follow-nod-1.webp",
+      "bytes": 2181904,
+      "sha256": "6508a61531e19d9bd18c60b0457726fe0d36e55864f06f6481463aea3bd6e43a"
+    },
+    {
+      "path": "ai-studio/ws-palette-rest-2.webp",
+      "bytes": 2297700,
+      "sha256": "d2a0a232ddc0257d4fcaec05d9abb72e8fcb372e612891e18ec6b3138c63382d"
+    },
+    {
+      "path": "ai-studio/ws-palette-tap-1.webp",
+      "bytes": 2156732,
+      "sha256": "d016f9b490d1139e7d8291c7b87db6630f270e3b2f22cf0ab1b918a81a0e1cab"
+    },
+    {
+      "path": "ai-studio/ws-patch-rest-1.webp",
+      "bytes": 2992480,
+      "sha256": "e6cca5b1e131665781bc2f07e41b49da08e7b3a14ac7664fbf8cb9a03bcab11c"
+    },
+    {
+      "path": "ai-studio/ws-patch-tap-1.webp",
+      "bytes": 2585368,
+      "sha256": "ebc76949f4c6aa7d501d5c635c3029e58ef091ca3f76c0ad6064278594e1e40d"
+    },
+    {
+      "path": "ai-studio/ws-penny-rest-1.webp",
+      "bytes": 1965526,
+      "sha256": "f8d0d62d11bc4a3cfbbbf99aa26707b46cf75d2d539c70b60937329725bdc046"
+    },
+    {
+      "path": "ai-studio/ws-penny-tap-1.webp",
+      "bytes": 1877572,
+      "sha256": "77329e9ae55b4a93fc0e1abb0dd57adfdbfd811909b6467d881f59de943d9107"
+    },
+    {
+      "path": "ai-studio/ws-pixel-rest-1.webp",
+      "bytes": 2508098,
+      "sha256": "3c44c541e97489929d1763342bb336e9499fc3f0ed05f6f6323b54d3d27604bc"
+    },
+    {
+      "path": "ai-studio/ws-pixel-tap-1.webp",
+      "bytes": 2401214,
+      "sha256": "01a8fcb374d387ddec0db71ba973f114582df60be211035d8a2a6586c6dcc6b1"
+    },
+    {
+      "path": "ai-studio/ws-poppy-rest-1.webp",
+      "bytes": 1924154,
+      "sha256": "11afff899d89e1e990df0cebbdc992b23706b8094f8485d9ab1c61283fe552fd"
+    },
+    {
+      "path": "ai-studio/ws-poppy-tap-1.webp",
+      "bytes": 1879390,
+      "sha256": "26ba48acc881c254e72e9c9a655ae6103b03c799bce6e4d558b36510cb495d9c"
+    },
+    {
+      "path": "ai-studio/ws-rhythm-rest-1.webp",
+      "bytes": 2250246,
+      "sha256": "56ed012b5bfe2ab85081c24c04ce32b03692ae34b5c835e9deb8c5484b1c69a0"
+    },
+    {
+      "path": "ai-studio/ws-rhythm-tap-1.webp",
+      "bytes": 2239468,
+      "sha256": "25fe344920891a0ce7f65dfa7fceeec5760d2d30552a68d4cbc09e2a61c7379e"
+    },
+    {
+      "path": "ai-studio/ws-ringo-rest-1.webp",
+      "bytes": 2495418,
+      "sha256": "b8019d41659714e41adcbe605963e8e9564973408df39e8743bcd351540cc608"
+    },
+    {
+      "path": "ai-studio/ws-ringo-tap-1.webp",
+      "bytes": 2454046,
+      "sha256": "3beea9acb7073bcbf2c8f3f3206422ef70be66fd2c20b1678a403dcf78f99765"
+    },
+    {
+      "path": "ai-studio/ws-ripple-rest-1.webp",
+      "bytes": 2270678,
+      "sha256": "3bdc0ecff459f87222a5cdbb793b707e208ec1637d55e19f9be2ddc5771b9815"
+    },
+    {
+      "path": "ai-studio/ws-ripple-tap-1.webp",
+      "bytes": 2130852,
+      "sha256": "126917faab069d98f50bc435bd5018cab492d96084f5f8fb93ba2fb093375b95"
+    },
+    {
+      "path": "ai-studio/ws-rory-rest-1.webp",
+      "bytes": 1999166,
+      "sha256": "ca9c86a945095ee61fd418d34e1540d5109b2666bb50ebd2315d7a989a972651"
+    },
+    {
+      "path": "ai-studio/ws-rory-tap-1.webp",
+      "bytes": 1857246,
+      "sha256": "e1574606ae998bf34b34dd61bfcf26e0a8db8a4aba2968a6f6dd50cd8e1e6cad"
+    },
+    {
+      "path": "ai-studio/ws-rosie-rest-1.webp",
+      "bytes": 2281200,
+      "sha256": "c267a4592893dfa31159ed47348c06e325213883b04104705a9da1998f0cf099"
+    },
+    {
+      "path": "ai-studio/ws-rosie-tap-1.webp",
+      "bytes": 2280572,
+      "sha256": "84cee026827ff0f32756de08dd21bc547c01a1416541db83ba92def39246429f"
+    },
+    {
+      "path": "ai-studio/ws-roxie-rest-1.webp",
+      "bytes": 2533314,
+      "sha256": "e5fa89d45aa0a8292c235232a0873116ae9b3dab8ee9a25164c044c8b7edbb0a"
+    },
+    {
+      "path": "ai-studio/ws-roxie-tap-1.webp",
+      "bytes": 2344330,
+      "sha256": "d9b2661f98731c61a6c2d22187ba132ea0ad935a835178ab29c786d2382a7323"
+    },
+    {
+      "path": "ai-studio/ws-sage-dance-1.webp",
+      "bytes": 2805928,
+      "sha256": "1bd75d52de5b3a2559b46dc141c176f30cbcdf9716aa5c0748243f34abb4e088"
+    },
+    {
+      "path": "ai-studio/ws-sage-follow-nod-1.webp",
+      "bytes": 2743346,
+      "sha256": "6d2810ae449682f54c3053c8d1cd932a6751d215326bd88f48d86ea99401dab9"
+    },
+    {
+      "path": "ai-studio/ws-sage-jump-1.webp",
+      "bytes": 2505216,
+      "sha256": "f8cb2213b3f0eaace4415a33093c7dc27622f16ebf1183dc692ea486915b0f89"
+    },
+    {
+      "path": "ai-studio/ws-sage-point-1.webp",
+      "bytes": 2760314,
+      "sha256": "66ceb46a33b85046966143c6eea33ec9002121bd1fa9feadd6f741e8ba4f7405"
+    },
+    {
+      "path": "ai-studio/ws-sage-proud-1.webp",
+      "bytes": 2710598,
+      "sha256": "7a042b93adb920bc491bd92b178623664fa3b71286905c4aa291005bbd7947d5"
+    },
+    {
+      "path": "ai-studio/ws-sage-rest-1.webp",
+      "bytes": 2979570,
+      "sha256": "225d941fb8c347f10fff7da18dfbdd0fe45c41ae71b71f2dd0ecb18959b71058"
+    },
+    {
+      "path": "ai-studio/ws-sage-surprise-1.webp",
+      "bytes": 2779196,
+      "sha256": "2fcc0b8c25b038eb61772c9ec6b44c532f599a90cee7c2570314a0115cea5c63"
+    },
+    {
+      "path": "ai-studio/ws-sage-tap-1.webp",
+      "bytes": 2659948,
+      "sha256": "e8f769e09139efde89fcfa34ac2a2c67772811a55be9f434bf4d0b7928285ec6"
+    },
+    {
+      "path": "ai-studio/ws-sage-tickle-1.webp",
+      "bytes": 2678598,
+      "sha256": "4ce8cf5cd5fd4a8842d937f0ff8b1b6b818b90e2b6056f1f01bc5af6feacde69"
+    },
+    {
+      "path": "ai-studio/ws-sage-try_again-1.webp",
+      "bytes": 2712938,
+      "sha256": "5849f9e57e6b15532612939e8fa534ffe340cbac3d5ecdbce65de718a6f07e81"
+    },
+    {
+      "path": "ai-studio/ws-sage-your_turn-1.webp",
+      "bytes": 2788130,
+      "sha256": "0fef7373f15c01b9a476ee33ddb59c957ba239774d8484b9032f2b6975ca8236"
+    },
+    {
+      "path": "ai-studio/ws-sal-rest-1.webp",
+      "bytes": 2244538,
+      "sha256": "e7e3eacc7de84faf6ca0b3c664a47ac400fffd118e38eaa5fd6ced5320a9acd5"
+    },
+    {
+      "path": "ai-studio/ws-sal-tap-1.webp",
+      "bytes": 2225172,
+      "sha256": "d27408c78137f825c8c04755626c2c6247e9b1125062d170ae16c929e4aaf2c7"
+    },
+    {
+      "path": "ai-studio/ws-shelly-rest-1.webp",
+      "bytes": 3000142,
+      "sha256": "99995f60c211671adfdc7b3be16dec8f0d497a5692b775db90f138a89a93ecf6"
+    },
+    {
+      "path": "ai-studio/ws-shelly-tap-1.webp",
+      "bytes": 2919922,
+      "sha256": "ca2a4aa932877088bc0f50e26a6bb11586595d4ff2226681f309aa27d5500a6c"
+    },
+    {
+      "path": "ai-studio/ws-sunny-rest-1.webp",
+      "bytes": 2576956,
+      "sha256": "9b135aab4583276d3d3cbf368c1a3c22f8e9781e59d643240aa0c5e9ae234c2b"
+    },
+    {
+      "path": "ai-studio/ws-sunny-tap-1.webp",
+      "bytes": 2321620,
+      "sha256": "8608f80d2506d7cc661f6903b668e798327ea077428aec356b51553b114aa031"
+    },
+    {
+      "path": "ai-studio/ws-tilly-rest-1.webp",
+      "bytes": 2338606,
+      "sha256": "2e3e5b940f6ec2a778ea7a734feaea55015b16250c9ab1689386ebd8fb44bbc5"
+    },
+    {
+      "path": "ai-studio/ws-tilly-tap-1.webp",
+      "bytes": 2294834,
+      "sha256": "ea698757aa01a7762f1f285d1a7d491357c7c1c02434ca8fd5d966f31a102c56"
+    },
+    {
+      "path": "ai-studio/ws-tucker-rest-1.webp",
+      "bytes": 2051460,
+      "sha256": "08ff2c3ea803fc4b6294494340528ed6823847f12855b7cc9db730fa9c096c46"
+    },
+    {
+      "path": "ai-studio/ws-tucker-tap-1.webp",
+      "bytes": 1881520,
+      "sha256": "c6fb59b603c9aa59dcaff9a75464bc6e02b31a285bdc552ac7fa201fa078fa23"
+    },
+    {
+      "path": "ai-studio/ws-twinkle-rest-1.webp",
+      "bytes": 2211258,
+      "sha256": "466036d6bebe4ab8ac1a65738fbdd910e04396c4529b6614b7405a392b5b528f"
+    },
+    {
+      "path": "ai-studio/ws-twinkle-tap-1.webp",
+      "bytes": 2145890,
+      "sha256": "00f57afc5bbbe80f8335b98e5dfe0d8bf1d7009059659e17d6c1b7f0c18d5640"
+    },
+    {
+      "path": "ai-studio/ws-yuki-rest-1.webp",
+      "bytes": 3183060,
+      "sha256": "2cfb537f74e376181edd3f38c2434a649fcf9dda9dae70a0b6c931a30fcb964d"
+    },
+    {
+      "path": "ai-studio/ws-yuki-tap-1.webp",
+      "bytes": 3064394,
+      "sha256": "1fd3b8979bfc1aeb2cf07f6e2baa593725324128fbf20864caff7bbae9e4f88e"
+    },
+    {
+      "path": "ai-studio/ws-zen-rest-1.webp",
+      "bytes": 1885622,
+      "sha256": "4b01400e52a543910856c84b473ae7eeaa55560494f1bf7230c50d0419b0fde7"
+    },
+    {
+      "path": "ai-studio/ws-zen-tap-1.webp",
+      "bytes": 1828784,
+      "sha256": "22770964ef8f24e8f10a3a549ec52c87cb6f8d6fdbd512ad77a0f5e6af0edbb0"
+    },
+    {
+      "path": "ai-studio/ws-ziggy-rest-1.webp",
+      "bytes": 2450970,
+      "sha256": "7079a4da5cae74d192866a32e3cfc2b0e915cb60b64d4a23593dab1d5894218f"
+    },
+    {
+      "path": "ai-studio/ws-ziggy-tap-1.webp",
+      "bytes": 2291524,
+      "sha256": "3dabad45d71b93f7b56c8f5abe675c954ad8029bfb79a8f63b8d2b3f7111e81b"
+    },
+    {
+      "path": "ai-studio/ws-zip-rest-1.webp",
+      "bytes": 2364574,
+      "sha256": "bf04d74a6ac2e2eb913a4e2dbd1f8f37aa41fba8fdaed2bd80f25fda951072ab"
+    },
+    {
+      "path": "ai-studio/ws-zip-tap-1.webp",
+      "bytes": 2444614,
+      "sha256": "1abacd245b137c28e61b7f3c3b5740345420265844374b4d7ebce0c16928e3d0"
+    }
+  ]
+}
