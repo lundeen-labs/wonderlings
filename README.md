@@ -111,6 +111,10 @@ No timers, no punitive streaks, no leaderboards, no loot/variable-ratio rewards.
 
 ## Key docs
 
+- 3-repository architecture:
+  - **Full app (`lundeen-labs/wonderlings`, `main`):** complete source, packed sprites, narration manifests, Godot `4.7`, Capacitor mobile apps, tests, scripts, and docs.
+  - **Google AI Studio web preview (`lundeen-labs/wonderlings-preview`, private, default branch `main`):** `652`-file trimmed web build synced from `main` via `npm run preview:sync` (under Google AI Studio's `1,000`-file import cap).
+  - **Raw master art vault (`lundeen-labs/wonderlings-art`, private, Git LFS):** raw `4096×4096` sprite sheets and legacy source frames.
 - Design spec: `docs/superpowers/specs/2026-05-28-wonderlings-design.md`
 - M1 plan: `docs/superpowers/plans/2026-05-28-wonderlings-m1-foundation.md`
 - Research: `docs/research/{curriculum,competitors,engagement-ux,tech-stack}.md`
@@ -125,6 +129,9 @@ No timers, no punitive streaks, no leaderboards, no loot/variable-ratio rewards.
 - **Unfiltered Stray-Worktree Tool Scans (Resolved 2026-12-10)**: Excluded local untracked worktree/scratch folders (`Mathlings-*`, `.claude`, `.remember`, `docs`, `notebooks`, `godot`, `android`, `ios`, `e2e`, `scripts`) from `.gitignore`, `biome.json`, `knip.json`, and Tailwind v4 `@source not` directives in `src/index.css` so repo-wide lint, dead-code checks, and CSS bundle budgets pass cleanly.
 
 ## Progress Log
+
+### 2026-12-28
+- Established the 3-repository organization (`wonderlings` full source of truth, private `wonderlings-preview` `652`-file Google AI Studio mirror on default branch `main`, and private Git LFS `wonderlings-art` vault) and added repeatable `npm run preview:sync` (`scripts/sync-ai-studio-preview.mjs`).
 
 ### 2026-12-27
 - Replaced all generic pictorial shapes and markers across **every** activity (`game/`, `manipulatives/`, `scenes/`) so all non-abstract boards always render their habitat's real themed items and containers (bananas/baskets, nuts/crates/bamboo, coconuts/raft/hammock, stones/seesaw, shells/clams/bubbles, fish/anemones, pearls, rosettes/paw prints/fireflies/hands/berries, treetop pieces/baskets/chicks), keeping `NumberLine` hop-arc trails, `abstract` sentence/letter views, and locked narration audio hashes intact. Also tracked `scripts/trellis/` (`README.md`, `image_to_3d.py`, `trellis_clean.py`) so zero local files remain untracked.

@@ -5,7 +5,7 @@ Automation utilities for bundle budgeting, coding standards & SOLID verification
 ## Inventory
 
 - **Quality & Standards**: `check-bundle-budget.mjs`, `check-standards.mjs`, `check-standards.d.mts`, `check-standards.test.ts`, `check-commit-msg.mjs`, `check-commit-msg.d.mts`, `setup-hooks.mjs`, `setup-hooks.d.mts`, `verify-fast.mjs`
-- **Cross-Engine Data & Asset Export**: `export-godot-data.ts`, `godot-data.ts`, `godot-data.test.ts`, `godot-lands.ts`, `godot-lands.test.ts`, `sync-godot-assets.mjs`
+- **Cross-Engine Data & Asset Export**: `export-godot-data.ts`, `godot-data.ts`, `godot-data.test.ts`, `godot-lands.ts`, `godot-lands.test.ts`, `sync-godot-assets.mjs`, `sync-ai-studio-preview.mjs`
 - **Pipeline Subfolders**: `layers/`, `mobile/`, `music/`, `narration/`, `previews/`, `sfx/`, `sprites/`, `trellis/`
 
 ## Tried, Superseded & Do-Not-Duplicate
@@ -13,6 +13,9 @@ Automation utilities for bundle budgeting, coding standards & SOLID verification
 - **Legacy Line-Ceiling Waivers**: Files listed in `LEGACY_LINE_CEILINGS` inside `check-standards.mjs` are strict ratchets; remove each entry permanently once refactored below the 400-line SRP ceiling (`worldmap/WorldMapView.tsx` retired 2026-12-10). Do not re-add retired waivers or raise caps.
 
 ## Progress Log
+
+### 2026-12-28
+- Added `sync-ai-studio-preview.mjs` (`npm run preview:sync`) to sync `main` cleanly onto the `652`-file `ai-studio/preview` branch and mirror it to `lundeen-labs/wonderlings-preview` (`refs/heads/main`) for Google AI Studio imports (supports `--dry-run`).
 
 ### 2026-12-27
 - Added `scripts/trellis/README.md` and tracked `scripts/trellis/` (`image_to_3d.py`, `trellis_clean.py`) on `main` so zero local files remain untracked.
