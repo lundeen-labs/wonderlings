@@ -277,32 +277,6 @@ function Backdrop({ look }: { look: Look }) {
   }
 }
 
-/** The pictorial tier's plain outlines: the die and the ten-frame as ink lines, the domino's two halves. */
-function PlainOutline({ look }: { look: Look }) {
-  const line = { fill: "#FFFFFF", stroke: INK, strokeWidth: 2.5 } as const;
-  if (look.arrangement === "dice") return <rect x={80} y={10} width={200} height={200} rx={24} {...line} />;
-  if (look.arrangement === "ten_frame") {
-    return (
-      <g>
-        <rect x={30} y={50} width={300} height={120} rx={6} {...line} />
-        <line x1={30} y1={110} x2={330} y2={110} stroke={INK} strokeWidth={2} />
-        {[90, 150, 210, 270].map((x) => (
-          <line key={x} x1={x} y1={50} x2={x} y2={170} stroke={INK} strokeWidth={2} />
-        ))}
-      </g>
-    );
-  }
-  if (look.arrangement === "domino") {
-    return (
-      <g>
-        <rect x={30} y={30} width={300} height={160} rx={16} {...line} />
-        <line x1={180} y1={40} x2={180} y2={180} stroke={INK} strokeWidth={2} />
-      </g>
-    );
-  }
-  return null;
-}
-
 /** One hint ring: thick orange with a dashed ink ring inside (a pattern, never colour alone). */
 function Ring({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
   return (
@@ -353,13 +327,13 @@ function GroupRings({ things, pulse }: { things: LookThing[]; pulse: boolean }) 
  * The quick-look picture's drawing (no label of its own). Inputs: the activity, whether it is pictorial,
  * whether the hint rings the groups, and whether the rings may pulse.
  */
-export function LookPicture({ look, pictorial, rings, pulse }: { look: Look; pictorial: boolean; rings: boolean; pulse: boolean }) {
+export function LookPicture({ look, rings, pulse }: { look: Look; pictorial: boolean; rings: boolean; pulse: boolean }) {
   const things = lookLayout(look);
   const hands = handCentres(look.count);
   return (
     <g data-arrangement={look.arrangement}>
-      {pictorial ? <PlainOutline look={look} /> : <Backdrop look={look} />}
-      {!pictorial && look.arrangement === "fingers" && (
+      <Backdrop look={look} />
+      {look.arrangement === "fingers" && (
         <>
           <Hand cx={hands[0][0]} cy={hands[0][1]} up={Math.min(5, look.count)} thumbSide={1} />
           {look.count > 5 && <Hand cx={hands[1][0]} cy={hands[1][1]} up={look.count - 5} thumbSide={-1} />}
@@ -367,7 +341,6 @@ export function LookPicture({ look, pictorial, rings, pulse }: { look: Look; pic
       )}
       <g data-testid="look-things" data-count={things.length}>
         {things.map((t, i) => {
-          if (pictorial) return <circle key={i} cx={t.x} cy={t.y} r={15} fill={PALETTE.sky} stroke={INK} strokeWidth={2.5} />;
           switch (look.arrangement) {
             case "dice":
               return <Rosette key={i} x={t.x} y={t.y} />;

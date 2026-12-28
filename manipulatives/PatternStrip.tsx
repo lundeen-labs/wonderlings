@@ -34,9 +34,9 @@ function PatternBoard({ activity, reducedMotion, calmMode, celebrating, onUntouc
   if (activity.type !== "pattern_strip") return null;
   const unit = activity.unit;
   const letters = patternLetters(unit);
-  const plain = level !== "concrete";
   const layout = patternLayout(activity);
-  const said = level === "abstract" ? "letter tiles" : plain ? "shapes" : "feathers, berries, flowers and leaves";
+  const plain = false;
+  const said = level === "abstract" ? "letter tiles" : "feathers, berries, flowers and leaves";
   return (
     <>
       <Stage
@@ -47,7 +47,7 @@ function PatternBoard({ activity, reducedMotion, calmMode, celebrating, onUntouc
         celebrating={celebrating}
         bigCelebration={bigCelebration}
         demonstrating={demonstrating}
-        tier={plain ? "pictorial" : "concrete"}
+        tier={level === "abstract" ? "pictorial" : "concrete"}
         hintHighlight={hintHighlight}
         label={`Palette's branch: her pattern in her nests, your empty nests, and ${said} to put in them`}
         pieceSkin={(e) => treetopSkin(pieceOfEntity(e) ?? unit[0], level)}

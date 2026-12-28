@@ -25,7 +25,7 @@ import type { SnapTarget } from "../interaction/scene";
 import type { BoardTheme } from "./guides";
 import { PALETTE } from "./palette";
 import type { PieceSkin } from "./story";
-import { type NumberLook, NumberStop } from "./padArt"; // the reef's numbers: clams and bubbles
+import { type NumberLook, NumberShapeArt, NumberStop } from "./padArt"; // the reef's numbers: clams and bubbles
 // Coral Garden's fish and anemone rooms load with the garden's boards (a lazy chunk), not with the app entry.
 const FishArt = lazy(() => import("./gardenArt").then((m) => ({ default: m.FishArt })));
 const GardenSnapArt = lazy(() => import("./gardenArt").then((m) => ({ default: m.GardenSnapArt })));
@@ -198,7 +198,7 @@ function Stone() {
  * over the piece's box (an image inside an SVG group is never drawn).
  */
 function GuidePiece({ animal, w, h }: { animal: "rhythm" | "beaker" | "shelly" | "otto" | "inky"; w: number; h: number }) {
-  if (!SHOW_PLAY_GUIDES) return <MarkerPiece w={w} h={h} />; // no guide on the play screen: a plain marker hops instead
+  if (!SHOW_PLAY_GUIDES) return <MarkerPiece animal={animal} w={w} h={h} />;
   const size = Math.round(Math.max(w, h) * 2.2);
   return (
     <span aria-hidden="true" data-guide-piece={animal} style={{ position: "relative", display: "block", width: w, height: h }}>
@@ -210,34 +210,27 @@ function GuidePiece({ animal, w, h }: { animal: "rhythm" | "beaker" | "shelly" |
 }
 
 /**
- * The plain number-line marker, used when no guide is drawn on the play screen (SHOW_PLAY_GUIDES off):
- * a round golden token with a ring and a star, so it reads by shape as well as colour.
+ * Habitat-themed marker piece used when guides are hidden on the play screen (SHOW_PLAY_GUIDES off):
+ * always renders the place's real item (banana, coconut, shell, or bubble) instead of a generic circle.
  */
-export function MarkerPiece({ w, h }: { w: number; h: number }) {
-  const d = Math.min(w, h);
+export function MarkerPiece({ animal = "rhythm", w, h }: { animal?: "rhythm" | "beaker" | "shelly" | "otto" | "inky"; w: number; h: number }) {
+  const item =
+    animal === "beaker" ? (
+      <Banana locked={false} />
+    ) : animal === "shelly" || animal === "inky" ? (
+      <Shell />
+    ) : animal === "otto" ? (
+      <NumberShapeArt look="bubble" />
+    ) : (
+      <Coconut locked={false} />
+    );
   return (
-    <span aria-hidden="true" data-marker-piece="" style={{ position: "relative", display: "block", width: w, height: h }}>
-      <svg aria-hidden="true" width={w} height={h} viewBox={`0 0 ${w} ${h}`} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
-        <circle cx={w / 2} cy={h / 2} r={d / 2 - 2} fill={PALETTE.golden} stroke={INK} strokeWidth={3} />
-        <circle cx={w / 2} cy={h / 2} r={d * 0.3} fill="#FFFFFF" stroke={INK} strokeWidth={2} />
-        <path
-          d={starPath(w / 2, h / 2, d * 0.22, d * 0.1)}
-          fill={PALETTE.ink}
-        />
+    <span aria-hidden="true" data-marker-piece="" data-marker-animal={animal} style={{ position: "relative", display: "block", width: w, height: h }}>
+      <svg aria-hidden="true" width={w} height={h} viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" style={{ position: "absolute", inset: 0, overflow: "visible" }}>
+        {item}
       </svg>
     </span>
   );
-}
-
-/** A five-pointed star's outline around (cx, cy). */
-function starPath(cx: number, cy: number, outer: number, inner: number): string {
-  const pts: string[] = [];
-  for (let i = 0; i < 10; i++) {
-    const r = i % 2 === 0 ? outer : inner;
-    const a = -Math.PI / 2 + (i * Math.PI) / 5;
-    pts.push(`${(cx + r * Math.cos(a)).toFixed(1)} ${(cy + r * Math.sin(a)).toFixed(1)}`);
-  }
-  return `M ${pts.join(" L ")} Z`;
 }
 
 /** Monkey fur and face, matching Beaker's warm orange-brown. */
@@ -431,7 +424,7 @@ export function PropIcon({ skin, size = 36, figures = true }: { skin: PieceSkin;
       style={{ display: "inline-flex", width: size, height: size, alignItems: "center", justifyContent: "center", flexShrink: 0 }}
     >
       {skin === "frog" || skin === "beaker" || skin === "shelly" || skin === "otto" || skin === "inky" ? (
-        figures ? <Character animal={skin === "frog" ? "rhythm" : skin} state="idle" size={size} /> : <MarkerPiece w={size} h={size} />
+        figures ? <Character animal={skin === "frog" ? "rhythm" : skin} state="idle" size={size} /> : <MarkerPiece animal={skin === "frog" ? "rhythm" : skin} w={size} h={size} />
       ) : (
         <PieceArt skin={skin} w={thin ? Math.round(size * 0.3) : size} h={size} />
       )}
@@ -556,16 +549,15 @@ function LilyPad({ x, y, hot, filled, caption }: { x: number; y: number; hot: bo
 }
 
 /** A drop slot, drawn in scene coordinates inside the stage's SVG layer. */
-export function SnapArt({ snap, box, hot, caption, pictorial = false, theme = "basket" }: SnapArtProps) {
+export function SnapArt({ snap, box, hot, caption, theme = "basket" }: SnapArtProps) {
   const { x, y } = snap.pos;
   const filled = snap.occupants.length > 0;
   if (theme === "treetops")
     return (
       <Suspense fallback={null}>
-        <TreetopSnapArt snap={snap} box={box} hot={hot} pictorial={pictorial} />
+        <TreetopSnapArt snap={snap} box={box} hot={hot} pictorial={false} />
       </Suspense>
     ); // nests, chicks and labelled baskets at both tiers
-  if (pictorial) return <PictorialSnapArt snap={snap} box={box} hot={hot} caption={caption} />;
   if (theme === "garden") {
     return (
       <Suspense fallback={null}>
@@ -695,66 +687,6 @@ export function SnapArt({ snap, box, hot, caption, pictorial = false, theme = "b
       <rect x={cx + 5} y={cy + ch * 0.58} width={cw - 10} height={ch * 0.28} rx={Math.min(cell.rx, 10)} fill={PALETTE.bark} opacity={0.08} />
       {caption !== undefined && (
         <text x={x} y={y + box.h / 2 + 16} textAnchor="middle" style={{ fontSize: readable(14) }} fontWeight={800} fill={INK}>
-          {caption}
-        </text>
-      )}
-    </g>
-  );
-}
-
-/** A drop slot in the pictorial tier: thin ink lines on white, a tick mark on a number line. */
-function PictorialSnapArt({
-  snap,
-  box,
-  hot,
-  caption,
-}: {
-  snap: SnapTarget;
-  box: { w: number; h: number };
-  hot: boolean;
-  caption?: string;
-}) {
-  const { x, y } = snap.pos;
-  const filled = snap.occupants.length > 0;
-  const strokeWidth = hot ? 4 : 2;
-
-  if (snap.accepts.includes("marker")) {
-    return (
-      <g className={hot ? "slot-hot" : undefined}>
-        {hot && <circle cx={x} cy={y} r={14} fill={PALETTE.lemon} opacity={0.85} />}
-        <line x1={x} y1={y - 12} x2={x} y2={y + 12} stroke={INK} strokeWidth={hot ? 4 : 2.5} strokeLinecap="round" />
-        {caption !== undefined && (
-          <text x={x} y={y + 30} textAnchor="middle" style={{ fontSize: readable(17) }} fontWeight={800} fill={INK}>
-            {caption}
-          </text>
-        )}
-      </g>
-    );
-  }
-
-  const zone = snap.capacity > 1;
-  return (
-    <g className={hot ? "slot-hot" : undefined}>
-      <rect
-        x={x - box.w / 2 + (zone ? 0 : 2)}
-        y={y - box.h / 2 + (zone ? 0 : 2)}
-        width={box.w - (zone ? 0 : 4)}
-        height={box.h - (zone ? 0 : 4)}
-        rx={zone ? 8 : 4}
-        fill={hot ? "#FFFBD6" : "#ffffff"}
-        stroke={INK}
-        strokeWidth={strokeWidth}
-        strokeDasharray={filled || snap.accepts.length === 0 ? undefined : "6 5"} // a box that takes nothing (a known whole) is drawn solid
-      />
-      {caption !== undefined && (
-        <text
-          x={x}
-          y={zone ? y - box.h / 2 - 8 : y + box.h / 2 + 16}
-          textAnchor="middle"
-          style={{ fontSize: readable(zone ? 16 : 14) }}
-          fontWeight={800}
-          fill={INK}
-        >
           {caption}
         </text>
       )}

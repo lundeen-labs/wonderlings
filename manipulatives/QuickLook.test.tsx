@@ -70,10 +70,10 @@ describe("QuickLook (Jaguar Rocks)", () => {
     expect(screen.queryByTestId("look-group-size")).toBeNull();
   });
 
-  it("draws plain dots at the pictorial tier and the groups as numbers at the abstract tier", () => {
+  it("keeps themed jaguar spots at the pictorial tier and the groups as numbers at the abstract tier", () => {
     const { container, unmount } = render(<QuickLook activity={look("dice", [3, 3])} cpaLevel="pictorial" reducedMotion onAnswer={vi.fn()} />);
-    expect(screen.getByRole("img", { name: /dots/ })).toBeInTheDocument();
-    expect(container.querySelectorAll('[data-testid="look-things"] circle')).toHaveLength(6);
+    expect(screen.getByRole("img", { name: /spots on Sage's rock/ })).toBeInTheDocument();
+    expect(container.querySelectorAll('[data-testid="look-things"] > g')).toHaveLength(6);
     unmount();
     render(<QuickLook activity={look("dice", [3, 3])} cpaLevel="abstract" reducedMotion onAnswer={vi.fn()} />);
     expect(screen.getByTestId("look-sentence")).toHaveTextContent("3 + 3");

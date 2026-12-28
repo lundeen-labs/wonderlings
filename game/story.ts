@@ -329,24 +329,16 @@ function counterSkin(activity: Activity): PieceSkin {
   if (activity.type === "bar_model" || activity.type === "add_three") return "clownfish"; // Coral Garden (each fish's own shape: Stage skinOf)
   if (activity.type === "make_ten" || activity.type === "number_bond") return "coconut"; // number bond: Zen's coconuts
   if (activity.type === "ten_frame_build" && activity.target > 10) return "nut";
-  if (activity.type === "ten_frame_build" && activity.layout === "chain") return "monkey";
   return "banana";
 }
 
 /**
- * The skin a scene entity kind wears for this activity's story at a tier. The pictorial tier swaps
- * every story piece for its plain mark; the pieces' moves and the answer are unchanged.
+ * The skin a scene entity kind wears for this activity's story. Every non-abstract tier keeps its
+ * habitat's themed pieces (no generic dots, sticks, squares, or pins).
  */
-export function skinFor(activity: Activity, kind: string, tier: SceneTier = "concrete"): PieceSkin {
-  if (activity.type === "pattern_strip") return treetopSkin(activity.unit[0], tier); // each piece's own skin comes from the board (`pieceSkin`)
-  if (activity.type === "sort_bins") return treetopSkin(activity.bins[0], tier);
-  if (tier === "pictorial") {
-    if (kind === "counter" || kind === "weight") return "dot";
-    if (kind === "unit") return "square";
-    if (kind === "rod") return "stick";
-    if (kind === "marker") return "pin";
-    return "plain";
-  }
+export function skinFor(activity: Activity, kind: string, _tier: SceneTier = "concrete"): PieceSkin {
+  if (activity.type === "pattern_strip") return treetopSkin(activity.unit[0], "concrete"); // each piece's own skin comes from the board (`pieceSkin`)
+  if (activity.type === "sort_bins") return treetopSkin(activity.bins[0], "concrete");
   if (kind === "counter") return counterSkin(activity);
   if (kind === "unit") return "nut";
   if (kind === "rod") return "bamboo";

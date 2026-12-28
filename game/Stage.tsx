@@ -129,8 +129,6 @@ export interface StageProps {
   snapAliases?: Readonly<Record<string, readonly string[]>>;
   /** Per-piece skin override (undefined falls back to `skinFor`). */
   pieceSkin?: (entity: Entity, tier: SceneTier) => PieceSkin | undefined;
-  /** Keep themed concrete slot frames/pockets on pictorial tier (e.g. Banana Grove baskets). */
-  themedSlots?: boolean;
 }
 
 /**
@@ -258,7 +256,6 @@ export default function Stage({
   snapAliases,
   lever,
   pieceSkin,
-  themedSlots = false,
 }: StageProps) {
   const { scene, pointerHandlers, domProps, tap } = interaction;
   const motion = !reducedMotion && !calmMode;
@@ -780,7 +777,7 @@ export default function Stage({
             const part = panPart(snap.id);
             const art =
               theme === "hammock" ? (
-                <BondSnapArt key={snap.id} snap={snap} box={snapBox(snap)} hot={hot.has(snap.id)} pictorial={tier === "pictorial" && !themedSlots} />
+                <BondSnapArt key={snap.id} snap={snap} box={snapBox(snap)} hot={hot.has(snap.id)} pictorial={false} />
               ) : (
                 <SnapArt
                   key={snap.id}
@@ -788,7 +785,7 @@ export default function Stage({
                   box={snapBox(snap)}
                   hot={hot.has(snap.id)}
                   caption={snapCaption?.(snap)}
-                  pictorial={tier === "pictorial" && !themedSlots}
+                  pictorial={false}
                   theme={theme}
                 />
               );

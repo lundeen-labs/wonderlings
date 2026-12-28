@@ -71,15 +71,15 @@ describe("NumberPath (Octopus Cave's pearl path)", () => {
     expect(onAnswer).not.toHaveBeenCalled();
   });
 
-  it("draws a plain chart with a marker on the pictorial tier, with the same moves", async () => {
+  it("keeps Inky's cave and pearls on the pictorial tier, with the same moves", async () => {
     const { onAnswer, user } = setup(path(41, 38, 1, "pictorial"));
     expect(screen.getByTestId("number-path")).toHaveAttribute("data-tier", "pictorial");
-    expect(screen.queryByTestId("inky-art")).toBeNull(); // no Inky and no cave: plain marks
-    expect(screen.getByTestId("inky")).toHaveAccessibleName("Marker, on 41");
-    expect(screen.getByTestId("pearl-41")).toHaveAccessibleName("41, the marker is here, start");
-    await user.click(screen.getByRole("button", { name: "Back one number" }));
-    await user.click(screen.getByRole("button", { name: "Back one number" }));
-    await user.click(screen.getByRole("button", { name: "Back one number" }));
+    expect(screen.getByTestId("inky-art")).toBeInTheDocument();
+    expect(screen.getByTestId("inky")).toHaveAccessibleName("Inky the octopus, on 41");
+    expect(screen.getByTestId("pearl-41")).toHaveAccessibleName("pearl 41, Inky is here, start");
+    await user.click(screen.getByRole("button", { name: "Back one pearl" }));
+    await user.click(screen.getByRole("button", { name: "Back one pearl" }));
+    await user.click(screen.getByRole("button", { name: "Back one pearl" }));
     await user.click(screen.getByTestId("numberpath-done"));
     expect(onAnswer).toHaveBeenCalledWith({ kind: "position", value: 38 });
   });

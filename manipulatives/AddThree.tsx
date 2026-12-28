@@ -61,7 +61,6 @@ function AddThreeBoard({
     onEvent: onSceneEvent,
   });
   if (activity.type !== "add_three") return null;
-  const pictorial = tier === "pictorial";
   const bubbleY = ROOM.top + ROOM.h + 30;
 
   return (
@@ -77,21 +76,17 @@ function AddThreeBoard({
         tier={tier}
         hintHighlight={hintHighlight}
         pieceSkin={gardenFishSkin}
-        label={
-          pictorial
-            ? `Two ten-frames, and three groups of dots: ${activity.addends.join(", ")}`
-            : `Clementine's coral ten-frames, and three schools of fish: ${activity.addends[0]} clownfish, ${activity.addends[1]} blue tangs and ${activity.addends[2]} puffer fish`
-        }
+        label={`Clementine's coral ten-frames, and three schools of fish: ${activity.addends[0]} clownfish, ${activity.addends[1]} blue tangs and ${activity.addends[2]} puffer fish`}
         decor={
           <g>
             {FRAME_X.map((x) => (
-              <CoralFrame key={x} x={x} y={FRAME_TOP} w={5 * GARDEN_CELL} h={2 * GARDEN_CELL} pictorial={pictorial} />
+              <CoralFrame key={x} x={x} y={FRAME_TOP} w={5 * GARDEN_CELL} h={2 * GARDEN_CELL} pictorial={false} />
             ))}
-            {!pictorial && <GardenFloor width={SCENE_W} y={bubbleY + 26} />}
+            <GardenFloor width={SCENE_W} y={bubbleY + 26} />
             {ROOM_X.map((x, school) => (
               <g key={x}>
-                <GardenRoom x={x} y={ROOM.top} w={ROOM.w} h={ROOM.h} pictorial={pictorial} />
-                <NumberBubble x={x + ROOM.w / 2} y={bubbleY} value={activity.addends[school]} pictorial={pictorial} />
+                <GardenRoom x={x} y={ROOM.top} w={ROOM.w} h={ROOM.h} pictorial={false} />
+                <NumberBubble x={x + ROOM.w / 2} y={bubbleY} value={activity.addends[school]} pictorial={false} />
               </g>
             ))}
           </g>

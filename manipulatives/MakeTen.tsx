@@ -20,7 +20,6 @@ import Stage from "../game/Stage";
 import DoneButton from "../game/DoneButton";
 import AbstractPad from "./AbstractPad";
 import { RaftFrame } from "../game/boards";
-import { PALETTE } from "../game/palette";
 
 export interface MakeTenProps extends RendererProps {
   /** Kept for API compatibility; the stage is always the DOM/SVG path. */
@@ -55,7 +54,6 @@ function MakeTenBoard({
     onEvent: onSceneEvent,
   });
   const { width, height } = canvasSize(1);
-  const pictorial = tier === "pictorial";
 
   return (
     <>
@@ -69,18 +67,8 @@ function MakeTenBoard({
         demonstrating={demonstrating}
         tier={tier}
         hintHighlight={hintHighlight}
-        label={
-          pictorial
-            ? "Ten-frame with ten spaces, some already filled, and dots to add"
-            : "Bamboo raft with ten spaces, some coconuts already on it, and coconuts to add"
-        }
-        decor={
-          pictorial ? (
-            <rect x={2} y={2} width={width - 4} height={height - 4} rx={6} fill="#ffffff" stroke={PALETTE.ink} strokeWidth={2.5} />
-          ) : (
-            <RaftFrame x={2} y={2} w={width - 4} h={height - 4} />
-          )
-        }
+        label="Bamboo raft with ten spaces, some coconuts already on it, and coconuts to add"
+        decor={<RaftFrame x={2} y={2} w={width - 4} h={height - 4} />}
         decorBounds={{ x: 0, y: 0, w: width, h: height }}
       />
       <DoneButton testId="maketen-done" onClick={interaction.touched || !onUntouchedDone ? interaction.commit : onUntouchedDone} disabled={celebrating} />

@@ -49,7 +49,7 @@ describe("the pattern strip scene", () => {
       "Palette's nest 3: feather",
       "Palette's nest 4: berry",
     ]);
-    expect(buildPatternStripScene(item, "pictorial").snaps[0].a11yLabel).toBe("Palette's nest 1: triangle"); // a plain mark of its own shape
+    expect(buildPatternStripScene(item, "pictorial").snaps[0].a11yLabel).toBe("Palette's nest 1: feather"); // themed item at pictorial tier too
     expect(buildPatternStripScene(item, "abstract").snaps[1].a11yLabel).toBe("Palette's nest 2: letter B"); // the letter code
   });
 
@@ -152,6 +152,6 @@ describe("the sort bins scene", () => {
   it("names each basket by its kind, in the tier's words", () => {
     const item = find<Sort>("tt:sort:mango1-berry2-flower3");
     expect(buildSortBinsScene(item, "concrete").snaps.map((s) => s.a11yLabel)).toEqual(["mangoes basket", "berries basket", "flowers basket"]);
-    expect(buildSortBinsScene(item, "pictorial").snaps.map((s) => s.a11yLabel)).toEqual(["squares box", "circles box", "stars box"]);
+    expect(buildSortBinsScene(item, "pictorial").snaps.map((s) => s.a11yLabel)).toEqual(["mangoes basket", "berries basket", "flowers basket"]);
   });
 });

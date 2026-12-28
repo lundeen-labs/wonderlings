@@ -10,9 +10,9 @@
  */
 
 import type { TreetopPiece } from "../core/types";
-import { PIECE_MARKS, PIECE_WORDS } from "../core/treetops";
+import { PIECE_WORDS } from "../core/treetops";
 import { PALETTE } from "./palette";
-import { PieceMark, PieceShape } from "./treetops";
+import { PieceShape } from "./treetops";
 
 const INK = PALETTE.ink;
 
@@ -54,8 +54,8 @@ function LeafButton({ sign, label, onClick, disabled, testId }: { sign: "-" | "+
   );
 }
 
-export default function FruitCounter({ piece, value, max, onChange, pictorial = false, label, testId, disabled = false }: FruitCounterProps) {
-  const words = pictorial ? PIECE_MARKS[piece] : PIECE_WORDS[piece];
+export default function FruitCounter({ piece, value, max, onChange, label, testId, disabled = false }: FruitCounterProps) {
+  const words = PIECE_WORDS[piece];
   const said = value === null ? "not counted yet" : `${value} ${value === 1 ? words.one : words.many}`;
   return (
     // biome-ignore lint/a11y/useSemanticElements: a counter of two buttons and its value, not a form section with a legend.
@@ -63,7 +63,7 @@ export default function FruitCounter({ piece, value, max, onChange, pictorial = 
       <LeafButton sign="-" label={`One fewer ${words.one}`} testId={`count-${testId}-less`} disabled={disabled || value === null || value <= 0} onClick={() => onChange(Math.max(0, (value ?? 0) - 1))} />
       <output aria-live="polite" data-testid={`count-${testId}-value`} data-value={value ?? ""} className="relative flex h-[76px] w-[76px] shrink-0 items-center justify-center short:h-14 short:w-14">
         <svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 100 100" style={{ position: "absolute", inset: 0, overflow: "visible" }}>
-          {pictorial ? <PieceMark piece={piece} /> : <PieceShape piece={piece} />}
+          <PieceShape piece={piece} />
         </svg>
         <span aria-hidden="true" className="relative text-[2.6rem] font-black leading-none text-jg-ink short:text-[2rem]" style={{ WebkitTextStroke: "7px #FFFFFF", paintOrder: "stroke fill" }}>
           {value ?? "?"}

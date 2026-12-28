@@ -84,11 +84,11 @@ describe("SortBins", () => {
     expect(gradeAnswer(match, onAnswer.mock.calls[0][0]).correct).toBe(true);
   });
 
-  it("plays the drawing (plain marks in plain boxes) on the pictorial and abstract tiers", () => {
+  it("keeps themed treetop pieces and woven baskets on the pictorial and abstract tiers", () => {
     render(<SortBins activity={sort} cpaLevel="abstract" reducedMotion onAnswer={vi.fn()} />);
-    expect(screen.getByTestId("dom-mirror")).toHaveAttribute("data-tier", "pictorial");
-    expect(screen.getByTestId("snap-bin-1-berry")).toHaveAccessibleName("circles box: empty");
-    expect(screen.getAllByTestId("entity-node")[0]).toHaveAccessibleName(/^circle 1/);
+    expect(screen.getByTestId("dom-mirror")).toHaveAttribute("data-tier", "concrete");
+    expect(screen.getByTestId("snap-bin-1-berry")).toHaveAccessibleName("berries basket: empty");
+    expect(screen.getAllByTestId("entity-node")[0]).toHaveAccessibleName(/^berry 1/);
   });
 
   it("rings the first basket on the narrowed hint (the hint names bin-0)", () => {

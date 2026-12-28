@@ -62,10 +62,10 @@ describe("BarModel (Coral Garden story problems)", () => {
     expect(onAnswer).toHaveBeenCalledWith({ kind: "count", value: 3 });
   });
 
-  it("plays the pictorial tier as a plain bar drawing with dots, and the abstract tier on the pad", () => {
+  it("keeps themed fish on the pictorial tier, and plays the abstract tier on the pad", () => {
     const { unmount } = render(<BarModel activity={story} cpaLevel="pictorial" reducedMotion onAnswer={vi.fn()} />);
     expect(screen.getByTestId("dom-mirror")).toHaveAttribute("data-tier", "pictorial");
-    expect(fish()[0]).toHaveAccessibleName("dot 1");
+    expect(fish()[0]).toHaveAccessibleName("blue tang 1");
     unmount();
     render(<BarModel activity={story} cpaLevel="abstract" reducedMotion onAnswer={vi.fn()} />);
     expect(screen.getByTestId("abstract-spoken")).toHaveTextContent("5 plus what number equals 8?");

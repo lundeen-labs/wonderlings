@@ -69,7 +69,7 @@ describe("Toucan Treetops is open", () => {
   it("names each piece by what it is at each tier", () => {
     const item = find("tt:copy:feather-berry");
     expect(skinFor(item, "counter")).toBe("tt-feather");
-    expect(skinFor(item, "counter", "pictorial")).toBe("ttmark-feather");
+    expect(skinFor(item, "counter", "pictorial")).toBe("tt-feather");
     expect(pieceLabel("berry 2", "counter", "tt-berry")).toBe("berry 2");
   });
 

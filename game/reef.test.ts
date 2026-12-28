@@ -43,7 +43,7 @@ describe("the Coral Reef's items", () => {
     const clam = find("reef:shell_beach:parts:8-3");
     expect(boardThemeFor(clam)).toBe("clam");
     expect(skinFor(clam, "weight")).toBe("shell");
-    expect(skinFor(clam, "weight", "pictorial")).toBe("dot"); // the pictorial tier still draws plain marks
+    expect(skinFor(clam, "weight", "pictorial")).toBe("shell"); // keeps themed shells at every tier
   });
 
   it("speak in the guide's words and cheer in its sound, naming the work", () => {

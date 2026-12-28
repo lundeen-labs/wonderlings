@@ -10,5 +10,8 @@ Pure builder functions translating `(activity, cpaLevel)` pairs into backend-agn
 
 ## Progress Log
 
+### 2026-12-27
+- Kept full themed habitat piece dimensions on both `concrete` and `pictorial` tiers across `tier.ts`, `balanceScene.ts`, and `baseTenScene.ts` (removed shrinking dot/stick sizing and unused `DOT_R` / `STICK_W` constants).
+
 ### 2026-12-10
 - Added folder README and complete adapter inventory for `scenes/`.

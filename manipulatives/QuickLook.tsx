@@ -37,8 +37,8 @@ const THING: Record<Look["arrangement"], [string, string]> = {
   domino: ["berry on the leaves", "berries on the leaves"],
 };
 
-function pictureLabel(look: Look, pictorial: boolean): string {
-  const [one, many] = pictorial ? ["dot", "dots"] : THING[look.arrangement];
+function pictureLabel(look: Look): string {
+  const [one, many] = THING[look.arrangement];
   const groups = look.groups.map((g) => `a group of ${g}`).join(" and ");
   return look.groups.length > 1 ? `${groups}: ${many}` : `${look.count === 1 ? one : many}, in one group`;
 }
@@ -80,8 +80,8 @@ export default function QuickLook({ activity, onAnswer, cpaLevel, hintHighlight,
             preserveAspectRatio="xMidYMid meet"
             className="absolute inset-0 h-full w-full"
           >
-            <title id={titleId}>{pictureLabel(look, level === "pictorial")}</title>
-            <LookPicture look={look} pictorial={level === "pictorial"} rings={rings} pulse={motion} />
+            <title id={titleId}>{pictureLabel(look)}</title>
+            <LookPicture look={look} pictorial={false} rings={rings} pulse={motion} />
           </svg>
         </div>
       )}

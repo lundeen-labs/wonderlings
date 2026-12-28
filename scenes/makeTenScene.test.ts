@@ -94,7 +94,7 @@ describe("buildMakeTenScene", () => {
     expect(scene.deriveAnswer(scene)).toEqual({ kind: "count", value: 2 });
   });
 
-  it("pictorial: same cells, pre-fills and answer rule, with counters shrunk to dot marks", () => {
+  it("pictorial: same cells, pre-fills, full coconut size, and answer rule", () => {
     const concrete = buildMakeTenScene(makeActivity(2), "concrete");
     const scene = buildMakeTenScene(makeActivity(2), "pictorial");
     expect(scene.snaps.map((s) => s.id)).toEqual(concrete.snaps.map((s) => s.id));
@@ -102,8 +102,8 @@ describe("buildMakeTenScene", () => {
       const shape = sc.entities.get(id)!.shape;
       return shape.type === "circle" ? shape.r : 0;
     };
-    expect(r(scene, "counter-0")).toBeLessThan(r(concrete, "counter-0"));
-    expect(r(scene, "prefill-0")).toBeLessThan(r(concrete, "prefill-0"));
+    expect(r(scene, "counter-0")).toBe(r(concrete, "counter-0"));
+    expect(r(scene, "prefill-0")).toBe(r(concrete, "prefill-0"));
     const counters = trayCounterIds(scene);
     const empties = emptyCellIds(2);
     counters.forEach((cid, k) => moveEntityToSnap(scene, cid, empties[k]));

@@ -39,7 +39,7 @@ describe("Hammock Hollow and Jaguar Rocks", () => {
     const split = find("hollow:split:7-3");
     expect(boardThemeFor(split)).toBe("hammock");
     expect(skinFor(split, "counter")).toBe("coconut");
-    expect(skinFor(split, "counter", "pictorial")).toBe("dot"); // the drawing keeps plain marks
+    expect(skinFor(split, "counter", "pictorial")).toBe("coconut"); // keeps themed coconuts at every tier
     expect(boardThemeFor(find("rocks:dice:5"))).toBe("rocks");
     expect(numberLookFor(find("hollow:fact:2+3"))).toBe("coconut");
     expect(numberLookFor(find("rocks:dice:5"))).toBe("stone");

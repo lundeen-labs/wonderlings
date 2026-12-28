@@ -130,8 +130,8 @@ describe("Clementine's garden", () => {
     const scene = buildAddThreeScene(find("garden:three:7-5-3"), "concrete");
     const skins = new Set([...scene.entities.values()].map((e) => gardenFishSkin(e, "concrete")));
     expect(skins).toEqual(new Set(["clownfish", "tang", "puffer"])); // three schools, three shapes
-    expect([...scene.entities.values()].map((e) => gardenFishSkin(e, "pictorial")).every((s) => s === undefined)).toBe(true); // pictorial stays plain
-    expect(skinFor(find("garden:three:7-5-3"), "counter", "pictorial")).toBe("dot");
+    expect(new Set([...scene.entities.values()].map((e) => gardenFishSkin(e, "pictorial")))).toEqual(new Set(["clownfish", "tang", "puffer"]));
+    expect(skinFor(find("garden:three:7-5-3"), "counter", "pictorial")).toBe("clownfish");
   });
 
   it("asks in Clementine's words and praises the work", () => {

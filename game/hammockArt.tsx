@@ -38,22 +38,22 @@ export interface BondCircle {
 }
 
 /** A numeral tag: a wooden disc (concrete) or a white circle (pictorial), the numeral big with a white halo. */
-function Tag({ spot, text, missing, pictorial }: { spot: BondSpot; text: string; missing: boolean; pictorial: boolean }) {
+function Tag({ spot, text, missing }: { spot: BondSpot; text: string; missing: boolean; pictorial: boolean }) {
   const { x, y } = TAG_AT[spot];
   return (
     <g data-testid={`bond-tag-${spot}`} data-missing={missing ? "true" : undefined}>
       <SpriteOr id="bond-tag" x={x - TAG_R} y={y - TAG_R} w={TAG_R * 2} h={TAG_R * 2}>
-        <circle cx={x} cy={y + 3} r={TAG_R} fill={INK} opacity={pictorial ? 0 : 0.2} />
+        <circle cx={x} cy={y + 3} r={TAG_R} fill={INK} opacity={0.2} />
         <circle
           cx={x}
           cy={y}
           r={TAG_R}
-          fill={pictorial ? "#FFFFFF" : missing ? "#FFFFFF" : "#FFF4D6"}
+          fill={missing ? "#FFFFFF" : "#FFF4D6"}
           stroke={INK}
           strokeWidth={3}
           strokeDasharray={missing ? "7 5" : undefined}
         />
-        {!pictorial && !missing && <circle cx={x} cy={y} r={TAG_R - 5} fill="none" stroke={WICKER_DARK} strokeWidth={2} opacity={0.6} />}
+        {!missing && <circle cx={x} cy={y} r={TAG_R - 5} fill="none" stroke={WICKER_DARK} strokeWidth={2} opacity={0.6} />}
       </SpriteOr>
       <text x={x} y={y + 1} textAnchor="middle" dominantBaseline="middle" fontSize={30} fontWeight={900} fill={INK} stroke="#FFFFFF" strokeWidth={5} paintOrder="stroke">
         {text}
@@ -157,19 +157,15 @@ function Vines() {
 }
 
 /** A known circle's own pieces, resting where placed pieces would (coconuts, or dots when pictorial). */
-function Resting({ circle, pictorial }: { circle: BondCircle; pictorial: boolean }) {
-  const r = markSize(BOND_PIECE_R, pictorial ? "pictorial" : "concrete");
+function Resting({ circle }: { circle: BondCircle; pictorial: boolean }) {
+  const r = markSize(BOND_PIECE_R, "concrete");
   return (
     <g data-testid={`bond-known-${circle.spot}`} data-count={circle.drawn}>
-      {restingSpots(circle.drawn, circle.spot, r).map((p, i) =>
-        pictorial ? (
-          <circle key={i} cx={p.x} cy={p.y} r={r - 1.5} fill={PALETTE.sky} stroke={INK} strokeWidth={2.5} />
-        ) : (
-          <g key={i} transform={`translate(${p.x - r} ${p.y - r})`}>
-            <PieceArt skin="coconut" w={r * 2} h={r * 2} />
-          </g>
-        ),
-      )}
+      {restingSpots(circle.drawn, circle.spot, r).map((p, i) => (
+        <g key={i} transform={`translate(${p.x - r} ${p.y - r})`}>
+          <PieceArt skin="coconut" w={r * 2} h={r * 2} />
+        </g>
+      ))}
     </g>
   );
 }
@@ -178,25 +174,11 @@ function Resting({ circle, pictorial }: { circle: BondCircle; pictorial: boolean
  * The bond under the Stage's pieces. Inputs: the three circles (one with `value: null`, the missing one),
  * how many pieces the child has put in the missing circle, and the tier.
  */
-export function BondBoard({ circles, placed, pictorial }: { circles: BondCircle[]; placed: number; pictorial: boolean }) {
+export function BondBoard({ circles, placed }: { circles: BondCircle[]; placed: number; pictorial: boolean }) {
   const missingOf = (spot: BondSpot) => circles.find((c) => c.spot === spot)?.value === null;
   const tags = circles.map((c) => (
-    <Tag key={c.spot} spot={c.spot} text={c.value === null ? (placed === 0 ? "?" : String(placed)) : String(c.value)} missing={c.value === null} pictorial={pictorial} />
+    <Tag key={c.spot} spot={c.spot} text={c.value === null ? (placed === 0 ? "?" : String(placed)) : String(c.value)} missing={c.value === null} pictorial={false} />
   ));
-  if (pictorial) {
-    const ring = (spot: BondSpot) => {
-      const s = BOND_SPOTS[spot];
-      return <ellipse key={spot} cx={s.x} cy={s.y} rx={s.w / 2 + 6} ry={s.h / 2 + 8} fill="#FFFFFF" stroke={INK} strokeWidth={3} strokeDasharray={missingOf(spot) ? "8 6" : undefined} />;
-    };
-    return (
-      <g data-board="bond-drawing">
-        <path d="M 150 140 L 112 186 M 290 140 L 328 186" stroke={INK} strokeWidth={3} strokeLinecap="round" />
-        {(["whole", "left", "right"] as const).map(ring)}
-        {circles.map((c) => c.value !== null && <Resting key={c.spot} circle={c} pictorial />)}
-        {tags}
-      </g>
-    );
-  }
   return (
     <g data-board="hammock-bond">
       <Trees />

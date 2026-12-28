@@ -15,7 +15,7 @@ Contains the visual game chrome, manipulative stage wrappers, palette tokens, ph
 ## Progress Log
 
 ### 2026-12-27
-- Added `themedSlots?: boolean` opt-in on `Stage.tsx` (keeping file under the `896`-line ceiling) so Banana Grove keeps woven basket pockets on the pictorial tier, and removed the now-unused `MonkeyBranch` export from `boards.tsx`.
+- Replaced all remaining generic pictorial skins, slots, and markers across `art.tsx` (removed `PictorialSnapArt` and `starPath`; `MarkerPiece` now renders habitat-themed banana/coconut/shell/bubble items), `story.ts` (removed generic dot/square/stick/pin fallback and `monkey` chain override), `Stage.tsx` (always `pictorial={false}` on slot art, removed temporary `themedSlots` opt-in), `boards.tsx` (removed unused `MonkeyBranch`), `caveArt.tsx` (removed `ChartCell`, pearls on step buttons), `gardenArt.tsx`, `gardenStory.ts`, `hammockArt.tsx`, `bondSnapArt.tsx`, `rocksArt.tsx`, `treetops.tsx`, `treetopsStory.ts`, and `FruitCounter.tsx`.
 
 ### 2026-12-25
 - Upgraded `PagedGrid.tsx` page-turner arrows from 56 px Unicode glyphs to 64 px buttons with crisp 28 px bold SVG chevrons.

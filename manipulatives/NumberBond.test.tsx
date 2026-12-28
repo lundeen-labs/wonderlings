@@ -72,14 +72,14 @@ describe("NumberBond (Hammock Hollow)", () => {
     expect(onAnswer).not.toHaveBeenCalled();
   });
 
-  it("draws plain circles and dots at the pictorial tier, with the same moves", async () => {
+  it("keeps Zen's hammock, nests, and coconuts at the pictorial tier, with the same moves", async () => {
     const user = userEvent.setup();
     const onAnswer = vi.fn<(a: Answer) => void>();
     const { container } = render(<NumberBond activity={bond(8, 5, "part")} cpaLevel="pictorial" reducedMotion onAnswer={onAnswer} testHarness />);
     expect(screen.getByTestId("number-bond")).toHaveAttribute("data-tier", "pictorial");
-    expect(container.querySelector('[data-board="bond-drawing"]')).not.toBeNull();
-    expect(container.querySelector('[data-board="hammock-bond"]')).toBeNull(); // no jungle things in the drawing
-    await place(user, 3, /^dot \d+$/);
+    expect(container.querySelector('[data-board="hammock-bond"]')).not.toBeNull();
+    expect(container.querySelector('[data-board="bond-drawing"]')).toBeNull();
+    await place(user, 3, /^coconut \d+$/);
     await user.click(screen.getByTestId("bond-done"));
     expect(onAnswer).toHaveBeenCalledWith({ kind: "count", value: 3 });
   });

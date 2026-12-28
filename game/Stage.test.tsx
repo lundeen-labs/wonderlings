@@ -271,7 +271,7 @@ describe("Stage — pictorial tier", () => {
     expect(container.querySelectorAll('[data-board="chain"]')).toHaveLength(0);
   });
 
-  it("Stage generic pictorial skin still draws plain dots on boards that do not opt into themedSlots", () => {
+  it("keeps themed coconuts and bamboo raft at the pictorial tier (zero generic dots)", () => {
     const mt: Activity = {
       id: "mt",
       type: "make_ten",
@@ -280,20 +280,12 @@ describe("Stage — pictorial tier", () => {
       cpa: "concrete",
       promptAudio: "m",
     };
-    const { unmount } = render(<MakeTen activity={mt} reducedMotion onAnswer={vi.fn()} cpaLevel="concrete" />);
-    const concreteIds = screen.getAllByTestId("entity-node").map((n) => n.getAttribute("data-entity-id"));
-    const concreteLabels = screen.getAllByTestId("entity-node").map((n) => n.getAttribute("aria-label"));
-    unmount();
-
-    render(<MakeTen activity={mt} reducedMotion onAnswer={vi.fn()} cpaLevel="pictorial" />);
+    const { container } = render(<MakeTen activity={mt} reducedMotion onAnswer={vi.fn()} cpaLevel="pictorial" />);
     expect(screen.getByTestId("make-ten")).toHaveAttribute("data-tier", "pictorial");
     expect(screen.getByTestId("dom-mirror")).toHaveAttribute("data-tier", "pictorial");
     const nodes = screen.getAllByTestId("entity-node");
-    expect(nodes.map((n) => n.getAttribute("data-entity-id"))).toEqual(concreteIds);
-    expect(nodes.map((n) => n.getAttribute("aria-label"))).toEqual(concreteLabels.map((l) => l?.replace("coconut", "dot")));
-    expect(nodes[0].querySelectorAll("path")).toHaveLength(0);
-    expect(nodes[0].querySelectorAll("ellipse")).toHaveLength(0);
-    expect(nodes[0].querySelectorAll("circle")).toHaveLength(1);
+    expect(nodes.every((n) => /^coconut \d+$/.test(n.getAttribute("aria-label") ?? ""))).toBe(true);
+    expect(container.querySelectorAll('[data-board="raft"]')).toHaveLength(1);
   });
 
   it("pictorial ten-frame plays exactly like concrete: keyboard place three bananas, Done commits count 3", async () => {
@@ -357,14 +349,15 @@ describe("Stage — pictorial tier", () => {
     expect(hopArcs(4, 4)).toEqual([]);
   });
 
-  it("pictorial base ten draws sticks and squares; pictorial balance draws the known side as dots", () => {
-    const { unmount } = render(<BaseTenBlocks activity={bt} reducedMotion onAnswer={vi.fn()} cpaLevel="pictorial" />);
+  it("pictorial base ten keeps bamboo sticks and nuts; pictorial balance keeps the river seesaw and stones", () => {
+    const { unmount, container } = render(<BaseTenBlocks activity={bt} reducedMotion onAnswer={vi.fn()} cpaLevel="pictorial" />);
     const rod = screen.getAllByTestId("entity-node").find((n) => n.getAttribute("data-entity-id") === "rod-src-0")!;
-    expect(rod.querySelectorAll("line")).toHaveLength(9); // a stick with nine notches = ten ones
+    expect(rod).toHaveAccessibleName(/^bamboo stick of ten/);
     unmount();
-    render(<BalanceScale activity={bal} reducedMotion onAnswer={vi.fn()} cpaLevel="pictorial" />);
-    expect(screen.getAllByTestId("known-dot")).toHaveLength(7);
-    expect(screen.getByTestId("balance-state")).toHaveTextContent("needs more");
+    const balRender = render(<BalanceScale activity={bal} reducedMotion onAnswer={vi.fn()} cpaLevel="pictorial" />);
+    expect(balRender.queryByTestId("known-dot")).toBeNull();
+    expect(balRender.getByTestId("balance-state")).toHaveTextContent("needs more");
+    expect(container).toBeTruthy();
   });
 });
 

@@ -138,12 +138,12 @@ describe("story framing + process praise", () => {
     expect(pieceLabel("stone on the right 1", "weight", "stone")).toBe("stone on the right 1");
   });
 
-  it("skins each scene kind as its plain mark at the pictorial tier", () => {
-    expect(skinFor(tf, "counter", "pictorial")).toBe("dot");
-    expect(skinFor(bal, "weight", "pictorial")).toBe("dot");
-    expect(skinFor(bt, "rod", "pictorial")).toBe("stick");
-    expect(skinFor(bt, "unit", "pictorial")).toBe("square");
-    expect(skinFor(nl, "marker", "pictorial")).toBe("pin");
+  it("keeps themed habitat skins at both concrete and pictorial tiers (no generic marks)", () => {
+    expect(skinFor(tf, "counter", "pictorial")).toBe("banana");
+    expect(skinFor(bal, "weight", "pictorial")).toBe("stone");
+    expect(skinFor(bt, "rod", "pictorial")).toBe("bamboo");
+    expect(skinFor(bt, "unit", "pictorial")).toBe("nut");
+    expect(skinFor(nl, "marker", "pictorial")).toBe("beaker");
   });
 
   it("the ask follows the tier: story pieces, then plain marks, then the box in the sentence", () => {

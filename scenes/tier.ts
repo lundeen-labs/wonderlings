@@ -24,14 +24,10 @@ export function sceneTier(level: CpaLevel): SceneTier {
   return level;
 }
 
-/**
- * Pictorial marks are drawn smaller than the story pieces they stand for (a dot is
- * a mark, a banana is an object). Hit areas never shrink below the 44px minimum: the
- * Stage pads every piece's button to it whatever the drawn size.
- */
-export const PICTORIAL_MARK_SCALE = 0.75;
+/** Keep full habitat-item dimensions on both concrete and pictorial scenes (zero tiny generic dots). */
+const PICTORIAL_MARK_SCALE = 1;
 
-/** A piece dimension at a tier: unchanged when concrete, scaled to a mark when pictorial. */
-export function markSize(size: number, tier: SceneTier): number {
-  return tier === "pictorial" ? Math.round(size * PICTORIAL_MARK_SCALE) : size;
+/** A piece dimension at a tier: always full themed size. */
+export function markSize(size: number, _tier: SceneTier): number {
+  return Math.round(size * PICTORIAL_MARK_SCALE);
 }

@@ -42,8 +42,6 @@ export const PAN_SNAP_ID = "missing-pan";
 
 /** Weight disc radius for the draggable entities (matches the layout's disc size). */
 const WEIGHT_R = DISC_R + 4; // a touch larger than a stacked disc so it's grabbable
-/** Pictorial weights are plain dots the size of the known side's drawn dots. */
-const DOT_R = DISC_R + 1;
 
 /**
  * Magnetic capture radius for the pan. Generous so an imprecise child drop still
@@ -105,8 +103,8 @@ const TRAY_PER_ROW = 4;
  * to its tray "home" (the kernel records `_homeX/_homeY` on
  * {@link import("../interaction/scene").beginDrag}).
  */
-function buildTray(supply: number, panX: number, tier: SceneTier): Entity[] {
-  const r = tier === "pictorial" ? DOT_R : WEIGHT_R;
+function buildTray(supply: number, panX: number, _tier: SceneTier): Entity[] {
+  const r = WEIGHT_R;
   const trayTop = SCENE_H + TRAY_GAP;
   const perRow = Math.min(TRAY_PER_ROW, supply);
   const rowWidth = (perRow - 1) * TRAY_PITCH;

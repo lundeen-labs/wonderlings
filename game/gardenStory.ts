@@ -18,10 +18,9 @@ const FISH_SKINS = ["clownfish", "tang", "puffer"] as const satisfies readonly P
 
 /**
  * Each garden fish wears its school's shape (`data.fish`: 0 clownfish, 1 blue tang, 2 puffer), so
- * the schools stay told apart as they swim. The pictorial tier keeps its plain dots on purpose.
+ * the schools stay told apart at every non-abstract tier.
  */
-export function gardenFishSkin(entity: Entity, tier: SceneTier): PieceSkin | undefined {
-  if (tier === "pictorial") return undefined;
+export function gardenFishSkin(entity: Entity, _tier: SceneTier): PieceSkin | undefined {
   const school = entity.data?.fish;
   return typeof school === "number" ? FISH_SKINS[school % FISH_SKINS.length] : undefined;
 }

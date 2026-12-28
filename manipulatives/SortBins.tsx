@@ -18,7 +18,7 @@ import DoneButton from "../game/DoneButton";
 import FruitCounter from "../game/FruitCounter";
 import { Canopy } from "../game/treetops";
 import { treetopSkin } from "../game/treetopsStory";
-import { expectedCounts, PIECE_MARKS, PIECE_WORDS } from "../core/treetops";
+import { expectedCounts, PIECE_WORDS } from "../core/treetops";
 import type { CpaLevel } from "../core/types";
 
 export default function SortBins(props: RendererProps) {
@@ -37,11 +37,11 @@ function SortBoard({ activity, reducedMotion, calmMode, celebrating, onUntouched
   countsRef.current = counts;
   const interaction = useInteraction(() => buildSortBinsScene(activity, level, () => countsRef.current), onAnswer, { reducedMotion, calmMode, onEvent: onSceneEvent });
   if (activity.type !== "sort_bins") return null;
-  const plain = level !== "concrete";
+  const plain = false;
   const width = binsWidth(activity);
   const ys = [...interaction.scene.snaps.map((s) => s.pos.y + (s.size?.h ?? 0) / 2), ...[...interaction.scene.entities.values()].map((e) => e.pos.y + 30)];
   const bottom = Math.max(...ys) + 16;
-  const kindMany = (k: (typeof activity.bins)[number]) => (plain ? PIECE_MARKS[k] : PIECE_WORDS[k]).many;
+  const kindMany = (k: (typeof activity.bins)[number]) => PIECE_WORDS[k].many;
   // The hint names "bin-0"; the scene's basket ids also carry their kind ("bin-0-mango").
   const aliases = Object.fromEntries(interaction.scene.snaps.map((s) => [s.id.split("-").slice(0, 2).join("-"), [s.id]]));
   const setCount = (i: number, v: number) => setCounts((c) => c.map((x, j) => (j === i ? v : x)));

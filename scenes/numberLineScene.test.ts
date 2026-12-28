@@ -90,7 +90,7 @@ describe("buildNumberLineScene", () => {
     expect(scene.deriveAnswer(scene)).toEqual({ kind: "position", value: 5 });
   });
 
-  it("builds the same ticks at concrete and pictorial; the pictorial marker is a smaller plain mark", () => {
+  it("builds the same ticks and full marker size at concrete and pictorial", () => {
     const concrete = buildNumberLineScene(makeActivity(0, 8), "concrete");
     const pictorial = buildNumberLineScene(makeActivity(0, 8), "pictorial");
     expect(pictorial.snaps.map((s) => s.id)).toEqual(concrete.snaps.map((s) => s.id));
@@ -98,7 +98,7 @@ describe("buildNumberLineScene", () => {
       const shape = s.entities.get("marker")!.shape;
       return shape.type === "circle" ? shape.r : 0;
     };
-    expect(r(pictorial)).toBeLessThan(r(concrete));
+    expect(r(pictorial)).toBe(r(concrete));
     expect(pictorial.entities.get("marker")!.constraint).toEqual(concrete.entities.get("marker")!.constraint);
   });
 

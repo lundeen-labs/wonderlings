@@ -64,11 +64,11 @@ describe("PatternStrip", () => {
     expect(onAnswer).not.toHaveBeenCalled();
   });
 
-  it("plays as plain marks on the pictorial tier and as letter tiles on the abstract tier", async () => {
+  it("keeps themed treetop pieces on the pictorial tier and plays as letter tiles on the abstract tier", async () => {
     const { unmount } = render(<PatternStrip activity={strip} cpaLevel="pictorial" reducedMotion onAnswer={vi.fn()} />);
     expect(screen.getByTestId("pattern-strip")).toHaveAttribute("data-tier", "pictorial");
-    expect(screen.getAllByTestId("entity-node")[0]).toHaveAccessibleName("triangle 1");
-    await waitFor(() => expect(document.querySelector('[data-mark="triangle"]')).not.toBeNull()); // the piece art is its own chunk
+    expect(screen.getAllByTestId("entity-node")[0]).toHaveAccessibleName("feather 1");
+    await waitFor(() => expect(document.querySelector('[data-piece="feather"]')).not.toBeNull()); // the piece art is its own chunk
     unmount();
     render(<PatternStrip activity={strip} cpaLevel="abstract" reducedMotion onAnswer={vi.fn()} />);
     expect(screen.getAllByTestId("entity-node")[3]).toHaveAccessibleName("letter B 1");

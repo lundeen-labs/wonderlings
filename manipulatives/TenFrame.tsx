@@ -23,9 +23,6 @@ import { useInteraction } from "../interaction/useInteraction";
 import { buildTenFrameScene, CHAIN, chainCellCenter, chainSize } from "../scenes/tenFrameScene";
 import type { SceneTier } from "../scenes/tier";
 import { canvasSize, cellLayout, CELL, CELLS_PER_FRAME, GAP, PAD, ROWS } from "./layout";
-import { PALETTE } from "../game/palette";
-
-const INK = PALETTE.ink;
 import Stage from "../game/Stage";
 import DoneButton from "../game/DoneButton";
 import AbstractPad from "./AbstractPad";
@@ -65,7 +62,6 @@ function TenFrameBoard({
   });
   const frames = activity.type === "ten_frame_build" ? activity.frames : 1;
   const { width, height } = canvasSize(frames);
-  const pictorial = tier === "pictorial";
   const chain = activity.type === "ten_frame_build" && activity.layout === "chain" && frames === 1;
   const bananaGrove = activity.type === "ten_frame_build" && frames === 1;
 
@@ -81,16 +77,13 @@ function TenFrameBoard({
         demonstrating={demonstrating}
         tier={tier}
         pieceSkin={bananaGrove ? () => "banana" : undefined}
-        themedSlots={bananaGrove}
         hintHighlight={hintHighlight}
         label={
           bananaGrove
             ? chain
               ? "Two banana baskets of five spaces each, and bananas to put in them"
               : "Banana basket with ten spaces, and bananas to put in it"
-            : pictorial
-              ? "Two ten-frames with ten spaces each, and dots to put in them"
-              : "Two nut crates with ten spaces each, and nuts to put in them"
+            : "Two nut crates with ten spaces each, and nuts to put in them"
         }
         decor={
           chain ? (
@@ -118,11 +111,6 @@ function TenFrameBoard({
                   w: width - 4,
                   h: ROWS * CELL + (ROWS - 1) * GAP + PAD + 4,
                 };
-                if (!bananaGrove && pictorial) {
-                  return (
-                    <rect key={f} {...box} width={box.w} height={box.h} rx={6} fill="#ffffff" stroke={INK} strokeWidth={2.5} />
-                  );
-                }
                 return bananaGrove ? <BasketFrame key={f} {...box} /> : <CrateFrame key={f} {...box} />;
               })}
             </g>

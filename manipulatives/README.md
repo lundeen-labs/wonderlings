@@ -118,7 +118,7 @@ no two manipulatives share mutable geometry.
 ## Progress Log
 
 ### 2026-12-27
-- Kept Banana Grove (`TenFrame`, `frames === 1`) visually rendered as yellow bananas and woven banana baskets (`BasketFrame`, `pieceSkin={() => "banana"}`, `themedSlots`) at both `concrete` and `pictorial` tiers, including the vertical five-by-two `chain` layout, removing generic blue circle dots and white dashed worksheet boxes.
+- Eliminated generic pictorial shapes across every board (`TenFrame`, `MakeTen`, `NumberLine`, `BaseTenBlocks`, `BalanceScale`, `NumberPath`, `BarModel`, `AddThree`, `NumberBond`, `QuickLook`, `PatternStrip`, `SortBins`, and `FactRecall` `FactPicture`) so all non-abstract activities always render their habitat's real themed items and containers while keeping `NumberLine` hop-arc trails and `abstract` numeric/letter tiers intact.
 
 ### 2026-12-10
 - Synced complete board, layout helper, and test file inventory in `manipulatives/README.md`.

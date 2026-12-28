@@ -90,17 +90,6 @@ export function Pearl({ x, y, r, n, lit = false }: { x: number; y: number; r: nu
   );
 }
 
-/** One cell of the plain chart (pictorial tier): a square, an ink outline, the numeral. `lit`: passed. */
-export function ChartCell({ x, y, r, n, lit = false }: { x: number; y: number; r: number; n: number; lit?: boolean }) {
-  return (
-    <g data-cell={n}>
-      <rect x={x - r} y={y - r} width={r * 2} height={r * 2} rx={6} fill={lit ? "#E8F4FB" : "#FFFFFF"} stroke={INK} strokeWidth={2.5} />
-      {lit && <circle cx={x} cy={y + r * 0.72} r={4} fill={INK} />}
-      <Numeral x={x} y={y} n={n} size={n >= 100 ? r * 0.82 : r * 0.98} />
-    </g>
-  );
-}
-
 /** The thread of one string of ten pearls, from x0 to x1 at y, with a knot at each end. */
 export function PearlThread({ x0, x1, y }: { x0: number; x1: number; y: number }) {
   return (
@@ -125,18 +114,15 @@ export function CaveLedge({ w, h }: { w: number; h: number }) {
 }
 
 /** The picture on a step button: one pearl (one step along) or a short string (one string up or down). */
-export function StepIcon({ kind, pictorial }: { kind: "pearl" | "string"; pictorial: boolean }): ReactNode {
-  const bead = (cx: number, cy: number, r: number) =>
-    pictorial ? (
-      <rect key={`${cx}-${cy}`} x={cx - r} y={cy - r} width={r * 2} height={r * 2} rx={2} fill="#FFFFFF" stroke={INK} strokeWidth={2} />
-    ) : (
-      <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={r} fill={PEARL} stroke={INK} strokeWidth={2} />
-    );
+export function StepIcon({ kind }: { kind: "pearl" | "string"; pictorial: boolean }): ReactNode {
+  const bead = (cx: number, cy: number, r: number) => (
+    <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={r} fill={PEARL} stroke={INK} strokeWidth={2} />
+  );
   return (
     <svg width={30} height={18} viewBox="0 0 30 18" aria-hidden="true" style={{ display: "block" }}>
       {kind === "pearl" ? bead(15, 9, 7) : (
         <g>
-          <line x1={2} y1={9} x2={28} y2={9} stroke={pictorial ? INK : THREAD} strokeWidth={2.5} />
+          <line x1={2} y1={9} x2={28} y2={9} stroke={THREAD} strokeWidth={2.5} />
           {[5, 11, 17, 23].map((cx) => bead(cx, 9, 3.6))}
         </g>
       )}

@@ -49,12 +49,6 @@ import { collapseGroupOfTen } from "../interaction/snap";
 import { asBaseTen, MAX_PLACE, UNIT, ROD_W, ROD_H, PAD } from "../manipulatives/baseTenLayout";
 import { markSize, sceneTier, type SceneTier } from "./tier";
 
-/**
- * Pictorial tens are drawn as STICKS: the same height as a tower of ten (so ten
- * squares still line up against one stick) but about half as wide.
- */
-const STICK_W = Math.round(ROD_W * 0.55);
-
 /** Ids the deriveAnswer + regroup logic key on (kept in one place so they can't drift). */
 export const TENS_ZONE = "tens-zone";
 export const ONES_ZONE = "ones-zone";
@@ -181,7 +175,7 @@ function unitRowTop(): number {
  * tabIndexOrder keeps a stable forward Tab order: rods first, then units.
  */
 function buildTray(tier: SceneTier): Entity[] {
-  const rodShape = { type: "rect" as const, w: tier === "pictorial" ? STICK_W : ROD_W, h: ROD_H };
+  const rodShape = { type: "rect" as const, w: ROD_W, h: ROD_H };
   const unitSide = markSize(UNIT, tier);
   const trayTop = PAD + 24 + ZONE_H + TRAY_GAP + ROD_H / 2;
   const pieces: Entity[] = [];

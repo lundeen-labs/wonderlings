@@ -74,7 +74,7 @@ describe("buildTenFrameScene", () => {
     expect(scene.deriveAnswer(scene)).toEqual({ kind: "count", value: 1 });
   });
 
-  it("builds the same 10 cells and tray at concrete and pictorial; pictorial counters are smaller dots", () => {
+  it("builds the same 10 cells, tray, and full banana size at concrete and pictorial", () => {
     const concrete = buildTenFrameScene(makeActivity(6, 1), "concrete");
     const pictorial = buildTenFrameScene(makeActivity(6, 1), "pictorial");
     expect(pictorial.snaps).toHaveLength(10);
@@ -83,7 +83,7 @@ describe("buildTenFrameScene", () => {
     const p = pictorial.entities.get("counter-0")!;
     expect(p.pos).toEqual(c.pos);
     expect(p.a11yLabel).toBe(c.a11yLabel);
-    expect(p.shape.type === "circle" && c.shape.type === "circle" && p.shape.r < c.shape.r).toBe(true);
+    expect(p.shape.type === "circle" && c.shape.type === "circle" && p.shape.r === c.shape.r).toBe(true);
   });
 
   it("abstract is answered on the AbstractPad, so building a scene for it throws", () => {

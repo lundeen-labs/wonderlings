@@ -119,10 +119,7 @@ export function GardenSnapArt({ snap, box, hot }: { snap: SnapTarget; box: { w: 
  * An anemone room in scene px (top-left x, y): a coral ledge with tentacles waving along its top.
  * `dashed` draws its inner ink line dashed (an empty drop zone); `pictorial` is the plain bar box.
  */
-export function GardenRoom({ x, y, w, h, hot = false, dashed = false, pictorial = false }: { x: number; y: number; w: number; h: number; hot?: boolean; dashed?: boolean; pictorial?: boolean }) {
-  if (pictorial) {
-    return <rect x={x} y={y} width={w} height={h} rx={8} fill={hot ? "#FFFBD6" : "#FFFFFF"} stroke={INK} strokeWidth={hot ? 4 : 2} strokeDasharray={dashed ? "6 5" : undefined} />;
-  }
+export function GardenRoom({ x, y, w, h, hot = false, dashed = false }: { x: number; y: number; w: number; h: number; hot?: boolean; dashed?: boolean; pictorial?: boolean }) {
   const tentacles = Math.max(4, Math.floor(w / 22));
   const tx = (i: number) => x + 14 + (i * (w - 28)) / (tentacles - 1);
   return (
@@ -146,8 +143,7 @@ export function GardenRoom({ x, y, w, h, hot = false, dashed = false, pictorial 
 }
 
 /** A coral plate behind a ten-frame of coral holes (decor); `pictorial` is a plain ink frame. */
-export function CoralFrame({ x, y, w, h, pictorial = false }: { x: number; y: number; w: number; h: number; pictorial?: boolean }) {
-  if (pictorial) return <rect x={x} y={y} width={w} height={h} rx={6} fill="#FFFFFF" stroke={INK} strokeWidth={2.5} />;
+export function CoralFrame({ x, y, w, h }: { x: number; y: number; w: number; h: number; pictorial?: boolean }) {
   return (
     <g>
       <rect x={x - 4} y={y - 4} width={w + 8} height={h + 8} rx={18} fill={PALETTE.coral} stroke={INK} strokeWidth={3} />
@@ -160,20 +156,12 @@ export function CoralFrame({ x, y, w, h, pictorial = false }: { x: number; y: nu
  * A number on the garden board: a bubble with the numeral inside, or, for the unknown, an open
  * clam with a "?" pearl. Big white-stroked ink numerals, legible on any background.
  */
-export function NumberBubble({ x, y, value, pictorial = false }: { x: number; y: number; value: number | "?"; pictorial?: boolean }) {
+export function NumberBubble({ x, y, value }: { x: number; y: number; value: number | "?"; pictorial?: boolean }) {
   const text = (
     <text x={x} y={y + 10} textAnchor="middle" style={{ fontSize: readable(30) }} fontWeight={900} fill={INK} stroke="#FFFFFF" strokeWidth={5} paintOrder="stroke">
       {value}
     </text>
   );
-  if (pictorial) {
-    return (
-      <g data-number={value}>
-        <rect x={x - 24} y={y - 20} width={48} height={40} rx={6} fill="#FFFFFF" stroke={INK} strokeWidth={2} strokeDasharray={value === "?" ? "5 4" : undefined} />
-        {text}
-      </g>
-    );
-  }
   if (value === "?") {
     return (
       <g data-number="?">
