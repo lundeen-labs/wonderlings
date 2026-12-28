@@ -1,0 +1,13 @@
+Make one sprite sheet for a children's learning game: a grid of exactly 5 columns and 5 rows, 25 frames, on a fully transparent background.
+The attached picture is the character: a brown beaver with small round ears, two big front teeth, a cream belly and a flat dark brown tail. Every frame shows this same character, drawn in the same style as the picture: chibi, big head, soft painted shading, warm dark brown outline of even thickness, glossy eyes.
+
+Rules for every frame
+- Same character every time: same colours, same markings, same clothes and accessories, same proportions, same head size, same outline. Nothing is added or lost between frames.
+- The character stands on two short legs. It is the same size in every frame and rests on the same ground line in each row, in the middle of its cell. It keeps clear empty space on all four sides, so nothing touches or crosses into the next cell.
+- It faces the viewer, as in the picture, unless a frame says otherwise. A tail, or anything else seen on one side of the body in the picture, stays on that same side in every frame that faces the viewer. Correct anatomy: the right number of limbs, wings, fingers, eyes, ears and tails.
+- No text, no numbers, no letters, no question marks, no grid lines, no boxes, no shadows on the ground, no motion lines, no sparkles, no effects, no scenery. Only the character, and a prop only in the frames that name it. A prop looks the same in every frame that shows it. Things the frames only hint at, like "something", are never drawn.
+- Neighbouring frames change by a small, smooth step, like frames of hand-drawn animation.
+
+The 25 frames, left to right, top row first.
+These are drawings of ONE single movement, played at 24 drawings a second, so each drawing differs from the one before it by a very small, even step. Poses in between are drawn, no step is skipped, no pose jumps. The head, eyes and mouth change gradually. A limb that travels passes through every height on its way: hip, waist, chest, shoulder, above the head. It never moves further than its own width from one drawing to the next. Ears, hair, tail or tips of wings follow a little later than the body.
+the child tickles its belly. (2) to (4) surprised, looks down at its belly. (5) to (9) both hands travel to its belly in small steps while its eyes squeeze shut and laughter starts. (10) to (18) laughs with an open mouth, both hands on the belly, rocking gently to one side, back, and to the other side. (19) to (24) calms down bit by bit, both hands go back down in small steps, eyes open. Frame 1 and frame 25 are exactly the same resting pose: looking at the viewer, small closed smile, body relaxed.

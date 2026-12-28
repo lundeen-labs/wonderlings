@@ -1,0 +1,17 @@
+Make one sprite sheet for a children's learning game: a grid of exactly 5 columns and 5 rows, 25 frames, on a fully transparent background.
+The attached picture is the character: a white arctic fox with dark paws, a big head, pointed ears with pink insides, a fluffy chest and a very big white tail. Every frame shows this same character, drawn in the same style as the picture: chibi, big head, soft painted shading, warm dark brown outline of even thickness, glossy eyes.
+
+Rules for every frame
+- Same character every time: same colours, same markings, same clothes and accessories, same proportions, same head size, same outline. Nothing is added or lost between frames.
+- The character sits upright on its haunches with its front paws free to move, as in the picture. It is the same size in every frame and rests on the same ground line in each row, in the middle of its cell. It keeps clear empty space on all four sides, so nothing touches or crosses into the next cell.
+- It faces the viewer, as in the picture, unless a frame says otherwise. A tail, or anything else seen on one side of the body in the picture, stays on that same side in every frame that faces the viewer. Correct anatomy: the right number of limbs, wings, fingers, eyes, ears and tails.
+- No text, no numbers, no letters, no question marks, no grid lines, no boxes, no shadows on the ground, no motion lines, no sparkles, no effects, no scenery. Only the character, and a prop only in the frames that name it. A prop looks the same in every frame that shows it. Things the frames only hint at, like "something", are never drawn.
+- Neighbouring frames change by a small, smooth step, like frames of hand-drawn animation.
+
+The 25 frames, left to right, top row first.
+Each row is one short move.
+Row 1, breathing, very small changes: (1) resting, looking at the viewer, small closed smile, body relaxed. (2) breathing in, chest a little fuller. (3) full breath, a tiny bit taller. (4) breathing out, back to resting. (5) the same, eyes gently closed in a blink.
+Row 2, only the eyes move, the body stays exactly the same: (6) resting, eyes half closed. (7) resting, eyes looking to the viewer's left. (8) resting, eyes looking to the viewer's right. (9) resting, eyes looking up. (10) resting, eyes looking down.
+Row 3, talking, only the mouth or beak changes, the body stays exactly the same: (11) closed as for the sound M. (12) a little open as for S. (13) open as for E in bed. (14) wide open as for AH. (15) a little rounded as for ER.
+Row 4, calling the child, friendly: (16) mouth or beak in a small round shape as for OO, body resting. (17) leans forward a little, eyebrows up. (18) one front paw raised, waving hello. (19) the wave at its other side. (20) one front paw pointing gently down in front of it, smiling.
+Row 5, its own little habit: (21) resting, looking to one side, humming. (22) bounces up a little, eyes bright. (23) lands softly, smile. (24) stretches up tall, happy yawn. (25) back to resting, looking at the viewer, small closed smile, body relaxed.

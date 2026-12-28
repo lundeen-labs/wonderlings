@@ -1,0 +1,17 @@
+Make one sprite sheet for a children's learning game: a grid of exactly 5 columns and 5 rows, 25 frames, on a fully transparent background.
+The attached picture is the character: a purple octopus with a big round head and eight arms with pink suckers. She always has exactly eight arms. Every frame shows this same character, drawn in the same style as the picture: chibi, big head, soft painted shading, warm dark brown outline of even thickness, glossy eyes.
+
+Rules for every frame
+- Same character every time: same colours, same markings, same clothes and accessories, same proportions, same head size, same outline. Nothing is added or lost between frames.
+- The character rests on its curled lower arms, and uses the two upper arms like hands. It is the same size in every frame and rests on the same ground line in each row, in the middle of its cell. It keeps clear empty space on all four sides, so nothing touches or crosses into the next cell.
+- It faces the viewer, as in the picture, unless a frame says otherwise. A tail, or anything else seen on one side of the body in the picture, stays on that same side in every frame that faces the viewer. Correct anatomy: the right number of limbs, wings, fingers, eyes, ears and tails.
+- No text, no numbers, no letters, no question marks, no grid lines, no boxes, no shadows on the ground, no motion lines, no sparkles, no effects, no scenery. Only the character, and a prop only in the frames that name it. A prop looks the same in every frame that shows it. Things the frames only hint at, like "something", are never drawn.
+- Neighbouring frames change by a small, smooth step, like frames of hand-drawn animation.
+
+The 25 frames, left to right, top row first.
+Each row is one short move.
+Row 1, the child touches the screen: (1) resting, looking at the viewer with a small smile. (2) perks up, eyes wide, a happy surprise. (3) leans a little to the viewer's right, eyes looking down to that side at something small. (4) leans closer to it, curious, mouth a little open. (5) back to resting, eyes bright, small smile.
+Row 2, the child picks something up and it watches it go, only the head and eyes move: (6) looking down to the viewer's left. (7) looking up to the viewer's left. (8) looking straight up. (9) looking up to the viewer's right. (10) looking down to the viewer's right.
+Row 3, something lands in place and it nods: (11) resting, looking at the viewer. (12) head lifted a little, eyebrows up. (13) head dipped in a nod, eyes half closed, warm smile. (14) head lifted again, bigger smile. (15) one arm raised in a small, happy, open wave of approval.
+Row 4, try again, kindly, never sad: (16) resting, head tilted a little, thinking. (17) one arm on its chin, eyes looking up, thinking. (18) eyebrows up, a small new idea, mouth a little open. (19) one arm held out open toward the viewer, inviting, kind smile. (20) both arms held open, encouraging smile.
+Row 5, the child tickles it and it giggles: (21) resting, surprised, looking down at its own belly. (22) eyes squeezed shut, starting to laugh, shoulders up. (23) laughing with an open mouth, both arms on its belly. (24) laughing, leaning the other way, eyes shut. (25) happy, catching its breath, one eye open.

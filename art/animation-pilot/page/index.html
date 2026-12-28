@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three animals moving</title>
+<meta name="claude:search" content="Animation test page for the Wonderlings kids game. Three chibi animals, a gorilla, a monkey and a snow leopard, play their looping signature actions beside the original sprites, with a comparison of drawing the rest in the cloud or on a PC. Bright jungle and snow colours. Also known as the animation pilot or sprite test.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1d1530);--ink:light-dark(#2b1b4d,#f3ecff);--soft:light-dark(#5b4a80,#c9bbe6);--line:light-dark(#d9cdf0,#4a3b6e);--hit:light-dark(#e2553b,#ff9076)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:21px;line-height:1.2}
+p{margin:.5em 0 0;max-width:66ch}
+.in{max-width:1180px;margin:0 auto;padding:0 20px}
+header{background:#5a2e9e;color:#fff;padding:36px 0 30px}
+.animal{position:relative;overflow:hidden;padding:26px 0 40px;color:#23143f}
+.animal::before{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:var(--g);border-radius:50% 50% 0 0/26px 26px 0 0}
+.a1{background:#bfe8f2;--g:#7cc65a}.a2{background:#ffe48a;--g:#f0b03c}.a3{background:#a9c6f0;--g:#f4f9ff}
+:root[data-theme=dark] .a1{background:#7fc3d4;--g:#4f9a37}:root[data-theme=dark] .a2{background:#f2c95a;--g:#c98a22}:root[data-theme=dark] .a3{background:#7f9fd6;--g:#d5e2f6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .a1{background:#7fc3d4;--g:#4f9a37}:root:not([data-theme=light]) .a2{background:#f2c95a;--g:#c98a22}:root:not([data-theme=light]) .a3{background:#7f9fd6;--g:#d5e2f6}}
+.row{position:relative;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;align-items:end}
+.loop{display:block;width:100%;height:auto;max-height:560px;object-fit:contain;object-position:bottom}
+.side{background:#fff;border-radius:22px;padding:18px 20px 20px;color:#23143f}
+.side img{display:block;width:150px;height:150px;object-fit:contain;margin:0 auto 4px}
+.side small{display:block;text-align:center;font-size:14px;color:#5b4a80;margin-bottom:10px}
+ol{margin:10px 0 0;padding-left:1.3em}li{margin:.25em 0}
+main section.plain{padding:46px 0 10px}
+.bars{display:grid;gap:18px;margin-top:20px;max-width:900px}
+.bar b{display:block;font-family:"Baloo 2",Nunito,sans-serif;font-size:20px}
+.bar i{display:block;height:30px;border-radius:15px;background:#5a2e9e;min-width:12px}
+.bar.cloud i{background:var(--hit)}
+.bar span{color:var(--soft);font-size:15px}
+table{border-collapse:collapse;width:100%;margin-top:18px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-top:2px solid var(--line)}
+thead th{border-top:0;font-family:"Baloo 2",Nunito,sans-serif;font-size:19px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;margin-top:20px}
+.two img{display:block;width:100%;height:auto;background:#fff;border-radius:18px}
+.note{color:var(--soft);font-size:15px}
+button{font:700 16px Nunito,sans-serif;min-height:44px;padding:0 20px;border:0;border-radius:22px;background:#ffd84a;color:#2b1b4d;margin-top:16px;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+footer{padding:26px 0 50px}
+@media(max-width:760px){.row,.two{grid-template-columns:minmax(0,1fr)}.animal::before{height:58%}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-top:2px solid var(--line)}.stack th,.stack td{display:block;border:0;padding:2px 0}.stack td::before{content:attr(data-l) ": ";font-weight:700}}
+</style></head><body>
+<header><div class="in">
+<h1>Three animals, moving, with the PC off</h1>
+<p>The gorilla and the monkey start from your game's own sprites. The snow leopard had no art at all until this test. Each one plays its signature action from the review list and then loops.</p>
+<button id="pause" type="button">Pause the animals</button>
+</div></header>
+<main>
+<section class="animal a1"><div class="in row">
+<img class="loop" data-n="atlas" src="img/atlas.webp" width="576" height="480" alt="Purple gorilla lifts a bundle of bamboo onto his tower, then thumps his chest with sparkle rings">
+<div class="side"><img src="img/atlas-original.webp" alt="The game's current gorilla sprite"><small>Your sprite today</small>
+<h2>Atlas</h2><h3>Gentle chest thump</h3>
+<ol><li>Lifts a bamboo bundle onto his tower</li><li>Looks it up and down</li><li>Thumps his chest, with sparkle rings</li><li>Leaves drift down and he gives a thumbs-up</li></ol>
+<p class="note">4.7 seconds, from 7 painted poses</p></div>
+</div></section>
+<section class="animal a2"><div class="in row">
+<img class="loop" data-n="beaker" src="img/beaker.webp" width="512" height="608" alt="Orange monkey in a lab coat juggles three bananas and catches one with his tail">
+<div class="side"><img src="img/beaker-original.webp" alt="The game's current monkey sprite"><small>Your sprite today</small>
+<h2>Beaker</h2><h3>Banana juggle</h3>
+<ol><li>Takes three bananas from the basket</li><li>Juggles them, tongue out</li><li>Catches one with his curly tail</li><li>Drops them all back with a big grin</li></ol>
+<p class="note">5 seconds, from 3 painted poses</p></div>
+</div></section>
+<section class="animal a3"><div class="in row">
+<img class="loop" data-n="luna" src="img/luna.webp" width="656" height="480" alt="Snow leopard kitten pats a snowball, watches it roll and stops it with her big spotted tail">
+<div class="side"><h2>Luna</h2><h3>Snowball roll and tail catch</h3>
+<ol><li>Pats a snowball off the bank</li><li>Watches it roll past and grow</li><li>Stops it with her big fluffy tail</li><li>Sends it back, wraps up and purrs</li></ol>
+<p class="note">5.3 seconds, from 6 painted pictures. There was no sprite to compare with. She sits still where the list has her walk after the snowball.</p></div>
+</div></section>
+
+<section class="plain"><div class="in">
+<h2>Painting a few poses beats painting every frame</h2>
+<p>Pictures needed for the idle routine and signature action of the other 64 animals. The code does the movement in between.</p>
+<div class="bars">
+<div class="bar"><b>1,111 pictures</b><i style="width:100%"></i><span>The PC plan: every frame painted, counted from the review list at its 2 frames a second</span></div>
+<div class="bar cloud"><b>About 600 pictures</b><i style="width:54%"></i><span>This method, an estimate: about 3 pose sheets for each of the 12 drawn animals, and about 11 pictures for each of the 52 undrawn ones</span></div>
+</div>
+<table class="stack"><thead><tr><th></th><th>Cloud</th><th>Your PC</th></tr></thead><tbody>
+<tr><th scope="row">Same character in every pose</th><td data-l="Cloud">Yes. Fur colour strayed by 2.9 at most (measured).</td><td data-l="Your PC">Less steady. In today's sprites it strays by up to 20 (measured on the same scale, where about 2 is the smallest shift an eye can see).</td></tr>
+<tr><th scope="row">Smoothness</th><td data-l="Cloud">24 frames a second</td><td data-l="Your PC">2 painted frames a second in the current plan</td></tr>
+<tr><th scope="row">Time</th><td data-l="Cloud">Not timed in this test</td><td data-l="Your PC">15 to 30 seconds a picture, an estimate from the runbook. Not measured.</td></tr>
+</tbody></table>
+<p class="note">The 14 lands were not part of this test.</p>
+</div></section>
+
+<section class="plain"><div class="in"><h2>What needs a careful eye</h2>
+<div class="two">
+<div><img src="img/reject.jpg" alt="Rejected snow leopard picture with an extra leg"><h3 style="margin-top:12px">Some pictures come back wrong</h3><p>This one gave Luna a fifth leg, so I threw it out and asked again. Expect a few of these per animal, which is why every picture has to be looked at.</p></div>
+<div><img src="img/drift.webp" alt="Current game sprites of the gorilla and monkey, changing colour between poses"><h3 style="margin-top:12px">The game's current sprites change colour</h3><p>In each row, the second picture is a celebration pose and the others are resting or talking. The gorilla turns brighter purple and the monkey turns redder. The new poses match the resting sprite.</p></div>
+</div></div></section>
+</main>
+<footer><div class="in note">Made December 25, 2026. Each animal also has a sprite sheet that Godot or the web app can use.</div></footer>
+<script>{
+const b=document.getElementById('pause'),im=[...document.querySelectorAll('.loop')];let on=true;
+const set=v=>{on=v;im.forEach(i=>i.src=`img/${i.dataset.n}${v?'':'-still'}.webp`);b.textContent=v?'Pause the animals':'Play the animals'};
+b.addEventListener('click',()=>set(!on));
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)set(false);
+}</script>
+</body></html>

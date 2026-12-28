@@ -1,0 +1,17 @@
+Make one sprite sheet for a children's learning game: a grid of exactly 5 columns and 5 rows, 25 frames, on a fully transparent background.
+The attached picture is the character: a brown speckled roadrunner with a blue feather crest, an orange beak, a cream belly, a long brown tail and thin orange legs. Every frame shows this same character, drawn in the same style as the picture: chibi, big head, soft painted shading, warm dark brown outline of even thickness, glossy eyes.
+
+Rules for every frame
+- Same character every time: same colours, same markings, same clothes and accessories, same proportions, same head size, same outline. Nothing is added or lost between frames.
+- The character stands on its two bird feet. Its two wings work like arms, with feather tips like fingers. It never has arms or hands. It is the same size in every frame and rests on the same ground line in each row, in the middle of its cell. It keeps clear empty space on all four sides, so nothing touches or crosses into the next cell.
+- It faces the viewer, as in the picture, unless a frame says otherwise. A tail, or anything else seen on one side of the body in the picture, stays on that same side in every frame that faces the viewer. Correct anatomy: the right number of limbs, wings, fingers, eyes, ears and tails.
+- No text, no numbers, no letters, no question marks, no grid lines, no boxes, no shadows on the ground, no motion lines, no sparkles, no effects, no scenery. Only the character, and a prop only in the frames that name it. A prop looks the same in every frame that shows it. Things the frames only hint at, like "something", are never drawn.
+- Neighbouring frames change by a small, smooth step, like frames of hand-drawn animation.
+
+The 25 frames, left to right, top row first.
+Each row is one short move.
+Row 1, pointing with one wing, eyes looking where it points: (1) pointing to the viewer's left. (2) pointing up to the viewer's left. (3) pointing straight up. (4) pointing up to the viewer's right. (5) pointing to the viewer's right.
+Row 2, giving a hint: (6) resting, looking down at something in front of it, thinking. (7) one wing on its chin, eyes up. (8) one wing raised, eyebrows up: an idea. (9) leans in, one wing beside its mouth, sharing a secret. (10) nods, warm smile.
+Row 3, your turn: (11) resting, looking at the viewer. (12) one wing on its own chest. (13) that wing moves out toward the viewer, open. (14) both wings held out toward the viewer, inviting. (15) both wings together in front of it, waiting, kind smile.
+Row 4, waiting patiently while the child thinks: (16) resting, calm, looking down at something in front of it. (17) head tilted to one side, curious. (18) leans to the other side, humming. (19) looks at the viewer, eyebrows up, encouraging. (20) small nod, no hurry.
+Row 5, writing in its notebook: (21) holds a small closed blue notebook. (22) opens the notebook, a yellow pencil in the other wing. (23) writes, looking down at the page. (24) writes, tongue out a little, concentrating. (25) holds the open blank notebook out to the viewer, proud.

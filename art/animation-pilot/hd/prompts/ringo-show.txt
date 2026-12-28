@@ -1,0 +1,17 @@
+Make one sprite sheet for a children's learning game: a grid of exactly 5 columns and 5 rows, 25 frames, on a fully transparent background.
+The attached picture is the character: a tan and brown ringtail with big ears, white eyebrows, dark eye patches, dark paws and a long black and cream ringed tail. Every frame shows this same character, drawn in the same style as the picture: chibi, big head, soft painted shading, warm dark brown outline of even thickness, glossy eyes.
+
+Rules for every frame
+- Same character every time: same colours, same markings, same clothes and accessories, same proportions, same head size, same outline. Nothing is added or lost between frames.
+- The character sits upright on its haunches with its front paws free to move, as in the picture. It is the same size in every frame and rests on the same ground line in each row, in the middle of its cell. It keeps clear empty space on all four sides, so nothing touches or crosses into the next cell.
+- It faces the viewer, as in the picture, unless a frame says otherwise. A tail, or anything else seen on one side of the body in the picture, stays on that same side in every frame that faces the viewer. Correct anatomy: the right number of limbs, wings, fingers, eyes, ears and tails.
+- No text, no numbers, no letters, no question marks, no grid lines, no boxes, no shadows on the ground, no motion lines, no sparkles, no effects, no scenery. Only the character, and a prop only in the frames that name it. A prop looks the same in every frame that shows it. Things the frames only hint at, like "something", are never drawn.
+- Neighbouring frames change by a small, smooth step, like frames of hand-drawn animation.
+
+The 25 frames, left to right, top row first.
+Each row is one short move.
+Row 1, welcome: (1) leans forward, eyes wide, delighted. (2) both front paws go up, big open smile. (3) waves with one front paw, tilted to one side. (4) waves with the same front paw, tilted to the other side. (5) opens both front paws for a hug, eyes happily closed.
+Row 2, showing how, step by step: (6) one front paw reaches to the viewer's left and picks something up, the thing itself is not drawn. (7) that front paw moves across in front of its chest. (8) the front paw lowers on the viewer's right. (9) the front paw opens and lets go, eyes on the spot. (10) looks at the viewer, that front paw still open: see?.
+Row 3, a slow calm breath, part one: (11) calm, both front paws on its belly, eyes open. (12) eyes closing, starting to breathe in. (13) breathing in slowly, chest rising, eyes closed. (14) full breath, shoulders up, peaceful. (15) holds the breath, peaceful smile.
+Row 4, a slow calm breath, part two: (16) starts to breathe out, mouth a little rounded. (17) breathing out slowly, shoulders dropping. (18) almost empty, relaxed. (19) relaxed, eyes opening, soft smile. (20) one front paw on its heart, looking kindly at the viewer.
+Row 5, you can do it: (21) resting, looking at the viewer, warm. (22) leans forward a little, eyebrows up. (23) one front paw lifted, a small brave cheer. (24) that front paw goes up high, bright smile. (25) both front paws up in an open cheer.

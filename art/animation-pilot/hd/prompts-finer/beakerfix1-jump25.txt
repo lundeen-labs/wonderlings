@@ -1,0 +1,17 @@
+Make one sprite sheet for a children's learning game: a grid of exactly 5 columns and 5 rows, 25 frames, on a fully transparent background.
+The attached picture shows the character in pairs of poses: a small orange monkey with a big round head, a tuft of hair, round ears, a peach face, round goggles with orange lenses pushed up on the forehead, an open white lab coat and one long curled tail. Every frame shows this same character, drawn in the same style as the picture: chibi, big head, soft painted shading, warm dark brown outline of even thickness, glossy eyes.
+
+Rules for every frame
+- Same character every time: same colours, same markings, same clothes and accessories, same proportions, same head size, same outline. Nothing is added or lost between frames.
+- The character stands on two short legs. It is the same size in every frame and rests on the same ground line in each row, in the middle of its cell. It keeps clear empty space on all four sides, so nothing touches or crosses into the next cell.
+- It faces the viewer, as in the picture, unless a frame says otherwise. A tail, or anything else seen on one side of the body in the picture, stays on that same side in every frame that faces the viewer. Correct anatomy: the right number of limbs, wings, fingers, eyes, ears and tails.
+- No text, no numbers, no letters, no question marks, no grid lines, no boxes, no shadows on the ground, no motion lines, no sparkles, no effects, no scenery. Only the character, and a prop only in the frames that name it. A prop looks the same in every frame that shows it. Things the frames only hint at, like "something", are never drawn.
+- Neighbouring frames change by a small, smooth step, like frames of hand-drawn animation.
+
+The 25 frames, left to right, top row first.
+These are in-between drawings for hand-drawn animation. The attached picture has one pair of poses in each row: start on the left, end on the right. Every limb travels in a natural arc from its start to its end, passing through every height in between, and the body, face and tail change a little at a time. No limb is ever doubled or faded.
+Row 1: five drawings between the left pose and the right pose of row 1 of the attached picture, one sixth of the way, two sixths, three, four and five sixths. The first looks almost like the left pose, the last almost like the right pose.
+Row 2: five drawings between the left pose and the right pose of row 2 of the attached picture, one sixth of the way, two sixths, three, four and five sixths. The first looks almost like the left pose, the last almost like the right pose.
+Row 3: five drawings between the left pose and the right pose of row 3 of the attached picture, one sixth of the way, two sixths, three, four and five sixths. The first looks almost like the left pose, the last almost like the right pose.
+Row 4: five drawings between the left pose and the right pose of row 4 of the attached picture, one sixth of the way, two sixths, three, four and five sixths. The first looks almost like the left pose, the last almost like the right pose.
+Row 5: five drawings between the left pose and the right pose of row 5 of the attached picture, one sixth of the way, two sixths, three, four and five sixths. The first looks almost like the left pose, the last almost like the right pose.
