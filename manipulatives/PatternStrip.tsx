@@ -35,7 +35,6 @@ function PatternBoard({ activity, reducedMotion, calmMode, celebrating, onUntouc
   const unit = activity.unit;
   const letters = patternLetters(unit);
   const layout = patternLayout(activity);
-  const plain = false;
   const said = level === "abstract" ? "letter tiles" : "feathers, berries, flowers and leaves";
   return (
     <>
@@ -54,8 +53,8 @@ function PatternBoard({ activity, reducedMotion, calmMode, celebrating, onUntouc
         pieceCaption={level === "abstract" ? (e) => letters.get(pieceOfEntity(e) ?? unit[0]) : undefined}
         decor={
           <g>
-            <Canopy x={0} y={0} w={layout.width} h={layout.height} pictorial={plain} />
-            <Branch branches={layout.branches} pictorial={plain} />
+            <Canopy x={0} y={0} w={layout.width} h={layout.height} pictorial={false} />
+            <Branch branches={layout.branches} pictorial={false} />
           </g>
         }
         decorBounds={{ x: -8, y: -16, w: layout.width + 16, h: layout.height + 20 }}

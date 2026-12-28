@@ -155,14 +155,6 @@ export function storyFor(activity: Activity, level: CpaLevel = "concrete"): Stor
           pieces: "bamboo shoots",
         };
       }
-      if (activity.layout === "chain") {
-        return {
-          ask: `Ooh! A barrel of monkeys! Hook ${n} ${plural(n, "monkey", "monkeys")} onto the branch!`,
-          icon: "🐒",
-          prop: "monkey",
-          pieces: "monkeys",
-        };
-      }
       return {
         ask: `Ooh, bananas! Put ${n} ${plural(n, "banana", "bananas")} in my basket!`,
         icon: "🍌",
@@ -349,7 +341,6 @@ export function praiseFor(activity: Activity, firstTry: boolean, level: CpaLevel
     case "ten_frame_build": {
       const n = activity.target;
       if (n > 10) return `${lead}You filled the crates with ${n} bamboo shoots, one at a time!`;
-      if (activity.layout === "chain") return `${lead}You hooked ${n} ${plural(n, "monkey", "monkeys")}, one at a time!`;
       return `${lead}You put in ${n} ${plural(n, "banana", "bananas")}, one at a time!`;
     }
     case "make_ten":
