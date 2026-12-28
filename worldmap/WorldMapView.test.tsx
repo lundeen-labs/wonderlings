@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import WorldMapView, { EXTRA_STATIONS } from "./WorldMapView";
+import WorldMapView, { EXTRA_STATIONS, startStation } from "./WorldMapView";
 import { CANOPY_LANDSCAPE, CANOPY_PORTRAIT } from "./journey";
 import { REGIONS } from "../rewards/catalog";
 import { landById, livePlaces } from "../story/lands"; // the Jungle's places, to match the stations
@@ -146,6 +146,27 @@ describe("WorldMapView", () => {
     renderMap({}, { returnTo: "jaguar_rocks" });
     expect(screen.getByTestId("world-map")).toHaveAttribute("data-zone", "canopy");
     expect(screen.getByTestId("region-jaguar_rocks")).toBeInTheDocument();
+  });
+
+  it("every station shows its jungle guide from the cast", () => {
+    renderMap({});
+    const guides: Record<string, string> = { number_meadow: "beaker", fact_forest: "rhythm", place_valley: "atlas", balance_bay: "pixel" };
+    for (const [id, animal] of Object.entries(guides)) {
+      const card = screen.getByTestId(`region-${id}`);
+      expect(card.querySelector(`[data-testid="character"][data-animal="${animal}"]`)).not.toBeNull();
+    }
+  });
+
+  it("the map starts on the first open station that is not finished", () => {
+    expect(startStation({})).toBe("number_meadow");
+    expect(
+      startStation({
+        "number_sense.count": known,
+        "number_sense.cardinality": known,
+        "number_sense.compare": known,
+      }),
+    ).toBe("fact_forest");
+    expect(startStation({}, true)).toBe("number_meadow");
   });
 
   it("does not show Newton the elephant by default on the Jungle map or header", () => {
