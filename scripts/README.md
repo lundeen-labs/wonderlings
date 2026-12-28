@@ -5,7 +5,7 @@ Automation utilities for bundle budgeting, coding standards & SOLID verification
 ## Inventory
 
 - **Quality & Standards**: `check-bundle-budget.mjs`, `check-standards.mjs`, `check-standards.d.mts`, `check-standards.test.ts`, `check-commit-msg.mjs`, `check-commit-msg.d.mts`, `setup-hooks.mjs`, `setup-hooks.d.mts`, `verify-fast.mjs`
-- **Cross-Engine Data & Asset Export**: `export-godot-data.ts`, `godot-data.ts`, `godot-data.test.ts`, `godot-lands.ts`, `godot-lands.test.ts`, `sync-godot-assets.mjs`, `sync-ai-studio-preview.mjs`
+- **Cross-Engine Data & Asset Export**: `export-godot-data.ts`, `godot-data.ts`, `godot-data.test.ts`, `godot-lands.ts`, `godot-lands.test.ts`, `sync-godot-assets.mjs`, `sync-web-land-motion.mjs`, `sync-ai-studio-preview.mjs`
 - **Pipeline Subfolders**: `layers/`, `mobile/`, `music/`, `narration/`, `previews/`, `sfx/`, `sprites/`, `trellis/`
 
 ## Tried, Superseded & Do-Not-Duplicate
@@ -15,6 +15,7 @@ Automation utilities for bundle budgeting, coding standards & SOLID verification
 ## Progress Log
 
 ### 2026-12-28
+- Added `sync-web-land-motion.mjs` (`npm run motion:sync`) to copy Godot's 15 approved moving-land runtime packs (`107` files, `~7.6 MB`) into `public/motion/lands/`, and updated `sync-ai-studio-preview.mjs` to auto-sync calm cadence constants (`IDLE_LOOP_MS`, `GESTURE_FIRST_MS`, `GESTURE_EVERY_MS`, `BLINK_GAPS_MS`) onto preview overrides while keeping `public/motion/lands/` out of the `< 1,000`-file mirror.
 - Added `sync-ai-studio-preview.mjs` (`npm run preview:sync`) to sync `main` cleanly onto the `652`-file `ai-studio/preview` branch and mirror it to `lundeen-labs/wonderlings-preview` (`refs/heads/main`) for Google AI Studio imports (supports `--dry-run`).
 
 ### 2026-12-27

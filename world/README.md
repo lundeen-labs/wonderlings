@@ -14,6 +14,7 @@ Continent-scale World map and individual Land screens connecting all 14 lands vi
 ## Progress Log
 
 ### 2026-12-28
+- Wired `motionLandId={map.landId}` into `LandPainting.tsx` (enabling Godot-parity moving-land WebGL2 packs across all 13 outer painted lands) and expanded `landMaps.test.ts` with portrait phone viewports (`360x480`, `390x620`) and explicit `LAND_GROUND_NUDGE` offset assertions.
 - Ported all 22 Godot solid-ground animal placement nudges (`LAND_GROUND_NUDGE` in `landMaps.ts`, leaving `land-maps.json` untouched so Godot never double-applies them) so outer-land guides stand solidly on decks, rocks, grass, and paths instead of railings or water.
 - Switched `LandView.tsx` to keep all painted lands rendered as living painted habitat maps on every viewport (removing portrait card-grid fallbacks), added `layout="strip"` docked travel strip to `Signposts.tsx`, stacked `WorldView.tsx` headers clear of the sound button on portrait/short viewports, added optional `bannerPx` to `landMaps.ts`, and upgraded `LandPainting.tsx` with `footDropPx`, two-layer multiply contact shadows, and collision-free mobile `labelOffset` cards (`LandView.test.tsx`).
 

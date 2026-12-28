@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { openWarmUp, openWorldMap, passGate, placeByKeyboard } from "./helpers";
+import { openWarmUp, openWorldMap, passGate } from "./helpers";
 
 test.describe("first launch warm-up", () => {
   test("skipping it lands on the map, and it does not come back on the next launch", async ({ page }) => {
@@ -18,30 +18,21 @@ test.describe("first launch warm-up", () => {
   });
 });
 
-test.describe("free play", () => {
-  test("placing berries updates the live count, and Clear empties the board", async ({ page }) => {
+test.describe("home screen navigation", () => {
+  test("omits removed pills and keeps zone switch and Settings cogwheel working", async ({ page }) => {
     await openWorldMap(page);
-    await page.getByTestId("open-sandbox").click();
-    await page.getByTestId("sandbox-pick-ten_frame").click();
-    const caption = page.getByTestId("sandbox-caption");
-    await expect(caption).toBeVisible();
-    const before = await caption.innerText();
+    await expect(page.getByTestId("open-sandbox")).toHaveCount(0);
+    await expect(page.getByTestId("open-collection")).toHaveCount(0);
+    await expect(page.getByTestId("open-journal")).toHaveCount(0);
+    await expect(page.getByTestId("jungle-host")).toHaveCount(0);
 
-    await placeByKeyboard(page, 2);
-    await expect(caption).not.toHaveText(before);
-    await expect(caption).toContainText("2");
+    await page.getByTestId("toggle-jungle-zone").click();
+    await expect(page.getByTestId("world-map")).toHaveAttribute("data-zone", "canopy");
 
-    await page.getByTestId("sandbox-clear").click();
-    await expect(caption).toHaveText(before);
-    await expect(page.locator('[data-snap-id][aria-label*="filled"]')).toHaveCount(0);
-  });
-
-  test("free play never offers a Done button, so nothing is graded", async ({ page }) => {
-    await openWorldMap(page);
-    await page.getByTestId("open-sandbox").click();
-    await page.getByTestId("sandbox-pick-make_ten").click();
-    await expect(page.getByTestId("sandbox")).toBeVisible();
-    await expect(page.getByRole("button", { name: /done/i })).toHaveCount(0);
+    const settings = page.getByTestId("open-settings");
+    await expect(settings).toHaveAccessibleName("Settings");
+    await settings.click();
+    await expect(page.getByTestId("parental-gate")).toBeVisible();
   });
 });
 
@@ -69,14 +60,5 @@ test.describe("the story", () => {
     await page.reload();
     await expect(page.getByTestId("world-map")).toBeVisible();
     await expect(page.getByTestId("story-moment")).toHaveCount(0);
-  });
-
-  test("the journal shows the jungle's places and the lands to come", async ({ page }) => {
-    await openWorldMap(page);
-    await page.getByTestId("open-journal").click();
-    await expect(page.getByTestId("journal-land-jungle")).toBeVisible();
-    // The journal shows one land at a time: walk the ▶ arrow until the Sky's page is open (bounded by the 14 lands).
-    for (let i = 0; i < 14 && (await page.getByTestId("journal-tab-sky").count()) === 0; i++) await page.getByTestId("journal-next-land").click();
-    await expect(page.getByTestId("journal-land-sky")).toContainText("Coming soon"); // the Sky is not built yet
   });
 });

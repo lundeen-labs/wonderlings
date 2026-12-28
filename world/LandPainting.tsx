@@ -71,6 +71,7 @@ export function LandBackdrop({
         ripplesRef={ripplesRef}
         gustRef={gustRef}
         habitats={habitats}
+        motionLandId={map.landId}
         fallback={
           // Before the first GPU frame, and where WebGL2 is missing: the painting itself, placed the same way.
           <img src={src} alt="" draggable={false} fetchPriority="high" style={placed ? { position: "absolute", left: placed.left, top: placed.top, width: placed.width, height: placed.height, maxWidth: "none" } : { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />

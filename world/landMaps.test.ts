@@ -53,6 +53,8 @@ describe("land maps", () => {
         [1280, 720], // a laptop
         [1024, 700], // a tablet held sideways
         [740, 330], // a phone held sideways
+        [390, 620], // a portrait phone stage
+        [360, 480], // a compact portrait phone stage
       ]) {
         const r = landPlacement(map, w, h, insets); // where the painting goes
         const scale = r.width / map.width; // CSS px per painting pixel
@@ -66,6 +68,21 @@ describe("land maps", () => {
           expect(y, `${id} ${w}x${h}`).toBeLessThanOrEqual(h - insets.bottom + 0.5); // the feet clear the bottom arrows
         }
       }
+    }
+  });
+
+  it("applies the 22 Godot solid-ground animal placement nudges without altering land-maps.json", () => {
+    const rawMaps = maps as unknown as Record<string, { stages: Record<string, { x: number; y: number }> }>;
+    const checks: [string, string, number, number][] = [
+      ["reef", "kelp_forest", 0, -24],
+      ["wetlands", "weather_tower", 100, 158],
+      ["desert", "oasis", 45, 40],
+      ["town", "picture_match_market", -66, 0],
+    ];
+    for (const [landId, placeId, dx, dy] of checks) {
+      const base = rawMaps[landId].stages[placeId];
+      const nudged = landMap(landId)?.stages[placeId];
+      expect(nudged, `${landId}.${placeId}`).toEqual({ x: base.x + dx, y: base.y + dy });
     }
   });
 

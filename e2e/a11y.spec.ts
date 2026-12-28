@@ -6,7 +6,6 @@ import {
   openWarmUp,
   openWorldMap,
   passGate,
-  pickSandboxBoard, // opens a free-play board through the paged picker
   placeByKeyboard,
   pressDoneByKeyboard,
   startNumberMeadow,
@@ -36,10 +35,13 @@ test.describe("accessibility: axe, WCAG 2.1 A and AA", () => {
     await expectNoViolations(page);
   });
 
-  test("the collection", async ({ page }) => {
+  test("the world map and Coral Reef", async ({ page }) => {
     await openWorldMap(page);
-    await page.getByTestId("open-collection").click();
-    await expect(page.getByTestId("collection")).toBeVisible();
+    await page.getByTestId("globe-button").click();
+    await expect(page.getByTestId("world-view")).toBeVisible();
+    await expectNoViolations(page);
+    await page.getByTestId("land-reef").click();
+    await expect(page.getByTestId("land-view")).toBeVisible();
     await expectNoViolations(page);
   });
 
@@ -73,16 +75,6 @@ test.describe("accessibility: axe, WCAG 2.1 A and AA", () => {
     await openWarmUp(page);
     await page.getByTestId("placement-start").click();
     await expect(page.getByTestId("placement-board")).toBeVisible();
-    await expectNoViolations(page);
-  });
-
-  test("the free-play picker and a free-play board", async ({ page }) => {
-    await openWorldMap(page);
-    await page.getByTestId("open-sandbox").click();
-    await expect(page.getByTestId("sandbox-picker")).toBeVisible();
-    await expectNoViolations(page);
-    await pickSandboxBoard(page, "base_ten"); // the base-ten board, paging the picker on a phone
-    await expect(page.getByTestId("sandbox")).toBeVisible();
     await expectNoViolations(page);
   });
 

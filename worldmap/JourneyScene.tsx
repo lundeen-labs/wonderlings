@@ -163,6 +163,7 @@ export function MapBackdrop({
         ripplesRef={activeRipplesRef}
         gustRef={activeGustRef}
         habitats={habitats}
+        motionLandId={layout.art === "landscape" ? "jungle" : layout.art === "canopy" ? "canopy" : undefined}
         fallback={
           <img
             src={mapUrl(layout)}

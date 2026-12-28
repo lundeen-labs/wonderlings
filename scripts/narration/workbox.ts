@@ -52,6 +52,24 @@ const SPRITES_ROUTE: NonNullable<WorkboxOptions["runtimeCaching"]>[number] = {
   },
 };
 
+/** Godot-parity moving-land packs (flow/sway/wave masks, plates, atlases, gears), cached per visited land. */
+const LAND_MOTION_ROUTE: NonNullable<WorkboxOptions["runtimeCaching"]>[number] = {
+  urlPattern: ({ url }) => /\/motion\/lands\/.+\.(webp|png|json)$/.test(url.pathname),
+  handler: "CacheFirst",
+  options: {
+    cacheName: "land-motion",
+    cacheableResponse: { statuses: [200] },
+    expiration: { maxEntries: 150, purgeOnQuotaError: true },
+    plugins: [
+      {
+        // Reject SPA index.html 200 catch-all responses so missing motion packs never poison offline cache.
+        cacheWillUpdate: async ({ response }: { response: Response }) =>
+          response.status === 200 && !/^text\/html/i.test(response.headers.get("content-type") ?? "") ? response : null,
+      },
+    ],
+  },
+};
+
 /** Music and nature sounds (docs/plans/specs/audio-music-sfx.md section 3.4): content-hashed files per land. */
 const MUSIC_CACHE = "music";
 /** One encoding is 139 files today (15 soundscapes x their stems, areas and cues); old hashes are evicted. */
@@ -61,7 +79,7 @@ export function narrationWorkbox(audioEnabled: boolean): WorkboxOptions {
   if (!audioEnabled) {
     return {
       globPatterns: APP_SHELL_GLOBS,
-      runtimeCaching: [SPRITES_ROUTE],
+      runtimeCaching: [SPRITES_ROUTE, LAND_MOTION_ROUTE],
     };
   }
   return {
@@ -69,6 +87,7 @@ export function narrationWorkbox(audioEnabled: boolean): WorkboxOptions {
     globPatterns: [...APP_SHELL_GLOBS, "audio/narration.json", "audio/narration-mouth.json", "audio/music/manifest.json"],
     runtimeCaching: [
       SPRITES_ROUTE,
+      LAND_MOTION_ROUTE,
       {
         // The narration sprite in either encoding.
         urlPattern: ({ url }) => /\/audio\/narration\.(webm|mp3)$/.test(url.pathname),

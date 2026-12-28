@@ -17,6 +17,7 @@ import { type ReactNode, type RefObject, useEffect, useLayoutEffect, useRef, use
 import { type BiomeId, biomeFor, computeAmbientGust } from "./biomes";
 import { LIVING_FRAG, LIVING_VERT } from "./biomeShader";
 import type { HabitatAnchor, WorldRipple } from "./habitat";
+import type { LandMotionRenderer } from "./landMotionEngine";
 
 /** Where a painting is drawn, in CSS pixels of the box it fills. */
 export interface PaintRect {
@@ -44,6 +45,8 @@ export interface LivingPaintingProps {
   ripplesRef?: RefObject<readonly WorldRipple[]>;
   gustRef?: RefObject<number>;
   habitats?: readonly HabitatAnchor[];
+  /** Optional Godot-parity moving-land pack id (lazy-loaded from `public/motion/lands/<id>/`). */
+  motionLandId?: string;
   fallback: ReactNode;
 }
 
@@ -103,11 +106,13 @@ export function LivingPainting({
   ripplesRef,
   gustRef,
   habitats,
+  motionLandId,
   fallback,
 }: LivingPaintingProps) {
   const boxRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [live, setLive] = useState(false);
+  const [motionLive, setMotionLive] = useState(false);
   // The latest placement and settings, read by the draw loop without restarting it.
   const state = useRef({ rect, pad, aspect, still, calm, biome, ripplesRef, gustRef, habitats });
   state.current = { rect, pad, aspect, still, calm, biome, ripplesRef, gustRef, habitats };
@@ -166,7 +171,25 @@ export function LivingPainting({
     g.uniform1i(u("uMask"), 1);
 
     const rippleBuf = new Float32Array(16);
+    const tapBuf = new Float32Array(16);
     const habitatBuf = new Float32Array(32);
+    let landMotion: LandMotionRenderer | null = null;
+    setMotionLive(false);
+
+    if (motionLandId) {
+      import("./landMotionEngine")
+        .then((mod) => mod.loadLandMotion(g, motionLandId, import.meta.env.BASE_URL))
+        .then((renderer) => {
+          if (disposed || !renderer) {
+            renderer?.dispose();
+            return;
+          }
+          landMotion = renderer;
+          setMotionLive(true);
+          redraw.current();
+        })
+        .catch(() => {});
+    }
 
     const fit = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -197,6 +220,16 @@ export function LivingPainting({
             height: c.height * (1 + 2 * s.pad.y),
           };
           g.viewport(0, 0, canvas.width, canvas.height);
+          // Re-bind the base bleed shader and textures before each draw (landMotion swaps programs/VAOs).
+          g.useProgram(prog);
+          g.bindVertexArray(null);
+          g.bindBuffer(g.ARRAY_BUFFER, buf);
+          g.enableVertexAttribArray(aPos);
+          g.vertexAttribPointer(aPos, 2, g.FLOAT, false, 0, 0);
+          g.activeTexture(g.TEXTURE0);
+          g.bindTexture(g.TEXTURE_2D, textures[0]);
+          g.activeTexture(g.TEXTURE1);
+          g.bindTexture(g.TEXTURE_2D, textures[1]);
           g.uniform2f(uView, canvas.width, canvas.height);
           g.uniform4f(uRect, r.left * dpr, r.top * dpr, r.width * dpr, r.height * dpr);
           g.uniform1f(uTime, tSec);
@@ -243,6 +276,32 @@ export function LivingPainting({
           }
 
           g.drawArrays(g.TRIANGLES, 0, 3);
+
+          // Overlay Godot's exact moving-land pipeline over the mirrored outer bleed when loaded.
+          if (landMotion) {
+            const covers =
+              c.left <= 1 && c.top <= 1 && c.left + c.width >= box.clientWidth - 1 && c.top + c.height >= box.clientHeight - 1;
+            const edgePx = covers ? 0 : 40;
+            tapBuf.fill(0);
+            if (!s.still && s.ripplesRef?.current?.length) {
+              const list = s.ripplesRef.current;
+              const startIdx = Math.max(0, list.length - 4);
+              for (let i = 0; i < list.length - startIdx; i++) {
+                const rp = list[startIdx + i];
+                const age = Math.max(0, (now - rp.startedAtMs) / 1000);
+                if (age < 2.2) {
+                  // Convert padded image UV to core `1664×928` map pixels.
+                  const mu = (rp.u * (1 + 2 * s.pad.x) - s.pad.x);
+                  const mv = (rp.v * (1 + 2 * s.pad.y) - s.pad.y);
+                  tapBuf[i * 4] = mu * 1664;
+                  tapBuf[i * 4 + 1] = mv * 928;
+                  tapBuf[i * 4 + 2] = age;
+                  tapBuf[i * 4 + 3] = rp.strength;
+                }
+              }
+            }
+            landMotion.draw(canvas.width, canvas.height, c, dpr, s.still ? 0 : tSec % 5040, edgePx, tapBuf);
+          }
         };
         const loop = (now: number) => {
           raf = 0;
@@ -282,11 +341,13 @@ export function LivingPainting({
       ro?.disconnect();
       // The context is left to the canvas: losing it here would break React's development remount,
       // which runs this effect again on the same canvas.
+      landMotion?.dispose();
+      landMotion = null;
       g.deleteProgram(prog);
       g.deleteBuffer(buf);
       for (const tex of textures) g.deleteTexture(tex);
     };
-  }, [src, maskSrc]);
+  }, [src, maskSrc, motionLandId]);
 
   // A new placement, biome, or motion change redraws at once (and restarts the loop).
   useLayoutEffect(() => {
@@ -294,7 +355,7 @@ export function LivingPainting({
   }, [rect?.left, rect?.top, rect?.width, rect?.height, still, calm, biome]);
 
   return (
-    <div ref={boxRef} aria-hidden="true" data-testid="living-painting" data-live={live ? "true" : "false"} style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
+    <div ref={boxRef} aria-hidden="true" data-testid="living-painting" data-live={live ? "true" : "false"} data-motion-engine={motionLive ? "godot-webgl2" : "biome-webgl2"} style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
       {!live && fallback}
       <canvas ref={canvasRef} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block", opacity: live ? 1 : 0 }} />
     </div>

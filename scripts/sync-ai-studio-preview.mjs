@@ -16,7 +16,7 @@
  */
 
 import { spawnSync } from "node:child_process";
-import { existsSync, readdirSync, rmSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const MAX_FILES = 1000;
@@ -96,10 +96,31 @@ if (lines("git", ["status", "--short"]).length > 0) {
 cleanupWorktree();
 run("git", ["worktree", "add", WORKTREE_REL, PREVIEW_BRANCH]);
 
+function syncCadenceConstants(mainRoot, previewRoot) {
+  const specs = [
+    { file: "game/characters/types.ts", names: ["IDLE_LOOP_MS"] },
+    { file: "game/characters/sprites.ts", names: ["GESTURE_FIRST_MS", "GESTURE_EVERY_MS", "BLINK_GAPS_MS"] },
+  ];
+  for (const { file, names } of specs) {
+    const srcText = readFileSync(path.join(mainRoot, file), "utf8");
+    const dstPath = path.join(previewRoot, file);
+    let dstText = readFileSync(dstPath, "utf8");
+    for (const name of names) {
+      const re = new RegExp(`^export const ${name}\\s*=.*$`, "m");
+      const match = srcText.match(re);
+      if (match && re.test(dstText)) {
+        dstText = dstText.replace(re, match[0]);
+      }
+    }
+    writeFileSync(dstPath, dstText, "utf8");
+  }
+}
+
 try {
   const keep = new Set(lines("git", ["ls-tree", "-r", "--name-only", "HEAD"], worktree));
   run("git", ["merge", "--no-commit", "--no-ff", "-X", "theirs", "main"], worktree, { allowFail: true });
   run("git", ["checkout", "HEAD", "--", ...PREVIEW_OVERRIDES], worktree);
+  syncCadenceConstants(root, worktree);
 
   const unmerged = lines("git", ["ls-files", "-u"], worktree).map((row) => row.split("\t")[1]).filter(Boolean);
   const allTracked = new Set([...lines("git", ["ls-files"], worktree), ...unmerged]);

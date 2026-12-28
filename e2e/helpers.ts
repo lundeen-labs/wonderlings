@@ -24,18 +24,6 @@ export async function openWorldMap(page: Page): Promise<void> {
 }
 
 /**
- * Open a free-play board from the picker. The picker shows as many cards as fit and pages the rest behind its
- * ▶ arrow (game/PagedGrid.tsx), so on a phone a later board is on a later page: press ▶ until the board's card
- * is on screen (at most once per board, so a missing board fails instead of looping), then tap it.
- */
-export async function pickSandboxBoard(page: Page, kind: string): Promise<void> {
-  const card = page.getByTestId(`sandbox-pick-${kind}`); // the board's card in the picker
-  await expect(page.getByTestId("sandbox-picker")).toBeVisible(); // the picker is open
-  for (let i = 0; i < 8 && !(await card.isVisible()); i++) await page.getByTestId("sandbox-grid-next").click(); // turn the page until the card shows
-  await card.click(); // open the board
-}
-
-/**
  * Start Banana Grove (region id number_meadow). A fresh browser context has an empty IndexedDB, and the session
  * picks its first item deterministically from the content (no randomness), so every run
  * opens the same first activity: a ten-frame ("Put N berries in my basket").

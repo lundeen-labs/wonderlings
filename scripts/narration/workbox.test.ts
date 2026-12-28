@@ -7,7 +7,7 @@ describe("narrationWorkbox", () => {
     expect(options.globPatterns).toEqual(["**/*.{js,css,html,woff2}", "sprites/pieces/**/*.webp"]);
     expect(options.globPatterns).not.toContain("sprites/**/*.webp");
     const routes = options.runtimeCaching ?? [];
-    expect(routes).toHaveLength(1);
+    expect(routes).toHaveLength(2);
     const sprites = routes[0];
     expect(sprites.handler).toBe("CacheFirst");
     expect(sprites.options?.cacheName).toBe("sprites");
@@ -48,7 +48,7 @@ describe("narrationWorkbox", () => {
     expect(options.globPatterns).toContain("audio/music/manifest.json");
     expect(options.globPatterns?.join(" ")).not.toMatch(/m4a|music\/\*\*/);
     const routes = options.runtimeCaching ?? [];
-    expect(routes).toHaveLength(3);
+    expect(routes).toHaveLength(4);
     const music = routes.find((r) => r.options?.cacheName === "music");
     expect(music).toBeDefined();
     if (!music) throw new Error("missing music route");
@@ -66,6 +66,22 @@ describe("narrationWorkbox", () => {
     const audio = new Response("bytes", { status: 200, headers: { "content-type": "audio/webm" } });
     expect(await plugin.cacheWillUpdate({ response: html })).toBeNull();
     expect(await plugin.cacheWillUpdate({ response: audio })).toBe(audio);
+  });
+
+  it("caches Godot-parity moving-land packs per visited land without HTML fallbacks", async () => {
+    const route = narrationWorkbox(false).runtimeCaching?.find((r) => r.options?.cacheName === "land-motion");
+    expect(route).toBeDefined();
+    expect(route?.handler).toBe("CacheFirst");
+    const matches = route?.urlPattern as (context: { url: URL }) => boolean;
+    expect(matches({ url: new URL("https://app.test/motion/lands/canyon/land.json") })).toBe(true);
+    expect(matches({ url: new URL("https://app.test/motion/lands/jungle/wave1.png") })).toBe(true);
+    expect(matches({ url: new URL("https://app.test/motion/lands/reef/plate.webp") })).toBe(true);
+    expect(matches({ url: new URL("https://app.test/sprites/reef/map.webp") })).toBe(false);
+    const plugin = route?.options?.plugins?.[0] as { cacheWillUpdate: (p: { response: Response }) => Promise<Response | null> };
+    const html = new Response("<html></html>", { status: 200, headers: { "content-type": "text/html" } });
+    const json = new Response("{}", { status: 200, headers: { "content-type": "application/json" } });
+    expect(await plugin.cacheWillUpdate({ response: html })).toBeNull();
+    expect(await plugin.cacheWillUpdate({ response: json })).toBe(json);
   });
 
   it("writes matchers the service worker can run on their own: no outer names", () => {

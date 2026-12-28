@@ -4,10 +4,13 @@ Browser-level Playwright specifications verifying play flows, responsive phone/t
 
 ## Inventory
 
-- **Specs**: `a11y.spec.ts`, `features.spec.ts`, `jungle-areas.spec.ts`, `living.spec.ts`, `no-cover.spec.ts`, `physics.spec.ts`, `play.spec.ts`, `privacy.spec.ts`, `reef.spec.ts`, `sound-offline.spec.ts`, `sound.spec.ts`, `treetops.spec.ts`, `visual.spec.ts`.
+- **Specs**: `a11y.spec.ts`, `features.spec.ts`, `jungle-areas.spec.ts`, `living.spec.ts`, `mobile-layout.spec.ts`, `no-cover.spec.ts`, `physics.spec.ts`, `play.spec.ts`, `privacy.spec.ts`, `reef.spec.ts`, `sound-offline.spec.ts`, `sound.spec.ts`, `treetops.spec.ts`, `visual.spec.ts`.
 - **Helpers & Fixtures**: `helpers.ts`, `fit-probe.mjs`, `soundFixture.ts`, `visual-still.css`.
 
 ## Progress Log
+
+### 2026-12-28
+- Added `mobile-layout.spec.ts` enforcing 0 overlaps / 0 off-screen / 0 blocked taps across all 6 viewports (`360x640` through `1280x800`), painted Coral Reef maps, and `data-motion-engine="godot-webgl2"` activation on Jungle Trail and Tinker Canyon; updated `a11y.spec.ts`, `features.spec.ts`, `physics.spec.ts`, `privacy.spec.ts`, and `helpers.ts` after removing Free play, Jungle Friends, and My Journal from the home screen.
 
 ### 2026-12-10
 - Updated `living.spec.ts` ("with reduced motion it holds still") and `visual.spec.ts` to seed `playMotion: false` in IndexedDB alongside `reducedMotion: "reduce"` so default-live `DEFAULT_SETTINGS.playMotion = true` still allows deterministic snapshot/freeze verification.

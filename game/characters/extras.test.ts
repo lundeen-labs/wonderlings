@@ -2,7 +2,7 @@
 // (a missing file means no extras), and the frame scheduler playing a variant.
 import { afterEach, describe, expect, it, vi } from "vitest"; // test runner
 import { clearExtrasCache, type Extra, extraFrames, loadExtras, parseManifest, pickVariant } from "./extras"; // under test
-import { SEQUENCE_FRAMES, spriteAt } from "./sprites"; // core table and the scheduler
+import { GESTURE_EVERY_MS, GESTURE_FIRST_MS, SEQUENCE_FRAMES, spriteAt } from "./sprites"; // core table and the scheduler
 
 // A hand-written manifest fixture: two welcome variants and one gesture variant (test data only).
 const EXTRAS: Extra[] = [
@@ -95,8 +95,8 @@ describe("spriteAt with extras", () => {
 
   it("rotates idle gesture slots through the gesture variants", () => {
     const at = (ms: number) => spriteAt("idle", ms, 0, false, 0, EXTRAS, 0).sequence; // sequence at a time in idle (age 0: no blink)
-    expect(at(4000 + 100)).toBe("gesture"); // first slot: the core gesture
-    expect(at(4000 + 9000 + 100)).toBe("stretch"); // second slot: the variant
+    expect(at(GESTURE_FIRST_MS + 100)).toBe("gesture"); // first slot: the core gesture
+    expect(at(GESTURE_FIRST_MS + GESTURE_EVERY_MS + 100)).toBe("stretch"); // second slot: the variant
   });
 });
 

@@ -8,7 +8,7 @@ Renders parallax land backdrops, interactive living scenes, and sprite-loop sunb
 - `animalBehavior.ts`, `animalBehavior.test.ts` — Independent per-animal autonomous AI scheduler (`ANIMAL_PROFILES`, `createAnimalBrain`, `stepAnimalBrain`, `acknowledgePlayer`).
 - `habitat.ts`, `useHabitatInteraction.ts`, `habitat.test.ts`, `useHabitatInteraction.test.ts` — 67-animal grounded ecological habitat profiles and autonomous per-resident ecosystem coordinator.
 - `JungleBackdrop.tsx` — Parallax jungle background canvas and layer composition.
-- `LivingPainting.tsx` — Interactive biome-aware animated painting backdrop renderer.
+- `LivingPainting.tsx` — Interactive biome-aware animated painting backdrop renderer, lazily layering Godot-parity moving-land WebGL2 packs (`landMotionEngine.ts`, `landMotionShaders.ts`, `landMotionPieces.ts`, `landMotionPieces.test.ts`).
 - `SpriteLoop.tsx` — Synchronized frame-loop sprite playback (`useLoopSrc`, `sequenceFrame`, `useSequenceFrame`) backed by `characters/registry.ts`.
 - `parallax.ts` — Parallax depth/scroll helpers.
 - `ui.tsx` — Environment UI overlays and scenery controls.
@@ -24,6 +24,7 @@ Renders parallax land backdrops, interactive living scenes, and sprite-loop sunb
 ## Progress Log
 
 ### 2026-12-28
+- Ported Godot's three moving-land shaders (`land.gdshader`, `land_gears.gdshader`, `land_pieces.gdshader`) into lazy-loaded WebGL2 modules (`landMotionShaders.ts`, `landMotionPieces.ts`, `landMotionPieces.test.ts`, `landMotionEngine.ts`) wired into `LivingPainting.tsx` via optional `motionLandId` with seamless mirrored outer bleed and `data-motion-engine` telemetry.
 - Calmed autonomous map animal pacing (`animalBehavior.ts`: 14–38 s per-animal cooldowns; `useHabitatInteraction.ts`: `GLOBAL_AUTONOMOUS_COOLDOWN_MS = 7000` so at most one animal moves calmly at a time while direct taps/hovers remain immediate).
 - Strengthened Jungle biome grounding tint (`shadowTint` `rgba(14, 34, 20, 0.56)`) and ambient contact filter in `biomes.ts` so map guides sit solidly on sunlit rock and moss stages.
 

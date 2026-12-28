@@ -15,7 +15,7 @@ Contains the visual game chrome, manipulative stage wrappers, palette tokens, ph
 ## Progress Log
 
 ### 2026-12-28
-- Added `PHONE_SCREEN_QUERY` / `usePhoneScreen` (`viewport.ts`), pure deterministic collision-free phone label layout helpers (`stationLabels.ts`, `stationLabels.test.ts`, accounting for the global `56px` button minimum height in `toLabelOffset`), and installable Progressive Web App hooks/UI (`usePwaInstall.ts`, `usePwaInstall.test.tsx`, `InstallAppButton.tsx`).
+- Added `PHONE_SCREEN_QUERY` / `usePhoneScreen` (`viewport.ts`), pure deterministic collision-free phone label layout helpers (`stationLabels.ts`, `stationLabels.test.ts`, accounting for the global `56px` button minimum width/height in `toLabelOffset`), and installable Progressive Web App hooks/UI (`usePwaInstall.ts`, `usePwaInstall.test.tsx`, `InstallAppButton.tsx`).
 - Guarded `deferred.prompt()` and `deferred.userChoice` in `usePwaInstall.ts` with `try/catch/finally` so dismissed or rejected install prompts clear stale events cleanly.
 
 ### 2026-12-27

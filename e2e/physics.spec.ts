@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { openWorldMap, pickSandboxBoard } from "./helpers"; // home screen, and a free-play board through the paged picker
+import { openWorldMap } from "./helpers";
 
 // The rest of the suite runs under reduced motion, where every physics motion is already at its
 // end. These tests turn motion ON so the fixed-step world actually flies, bounces and settles.
@@ -68,21 +68,6 @@ test.describe("physics with motion on", () => {
       })
       .toBeLessThan(0.5);
     // Asleep: once the landing sparkle has faded the board's own loops ask for no more frames.
-    await expectLoopRanThenStopped(page);
-  });
-
-  test("a seesaw loaded past its end stop in a rush rests on the stop and its frame loop stops", async ({ page }) => {
-    await recordPhysics(page);
-    await openWorldMap(page);
-    await page.getByTestId("open-sandbox").click();
-    await pickSandboxBoard(page, "balance"); // the seesaw board, paging the picker on a phone
-    // Six right-hand stones tapped as fast as possible, so they land while the beam is still swinging.
-    const right = page.getByTestId("entity-node").filter({ hasText: /on the right/ });
-    for (let i = 0; i < 6; i++) await right.nth(i).click();
-    await expect(page.getByTestId("sandbox-caption")).toContainText("right 6");
-    await expect(page.getByTestId("sandbox-beam")).toHaveAttribute("data-angle", "15");
-    await expect.poll(() => page.getByTestId("sandbox-beam").getAttribute("transform")).toBe("rotate(15.000 180 96)");
-    // Before the resting-contact fix the beam rattled on the stop forever at 60 frames a second.
     await expectLoopRanThenStopped(page);
   });
 });

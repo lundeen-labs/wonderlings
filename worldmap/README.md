@@ -28,6 +28,7 @@ The jungle behind it renders through `game/environment`'s WebGL2 `LivingPainting
 ## Progress Log
 
 ### 2026-12-28
+- Wired `motionLandId` into `JourneyScene.tsx` (`jungle` for landscape trail, `canopy` for Canopy & Glade) so Godot-parity moving-land WebGL2 shaders run seamlessly over the mirrored outer bleed.
 - Extracted `JungleNav.tsx` containing only the zone switch and a Settings cogwheel icon (removed Free play, Jungle Friends, and My Journal from the home screen), removed Newton the elephant as the default Jungle header icon, switched phone viewports to a docked flex-column painted map stage with `Signposts layout="strip"` and `resolveStationLabels` de-overlapped labels (`WorldMapView.tsx`, `MapStation.tsx`, `WorldMapView.test.tsx`), and grounded Pixel on Seesaw River's painted rocks (`journey.ts`: landscape `{ x: 1476, y: 696 }`, portrait `{ x: 778, y: 334 }`) with `footDropPx` sprite-padding compensation and two-layer multiply contact shadows across all guides.
 
 ### 2026-12-25

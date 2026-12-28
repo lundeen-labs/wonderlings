@@ -13,5 +13,8 @@ Handles narration line export, neural voice rendering (`PIPELINE.md`), voice def
 
 ## Progress Log
 
+### 2026-12-28
+- Added `LAND_MOTION_ROUTE` (`CacheFirst`, `cacheName: "land-motion"`, `maxEntries: 150`, rejecting HTML 200 fallbacks) in `workbox.ts` (`workbox.test.ts`) so visited Godot-parity moving-land packs cache offline without bloating the initial precache.
+
 ### 2026-12-09
 - Updated `workbox.ts` and `workbox.test.ts` to split piece precaching from runtime `CacheFirst` character/land sprite caching (5/5 tests passing, `dist/sw.js` shrunk from `373.9 KB` to `7.9 KB`).

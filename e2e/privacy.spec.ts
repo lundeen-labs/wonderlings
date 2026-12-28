@@ -35,14 +35,17 @@ test.describe("privacy: nothing leaves the device", () => {
       });
     });
 
-    // Play: map, one full activity, back to the map, collection, grown-ups, settings.
+    // Play: map, one full activity, back to the map, World map, Coral Reef (moving land pack), grown-ups, settings.
     await startNumberMeadow(page);
     await completeActivityByKeyboard(page);
     await page.getByTestId("activity-back").click();
     await expect(page.getByTestId("world-map")).toBeVisible();
-    await page.getByTestId("open-collection").click();
-    await expect(page.getByTestId("collection")).toBeVisible();
-    await page.getByTestId("collection-back").click();
+    await page.getByTestId("globe-button").click();
+    await expect(page.getByTestId("world-view")).toBeVisible();
+    await page.getByTestId("land-reef").click();
+    await expect(page.getByTestId("land-view")).toBeVisible();
+    await page.getByTestId("signpost-jungle").click();
+    await expect(page.getByTestId("world-map")).toBeVisible();
     await passGate(page);
     await page.getByTestId("parent-open-settings").click();
     await expect(page.getByTestId("settings")).toBeVisible();
