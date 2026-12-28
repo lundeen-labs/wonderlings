@@ -20,21 +20,21 @@ export interface AnimalBrain {
 }
 
 const DEFAULT_PROFILE: AnimalBehaviorProfile = {
-  minIdleMs: 4000,
-  maxIdleMs: 7000,
+  minIdleMs: 16_000,
+  maxIdleMs: 28_000,
   actions: ["demonstrate", "welcome", "hint", "attention"],
 };
 
 export const ANIMAL_PROFILES: Readonly<Record<string, AnimalBehaviorProfile>> = {
-  beaker: { minIdleMs: 3000, maxIdleMs: 5400, actions: ["demonstrate", "hint", "welcome", "attention"] },
-  rhythm: { minIdleMs: 3400, maxIdleMs: 6000, actions: ["demonstrate", "encourage", "celebrate1", "welcome"] },
-  atlas: { minIdleMs: 4600, maxIdleMs: 7600, actions: ["demonstrate", "hint", "encourage", "welcome"] },
-  pixel: { minIdleMs: 3800, maxIdleMs: 6600, actions: ["demonstrate", "hint", "attention", "welcome"] },
-  sage: { minIdleMs: 4400, maxIdleMs: 7200, actions: ["demonstrate", "hint", "encourage", "welcome"] },
+  beaker: { minIdleMs: 14_000, maxIdleMs: 24_000, actions: ["demonstrate", "hint", "welcome", "attention"] },
+  rhythm: { minIdleMs: 16_000, maxIdleMs: 26_000, actions: ["demonstrate", "encourage", "celebrate1", "welcome"] },
+  atlas: { minIdleMs: 20_000, maxIdleMs: 32_000, actions: ["demonstrate", "hint", "encourage", "welcome"] },
+  pixel: { minIdleMs: 18_000, maxIdleMs: 30_000, actions: ["demonstrate", "hint", "attention", "welcome"] },
+  sage: { minIdleMs: 20_000, maxIdleMs: 32_000, actions: ["demonstrate", "hint", "encourage", "welcome"] },
   // Palette and Zen animate via prop-free idle breathing, blinks, lively mouth smiles, and auto-gestures.
-  palette: { minIdleMs: 3600, maxIdleMs: 6200, actions: ["idle"] },
-  zen: { minIdleMs: 6200, maxIdleMs: 10200, actions: ["idle"] },
-  newton: { minIdleMs: 5000, maxIdleMs: 8000, actions: ["welcome", "hint", "encourage"] },
+  palette: { minIdleMs: 18_000, maxIdleMs: 28_000, actions: ["idle"] },
+  zen: { minIdleMs: 24_000, maxIdleMs: 38_000, actions: ["idle"] },
+  newton: { minIdleMs: 20_000, maxIdleMs: 32_000, actions: ["welcome", "hint", "encourage"] },
 };
 
 function hashId(id: string): number {
@@ -54,7 +54,7 @@ export function createAnimalBrain(animalId: string, nowMs: number): AnimalBrain 
   const seed = hashId(animalId);
   const p = profileFor(animalId);
   const span = Math.max(100, p.maxIdleMs - p.minIdleMs);
-  const initialDelay = Math.round(p.minIdleMs * 0.45 + ((seed % 19) / 18) * span);
+  const initialDelay = Math.round(p.minIdleMs * 0.6 + ((seed % 19) / 18) * span);
   return {
     animalId,
     seed,

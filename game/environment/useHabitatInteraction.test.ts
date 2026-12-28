@@ -38,7 +38,7 @@ describe("useHabitatInteraction", () => {
 
     // Advance so independent AnimalBrain timers trigger autonomous activity on at least one resident.
     let sawAutonomous = false;
-    for (let step = 0; step < 30; step++) {
+    for (let step = 0; step < 120; step++) {
       act(() => {
         vi.advanceTimersByTime(250);
       });

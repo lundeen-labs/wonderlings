@@ -2,9 +2,8 @@
  * The home screen: the jungle journey map (Tyler's spec, "Learning Journey Maps"). A dirt trail
  * winds through the four stations, each guided by its jungle animal: Banana Grove (Beaker the
  * Monkey), Lily Pond (Rhythm the Frog), Tower Cliffs (Atlas the Gorilla) and Seesaw River (Pixel
- * the Chameleon). Newton the Elephant, the Jungle's host, is not on the painting: his face sits beside the
- * Jungle's name, as every land page shows its host (Tyler, 2026-11-03: "I want him in his own land like the
- * other animals").
+ * the Chameleon). Canopy & Glade holds Jaguar Rocks (Sage), Toucan Treetops (Palette) and Hammock
+ * Hollow (Zen).
  *
  * Each station is one button: the guide, with a see-through card over its head saying the subject and
  * topic taught there ("MATH Counting"); the place's name is spoken, not printed. Every place is open (ALL_AREAS_OPEN): no
@@ -14,24 +13,25 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ALL_AREAS_OPEN } from "../core/constants";
 import type { SkillId } from "../core/types";
-import { Character } from "../game/characters";
 import { usePoseOnly } from "../game/characters/motionGate";
-import { JUNGLE_IDS, type JungleId } from "../game/characters/types"; // a place's guide is a jungle companion
+import { JUNGLE_IDS, type JungleId } from "../game/characters/types";
 import type { DisturbanceSource } from "../game/environment/habitat";
-import { jungleButton, LockIcon } from "../game/environment/ui";
+import { LockIcon } from "../game/environment/ui";
 import { type HabitatResident, useHabitatInteraction } from "../game/environment/useHabitatInteraction";
-import { PALETTE } from "../game/palette";
-import { useMediaQuery, useShortScreen } from "../game/viewport";
+import { InstallAppButton } from "../game/InstallAppButton";
+import { fitPhoneGuideSize, type LabelOffset, resolveStationLabels, type StationAnchor, toLabelOffset } from "../game/stationLabels";
+import { useMediaQuery, usePhoneScreen, useShortScreen } from "../game/viewport";
 import { type BktState, isMastered } from "../mastery/bkt";
 import { isUnlocked, prerequisitesOf } from "../mastery/dag";
 import { type MasteryState, masteredSet } from "../mastery/select";
 import { REGIONS, type Region } from "../rewards/catalog";
-import { landById, livePlaces } from "../story/lands"; // the Jungle's places beyond its four regions (Jaguar Rocks, Toucan Treetops, Hammock Hollow)
-import { HOME_LAND, worldLand } from "../world/graph"; // the Jungle's land id, whose signposts stand on this map, and its host
-import { GlobeButton, HostFace } from "../world/pieces"; // the button that opens the World map, and a host's face
-import { Signposts } from "../world/Signposts"; // the Jungle's signpost arrows to its neighbours
+import { landById, livePlaces } from "../story/lands";
+import { HOME_LAND } from "../world/graph";
+import { GlobeButton } from "../world/pieces";
+import { Signposts } from "../world/Signposts";
 import { MapBackdrop, MapForeground } from "./JourneyScene";
 import { CANOPY_STAGE_IDS, type JourneyLayout, journeyLayout, type JungleZone, mapPlacement, SHORT_FRAME } from "./journey";
+import { JungleNav } from "./JungleNav";
 import { MapStation, pctY, STATION_LOOK } from "./MapStation";
 
 export { STATION_LOOK };
@@ -39,12 +39,7 @@ export { STATION_LOOK };
 export interface WorldMapViewProps {
   mastery: MasteryState;
   onStartRegion: (regionId: string) => void;
-  onOpenCollection: () => void;
-  /** Open the field journal (story/JournalView.tsx). */
-  onOpenJournal?: () => void;
   onOpenSettings: () => void;
-  /** Open free play (the no-fail sandbox). The button only shows when this is given. */
-  onOpenSandbox?: () => void;
   /** Grown-up override: every region playable regardless of prerequisites. */
   bypassLocks?: boolean;
   reducedMotion?: boolean;
@@ -59,15 +54,14 @@ export interface WorldMapViewProps {
   audioEnabled?: boolean;
   /** The map's one instruction, already holding the child's name when there is one ("Tap a place to play, Mia!"). */
   greeting?: string;
-  /** The buddy the child picked in My Jungle: its picture and name, shown small in the title. */
+  /** The buddy the child picked: its picture and name, shown small in the title when present. */
   buddy?: { src: string; name: string };
 }
 
 /**
  * Is a region playable? Mirrors the item selector exactly: an item is offered only
  * when ALL its skills are unlocked, so a region is open when at least one of its
- * skills is unlocked (or the grown-up bypass is on). A locked region used to look
- * tappable and open a dead-end "nothing to practice" page.
+ * skills is unlocked (or the grown-up bypass is on).
  */
 export function regionUnlocked(skills: SkillId[], mastery: MasteryState, bypassLocks = false): boolean {
   if (bypassLocks) return true;
@@ -95,9 +89,6 @@ function regionProgress(mastery: MasteryState, skills: SkillId[]): number {
     return state && isMastered(state) ? count + 1 : count;
   }, 0);
 }
-
-/** The Jungle's host, Newton the Elephant, from the World's land table (so his name and sprite match his World map tile). */
-const JUNGLE_HOST = worldLand(HOME_LAND)!.host;
 
 const PORTRAIT_QUERY = "(max-width: 700px) and (orientation: portrait)";
 
@@ -130,21 +121,20 @@ export function startStation(mastery: MasteryState, bypassLocks = false): string
 export default function WorldMapView({
   mastery,
   onStartRegion,
-  onOpenCollection,
-  onOpenJournal,
   onOpenSettings,
-  onOpenSandbox,
-  bypassLocks = ALL_AREAS_OPEN, // every area open unless a caller asks otherwise
+  bypassLocks = ALL_AREAS_OPEN,
   reducedMotion = false,
   calmMode = false,
   returnTo = null,
   onOpenWorld,
   onSignpost,
   audioEnabled = false,
-  greeting = "Tap a place to play!", // the instruction when the shell gives none
+  greeting = "Tap a place to play!",
   buddy,
 }: WorldMapViewProps) {
   const isPortrait = useMediaQuery(PORTRAIT_QUERY);
+  const isPhone = usePhoneScreen();
+  const phoneLayout = isPhone || isPortrait;
   const [zone, setZone] = useState<JungleZone>(() => (returnTo && CANOPY_STAGE_IDS.has(returnTo) ? "canopy" : "trail"));
   useEffect(() => {
     if (returnTo) {
@@ -153,43 +143,72 @@ export default function WorldMapView({
     }
   }, [returnTo]);
   const layout: JourneyLayout = journeyLayout(isPortrait, zone);
+  const shortScreen = useShortScreen() && layout.name === "landscape";
   const still = usePoseOnly(reducedMotion, calmMode);
   const [active, setActive] = useState(() => startStation(mastery, bypassLocks));
   const [lockedNotice, setLockedNotice] = useState<string | null>(null);
 
-  // The painting fills the screen (`mapPlacement`); the stations are laid over the same rectangle, and
-  // guides are drawn at a share of the painting's width, so they stand on their stages on every screen.
   const rootRef = useRef<HTMLDivElement | null>(null);
-  const navRef = useRef<HTMLElement | null>(null); // the button bar along the bottom, measured so the south arrow stands above it
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const navRef = useRef<HTMLElement | null>(null);
   const [view, setView] = useState({ w: 1280, h: 800 });
-  const [navTop, setNavTop] = useState(72); // how far the button bar's top edge is from the bottom of the map, in CSS px
+  const [stageBox, setStageBox] = useState({ w: 390, h: 480, top: 64 });
+  const [navTop, setNavTop] = useState(72);
   useLayoutEffect(() => {
     const el = rootRef.current;
     if (!el) return;
     const measure = () => {
       setView({ w: el.clientWidth || 1280, h: el.clientHeight || 800 });
-      const nav = navRef.current; // the button bar
-      if (nav && el.clientHeight) setNavTop(Math.round(el.getBoundingClientRect().bottom - nav.getBoundingClientRect().top)); // its top edge, measured from the map's bottom
+      const stage = stageRef.current;
+      if (stage) {
+        const sTop = stage.offsetTop;
+        setStageBox({ w: stage.clientWidth || el.clientWidth || 390, h: stage.clientHeight || 480, top: sTop });
+      }
+      const nav = navRef.current;
+      if (nav && el.clientHeight) {
+        setNavTop(Math.round(el.getBoundingClientRect().bottom - nav.getBoundingClientRect().top));
+      }
     };
     measure();
     if (typeof ResizeObserver === "undefined") return;
     const ro = new ResizeObserver(measure);
     ro.observe(el);
+    if (stageRef.current) ro.observe(stageRef.current);
     return () => ro.disconnect();
-  }, []);
-  // A sideways phone: compact header, one-row buttons and smaller banners give the map more height.
-  const shortScreen = useShortScreen() && layout.name === "landscape";
-  const rect = useMemo(
-    () => mapPlacement(layout, view.w, view.h, shortScreen ? SHORT_FRAME : undefined),
-    [layout, view.w, view.h, shortScreen],
-  );
-  const guideSize = Math.max(56, Math.round(rect.width * layout.guideShare));
-  const fullW = layout.width + 2 * layout.artPad.x;
-  const fullH = layout.height + 2 * layout.artPad.y;
+  }, [phoneLayout]);
+
   const stations = useMemo(
     () => [...REGIONS, ...EXTRA_STATIONS].filter((s) => layout.stages[s.id] !== undefined),
     [layout],
   );
+  const stageW = phoneLayout ? stageBox.w : view.w;
+  const stageH = phoneLayout ? stageBox.h : view.h;
+  const rect = useMemo(
+    () =>
+      phoneLayout
+        ? mapPlacement(layout, stageW, stageH, { top: 8, bottom: 12, banner: shortScreen ? 46 : 48 })
+        : mapPlacement(layout, view.w, view.h, shortScreen ? SHORT_FRAME : undefined),
+    [phoneLayout, layout, stageW, stageH, view.w, view.h, shortScreen],
+  );
+  const stationPx = useMemo(
+    () => stations.map((s) => ({ id: s.id, x: rect.left + (layout.stages[s.id].x / layout.width) * rect.width, y: rect.top + (layout.stages[s.id].y / layout.height) * rect.height })),
+    [stations, layout, rect],
+  );
+  const guideSize = useMemo(() => {
+    const raw = Math.round(rect.width * layout.guideShare);
+    return phoneLayout ? fitPhoneGuideSize(stationPx, raw, 36, shortScreen ? 46 : 58) : Math.max(56, raw);
+  }, [phoneLayout, rect.width, layout.guideShare, stationPx, shortScreen]);
+  const labelOffsets = useMemo<Record<string, LabelOffset>>(() => {
+    if (!phoneLayout) return {};
+    const labelW = layout.name === "portrait" ? 114 : 128;
+    const labelH = layout.name === "portrait" ? 44 : 44;
+    const anchors: StationAnchor[] = stationPx.map((p) => ({ id: p.id, x: p.x, y: p.y, guideSize, labelW, labelH }));
+    const resolved = resolveStationLabels(anchors, stageW, stageH, 4);
+    return Object.fromEntries(anchors.map((a) => [a.id, toLabelOffset(a, resolved[a.id])]));
+  }, [phoneLayout, layout.name, stationPx, guideSize, stageW, stageH]);
+
+  const fullW = layout.width + 2 * layout.artPad.x;
+  const fullH = layout.height + 2 * layout.artPad.y;
   const residents = useMemo<HabitatResident[]>(
     () =>
       stations.flatMap((s) => {
@@ -205,15 +224,102 @@ export default function WorldMapView({
       emitDisturbance((u * layout.width + layout.artPad.x) / fullW, (v * layout.height + layout.artPad.y) / fullH, src, id),
     [emitDisturbance, layout.width, layout.height, layout.artPad.x, layout.artPad.y, fullW, fullH],
   );
-  // On an upright phone the buttons stand in one row, each friend above its word; on a sideways
-  // phone each friend sits beside its word, so the row stays one button tall and covers no place.
-  const compact = layout.name === "portrait" || shortScreen;
-  const navIcon = shortScreen ? 36 : compact ? 40 : 50;
-  const navButton = shortScreen
-    ? `${jungleButton.secondary} min-w-0 flex-1 gap-1 px-2 text-base leading-tight`
-    : compact
-      ? `${jungleButton.secondary} min-w-0 flex-1 flex-col gap-0 px-0.5 py-1 text-[11px] leading-tight`
-      : `${jungleButton.secondary} pl-2`;
+  const compact = layout.name === "portrait" || shortScreen || phoneLayout;
+  const backdropRect = phoneLayout ? { ...rect, top: rect.top + stageBox.top } : rect;
+
+  const journeyLayer = (
+    <div
+      data-testid="journey"
+      data-layout={layout.name}
+      className="absolute z-10"
+      style={{ left: rect.left, top: rect.top, width: rect.width, height: rect.height }}
+    >
+      {stations.map((region, index) => {
+        const open = regionUnlocked(region.skills, mastery, bypassLocks);
+        const waitingOn = open ? null : blockingRegion(region.skills, mastery);
+        return (
+          <MapStation
+            key={region.id} region={region} index={index} layout={layout} guideSize={guideSize}
+            open={open} waitingOn={waitingOn} focused={active === region.id} still={still}
+            calm={calmMode} reducedMotion={reducedMotion} compact={phoneLayout}
+            labelOffset={phoneLayout ? labelOffsets[region.id] : undefined}
+            gust={gust} phase={phase} reaction={reactions[region.guide]}
+            onDisturb={onStationDisturb} onFocusStation={() => setActive(region.id)}
+            onChoose={() => {
+              setActive(region.id);
+              if (open) {
+                setLockedNotice(null);
+                onStartRegion(region.id);
+              } else {
+                setLockedNotice(`${region.name} opens after a little more practice in ${waitingOn ?? "the grove"}. Keep going!`);
+              }
+            }}
+          />
+        );
+      })}
+      {lockedNotice && (
+        <div
+          className={`pointer-events-none z-40 flex justify-center px-3 ${layout.name === "portrait" ? "fixed inset-x-0 bottom-20" : "absolute inset-x-0"}`}
+          style={layout.name === "portrait" ? undefined : { top: pctY(layout, layout.props.noticeY) }}
+        >
+          <output
+            key={lockedNotice}
+            data-testid="locked-notice"
+            className="jg-pop jg-plaque pointer-events-auto m-0 flex max-w-xl items-center gap-2 px-5 py-3 text-lg font-black"
+          >
+            <LockIcon size={26} />
+            {lockedNotice}
+          </output>
+        </div>
+      )}
+    </div>
+  );
+
+  const toggleZone = () => {
+    setLockedNotice(null);
+    setZone((z) => (z === "trail" ? "canopy" : "trail"));
+  };
+
+  if (phoneLayout) {
+    return (
+      <div
+        ref={rootRef}
+        data-testid="world-map"
+        data-zone={zone}
+        data-still={still ? "true" : "false"}
+        className="relative flex h-[100dvh] w-full select-none flex-col overflow-hidden"
+      >
+        <MapBackdrop layout={layout} rect={backdropRect} calm={calmMode} reducedMotion={reducedMotion} ripplesRef={ripplesRef} gustRef={gustRef} onTap={onBackdropTap} />
+        <div className="relative z-30 flex w-fit max-w-[calc(100%-74px)] shrink-0 items-center gap-1.5 px-2 pt-1.5 pb-1 min-h-[64px] short:min-h-[56px] short:pt-1 short:pb-0.5">
+          {onOpenWorld && <GlobeButton onOpen={onOpenWorld} />}
+          <header className="flex min-w-0 flex-col rounded-2xl border-2 border-jg-ink/50 bg-white/80 px-2 py-0.5 text-jg-ink shadow-[0_2px_0_rgba(43,35,64,0.2)] backdrop-blur-sm min-[540px]:flex-row min-[540px]:items-baseline min-[540px]:gap-2">
+            <h1 className="m-0 flex items-center gap-1 whitespace-nowrap text-sm font-black tracking-tight min-[420px]:text-base short:text-sm">
+              {buddy && <img data-testid="map-buddy" src={buddy.src} alt={`${buddy.name}, your buddy`} className="h-5 w-5 object-contain" />}
+              Wonderlings Jungle
+            </h1>
+            <p data-testid="map-greeting" className="m-0 truncate text-[11px] font-bold opacity-80 min-[540px]:text-xs">{greeting}</p>
+          </header>
+        </div>
+        <div ref={stageRef} className="relative min-h-0 flex-1 overflow-hidden">
+          {journeyLayer}
+          <MapForeground layout={layout} rect={rect} gust={gust} still={still} />
+        </div>
+        {onSignpost && (
+          <Signposts layout="strip" landId={HOME_LAND} onGo={onSignpost} audioEnabled={audioEnabled} calm={calmMode} reducedMotion={reducedMotion} />
+        )}
+        <JungleNav
+          zone={zone}
+          compact={compact}
+          shortScreen={shortScreen}
+          docked
+          calmMode={calmMode}
+          navRef={navRef}
+          onToggleZone={toggleZone}
+          onOpenSettings={onOpenSettings}
+        />
+      </div>
+    );
+  }
 
   return (
     <div
@@ -224,91 +330,21 @@ export default function WorldMapView({
       className="relative h-[100dvh] w-full select-none overflow-hidden"
     >
       <MapBackdrop layout={layout} rect={rect} calm={calmMode} reducedMotion={reducedMotion} ripplesRef={ripplesRef} gustRef={gustRef} onTap={onBackdropTap} />
-
-      {/* The World map button, always in the top-left corner (the sound button has the top-right). */}
       {onOpenWorld && (
-        <div className="absolute top-2 left-3 z-30 short:top-1 short:left-2">
-          <GlobeButton onOpen={onOpenWorld} /> {/* opens the World map */}
+        <div className="absolute top-2 left-3 z-30">
+          <GlobeButton onOpen={onOpenWorld} />
         </div>
       )}
-      {/* A small see-through title in the top-left corner (beside the globe), so the painting, not the words, fills the screen. */}
-      <header
-        className={`absolute top-2 z-30 flex items-baseline gap-2 whitespace-nowrap max-[480px]:flex-col max-[480px]:items-start max-[480px]:gap-0 ${onOpenWorld ? "left-[4.5rem] short:left-[4.25rem]" : "left-3"} rounded-2xl border-2 border-jg-ink/50 bg-white/70 ${layout.name === "portrait" ? "px-2" : "px-3"} py-1 text-jg-ink shadow-[0_2px_0_rgba(43,35,64,0.2)] backdrop-blur-sm short:top-1 ${onOpenWorld ? "" : "short:left-2"} short:px-2 short:py-0.5`}
-        style={layout.name === "portrait" ? { maxWidth: "calc(100% - 9rem)" } : undefined}
-      >
-        {/* the game's name, with the child's buddy beside it when one is picked */}
-        <h1 className={`m-0 flex items-center gap-1 ${layout.name === "portrait" ? "text-base" : "text-xl md:text-2xl"} font-black tracking-tight short:text-base!`}>
-          {buddy && <img data-testid="map-buddy" src={buddy.src} alt={`${buddy.name}, your buddy`} className="h-7 w-7 object-contain short:h-5 short:w-5" />} {/* the buddy, small */}
+      <header className={`absolute top-2 z-30 flex items-center gap-2 whitespace-nowrap ${onOpenWorld ? "left-[4.5rem]" : "left-3"} rounded-2xl border-2 border-jg-ink/50 bg-white/75 px-3 py-1 text-jg-ink shadow-[0_2px_0_rgba(43,35,64,0.2)] backdrop-blur-sm`}>
+        <h1 className="m-0 flex items-center gap-1.5 text-xl font-black tracking-tight md:text-2xl">
+          {buddy && <img data-testid="map-buddy" src={buddy.src} alt={`${buddy.name}, your buddy`} className="h-7 w-7 object-contain" />}
           Wonderlings Jungle
-          <span data-testid="jungle-host" className="ml-1 inline-flex">
-            <HostFace name={JUNGLE_HOST.name} sprite={JUNGLE_HOST.sprite} size={compact ? 22 : 30} calm={calmMode} reducedMotion /> {/* Newton, the Jungle's host, beside its name as every land page shows its host */}
-          </span>
         </h1>
-        {/* the one instruction, smaller, with the child's name when there is one */}
-        <p data-testid="map-greeting" className="m-0 text-sm font-bold opacity-80 md:text-base short:text-xs!">{greeting}</p>
+        <p data-testid="map-greeting" className="m-0 text-sm font-bold opacity-80 md:text-base">{greeting}</p>
+        <InstallAppButton compact />
       </header>
-
-      <div
-        data-testid="journey"
-        data-layout={layout.name}
-        className="absolute z-10"
-        style={{ left: rect.left, top: rect.top, width: rect.width, height: rect.height }}
-      >
-        {stations.map((region, index) => {
-          const open = regionUnlocked(region.skills, mastery, bypassLocks);
-          const waitingOn = open ? null : blockingRegion(region.skills, mastery);
-          return (
-            <MapStation
-              key={region.id}
-              region={region}
-              index={index}
-              layout={layout}
-              guideSize={guideSize}
-              open={open}
-              waitingOn={waitingOn}
-              focused={active === region.id}
-              still={still}
-              calm={calmMode}
-              reducedMotion={reducedMotion}
-              gust={gust}
-              phase={phase}
-              reaction={reactions[region.guide]}
-              onDisturb={onStationDisturb}
-              onFocusStation={() => setActive(region.id)}
-              onChoose={() => {
-                setActive(region.id);
-                if (open) {
-                  setLockedNotice(null);
-                  onStartRegion(region.id);
-                } else {
-                  setLockedNotice(`${region.name} opens after a little more practice in ${waitingOn ?? "the grove"}. Keep going!`);
-                }
-              }}
-            />
-          );
-        })}
-        {lockedNotice && (
-          // Laid over the clearing (or pinned to the bottom of a phone screen) so it never pushes the map
-          // or the buttons below it out of view.
-          <div
-            className={`pointer-events-none z-40 flex justify-center px-3 ${layout.name === "portrait" ? "fixed inset-x-0 bottom-4" : "absolute inset-x-0"}`}
-            style={layout.name === "portrait" ? undefined : { top: pctY(layout, layout.props.noticeY) }}
-          >
-            <output
-              key={lockedNotice}
-              data-testid="locked-notice"
-              className="jg-pop jg-plaque pointer-events-auto m-0 flex max-w-xl items-center gap-2 px-5 py-3 text-lg font-black"
-            >
-              <LockIcon size={26} />
-              {lockedNotice}
-            </output>
-          </div>
-        )}
-      </div>
-
+      {journeyLayer}
       <MapForeground layout={layout} rect={rect} gust={gust} still={still} />
-
-      {/* The Jungle's signposts at the map's edges, placed clear of the title, the sound button, the stations and the button bar. */}
       {onSignpost && (
         <Signposts
           landId={HOME_LAND}
@@ -318,82 +354,23 @@ export default function WorldMapView({
           calm={calmMode}
           reducedMotion={reducedMotion}
           edgeStyle={{
-            top: layout.name === "portrait" ? { top: 82, right: 6, left: "auto", translate: "none" } : { top: shortScreen ? 4 : 10, right: 78, left: "auto", translate: "none" },
-            bottom: layout.name === "portrait" ? { bottom: navTop + 6 } : { bottom: navTop + 10 },
-            right: { right: 10, top: zone === "canopy" ? "30%" : layout.name === "portrait" ? "52%" : "48%" },
-            left: { left: 10, top: zone === "canopy" ? "26%" : layout.name === "portrait" ? "52%" : "48%" },
+            top: { top: 10, right: 78, left: "auto", translate: "none" },
+            bottom: { bottom: navTop + 10 },
+            right: { right: 10, top: zone === "canopy" ? "30%" : "48%" },
+            left: { left: 10, top: zone === "canopy" ? "26%" : "48%" },
           }}
         />
       )}
-
-      <nav ref={navRef} aria-label="More" className={`absolute inset-x-3 bottom-3 z-30 flex justify-center short:bottom-2 ${compact ? "gap-2" : "flex-wrap gap-3"}`}>
-        <button
-          type="button"
-          data-testid="toggle-jungle-zone"
-          data-wiggle=""
-          onClick={() => {
-            setLockedNotice(null);
-            setZone((z) => (z === "trail" ? "canopy" : "trail"));
-          }}
-          className={navButton}
-          style={{ background: PALETTE.golden }}
-        >
-          <span aria-hidden="true" className="-my-2 block">
-            <Character animal={zone === "trail" ? "palette" : "beaker"} state="idle" size={navIcon} calm={calmMode} reducedMotion />
-          </span>
-          {zone === "trail" ? "Canopy & Glade" : "Jungle Trail"}
-        </button>
-        {onOpenSandbox && (
-          <button type="button" data-testid="open-sandbox" data-wiggle="" onClick={onOpenSandbox} className={navButton}>
-            <span aria-hidden="true" className="-my-2 block">
-              <Character animal="palette" state="idle" size={navIcon} calm={calmMode} reducedMotion />
-            </span>
-            Free play
-          </button>
-        )}
-        <button
-          type="button"
-          data-testid="open-collection"
-          data-wiggle=""
-          onClick={onOpenCollection}
-          className={navButton}
-          style={{ background: PALETTE.peach }}
-        >
-          <span aria-hidden="true" className="-my-2 block">
-            <Character animal="journey" state="idle" size={navIcon} calm={calmMode} reducedMotion />
-          </span>
-          Jungle Friends
-        </button>
-        {onOpenJournal && (
-          <button
-            type="button"
-            data-testid="open-journal"
-            data-wiggle=""
-            onClick={onOpenJournal}
-            className={navButton}
-            style={{ background: PALETTE.mint }}
-          >
-            <span aria-hidden="true" className="-my-2 block">
-              <Character animal="echo" state="idle" size={navIcon} calm={calmMode} reducedMotion />
-            </span>
-            My Journal
-          </button>
-        )}
-        <button
-          type="button"
-          data-testid="open-settings"
-          data-wiggle=""
-          aria-label="Grown-ups"
-          onClick={onOpenSettings}
-          className={navButton}
-          style={{ background: PALETTE.lavender }}
-        >
-          <span aria-hidden="true" className="-my-2 block">
-            <Character animal="sage" state="idle" size={navIcon} calm={calmMode} reducedMotion />
-          </span>
-          Grown-ups
-        </button>
-      </nav>
+      <JungleNav
+        zone={zone}
+        compact={compact}
+        shortScreen={shortScreen}
+        docked={false}
+        calmMode={calmMode}
+        navRef={navRef}
+        onToggleZone={toggleZone}
+        onOpenSettings={onOpenSettings}
+      />
     </div>
   );
 }

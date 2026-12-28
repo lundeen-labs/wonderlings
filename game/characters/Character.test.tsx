@@ -27,8 +27,8 @@ describe("sprite schedule (frame-by-frame, as the spec chose)", () => {
     expect(SEQUENCE_FRAMES.welcome).toBe(6);
   });
 
-  it("cycles the 4 breathing frames once every 2 s while idle", () => {
-    const seen = [0, 520, 1020, 1520, 2020].map((t) => spriteAt("idle", t, 100, false));
+  it("cycles the 4 breathing frames once every 3.4 s while idle", () => {
+    const seen = [0, 900, 1750, 2600, 3450].map((t) => spriteAt("idle", t, 100, false));
     expect(seen.map((f) => `${f.sequence}${f.n}`)).toEqual(["idle1", "idle2", "idle3", "idle4", "idle1"]);
   });
 
@@ -44,7 +44,7 @@ describe("sprite schedule (frame-by-frame, as the spec chose)", () => {
     }
   });
 
-  it("shows the blink frame for 180 ms every 3.2 to 3.9 s while idle", () => {
+  it("shows the blink frame calmly every 4.2 to 5.6 s while idle", () => {
     expect(spriteAt("idle", 100, BLINK_GAPS_MS[0] - 100, false).sequence).toBe("blink");
     expect(spriteAt("idle", 100, BLINK_GAPS_MS[0] - 300, false).sequence).toBe("idle");
     let blinks = 0;
@@ -54,8 +54,8 @@ describe("sprite schedule (frame-by-frame, as the spec chose)", () => {
       if (b && !prev) blinks++;
       prev = b;
     }
-    expect(blinks).toBeGreaterThanOrEqual(5);
-    expect(blinks).toBeLessThanOrEqual(6);
+    expect(blinks).toBeGreaterThanOrEqual(3);
+    expect(blinks).toBeLessThanOrEqual(5);
   });
 
   it("plays the personality gesture during a long idle", () => {
@@ -173,13 +173,13 @@ describe("Character", () => {
     expect(container.querySelector("[data-tint]")?.getAttribute("data-tint")).toBe("#FFC93C");
   });
 
-  it("cycles lively facial expressions on idle stages while staying core when calm", () => {
-    const targetMs = (((1000 - staggerMs("beaker")) % 3400) + 3400) % 3400 || 1000;
+  it("cycles lively facial expressions calmly on idle stages while staying core when calm", () => {
+    const targetMs = (((5400 - staggerMs("beaker")) % 14_000) + 14_000) % 14_000 || 5400;
     const { clock, container, unmount } = renderAt(<Character animal="beaker" state="idle" size={64} lively />);
     act(() => clock.advance(targetMs));
     expect(container.querySelector("[data-testid=character]")?.getAttribute("data-face")).toBe("lively");
-    for (let ms = 0; ms < 3400; ms += 150) {
-      act(() => clock.advance(150));
+    for (let ms = 0; ms < 14_000; ms += 500) {
+      act(() => clock.advance(500));
       expect(container.querySelector("[data-testid=character]")?.getAttribute("data-frame")).not.toBe("mouth_C");
     }
     unmount();

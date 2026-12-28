@@ -10,9 +10,10 @@ describe("per-animal autonomous AI behavior loops", () => {
   });
 
   it("cycles non-repeating autonomous actions from each animal's own repertoire", () => {
+    expect(ANIMAL_PROFILES.beaker.minIdleMs).toBeGreaterThanOrEqual(14_000);
     let brain = createAnimalBrain("beaker", 0);
     const seen: string[] = [];
-    for (let t = 500; t <= 25_000; t += 500) {
+    for (let t = 500; t <= 90_000; t += 500) {
       const { brain: next, action } = stepAnimalBrain(brain, t, false);
       brain = next;
       if (action) seen.push(action);

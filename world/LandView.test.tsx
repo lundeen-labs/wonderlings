@@ -60,14 +60,18 @@ describe("LandView", () => {
     expect(onStartArea).toHaveBeenCalledWith("octopus_cave"); // it starts Octopus Cave: every reef place plays
   });
 
-  it("keeps the cards over the painting when the screen is upright", () => {
+  it("keeps guides standing on their painted habitat map when the screen is upright (no card grid fallback)", () => {
     const original = window.matchMedia; // the default stub
     window.matchMedia = ((q: string) => ({ matches: q.includes("portrait"), media: q, onchange: null, addListener: vi.fn(), removeListener: vi.fn(), addEventListener: vi.fn(), removeEventListener: vi.fn(), dispatchEvent: vi.fn() })) as typeof window.matchMedia; // an upright phone
     try {
       renderLand("reef");
-      expect(screen.getByTestId("land-backdrop")).toBeInTheDocument(); // the painting is still the page's backdrop
-      expect(screen.getByTestId("land-areas")).toBeInTheDocument(); // with the cards, readable on a narrow screen
-      expect(screen.queryByTestId("land-map")).toBeNull(); // not the sideways map
+      expect(screen.getByTestId("land-backdrop")).toBeInTheDocument();
+      const onMap = screen.getByTestId("land-map");
+      for (const id of ["shell_beach", "kelp_forest", "coral_garden", "octopus_cave"]) {
+        expect(onMap).toContainElement(screen.getByTestId(`area-${id}`));
+      }
+      expect(screen.getByTestId("signposts")).toHaveAttribute("data-layout", "strip");
+      expect(screen.queryByTestId("land-areas")).toBeNull();
     } finally {
       window.matchMedia = original; // back to the default stub
     }

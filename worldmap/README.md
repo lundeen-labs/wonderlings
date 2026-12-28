@@ -5,7 +5,7 @@ Journey Maps"), mapped onto Wonderlings in `docs/plans/2026-10-16-jungle-revamp.
 
 ## Contents
 
-- `WorldMapView.tsx`, `MapStation.tsx`: two connected Jungle zones (`data-zone="trail"|"canopy"`, toggled via `data-testid="toggle-jungle-zone"`) keep every scene uncluttered: **Jungle Trail** presents the four `rewards/catalog.ts` regions along the sandy road (`Banana Grove` with Beaker, `Lily Pond` with Rhythm, `Tower Cliffs` with Atlas, `Seesaw River` with Pixel), while **Canopy & Glade** presents the three treetop/boulder/hammock habitats (`Jaguar Rocks` with Sage, `Toucan Treetops` with Palette, `Hammock Hollow` with Zen). Newton the Elephant stands beside the title "Wonderlings Jungle" (`data-testid="jungle-host"`). Each station is one button with its animal guide and a translucent subject/topic banner (`MATH · <topic>`) with no progress counters (`regionUnlocked`, `blockingRegion`, `startStation`).
+- `WorldMapView.tsx`, `JungleNav.tsx`, `MapStation.tsx`: two connected Jungle zones (`data-zone="trail"|"canopy"`, toggled via `data-testid="toggle-jungle-zone"`) keep every scene uncluttered: **Jungle Trail** presents the four `rewards/catalog.ts` regions along the sandy road (`Banana Grove` with Beaker, `Lily Pond` with Rhythm, `Tower Cliffs` with Atlas, `Seesaw River` with Pixel), while **Canopy & Glade** presents the three treetop/boulder/hammock habitats (`Jaguar Rocks` with Sage, `Toucan Treetops` with Palette, `Hammock Hollow` with Zen). `JungleNav.tsx` renders only the zone switch and a Settings cogwheel (`data-testid="open-settings"`). Each station is one button with its animal guide and a translucent subject/topic banner (`MATH · <topic>`) with no progress counters (`regionUnlocked`, `blockingRegion`, `startStation`).
 - `journey.ts`: the map geometry on each painting (Trail landscape 1664 by 928, Trail portrait 928 by 1664, Canopy & Glade 1664 by 928): each place's stage, `CANOPY_LANDSCAPE` / `CANOPY_PORTRAIT`, `journeyLayout(portrait, zone)`, and `mapPlacement`/`fitBox`.
 - `JourneyScene.tsx`: `MapBackdrop` calm WebGL2 terrain shader + stationary `MapForeground` (`fg_map_landscape_wide.webp` / `fg_map_canopy_wide.webp` at `z-20`) overlapping lower station feet with zero horizontal sway.
 
@@ -26,6 +26,9 @@ The jungle behind it renders through `game/environment`'s WebGL2 `LivingPainting
 - **Continuous Wind Sway & Rocking Transforms (Superseded 2026-12-10)**: Removed horizontal gust sway from `MapForeground` (`JourneyScene.tsx`), UV warping from shaders, and continuous rocking/bobbing/squash transforms (`habitat.ts`), grounding characters cleanly while driving independent per-animal `AnimalBrain` autonomous sprite sequences (`useHabitatInteraction.ts`, `MapStation.tsx`).
 
 ## Progress Log
+
+### 2026-12-28
+- Extracted `JungleNav.tsx` containing only the zone switch and a Settings cogwheel icon (removed Free play, Jungle Friends, and My Journal from the home screen), removed Newton the elephant as the default Jungle header icon, switched phone viewports to a docked flex-column painted map stage with `Signposts layout="strip"` and `resolveStationLabels` de-overlapped labels (`WorldMapView.tsx`, `MapStation.tsx`, `WorldMapView.test.tsx`), and grounded Pixel on Seesaw River's painted rocks (`journey.ts`: landscape `{ x: 1476, y: 696 }`, portrait `{ x: 778, y: 318 }`) with `footDropPx` sprite-padding compensation and two-layer multiply contact shadows across all guides.
 
 ### 2026-12-25
 - Cleared the floating foreground grass patch crossing Atlas's legs at Tower Cliffs in `fg_map_landscape_wide.webp` (synced into Godot) so the gorilla stands cleanly on the grassy cliff terrace.

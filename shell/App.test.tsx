@@ -7,7 +7,6 @@ import App from "./App";
 import { openWonderlingsDB, putChoice, putMastery } from "../persistence/db";
 import { exportSnapshot } from "../persistence/transfer";
 import { loadSettings } from "../settings/settings";
-import { SANDBOX_BOARDS } from "../sandbox/boards";
 import { playSfx, setAudioView, setSoundPrefs } from "../audio/sound";
 
 // The sound facade is spied (the real one, so narration still works): the shell tells it where the child is,
@@ -122,19 +121,14 @@ describe("App shell", () => {
     expect(screen.queryByTestId("name-view")).not.toBeInTheDocument(); // not asked again
   });
 
-  it("My Jungle opens from the map, and picking a colour theme sets it on the page and keeps it", async () => {
-    const user = userEvent.setup();
-    const { unmount } = render(<App />);
-    await skipWarmup(user);
-    await user.click(screen.getByRole("button", { name: /jungle friends/i })); // the map's My Jungle button
-    expect(await screen.findByTestId("screen")).toHaveAttribute("data-view", "collection"); // My Jungle is open
-    unmount();
+  it("applies a persisted colour theme from the first frame when launching the map", async () => {
     const db = await openWonderlingsDB();
-    await putChoice(db, "theme", "theme.calm"); // a saved pick, as the chooser writes it
+    await putChoice(db, "theme", "theme.calm");
     db.close();
-    render(<App />); // the next launch
-    await screen.findByTestId("world-map");
-    expect(document.documentElement.getAttribute("data-theme")).toBe("calm"); // applied from the first frame
+    const user = userEvent.setup();
+    render(<App />);
+    await skipWarmup(user);
+    expect(document.documentElement.getAttribute("data-theme")).toBe("calm");
   });
 
   it("Skip warm-up goes to the map with zero progress, saves the flag and seeds nothing", async () => {
@@ -208,57 +202,20 @@ describe("App shell", () => {
     expect((await snapshot()).mastery).toEqual([]);
   });
 
-  it("free play writes nothing to IndexedDB: play every board, clear, go back", async () => {
-    const user = userEvent.setup();
-    render(<App />);
-    await skipWarmup(user);
-    const before = await snapshot();
-
-    // Count every write path: object-store mutations and read-write transactions.
-    const store = globalThis.IDBObjectStore.prototype;
-    const writes = [
-      vi.spyOn(store, "put"),
-      vi.spyOn(store, "add"),
-      vi.spyOn(store, "delete"),
-      vi.spyOn(store, "clear"),
-    ];
-    const tx = vi.spyOn(globalThis.IDBDatabase.prototype, "transaction");
-
-    await user.click(screen.getByTestId("open-sandbox"));
-    for (const b of SANDBOX_BOARDS) {
-      await user.click(await screen.findByTestId(`sandbox-pick-${b.kind}`));
-      const nodes = screen.getAllByTestId("entity-node").slice(0, 4);
-      for (const n of nodes) {
-        n.focus();
-        await user.keyboard("{Enter}{Enter}");
-      }
-      if (b.kind === "number_line") {
-        piece("marker").focus();
-        await user.keyboard("{Enter}{ArrowRight}{ArrowRight}{Enter}");
-      }
-      await user.click(screen.getByTestId("sandbox-clear"));
-      await user.click(screen.getByTestId("sandbox-back"));
-    }
-    await user.click(screen.getByTestId("sandbox-exit"));
-    await screen.findByTestId("world-map");
-
-    for (const w of writes) expect(w).not.toHaveBeenCalled();
-    expect(tx.mock.calls.filter(([, mode]) => mode === "readwrite" || mode === "versionchange")).toEqual([]);
-    vi.restoreAllMocks();
-    await waitFor(async () => expect(await snapshot()).toEqual(before));
-  }, 15_000); // plays all five boards: about 3 s alone, over the 5 s default when the full suite shares a busy CPU
-
-  it("opens the collection (ungated) and returns home", async () => {
+  it("omits Free play, Jungle Friends, and My Journal from the home map while keeping Settings cogwheel gated", async () => {
     const user = userEvent.setup();
     render(<App />);
     await skipWarmup(user);
 
-    await user.click(screen.getByTestId("open-collection"));
-    expect(await screen.findByTestId("collection")).toBeInTheDocument();
-    expect(screen.getByTestId("collection-count").textContent).toMatch(/0 of 10 friends met/);
+    expect(screen.queryByTestId("open-sandbox")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("open-collection")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("open-journal")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("jungle-host")).not.toBeInTheDocument();
 
-    await user.click(screen.getByTestId("collection-back"));
-    expect(await screen.findByTestId("world-map")).toBeInTheDocument();
+    const settingsBtn = screen.getByTestId("open-settings");
+    expect(settingsBtn).toHaveAccessibleName("Settings");
+    await user.click(settingsBtn);
+    expect(await screen.findByTestId("parental-gate")).toBeInTheDocument();
   });
 
   it("travels the World: Jungle -> globe -> World map -> Coral Reef -> east arrow -> Jungle map", async () => {

@@ -18,6 +18,9 @@ Manages character identities, land-to-cast mappings, frame schedules, extended s
 
 ## Progress Log
 
+### 2026-12-28
+- Calmed idle animal cadence across maps: slowed `IDLE_LOOP_MS` (`2000 -> 3400` ms in `types.ts`), idle gestures (`GESTURE_FIRST_MS` `4s -> 14s`, `GESTURE_EVERY_MS` `9s -> 28s` in `sprites.ts`), blinks (`BLINK_GAPS_MS` `[4.2, 5.1, 4.6, 5.6]` s), and `livelyExpressionAt` (`Character.tsx`: single brief smile every `14s` instead of 3 switches every `3.4s`).
+
 ### 2026-12-22
 - Restricted ambient `livelyExpressionAt` idle cycling in `Character.tsx` to gentle smiles (`mouth_B` and `mouth_E` only, removing startled `mouth_C` from idle cycles while keeping `mouth_A..F` intact for spoken lip-sync).
 

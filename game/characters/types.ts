@@ -79,8 +79,8 @@ export const STATE_DURATION_MS: Record<Exclude<CharacterState, "idle">, number> 
   attention: 2000,
 };
 
-/** The length of one idle breath, from the spec's "continuous breathing animation (2-second loop)". */
-export const IDLE_LOOP_MS = 2000;
+/** The length of one calm idle breath (slowed from 2s to 3.4s to keep maps peaceful). */
+export const IDLE_LOOP_MS = 3400;
 
 export const ACTIVE_STATES = Object.keys(STATE_DURATION_MS) as Exclude<CharacterState, "idle">[];
 

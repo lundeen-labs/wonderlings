@@ -23,6 +23,10 @@ Renders parallax land backdrops, interactive living scenes, and sprite-loop sunb
 
 ## Progress Log
 
+### 2026-12-28
+- Calmed autonomous map animal pacing (`animalBehavior.ts`: 14–38 s per-animal cooldowns; `useHabitatInteraction.ts`: `GLOBAL_AUTONOMOUS_COOLDOWN_MS = 7000` so at most one animal moves calmly at a time while direct taps/hovers remain immediate).
+- Strengthened Jungle biome grounding tint (`shadowTint` `rgba(14, 34, 20, 0.56)`) and ambient contact filter in `biomes.ts` so map guides sit solidly on sunlit rock and moss stages.
+
 ### 2026-12-25
 - Removed `clamp(uv + offset, vec2(0.001), vec2(0.999))` from `uPaint` sampling in `biomeShader.ts` and added progressive mipmap soft-focus outer bleed (`textureLod`) outside `[0, 1]` so `MIRRORED_REPEAT` margins neither smear edge pixels into stripes nor reflect sharp upside-down landmarks; updated regression assertion in `biomes.test.ts`.
 - Removed unused `windBase` from `BiomeClimate` (`biomes.ts`), upgraded `computeAmbientGust` to a deterministic non-repeating jittered intermittent breeze, zeroed residual calm-air foliage and sky-breeze wisp floors in `biomeShader.ts`, and added jittered-cycle and gust-impulse assertions (`biomes.test.ts`, `useHabitatInteraction.test.ts`).

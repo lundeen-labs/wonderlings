@@ -12,6 +12,7 @@ import { biomeFor } from "../game/environment/biomes";
 import { type DisturbanceSource, type HabitatAnchor, habitatPoseStyle, type WorldRipple } from "../game/environment/habitat";
 import { LivingPainting } from "../game/environment/LivingPainting";
 import type { ActiveReaction } from "../game/environment/useHabitatInteraction";
+import type { LabelOffset } from "../game/stationLabels";
 import type { Place } from "../story/types";
 import type { PaintRect } from "../worldmap/journey";
 import { SUBJECT_LOOK, type Subject } from "./graph";
@@ -99,6 +100,10 @@ export interface LandStationProps {
   guideSize: number;
   calm: boolean;
   reducedMotion: boolean;
+  /** Compact wrapping card styling for phone layouts. */
+  compact?: boolean;
+  /** Collision-resolved offset relative to the station button's top-left corner. */
+  labelOffset?: LabelOffset;
   index?: number;
   gust?: number;
   phase?: number;
@@ -122,6 +127,8 @@ export function LandStation({
   guideSize,
   calm,
   reducedMotion,
+  compact = false,
+  labelOffset,
   index = 0,
   gust = 0.3,
   phase = 0,
@@ -136,7 +143,26 @@ export function LandStation({
   const still = usePoseOnly(reducedMotion, calm);
   const climate = biomeFor(map.landId);
   const pose = habitatPoseStyle(place.guide.cast, map.landId, phase, gust, still, index, Boolean(reaction));
-  const shadowStyle: CSSProperties = { left: "18%", right: "18%", bottom: "-3%", height: "12%", borderRadius: "50%", background: climate.shadowTint, filter: "blur(3px)" };
+  // Compensate for the ~6.6% transparent padding below character sprite soles so feet plant firmly on the stage.
+  const footDropPx = Math.round(guideSize * 0.06);
+  const ambientShadowStyle: CSSProperties = {
+    left: "12%",
+    right: "12%",
+    bottom: -3,
+    height: "15%",
+    borderRadius: "50%",
+    background: `radial-gradient(ellipse at 50% 50%, ${climate.shadowTint} 0%, rgba(16, 36, 22, 0.22) 55%, transparent 80%)`,
+    mixBlendMode: "multiply",
+  };
+  const coreShadowStyle: CSSProperties = {
+    left: "24%",
+    right: "24%",
+    bottom: 0,
+    height: "7.5%",
+    borderRadius: "50%",
+    background: "radial-gradient(ellipse at 50% 50%, rgba(10, 24, 16, 0.72) 0%, rgba(10, 24, 16, 0.28) 58%, transparent 100%)",
+    mixBlendMode: "multiply",
+  };
   const edge = stage.x > map.width * 0.8 ? "right" : stage.x < map.width * 0.2 ? "left" : "middle"; // keep the card inside the map near its edges
   const label = playable
     ? `${place.name}: ${look.word}, ${topic}, ${DOT_WORDS[dot]}` // a playable area
@@ -157,56 +183,73 @@ export function LandStation({
         if (playable) onStart();
         else onHello();
       }}
-      className="jg-station jg-card-in absolute flex cursor-pointer flex-col items-center border-0 bg-transparent p-0"
+      className="jg-station jg-card-in absolute flex cursor-pointer flex-col items-center justify-end border-0 bg-transparent p-0"
       style={{ left: `${u * 100}%`, top: `${v * 100}%`, transform: "translate(-50%, -100%)", transformOrigin: "50% 100%" }} // feet on the stage
     >
-      {/* The card over the guide's head: the place's name, then the subject and topic, and the dot in its corner. */}
+      {/* The card over the guide's head: collision-resolved on phones or anchored inward near edges on desktop. */}
       <span
         aria-hidden="true" // the button's label says all of this aloud
-        className={`absolute bottom-full mb-1 flex flex-col ${edge === "right" ? "items-end" : edge === "left" ? "items-start" : "items-center"}`}
-        style={edge === "right" ? { right: -6 } : edge === "left" ? { left: -6 } : { left: "50%", transform: "translateX(-50%)" }} // anchored to the inner side near an edge
+        className={`absolute flex flex-col ${labelOffset ? "items-center" : `bottom-full mb-1 ${edge === "right" ? "items-end" : edge === "left" ? "items-start" : "items-center"}`}`}
+        style={
+          labelOffset
+            ? { left: labelOffset.dx, top: labelOffset.dy, width: labelOffset.maxWidth }
+            : edge === "right"
+              ? { right: -6 }
+              : edge === "left"
+                ? { left: -6 }
+                : { left: "50%", transform: "translateX(-50%)" }
+        }
       >
-        <span className="relative flex flex-col items-start whitespace-nowrap rounded-2xl border-2 border-jg-ink/60 bg-white/80 px-2 py-0.5 pr-5 leading-tight text-jg-ink shadow-[0_2px_0_rgba(43,35,64,0.25)] backdrop-blur-sm">
+        <span
+          data-testid={`area-label-${place.id}`}
+          className={`relative flex flex-col items-start rounded-2xl border-2 border-jg-ink/60 bg-white/85 leading-tight text-jg-ink shadow-[0_2px_0_rgba(43,35,64,0.25)] backdrop-blur-sm ${
+            compact
+              ? "w-full whitespace-normal rounded-xl px-1.5 py-0.5 pr-4 leading-[1.08]"
+              : "whitespace-nowrap bg-white/80 px-2 py-0.5 pr-5"
+          }`}
+        >
           <span className="absolute top-0.5 right-0.5">
-            <AreaDot state={dot} size={12} /> {/* how far the child has come here */}
+            <AreaDot state={dot} size={compact ? 10 : 12} /> {/* how far the child has come here */}
           </span>
-          <span className="text-[0.85rem] font-black short:text-[0.75rem]">{place.name}</span> {/* e.g. Shell Beach */}
-          <span className="flex items-center gap-1 text-[0.7rem] font-black short:text-[0.62rem]">
-            <SubjectIcon subject={subject} size={11} /> {/* the subject's picture */}
-            <span className="rounded-full bg-jg-ink px-1 text-white">{look.word.toUpperCase()}</span> {/* e.g. MATH, on a dark tag */}
-            {topic} {/* e.g. Taking Away */}
+          <span className={compact ? "text-[11px] font-black leading-[1.08]" : "text-[0.85rem] font-black short:text-[0.75rem]"}>{place.name}</span> {/* e.g. Shell Beach */}
+          <span className={`flex flex-wrap items-center gap-x-1 gap-y-0 ${compact ? "text-[9.5px] font-bold leading-[1.08]" : "text-[0.7rem] font-black short:text-[0.62rem]"}`}>
+            <SubjectIcon subject={subject} size={compact ? 10 : 11} /> {/* the subject's picture */}
+            <span className={`rounded-full bg-jg-ink px-1 text-white ${compact ? "text-[8px]" : ""}`}>{look.word.toUpperCase()}</span> {/* e.g. MATH, on a dark tag */}
+            <span>{topic}</span> {/* e.g. Taking Away */}
           </span>
         </span>
       </span>
-      {/* The guide on its stage, integrated with biome contact shadow & ambient light. */}
-      <span
-        aria-hidden="true"
-        className="relative block"
-        style={{
-          width: guideSize,
-          height: guideSize,
-          filter: calm ? undefined : climate.ambientFilter,
-          transform: still ? undefined : `translate3d(${pose.dx.toFixed(1)}px, ${pose.dy.toFixed(1)}px, 0) rotate(${pose.rotDeg.toFixed(2)}deg) scale(${pose.scaleX.toFixed(3)}, ${pose.scaleY.toFixed(3)})`,
-          transformOrigin: "50% 94%",
-          transition: "transform 64ms linear",
-        }}
-      >
-        <span className="absolute block" style={shadowStyle} /> {/* the shadow under its feet */}
-        {place.guide.sprite ? (
-          <Character
-            animal={place.guide.sprite}
-            state={reaction?.state ?? "idle"}
-            pulse={reaction?.pulse ?? 0}
-            size={guideSize}
-            calm={calm}
-            reducedMotion={reducedMotion}
-            lively
-          /> // the drawn animal
-        ) : (
-          <span className="absolute inset-x-0 bottom-0 flex justify-center">
-            <HostFace name={place.guide.name} size={Math.round(guideSize * 0.62)} /> {/* not drawn yet: its name tag */}
-          </span>
-        )}
+      {/* The guide on its stage, integrated with two-layer multiply contact shadow & grounded feet. */}
+      <span aria-hidden="true" className="relative block" style={{ width: guideSize, height: guideSize }}>
+        <span className="absolute block" style={ambientShadowStyle} />
+        <span className="absolute block" style={coreShadowStyle} />
+        <span
+          className="relative block"
+          style={{
+            filter: calm ? undefined : climate.ambientFilter,
+            transform: still
+              ? `translate3d(0px, ${footDropPx}px, 0)`
+              : `translate3d(${pose.dx.toFixed(1)}px, ${(pose.dy + footDropPx).toFixed(1)}px, 0) rotate(${pose.rotDeg.toFixed(2)}deg) scale(${pose.scaleX.toFixed(3)}, ${pose.scaleY.toFixed(3)})`,
+            transformOrigin: "50% 94%",
+            transition: "transform 64ms linear",
+          }}
+        >
+          {place.guide.sprite ? (
+            <Character
+              animal={place.guide.sprite}
+              state={reaction?.state ?? "idle"}
+              pulse={reaction?.pulse ?? 0}
+              size={guideSize}
+              calm={calm}
+              reducedMotion={reducedMotion}
+              lively
+            /> // the drawn animal
+          ) : (
+            <span className="absolute inset-x-0 bottom-0 flex justify-center">
+              <HostFace name={place.guide.name} size={Math.round(guideSize * 0.62)} /> {/* not drawn yet: its name tag */}
+            </span>
+          )}
+        </span>
       </span>
     </button>
   );

@@ -29,6 +29,19 @@ const PREVIEW_OVERRIDES = [
   "package.json",
   "README.md",
 ];
+const APP_DOMAINS = new Set([
+  "a11y", "audio", "content", "core", "game", "interaction", "manipulatives",
+  "mastery", "parent", "persistence", "placement", "player", "profile", "rewards",
+  "sandbox", "scenes", "settings", "shell", "src", "story", "world", "worldmap",
+]);
+
+function isNewRuntimeFile(file) {
+  const norm = file.replaceAll("\\", "/");
+  const parts = norm.split("/");
+  if (parts.length < 2 || !APP_DOMAINS.has(parts[0])) return false;
+  if (norm.endsWith("README.md") || /\.test\.[a-z]+$/i.test(norm)) return false;
+  return /\.(ts|tsx|css|json)$/i.test(norm);
+}
 
 const dryRun = process.argv.includes("--dry-run");
 const root = process.cwd();
@@ -90,7 +103,7 @@ try {
 
   const unmerged = lines("git", ["ls-files", "-u"], worktree).map((row) => row.split("\t")[1]).filter(Boolean);
   const allTracked = new Set([...lines("git", ["ls-files"], worktree), ...unmerged]);
-  const toRemove = [...allTracked].filter((file) => !keep.has(file));
+  const toRemove = [...allTracked].filter((file) => !keep.has(file) && !isNewRuntimeFile(file));
 
   for (let i = 0; i < toRemove.length; i += 100) {
     run("git", ["rm", "-f", "-q", "--", ...toRemove.slice(i, i + 100)], worktree);

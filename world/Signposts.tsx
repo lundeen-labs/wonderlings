@@ -105,6 +105,8 @@ export interface SignpostsProps {
   compact?: boolean;
   /** Extra offsets for an edge's group (to clear a title, a sound button or a button bar). */
   edgeStyle?: Partial<Record<Edge, CSSProperties>>;
+  /** Render signposts along map edges (desktop) or as a compact docked horizontal strip (phones). */
+  layout?: "edges" | "strip";
   calm?: boolean;
   reducedMotion?: boolean;
 }
@@ -193,15 +195,49 @@ function Arrow({
   );
 }
 
+function StripSign({ from, sign, onTap, calm, reducedMotion }: { from: string; sign: Signpost; onTap: () => void; calm: boolean; reducedMotion: boolean }) {
+  const dest = mapLand(sign.to);
+  const name = storyLand(sign.to).name;
+  const color = SUBJECT_LOOK[dest.subject].colour;
+  return (
+    <button
+      type="button"
+      data-testid={`signpost-${sign.to}`}
+      data-dir={sign.dir}
+      data-from={from}
+      data-wiggle=""
+      aria-label={signpostLabel(sign)}
+      title={sign.what}
+      onClick={onTap}
+      className="pointer-events-auto flex min-w-0 flex-1 max-w-[200px] cursor-pointer flex-col items-center justify-center gap-0.5 rounded-xl border-2 border-jg-ink bg-white/95 px-1 py-1 text-center text-jg-ink shadow-[0_2px_0_rgba(43,35,64,0.35)] backdrop-blur-sm min-[480px]:flex-row min-[480px]:gap-1.5 min-[480px]:px-2 min-[480px]:text-left short:py-0.5"
+    >
+      <span className="flex shrink-0 items-center gap-0.5">
+        <ArrowMedallion dir={sign.dir} color={color} size={20} />
+        <HostFace name={dest.host.name} sprite={dest.host.sprite} size={18} calm={calm} reducedMotion={reducedMotion} />
+      </span>
+      <span className="line-clamp-2 min-w-0 text-[10px] font-black leading-[1.05] text-jg-ink min-[480px]:text-[11px]">{name}</span>
+    </button>
+  );
+}
+
 /**
- * Every signpost plaque of one land, grouped by edge in a pass-through layer above foreground foliage.
+ * Every signpost plaque of one land, grouped by edge on desktop or docked as a compact travel strip on phones.
  */
-export function Signposts({ landId, onGo, audioEnabled = false, compact = false, edgeStyle, calm = false, reducedMotion = false }: SignpostsProps) {
+export function Signposts({ landId, onGo, audioEnabled = false, compact = false, edgeStyle, layout = "edges", calm = false, reducedMotion = false }: SignpostsProps) {
   const signs = shownSignposts(landId);
   const take = (sign: Signpost) => {
     if (audioEnabled) void speakText(signpostLine(sign.to), hostVoice(landId));
     onGo(sign.to);
   };
+  if (layout === "strip") {
+    return (
+      <nav aria-label="Nearby lands" data-testid="signposts" data-land={landId} data-layout="strip" className="relative z-30 flex w-full shrink-0 items-stretch justify-center gap-1.5 px-2 py-1 short:py-0.5">
+        {signs.map((sign) => (
+          <StripSign key={sign.to} from={landId} sign={sign} onTap={() => take(sign)} calm={calm} reducedMotion={reducedMotion} />
+        ))}
+      </nav>
+    );
+  }
   return (
     <div data-testid="signposts" data-land={landId} className="pointer-events-none absolute inset-0 z-30">
       {EDGE_ORDER.map((edge) => {

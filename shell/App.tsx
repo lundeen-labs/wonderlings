@@ -17,16 +17,15 @@ import {
   getNameAudio, // the grown-up's recording of the name
   putNameAudio, // save the recording
   deleteNameAudio, // remove the recording only
-  getOwnedRewards, // every sticker, character, background and theme earned
+  getOwnedRewards, // kept for schema continuity
   getChoices, // the child's picks (background, theme, buddy)
-  putChoice, // save one pick
   type WonderlingsDB,
   type NameAudioRow,
 } from "../persistence/db";
 import { WELCOME_BACK } from "../profile/nameLines"; // Newton's hello with the child's name
 import { personalise } from "../profile/profile"; // put the name in a line, or take its slot out
 import { speakTextWithName } from "../audio/speakWithName"; // says a line with the name in the grown-up's voice
-import { type ChoiceKey, type Choices, effectiveChoice } from "../rewards/ChooserView"; // the child's picks
+import { type Choices, effectiveChoice } from "../rewards/ChooserView"; // the child's picks
 import { applyTheme } from "../rewards/applyTheme"; // sets the chosen colour theme on the page
 import { rewardById } from "../rewards/rewardCatalog"; // a reward's name and picture, by id
 import { rewardArtUrl } from "../rewards/rewardArt"; // the URL of a reward's picture
@@ -39,6 +38,7 @@ import WorldMapView from "../worldmap/WorldMapView";
 import { FriendshipMoment } from "../rewards/FriendshipMoment";
 import { JungleBackdrop, type JungleVariant, REGION_VARIANT } from "../game/environment";
 import { HostSpeech, jungleButton, useTapWiggle } from "../game/environment/ui";
+import { InstallAppButton } from "../game/InstallAppButton";
 import { needsPlacement, seedPlacement } from "../placement/placement";
 import type { MasteryState } from "../mastery/select";
 import { isDueForReview } from "../mastery/retention";
@@ -47,8 +47,7 @@ import { StoryMoment } from "../story/StoryMoment";
 import type { Beat } from "../story/types";
 import { regionUnlocked } from "../worldmap/WorldMapView";
 import type { Wonderling } from "../rewards/index";
-import { WONDERLINGS } from "../rewards/catalog";
-import { REGIONS } from "../rewards/catalog";
+import { REGIONS, WONDERLINGS } from "../rewards/catalog";
 import type { SkillId } from "../core/types";
 import type { SoundLandId } from "../audio/soundIds";
 import { ALL_AREAS_OPEN, AUDIO_FEATURE_ENABLED, SHOW_PLAY_GUIDES } from "../core/constants";
@@ -108,7 +107,7 @@ function warmRenderers(): void {
 }
 warmRenderers();
 
-type View = "name" | "name-edit" | "placement" | "home" | "activity" | "sandbox" | "collection" | "journal" | "parent" | "settings" | "world" | "land"; // "world": the World map; "land": a land's page; "name": first launch; "name-edit": from the grown-ups' hub
+type View = "name" | "name-edit" | "placement" | "home" | "activity" | "parent" | "settings" | "world" | "land";
 
 /** The settings-store key saying the name screen has been shown once (true even when the grown-up skipped it). */
 const NAME_ASKED_KEY = "nameAsked";
@@ -134,15 +133,10 @@ function ChosenBackdrop({ backgroundId, calm, calmGuide, reducedMotion }: { back
   return <JungleBackdrop variant={REGION_VARIANT[region] ?? "journey"} calm={calm} calmGuide={calmGuide} reducedMotion={reducedMotion} />; // a place's painting, or the jungle path
 }
 
-/** The field journal is opened from the map, so it loads on the first visit instead of with the app. */
-const JournalView = lazy(() => import("../story/JournalView"));
-
 // Screens a child reaches only after the map load on first visit (each its own chunk, precached for offline play),
 // so the entry a tablet parses at launch holds only the map, the activity player and the manipulatives.
 const NameView = lazy(() => import("../profile/NameView")); // first launch only: a grown-up types the child's name, and may record it
 const PlacementView = lazy(() => import("../placement/PlacementView")); // first launch only: Newton's silent warm-up
-const MyJungleView = lazy(() => import("../rewards/MyJungleView")); // friends, sticker book and the chooser, in three tabs
-const SandboxView = lazy(() => import("../sandbox/SandboxView")); // free play, opened from the map
 const WorldView = lazy(() => import("../world/WorldView")); // the World map, opened from the globe button
 const LandView = lazy(() => import("../world/LandView")); // a land's page, opened from the World map
 const ParentalGate = lazy(() => import("../parent/ParentalGate")); // the grown-ups' math check
@@ -257,9 +251,8 @@ export default function App() {
   const [nameAudio, setNameAudio] = useState<NameAudioRow | undefined>(undefined); // the recording, when there is one
   const afterNameRef = useRef<View>("home"); // where the first-launch name screen goes next (the warm-up or the map)
   const welcomedRef = useRef(false); // Newton has said hello with the name this launch
-  // Rewards: every id owned (stickers, characters, backgrounds, themes) and the child's picks.
-  const [rewardIds, setRewardIds] = useState<ReadonlySet<string>>(new Set()); // the rewardsOwned store's ids
-  const [choices, setChoices] = useState<Choices>({}); // background, theme and buddy picks
+  // Saved customization picks (background, theme, buddy).
+  const [choices, setChoices] = useState<Choices>({});
   const backgroundId = effectiveChoice(choices, "background"); // the background in effect (the jungle path by default)
 
   // Boot: open the DB once, load settings + mastery + collection for the home screen.
@@ -277,7 +270,7 @@ export default function App() {
       const profile = await getProfile(database); // the child's name, when given
       const recording = await getNameAudio(database); // its recording, when made
       const nameAsked = (await getSetting(database, NAME_ASKED_KEY)) === true; // the name screen has been shown before
-      const ownedRewards = await getOwnedRewards(database); // every reward earned so far
+      await getOwnedRewards(database);
       const picks = (await getChoices(database)) as Choices; // the child's saved picks
       if (!live) {
         database.close();
@@ -291,7 +284,6 @@ export default function App() {
       setDueReview(due);
       setChildName(profile?.name ?? null); // the name the characters say
       setNameAudio(recording); // the grown-up's voice for it
-      setRewardIds(new Set(ownedRewards.map((r) => r.id))); // what My Jungle shows as owned
       setChoices(picks); // the background, theme and buddy in effect
       applyTheme(effectiveChoice(picks, "theme") ?? "theme.default"); // the chosen colours, from the first frame
       const placement = needsPlacement({
@@ -532,24 +524,6 @@ export default function App() {
     setView("parent"); // back to the grown-ups
   }, []);
 
-  /**
-   * The child picked a background, theme or buddy in My Jungle. Inputs: the choice key and the item id.
-   * Saves it to the choices store and applies a theme at once.
-   */
-  const chooseReward = useCallback((key: ChoiceKey, id: string) => {
-    setChoices((c) => ({ ...c, [key]: id })); // shown at once
-    const db = dbRef.current;
-    if (db) void putChoice(db, key, id); // kept for the next launch
-    if (key === "theme") applyTheme(id); // the colours change straight away
-  }, []);
-
-  /** Open My Jungle with the rewards saved so far (a session may have earned some since boot). Reads rewardsOwned. */
-  const openCollection = useCallback(async () => {
-    const db = dbRef.current;
-    if (db) setRewardIds(new Set((await getOwnedRewards(db)).map((r) => r.id))); // fresh from the store
-    setView("collection"); // the friends tab first
-  }, []);
-
   // Newton says hello with the child's name once per launch, when the Jungle map is first on screen
   // with no story moment over it and sound on.
   useEffect(() => {
@@ -589,7 +563,6 @@ export default function App() {
     setDueReview(due);
     setChildName((await getProfile(db))?.name ?? null); // the name, as the backup left it
     setNameAudio(await getNameAudio(db)); // and its recording
-    setRewardIds(new Set((await getOwnedRewards(db)).map((r) => r.id))); // the restored rewards
     const picks = (await getChoices(db)) as Choices; // the restored picks
     setChoices(picks); // in effect at once
     applyTheme(effectiveChoice(picks, "theme") ?? "theme.default"); // with their colours
@@ -656,40 +629,6 @@ export default function App() {
     );
   }
 
-  if (view === "sandbox") {
-    // Free play gets no db and no session: nothing it does can be saved.
-    return (
-      <Screen view="sandbox" variant="grove" calm={calm} reducedMotion={reducedMotion}>
-        <SandboxView reducedMotion={reducedMotion} calmMode={calm} onExit={goHome} />
-      </Screen>
-    );
-  }
-
-  if (view === "journal") {
-    return (
-      <Screen background={backgroundId} view="journal" calm={calm} reducedMotion={reducedMotion}>
-        <Suspense fallback={null}>
-          <JournalView story={story} onBack={goHome} reducedMotion={reducedMotion} calmMode={calm} />
-        </Suspense>
-      </Screen>
-    );
-  }
-
-  if (view === "collection") {
-    return (
-      <Screen view="collection" background={backgroundId} calm={calm} reducedMotion={reducedMotion}>
-        <MyJungleView
-          owned={new Set([...owned, ...rewardIds])} // Wonderlings collected plus every reward saved (the same ids for characters)
-          choices={choices} // the picks in effect
-          onChoose={chooseReward} // save a pick, apply a theme
-          onBack={goHome}
-          reducedMotion={reducedMotion}
-          calmMode={calm}
-        />
-      </Screen>
-    );
-  }
-
   if (view === "settings") {
     return (
       <Screen view="settings" variant="cliffs" calm={calm} reducedMotion={reducedMotion} grownUp>
@@ -736,6 +675,7 @@ export default function App() {
           >
             {childName ? "Change your child's name" : "Add your child's name"}
           </button>
+          <InstallAppButton />
           <CoPlayCards />
           <ParentArea onExport={handleExport} onRestoreFile={handleRestoreFile} onBack={goHome} story={story} mastered={masteredNow} />
         </section>
@@ -807,7 +747,7 @@ export default function App() {
     return (
       // The World map stands on a calm sea, so the lands read as one continent.
       <Screen view="world" calm={calm} reducedMotion={reducedMotion} backdrop={<div aria-hidden="true" className="absolute inset-0" style={{ background: tint(OKABE_ITO.sky, 0.55) }} />}>
-        <div className="absolute top-0 right-0 z-30">{soundButton}</div> {/* the sound button, top-right as on every map */}
+        <div className="absolute top-0 right-0 z-40">{soundButton}</div> {/* the sound button, top-right as on every map */}
         <WorldView
           story={story}
           mastery={mastery}
@@ -831,7 +771,7 @@ export default function App() {
         reducedMotion={reducedMotion}
         backdrop={landMap(currentLandId) ? <div aria-hidden="true" className="absolute inset-0 bg-[#2f6f8f]" /> : <BiomePainting landId={currentLandId} muted={!landIsBuilt(currentLandId)} />}
       >
-        <div className="absolute top-0 right-0 z-30">{soundButton}</div> {/* the sound button, top-right as on every map */}
+        <div className="absolute top-0 right-0 z-40">{soundButton}</div> {/* the sound button, top-right as on every map */}
         <LandView
           key={currentLandId}
           landId={currentLandId}
@@ -854,14 +794,10 @@ export default function App() {
   return (
     <main className="relative">
       <div inert={beat !== null}>
-      {/* The sound button in the map's top-right corner, clear of the title pill on the left. */}
-      <div className="absolute top-2 right-3 z-30 short:top-1">{soundButton}</div>
+      <div className="absolute top-2 right-3 z-40 short:top-1">{soundButton}</div>
       <WorldMapView
         mastery={mastery}
         onStartRegion={startRegion}
-        onOpenCollection={() => void openCollection()} // My Jungle, with the rewards saved so far
-        onOpenJournal={() => setView("journal")}
-        onOpenSandbox={() => setView("sandbox")}
         onOpenSettings={() => setGateOpen(true)}
         bypassLocks={openAllAreas}
         reducedMotion={reducedMotion}

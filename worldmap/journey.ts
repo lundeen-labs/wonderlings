@@ -53,7 +53,7 @@ export const LANDSCAPE: JourneyLayout = {
     number_meadow: { x: 380, y: 708 },
     fact_forest: { x: 440, y: 268 },
     place_valley: { x: 1150, y: 294 },
-    balance_bay: { x: 1462, y: 684 },
+    balance_bay: { x: 1476, y: 696 },
   },
   guideShare: 0.1,
   props: {
@@ -71,7 +71,7 @@ export const PORTRAIT: JourneyLayout = {
     number_meadow: { x: 465, y: 1372 },
     fact_forest: { x: 520, y: 842 },
     place_valley: { x: 390, y: 458 },
-    balance_bay: { x: 860, y: 258 },
+    balance_bay: { x: 778, y: 334 },
   },
   guideShare: 0.2,
   props: {

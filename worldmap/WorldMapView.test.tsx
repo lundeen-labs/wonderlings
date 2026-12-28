@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import WorldMapView, { EXTRA_STATIONS, startStation } from "./WorldMapView";
+import WorldMapView, { EXTRA_STATIONS } from "./WorldMapView";
 import { CANOPY_LANDSCAPE, CANOPY_PORTRAIT } from "./journey";
 import { REGIONS } from "../rewards/catalog";
 import { landById, livePlaces } from "../story/lands"; // the Jungle's places, to match the stations
@@ -15,7 +15,6 @@ function renderMap(mastery: MasteryState, overrides = {}) {
   const props = {
     mastery,
     onStartRegion: vi.fn<(id: string) => void>(),
-    onOpenCollection: vi.fn(),
     onOpenSettings: vi.fn(),
     ...overrides,
   };
@@ -80,17 +79,17 @@ describe("WorldMapView", () => {
     expect(screen.queryAllByTestId(/^lock-badge-/)).toHaveLength(0);
   });
 
-  it("Collection and Grown-ups entries fire their callbacks", async () => {
+  it("omits Free play, Jungle Friends, and My Journal, and shows a Settings cogwheel button", async () => {
     const user = userEvent.setup();
-    const { onOpenCollection, onOpenSettings } = renderMap({});
+    const { onOpenSettings } = renderMap({});
 
-    const collection = screen.getByTestId("open-collection");
-    expect(collection).toHaveAccessibleName("Jungle Friends");
-    await user.click(collection);
-    expect(onOpenCollection).toHaveBeenCalledTimes(1);
+    expect(screen.queryByTestId("open-sandbox")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("open-collection")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("open-journal")).not.toBeInTheDocument();
 
     const settings = screen.getByTestId("open-settings");
-    expect(settings).toHaveAccessibleName(/grown|settings/i);
+    expect(settings).toHaveAccessibleName("Settings");
+    expect(settings.querySelector("svg")).not.toBeNull();
     await user.click(settings);
     expect(onOpenSettings).toHaveBeenCalledTimes(1);
   });
@@ -149,48 +148,11 @@ describe("WorldMapView", () => {
     expect(screen.getByTestId("region-jaguar_rocks")).toBeInTheDocument();
   });
 
-  it("shows the Free play button only when a sandbox handler is given", () => {
+  it("does not show Newton the elephant by default on the Jungle map or header", () => {
     renderMap({});
-    expect(screen.queryByTestId("open-sandbox")).not.toBeInTheDocument();
-  });
-
-  it("the Free play button opens the sandbox", async () => {
-    const user = userEvent.setup();
-    const onOpenSandbox = vi.fn();
-    renderMap({}, { onOpenSandbox });
-    const btn = screen.getByRole("button", { name: "Free play" });
-    expect(btn).toHaveAttribute("data-testid", "open-sandbox");
-    await user.click(btn);
-    expect(onOpenSandbox).toHaveBeenCalledTimes(1);
-  });
-
-  it("every station shows its jungle guide from the cast", () => {
-    renderMap({});
-    const guides: Record<string, string> = { number_meadow: "beaker", fact_forest: "rhythm", place_valley: "atlas", balance_bay: "pixel" };
-    for (const [id, animal] of Object.entries(guides)) {
-      const card = screen.getByTestId(`region-${id}`);
-      expect(card.querySelector(`[data-testid="character"][data-animal="${animal}"]`)).not.toBeNull();
-    }
-  });
-
-  it("the map starts on the first open station that is not finished", () => {
-    expect(startStation({})).toBe("number_meadow");
-    expect(
-      startStation({
-        "number_sense.count": known,
-        "number_sense.cardinality": known,
-        "number_sense.compare": known,
-      }),
-    ).toBe("fact_forest");
-    expect(startStation({}, true)).toBe("number_meadow");
-  });
-
-  it("keeps Newton off the painting: he is the Jungle's host, his face beside its name", () => {
-    renderMap({});
-    expect(screen.getByTestId("journey").querySelector('[data-animal="newton"]')).toBeNull(); // not on the map itself
-    const host = screen.getByTestId("jungle-host"); // the host beside the title
-    expect(host.querySelector('[data-animal="newton"]')).not.toBeNull(); // is Newton
-    expect(host.closest("h1")).toHaveTextContent("Wonderlings Jungle"); // in the Jungle's title, like every land page's host
+    expect(screen.getByTestId("journey").querySelector('[data-animal="newton"]')).toBeNull();
+    expect(screen.queryByTestId("jungle-host")).not.toBeInTheDocument();
+    expect(screen.getByTestId("world-map").querySelector('[data-animal="newton"]')).toBeNull();
   });
 
   it("calm mode shows Zen the Sloth and holds the jungle still", () => {

@@ -4,7 +4,7 @@ Contains the visual game chrome, manipulative stage wrappers, palette tokens, ph
 
 ## Inventory
 
-- **Stage & Chrome**: `Stage.tsx`, `Stage.test.tsx`, `DoneButton.tsx`, `FruitCounter.tsx`, `PagedGrid.tsx`, `boardFit.ts`, `viewport.ts`, `guides.ts`, `guides.test.ts`, `story.ts`, `particles.ts`, `palette.ts`, `palette.test.ts`, `usePhysics.ts`, `usePhysics.test.tsx`, `game.test.ts`
+- **Stage & Chrome**: `Stage.tsx`, `Stage.test.tsx`, `DoneButton.tsx`, `FruitCounter.tsx`, `PagedGrid.tsx`, `boardFit.ts`, `viewport.ts`, `stationLabels.ts`, `stationLabels.test.ts`, `usePwaInstall.ts`, `usePwaInstall.test.tsx`, `InstallAppButton.tsx`, `guides.ts`, `guides.test.ts`, `story.ts`, `particles.ts`, `palette.ts`, `palette.test.ts`, `usePhysics.ts`, `usePhysics.test.tsx`, `game.test.ts`
 - **Piece, Area & Environment Art**: `art.tsx`, `boards.tsx`, `bondSnapArt.tsx`, `padArt.tsx`, `gardenArt.tsx`, `garden.test.ts`, `gardenStory.ts`, `rocksArt.tsx`, `hammockArt.tsx`, `areaStory.ts`, `jungleAreas.test.ts`, `treetops.tsx`, `treetops.test.tsx`, `treetopsStory.ts`, `octopusCave.ts`, `octopusCave.test.ts`, `reef.test.ts`, `jungle.css`, `octopusCave.css`, `pieceSprites.tsx`, `pieceSprites.test.tsx`, `areaSprites.tsx`, `gardenSprites.ts`, `treetopsSprites.ts`, `caveArt.tsx`, `piece-sprites/`
 - **Subdomains**: `characters/` (sprites, state machine, LRU frame cache, backstories, roster), `environment/` (`SpriteLoop`), `physics/` (`world.ts`, `clock.ts`, `lever.ts`, `ballistic.ts`)
 
@@ -13,6 +13,9 @@ Contains the visual game chrome, manipulative stage wrappers, palette tokens, ph
 - **Runtime 3D / Blender Art Generation (Retired 2026-12-09 / 2026-12-10)**: Replaced Blender piece-build doc references across `pieceSprites.tsx`, `areaSprites.tsx`, `gardenSprites.ts`, `caveArt.tsx`, and `treetopsSprites.ts` with direct references to static pre-rendered WebP piece assets under `public/sprites/pieces/` (`sprites/pieces/**/*.webp` precache). Do not couple game rendering to Blender scripts.
 
 ## Progress Log
+
+### 2026-12-28
+- Added `PHONE_SCREEN_QUERY` / `usePhoneScreen` (`viewport.ts`), pure deterministic collision-free phone label layout helpers (`stationLabels.ts`, `stationLabels.test.ts`), and installable Progressive Web App hooks/UI (`usePwaInstall.ts`, `usePwaInstall.test.tsx`, `InstallAppButton.tsx`).
 
 ### 2026-12-27
 - Removed the Banana Grove `layout: "chain"` `"barrel of monkeys"` prompt/praise override in `story.ts` so vertical banana baskets always ask for bananas (matching the rendered bananas and baskets), and updated Atlas's backstory in `characters/backstories/groupA.ts` to `"young bamboo shoots"`.

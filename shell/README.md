@@ -36,5 +36,8 @@ Transitioned to active multi-land shell (`App.tsx`, `App.test.tsx`, `session.ts`
 
 ## Progress Log
 
+### 2026-12-28
+- Added `storage.ts` / `storage.test.ts` (`requestPersistentStorage()` via StorageManager API), raised floating sound-button wrappers to `z-40`, added `InstallAppButton` to Grown-ups hub, and removed home-screen Free play / Jungle Friends / My Journal routing (`App.tsx`, `App.test.tsx`).
+
 ### 2026-12-10
 - Synced `shell/README.md` inventory (`App.test.tsx`, `session.test.ts`, `treetopsSession.test.ts`).
