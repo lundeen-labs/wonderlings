@@ -1,7 +1,0 @@
-/* Applied only while a visual snapshot is taken (toHaveScreenshot's stylePath).
-   Under reduced motion every jungle character holds a still pose, but the spec keeps the blink
-   going (every 3 to 4 s); a snapshot that caught a lid mid-blink would differ from the baseline by
-   chance. Hiding the lids shows every character with its eyes open, every time. */
-[data-part="lid"] {
-  display: none !important;
-}

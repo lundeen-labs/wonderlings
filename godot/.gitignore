@@ -1,6 +1,0 @@
-# Godot
-.godot/
-*.translation
-/builds/*
-!/builds/.gdignore
-/test_results.xml

@@ -16,7 +16,6 @@
     "knip": "knip",
     "standards": "node scripts/check-standards.mjs",
     "hooks:install": "node scripts/setup-hooks.mjs",
-    "prepare": "node scripts/setup-hooks.mjs",
     "budget": "node scripts/check-bundle-budget.mjs",
     "lhci": "lhci autorun",
     "narration:lines": "node scripts/narration/export-lines.mjs",

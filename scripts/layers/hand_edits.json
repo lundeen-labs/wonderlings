@@ -1,8 +1,0 @@
-{
-  "description": "Hand clean-up of each land's water mask (GPU brief §4.3 step 3, 'cleaned by hand'). Boxes are [x0, y0, x1, y1] in the painting's own pixels (1664x928). 'exclude': never water (sky, rainbow, clouds the edit model changed). 'pools'/'falls': force that kind inside the box. Read by scripts/layers/water_mask.py.",
-  "waterfall": {
-    "exclude": [[640, 0, 1664, 110], [860, 0, 1150, 160], [0, 0, 640, 20]],
-    "falls": [],
-    "pools": []
-  }
-}

@@ -1,22 +1,10 @@
 /** The drawn cast: every animal whose sprite frames ship under `public/sprites/<id>/` (the ten jungle animals). */
 export const JUNGLE_IDS = ["newton", "beaker", "rhythm", "atlas", "pixel", "palette", "zen", "echo", "sage", "journey"] as const; // the ten jungle companions (BrainBuddies spec)
 export type JungleId = (typeof JUNGLE_IDS)[number]; // a jungle companion, described in roster.ts ANIMALS
-/** The natives whose frames are drawn, reviewed and packed (`scripts/sprites/ship_animal.sh`), in story order. */
+/** The natives whose frames ship on this trimmed AI Studio preview branch (Coral Reef). */
 export const DRAWN_NATIVES = [
   "shelly", "otto", "clementine", "inky", // Coral Reef
-  "bluebell", "albert", "hummy", "gus", // Sky Isles
-  "cammie", "rosie", "finn", "tilly", // Sunny Desert
-  "gracie", "marty", "luna", "yuki", // Snowy Mountains
-  "mo", "gigi", "ziggy", "leo", // Sunny Savanna
-  "frost", "poppy", "bo", "bella", // Polar Ice
-  "lumi", "orbit", "nova", "twinkle", // Starlit Space
-  "dash", "kip", "paddle", "sal", "ripple", "nell", // Word Waterfall
-  "bea", "nutmeg", "inchy", "hazel", "dabble", // Alphabet Orchard
-  "penny", "roxie", "millie", "ollie", "mimi", // Storybook Town
-  "dottie", "clover", "chip", "rory", // Discovery Grove
-  "bruno", "sunny", "ringo", "tucker", "patch", // Tinker Canyon
-  "hattie", "moss", "zip", "benny", // Rainy Wetlands
-] as const satisfies readonly NativeId[]; // all 57 natives ship 67/67 sprite frames, land by land in story order
+] as const satisfies readonly NativeId[]; // 10 Jungle + 4 Coral Reef = 14 playable preview animals
 export const DRAWN = [...JUNGLE_IDS, ...DRAWN_NATIVES] as const; // the folders under public/sprites (roster.test.ts checks they match)
 export type AnimalId = (typeof DRAWN)[number]; // a cast member that can be shown as a sprite
 

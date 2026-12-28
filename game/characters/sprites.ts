@@ -67,29 +67,57 @@ export function staggerMs(animal: string): number {
   return (h % 9) * 700;
 }
 
-/** The URL of one frame of a core sequence or an extra (its name). `n` counts from 1, as the files do. */
+/** Sequences shipped on this trimmed AI Studio preview branch (21 frames per playable animal). */
+const SHIPPED_PREVIEW_FRAMES = {
+  idle: 4,
+  blink: 1,
+  gesture: 4,
+  welcome: 6,
+  celebrate1: 4,
+} as const;
+
+const PREVIEW_SEQUENCE_ALIAS: Record<string, keyof typeof SHIPPED_PREVIEW_FRAMES> = {
+  idle: "idle",
+  blink: "blink",
+  gesture: "gesture",
+  welcome: "welcome",
+  celebrate1: "celebrate1",
+  demonstrate: "welcome",
+  hint: "welcome",
+  attention: "welcome",
+  celebrate2: "celebrate1",
+  celebrate3: "celebrate1",
+  encourage: "idle",
+  support: "idle",
+};
+
+const SHIPPED_PREVIEW_MOUTHS = ["B", "E"] as const;
+
+/** The URL of one frame of a core sequence or an extra, aliased to the 21 frames shipped on this preview branch. */
 export function frameUrl(animal: AnimalId, sequence: string, n: number): string {
-  return `${import.meta.env.BASE_URL}sprites/${animal}/${sequence}_${String(n).padStart(2, "0")}.webp`;
+  const mapped = PREVIEW_SEQUENCE_ALIAS[sequence] ?? "idle";
+  const clamped = Math.min(SHIPPED_PREVIEW_FRAMES[mapped], Math.max(1, n));
+  return `${import.meta.env.BASE_URL}sprites/${animal}/${mapped}_${String(clamped).padStart(2, "0")}.webp`;
 }
 
 /**
- * A talking frame: the animal's resting frame with the lip-sync mouth `shape` (Rhubarb's A to F;
- * `scripts/sprites/pack.py mouths`). X, the mouth at rest, is the resting frame itself.
+ * A talking frame: maps Rhubarb mouth shapes onto the 2 shipped preview mouths (`B`, `E`) or `idle_01` (`X`).
  */
 export function mouthUrl(animal: AnimalId, shape: string): string {
   if (shape === "X") return frameUrl(animal, "idle", 1);
-  return `${import.meta.env.BASE_URL}sprites/${animal}/mouth_${shape}.webp`;
+  const mapped = shape === "E" || shape === "F" ? "E" : "B";
+  return `${import.meta.env.BASE_URL}sprites/${animal}/mouth_${mapped}.webp`;
 }
 
 export const MOUTH_FRAMES = ["A", "B", "C", "D", "E", "F"] as const;
 
-/** Every frame an animal uses, for preloading before it first appears. */
+/** Every frame shipped on this preview branch (21 URLs per animal), preventing 404s during idle prefetch. */
 export function allFrames(animal: AnimalId): string[] {
   const urls: string[] = [];
-  for (const [seq, count] of Object.entries(SEQUENCE_FRAMES) as [Sequence, number][]) {
+  for (const [seq, count] of Object.entries(SHIPPED_PREVIEW_FRAMES) as [keyof typeof SHIPPED_PREVIEW_FRAMES, number][]) {
     for (let n = 1; n <= count; n++) urls.push(frameUrl(animal, seq, n));
   }
-  for (const shape of MOUTH_FRAMES) urls.push(mouthUrl(animal, shape));
+  for (const shape of SHIPPED_PREVIEW_MOUTHS) urls.push(mouthUrl(animal, shape));
   return urls;
 }
 
