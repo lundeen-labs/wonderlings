@@ -36,8 +36,8 @@ const PRAISE_HOLD_CAP_MS = 8000 / NARRATION_RATE;
 const CONCRETE_NOUN: Partial<Record<PieceSkin, string>> = {
   banana: "bananas",
   coconut: "coconuts",
-  nut: "nuts",
-  bamboo: "bamboo and nuts",
+  shoot: "bamboo shoots",
+  bamboo: "bamboo and shoots",
   frog: "Rhythm",
   stone: "stones",
   inky: "Inky's pearls",

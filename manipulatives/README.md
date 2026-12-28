@@ -118,6 +118,7 @@ no two manipulatives share mutable geometry.
 ## Progress Log
 
 ### 2026-12-27
+- Updated `TenFrame` and `BaseTenBlocks` labels/docstrings to young bamboo shoots, removed dead `plain = false` branches from `SortBins`, and updated stale pictorial comments across `FactRecall`, `PatternStrip`, and `QuickLook`.
 - Eliminated generic pictorial shapes across every board (`TenFrame`, `MakeTen`, `NumberLine`, `BaseTenBlocks`, `BalanceScale`, `NumberPath`, `BarModel`, `AddThree`, `NumberBond`, `QuickLook`, `PatternStrip`, `SortBins`, and `FactRecall` `FactPicture`) so all non-abstract activities always render their habitat's real themed items and containers while keeping `NumberLine` hop-arc trails and `abstract` numeric/letter tiers intact.
 
 ### 2026-12-10

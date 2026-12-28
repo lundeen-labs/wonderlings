@@ -9,8 +9,8 @@
  * named by its number, at least 56 px, drawn as a stone with the numeral big inside (ink with a white halo);
  * a tap commits that number (no Done). Tab and Enter or Space work; the picture is one labelled image.
  *
- * CPA tiers (from `cpaLevel`, else the authored `activity.cpa`): concrete draws Sage's jungle things,
- * pictorial the same positions as plain dots, abstract the groups as numbers ("4 + 1") with no picture.
+ * CPA tiers (from `cpaLevel`, else the authored `activity.cpa`): concrete and pictorial both draw
+ * Sage's jungle things; abstract shows the groups as numbers ("4 + 1") with no picture.
  */
 
 import { useId } from "react";

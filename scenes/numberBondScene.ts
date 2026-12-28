@@ -31,7 +31,7 @@ export const BOND_SPOTS = {
 
 export type BondSpot = keyof typeof BOND_SPOTS;
 
-/** A coconut's radius in the hammock; pictorial dots shrink to a mark. */
+/** A coconut's radius in the hammock, kept full size across concrete and pictorial tiers. */
 export const BOND_PIECE_R = 18;
 const TRAY_GAP = 30;
 const TRAY_PER_ROW = 6;

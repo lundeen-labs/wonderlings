@@ -93,15 +93,15 @@ describe("story framing + process praise", () => {
     expect(storyFor(mt).ask).toBe("Plip, plop! 4 coconuts are on my raft. Add more to fill it up to 10!");
     expect(storyFor(fr).ask).toBe("Ribbit, ribbit! What is 8 minus 3?");
     // Atlas the Gorilla, Tower Cliffs: supportive
-    expect(storyFor(bt).ask).toBe("Let's build 34 together. Bamboo sticks are tens and nuts are ones.");
-    expect(storyFor(teen).ask).toBe("Let's fill my crates with 14 nuts together. Ten nuts fill one crate.");
+    expect(storyFor(bt).ask).toBe("Let's build 34 together. Bamboo sticks are tens and bamboo shoots are ones.");
+    expect(storyFor(teen).ask).toBe("Let's fill my crates with 14 bamboo shoots together. Ten bamboo shoots fill one crate.");
     // Pixel the Chameleon, Seesaw River: clever
     expect(storyFor(bal).ask).toBe("A puzzle for us! Put stones on the empty side until the seesaw is level.");
   });
 
   it("praises the process with the real numbers, opening with the guide's cheer on a first try", () => {
     expect(praiseFor(tf, true)).toBe("Wow! You put in 7 bananas, one at a time!");
-    expect(praiseFor(teen, true)).toBe("Steady work! You filled the crates with 14 nuts, one at a time!");
+    expect(praiseFor(teen, true)).toBe("Steady work! You filled the crates with 14 bamboo shoots, one at a time!");
     expect(praiseFor(mt, true)).toBe("Hop, hop, hooray! 4 and 6 make 10!");
     expect(praiseFor(bt, true)).toBe("Steady work! 3 tens and 4 ones make 34!");
     expect(praiseFor(bal, true)).toBe("Nice thinking! Both sides are 7. The seesaw is level!");
@@ -117,10 +117,10 @@ describe("story framing + process praise", () => {
 
   it("skins each scene kind as its jungle prop", () => {
     expect(skinFor(tf, "counter")).toBe("banana");
-    expect(skinFor(teen, "counter")).toBe("nut");
+    expect(skinFor(teen, "counter")).toBe("shoot");
     expect(skinFor(mt, "counter")).toBe("coconut");
     expect(skinFor(bt, "rod")).toBe("bamboo");
-    expect(skinFor(bt, "unit")).toBe("nut");
+    expect(skinFor(bt, "unit")).toBe("shoot");
     expect(skinFor(nl, "marker")).toBe("beaker");
     expect(skinFor({ ...nl, start: 7, target: 13, skills: ["fluency.add_within_20"] }, "marker")).toBe("frog");
     expect(skinFor(bal, "weight")).toBe("stone");
@@ -128,10 +128,9 @@ describe("story framing + process praise", () => {
 
   it("names every piece in its story's words, keeping what tells pieces apart", () => {
     expect(pieceLabel("counter 3", "counter", "banana")).toBe("banana 3");
-    expect(pieceLabel("counter 3", "counter", "dot")).toBe("dot 3");
     expect(pieceLabel("ten rod 2", "rod", "bamboo")).toBe("bamboo stick of ten 2");
-    expect(pieceLabel("ten rod (ten ones joined)", "rod", "bamboo")).toBe("bamboo stick of ten (ten nuts joined)");
-    expect(pieceLabel("one cube 4 from a ten", "unit", "nut")).toBe("nut 4 from a bundle");
+    expect(pieceLabel("ten rod (ten ones joined)", "rod", "bamboo")).toBe("bamboo stick of ten (ten shoots joined)");
+    expect(pieceLabel("one cube 4 from a ten", "unit", "shoot")).toBe("bamboo shoot 4 from a bundle");
     expect(pieceLabel("marker", "marker", "frog")).toBe("Rhythm the frog");
     expect(pieceLabel("weight 5", "weight", "stone")).toBe("stone 5");
     // a label the builders did not word generically is left alone
@@ -142,18 +141,18 @@ describe("story framing + process praise", () => {
     expect(skinFor(tf, "counter", "pictorial")).toBe("banana");
     expect(skinFor(bal, "weight", "pictorial")).toBe("stone");
     expect(skinFor(bt, "rod", "pictorial")).toBe("bamboo");
-    expect(skinFor(bt, "unit", "pictorial")).toBe("nut");
+    expect(skinFor(bt, "unit", "pictorial")).toBe("shoot");
     expect(skinFor(nl, "marker", "pictorial")).toBe("beaker");
   });
 
-  it("the ask follows the tier: story pieces, then plain marks, then the box in the sentence", () => {
+  it("the ask keeps themed story pieces below abstract and switches to the box at abstract", () => {
     expect(storyFor(tf, "concrete").ask).toBe("Ooh, bananas! Put 7 bananas in my basket!");
-    expect(storyFor(tf, "pictorial").ask).toBe("Let's draw it! Put 7 dots in the ten-frame.");
-    expect(storyFor(one, "pictorial").ask).toContain("Put 1 dot in");
-    expect(storyFor(mt, "pictorial").ask).toContain("4 dots are in the ten-frame");
-    expect(storyFor(nl, "pictorial").ask).toContain("number line");
-    expect(storyFor(bt, "pictorial").ask).toContain("sticks of ten");
-    expect(storyFor(bal, "pictorial").ask).toContain("dots on the empty side");
+    expect(storyFor(tf, "pictorial").ask).toBe("Ooh, bananas! Put 7 bananas in my basket!");
+    expect(storyFor(one, "pictorial").ask).toContain("Put 1 banana in");
+    expect(storyFor(mt, "pictorial").ask).toContain("4 coconuts are on my raft");
+    expect(storyFor(nl, "pictorial").ask).toContain("vine 2");
+    expect(storyFor(bt, "pictorial").ask).toContain("bamboo shoots are ones");
+    expect(storyFor(bal, "pictorial").ask).toContain("stones on the empty side");
     for (const a of [tf, mt, nl, bt, bal]) {
       expect(storyFor(a, "abstract").ask).toBe("Can you help me? What number goes in the box?");
     }
@@ -162,9 +161,9 @@ describe("story framing + process praise", () => {
     expect(storyFor(cq, "pictorial")).toEqual(storyFor(cq));
   });
 
-  it("praise follows the tier with the real numbers: marks when pictorial, the finished sentence when abstract", () => {
-    expect(praiseFor(tf, true, "pictorial")).toBe("Wow! You put in 7 dots, one at a time!");
-    expect(praiseFor(nl, false, "pictorial")).toBe("You kept trying! You hopped the marker to 6!");
+  it("praise keeps themed story pieces below abstract and shows the finished sentence when abstract", () => {
+    expect(praiseFor(tf, true, "pictorial")).toBe("Wow! You put in 7 bananas, one at a time!");
+    expect(praiseFor(nl, false, "pictorial")).toBe("You kept trying! You swung me to 6, one vine at a time!");
     expect(praiseFor(mt, true, "pictorial")).toBe("Hop, hop, hooray! 4 and 6 make 10!");
     expect(praiseFor(tf, true, "abstract")).toBe("Wow! You found the missing number: 5 + 2 = 7!");
     expect(praiseFor(mt, true, "abstract")).toBe("Hop, hop, hooray! You found the missing number: 4 + 6 = 10!");

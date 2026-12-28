@@ -3,13 +3,13 @@
  * {@link Scene} ({@link buildTenFrameScene}), binds it with {@link useInteraction},
  * and plays it on the shared {@link Stage}: in Banana Grove the child drags (or taps)
  * bananas into the ten pockets of Beaker's woven basket; a teen number on Tower Cliffs
- * fills Atlas's wooden crates with nuts, one crate per ten. All gesture, keyboard and
+ * fills Atlas's wooden crates with bamboo shoots, one crate per ten. All gesture, keyboard and
  * answer logic lives in the runtime + stage; this component only supplies the decor
  * and the Done button.
  *
  * CPA tiers (from `cpaLevel`, else the authored `activity.cpa`):
- *   concrete  — bananas into a basket (nuts into crates for teen numbers);
- *   pictorial — the same cells and moves drawn as dots in an ink-outlined frame;
+ *   concrete  — bananas into a basket (bamboo shoots into crates for teen numbers);
+ *   pictorial — the same themed bananas into a basket (bamboo shoots into crates);
  *   abstract  — the sentence only ("5 + 2 = ?") on the {@link AbstractPad}.
  * The board is keyed on the tier, so a tier change (progression, a fallback after
  * misses, "Show me with blocks") builds a fresh scene at the new tier.
@@ -83,7 +83,7 @@ function TenFrameBoard({
             ? chain
               ? "Two banana baskets of five spaces each, and bananas to put in them"
               : "Banana basket with ten spaces, and bananas to put in it"
-            : "Two nut crates with ten spaces each, and nuts to put in them"
+            : "Two bamboo crates with ten spaces each, and bamboo shoots to put in them"
         }
         decor={
           chain ? (

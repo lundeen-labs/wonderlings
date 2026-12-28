@@ -170,11 +170,10 @@ function buildTray(frames: 1 | 2, supply: number, tier: SceneTier): Entity[] {
 /**
  * Compose the ten-frame scene for an activity at a CPA level.
  *
- * Tiers: `concrete` lays out banana-sized counters (nuts for teen numbers); `pictorial` lays out the same
- * cells, the same tray and the same drag/tap moves with counters shrunk to dot
- * marks (the Stage draws them as plain dots). The answer rule is identical at both
- * tiers. `abstract` is answered on the AbstractPad (the sentence "5 + 2 = ?"), so
- * the renderer never builds a scene for it and {@link sceneTier} rejects it here.
+ * Tiers: both `concrete` and `pictorial` lay out the same cells, tray, drag/tap moves, and
+ * habitat-themed counter dimensions (bananas in Banana Grove, bamboo shoots in teen crates). The
+ * answer rule is identical at both tiers. `abstract` is answered on the AbstractPad (the sentence
+ * "5 + 2 = ?"), so the renderer never builds a scene for it and {@link sceneTier} rejects it here.
  */
 export function buildTenFrameScene(activity: Activity, cpaLevel: CpaLevel): Scene {
   const spec = asTenFrameBuild(activity);

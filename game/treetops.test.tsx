@@ -10,7 +10,7 @@ import { landById, openPlaceById } from "../story/lands";
 import { boardThemeFor, guideFor, placeGuide } from "./guides";
 import { pieceLabel, praiseFor, skinFor, storyFor } from "./story";
 import { hintsFor } from "../content/hintLibrary";
-import { PieceMark, PieceShape, PIECE_COLOUR } from "./treetops";
+import { PieceShape, PIECE_COLOUR } from "./treetops";
 import { TREETOP_PIECES } from "../core/treetops";
 import { PRODUCIBLE_TAGS } from "../player/diagnose";
 
@@ -58,7 +58,7 @@ describe("Toucan Treetops is open", () => {
   it("asks in Palette's words at every tier, saying the pattern aloud for a pre-reader", () => {
     const copy = find("tt:copy:feather-berry");
     expect(storyFor(copy).ask).toBe("Kraa! I painted a pattern: feather, berry, feather, berry. Make one just like it in your nests!");
-    expect(storyFor(copy, "pictorial").ask).toBe("Kraa! I painted a pattern: triangle, circle, triangle, circle. Make one just like it in the empty spots!");
+    expect(storyFor(copy, "pictorial").ask).toBe("Kraa! I painted a pattern: feather, berry, feather, berry. Make one just like it in your nests!");
     expect(storyFor(copy, "abstract").ask).toBe("Kraa! I painted a pattern: A, B, A, B. Make one just like it in the empty spots!");
     expect(storyFor(find("tt:grow:feather-berry:1-2")).ask).toBe("Kraa! My pattern grows! Feather, berry. Feather, berry, berry. What comes next? Fill the 4 nests.");
     expect(storyFor(find("tt:match:berry:4+1")).ask).toBe("Kraa! 4 hungry chicks! Give each chick one berry. Then count: how many berries did you give?");
@@ -93,19 +93,14 @@ describe("Toucan Treetops is open", () => {
 });
 
 describe("the treetops pieces", () => {
-  it("each has its own colour AND its own shape, on both tiers (colour is never alone)", () => {
+  it("each has its own colour AND its own shape (colour is never alone)", () => {
     expect(new Set(Object.values(PIECE_COLOUR)).size).toBe(TREETOP_PIECES.length);
     const shapes = new Set<string>();
-    const marks = new Set<string>();
     for (const piece of TREETOP_PIECES as TreetopPiece[]) {
       const story = render(<svg aria-hidden="true"><PieceShape piece={piece} /></svg>);
       shapes.add(story.container.querySelector("g")?.innerHTML.replace(/fill="[^"]*"/g, "") ?? ""); // the drawing with its colours taken away
       story.unmount();
-      const mark = render(<svg aria-hidden="true"><PieceMark piece={piece} /></svg>);
-      marks.add(mark.container.querySelector("[data-mark]")?.getAttribute("data-mark") ?? "");
-      mark.unmount();
     }
     expect(shapes.size).toBe(TREETOP_PIECES.length); // no two pieces differ only by colour
-    expect([...marks].sort()).toEqual(["circle", "diamond", "square", "star", "triangle"]); // five plain marks, five shapes
   });
 });

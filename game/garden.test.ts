@@ -137,7 +137,7 @@ describe("Clementine's garden", () => {
   it("asks in Clementine's words and praises the work", () => {
     expect(storyFor(find("garden:bar:join-change:5-3")).ask).toBe("Bloop! 5 fish swim in my garden. Some more swim in. Now there are 8. How many joined? Swim them into the empty room!");
     expect(storyFor(find("garden:bar:leave-result:5-3")).ask).toBe("Bloop! 8 fish swim in my garden. 3 swim home. How many stay? Swim them into the empty room!");
-    expect(storyFor(find("garden:bar:join-change:5-3"), "pictorial").ask).toBe("Let's draw it! The whole is 8. One part is 5. Put dots in the empty part.");
+    expect(storyFor(find("garden:bar:join-change:5-3"), "pictorial").ask).toBe("Bloop! 5 fish swim in my garden. Some more swim in. Now there are 8. How many joined? Swim them into the empty room!");
     expect(storyFor(find("garden:three:7-5-3")).ask).toBe("Bloop! Three schools came to play: 7, 5 and 3 fish. Swim them into my coral ten-frames. How many fish in all?");
     expect(praiseFor(find("garden:three:7-5-3"), true)).toBe("Bloop! 7 and 3 made a ten, and ten and 5 is 15!");
     expect(praiseFor(find("garden:bar:join-change:5-3"), false)).toBe("You kept trying! 5 and 3 make 8. You found the missing part!");

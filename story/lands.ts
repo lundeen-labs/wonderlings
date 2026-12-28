@@ -141,7 +141,7 @@ export const LANDS: readonly Land[] = [
           factSource: "https://animals.sandiegozoo.org/animals/gorilla",
         }),
         stage: "A grassy ledge halfway up the sandstone cliffs.",
-        props: "Bamboo bundles of ten, single nuts for ones.",
+        props: "Bamboo bundles of ten, young bamboo shoots for ones.",
         need: "Atlas is building a tower. He needs tens and ones.",
         thanks: "The tower stands tall! You put the tens and the ones in their places.",
       }),

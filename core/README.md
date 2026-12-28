@@ -10,5 +10,8 @@ Shared types and constants. No dependencies on other domains.
 
 ## Progress Log
 
+### 2026-12-27
+- Removed unused `PIECE_MARKS` constant from `treetops.ts` after unifying Toucan Treetops pictorial copy onto real piece names.
+
 ### 2026-12-10
 - Synced `core/README.md` inventory (`constants.test.ts`, `garden.ts`, `treetops.ts`).

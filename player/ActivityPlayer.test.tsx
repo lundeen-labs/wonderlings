@@ -499,7 +499,7 @@ describe("ActivityPlayer — CPA tiers on the real renderers", () => {
     expect(screen.getByTestId("beat-continue")).toBeInTheDocument();
     expect(screen.getByTestId("number-line")).toHaveAttribute("data-tier", "pictorial");
     expect(screen.queryByTestId("abstract-pad")).not.toBeInTheDocument();
-    expect(screen.getByTestId("beat-praise")).toHaveTextContent("You kept trying! You hopped the marker to 7!");
+    expect(screen.getByTestId("beat-praise")).toHaveTextContent("You kept trying! You swung me to 7, one vine at a time!");
   });
 
   it("a miss on the pad gets hint copy about the sentence, not about hops or a ten-frame that is not on screen", () => {

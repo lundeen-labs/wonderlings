@@ -26,5 +26,8 @@ The activity-playing engine that sits between the app shell and the manipulative
 
 ## Progress Log
 
+### 2026-12-27
+- Updated `CONCRETE_NOUN` in `ActivityPlayer.tsx` (`shoot: "bamboo shoots"`, `bamboo: "bamboo and shoots"`) and the pictorial fallback praise expectation in `ActivityPlayer.test.tsx` to Beaker's themed vine-swing wording.
+
 ### 2026-12-10
 - Updated `player/README.md` inventory with lifecycle, CPA, hints, diagnosis, PlayWords, and all test files.

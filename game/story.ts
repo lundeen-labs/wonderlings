@@ -20,10 +20,9 @@
  * Pure functions of the activity, so the copy is unit-tested and always agrees with the numbers
  * being graded.
  *
- * CPA tier: the ask and the praise follow what is on screen. The concrete tier keeps the story
- * pieces (bananas, coconuts, nuts, bamboo, Rhythm, river stones); the pictorial tier names the
- * plain marks ("Put 7 dots in the ten-frame"); the abstract tier asks for the number in the box and
- * praises with the finished sentence ("6 + 4 = 10").
+ * CPA tier: every non-abstract tier keeps the habitat's story pieces and wording (bananas, coconuts,
+ * bamboo shoots, bamboo sticks, Rhythm, river stones); only the abstract tier asks for the number in
+ * the box and praises with the finished sentence ("6 + 4 = 10").
  */
 
 import type { Activity, CpaLevel } from "../core/types";
@@ -33,7 +32,6 @@ import {
   correctEntry,
   filledSentence,
   isSpatialActivity,
-  type SpatialActivity,
 } from "../manipulatives/abstractSentence";
 import { type JungleRegionId, numberLineTheme, placeGuide, regionByType } from "./guides";
 import { pearlPathPraise, pearlPathStory } from "./octopusCave"; // Octopus Cave's pearl path, in Inky's words
@@ -42,15 +40,13 @@ import { isTreetopActivity, isTreetopSkin, treetopNoun, treetopPraise, treetopSk
 import { bondPraise, jungleAreaStory, lookPraise } from "./areaStory"; // Hammock Hollow's and Jaguar Rocks' words
 
 /**
- * How a scene entity kind is skinned for a given activity. The first six are the concrete story
- * pieces from the spec's jungle props; `dot`, `stick`, `square` and `pin` are the pictorial marks
- * that stand for them (a banana, coconut or stone is a dot, a bamboo ten is a stick, a nut one is a
- * small square, Rhythm is a plain marker pin).
+ * How a scene entity kind is skinned for a given activity. Every non-abstract tier wears its habitat's
+ * real story pieces; `plain` is reserved for the abstract tier's guide-bubble icon.
  */
 export type PieceSkin =
   | "banana"
   | "coconut"
-  | "nut"
+  | "shoot"
   | "bamboo"
   | "frog"
   | "beaker"
@@ -63,12 +59,8 @@ export type PieceSkin =
   | "clownfish" // Coral Garden's fish, three shapes (game/gardenArt.tsx)
   | "tang"
   | "puffer"
-  | "dot"
-  | "stick"
-  | "square"
-  | "pin"
   | "plain"
-  | TreetopSkin; // Toucan Treetops' feathers, berries, flowers, leaves and mangoes, their marks and letters
+  | TreetopSkin; // Toucan Treetops' feathers, berries, flowers, leaves and mangoes, and their letters
 
 export interface Story {
   /** What the guide says: the instruction, in the guide's voice. */
@@ -138,73 +130,16 @@ function placeStory(activity: Activity, level: CpaLevel = "concrete"): Story | u
   }
 }
 
-/** The ask for a spatial activity drawn as marks (pictorial) or written as a sentence (abstract). */
-function tierStory(activity: SpatialActivity, level: Exclude<CpaLevel, "concrete">): Story {
-  if (level === "abstract") {
-    return { ask: "Can you help me? What number goes in the box?", icon: "🔢", prop: "plain", pieces: "numbers" };
-  }
-  switch (activity.type) {
-    case "ten_frame_build":
-      return {
-        ask: `Let's draw it! Put ${activity.target} ${plural(activity.target, "dot", "dots")} in the ten-frame.`,
-        icon: "✏️",
-        prop: "dot",
-        pieces: "dots",
-      };
-    case "make_ten":
-      return {
-        ask: `${activity.addend} ${plural(activity.addend, "dot is", "dots are")} in the ten-frame. Add dots to fill it up to 10!`,
-        icon: "✏️",
-        prop: "dot",
-        pieces: "dots",
-      };
-    case "number_line_jump":
-      return {
-        ask: `Hop to ${activity.target}! Move the marker along the number line.`,
-        icon: "✏️",
-        prop: "pin",
-        pieces: "hops",
-      };
-    case "base_ten_compose":
-      return {
-        ask: `Let's build ${activity.value}! Use sticks of ten and single squares.`,
-        icon: "✏️",
-        prop: "stick",
-        pieces: "sticks and squares",
-      };
-    case "balance_equation":
-      return {
-        ask: "Make both sides even! Put dots on the empty side.",
-        icon: "⚖️",
-        prop: "dot",
-        pieces: "dots",
-      };
-    case "number_path":
-      return pearlPathStory(activity, "pictorial");
-    case "bar_model":
-    case "add_three":
-      return gardenStory(activity, level) as Story; // defined for every tier below abstract
-    case "number_bond":
-      return {
-        ask: `Let's draw it! Put dots in the empty circle. The two parts make the whole.`,
-        icon: "✏️",
-        prop: "dot",
-        pieces: "dots",
-      };
-    default: {
-      const _exhaustive: never = activity;
-      return _exhaustive;
-    }
-  }
-}
-
 /**
- * The guide's ask for an activity at the CPA level it is shown at (default concrete). Fact recall
- * and compare have one presentation, so their copy ignores it.
+ * The guide's ask for an activity at the CPA level it is shown at (default concrete). Both concrete
+ * and pictorial tiers keep the habitat's real items and wording; only abstract asks for the number
+ * in the box.
  */
 export function storyFor(activity: Activity, level: CpaLevel = "concrete"): Story {
   if (isTreetopActivity(activity)) return treetopStory(activity, placeGuide(activity)?.sound ?? "Kraa!", level); // Palette's words, at every tier
-  if (level !== "concrete" && isSpatialActivity(activity)) return tierStory(activity, level);
+  if (level === "abstract" && isSpatialActivity(activity)) {
+    return { ask: "Can you help me? What number goes in the box?", icon: "🔢", prop: "plain", pieces: "numbers" };
+  }
   const garden = gardenStory(activity, level); // Coral Garden, in Clementine's words
   if (garden) return garden;
   const reef = placeStory(activity, level);
@@ -214,10 +149,10 @@ export function storyFor(activity: Activity, level: CpaLevel = "concrete"): Stor
       const n = activity.target;
       if (n > 10) {
         return {
-          ask: `Let's fill my crates with ${n} nuts together. Ten nuts fill one crate.`,
-          icon: "🥜",
-          prop: "nut",
-          pieces: "nuts",
+          ask: `Let's fill my crates with ${n} bamboo shoots together. Ten bamboo shoots fill one crate.`,
+          icon: "🎋",
+          prop: "shoot",
+          pieces: "bamboo shoots",
         };
       }
       if (activity.layout === "chain") {
@@ -279,10 +214,10 @@ export function storyFor(activity: Activity, level: CpaLevel = "concrete"): Stor
     }
     case "base_ten_compose":
       return {
-        ask: `Let's build ${activity.value} together. Bamboo sticks are tens and nuts are ones.`,
+        ask: `Let's build ${activity.value} together. Bamboo sticks are tens and bamboo shoots are ones.`,
         icon: "🎋",
         prop: "bamboo",
-        pieces: "bamboo and nuts",
+        pieces: "bamboo and bamboo shoots",
       };
     case "balance_equation":
       return {
@@ -324,11 +259,11 @@ export function storyFor(activity: Activity, level: CpaLevel = "concrete"): Stor
   }
 }
 
-/** The concrete counter skin: bananas in Banana Grove, nuts in the teen crates, coconuts on the raft. */
+/** The concrete counter skin: bananas in Banana Grove, bamboo shoots in the teen crates, coconuts on the raft. */
 function counterSkin(activity: Activity): PieceSkin {
   if (activity.type === "bar_model" || activity.type === "add_three") return "clownfish"; // Coral Garden (each fish's own shape: Stage skinOf)
   if (activity.type === "make_ten" || activity.type === "number_bond") return "coconut"; // number bond: Zen's coconuts
-  if (activity.type === "ten_frame_build" && activity.target > 10) return "nut";
+  if (activity.type === "ten_frame_build" && activity.target > 10) return "shoot";
   return "banana";
 }
 
@@ -340,7 +275,7 @@ export function skinFor(activity: Activity, kind: string, _tier: SceneTier = "co
   if (activity.type === "pattern_strip") return treetopSkin(activity.unit[0], "concrete"); // each piece's own skin comes from the board (`pieceSkin`)
   if (activity.type === "sort_bins") return treetopSkin(activity.bins[0], "concrete");
   if (kind === "counter") return counterSkin(activity);
-  if (kind === "unit") return "nut";
+  if (kind === "unit") return "shoot";
   if (kind === "rod") return "bamboo";
   const theme = numberLineTheme(activity);
   if (kind === "marker") return theme === "tide" || theme === "kelp" ? reefMarker(activity) : theme === "pond" ? "frog" : "beaker";
@@ -352,7 +287,7 @@ export function skinFor(activity: Activity, kind: string, _tier: SceneTier = "co
 const SKIN_NOUN: Record<Exclude<PieceSkin, TreetopSkin>, string> = {
   banana: "banana",
   coconut: "coconut",
-  nut: "nut",
+  shoot: "bamboo shoot",
   bamboo: "bamboo stick of ten",
   frog: "Rhythm the frog",
   beaker: "Beaker the monkey",
@@ -365,10 +300,6 @@ const SKIN_NOUN: Record<Exclude<PieceSkin, TreetopSkin>, string> = {
   clownfish: "clownfish",
   tang: "blue tang",
   puffer: "puffer fish",
-  dot: "dot",
-  stick: "stick of ten",
-  square: "square",
-  pin: "marker",
   plain: "piece",
 };
 
@@ -391,8 +322,8 @@ export function pieceLabel(label: string, kind: string, skin: PieceSkin): string
   const generic = GENERIC_NOUN[kind];
   if (generic === undefined || !generic.test(label)) return label;
   let named = label.replace(generic, isTreetopSkin(skin) ? treetopNoun(skin) : SKIN_NOUN[skin]);
-  if (skin === "bamboo") named = named.replace("(ten ones joined)", "(ten nuts joined)");
-  if (skin === "nut") named = named.replace(/from a ten$/, "from a bundle");
+  if (skin === "bamboo") named = named.replace("(ten ones joined)", "(ten shoots joined)");
+  if (skin === "shoot") named = named.replace(/from a ten$/, "from a bundle");
   return named;
 }
 
@@ -414,16 +345,10 @@ export function praiseFor(activity: Activity, firstTry: boolean, level: CpaLevel
     const sentence = filledSentence(abstractSentence(activity), correctEntry(activity));
     return `${lead}You found the missing number: ${sentence}!`;
   }
-  if (level === "pictorial" && activity.type === "ten_frame_build") {
-    return `${lead}You put in ${activity.target} ${plural(activity.target, "dot", "dots")}, one at a time!`;
-  }
-  if (level === "pictorial" && activity.type === "number_line_jump") {
-    return `${lead}You hopped the marker to ${activity.target}!`;
-  }
   switch (activity.type) {
     case "ten_frame_build": {
       const n = activity.target;
-      if (n > 10) return `${lead}You filled the crates with ${n} nuts, one at a time!`;
+      if (n > 10) return `${lead}You filled the crates with ${n} bamboo shoots, one at a time!`;
       if (activity.layout === "chain") return `${lead}You hooked ${n} ${plural(n, "monkey", "monkeys")}, one at a time!`;
       return `${lead}You put in ${n} ${plural(n, "banana", "bananas")}, one at a time!`;
     }
@@ -459,7 +384,7 @@ export function praiseFor(activity: Activity, firstTry: boolean, level: CpaLevel
       return `${lead}${a} ${op} ${b} = ${op === "+" ? a + b : a - b}!`;
     }
     case "number_path":
-      return pearlPathPraise(activity, lead, level === "pictorial" ? "pictorial" : "concrete");
+      return pearlPathPraise(activity, lead, "concrete");
     case "bar_model":
     case "add_three":
       return gardenPraise(activity, lead);

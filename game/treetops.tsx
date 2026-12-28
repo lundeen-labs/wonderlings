@@ -99,23 +99,6 @@ export function PieceShape({ piece }: { piece: TreetopPiece }) {
   }
 }
 
-/** A piece's plain mark (the pictorial tier): white, in ink, each piece its own shape. */
-export function PieceMark({ piece }: { piece: TreetopPiece }) {
-  const style = { fill: "#FFFFFF", stroke: INK, strokeWidth: 6, strokeLinejoin: "round" as const };
-  switch (piece) {
-    case "feather":
-      return <path data-mark="triangle" d="M50 10 L 90 86 L 10 86 Z" {...style} />;
-    case "berry":
-      return <circle data-mark="circle" cx={50} cy={50} r={38} {...style} />;
-    case "flower":
-      return <path data-mark="star" d="M50 8 L 61 37 L 92 38 L 68 58 L 76 89 L 50 71 L 24 89 L 32 58 L 8 38 L 39 37 Z" {...style} />;
-    case "leaf":
-      return <path data-mark="diamond" d="M50 6 L 92 50 L 50 94 L 8 50 Z" {...style} />;
-    case "mango":
-      return <rect data-mark="square" x={14} y={14} width={72} height={72} rx={4} {...style} />;
-  }
-}
-
 /** The piece of a treetops skin, or null for the letter tile. */
 function pieceOf(skin: TreetopSkin): TreetopPiece | null {
   return skin === "ttletter" ? null : (skin.slice(skin.indexOf("-") + 1) as TreetopPiece);
@@ -123,8 +106,8 @@ function pieceOf(skin: TreetopSkin): TreetopPiece | null {
 
 /**
  * A treetops piece at its size, as `PieceArt` draws every piece: the story piece (its sprite when
- * one ships, else the SVG), its plain mark, or the plain letter tile (the abstract tier; the letter
- * is the piece's caption, drawn over it by `PieceArt`).
+ * one ships, else the SVG), or the plain letter tile (the abstract tier; the letter is the piece's
+ * caption, drawn over it by `PieceArt`).
  */
 export function TreetopPieceArt({ skin, w, h }: { skin: TreetopSkin; w: number; h: number }) {
   const piece = pieceOf(skin);

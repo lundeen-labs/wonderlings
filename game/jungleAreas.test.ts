@@ -54,7 +54,7 @@ describe("Hammock Hollow and Jaguar Rocks", () => {
     expect(praiseFor(find("hollow:split:7-3"), true)).toBe("Mmm, slowly. 3 and 4 make 7. You found the missing part!");
     expect(praiseFor(find("hollow:join:3-2"), false)).toBe("You kept trying! 3 and 2 make 5!");
     expect(storyFor(find("rocks:dice:5")).ask).toBe("Mrrr. One quick look! How many spots are on my rock? Tap the number.");
-    expect(storyFor(find("rocks:dice:5"), "pictorial").ask).toBe("Mrrr. One quick look! How many dots do you see? Tap the number.");
+    expect(storyFor(find("rocks:dice:5"), "pictorial").ask).toBe("Mrrr. One quick look! How many spots are on my rock? Tap the number.");
     expect(praiseFor(find("rocks:dice:5"), true)).toBe("Mrrr. You saw 4 and 1. That makes 5!");
     expect(praiseFor(find("rocks:scatter:3"), true)).toBe("Mrrr. You saw 3 at one look!");
   });

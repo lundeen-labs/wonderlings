@@ -349,15 +349,18 @@ describe("Stage — pictorial tier", () => {
     expect(hopArcs(4, 4)).toEqual([]);
   });
 
-  it("pictorial base ten keeps bamboo sticks and nuts; pictorial balance keeps the river seesaw and stones", () => {
-    const { unmount, container } = render(<BaseTenBlocks activity={bt} reducedMotion onAnswer={vi.fn()} cpaLevel="pictorial" />);
+  it("pictorial base ten keeps bamboo sticks and bamboo shoots; pictorial balance keeps the river seesaw and stones", () => {
+    const { unmount } = render(<BaseTenBlocks activity={bt} reducedMotion onAnswer={vi.fn()} cpaLevel="pictorial" />);
     const rod = screen.getAllByTestId("entity-node").find((n) => n.getAttribute("data-entity-id") === "rod-src-0")!;
     expect(rod).toHaveAccessibleName(/^bamboo stick of ten/);
+    const unit = screen.getAllByTestId("entity-node").find((n) => n.getAttribute("data-entity-id") === "unit-src-0")!;
+    expect(unit).toHaveAccessibleName(/^bamboo shoot/);
     unmount();
     const balRender = render(<BalanceScale activity={bal} reducedMotion onAnswer={vi.fn()} cpaLevel="pictorial" />);
     expect(balRender.queryByTestId("known-dot")).toBeNull();
     expect(balRender.getByTestId("balance-state")).toHaveTextContent("needs more");
-    expect(container).toBeTruthy();
+    expect(balRender.getAllByTestId("entity-node").some((n) => /^stone\b/.test(n.getAttribute("aria-label") ?? ""))).toBe(true);
+    expect(balRender.container.querySelector("svg")).not.toBeNull();
   });
 });
 

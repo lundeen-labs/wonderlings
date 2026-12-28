@@ -90,7 +90,7 @@ describe("Octopus Cave's words", () => {
   it("speak in Inky's sound and name the moves", () => {
     expect(storyFor(find("reef:octopus_cave:count:38-41")).ask).toBe("Wiggle, wiggle! I'm on pearl 38. Count on 3 pearls with me. Where do I stop?");
     expect(storyFor(find("reef:octopus_cave:tens:46-56")).ask).toBe("Wiggle, wiggle! I'm on pearl 46. Swim me to the pearl that is 10 more!");
-    expect(storyFor(find("reef:octopus_cave:count:41-38"), "pictorial").ask).toBe("Count back 3 from 41! Move the marker on the chart.");
+    expect(storyFor(find("reef:octopus_cave:count:41-38"), "pictorial").ask).toBe("Wiggle, wiggle! I'm on pearl 41. Count back 3 pearls with me. Where do I stop?");
     expect(praiseFor(find("reef:octopus_cave:count:38-41"), true)).toBe("Wiggle, wiggle! You counted on from 38 to 41, pearl by pearl!");
     expect(praiseFor(find("reef:octopus_cave:tens:46-36"), false)).toBe("You kept trying! 36 is 10 less than 46: one whole string up!");
     expect(sentenceText(abstractSentence(find("reef:octopus_cave:tens:96-106")))).toBe("96 + 10 = ?");

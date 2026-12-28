@@ -5,17 +5,13 @@
  *
  *   banana   Banana Grove: Beaker counts bananas into a woven basket
  *   coconut  Lily Pond: coconuts on Rhythm's bamboo raft (make ten)
- *   nut      Tower Cliffs: nuts are the ones (and fill the teen crates)
+ *   shoot    Tower Cliffs: young bamboo shoots are the ones (and fill the teen crates)
  *   bamboo   Tower Cliffs: a bamboo stick of ten segments is a ten (the ten is visible, not implied)
  *   frog     Rhythm the Frog himself hops along the lily pads (number line)
  *   stone    Seesaw River: smooth river stones on the log seesaw
  *
  * Each skin is a distinct SHAPE as well as a colour, so nothing is told apart by hue alone.
- *
- * The pictorial tier draws the same pieces as simple marks in ink line: a dot for a banana,
- * coconut or stone (a locked pre-fill is a white dot with a dashed ring), a stick with ten notches
- * for a ten, a small square for a one, a ringed pin for Rhythm. Slots become thin ink outlines and
- * lily pads become tick marks: a drawing of the same scene, not a new one.
+ * Both concrete and pictorial tiers draw these real habitat pieces and themed containers.
  */
 
 import { lazy, type ReactNode, Suspense } from "react";
@@ -113,19 +109,26 @@ function Coconut({ locked }: { locked: boolean }) {
   );
 }
 
-function Nut() {
+function BambooShoot() {
   return (
     <g strokeLinejoin="round" strokeLinecap="round">
-      {/* an acorn: a round nut under a hatched cap with a little stem */}
-      <path d="M 20 46 C 20 76, 40 94, 50 96 C 60 94, 80 76, 80 46 Z" fill={PALETTE.orange} stroke={INK} strokeWidth={OUT} />
-      <path d="M 10 46 C 10 18, 90 18, 90 46 C 90 54, 10 54, 10 46 Z" fill={PALETTE.bark} stroke={INK} strokeWidth={OUT} />
-      <g stroke={PALETTE.peach} strokeWidth={3} opacity={0.75}>
-        <path d="M 28 28 L 36 46" />
-        <path d="M 46 24 L 52 46" />
-        <path d="M 64 26 L 70 44" />
+      {/* a tender young bamboo shoot: layered conical sheaths tapering to a fresh green sprouting tip */}
+      <path d="M 50 10 C 44 26, 26 52, 24 84 C 24 91, 36 94, 50 94 C 64 94, 76 91, 76 84 C 74 52, 56 26, 50 10 Z" fill="#E8DFB5" stroke={INK} strokeWidth={OUT} />
+      {/* lower outer sheath */}
+      <path d="M 24 84 C 24 70, 34 58, 50 54 C 66 58, 76 70, 76 84 C 76 91, 64 94, 50 94 C 36 94, 24 91, 24 84 Z" fill={PALETTE.bark} stroke={INK} strokeWidth={OUT * 0.85} />
+      {/* middle overlapping sheath */}
+      <path d="M 29 66 C 34 50, 42 40, 50 38 C 58 40, 66 50, 71 66 C 64 60, 56 58, 50 58 C 44 58, 36 60, 29 66 Z" fill={PALETTE.mint} stroke={INK} strokeWidth={OUT * 0.8} />
+      {/* fresh inner collar and sprouting tip */}
+      <path d="M 38 42 C 42 28, 46 18, 50 10 C 54 18, 58 28, 62 42 C 56 38, 44 38, 38 42 Z" fill={PALETTE.canopy} stroke={INK} strokeWidth={OUT * 0.75} />
+      {/* tiny unfurling leaf at the crown */}
+      <path d="M 50 16 C 58 4, 72 4, 78 10 C 68 18, 58 19, 50 16 Z" fill={PALETTE.canopy} stroke={INK} strokeWidth={OUT * 0.7} />
+      {/* subtle sheath grain lines */}
+      <g stroke={PALETTE.teal} strokeWidth={2.4} opacity={0.65}>
+        <path d="M 38 78 L 41 68" />
+        <path d="M 50 82 L 50 66" />
+        <path d="M 62 78 L 59 68" />
       </g>
-      <path d="M 50 22 L 55 6" stroke={INK} strokeWidth={OUT} />
-      <Gloss cx={36} cy={66} rx={7} ry={12} rotate={-10} />
+      <Gloss cx={40} cy={52} rx={5.5} ry={10} rotate={12} />
     </g>
   );
 }
@@ -311,8 +314,8 @@ export function PieceArt({
     case "coconut":
       art = square(<Coconut locked={locked} />);
       break;
-    case "nut":
-      art = square(<Nut />);
+    case "shoot":
+      art = square(<BambooShoot />);
       break;
     case "stone":
       art = square(<Stone />);
@@ -345,42 +348,6 @@ export function PieceArt({
       break;
     case "monkey":
       art = square(<LittleMonkey locked={locked} />);
-      break;
-    case "dot":
-      art = pixels(
-        <circle
-          cx={w / 2}
-          cy={h / 2}
-          r={r - 1.5}
-          fill={locked ? "#FFFFFF" : PALETTE.sky}
-          stroke={INK}
-          strokeWidth={2.5}
-          strokeDasharray={locked ? "4 3" : undefined}
-        />,
-      );
-      break;
-    case "stick":
-      art = pixels(
-        <g>
-          <rect x={1} y={1} width={w - 2} height={h - 2} rx={2} fill="#FFFFFF" stroke={INK} strokeWidth={2} />
-          {/* nine notches split the stick into ten ones: the ten is still countable */}
-          {Array.from({ length: 9 }, (_, i) => {
-            const y = 1 + ((i + 1) * (h - 2)) / 10;
-            return <line key={i} x1={1} y1={y} x2={w - 1} y2={y} stroke={INK} strokeWidth={1.2} />;
-          })}
-        </g>,
-      );
-      break;
-    case "square":
-      art = pixels(<rect x={1} y={1} width={w - 2} height={h - 2} rx={1} fill="#FFFFFF" stroke={INK} strokeWidth={2} />);
-      break;
-    case "pin":
-      art = pixels(
-        <g>
-          <circle cx={w / 2} cy={h / 2} r={r - 1.5} fill={PALETTE.orange} stroke={INK} strokeWidth={2.5} />
-          <circle cx={w / 2} cy={h / 2} r={Math.max(2, r * 0.3)} fill={INK} />
-        </g>,
-      );
       break;
     case "plain":
       art = pixels(<circle cx={w / 2} cy={h / 2} r={r - 1} fill={PALETTE.sky} stroke={INK} strokeWidth={2} />);
@@ -416,7 +383,7 @@ export function PieceArt({
 
 /** A small drawn prop for a caption or the guide's speech bubble (decorative). */
 export function PropIcon({ skin, size = 36, figures = true }: { skin: PieceSkin; size?: number; /** false: a guide prop is drawn as the plain marker, not the character. */ figures?: boolean }) {
-  const thin = skin === "bamboo" || skin === "stick";
+  const thin = skin === "bamboo";
   return (
     <span
       aria-hidden="true"
@@ -606,7 +573,7 @@ export function SnapArt({ snap, box, hot, caption, theme = "basket" }: SnapArtPr
         </g>
       );
     }
-    // Tower Cliffs: the tens rest on a bamboo mat, the ones in a wooden nut bowl.
+    // Tower Cliffs: the tens rest on a bamboo mat, the ones in a wooden shoot bowl.
     const bowl = box.w < 120;
     return (
       <g className={hot ? "slot-hot" : undefined}>
