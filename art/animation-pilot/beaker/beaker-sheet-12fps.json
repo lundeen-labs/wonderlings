@@ -1,0 +1,15 @@
+{
+ "animal": "beaker",
+ "action": "Banana juggle",
+ "frame_width": 269,
+ "frame_height": 320,
+ "columns": 8,
+ "rows": 8,
+ "frames": 60,
+ "fps": 12,
+ "loop": true,
+ "godot": {
+  "hframes": 8,
+  "vframes": 8
+ }
+}

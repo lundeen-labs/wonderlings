@@ -1,0 +1,15 @@
+{
+ "animal": "luna",
+ "action": "Snowball roll and tail catch",
+ "frame_width": 437,
+ "frame_height": 320,
+ "columns": 8,
+ "rows": 8,
+ "frames": 64,
+ "fps": 12,
+ "loop": true,
+ "godot": {
+  "hframes": 8,
+  "vframes": 8
+ }
+}

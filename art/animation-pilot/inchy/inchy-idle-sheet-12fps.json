@@ -1,0 +1,20 @@
+{
+ "animal": "inchy",
+ "clip": "idle",
+ "seconds": 5.0,
+ "frame_width": 409,
+ "frame_height": 300,
+ "columns": 9,
+ "rows": 7,
+ "frames": 60,
+ "fps": 12,
+ "loop": true,
+ "feet": [
+  183,
+  249
+ ],
+ "godot": {
+  "hframes": 9,
+  "vframes": 7
+ }
+}

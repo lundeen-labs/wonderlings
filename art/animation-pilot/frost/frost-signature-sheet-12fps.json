@@ -1,0 +1,20 @@
+{
+ "animal": "frost",
+ "clip": "signature",
+ "seconds": 4.83,
+ "frame_width": 438,
+ "frame_height": 300,
+ "columns": 9,
+ "rows": 7,
+ "frames": 58,
+ "fps": 12,
+ "loop": true,
+ "feet": [
+  258,
+  277
+ ],
+ "godot": {
+  "hframes": 9,
+  "vframes": 7
+ }
+}

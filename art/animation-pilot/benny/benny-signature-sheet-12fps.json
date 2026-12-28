@@ -1,0 +1,20 @@
+{
+ "animal": "benny",
+ "clip": "signature",
+ "seconds": 5.21,
+ "frame_width": 565,
+ "frame_height": 300,
+ "columns": 7,
+ "rows": 9,
+ "frames": 63,
+ "fps": 12,
+ "loop": true,
+ "feet": [
+  287,
+  268
+ ],
+ "godot": {
+  "hframes": 7,
+  "vframes": 9
+ }
+}

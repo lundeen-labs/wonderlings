@@ -1,0 +1,20 @@
+{
+ "animal": "bo",
+ "clip": "signature",
+ "seconds": 4.96,
+ "frame_width": 604,
+ "frame_height": 300,
+ "columns": 6,
+ "rows": 10,
+ "frames": 60,
+ "fps": 12,
+ "loop": true,
+ "feet": [
+  314,
+  247
+ ],
+ "godot": {
+  "hframes": 6,
+  "vframes": 10
+ }
+}

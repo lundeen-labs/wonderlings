@@ -1,0 +1,20 @@
+{
+ "animal": "chip",
+ "clip": "idle",
+ "seconds": 3.71,
+ "frame_width": 353,
+ "frame_height": 300,
+ "columns": 10,
+ "rows": 5,
+ "frames": 45,
+ "fps": 12,
+ "loop": true,
+ "feet": [
+  180,
+  286
+ ],
+ "godot": {
+  "hframes": 10,
+  "vframes": 5
+ }
+}

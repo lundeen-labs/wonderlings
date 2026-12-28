@@ -1,0 +1,20 @@
+{
+ "animal": "dash",
+ "clip": "idle",
+ "seconds": 3.62,
+ "frame_width": 244,
+ "frame_height": 300,
+ "columns": 10,
+ "rows": 5,
+ "frames": 44,
+ "fps": 12,
+ "loop": true,
+ "feet": [
+  119,
+  259
+ ],
+ "godot": {
+  "hframes": 10,
+  "vframes": 5
+ }
+}

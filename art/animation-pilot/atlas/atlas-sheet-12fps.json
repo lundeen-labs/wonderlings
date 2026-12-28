@@ -1,0 +1,15 @@
+{
+ "animal": "atlas",
+ "action": "Chest thump",
+ "frame_width": 384,
+ "frame_height": 320,
+ "columns": 8,
+ "rows": 7,
+ "frames": 56,
+ "fps": 12,
+ "loop": true,
+ "godot": {
+  "hframes": 8,
+  "vframes": 7
+ }
+}

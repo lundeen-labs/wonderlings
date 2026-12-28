@@ -1,0 +1,20 @@
+{
+ "animal": "chip",
+ "clip": "signature",
+ "seconds": 5.21,
+ "frame_width": 671,
+ "frame_height": 300,
+ "columns": 5,
+ "rows": 13,
+ "frames": 63,
+ "fps": 12,
+ "loop": true,
+ "feet": [
+  309,
+  288
+ ],
+ "godot": {
+  "hframes": 5,
+  "vframes": 13
+ }
+}

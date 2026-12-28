@@ -1,0 +1,20 @@
+{
+ "animal": "dabble",
+ "clip": "signature",
+ "seconds": 5.25,
+ "frame_width": 496,
+ "frame_height": 300,
+ "columns": 8,
+ "rows": 8,
+ "frames": 63,
+ "fps": 12,
+ "loop": true,
+ "feet": [
+  251,
+  237
+ ],
+ "godot": {
+  "hframes": 8,
+  "vframes": 8
+ }
+}

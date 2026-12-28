@@ -1,0 +1,20 @@
+{
+ "animal": "hummy",
+ "clip": "idle",
+ "seconds": 3.29,
+ "frame_width": 507,
+ "frame_height": 300,
+ "columns": 7,
+ "rows": 6,
+ "frames": 40,
+ "fps": 12,
+ "loop": true,
+ "feet": [
+  253,
+  296
+ ],
+ "godot": {
+  "hframes": 7,
+  "vframes": 6
+ }
+}

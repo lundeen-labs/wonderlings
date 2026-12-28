@@ -1,0 +1,20 @@
+{
+ "animal": "hummy",
+ "clip": "signature",
+ "seconds": 4.21,
+ "frame_width": 504,
+ "frame_height": 300,
+ "columns": 7,
+ "rows": 8,
+ "frames": 51,
+ "fps": 12,
+ "loop": true,
+ "feet": [
+  252,
+  298
+ ],
+ "godot": {
+  "hframes": 7,
+  "vframes": 8
+ }
+}

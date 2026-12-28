@@ -1,0 +1,20 @@
+{
+ "animal": "bluebell",
+ "clip": "signature",
+ "seconds": 5.0,
+ "frame_width": 410,
+ "frame_height": 300,
+ "columns": 9,
+ "rows": 7,
+ "frames": 60,
+ "fps": 12,
+ "loop": true,
+ "feet": [
+  219,
+  296
+ ],
+ "godot": {
+  "hframes": 9,
+  "vframes": 7
+ }
+}

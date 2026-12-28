@@ -1,0 +1,20 @@
+{
+ "animal": "hazel",
+ "clip": "signature",
+ "seconds": 4.71,
+ "frame_width": 696,
+ "frame_height": 300,
+ "columns": 5,
+ "rows": 12,
+ "frames": 57,
+ "fps": 12,
+ "loop": true,
+ "feet": [
+  315,
+  273
+ ],
+ "godot": {
+  "hframes": 5,
+  "vframes": 12
+ }
+}

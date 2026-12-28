@@ -1,0 +1,20 @@
+{
+ "animal": "clementine",
+ "clip": "signature",
+ "seconds": 5.08,
+ "frame_width": 476,
+ "frame_height": 300,
+ "columns": 8,
+ "rows": 8,
+ "frames": 61,
+ "fps": 12,
+ "loop": true,
+ "feet": [
+  234,
+  264
+ ],
+ "godot": {
+  "hframes": 8,
+  "vframes": 8
+ }
+}

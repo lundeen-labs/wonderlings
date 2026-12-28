@@ -1,0 +1,20 @@
+{
+ "animal": "leo",
+ "clip": "signature",
+ "seconds": 4.75,
+ "frame_width": 475,
+ "frame_height": 300,
+ "columns": 8,
+ "rows": 8,
+ "frames": 57,
+ "fps": 12,
+ "loop": true,
+ "feet": [
+  252,
+  275
+ ],
+ "godot": {
+  "hframes": 8,
+  "vframes": 8
+ }
+}

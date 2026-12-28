@@ -1,0 +1,20 @@
+{
+ "animal": "kip",
+ "clip": "signature",
+ "seconds": 4.92,
+ "frame_width": 397,
+ "frame_height": 300,
+ "columns": 10,
+ "rows": 6,
+ "frames": 59,
+ "fps": 12,
+ "loop": true,
+ "feet": [
+  154,
+  282
+ ],
+ "godot": {
+  "hframes": 10,
+  "vframes": 6
+ }
+}

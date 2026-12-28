@@ -1,0 +1,20 @@
+{
+ "animal": "dabble",
+ "clip": "idle",
+ "seconds": 3.71,
+ "frame_width": 356,
+ "frame_height": 300,
+ "columns": 10,
+ "rows": 5,
+ "frames": 45,
+ "fps": 12,
+ "loop": true,
+ "feet": [
+  165,
+  257
+ ],
+ "godot": {
+  "hframes": 10,
+  "vframes": 5
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "animal": "inchy",
+ "clip": "signature",
+ "seconds": 5.46,
+ "frame_width": 132,
+ "frame_height": 300,
+ "columns": 10,
+ "rows": 7,
+ "frames": 66,
+ "fps": 12,
+ "loop": true,
+ "feet": [
+  62,
+  277
+ ],
+ "godot": {
+  "hframes": 10,
+  "vframes": 7
+ }
+}
