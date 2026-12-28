@@ -1,0 +1,25 @@
+{
+ "poses": [
+  "stand_01",
+  "stand_02",
+  "blink_01",
+  "move_01",
+  "move_02",
+  "move_03",
+  "move_04",
+  "land_01",
+  "splashed_01",
+  "shake_01",
+  "shake_02",
+  "look_01",
+  "look_02",
+  "happy_01",
+  "swim_01",
+  "swim_02"
+ ],
+ "plan": "quad",
+ "ground": 245.1,
+ "top": 79,
+ "cx": 114.0,
+ "face": 1
+}
