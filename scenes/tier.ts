@@ -1,10 +1,8 @@
 /**
  * The two CPA tiers a {@link import("../interaction/scene").Scene} can be drawn at.
  *
- * - `concrete`: story pieces (bananas, coconuts, bamboo tens and nut ones, Rhythm the frog, river stones) the child moves.
- * - `pictorial`: the SAME scene and the SAME moves, drawn as plain marks (dots,
- *   sticks and small squares, a plain marker). The scene builders shrink each piece
- *   to its mark size; the {@link import("../game/Stage").default} draws the mark skin.
+ * - `concrete`: story pieces (bananas, coconuts, bamboo tens and bamboo shoot ones, Rhythm the frog, river stones) the child moves.
+ * - `pictorial`: the SAME scene, moves, and full-size themed habitat pieces.
  *
  * The third tier, `abstract`, is not a scene at all: the child reads the number
  * sentence and answers on {@link import("../manipulatives/AbstractPad").default}.

@@ -4,8 +4,8 @@
  * match: one berry (or mango) into each hungry chick's nest, then the tile to how many were given
  * (one-to-one, K.CC.4a). Done grades the baskets and the counts together.
  *
- * CPA tiers: concrete (story pieces, woven baskets, chicks) and pictorial (plain marks in plain boxes
- * and spots); the abstract tier has no sentence of its own here, so it plays the pictorial board.
+ * CPA tiers: concrete and pictorial both render story pieces, woven baskets, and hungry chicks; the
+ * abstract tier has no sentence of its own here, so it plays the same board.
  */
 
 import { useRef, useState } from "react";
@@ -37,7 +37,6 @@ function SortBoard({ activity, reducedMotion, calmMode, celebrating, onUntouched
   countsRef.current = counts;
   const interaction = useInteraction(() => buildSortBinsScene(activity, level, () => countsRef.current), onAnswer, { reducedMotion, calmMode, onEvent: onSceneEvent });
   if (activity.type !== "sort_bins") return null;
-  const plain = false;
   const width = binsWidth(activity);
   const ys = [...interaction.scene.snaps.map((s) => s.pos.y + (s.size?.h ?? 0) / 2), ...[...interaction.scene.entities.values()].map((e) => e.pos.y + 30)];
   const bottom = Math.max(...ys) + 16;
@@ -48,8 +47,8 @@ function SortBoard({ activity, reducedMotion, calmMode, celebrating, onUntouched
   const touched = interaction.touched || counts.some((c) => c !== null);
   const label =
     activity.mode === "sort"
-      ? `Palette's pile and the ${plain ? "boxes" : "baskets"}: ${activity.bins.map(kindMany).join(", ")}`
-      : `Palette's pile and ${activity.bins.length} ${plain ? "empty spots" : "hungry chicks"}`;
+      ? `Palette's pile and the baskets: ${activity.bins.map(kindMany).join(", ")}`
+      : `Palette's pile and ${activity.bins.length} hungry chicks`;
   return (
     <>
       {/* The board and its fruit tiles: tiles under the board, or beside it on a sideways phone (short screen). */}
@@ -63,12 +62,12 @@ function SortBoard({ activity, reducedMotion, calmMode, celebrating, onUntouched
         celebrating={celebrating}
         bigCelebration={bigCelebration}
         demonstrating={demonstrating}
-        tier={plain ? "pictorial" : "concrete"}
+        tier="concrete"
         hintHighlight={hintHighlight}
         snapAliases={aliases}
         label={label}
         pieceSkin={(e) => treetopSkin(pieceOfEntity(e) ?? activity.bins[0], level)}
-        decor={<Canopy x={-24} y={-12} w={width + 48} h={bottom + 12} pictorial={plain} />}
+        decor={<Canopy x={-24} y={-12} w={width + 48} h={bottom + 12} pictorial={false} />}
         decorBounds={{ x: -28, y: -16, w: width + 56, h: bottom + 20 }}
       />
       </div>
@@ -83,15 +82,15 @@ function SortBoard({ activity, reducedMotion, calmMode, celebrating, onUntouched
               value={counts[i] ?? null}
               max={activity.items.length}
               onChange={(v) => setCount(i, v)}
-              pictorial={plain}
-              label={`How many ${kindMany(kind)} in the ${kindMany(kind)} ${plain ? "box" : "basket"}?`}
+              pictorial={false}
+              label={`How many ${kindMany(kind)} in the ${kindMany(kind)} basket?`}
               disabled={celebrating}
             />
           ))
         ) : (
           <div className="flex items-center gap-3 short:flex-col short:gap-1">
             <span className="text-lg font-black text-jg-ink short:text-base" aria-hidden="true">
-              {plain ? "How many?" : "Chicks fed:"}
+              Chicks fed:
             </span>
             <FruitCounter
               testId="0"
@@ -99,8 +98,8 @@ function SortBoard({ activity, reducedMotion, calmMode, celebrating, onUntouched
               value={counts[0] ?? null}
               max={activity.items.length}
               onChange={(v) => setCount(0, v)}
-              pictorial={plain}
-              label={plain ? `How many ${kindMany(activity.bins[0])} did you put?` : `How many ${kindMany(activity.bins[0])} did the chicks get?`}
+              pictorial={false}
+              label={`How many ${kindMany(activity.bins[0])} did the chicks get?`}
               disabled={celebrating}
             />
           </div>

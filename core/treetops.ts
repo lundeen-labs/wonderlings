@@ -22,18 +22,6 @@ export const PIECE_WORDS: Record<TreetopPiece, { one: string; many: string }> = 
   mango: { one: "mango", many: "mangoes" },
 };
 
-/**
- * The plain mark each piece becomes on the pictorial tier: a shape of its own, so the pattern is
- * still told apart by shape when the story pictures are gone.
- */
-export const PIECE_MARKS: Record<TreetopPiece, { one: string; many: string }> = {
-  feather: { one: "triangle", many: "triangles" },
-  berry: { one: "circle", many: "circles" },
-  flower: { one: "star", many: "stars" },
-  leaf: { one: "diamond", many: "diamonds" },
-  mango: { one: "square", many: "squares" },
-};
-
 /** "3 berries", "1 leaf". */
 export function countOf(n: number, piece: TreetopPiece): string {
   return `${n} ${n === 1 ? PIECE_WORDS[piece].one : PIECE_WORDS[piece].many}`;

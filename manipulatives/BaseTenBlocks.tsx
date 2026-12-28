@@ -105,7 +105,7 @@ function BaseTenBoard({
         tier={tier}
         hintHighlight={hintHighlight}
         snapAliases={SNAP_ALIASES}
-        label="Tens zone and ones zone, with bamboo sticks of ten and nuts to build with"
+        label="Tens zone and ones zone, with bamboo sticks of ten and bamboo shoots to build with"
         snapCaption={(snap) => (snap.id === TENS_ZONE ? "Tens" : snap.id === ONES_ZONE ? "Ones" : undefined)}
         decorBounds={unitHomesBounds()}
       />

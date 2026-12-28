@@ -5,7 +5,7 @@
  *
  * CPA tiers (from `cpaLevel`, else the authored `activity.cpa`), all on the same board and moves:
  *   concrete  - the story pieces in woven nests on a branch;
- *   pictorial - plain marks of five shapes (triangle, circle, star, diamond, square) in dashed spots;
+ *   pictorial - the same story pieces in woven nests on a branch;
  *   abstract  - letter tiles (A, B, C), the pattern's code.
  * The board is keyed on the tier, so a tier change builds a fresh scene.
  */

@@ -35,8 +35,8 @@ export interface FactRecallProps extends RendererProps {
 /**
  * The concrete and pictorial tiers: the fact drawn as things to count above the equation. Adding
  * shows the two groups side by side; taking away shows the first group with the taken ones crossed
- * out. Concrete draws the place's own things (coconuts at Lily Pond, shells at Shell Beach, bubbles in Kelp
- * Forest), pictorial small dots. Rows of five, so a group reads at a glance.
+ * out. Both concrete and pictorial draw the place's own things (coconuts at Lily Pond, shells at
+ * Shell Beach, bubbles in Kelp Forest) in rows of five, so a group reads at a glance.
  */
 function FactPicture({ a, op, b, level, look }: { a: number; op: "+" | "-"; b: number; level: "concrete" | "pictorial"; look: NumberLook }) {
   const r = 13;

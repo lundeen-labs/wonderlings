@@ -24,7 +24,7 @@ function coconuts(n: number): string {
   return `${n} ${n === 1 ? "coconut" : "coconuts"}`;
 }
 
-/** What a quick look's things are, by arrangement: drawn in Sage's jungle, or as dots when pictorial. */
+/** What a quick look's things are, by arrangement, drawn in Sage's jungle. */
 const LOOK_THINGS: Record<Look["arrangement"], { ask: string; icon: string }> = {
   dice: { ask: "How many spots are on my rock?", icon: "🎲" },
   scatter: { ask: "How many paw prints do you see?", icon: "🐾" },
@@ -58,8 +58,8 @@ function bondStory(activity: Bond, guide: Guide): Story {
 }
 
 function lookStory(activity: Look, guide: Guide, level: CpaLevel): Story {
-  if (level !== "concrete") {
-    return { ask: `${guide.sound} One quick look! How many dots do you see? Tap the number.`, icon: "👀", prop: "dot", pieces: "dots" };
+  if (level === "abstract") {
+    return { ask: `${guide.sound} One quick look! How many in all? Tap the number.`, icon: "👀", prop: "stone", pieces: "number cards" };
   }
   const things = LOOK_THINGS[activity.arrangement];
   return { ask: `${guide.sound} One quick look! ${things.ask} Tap the number.`, icon: things.icon, prop: "stone", pieces: "number cards" };
