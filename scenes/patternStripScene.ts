@@ -21,7 +21,7 @@
 import type { Activity, CpaLevel, TreetopPiece } from "../core/types";
 import type { Answer } from "../player/kernel";
 import { type Entity, type Scene, type SnapTarget, createScene } from "../interaction/scene";
-import { growthRuns, PIECE_MARKS, PIECE_WORDS, patternLetters } from "../core/treetops";
+import { growthRuns, PIECE_WORDS, patternLetters } from "../core/treetops";
 import { markSize } from "./tier";
 
 /** A story piece's drawn size (scene px). */
@@ -49,10 +49,10 @@ function asStrip(activity: Activity): Strip {
   return activity;
 }
 
-/** How a piece is named at a tier: "feather", "triangle" or "letter A". */
+/** How a piece is named at a tier: always its real themed piece below abstract, or "letter A" on abstract. */
 function named(piece: TreetopPiece, level: CpaLevel, letters: Map<TreetopPiece, string>): string {
   if (level === "abstract") return `letter ${letters.get(piece) ?? "A"}`;
-  return level === "pictorial" ? PIECE_MARKS[piece].one : PIECE_WORDS[piece].one;
+  return PIECE_WORDS[piece].one;
 }
 
 /** Where everything on a pattern board stands. */

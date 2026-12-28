@@ -95,7 +95,6 @@ function BalanceBoard({
 }: BalanceScaleProps & { tier: SceneTier }) {
   // asBalance throws on the wrong activity type before the scene is built.
   const spec = useMemo(() => asBalance(activity), [activity]);
-  const pictorial = tier === "pictorial";
   const snapAliases = useMemo(() => ({ [`balance-${spec.missing}`]: [PAN_SNAP_ID] }), [spec.missing]);
   const interaction = useInteraction(() => buildBalanceScene(activity, tier), onAnswer, {
     reducedMotion,
@@ -145,64 +144,7 @@ function BalanceBoard({
     );
   };
 
-  const decor = (view: LeverView | null) => pictorial ? (
-    <g>
-      <line x1={0} y1={FLOOR_Y} x2={SCENE_W} y2={FLOOR_Y} stroke={INK} strokeWidth={2.5} strokeLinecap="round" />
-      <path
-        d={`M ${PIVOT_X - FULCRUM_HALF_W} ${FLOOR_Y} L ${PIVOT_X} ${PIVOT_Y} L ${PIVOT_X + FULCRUM_HALF_W} ${FLOOR_Y} Z`}
-        fill="#ffffff"
-        stroke={INK}
-        strokeWidth={2.5}
-      />
-      {beam(
-        view,
-        <line
-          x1={PIVOT_X - BEAM_HALF - 10}
-          y1={PIVOT_Y}
-          x2={PIVOT_X + BEAM_HALF + 10}
-          y2={PIVOT_Y}
-          stroke={INK}
-          strokeWidth={4}
-          strokeLinecap="round"
-        />,
-      )}
-      {[PIVOT_X - BEAM_HALF, PIVOT_X + BEAM_HALF].map((x) =>
-        hangPan(
-          view,
-          x,
-          <>
-            <line x1={x} y1={PIVOT_Y} x2={x} y2={panY} stroke={INK} strokeWidth={1.5} />
-            <line
-              x1={x - PAN_HALF_W}
-              y1={panY}
-              x2={x + PAN_HALF_W}
-              y2={panY}
-              stroke={INK}
-              strokeWidth={3}
-              strokeLinecap="round"
-            />
-            {/* The known side's weights, drawn as the same plain dots the child moves. */}
-            {x === knownX &&
-              knownStones.map((p, i) => (
-                <circle
-                  key={i}
-                  data-testid="known-dot"
-                  cx={knownX + p.x}
-                  cy={panY + PAN_H / 2 + p.y}
-                  r={DISC_R}
-                  fill={PALETTE.sky}
-                  stroke={INK}
-                  strokeWidth={1.8}
-                />
-              ))}
-          </>,
-        ),
-      )}
-      <text x={knownX} y={PIVOT_Y - 50} textAnchor="middle" fontSize={22} fontWeight={900} fill={INK}>
-        {spec.shownLabel}
-      </text>
-    </g>
-  ) : (
+  const decor = (view: LeverView | null) => (
     <g>
       {clam ? <SeaFloor width={SCENE_W} floorY={FLOOR_Y} /> : <RiverBed width={SCENE_W} floorY={FLOOR_Y} />}
       <Boulder cx={PIVOT_X} top={PIVOT_Y} bottom={FLOOR_Y + 4} halfWidth={FULCRUM_HALF_W + 6} />
@@ -267,11 +209,9 @@ function BalanceBoard({
         hintHighlight={hintHighlight}
         snapAliases={snapAliases}
         label={
-          pictorial
-            ? `Balance drawing: ${spec.shownLabel} on the ${spec.shownSide} side, an empty pan on the ${spec.missing} side, and dots to put on it`
-            : clam
-              ? `Clam seesaw: ${spec.shownLabel} on the ${spec.shownSide} side, an empty pan on the ${spec.missing} side, and shells to put on it`
-              : `Log seesaw: ${spec.shownLabel} on the ${spec.shownSide} side, an empty pan on the ${spec.missing} side, and river stones to put on it`
+          clam
+            ? `Clam seesaw: ${spec.shownLabel} on the ${spec.shownSide} side, an empty pan on the ${spec.missing} side, and shells to put on it`
+            : `Log seesaw: ${spec.shownLabel} on the ${spec.shownSide} side, an empty pan on the ${spec.missing} side, and river stones to put on it`
         }
         decor={decor}
         lever={lever}

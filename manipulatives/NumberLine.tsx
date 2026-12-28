@@ -32,9 +32,6 @@ import { placeGuide } from "../game/guides";
 const pieceName = (activity: Parameters<typeof placeGuide>[0]) => placeGuide(activity)?.name ?? "the marker";
 import { numberLineTheme } from "../game/guides";
 import { usePoseOnly } from "../game/characters/motionGate";
-import { PALETTE } from "../game/palette";
-
-const INK = PALETTE.ink;
 /** Height of a hop arc's peak above the axis (scene px). */
 const HOP_RISE = 34;
 
@@ -106,58 +103,59 @@ function NumberLineBoard({
   /** How far above the line the bed reaches (scene px), for the fitted board. */
   const BED_RISE = 190;
 
-  const decor = pictorial ? (
-    <g>
-      <line x1={x0} y1={AXIS_Y} x2={x1} y2={AXIS_Y} stroke={INK} strokeWidth={3} strokeLinecap="round" />
-      <path d={`M ${x1 + 2} ${AXIS_Y} l -12 -7 v 14 z`} fill={INK} />
-      <path d={`M ${x0 - 2} ${AXIS_Y} l 12 -7 v 14 z`} fill={INK} />
-      <g data-testid="hop-arcs">
-        {hopArcs(start, markerTick(interaction.scene, start)).map(([a, b]) => {
-          const xa = tickX(a);
-          const xb = tickX(b);
-          const back = b > a ? -1 : 1; // the arrowhead's barbs trail behind the hop
-          return (
-            <g key={`${a}-${b}`} data-testid="hop-arc">
-              <path
-                d={`M ${xa} ${AXIS_Y - 6} Q ${(xa + xb) / 2} ${AXIS_Y - 6 - HOP_RISE * 2} ${xb} ${AXIS_Y - 6}`}
-                fill="none"
-                stroke="#0072B2"
-                strokeWidth={3}
-                strokeLinecap="round"
-              />
-              <path
-                d={`M ${xb} ${AXIS_Y - 6} l ${back * 9} -6 M ${xb} ${AXIS_Y - 6} l ${back * 2} -11`}
-                stroke="#0072B2"
-                strokeWidth={3}
-                strokeLinecap="round"
-                fill="none"
-              />
-            </g>
-          );
-        })}
-      </g>
+  const hopTrail = pictorial ? (
+    <g data-testid="hop-arcs">
+      {hopArcs(start, markerTick(interaction.scene, start)).map(([a, b]) => {
+        const xa = tickX(a);
+        const xb = tickX(b);
+        const back = b > a ? -1 : 1; // the arrowhead's barbs trail behind the hop
+        return (
+          <g key={`${a}-${b}`} data-testid="hop-arc">
+            <path
+              d={`M ${xa} ${AXIS_Y - 6} Q ${(xa + xb) / 2} ${AXIS_Y - 6 - HOP_RISE * 2} ${xb} ${AXIS_Y - 6}`}
+              fill="none"
+              stroke="#0072B2"
+              strokeWidth={3}
+              strokeLinecap="round"
+            />
+            <path
+              d={`M ${xb} ${AXIS_Y - 6} l ${back * 9} -6 M ${xb} ${AXIS_Y - 6} l ${back * 2} -11`}
+              stroke="#0072B2"
+              strokeWidth={3}
+              strokeLinecap="round"
+              fill="none"
+            />
+          </g>
+        );
+      })}
     </g>
-  ) : theme === "tide" || theme === "kelp" ? (
-    <Sandbar x0={x0} x1={x1} y={AXIS_Y} width={width} kelp={theme === "kelp"} />
-  ) : theme === "vines" ? (
-    <VineRope x0={x0} x1={x1} y={AXIS_Y} />
-  ) : theme === "bed" ? (
+  ) : null;
+
+  const decor = (
     <g>
-      <VineRope x0={x0} x1={x1} y={AXIS_Y} />
-      <MonkeyBed cx={width / 2} y={AXIS_Y - 112} onBed={Math.min(at, start)} fell={Math.max(0, start - at)} still={still} />
+      {theme === "tide" || theme === "kelp" ? (
+        <Sandbar x0={x0} x1={x1} y={AXIS_Y} width={width} kelp={theme === "kelp"} />
+      ) : theme === "vines" ? (
+        <VineRope x0={x0} x1={x1} y={AXIS_Y} />
+      ) : theme === "bed" ? (
+        <g>
+          <VineRope x0={x0} x1={x1} y={AXIS_Y} />
+          <MonkeyBed cx={width / 2} y={AXIS_Y - 112} onBed={Math.min(at, start)} fell={Math.max(0, start - at)} still={still} />
+        </g>
+      ) : (
+        <PondLog x0={x0} x1={x1} y={AXIS_Y} width={width} />
+      )}
+      {hopTrail}
     </g>
-  ) : (
-    <PondLog x0={x0} x1={x1} y={AXIS_Y} width={width} />
   );
-  const label = pictorial
-    ? `Number line from 0 to ${max}, and a marker to move`
-    : theme === "tide" || theme === "kelp"
+  const label =
+    theme === "tide" || theme === "kelp"
       ? `${theme === "kelp" ? "A line of bubbles in the kelp" : "Sandbar with clams"} numbered 0 to ${max}, and ${pieceName(activity)} to move`
       : theme === "pond"
-      ? `Log with lily pads numbered 0 to ${max}, and Rhythm the frog to move`
-      : theme === "bed"
-        ? `A bed with ${Math.min(at, start)} little monkeys jumping on it, ${Math.max(0, start - at)} fell off. Vine knots numbered 0 to ${max}, and Beaker the monkey to move`
-        : `A vine with knots numbered 0 to ${max}, and Beaker the monkey to move`;
+        ? `Log with lily pads numbered 0 to ${max}, and Rhythm the frog to move`
+        : theme === "bed"
+          ? `A bed with ${Math.min(at, start)} little monkeys jumping on it, ${Math.max(0, start - at)} fell off. Vine knots numbered 0 to ${max}, and Beaker the monkey to move`
+          : `A vine with knots numbered 0 to ${max}, and Beaker the monkey to move`;
 
   return (
     <>

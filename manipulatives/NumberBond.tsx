@@ -52,7 +52,6 @@ function NumberBondBoard({
   tier,
 }: NumberBondProps & { tier: SceneTier }) {
   const bond = useMemo(() => asBond(activity), [activity]);
-  const pictorial = tier === "pictorial";
   const interaction = useInteraction(() => buildNumberBondScene(activity, tier), onAnswer, {
     reducedMotion,
     calmMode,
@@ -63,8 +62,8 @@ function NumberBondBoard({
   const circles: BondCircle[] = (["whole", "left", "right"] as const).map((spot) =>
     spot === missing ? { spot, value: null, drawn: 0 } : { spot, value: spotValue(bond, spot), drawn: spotValue(bond, spot) },
   );
-  const things = pictorial ? "dots" : "coconuts";
-  const where = missing === "whole" ? (pictorial ? "the top circle, the whole" : "the hammock, the whole") : pictorial ? "the empty circle, a part" : "the empty nest, a part";
+  const things = "coconuts";
+  const where = missing === "whole" ? "the hammock, the whole" : "the empty nest, a part";
   const known =
     bond.missing === "whole"
       ? `One part is ${bond.parts[0]}. The other part is ${bond.parts[1]}.`
@@ -85,12 +84,8 @@ function NumberBondBoard({
         demonstrating={demonstrating}
         tier={tier}
         hintHighlight={hintHighlight}
-        label={
-          pictorial
-            ? `Number bond drawing: a whole circle on top joined to two part circles. ${known} Put dots in ${where}.`
-            : `Zen's hammock is the whole, two leaf nests are the parts. ${known} Put coconuts in ${where}.`
-        }
-        decor={<BondBoard circles={circles} placed={placed} pictorial={pictorial} />}
+        label={`Zen's hammock is the whole, two leaf nests are the parts. ${known} Put coconuts in ${where}.`}
+        decor={<BondBoard circles={circles} placed={placed} pictorial={false} />}
         decorBounds={{ x: 0, y: 0, w: BOND_W, h: BOND_H }}
       />
       <div className="flex flex-wrap items-end justify-center gap-x-6">
@@ -99,8 +94,8 @@ function NumberBondBoard({
           aria-live="polite"
           className="m-0 mb-3 flex w-fit items-center justify-center gap-2 rounded-full border-[3px] border-jg-ink bg-white px-5 py-1 text-xl font-black text-jg-ink"
         >
-          <span aria-hidden="true">{pictorial ? "●" : "🥥"}</span>
-          {placed} {placed === 1 ? things.slice(0, -1) : things} in {missing === "whole" ? (pictorial ? "the whole" : "the hammock") : pictorial ? "the part" : "the nest"}
+          <span aria-hidden="true">🥥</span>
+          {placed} {placed === 1 ? things.slice(0, -1) : things} in {missing === "whole" ? "the hammock" : "the nest"}
         </p>
         <DoneButton testId="bond-done" onClick={interaction.touched || !onUntouchedDone ? interaction.commit : onUntouchedDone} disabled={celebrating} />
       </div>

@@ -15,7 +15,7 @@
 
 import { type ReactNode, useState } from "react";
 import type { TreetopPiece } from "../core/types";
-import { PIECE_MARKS, PIECE_WORDS } from "../core/treetops";
+import { PIECE_WORDS } from "../core/treetops";
 import type { SnapTarget } from "../interaction/scene";
 import { PALETTE } from "./palette";
 import { treetopSpriteUrl } from "./treetopsSprites";
@@ -137,8 +137,6 @@ export function TreetopPieceArt({ skin, w, h }: { skin: TreetopSkin; w: number; 
     <svg width={w} height={h} viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style={{ overflow: "visible", display: "block" }}>
       {piece === null ? (
         <rect x={8} y={8} width={84} height={84} rx={22} fill="#FFFFFF" stroke={INK} strokeWidth={6} />
-      ) : skin.startsWith("ttmark-") ? (
-        <PieceMark piece={piece} />
       ) : (
         <PieceShape piece={piece} />
       )}
@@ -157,11 +155,7 @@ function Glow({ x, y, w, h, rx }: { x: number; y: number; w: number; h: number; 
 }
 
 /** A small woven nest on Palette's branch: one pattern piece sits in it. */
-function Nest({ x, y, w, pictorial }: { x: number; y: number; w: number; pictorial: boolean }) {
-  if (pictorial) {
-    // a plain dashed spot on the drawing
-    return <rect x={x - w / 2} y={y - w / 2} width={w} height={w} rx={10} fill="#FFFFFF" stroke={INK} strokeWidth={2.5} strokeDasharray="7 5" />;
-  }
+function Nest({ x, y, w }: { x: number; y: number; w: number; pictorial: boolean }) {
   const r = w / 2;
   return (
     <g data-nest="">
@@ -175,14 +169,7 @@ function Nest({ x, y, w, pictorial }: { x: number; y: number; w: number; pictori
 }
 
 /** A toucan chick in its nest, beak open: one item feeds it. */
-function Chick({ x, y, w, fed, pictorial }: { x: number; y: number; w: number; fed: boolean; pictorial: boolean }) {
-  if (pictorial) {
-    return (
-      <g>
-        <circle cx={x} cy={y} r={w / 2} fill="#FFFFFF" stroke={INK} strokeWidth={2.5} strokeDasharray={fed ? undefined : "7 5"} />
-      </g>
-    );
-  }
+function Chick({ x, y, w, fed }: { x: number; y: number; w: number; fed: boolean; pictorial: boolean }) {
   const r = w / 2;
   const hy = y - r * 0.5; // the chick's head peeks out above the nest
   return (
@@ -215,31 +202,23 @@ export function binKind(snap: SnapTarget): TreetopPiece | undefined {
 }
 
 /** A hanging canopy basket, labelled over its rim with its picture and its word. */
-function Basket({ snap, box, pictorial }: { snap: SnapTarget; box: { w: number; h: number }; pictorial: boolean }) {
+function Basket({ snap, box }: { snap: SnapTarget; box: { w: number; h: number }; pictorial: boolean }) {
   const { x, y } = snap.pos;
   const left = x - box.w / 2;
   const top = y - box.h / 2;
   const kind = binKind(snap);
-  const word = kind === undefined ? "" : pictorial ? PIECE_MARKS[kind].many : PIECE_WORDS[kind].many;
+  const word = kind === undefined ? "" : PIECE_WORDS[kind].many;
   const label = (
     <g data-basket-label={kind}>
       <rect x={x - box.w / 2 + 4} y={top - 46} width={box.w - 8} height={38} rx={12} fill="#FFFFFF" stroke={INK} strokeWidth={2.5} />
       <svg aria-hidden="true" x={x - box.w / 2 + 10} y={top - 43} width={32} height={32} viewBox="0 0 100 100" overflow="visible">
-        {kind !== undefined && (pictorial ? <PieceMark piece={kind} /> : <PieceShape piece={kind} />)}
+        {kind !== undefined && <PieceShape piece={kind} />}
       </svg>
       <text x={x + 18} y={top - 21} textAnchor="middle" dominantBaseline="middle" style={{ fontSize: readable(22) }} fontWeight={900} fill={INK} stroke="#FFFFFF" strokeWidth={3} paintOrder="stroke">
         {word.charAt(0).toUpperCase() + word.slice(1)}
       </text>
     </g>
   );
-  if (pictorial) {
-    return (
-      <g>
-        <rect x={left} y={top} width={box.w} height={box.h} rx={8} fill="#FFFFFF" stroke={INK} strokeWidth={2.5} />
-        {label}
-      </g>
-    );
-  }
   return (
     <g data-basket="">
       {/* the vine it hangs from */}
@@ -283,16 +262,7 @@ export function TreetopSnapArt({ snap, box, hot, pictorial }: { snap: SnapTarget
  * The branch the board hangs from, drawn under the nests (the concrete tier), or a plain ink line
  * (the pictorial tier). Each row of nests rests on its own stretch of branch, with a leaf at each end.
  */
-export function Branch({ branches, pictorial }: { branches: readonly { y: number; x0: number; x1: number }[]; pictorial: boolean }) {
-  if (pictorial) {
-    return (
-      <g>
-        {branches.map(({ y, x0, x1 }) => (
-          <line key={y} x1={x0 - 10} y1={y + 32} x2={x1 + 10} y2={y + 32} stroke={INK} strokeWidth={2.5} />
-        ))}
-      </g>
-    );
-  }
+export function Branch({ branches }: { branches: readonly { y: number; x0: number; x1: number }[]; pictorial: boolean }) {
   return (
     <g data-branch="">
       {branches.map(({ y, x0, x1 }) => {
@@ -312,10 +282,8 @@ export function Branch({ branches, pictorial }: { branches: readonly { y: number
 }
 
 /** The plain board the pieces lie on: canopy green under the story pieces, white paper under marks. */
-export function Canopy({ x, y, w, h, pictorial }: { x: number; y: number; w: number; h: number; pictorial: boolean }) {
-  return pictorial ? (
-    <rect x={x} y={y} width={w} height={h} rx={8} fill="#FFFFFF" stroke={INK} strokeWidth={2.5} />
-  ) : (
+export function Canopy({ x, y, w, h }: { x: number; y: number; w: number; h: number; pictorial: boolean }) {
+  return (
     <g data-canopy="">
       {/* soft canopy light behind the board: plain, so nothing on it looks like a piece */}
       <rect x={x} y={y} width={w} height={h} rx={26} fill="#CDEBC0" stroke={INK} strokeWidth={3} opacity={0.92} />

@@ -1,7 +1,7 @@
 # Wonderlings (`ai-studio/preview`)
 
 > **AI Studio Web Preview Branch (`652` tracked files, under `1,000`):** Trimmed from `main` so Google AI Studio imports the full web application (`src/`, `shell/`, `worldmap/`, `world/`, `game/`, `vite.config.ts`, `index.html`) without truncating inside `public/sprites/`.
-> - **Included:** All `255` web runtime modules, Jungle Trail + Canopy Glade + all `14` painted World land backdrops, all `33` manipulative pieces, and `21` core live animation frames for the `14` playable animals (`10` Jungle + `4` Coral Reef). Secondary animation sequences and mouths alias cleanly onto the shipped frames with zero `404` requests.
+> - **Included:** All `240` web runtime modules (`256` non-public files total), Jungle Trail + Canopy Glade + all `14` painted World land backdrops, all `33` manipulative pieces, and `21` core live animation frames for the `14` playable animals (`10` Jungle + `4` Coral Reef). Secondary animation sequences and mouths alias cleanly onto the shipped frames with zero `404` requests.
 > - **Full repo (`main`):** Full sprite sets (`67/67` frames × `67` animals), Godot `4.7`, Capacitor mobile apps, tests, scripts, and docs remain untouched on `main`.
 > - **Raw master art:** Versioned via Git LFS in the private repo `lundeen-labs/wonderlings-art`.
 

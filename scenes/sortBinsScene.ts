@@ -18,7 +18,7 @@
 import type { Activity, CpaLevel, TreetopPiece } from "../core/types";
 import type { Answer } from "../player/kernel";
 import { type Entity, type Scene, type SnapTarget, createScene } from "../interaction/scene";
-import { PIECE_MARKS, PIECE_WORDS } from "../core/treetops";
+import { PIECE_WORDS } from "../core/treetops";
 import { markSize } from "./tier";
 
 /** A pile piece's drawn size (scene px). */
@@ -41,8 +41,8 @@ function asSort(activity: Activity): Sort {
   return activity;
 }
 
-function named(piece: TreetopPiece, level: CpaLevel, many = false): string {
-  const words = level === "concrete" ? PIECE_WORDS[piece] : PIECE_MARKS[piece];
+function named(piece: TreetopPiece, _level: CpaLevel, many = false): string {
+  const words = PIECE_WORDS[piece];
   return many ? words.many : words.one;
 }
 
@@ -93,7 +93,7 @@ export function buildSortBinsScene(activity: Activity, level: CpaLevel, counts: 
         capacity: s.items.length,
         occupants: [],
         accepts: ["counter"],
-        a11yLabel: `${named(kind, level, true)} ${level === "concrete" ? "basket" : "box"}`,
+        a11yLabel: `${named(kind, level, true)} basket`,
         size: { w: BASKET.w, h: BASKET.h },
       });
     });
@@ -108,7 +108,7 @@ export function buildSortBinsScene(activity: Activity, level: CpaLevel, counts: 
         capacity: 1,
         occupants: [],
         accepts: ["counter"],
-        a11yLabel: level === "concrete" ? `chick ${i + 1}` : `spot ${i + 1}`,
+        a11yLabel: `chick ${i + 1}`,
         size: { w: NEST, h: NEST },
       });
     });

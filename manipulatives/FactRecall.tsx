@@ -2,6 +2,7 @@ import { useCallback, useState } from "react";
 import type { Activity } from "../core/types";
 import type { Answer, RendererProps } from "../player/kernel";
 import { PALETTE } from "../game/palette";
+import { PieceArt } from "../game/art";
 import { type NumberLook, NUMERAL_HALO, NumberShape, NumberShapeArt, numberLookFor } from "../game/padArt"; // each place's numbers: lily pads, clams, bubbles
 
 const INK = PALETTE.ink;
@@ -38,7 +39,7 @@ export interface FactRecallProps extends RendererProps {
  * Forest), pictorial small dots. Rows of five, so a group reads at a glance.
  */
 function FactPicture({ a, op, b, level, look }: { a: number; op: "+" | "-"; b: number; level: "concrete" | "pictorial"; look: NumberLook }) {
-  const r = level === "concrete" ? 13 : 8;
+  const r = 13;
   const gap = r * 2 + 6;
   const group = (count: number, x0: number, crossFrom: number, key: string) =>
     Array.from({ length: count }, (_, i) => {
@@ -47,14 +48,16 @@ function FactPicture({ a, op, b, level, look }: { a: number; op: "+" | "-"; b: n
       const crossed = i >= crossFrom;
       return (
         <g key={`${key}${i}`} opacity={crossed ? 0.45 : 1}>
-          {level === "concrete" && (look === "clam" || look === "bubble") ? (
+          {look === "clam" || look === "bubble" ? (
             <g transform={`translate(${cx - r} ${cy - r})`}>
               <svg width={r * 2} height={r * 2} viewBox="0 0 100 100" overflow="visible" aria-hidden="true">
                 <NumberShapeArt look={look} />
               </svg>
             </g>
           ) : (
-            <circle cx={cx} cy={cy} r={r} fill={level === "concrete" ? PALETTE.bark : PALETTE.sky} stroke={INK} strokeWidth={2.5} />
+            <foreignObject x={cx - r} y={cy - r} width={r * 2} height={r * 2}>
+              <PieceArt skin="coconut" w={r * 2} h={r * 2} />
+            </foreignObject>
           )}
           {crossed && <path d={`M${cx - r} ${cy - r}L${cx + r} ${cy + r}`} stroke={INK} strokeWidth={3} strokeLinecap="round" />}
         </g>

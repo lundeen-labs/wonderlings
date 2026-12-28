@@ -127,11 +127,7 @@ export interface StageProps {
    * names "the place-value mat"; the scene has a tens zone and a ones zone).
    */
   snapAliases?: Readonly<Record<string, readonly string[]>>;
-  /**
-   * A piece's own skin when pieces of one kind differ: Coral Garden's schools (each fish its own shape) and
-   * Toucan Treetops' patterns (each piece its own feather, berry or flower). Returns undefined, or is absent,
-   * to fall back to the activity's skin for the kind (`skinFor`).
-   */
+  /** Per-piece skin override (undefined falls back to `skinFor`). */
   pieceSkin?: (entity: Entity, tier: SceneTier) => PieceSkin | undefined;
 }
 
@@ -781,7 +777,7 @@ export default function Stage({
             const part = panPart(snap.id);
             const art =
               theme === "hammock" ? (
-                <BondSnapArt key={snap.id} snap={snap} box={snapBox(snap)} hot={hot.has(snap.id)} pictorial={tier === "pictorial"} />
+                <BondSnapArt key={snap.id} snap={snap} box={snapBox(snap)} hot={hot.has(snap.id)} pictorial={false} />
               ) : (
                 <SnapArt
                   key={snap.id}
@@ -789,7 +785,7 @@ export default function Stage({
                   box={snapBox(snap)}
                   hot={hot.has(snap.id)}
                   caption={snapCaption?.(snap)}
-                  pictorial={tier === "pictorial"}
+                  pictorial={false}
                   theme={theme}
                 />
               );

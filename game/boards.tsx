@@ -158,18 +158,6 @@ export function VineRope({ x0, x1, y }: { x0: number; x1: number; y: number }) {
   );
 }
 
-/** Barrel of Monkeys: the branch the two monkey chains hang from, with a leafy end. */
-export function MonkeyBranch({ x0, x1, y }: { x0: number; x1: number; y: number }) {
-  return (
-    <g data-board="chain">
-      <path d={`M ${x0 - 16} ${y + 4} Q ${(x0 + x1) / 2} ${y - 8} ${x1 + 16} ${y}`} stroke={INK} strokeWidth={17} fill="none" strokeLinecap="round" />
-      <path d={`M ${x0 - 16} ${y + 4} Q ${(x0 + x1) / 2} ${y - 8} ${x1 + 16} ${y}`} stroke={PALETTE.bark} strokeWidth={12} fill="none" strokeLinecap="round" />
-      <path d={`M ${x1 + 10} ${y - 2} c 18 -20 40 -18 52 -6 c -16 6 -34 12 -52 6 z`} fill="#5FAE3E" stroke={INK} strokeWidth={2.5} />
-      <path d={`M ${x0 - 8} ${y} c -16 -16 -36 -14 -46 -4 c 14 6 30 10 46 4 z`} fill="#6FBF4A" stroke={INK} strokeWidth={2.5} />
-    </g>
-  );
-}
-
 /** How many little monkeys fit on the bed (the line never goes past 10 in Banana Grove). */
 const BED_MAX = 10;
 

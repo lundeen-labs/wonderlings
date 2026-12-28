@@ -38,7 +38,7 @@ import { asNumberPath, PEARL_R, PER_STRING, PITCH, pearlPos, SCENE_H, SCENE_W, w
 import AbstractPad from "./AbstractPad";
 import DoneButton from "../game/DoneButton";
 import { sceneRoomInBox, useBoardFitBox } from "../game/boardFit";
-import { CaveLedge, ChartCell, Pearl, PearlThread, StepIcon } from "../game/caveArt";
+import { CaveLedge, Pearl, PearlThread, StepIcon } from "../game/caveArt";
 import { Character } from "../game/characters";
 import { MarkerPiece } from "../game/art";
 import { SHOW_PLAY_GUIDES } from "../core/constants";
@@ -130,9 +130,8 @@ function PearlPathBoard({
   const { scene, pointerHandlers, domProps } = interaction;
   const spec = asNumberPath(activity);
   const numbers = windowNumbers(spec);
-  const pictorial = tier === "pictorial";
   const motion = !usePoseOnly(reducedMotion, calmMode);
-  const who = pictorial ? "The marker" : "Inky";
+  const who = "Inky";
 
   // ---- the scale: one pitch is 56 to 100 CSS px, as wide as the card and as tall as the box allows ----
   const outerRef = useRef<HTMLDivElement>(null);
@@ -176,9 +175,9 @@ function PearlPathBoard({
       if (celebrating || !numbers.includes(n)) return;
       domProps.onMoveToSnap("marker", pearlId(n));
       setLastMove(move);
-      setMessage(`${who} on ${pictorial ? "" : "pearl "}${n}`);
+      setMessage(`${who} on pearl ${n}`);
     },
-    [celebrating, numbers, domProps, who, pictorial],
+    [celebrating, numbers, domProps, who],
   );
   const step = (by: -10 | -1 | 1 | 10) => {
     const next = stepTo(at, by, spec);
@@ -225,7 +224,7 @@ function PearlPathBoard({
     const landed = pearlNumber(scene.entities.get("marker")?.occupies ?? null);
     if (landed !== null) {
       setLastMove("swim");
-      setMessage(`${who} on ${pictorial ? "" : "pearl "}${landed}`);
+      setMessage(`${who} on pearl ${landed}`);
     }
   };
 
@@ -244,9 +243,7 @@ function PearlPathBoard({
   const inkyPos = marker?.pos ?? pearlPos(spec, spec.start);
   const hitBox = Math.max(MIN_TARGET_PX, px(PEARL_R * 2 + 12));
   const rows = Array.from({ length: numbers.length / PER_STRING }, (_, i) => numbers.slice(i * PER_STRING, (i + 1) * PER_STRING));
-  const label = pictorial
-    ? `A number chart from ${numbers[0]} to ${numbers[numbers.length - 1]} in rows of ten, and a marker on ${at}`
-    : `Inky's pearl path: strings of ten pearls from ${numbers[0]} to ${numbers[numbers.length - 1]}. Inky is on pearl ${at}.`;
+  const label = `Inky's pearl path: strings of ten pearls from ${numbers[0]} to ${numbers[numbers.length - 1]}. Inky is on pearl ${at}.`;
 
   return (
     // On a sideways phone the Map and sound buttons float over the board's top corners: the path starts below them.
@@ -265,42 +262,34 @@ function PearlPathBoard({
       >
         {/* The cave and the threads, under everything (decorative). */}
         <svg aria-hidden="true" width={px(W)} height={px(H)} viewBox={`${-MARGIN_X} ${-MARGIN_Y} ${W} ${H}`} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
-          {pictorial ? (
-            <rect x={-8} y={-4} width={SCENE_W + 16} height={SCENE_H + 8} rx={12} fill="#FFFFFF" opacity={0.9} stroke={INK} strokeWidth={2} />
-          ) : (
-            <>
-              <CaveLedge w={SCENE_W} h={SCENE_H} />
-              {rows.map((row) => {
-                const y = pearlPos(spec, row[0]).y;
-                return <PearlThread key={row[0]} x0={pearlPos(spec, row[0]).x - PEARL_R - 8} x1={pearlPos(spec, row[row.length - 1]).x + PEARL_R + 8} y={y} />;
-              })}
-            </>
-          )}
+          <CaveLedge w={SCENE_W} h={SCENE_H} />
+          {rows.map((row) => {
+            const y = pearlPos(spec, row[0]).y;
+            return <PearlThread key={row[0]} x0={pearlPos(spec, row[0]).x - PEARL_R - 8} x1={pearlPos(spec, row[row.length - 1]).x + PEARL_R + 8} y={y} />;
+          })}
         </svg>
 
         {/* Inky, drawn under the pearls so the number he holds stays readable; lifted above them while carried. */}
-        {!pictorial && (
-          <span
-            aria-hidden="true"
-            data-testid="inky-art"
-            className={motion && !held ? (celebrating ? "inky-swim inky-bob" : "inky-swim") : undefined}
-            style={{
-              position: "absolute",
-              left: px(inkyPos.x + MARGIN_X) - px(PITCH * 1.1) / 2,
-              top: px(inkyPos.y + MARGIN_Y) - px(PITCH * 0.9),
-              width: px(PITCH * 1.1),
-              height: px(PITCH * 1.1),
-              zIndex: held ? 30 : 5,
-              pointerEvents: "none",
-            }}
-          >
-            {SHOW_PLAY_GUIDES ? (
-              <Character animal="inky" state={celebrating ? "celebrate1" : "idle"} size={px(PITCH * 1.1)} reducedMotion={reducedMotion} calm={calmMode} />
-            ) : (
-              <MarkerPiece w={px(PITCH * 1.1)} h={px(PITCH * 1.1)} /> // no guide on the play screen: a plain marker
-            )}
-          </span>
-        )}
+        <span
+          aria-hidden="true"
+          data-testid="inky-art"
+          className={motion && !held ? (celebrating ? "inky-swim inky-bob" : "inky-swim") : undefined}
+          style={{
+            position: "absolute",
+            left: px(inkyPos.x + MARGIN_X) - px(PITCH * 1.1) / 2,
+            top: px(inkyPos.y + MARGIN_Y) - px(PITCH * 0.9),
+            width: px(PITCH * 1.1),
+            height: px(PITCH * 1.1),
+            zIndex: held ? 30 : 5,
+            pointerEvents: "none",
+          }}
+        >
+          {SHOW_PLAY_GUIDES ? (
+            <Character animal="inky" state={celebrating ? "celebrate1" : "idle"} size={px(PITCH * 1.1)} reducedMotion={reducedMotion} calm={calmMode} />
+          ) : (
+            <MarkerPiece animal="inky" w={px(PITCH * 1.1)} h={px(PITCH * 1.1)} />
+          )}
+        </span>
 
         {/* The pearls: each one a button named by its number. */}
         {numbers.map((n) => {
@@ -308,7 +297,7 @@ function PearlPathBoard({
           const size = Math.max(MIN_TARGET_PX, px(PEARL_R * 2 + 10));
           const here = n === at;
           const lit = passed.has(n);
-          const name = `${pictorial ? "" : "pearl "}${n}${here ? `, ${pictorial ? "the marker" : "Inky"} is here` : ""}${n === spec.start ? ", start" : ""}`;
+          const name = `pearl ${n}${here ? `, Inky is here` : ""}${n === spec.start ? ", start" : ""}`;
           return (
             <button
               key={n}
@@ -336,11 +325,10 @@ function PearlPathBoard({
             >
               <svg aria-hidden="true" width={size} height={size} viewBox={`${-size / 2 / scale} ${-size / 2 / scale} ${size / scale} ${size / scale}`} style={{ display: "block", overflow: "visible" }}>
                 <g className={motion && celebrating && lit ? "pearl-twinkle" : undefined} style={motion && celebrating && lit ? { animationDelay: `${passedPearls(spec.start, at).indexOf(n) * 90}ms` } : undefined}>
-                  {pictorial ? <ChartCell x={0} y={0} r={PEARL_R} n={n} lit={lit} /> : <Pearl x={0} y={0} r={PEARL_R} n={n} lit={lit} />}
+                  <Pearl x={0} y={0} r={PEARL_R} n={n} lit={lit} />
                 </g>
                 {n === spec.start && <circle cx={0} cy={0} r={PEARL_R + 6} fill="none" stroke={INK} strokeWidth={3} strokeDasharray="4 6" />}
-                {here && pictorial && <circle cx={0} cy={0} r={PEARL_R + 4} fill="none" stroke={PALETTE.orange} strokeWidth={8} />}
-                {here && !pictorial && <InkyHold r={PEARL_R} />}
+                {here && <InkyHold r={PEARL_R} />}
                 {ringed.has(n) && (
                   <g data-testid="hint-ring" data-pearl={n} className={motion ? "pearl-hint-pulse" : undefined}>
                     <circle cx={0} cy={0} r={PEARL_R + 11} fill="none" stroke={PALETTE.orange} strokeWidth={6} />
@@ -356,7 +344,7 @@ function PearlPathBoard({
         <button
           type="button"
           data-testid="inky"
-          aria-label={`${pictorial ? "Marker" : "Inky the octopus"}, on ${at}`}
+          aria-label={`Inky the octopus, on ${at}`}
           aria-describedby="pearl-path-keys"
           disabled={celebrating}
           onKeyDown={onInkyKey}
@@ -378,18 +366,18 @@ function PearlPathBoard({
           }}
         />
         <span id="pearl-path-keys" className="sr-only">
-          Left and right arrows move one {pictorial ? "number" : "pearl"}. Up and down arrows move one {pictorial ? "row" : "string"} of ten.
+          Left and right arrows move one pearl. Up and down arrows move one string of ten.
         </span>
       </div>
 
       {/* One pearl back or on, Done, one string up or down. On a sideways phone the row keeps to the right, clear of
           the guide in the bottom-left corner. */}
       <div className="flex flex-wrap items-end justify-center gap-2 short:justify-end short:gap-1">
-        <StepButton label={`Back one ${pictorial ? "number" : "pearl"}`} arrow="◀" icon="pearl" pictorial={pictorial} disabled={celebrating || stepTo(at, -1, spec) === null} onClick={() => step(-1)} testId="step-back" />
-        <StepButton label={`On one ${pictorial ? "number" : "pearl"}`} arrow="▶" icon="pearl" pictorial={pictorial} disabled={celebrating || stepTo(at, 1, spec) === null} onClick={() => step(1)} testId="step-on" />
+        <StepButton label="Back one pearl" arrow="◀" icon="pearl" disabled={celebrating || stepTo(at, -1, spec) === null} onClick={() => step(-1)} testId="step-back" />
+        <StepButton label="On one pearl" arrow="▶" icon="pearl" disabled={celebrating || stepTo(at, 1, spec) === null} onClick={() => step(1)} testId="step-on" />
         <DoneButton testId="numberpath-done" onClick={commit} disabled={celebrating} />
-        <StepButton label={`Up one ${pictorial ? "row" : "string"}: ten less`} arrow="▲" icon="string" pictorial={pictorial} disabled={celebrating || stepTo(at, -10, spec) === null} onClick={() => step(-10)} testId="step-up" />
-        <StepButton label={`Down one ${pictorial ? "row" : "string"}: ten more`} arrow="▼" icon="string" pictorial={pictorial} disabled={celebrating || stepTo(at, 10, spec) === null} onClick={() => step(10)} testId="step-down" />
+        <StepButton label="Up one string: ten less" arrow="▲" icon="string" disabled={celebrating || stepTo(at, -10, spec) === null} onClick={() => step(-10)} testId="step-up" />
+        <StepButton label="Down one string: ten more" arrow="▼" icon="string" disabled={celebrating || stepTo(at, 10, spec) === null} onClick={() => step(10)} testId="step-down" />
       </div>
 
       <div aria-live="polite" aria-atomic="true" className="sr-only" data-testid="pearl-path-live">
@@ -426,7 +414,6 @@ function StepButton({
   label,
   arrow,
   icon,
-  pictorial,
   disabled,
   onClick,
   testId,
@@ -434,7 +421,6 @@ function StepButton({
   label: string;
   arrow: string;
   icon: "pearl" | "string";
-  pictorial: boolean;
   disabled: boolean;
   onClick: () => void;
   testId: string;
@@ -452,7 +438,7 @@ function StepButton({
       <span aria-hidden="true" className="leading-none">
         {arrow}
       </span>
-      <StepIcon kind={icon} pictorial={pictorial} />
+      <StepIcon kind={icon} pictorial={false} />
     </button>
   );
 }

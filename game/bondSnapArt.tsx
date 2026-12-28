@@ -12,7 +12,7 @@ const INK = PALETTE.ink;
  * The missing circle's drop zone as the Stage draws it over the board: a soft dashed outline (so the hammock
  * or nest stays the thing the child sees), glowing while a piece is held over it.
  */
-export function BondSnapArt({ snap, box, hot, pictorial }: { snap: SnapTarget; box: { w: number; h: number }; hot: boolean; pictorial: boolean }) {
+export function BondSnapArt({ snap, box, hot }: { snap: SnapTarget; box: { w: number; h: number }; hot: boolean; pictorial: boolean }) {
   const { x, y } = snap.pos;
   return (
     <g className={hot ? "slot-hot" : undefined} data-snap-theme="hammock">
@@ -25,7 +25,7 @@ export function BondSnapArt({ snap, box, hot, pictorial }: { snap: SnapTarget; b
         rx={20}
         fill="none"
         stroke={INK}
-        strokeOpacity={pictorial ? 0.3 : 0.4}
+        strokeOpacity={0.4}
         strokeWidth={2}
         strokeDasharray="8 7"
       />

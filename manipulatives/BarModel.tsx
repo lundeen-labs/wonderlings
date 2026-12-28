@@ -60,7 +60,6 @@ function BarModelBoard({
     onEvent: onSceneEvent,
   });
   if (activity.type !== "bar_model") return null;
-  const pictorial = tier === "pictorial";
   const labels = barLabels(activity);
   // The tray of fish rests on the sandy floor under the bar (each fish's tray spot is its origin).
   const trayYs = [...interaction.scene.entities.values()].map((e) => e.data?._originY).filter((y): y is number => typeof y === "number");
@@ -79,18 +78,14 @@ function BarModelBoard({
         tier={tier}
         hintHighlight={hintHighlight}
         pieceSkin={gardenFishSkin}
-        label={
-          pictorial
-            ? `Bar drawing: the whole on top, two parts below, the unknown marked with a question mark, and dots to put in it`
-            : `Clementine's coral garden: a big room for the whole school, two rooms for the parts, and fish to swim into the room with the question mark`
-        }
+        label={`Clementine's coral garden: a big room for the whole school, two rooms for the parts, and fish to swim into the room with the question mark`}
         decor={
           <g>
-            {!pictorial && <GardenFloor width={BAR_SCENE_W} y={floorY} />}
+            <GardenFloor width={BAR_SCENE_W} y={floorY} />
             {(["whole", 0, 1] as const).map((slot) => {
               const b = barBox(slot);
               const value = labels[String(slot) as "whole" | "0" | "1"];
-              return <NumberBubble key={String(slot)} x={b.bubbleX} y={b.bubbleY} value={value} pictorial={pictorial} />;
+              return <NumberBubble key={String(slot)} x={b.bubbleX} y={b.bubbleY} value={value} pictorial={false} />;
             })}
           </g>
         }

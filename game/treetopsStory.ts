@@ -29,10 +29,10 @@ export function isTreetopActivity(activity: Activity): activity is PatternStrip 
   return activity.type === "pattern_strip" || activity.type === "sort_bins";
 }
 
-/** The skin of one treetops piece at a tier: the story piece, its plain mark, or a letter tile. */
+/** The skin of one treetops piece at a tier: always the real themed piece below abstract, letter tile at abstract. */
 export function treetopSkin(piece: TreetopPiece, level: CpaLevel): TreetopSkin {
   if (level === "abstract") return "ttletter";
-  return level === "pictorial" ? `ttmark-${piece}` : `tt-${piece}`;
+  return `tt-${piece}`;
 }
 
 /** A piece's name as the tier shows it: "feather", "triangle" or (the abstract tier) its letter. */
