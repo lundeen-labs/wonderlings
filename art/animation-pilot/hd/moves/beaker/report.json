@@ -1,0 +1,467 @@
+[
+{
+"name": "blink",
+"frames": 9,
+"seconds": 0.3,
+"worst": [
+124.8162612915039
+]
+},
+{
+"name": "look",
+"frames": 9,
+"seconds": 0.3,
+"worst": [
+103.46991729736328
+]
+},
+{
+"name": "look_up_down",
+"frames": 9,
+"seconds": 0.3,
+"worst": [
+116.64311218261719
+]
+},
+{
+"name": "breathe",
+"frames": 43,
+"seconds": 2.8,
+"worst": [
+0
+]
+},
+{
+"name": "talk",
+"frames": 24,
+"seconds": 0.8,
+"worst": [
+88.96088409423828
+]
+},
+{
+"name": "tap",
+"painted": 24,
+"dropped": [
+8
+],
+"frames": 44,
+"seconds": 1.63,
+"biggest_step": 25.6,
+"worst": [
+[
+11,
+0.5,
+106.4,
+21
+],
+[
+21,
+0.5,
+83.8,
+39
+],
+[
+15,
+0.5,
+77.6,
+29
+],
+[
+10,
+0.5,
+71.6,
+19
+]
+],
+"sheet": "tap"
+},
+{
+"name": "welcome",
+"painted": 25,
+"dropped": [],
+"frames": 60,
+"seconds": 2.37,
+"biggest_step": 7.7,
+"worst": [
+[
+3,
+0.5,
+116.6,
+10
+],
+[
+22,
+0.5,
+109.4,
+62
+],
+[
+21,
+0.6,
+102.6,
+58
+],
+[
+4,
+0.5,
+89.7,
+14
+]
+],
+"sheet": "welcome"
+},
+{
+"name": "follow",
+"painted": 13,
+"dropped": [],
+"frames": 32,
+"seconds": 1.1,
+"biggest_step": 15.5,
+"worst": [
+[
+4,
+0.5,
+76.0,
+10
+],
+[
+3,
+0.5,
+64.1,
+8
+],
+[
+11,
+0.5,
+57.2,
+28
+],
+[
+8,
+0.33,
+35.7,
+19
+]
+],
+"sheet": "follow-nod"
+},
+{
+"name": "nod",
+"painted": 12,
+"dropped": [],
+"frames": 31,
+"seconds": 1.13,
+"biggest_step": 16.5,
+"worst": [
+[
+3,
+0.5,
+147.5,
+9
+],
+[
+8,
+0.5,
+92.4,
+23
+],
+[
+5,
+0.5,
+84.8,
+15
+],
+[
+1,
+0.5,
+62.4,
+3
+]
+],
+"sheet": "follow-nod"
+},
+{
+"name": "idle",
+"painted": 24,
+"dropped": [
+22
+],
+"frames": 139,
+"seconds": 4.63,
+"biggest_step": 40.1,
+"worst": [
+[
+7,
+0.5,
+206.5,
+35
+],
+[
+14,
+0.5,
+190.8,
+77
+],
+[
+18,
+0.56,
+185.7,
+103
+],
+[
+5,
+0.4,
+175.6,
+23
+]
+],
+"sheet": "idle"
+},
+{
+"name": "jump",
+"painted": 28,
+"dropped": [],
+"frames": 37,
+"seconds": 1.37,
+"biggest_step": 38.3,
+"worst": [
+[
+8,
+0.5,
+136.9,
+13
+],
+[
+17,
+0.5,
+135.5,
+25
+],
+[
+15,
+0.5,
+132.9,
+21
+],
+[
+1,
+0.5,
+131.4,
+2
+]
+],
+"sheet": "jump"
+},
+{
+"name": "proud",
+"painted": 25,
+"dropped": [],
+"frames": 72,
+"seconds": 2.8,
+"biggest_step": 17.8,
+"worst": [
+[
+17,
+0.4,
+152.9,
+54
+],
+[
+13,
+0.6,
+132.9,
+37
+],
+[
+18,
+0.5,
+101.9,
+59
+],
+[
+19,
+0.5,
+96.1,
+62
+]
+],
+"sheet": "proud"
+},
+{
+"name": "dance",
+"painted": 25,
+"dropped": [],
+"frames": 90,
+"seconds": 3.03,
+"biggest_step": 54.6,
+"worst": [
+[
+19,
+0.5,
+205.5,
+73
+],
+[
+16,
+0.5,
+192.9,
+59
+],
+[
+12,
+0.5,
+179.5,
+42
+],
+[
+8,
+0.5,
+154.2,
+26
+]
+],
+"sheet": "dance"
+},
+{
+"name": "notebook",
+"painted": 25,
+"dropped": [],
+"frames": 105,
+"seconds": 3.93,
+"biggest_step": 8.2,
+"worst": [
+[
+20,
+0.4,
+169.6,
+82
+],
+[
+21,
+0.4,
+166.3,
+87
+],
+[
+4,
+0.5,
+158.4,
+18
+],
+[
+17,
+0.6,
+156.6,
+70
+]
+],
+"sheet": "notebook"
+},
+{
+"name": "slow_breath",
+"painted": 12,
+"dropped": [],
+"frames": 73,
+"seconds": 2.7,
+"biggest_step": 20.4,
+"worst": [
+[
+2,
+0.5,
+167.3,
+10
+],
+[
+11,
+0.47,
+156.4,
+72
+],
+[
+11,
+0.4,
+138.7,
+71
+],
+[
+11,
+0.53,
+115.5,
+73
+]
+],
+"sheet": "slow_breath-clap"
+},
+{
+"name": "clap",
+"painted": 13,
+"dropped": [],
+"frames": 18,
+"seconds": 0.6,
+"biggest_step": 12.0,
+"worst": [
+[
+6,
+0.5,
+155.8,
+9
+],
+[
+7,
+0.5,
+155.3,
+11
+],
+[
+8,
+0.5,
+105.5,
+13
+],
+[
+2,
+0.33,
+75.3,
+3
+]
+],
+"sheet": "slow_breath-clap"
+},
+{
+"name": "surprise",
+"painted": 25,
+"dropped": [],
+"frames": 45,
+"seconds": 2.63,
+"biggest_step": 5.3,
+"worst": [
+[
+11,
+0.5,
+126.1,
+18
+],
+[
+7,
+0.5,
+121.7,
+12
+],
+[
+12,
+0.5,
+91.0,
+20
+],
+[
+13,
+0.5,
+89.7,
+22
+]
+],
+"way": "there and back",
+"sheet": "surprise"
+}
+]
