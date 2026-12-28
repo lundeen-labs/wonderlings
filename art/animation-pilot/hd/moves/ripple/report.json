@@ -1,0 +1,77 @@
+[
+{
+"name": "blink",
+"frames": 9,
+"seconds": 0.3,
+"worst": [
+116.14411163330078
+]
+},
+{
+"name": "look",
+"frames": 9,
+"seconds": 0.3,
+"worst": [
+182.0424041748047
+]
+},
+{
+"name": "look_up_down",
+"frames": 9,
+"seconds": 0.3,
+"worst": [
+102.71192169189453
+]
+},
+{
+"name": "breathe",
+"frames": 43,
+"seconds": 2.8,
+"worst": [
+0
+]
+},
+{
+"name": "talk",
+"frames": 33,
+"seconds": 1.1,
+"worst": [
+43.413490295410156
+]
+},
+{
+"name": "tap",
+"painted": 23,
+"dropped": [],
+"frames": 42,
+"seconds": 1.43,
+"biggest_step": 43.6,
+"worst": [
+[
+3,
+0.5,
+127.7,
+9
+],
+[
+8,
+0.5,
+104.3,
+17
+],
+[
+17,
+0.5,
+75.3,
+35
+],
+[
+10,
+0.5,
+73.5,
+20
+]
+],
+"sheet": "tap"
+}
+]

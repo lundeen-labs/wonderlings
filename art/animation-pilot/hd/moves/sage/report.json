@@ -1,0 +1,362 @@
+[
+{
+"name": "blink",
+"frames": 9,
+"seconds": 0.3,
+"worst": [
+109.07470703125
+]
+},
+{
+"name": "look",
+"frames": 9,
+"seconds": 0.3,
+"worst": [
+198.74118041992188
+]
+},
+{
+"name": "look_up_down",
+"frames": 9,
+"seconds": 0.3,
+"worst": [
+152.00938415527344
+]
+},
+{
+"name": "breathe",
+"frames": 43,
+"seconds": 2.8,
+"worst": [
+0
+]
+},
+{
+"name": "talk",
+"frames": 33,
+"seconds": 1.1,
+"worst": [
+51.4608268737793
+]
+},
+{
+"name": "tap",
+"painted": 25,
+"dropped": [],
+"frames": 44,
+"seconds": 1.63,
+"biggest_step": 25.8,
+"worst": [
+[
+11,
+0.5,
+100.5,
+22
+],
+[
+1,
+0.5,
+73.5,
+2
+],
+[
+20,
+0.5,
+71.9,
+39
+],
+[
+17,
+0.5,
+67.8,
+31
+]
+],
+"sheet": "tap"
+},
+{
+"name": "follow",
+"painted": 13,
+"dropped": [],
+"frames": 30,
+"seconds": 1.1,
+"biggest_step": 39.8,
+"worst": [
+[
+7,
+0.5,
+180.4,
+19
+],
+[
+6,
+0.67,
+88.1,
+16
+],
+[
+8,
+0.5,
+65.3,
+22
+],
+[
+4,
+0.5,
+64.0,
+10
+]
+],
+"sheet": "follow-nod"
+},
+{
+"name": "nod",
+"painted": 12,
+"dropped": [],
+"frames": 29,
+"seconds": 1.13,
+"biggest_step": 19.2,
+"worst": [
+[
+1,
+0.5,
+82.4,
+3
+],
+[
+10,
+0.5,
+77.0,
+27
+],
+[
+6,
+0.67,
+74.7,
+17
+],
+[
+5,
+0.67,
+55.0,
+14
+]
+],
+"sheet": "follow-nod"
+},
+{
+"name": "tickle",
+"painted": 23,
+"dropped": [
+9
+],
+"frames": 58,
+"seconds": 2.0,
+"biggest_step": 42.0,
+"worst": [
+[
+1,
+0.5,
+168.3,
+3
+],
+[
+10,
+0.4,
+119.0,
+24
+],
+[
+10,
+0.6,
+117.6,
+25
+],
+[
+6,
+0.6,
+108.0,
+16
+]
+],
+"sheet": "tickle"
+},
+{
+"name": "try_again",
+"painted": 25,
+"dropped": [],
+"frames": 69,
+"seconds": 2.9,
+"biggest_step": 13.2,
+"worst": [
+[
+13,
+0.4,
+146.6,
+38
+],
+[
+19,
+0.6,
+138.9,
+55
+],
+[
+4,
+0.5,
+126.0,
+12
+],
+[
+19,
+0.4,
+93.8,
+54
+]
+],
+"sheet": "try_again"
+},
+{
+"name": "point",
+"painted": 25,
+"dropped": [],
+"frames": 46,
+"seconds": 1.57,
+"biggest_step": 41.9,
+"worst": [
+[
+15,
+0.5,
+182.4,
+26
+],
+[
+23,
+0.5,
+126.1,
+43
+],
+[
+21,
+0.5,
+109.2,
+39
+],
+[
+5,
+0.5,
+101.6,
+9
+]
+],
+"sheet": "point"
+},
+{
+"name": "dance",
+"painted": 26,
+"dropped": [],
+"frames": 53,
+"seconds": 3.73,
+"biggest_step": 8.0,
+"worst": [
+[
+102,
+0.5,
+155.1,
+107
+],
+[
+2,
+0.5,
+94.3,
+5
+],
+[
+7,
+0.5,
+89.9,
+17
+],
+[
+102,
+0.25,
+66.9,
+106
+]
+],
+"way": "there and back",
+"sheet": "dance"
+},
+{
+"name": "surprise",
+"painted": 25,
+"dropped": [],
+"frames": 45,
+"seconds": 2.67,
+"biggest_step": 6.8,
+"worst": [
+[
+4,
+0.5,
+131.9,
+9
+],
+[
+16,
+0.5,
+89.1,
+41
+],
+[
+9,
+0.5,
+88.6,
+18
+],
+[
+6,
+0.5,
+81.4,
+13
+]
+],
+"way": "there and back",
+"sheet": "surprise"
+},
+{
+"name": "proud",
+"painted": 25,
+"dropped": [],
+"frames": 62,
+"seconds": 3.23,
+"biggest_step": 23.0,
+"worst": [
+[
+13,
+0.6,
+171.7,
+30
+],
+[
+21,
+0.5,
+82.1,
+57
+],
+[
+13,
+0.4,
+72.2,
+29
+],
+[
+19,
+0.4,
+70.2,
+48
+]
+],
+"way": "there and back",
+"sheet": "proud"
+}
+]
