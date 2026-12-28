@@ -16,10 +16,13 @@ Manages character identities, land-to-cast mappings, frame schedules, extended s
 
 - **Permanent Fire-and-Forget Prefetch Set (Superseded 2026-12-10)**: Removed `prefetched` permanent suppression set in `registry.ts` so evicted frames can be re-warmed, returning an idempotent ref-counted cancel callback wired into `Character.tsx` unmount hooks.
 
+- **Hardcoded Cadence Literals in `extras.test.ts` (Superseded 2026-12-28)**: Replaced hardcoded `4000`/`9000` ms gesture-slot literals with imports of `GESTURE_FIRST_MS` and `GESTURE_EVERY_MS` from `sprites.ts` so tests stay aligned with calm cadence tuning.
+
 ## Progress Log
 
 ### 2026-12-28
 - Calmed idle animal cadence across maps: slowed `IDLE_LOOP_MS` (`2000 -> 3400` ms in `types.ts`), idle gestures (`GESTURE_FIRST_MS` `4s -> 14s`, `GESTURE_EVERY_MS` `9s -> 28s` in `sprites.ts`), blinks (`BLINK_GAPS_MS` `[4.2, 5.1, 4.6, 5.6]` s), and `livelyExpressionAt` (`Character.tsx`: single brief smile every `14s` instead of 3 switches every `3.4s`).
+- Updated `extras.test.ts` (13/13 passed) to import `GESTURE_FIRST_MS` / `GESTURE_EVERY_MS` instead of hardcoded legacy timing literals; synchronized identical cadence constants onto `ai-studio/preview` (`b815a1fd`).
 
 ### 2026-12-22
 - Restricted ambient `livelyExpressionAt` idle cycling in `Character.tsx` to gentle smiles (`mouth_B` and `mouth_E` only, removing startled `mouth_C` from idle cycles while keeping `mouth_A..F` intact for spoken lip-sync).
