@@ -106,10 +106,10 @@ function syncCadenceConstants(mainRoot, previewRoot) {
     const dstPath = path.join(previewRoot, file);
     let dstText = readFileSync(dstPath, "utf8");
     for (const name of names) {
-      const re = new RegExp(`^export const ${name}\\s*=.*$`, "m");
+      const re = new RegExp(`^export const ${name}\\s*=[^\\r\\n]*`, "m");
       const match = srcText.match(re);
       if (match && re.test(dstText)) {
-        dstText = dstText.replace(re, match[0]);
+        dstText = dstText.replace(re, match[0].trimEnd());
       }
     }
     writeFileSync(dstPath, dstText, "utf8");
@@ -121,6 +121,7 @@ try {
   run("git", ["merge", "--no-commit", "--no-ff", "-X", "theirs", "main"], worktree, { allowFail: true });
   run("git", ["checkout", "HEAD", "--", ...PREVIEW_OVERRIDES], worktree);
   syncCadenceConstants(root, worktree);
+  run("git", ["add", "--", "game/characters/types.ts", "game/characters/sprites.ts"], worktree);
 
   const unmerged = lines("git", ["ls-files", "-u"], worktree).map((row) => row.split("\t")[1]).filter(Boolean);
   const allTracked = new Set([...lines("git", ["ls-files"], worktree), ...unmerged]);
