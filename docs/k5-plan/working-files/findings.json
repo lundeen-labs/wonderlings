@@ -1,0 +1,392 @@
+{
+ "m_rep": {
+  "finding": "Objects, then pictures, then numbers help children learn whole numbers and fractions",
+  "studied": "K to 6th graders struggling with math; federal guide",
+  "link": "https://ies.ed.gov/ncee/wwc/practiceguide/26"
+ },
+ "m_line": {
+  "finding": "Number lines help children compare and work with numbers",
+  "studied": "K to 6th graders struggling with math; federal guide",
+  "link": "https://ies.ed.gov/ncee/wwc/practiceguide/26"
+ },
+ "m_story": {
+  "finding": "Teaching one kind of story problem at a time, then mixing them, helps",
+  "studied": "K to 6th graders struggling with math; federal guide",
+  "link": "https://ies.ed.gov/ncee/wwc/practiceguide/26"
+ },
+ "m_flu": {
+  "finding": "Short practice rounds after a strategy is taught build quick, correct facts. The studies used a clock",
+  "studied": "K to 6th graders struggling with math; federal guide",
+  "link": "https://ies.ed.gov/ncee/wwc/practiceguide/26"
+ },
+ "m_steps": {
+  "finding": "Small steps with worked problems and steady review help",
+  "studied": "K to 6th graders struggling with math; federal guide",
+  "link": "https://ies.ed.gov/ncee/wwc/practiceguide/26"
+ },
+ "p18num": {
+  "finding": "Early number skills grow in a set order, so teach them in that order",
+  "studied": "Preschool and kindergarten; federal guide, rated moderate",
+  "link": "https://ies.ed.gov/ncee/wwc/practiceguide/18"
+ },
+ "p18geo": {
+  "finding": "Teach early shapes, measuring and sorting step by step",
+  "studied": "Preschool and kindergarten; federal guide, rated thin",
+  "link": "https://ies.ed.gov/ncee/wwc/practiceguide/18"
+ },
+ "board": {
+  "finding": "About an hour of number path games improved number sense more than other number games",
+  "studied": "Low-income preschoolers; experiment",
+  "link": "https://eric.ed.gov/?id=EJ861180"
+ },
+ "share": {
+  "finding": "Fair sharing is a good way into fractions",
+  "studied": "K to 8th; federal guide, rated thin",
+  "link": "https://ies.ed.gov/ncee/wwc/practiceguide/15"
+ },
+ "frnum": {
+  "finding": "Teach fractions as numbers, with number lines",
+  "studied": "K to 8th; federal guide, rated moderate",
+  "link": "https://ies.ed.gov/ncee/wwc/practiceguide/15"
+ },
+ "frwhy": {
+  "finding": "Show why fraction steps work before practicing them",
+  "studied": "K to 8th; federal guide, rated moderate",
+  "link": "https://ies.ed.gov/ncee/wwc/practiceguide/15"
+ },
+ "check": {
+  "finding": "Checking your own work as you solve helps",
+  "studied": "4th to 8th; federal guide, rated strong",
+  "link": "https://ies.ed.gov/ncee/wwc/practiceguide/16"
+ },
+ "multi": {
+  "finding": "Seeing more than one way to solve a problem helps",
+  "studied": "4th to 8th; federal guide, rated moderate",
+  "link": "https://ies.ed.gov/ncee/wwc/practiceguide/16"
+ },
+ "we": {
+  "finding": "Studying worked examples beats only solving problems",
+  "studied": "55 math studies, elementary to college",
+  "link": "https://link.springer.com/content/pdf/10.1007/s10648-023-09745-1.pdf"
+ },
+ "wrong": {
+  "finding": "Comparing a wrong decimal answer with a right one beat seeing two right ones",
+  "studied": "74 children in 4th and 5th; one experiment",
+  "link": "https://eric.ed.gov/?id=EJ955374"
+ },
+ "icue": {
+  "finding": "Lessons on what the equals sign means beat practice alone, and carried over to new problems",
+  "studied": "2nd graders of 121 teachers; large experiment",
+  "link": "https://informahealthcare.com/doi/full/10.1080/19345747.2022.2144787"
+ },
+ "alg": {
+  "finding": "Lessons on patterns, unknowns and rules raised algebra skills from 3rd grade on",
+  "studied": "3rd to 5th graders in 46 schools; large experiment",
+  "link": "https://cadrek12.org/resources/does-early-algebra-matter-effectiveness-early-algebra-intervention-grades-3-5"
+ },
+ "shape": {
+  "finding": "Guided play with odd-looking shapes taught the real rules of a shape, and it lasted a week",
+  "studied": "60 children aged 4 and 5; one experiment",
+  "link": "https://templeinfantlab.com/wp-content/uploads/sites/2/2019/06/Fisher_et_al-2013-Child_Development.pdf"
+ },
+ "len": {
+  "finding": "Measuring activities taught in the right order beat the same ones out of order",
+  "studied": "189 kindergartners; one experiment",
+  "link": "https://experts.illinois.edu/en/publications/testing-a-theoretical-assumption-of-a-learning-trajectories-appro/"
+ },
+ "area": {
+  "finding": "Drawing the full rows and columns of squares helped children understand area best",
+  "studied": "2nd to 5th graders; three ways compared, number of children not given",
+  "link": "https://eric.ed.gov/?id=EJ1196125"
+ },
+ "unit": {
+  "finding": "Children build an idea of a unit slowly, by grouping units and changing their size",
+  "studied": "2nd to 5th graders followed for three years; no comparison group described",
+  "link": "https://link.springer.com/article/10.1007/s11858-011-0368-8"
+ },
+ "spat": {
+  "finding": "Practice moving and fitting shapes lifts math a little, and real objects work better than screens",
+  "studied": "29 studies, 3,765 people",
+  "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9163079/"
+ },
+ "data": {
+  "finding": "First graders can choose their own ways to sort and make their own graphs",
+  "studied": "Three 1st-grade classes; no comparison group",
+  "link": "https://files.eric.ed.gov/fulltext/EJ907755.pdf"
+ },
+ "map": {
+  "finding": "Children read a map better when they wrote down the clues they used",
+  "studied": "133 4th graders; two groups compared",
+  "link": "https://www.ldeo.columbia.edu/~kastens/pubs/CI2501.pdf"
+ },
+ "snd": {
+  "finding": "Teaching sounds together with letters helps children read",
+  "studied": "Mostly K and 1st; federal guide, rated strong",
+  "link": "https://ies.ed.gov/ncee/wwc/practiceguide/21"
+ },
+ "dec": {
+  "finding": "Sounding out, word parts and building words help children read",
+  "studied": "K to 3rd; federal guide, rated strong",
+  "link": "https://ies.ed.gov/ncee/wwc/practiceguide/21"
+ },
+ "odd": {
+  "finding": "For odd words, sound out the regular part and point out the part that breaks the rule",
+  "studied": "K to 3rd; federal guide, rated strong for word reading",
+  "link": "https://ies.ed.gov/ncee/wwc/practiceguide/21"
+ },
+ "text": {
+  "finding": "Reading real sentences every day with help builds smooth reading",
+  "studied": "K to 3rd; federal guide, rated moderate",
+  "link": "https://ies.ed.gov/ncee/wwc/practiceguide/21"
+ },
+ "nrp": {
+  "finding": "Working on one or two kinds of sound change at a time works best",
+  "studied": "Mostly K and 1st; National Reading Panel",
+  "link": "https://www.nichd.nih.gov/publications/pubs/nrp/findings"
+ },
+ "nelp": {
+  "finding": "Few studies taught mainly by rhyming. Adding letters made sound games work better",
+  "studied": "Preschool and kindergarten; National Early Literacy Panel",
+  "link": "https://nichd.nih.gov/publications/pubs/Documents/NELPSummary.pdf"
+ },
+ "comp": {
+  "finding": "Teaching reading strategies, like guessing ahead and retelling, helps children understand",
+  "studied": "K to 3rd; federal guide, rated strong",
+  "link": "https://ies.ed.gov/ncee/wwc/practiceguide/14"
+ },
+ "struct": {
+  "finding": "Teaching how a text is built helps children understand it",
+  "studied": "K to 3rd; federal guide, rated moderate",
+  "link": "https://ies.ed.gov/ncee/wwc/practiceguide/14"
+ },
+ "big": {
+  "finding": "Teaching long words by their parts helps",
+  "studied": "4th to 9th graders behind in reading; federal guide, rated strong",
+  "link": "https://ies.ed.gov/ncee/wwc/practiceguide/29"
+ },
+ "comp4": {
+  "finding": "Asking and answering questions and finding the main idea help children make sense of a text",
+  "studied": "4th to 9th graders behind in reading; federal guide, rated strong",
+  "link": "https://ies.ed.gov/ncee/wwc/practiceguide/29"
+ },
+ "morph": {
+  "finding": "Word part lessons helped spelling (0.38) and reading (0.27) right after teaching",
+  "studied": "28 studies in primary school",
+  "link": "https://link.springer.com/article/10.1007/s10648-024-09953-3"
+ },
+ "idiom": {
+  "finding": "Children under 9 often miss sayings, and they understand many more by 9 to 12",
+  "studied": "60 children in Nairobi, ages 5 to 16; no teaching tested",
+  "link": "https://files.eric.ed.gov/fulltext/EJ1316240.pdf"
+ },
+ "inq": {
+  "finding": "Investigating works better with guidance than alone",
+  "studied": "72 studies, many ages",
+  "link": "https://research.utwente.nl/en/publications/meta-analysis-of-inquiry-based-learning-effects-of-guidance/"
+ },
+ "nas": {
+  "finding": "Children should investigate and explain what they see, with an adult guiding",
+  "studied": "Preschool to 5th; National Academies expert panel",
+  "link": "https://www.nationalacademies.org/read/26215"
+ },
+ "cvs": {
+  "finding": "Children can be taught to run a fair test",
+  "studied": "72 studies; ages not given in the summary",
+  "link": "https://www.pedocs.de/volltexte/2017/12696/"
+ },
+ "eie": {
+  "finding": "A design-and-test engineering course beat a course without those features, in engineering and science",
+  "studied": "604 elementary classrooms in 152 schools; large experiment",
+  "link": "https://eric.ed.gov/?id=EJ1242807"
+ },
+ "block": {
+  "finding": "Building with an adult who asks why helped children reason about what stays standing",
+  "studied": "183 children aged 5 and 6; one experiment",
+  "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7372995"
+ },
+ "cubes": {
+  "finding": "Testing a set of objects that differ in only a couple of ways made later guesses better",
+  "studied": "191 children, K to 3rd; one experiment on floating",
+  "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7385235"
+ },
+ "pbl": {
+  "finding": "Project units on adaptation, forces, living things in a place, and weather raised science scores",
+  "studied": "2,371 3rd graders in 46 schools; large experiment",
+  "link": "https://ies.ed.gov/ncee/wwc/Study/92570"
+ },
+ "light4": {
+  "finding": "Light and energy lessons joined with reading and writing raised science understanding more",
+  "studied": "94 4th-grade classrooms; two kinds of lessons compared",
+  "link": "https://deepblue.lib.umich.edu/handle/2027.42/91115?show=full"
+ },
+ "lightc": {
+  "finding": "Classrooms from kindergarten to 4th grade learned about light and shadow by testing it",
+  "studied": "Classroom examples; no scores reported",
+  "link": "https://www.nationalacademies.org/read/10126/chapter/11"
+ },
+ "moon": {
+  "finding": "Children learned moon patterns and their cause with sky software and guided questions",
+  "studied": "21 children aged 7 to 9; no comparison group",
+  "link": "https://www.researchgate.net/publication/225771748_Using_a_Planetarium_Software_Program_to_Promote_Conceptual_Change_with_Young_Children"
+ },
+ "day": {
+  "finding": "Linking an Earth model to what children see from the ground helped them explain day and night",
+  "studied": "182 3rd graders; one experiment",
+  "link": "https://ies.ed.gov/ncee/wwc/Study/89838"
+ },
+ "adapt": {
+  "finding": "A picture story taught children how a kind of animal changes to fit its home",
+  "studied": "Children aged 5 to 8; storybook study",
+  "link": "https://eric.ed.gov/?id=EJ1116154"
+ },
+ "food": {
+  "finding": "Children often watch one animal and miss effects that travel through the food web",
+  "studied": "20 children aged 9 to 12; no teaching tested",
+  "link": "https://link.springer.com/content/pdf/10.1007/s11165-020-09917-x.pdf"
+ },
+ "part5": {
+  "finding": "Weighing water before and after freezing pushed 5th graders to improve their particle drawings",
+  "studied": "One 5th-grade class of 15 to 18",
+  "link": "https://par.nsf.gov/servlets/purl/10501640"
+ },
+ "partk": {
+  "finding": "Even kindergartners can start to use simple particle pictures",
+  "studied": "139 kindergartners; no untaught group",
+  "link": "https://concord.org/wp-content/uploads/publications/developing-kindergarten-students-conceptions-of-microscopic-properties-of-matter.pdf"
+ },
+ "env": {
+  "finding": "Lessons about climate raise knowledge, but most studies are with older students",
+  "studied": "53 studies, only two with primary children",
+  "link": "https://www.frontiersin.org/articles/10.3389/feduc.2025.1563816/full"
+ },
+ "line2": {
+  "finding": "Showing children how far off their guess was fixed their whole number line to 1,000, often after one try",
+  "studied": "2nd graders; feedback types compared, number of children not given",
+  "link": "https://kilthub.cmu.edu/articles/journal_contribution/Representational_change_and_children_s_numerical_estimation_/6617924/1"
+ },
+ "frgame": {
+  "finding": "Under 15 minutes of a game that places fractions on a number line cut errors from 18% to 10%. Practice without feedback did not",
+  "studied": "51 5th graders, plus 26 in 4th and 5th; experiment",
+  "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5074569"
+ },
+ "mobile": {
+  "finding": "After six lessons with a hanging balance, more children solved for unknowns: 44% right at first, 77% at the end",
+  "studied": "65 5th graders; no comparison group",
+  "link": "https://core.ac.uk/download/351642988.pdf"
+ },
+ "rot8": {
+  "finding": "A few minutes of on-screen practice turning shapes improved that skill, and missing-number problems a little",
+  "studied": "250 children around age 8; experiment, tested right after",
+  "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7379338"
+ },
+ "spat36": {
+  "finding": "Ten weeks of lessons on turning, viewing and picturing shapes raised spatial skill more than regular math class",
+  "studied": "337 3rd to 6th graders in 15 classrooms; two groups compared",
+  "link": "https://link.springer.com/10.1186/s41235-018-0147-y"
+ },
+ "pose": {
+  "finding": "Teaching people to make up their own math problems makes them better at it (0.72)",
+  "studied": "26 studies, from kindergarten to teachers",
+  "link": "https://stemeducationjournal.springeropen.com/articles/10.1186/s40594-024-00507-1"
+ },
+ "spell": {
+  "finding": "Teaching spelling directly helps children spell (0.54)",
+  "studied": "53 studies, 6,037 students, K to 12th",
+  "link": "https://link.springer.com/10.1007/s11145-014-9517-0"
+ },
+ "hand": {
+  "finding": "Teaching handwriting makes writing clearer (0.59) and smoother (0.63)",
+  "studied": "Studies from K to 12th; pooled",
+  "link": "https://acuresearchbank.acu.edu.au/item/85wx5/a-comprehensive-meta-analysis-of-handwriting-instruction"
+ },
+ "sent": {
+  "finding": "Teach handwriting, spelling and building sentences until they come easily",
+  "studied": "1st to 6th; federal guide, rated moderate",
+  "link": "https://ies.ed.gov/ncee/wwc/practiceguide/17"
+ },
+ "sent2": {
+  "finding": "Lessons on joining sentences led to smoother, better and longer essays",
+  "studied": "171 children in 2nd to 4th in Turkey; two groups compared",
+  "link": "https://asu.elsevierpure.com/en/publications/the-effect-of-sentence-combining-instruction-with-second-to-fourt"
+ },
+ "write": {
+  "finding": "Teach children to plan, draft and revise for different purposes",
+  "studied": "1st to 6th; federal guide, rated strong",
+  "link": "https://ies.ed.gov/ncee/wwc/practiceguide/17"
+ },
+ "flex": {
+  "finding": "Children taught to fix a word that came out wrong read more odd words, including some new ones",
+  "studied": "84 children aged 5 to 7; experiment",
+  "link": "https://discovery-pp.ucl.ac.uk/id/eprint/1547580/1/Mispronunciation%20correction%2C%20Scientific%20Studies%20of%20Reading%2C%20Hannah%20Dyson%202017.pdf"
+ },
+ "flu4": {
+  "finding": "Practice that builds smooth reading, with a purpose, helps",
+  "studied": "4th to 9th graders behind in reading; federal guide, rated strong",
+  "link": "https://ies.ed.gov/ncee/wwc/practiceguide/29"
+ },
+ "act": {
+  "finding": "Moving toys to act out a story, or picturing it, beat reading it again",
+  "studied": "Young children; experiments, ages not given in the summary",
+  "link": "https://asu.elsevierpure.com/en/publications/activity-and-imagined-activity-can-enhance-young-childrens-readin"
+ },
+ "ambig": {
+  "finding": "Lessons on words and sentences with two meanings helped children spot them, and helped on one of two reading tests",
+  "studied": "46 3rd graders; experiment",
+  "link": "https://digitalcommons.providence.edu/education_fac/3"
+ },
+ "ctx": {
+  "finding": "Teaching children to work out a word from the text around it helps (0.43)",
+  "studied": "21 lesson studies; ages not given in the summary",
+  "link": "https://acnpsearch.tweb-dev.unibo.it/singlejournalindex/49620475"
+ },
+ "earth6": {
+  "finding": "Teaching both why the Earth looks flat and how gravity pulls led more children to a round Earth. Teaching only one did not",
+  "studied": "132 children aged 6; experiment",
+  "link": "https://wrap.warwick.ac.uk/9089"
+ },
+ "drop": {
+  "finding": "Children who guessed on screen, then judged whether the fall looked right, learned more about falling than children who did not",
+  "studied": "139 children aged 8 to 12; experiment",
+  "link": "https://searchworks.jioinstitute.edu.in/articles/eric__EJ1011452"
+ },
+ "moon4": {
+  "finding": "Children were tested on the moon before and after lessons about it",
+  "studied": "48 4th graders; no comparison group",
+  "link": "https://istardb.org/aerpublications/fourth%E2%80%90grade-elementary-students-conceptions-of-standards%E2%80%90based-lunar-concepts/"
+ },
+ "shadow": {
+  "finding": "Lessons built around how a shadow forms helped children explain shadows",
+  "studied": "Children aged 5 and 6; tested before and after",
+  "link": "https://eric.ed.gov/?id=EJ1174636"
+ },
+ "circ": {
+  "finding": "On-screen circuits together with real ones taught more than either one alone",
+  "studied": "66 4th and 5th graders; three groups compared",
+  "link": "https://www.utupub.fi/bitstream/10024/77068/1/AnnalesB352Jaakkola.pdf"
+ },
+ "alive": {
+  "finding": "Learning that plants move toward what they need led most children to see that plants are alive",
+  "studied": "5-year-olds; four kinds of lesson compared",
+  "link": "https://eric.ed.gov/?id=EJ730303"
+ },
+ "plant5": {
+  "finding": "A class dropped the idea that plants are made of soil after growing them without it",
+  "studied": "One 5th-grade class; teachers' report",
+  "link": "https://www.nsta.org/science-and-children/science-and-children-septemberoctober-2022/how-plants-gain-weight"
+ },
+ "melt": {
+  "finding": "About half the children built a steady idea of melting and freezing through guided guessing and testing",
+  "studied": "91 children aged 5 and 6; no comparison group",
+  "link": "https://link.springer.com/10.1007/s10643-019-00937-5"
+ },
+ "heat4": {
+  "finding": "Children learned to talk about heat moving from warm to cool, but some still expected the wrong cup to warm up",
+  "studied": "46 4th graders, five watched closely; no comparison group",
+  "link": "https://itn-web.it.liu.se/~konsc16/Haglund_Jeppsson_Schonborn_2015_Post.pdf"
+ },
+ "path": {
+  "finding": "Children described the paths of the sun, moon and stars better after moving along with them in a planetarium",
+  "studied": "63 1st and 2nd graders; no comparison group",
+  "link": "https://pure.psu.edu/en/publications/early-elementary-students-development-of-astronomy-concepts-in-th/"
+ }
+}

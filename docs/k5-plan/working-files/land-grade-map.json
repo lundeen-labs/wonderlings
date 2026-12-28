@@ -1,0 +1,6709 @@
+[
+ {
+  "land": "Jungle",
+  "subject": "Math",
+  "place": "Banana Grove",
+  "grade": "K",
+  "skill": "count to 100 by ones, count out up to 20, write and read numbers to 20",
+  "id": "number_sense.count",
+  "wa": [
+   "M.K.Q.CC.1",
+   "M.K.Q.CC.2",
+   "M.K.Q.CC.3",
+   "M.K.Q.CC.4",
+   "M.K.Q.CC.5"
+  ],
+  "national": [
+   "K.CC.1",
+   "K.CC.2",
+   "K.CC.3",
+   "K.CC.4",
+   "K.CC.5"
+  ],
+  "status": "Plays today",
+  "teacher": "beaker",
+  "board": "Ten-frame, number path",
+  "builds_on": null,
+  "animal_does": "hangs a basket from his curly tail and nods once for each banana that drops in",
+  "child_thinks": "Which basket will have more when we finish? Then count to check.",
+  "research_check": "Changed",
+  "change": "Adds a walk-along number path to 100 beside the baskets.",
+  "evidence": [
+   "Number lines help children compare and work with numbers",
+   "Early number skills grow in a set order, so teach them in that order",
+   "About an hour of number path games improved number sense more than other number games"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_line",
+   "p18num",
+   "board"
+  ],
+  "teacher_name": "Beaker the Monkey"
+ },
+ {
+  "land": "Jungle",
+  "subject": "Math",
+  "place": "Jaguar Rocks",
+  "grade": "K",
+  "skill": "see how many at a glance, tell which group or number is more",
+  "id": "number_sense.compare",
+  "wa": [
+   "M.K.Q.CC.6",
+   "M.K.Q.CC.7"
+  ],
+  "national": [
+   "K.CC.6",
+   "K.CC.7"
+  ],
+  "status": "Plays today",
+  "teacher": "sage",
+  "board": "Quick look, compare",
+  "builds_on": null,
+  "animal_does": "pounces on the dots to hide them under both paws, then lifts them for a quick look",
+  "child_thinks": "How did you see it: 3 and 2, or 4 and 1?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Objects, then pictures, then numbers help children learn whole numbers and fractions",
+   "Early number skills grow in a set order, so teach them in that order"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_rep",
+   "p18num"
+  ],
+  "teacher_name": "Sage the Jaguar"
+ },
+ {
+  "land": "Jungle",
+  "subject": "Math",
+  "place": "Toucan Treetops",
+  "grade": "K",
+  "skill": "sort things and count each pile",
+  "id": "data.sort_classify",
+  "wa": [
+   "M.K.DA.MD.3"
+  ],
+  "national": [
+   "K.MD.3"
+  ],
+  "status": "Plays in the web version",
+  "teacher": "palette",
+  "board": "Sorting baskets",
+  "builds_on": null,
+  "animal_does": "tosses a feather from the tip of her long beak into the basket the child picks",
+  "child_thinks": "What rule did you sort by? Can you sort them a new way?",
+  "research_check": "Changed",
+  "change": "The child picks the rule, instead of filling baskets with set labels.",
+  "evidence": [
+   "First graders can choose their own ways to sort and make their own graphs",
+   "Teach early shapes, measuring and sorting step by step"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "The federal guide rates its own evidence thin here.",
+  "findings": [
+   "data",
+   "p18geo"
+  ],
+  "teacher_name": "Palette the Toucan"
+ },
+ {
+  "land": "Jungle",
+  "subject": "Math",
+  "place": "Hammock Hollow",
+  "grade": "K",
+  "skill": "add and take away within 10, facts to 5",
+  "id": "operations.join_separate_10",
+  "wa": [
+   "M.K.R.OA.1",
+   "M.K.R.OA.3",
+   "M.K.R.OA.5"
+  ],
+  "national": [
+   "K.OA.1",
+   "K.OA.3",
+   "K.OA.5"
+  ],
+  "status": "Plays in the web version",
+  "teacher": "zen",
+  "board": "Number bond",
+  "builds_on": null,
+  "animal_does": "slowly tucks coconuts under a big leaf with her long claws, then slowly pulls one out",
+  "child_thinks": "How many are hiding under the leaf?",
+  "research_check": "Changed",
+  "change": "Adds the hidden-part version, and the written numbers appear beside the coconuts.",
+  "evidence": [
+   "Objects, then pictures, then numbers help children learn whole numbers and fractions",
+   "Early number skills grow in a set order, so teach them in that order"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_rep",
+   "p18num"
+  ],
+  "teacher_name": "Zen the Sloth"
+ },
+ {
+  "land": "Jungle",
+  "subject": "Math",
+  "place": "Lily Pond",
+  "grade": "K",
+  "skill": "find the partner that makes ten",
+  "id": "fluency.make_ten",
+  "wa": [
+   "M.K.R.OA.4"
+  ],
+  "national": [
+   "K.OA.4"
+  ],
+  "status": "Plays today",
+  "teacher": "rhythm",
+  "board": "Make ten",
+  "builds_on": null,
+  "animal_does": "hops to the empty lily pad and waits",
+  "child_thinks": "What goes with 7 to make ten? How do you know?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Objects, then pictures, then numbers help children learn whole numbers and fractions",
+   "Early number skills grow in a set order, so teach them in that order"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_rep",
+   "p18num"
+  ],
+  "teacher_name": "Rhythm the Frog"
+ },
+ {
+  "land": "Jungle",
+  "subject": "Math",
+  "place": "Tower Cliffs",
+  "grade": "K",
+  "skill": "see 11 to 19 as ten and some more",
+  "id": "place_value.teen",
+  "wa": [
+   "M.K.R.NBT.1"
+  ],
+  "national": [
+   "K.NBT.1"
+  ],
+  "status": "Plays today",
+  "teacher": "atlas",
+  "board": "Ten-frame, tens and ones",
+  "builds_on": null,
+  "animal_does": "heaves up a full crate of ten in one strong arm and cups the extra nuts in his other hand",
+  "child_thinks": "How is 14 the same as 10 and 4?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Objects, then pictures, then numbers help children learn whole numbers and fractions"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_rep"
+  ],
+  "teacher_name": "Atlas the Gorilla"
+ },
+ {
+  "land": "Jungle",
+  "subject": "Math",
+  "place": "Butterfly Meadow",
+  "grade": "K",
+  "skill": "tell which is heavier or lighter",
+  "id": "measurement.compare_weight",
+  "wa": [
+   "M.K.DA.MD.1",
+   "M.K.DA.MD.2"
+  ],
+  "national": [
+   "K.MD.1",
+   "K.MD.2"
+  ],
+  "status": "Designed, not built",
+  "teacher": "journey",
+  "board": "Seesaw scale",
+  "builds_on": null,
+  "animal_does": "lands on the flower pan and sinks or floats with it",
+  "child_thinks": "Which side will go down?",
+  "research_check": "Changed",
+  "change": "Guess first, then the scale shows it. Adds a try-it-at-home card.",
+  "evidence": [
+   "Teach early shapes, measuring and sorting step by step"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "No study of this skill found, only of the teaching method.",
+  "findings": [
+   "p18geo"
+  ],
+  "teacher_name": "Journey the Butterfly"
+ },
+ {
+  "land": "Jungle",
+  "subject": "Math",
+  "place": "Parrot Perch",
+  "grade": "K",
+  "skill": "put things above, below, beside, in front and behind",
+  "id": "geometry.position",
+  "wa": [
+   "M.K.SR.G.1"
+  ],
+  "national": [
+   "K.G.1"
+  ],
+  "status": "Designed, not built",
+  "teacher": "echo",
+  "board": "Place-it scene",
+  "builds_on": null,
+  "animal_does": "hangs upside down below the log, climbs on top with her beak, then flies behind it",
+  "child_thinks": "Where will Echo be after flying behind the log?",
+  "research_check": "Changed",
+  "change": "The child pictures the move before it happens. Adds a try-it-at-home card.",
+  "evidence": [
+   "Practice moving and fitting shapes lifts math a little, and real objects work better than screens"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "No study of this skill found, only of the teaching method.",
+  "findings": [
+   "spat"
+  ],
+  "teacher_name": "Echo the Parrot"
+ },
+ {
+  "land": "Jungle",
+  "subject": "Math",
+  "place": "Lily Pond",
+  "grade": "1",
+  "skill": "add within 20 by counting on, making ten and near doubles",
+  "id": "fluency.add_within_20",
+  "wa": [
+   "M.1.Q.OA.3",
+   "M.1.Q.OA.5",
+   "M.1.Q.OA.6"
+  ],
+  "national": [
+   "1.OA.3",
+   "1.OA.5",
+   "1.OA.6"
+  ],
+  "status": "Plays today",
+  "teacher": "rhythm",
+  "board": "Number line",
+  "builds_on": null,
+  "animal_does": "leaps pad to pad as the child counts on",
+  "child_thinks": "Which way was quicker: counting on or making ten?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Number lines help children compare and work with numbers",
+   "Short practice rounds after a strategy is taught build quick, correct facts. The studies used a clock"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_line",
+   "m_flu"
+  ],
+  "teacher_name": "Rhythm the Frog"
+ },
+ {
+  "land": "Jungle",
+  "subject": "Math",
+  "place": "Tower Cliffs",
+  "grade": "1",
+  "skill": "build and compare two-digit numbers",
+  "id": "place_value.two_digit",
+  "wa": [
+   "M.1.R.NBT.2",
+   "M.1.R.NBT.3"
+  ],
+  "national": [
+   "1.NBT.2",
+   "1.NBT.3"
+  ],
+  "status": "Plays today",
+  "teacher": "atlas",
+  "board": "Tens and ones",
+  "builds_on": null,
+  "animal_does": "lifts a bamboo bundle for each ten, then thumps his chest once for each of the ones",
+  "child_thinks": "Which is further along, 47 or 74? Why?",
+  "research_check": "Changed",
+  "change": "Both numbers also go on a number line.",
+  "evidence": [
+   "Objects, then pictures, then numbers help children learn whole numbers and fractions",
+   "Number lines help children compare and work with numbers"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_rep",
+   "m_line"
+  ],
+  "teacher_name": "Atlas the Gorilla"
+ },
+ {
+  "land": "Jungle",
+  "subject": "Math",
+  "place": "Seesaw River",
+  "grade": "1",
+  "skill": "know what the equals sign means, find the missing number",
+  "id": "equality.relation",
+  "wa": [
+   "M.1.Q.OA.7",
+   "M.1.Q.OA.8"
+  ],
+  "national": [
+   "1.OA.7",
+   "1.OA.8"
+  ],
+  "status": "Plays today",
+  "teacher": "pixel",
+  "board": "Seesaw",
+  "builds_on": null,
+  "animal_does": "sits in the middle and turns one eye to each side to check that they match",
+  "child_thinks": "Is 5 = 2 + 3 true? Fix the ones that aren't.",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Lessons on what the equals sign means beat practice alone, and carried over to new problems"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "Studied mostly at other ages.",
+  "findings": [
+   "icue"
+  ],
+  "teacher_name": "Pixel the Chameleon"
+ },
+ {
+  "land": "Jungle",
+  "subject": "Math",
+  "place": "Lily Pond",
+  "grade": "2",
+  "skill": "add within 20 smoothly, in more than one way",
+  "id": "fluency.add_within_20",
+  "wa": [
+   "M.2.R.OA.2"
+  ],
+  "national": [
+   "2.OA.2"
+  ],
+  "status": "Plays in the web version",
+  "teacher": "rhythm",
+  "board": "Number pad",
+  "builds_on": null,
+  "animal_does": "flicks his tongue at the two pads the child picks to make ten, then at the last one",
+  "child_thinks": "Which fact that you know helps with this one?",
+  "research_check": "Changed",
+  "change": "A strategy comes first, then short fluency rounds.",
+  "evidence": [
+   "Short practice rounds after a strategy is taught build quick, correct facts. The studies used a clock"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_flu"
+  ],
+  "teacher_name": "Rhythm the Frog"
+ },
+ {
+  "land": "Jungle",
+  "subject": "Math",
+  "place": "Seesaw River",
+  "grade": "3",
+  "skill": "find the missing number in times and divide equations",
+  "id": "equality.times_unknown",
+  "wa": [
+   "M.3.Q.OA.4"
+  ],
+  "national": [
+   "3.OA.4"
+  ],
+  "status": "New",
+  "teacher": "pixel",
+  "board": "Seesaw",
+  "builds_on": null,
+  "animal_does": "hides the mystery stone in his curled tail and uncurls it once the child knows the number",
+  "child_thinks": "What must the hidden stone be, and how can you check?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Lessons on patterns, unknowns and rules raised algebra skills from 3rd grade on",
+   "Lessons on what the equals sign means beat practice alone, and carried over to new problems"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "alg",
+   "icue"
+  ],
+  "teacher_name": "Pixel the Chameleon"
+ },
+ {
+  "land": "Jungle",
+  "subject": "Math",
+  "place": "Toucan Treetops",
+  "grade": "3",
+  "skill": "spot patterns in the adding and times tables and say why",
+  "id": "operations.patterns",
+  "wa": [
+   "M.3.Q.OA.9"
+  ],
+  "national": [
+   "3.OA.9"
+  ],
+  "status": "Designed, not built",
+  "teacher": "palette",
+  "board": "Pattern strip",
+  "builds_on": null,
+  "animal_does": "taps along the row with her paint-splashed beak, one dab each time the pattern comes back",
+  "child_thinks": "Will the next one be even or odd? What makes it always work?",
+  "research_check": "Changed",
+  "change": "Asks for a guess first, then the reason.",
+  "evidence": [
+   "Lessons on patterns, unknowns and rules raised algebra skills from 3rd grade on"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "alg"
+  ],
+  "teacher_name": "Palette the Toucan"
+ },
+ {
+  "land": "Jungle",
+  "subject": "Math",
+  "place": "Banana Grove",
+  "grade": "4",
+  "skill": "find factors, multiples and prime numbers",
+  "id": "number.factors_multiples",
+  "wa": [
+   "M.4.Q.OA.4"
+  ],
+  "national": [
+   "4.OA.4"
+  ],
+  "status": "New",
+  "teacher": "beaker",
+  "board": "Area grid",
+  "builds_on": null,
+  "animal_does": "pats the bananas into equal rows, and holds up any left over in his tail",
+  "child_thinks": "Can this number be made another way? Is every way found?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Seeing more than one way to solve a problem helps"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "No study of this skill found, only of the teaching method.",
+  "findings": [
+   "multi"
+  ],
+  "teacher_name": "Beaker the Monkey"
+ },
+ {
+  "land": "Jungle",
+  "subject": "Math",
+  "place": "Toucan Treetops",
+  "grade": "4",
+  "skill": "follow a rule to grow a number or shape pattern",
+  "id": "patterns.rule",
+  "wa": [
+   "M.4.Q.OA.5"
+  ],
+  "national": [
+   "4.OA.5"
+  ],
+  "status": "New",
+  "teacher": "palette",
+  "board": "Pattern strip",
+  "builds_on": null,
+  "animal_does": "dips her beak in paint and dabs on the next feather once the child picks the rule",
+  "child_thinks": "What will the 10th one be, without drawing them all?",
+  "research_check": "Changed",
+  "change": "Jumps ahead to a far step, so copying isn't enough.",
+  "evidence": [
+   "Lessons on patterns, unknowns and rules raised algebra skills from 3rd grade on"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "alg"
+  ],
+  "teacher_name": "Palette the Toucan"
+ },
+ {
+  "land": "Jungle",
+  "subject": "Math",
+  "place": "Seesaw River",
+  "grade": "5",
+  "skill": "read, write and work out expressions with parentheses",
+  "id": "expressions.parentheses",
+  "wa": [
+   "M.5.R.OA.1",
+   "M.5.R.OA.2"
+  ],
+  "national": [
+   "5.OA.1",
+   "5.OA.2"
+  ],
+  "status": "New",
+  "teacher": "pixel",
+  "board": "Number pad with brackets",
+  "builds_on": null,
+  "animal_does": "curls his tail around the part the child wants to do first",
+  "child_thinks": "What changes if the parentheses move?",
+  "research_check": "Changed",
+  "change": "Opens with one worked by the animal, then compares two versions of the same numbers.",
+  "evidence": [
+   "Studying worked examples beats only solving problems"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "No study of this skill found, only of the teaching method.",
+  "findings": [
+   "we"
+  ],
+  "teacher_name": "Pixel the Chameleon"
+ },
+ {
+  "land": "Jungle",
+  "subject": "Math",
+  "place": "Toucan Treetops",
+  "grade": "5",
+  "skill": "grow two patterns side by side and graph them",
+  "id": "patterns.two_rules",
+  "wa": [
+   "M.5.DA.OA.3"
+  ],
+  "national": [
+   "5.OA.3"
+  ],
+  "status": "New",
+  "teacher": "palette",
+  "board": "Map grid",
+  "builds_on": null,
+  "animal_does": "swings her long beak from one feather trail to the other, painting the next step on each",
+  "child_thinks": "How do the two patterns compare at every step?",
+  "research_check": "Changed",
+  "change": "The child says the link between the two rules in a picked sentence.",
+  "evidence": [
+   "Lessons on patterns, unknowns and rules raised algebra skills from 3rd grade on"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "alg"
+  ],
+  "teacher_name": "Palette the Toucan"
+ },
+ {
+  "land": "Reef",
+  "subject": "Math",
+  "place": "Shell Beach",
+  "grade": "K",
+  "skill": "act out add and take-away stories within 10",
+  "id": "subtraction.take_away_10",
+  "wa": [
+   "M.K.R.OA.2"
+  ],
+  "national": [
+   "K.OA.2"
+  ],
+  "status": "Plays in the web version",
+  "teacher": "shelly",
+  "board": "Number line, seesaw",
+  "builds_on": null,
+  "animal_does": "scuttles sideways with one shell at a time, into the tide pool to add and out again to take away",
+  "child_thinks": "Is this a story about getting more, or having some leave?",
+  "research_check": "Changed",
+  "change": "The story is acted out whole first, then again with a number missing.",
+  "evidence": [
+   "Teaching one kind of story problem at a time, then mixing them, helps",
+   "Objects, then pictures, then numbers help children learn whole numbers and fractions"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_story",
+   "m_rep"
+  ],
+  "teacher_name": "Shelly the Hermit Crab"
+ },
+ {
+  "land": "Reef",
+  "subject": "Math",
+  "place": "Coral Garden",
+  "grade": "1",
+  "skill": "story problems within 20, and adding three numbers",
+  "id": "operations.story_problems_20",
+  "wa": [
+   "M.1.Q.OA.1",
+   "M.1.Q.OA.2"
+  ],
+  "national": [
+   "1.OA.1",
+   "1.OA.2"
+  ],
+  "status": "Plays in the web version",
+  "teacher": "clementine",
+  "board": "Picture story, add three",
+  "builds_on": null,
+  "animal_does": "wriggles out of her anemone and leads one group of fish over to join another",
+  "child_thinks": "What kind of story is this one?",
+  "research_check": "Changed",
+  "change": "One kind of story at a time, then mixed. The child names the kind before solving.",
+  "evidence": [
+   "Teaching one kind of story problem at a time, then mixing them, helps"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_story"
+  ],
+  "teacher_name": "Clementine the Clownfish"
+ },
+ {
+  "land": "Reef",
+  "subject": "Math",
+  "place": "Kelp Forest",
+  "grade": "1",
+  "skill": "take away by finding the missing part",
+  "id": "subtraction.missing_addend",
+  "wa": [
+   "M.1.Q.OA.4"
+  ],
+  "national": [
+   "1.OA.4"
+  ],
+  "status": "Plays in the web version",
+  "teacher": "otto",
+  "board": "Number line, number pad",
+  "builds_on": null,
+  "animal_does": "floats on his back and holds out an empty paw until the child finds how many otters are missing",
+  "child_thinks": "How could adding help you take away?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Number lines help children compare and work with numbers",
+   "Objects, then pictures, then numbers help children learn whole numbers and fractions"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_line",
+   "m_rep"
+  ],
+  "teacher_name": "Otto the Sea Otter"
+ },
+ {
+  "land": "Reef",
+  "subject": "Math",
+  "place": "Octopus Cave",
+  "grade": "1",
+  "skill": "count to 120, ten more, ten less, take away tens",
+  "id": "number_sense.count_120",
+  "wa": [
+   "M.1.R.NBT.1",
+   "M.1.R.NBT.5",
+   "M.1.R.NBT.6"
+  ],
+  "national": [
+   "1.NBT.1",
+   "1.NBT.5",
+   "1.NBT.6"
+  ],
+  "status": "Plays in the web version",
+  "teacher": "inky",
+  "board": "Number path",
+  "builds_on": null,
+  "animal_does": "picks up ten pearls with the suckers of one long arm and lifts them all as one ten",
+  "child_thinks": "What changes when you go ten more? What stays the same?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Number lines help children compare and work with numbers",
+   "Objects, then pictures, then numbers help children learn whole numbers and fractions"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_line",
+   "m_rep"
+  ],
+  "teacher_name": "Inky the Octopus"
+ },
+ {
+  "land": "Reef",
+  "subject": "Math",
+  "place": "Kelp Forest",
+  "grade": "2",
+  "skill": "take away within 20 smoothly",
+  "id": "subtraction.within_20",
+  "wa": [
+   "M.2.R.OA.2"
+  ],
+  "national": [
+   "2.OA.2"
+  ],
+  "status": "Plays in the web version",
+  "teacher": "otto",
+  "board": "Number pad",
+  "builds_on": null,
+  "animal_does": "cracks a shell open on his belly to show the adding fact hiding inside, once the child names it",
+  "child_thinks": "Which adding fact is hiding in this one?",
+  "research_check": "Changed",
+  "change": "A strategy comes first, then short fluency rounds.",
+  "evidence": [
+   "Short practice rounds after a strategy is taught build quick, correct facts. The studies used a clock"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_flu"
+  ],
+  "teacher_name": "Otto the Sea Otter"
+ },
+ {
+  "land": "Reef",
+  "subject": "Math",
+  "place": "Coral Garden",
+  "grade": "2",
+  "skill": "one- and two-step stories within 100",
+  "id": "operations.two_step",
+  "wa": [
+   "M.2.R.OA.1"
+  ],
+  "national": [
+   "2.OA.1"
+  ],
+  "status": "Designed, not built",
+  "teacher": "clementine",
+  "board": "Picture story",
+  "builds_on": null,
+  "animal_does": "darts from her anemone to the first stop, then on to the second",
+  "child_thinks": "What do we need to find out first?",
+  "research_check": "Changed",
+  "change": "Same, plus a plan step for two-step stories.",
+  "evidence": [
+   "Teaching one kind of story problem at a time, then mixing them, helps"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_story"
+  ],
+  "teacher_name": "Clementine the Clownfish"
+ },
+ {
+  "land": "Reef",
+  "subject": "Math",
+  "place": "Coral Garden",
+  "grade": "3",
+  "skill": "times and divide stories, then two-step stories",
+  "id": "stories.times_divide",
+  "wa": [
+   "M.3.Q.OA.3",
+   "M.3.Q.OA.8"
+  ],
+  "national": [
+   "3.OA.3",
+   "3.OA.8"
+  ],
+  "status": "New",
+  "teacher": "clementine",
+  "board": "Picture story, area grid",
+  "builds_on": null,
+  "animal_does": "fans the fish into equal schools with quick beats of her fins",
+  "child_thinks": "What's happening: equal groups, or comparing?",
+  "research_check": "Changed",
+  "change": "Same, with extra facts the child has to leave out.",
+  "evidence": [
+   "Teaching one kind of story problem at a time, then mixing them, helps"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_story"
+  ],
+  "teacher_name": "Clementine the Clownfish"
+ },
+ {
+  "land": "Reef",
+  "subject": "Math",
+  "place": "Coral Garden",
+  "grade": "4",
+  "skill": "\"times as many\" stories, and many-step stories with leftovers",
+  "id": "stories.multistep",
+  "wa": [
+   "M.4.R.OA.1",
+   "M.4.Q.OA.2",
+   "M.4.Q.OA.3"
+  ],
+  "national": [
+   "4.OA.1",
+   "4.OA.2",
+   "4.OA.3"
+  ],
+  "status": "New",
+  "teacher": "clementine",
+  "board": "Picture story",
+  "builds_on": null,
+  "animal_does": "swims the short bar once, then the same length again and again along the long one",
+  "child_thinks": "Does this answer make sense for boats, or people?",
+  "research_check": "Changed",
+  "change": "Same, plus an estimate first and a check after.",
+  "evidence": [
+   "Teaching one kind of story problem at a time, then mixing them, helps",
+   "Checking your own work as you solve helps"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_story",
+   "check"
+  ],
+  "teacher_name": "Clementine the Clownfish"
+ },
+ {
+  "land": "Reef",
+  "subject": "Math",
+  "place": "Coral Garden",
+  "grade": "5",
+  "skill": "story problems with fractions and mixed numbers",
+  "id": "stories.fractions",
+  "wa": [
+   "M.5.Q.NF.2",
+   "M.5.Q.NF.6"
+  ],
+  "national": [
+   "5.NF.2",
+   "5.NF.6"
+  ],
+  "status": "New",
+  "teacher": "clementine",
+  "board": "Fraction bars",
+  "builds_on": null,
+  "animal_does": "darts out of her anemone and bumps away the part of the school the story is about",
+  "child_thinks": "Should the answer be more or less than 1?",
+  "research_check": "Changed",
+  "change": "Same, plus an estimate first and a check after.",
+  "evidence": [
+   "Teaching one kind of story problem at a time, then mixing them, helps",
+   "Checking your own work as you solve helps"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_story",
+   "check"
+  ],
+  "teacher_name": "Clementine the Clownfish"
+ },
+ {
+  "land": "Sky Isles",
+  "subject": "Math",
+  "place": "Kite Ridge",
+  "grade": "K",
+  "skill": "tell which is longer or shorter, taller or lower",
+  "id": "measurement.compare_length",
+  "wa": [
+   "M.K.DA.MD.1",
+   "M.K.DA.MD.2"
+  ],
+  "national": [
+   "K.MD.1",
+   "K.MD.2"
+  ],
+  "status": "New",
+  "teacher": "albert",
+  "board": "Clock, ruler and scale",
+  "builds_on": null,
+  "animal_does": "lays two kite tails along his long wing with their ends lined up",
+  "child_thinks": "Which kite is longer if one starts further along?",
+  "research_check": "Changed",
+  "change": "Guess first, then line the ends up. Adds a try-it-at-home card.",
+  "evidence": [
+   "Measuring activities taught in the right order beat the same ones out of order"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "len"
+  ],
+  "teacher_name": "Albert the Albatross"
+ },
+ {
+  "land": "Sky Isles",
+  "subject": "Math",
+  "place": "Cloud Meadow",
+  "grade": "K",
+  "skill": "ask a question, sort the answers, say what you see",
+  "id": "data.k",
+  "wa": [
+   "M.K.DA.DS.1",
+   "M.K.DA.DS.2",
+   "M.K.DA.DS.3",
+   "M.K.DA.DS.4"
+  ],
+  "national": [],
+  "status": "New",
+  "teacher": "bluebell",
+  "board": "Sorting baskets, graph board",
+  "builds_on": null,
+  "animal_does": "sings a question, then waves a wing to the side the child picks for each bird",
+  "child_thinks": "What do you think most birds will say?",
+  "research_check": "Changed",
+  "change": "The child picks the question and guesses before sorting.",
+  "evidence": [
+   "First graders can choose their own ways to sort and make their own graphs"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "Studied mostly at other ages.",
+  "findings": [
+   "data"
+  ],
+  "teacher_name": "Bluebell the Bluebird"
+ },
+ {
+  "land": "Sky Isles",
+  "subject": "Math",
+  "place": "Kite Ridge",
+  "grade": "1",
+  "skill": "put lengths in order, measure with blocks end to end",
+  "id": "measurement.length_units",
+  "wa": [
+   "M.1.Q.MD.1",
+   "M.1.Q.MD.2"
+  ],
+  "national": [
+   "1.MD.1",
+   "1.MD.2"
+  ],
+  "status": "Designed, not built",
+  "teacher": "albert",
+  "board": "Clock, ruler and scale",
+  "builds_on": null,
+  "animal_does": "walks heel to toe along the kite tail with his big webbed feet, leaving no gaps",
+  "child_thinks": "Why did your count come out different from mine?",
+  "research_check": "Changed",
+  "change": "The child fixes a row with gaps in it. Adds a try-it-at-home card.",
+  "evidence": [
+   "Measuring activities taught in the right order beat the same ones out of order"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "Studied mostly at other ages.",
+  "findings": [
+   "len"
+  ],
+  "teacher_name": "Albert the Albatross"
+ },
+ {
+  "land": "Sky Isles",
+  "subject": "Math",
+  "place": "Sundial Peak",
+  "grade": "1",
+  "skill": "tell time to the hour and half hour",
+  "id": "time.hour_half",
+  "wa": [
+   "M.1.Q.MD.3"
+  ],
+  "national": [
+   "1.MD.3"
+  ],
+  "status": "Designed, not built",
+  "teacher": "gus",
+  "board": "Clock, ruler and scale",
+  "builds_on": null,
+  "animal_does": "points his long neck to the hour like the hand of a clock",
+  "child_thinks": "What will the clock look like in one hour?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Objects, then pictures, then numbers help children learn whole numbers and fractions"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "No study of this skill found, only of the teaching method.",
+  "findings": [
+   "m_rep"
+  ],
+  "teacher_name": "Gus the Goose"
+ },
+ {
+  "land": "Sky Isles",
+  "subject": "Math",
+  "place": "Cloud Meadow",
+  "grade": "1",
+  "skill": "show and compare data in up to three groups",
+  "id": "data.picture_graph",
+  "wa": [
+   "M.1.DA.MD.4",
+   "M.1.DA.DS.1",
+   "M.1.DA.DS.2",
+   "M.1.DA.DS.3",
+   "M.1.DA.DS.4"
+  ],
+  "national": [
+   "1.MD.4"
+  ],
+  "status": "Designed, not built",
+  "teacher": "bluebell",
+  "board": "Graph board",
+  "builds_on": null,
+  "animal_does": "perches on each column in turn and sings once for every bird in it",
+  "child_thinks": "How many more? What can't this graph tell us?",
+  "research_check": "Changed",
+  "change": "Adds a question the graph can't answer.",
+  "evidence": [
+   "First graders can choose their own ways to sort and make their own graphs"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "Small study, or no comparison group.",
+  "findings": [
+   "data"
+  ],
+  "teacher_name": "Bluebell the Bluebird"
+ },
+ {
+  "land": "Sky Isles",
+  "subject": "Math",
+  "place": "Kite Ridge",
+  "grade": "2",
+  "skill": "measure with a ruler, estimate, compare lengths",
+  "id": "measurement.ruler",
+  "wa": [
+   "M.2.Q.MD.1",
+   "M.2.Q.MD.2",
+   "M.2.Q.MD.3",
+   "M.2.Q.MD.4"
+  ],
+  "national": [
+   "2.MD.1",
+   "2.MD.2",
+   "2.MD.3",
+   "2.MD.4"
+  ],
+  "status": "Designed, not built",
+  "teacher": "albert",
+  "board": "Clock, ruler and scale",
+  "builds_on": null,
+  "animal_does": "stretches a wing along the ruler",
+  "child_thinks": "About how long is it? How close were you?",
+  "research_check": "Changed",
+  "change": "Guess, then measure. Includes objects that don't start at zero.",
+  "evidence": [
+   "Children build an idea of a unit slowly, by grouping units and changing their size"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "Small study, or no comparison group.",
+  "findings": [
+   "unit"
+  ],
+  "teacher_name": "Albert the Albatross"
+ },
+ {
+  "land": "Sky Isles",
+  "subject": "Math",
+  "place": "Balloon Port",
+  "grade": "2",
+  "skill": "skip count to 1,000 and solve length stories on a number line",
+  "id": "skip_count.fives_tens",
+  "wa": [
+   "M.2.Q.NBT.2",
+   "M.2.Q.MD.5",
+   "M.2.Q.MD.6"
+  ],
+  "national": [
+   "2.NBT.2",
+   "2.MD.5",
+   "2.MD.6"
+  ],
+  "status": "Designed, not built",
+  "teacher": "hummy",
+  "board": "Number line",
+  "builds_on": null,
+  "animal_does": "zips along the number line and hovers at every fifth or tenth balloon",
+  "child_thinks": "Which jump gets you there fastest?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Number lines help children compare and work with numbers"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_line"
+  ],
+  "teacher_name": "Hummy the Hummingbird"
+ },
+ {
+  "land": "Sky Isles",
+  "subject": "Math",
+  "place": "Sundial Peak",
+  "grade": "2",
+  "skill": "tell time to five minutes, morning and afternoon",
+  "id": "time.five_minutes",
+  "wa": [
+   "M.2.SR.MD.7"
+  ],
+  "national": [
+   "2.MD.7"
+  ],
+  "status": "Designed, not built",
+  "teacher": "gus",
+  "board": "Clock, ruler and scale",
+  "builds_on": null,
+  "animal_does": "waddles around the clock and honks at every five minutes",
+  "child_thinks": "Is it closer to 3 or 4 o'clock?",
+  "research_check": "Changed",
+  "change": "The clock unrolls into a number line of fives.",
+  "evidence": [
+   "Number lines help children compare and work with numbers"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "No study of this skill found, only of the teaching method.",
+  "findings": [
+   "m_line"
+  ],
+  "teacher_name": "Gus the Goose"
+ },
+ {
+  "land": "Sky Isles",
+  "subject": "Math",
+  "place": "Cloud Meadow",
+  "grade": "2",
+  "skill": "line plots, picture graphs and bar graphs",
+  "id": "data.bar_graph",
+  "wa": [
+   "M.2.DA.MD.9",
+   "M.2.DA.MD.10",
+   "M.2.DA.DS.1",
+   "M.2.DA.DS.2",
+   "M.2.DA.DS.3",
+   "M.2.DA.DS.4"
+  ],
+  "national": [
+   "2.MD.9",
+   "2.MD.10"
+  ],
+  "status": "Designed, not built",
+  "teacher": "bluebell",
+  "board": "Graph board",
+  "builds_on": null,
+  "animal_does": "carries cloud puffs in her beak like nest grass and stacks them into bars",
+  "child_thinks": "Which graph shows it better?",
+  "research_check": "Changed",
+  "change": "Same facts in two graphs, and the child picks one and says why.",
+  "evidence": [
+   "First graders can choose their own ways to sort and make their own graphs"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "Studied mostly at other ages.",
+  "findings": [
+   "data"
+  ],
+  "teacher_name": "Bluebell the Bluebird"
+ },
+ {
+  "land": "Sky Isles",
+  "subject": "Math",
+  "place": "Sundial Peak",
+  "grade": "3",
+  "skill": "tell time to the minute and how much time has passed",
+  "id": "time.elapsed",
+  "wa": [
+   "M.3.SR.MD.1"
+  ],
+  "national": [
+   "3.MD.1"
+  ],
+  "status": "Designed, not built",
+  "teacher": "gus",
+  "board": "Clock, ruler and scale",
+  "builds_on": null,
+  "animal_does": "flies from the start time to the end time, landing to rest at each whole hour",
+  "child_thinks": "Can you get there in fewer jumps?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Number lines help children compare and work with numbers"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "No study of this skill found, only of the teaching method.",
+  "findings": [
+   "m_line"
+  ],
+  "teacher_name": "Gus the Goose"
+ },
+ {
+  "land": "Sky Isles",
+  "subject": "Math",
+  "place": "Kite Ridge",
+  "grade": "3",
+  "skill": "pour and measure in liters",
+  "id": "measurement.mass_volume",
+  "wa": [
+   "M.3.DA.MD.2"
+  ],
+  "national": [
+   "3.MD.2"
+  ],
+  "status": "New",
+  "teacher": "albert",
+  "board": "Clock, ruler and scale",
+  "builds_on": null,
+  "animal_does": "tips a full liter jug with his hooked beak into a tall jar, then a full liter into a wide one",
+  "child_thinks": "Which holds more: tall and thin, or short and wide?",
+  "research_check": "Changed",
+  "change": "Guess first. Adds a try-it-at-home card.",
+  "evidence": [
+   "Children build an idea of a unit slowly, by grouping units and changing their size"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "No study of this skill found, only of the teaching method.",
+  "findings": [
+   "unit"
+  ],
+  "teacher_name": "Albert the Albatross"
+ },
+ {
+  "land": "Sky Isles",
+  "subject": "Math",
+  "place": "Cloud Meadow",
+  "grade": "3",
+  "skill": "graphs where one picture means several, line plots to a quarter inch",
+  "id": "data.line_plot",
+  "wa": [
+   "M.3.DA.MD.3",
+   "M.3.DA.MD.4",
+   "M.3.DA.DS.1",
+   "M.3.DA.DS.2",
+   "M.3.DA.DS.3",
+   "M.3.DA.DS.4"
+  ],
+  "national": [
+   "3.MD.3",
+   "3.MD.4"
+  ],
+  "status": "Designed, not built",
+  "teacher": "bluebell",
+  "board": "Graph board",
+  "builds_on": null,
+  "animal_does": "holds up one cloud puff and chirps once for each bird the child says it stands for",
+  "child_thinks": "What does one cloud stand for here?",
+  "research_check": "Changed",
+  "change": "Finds the mistake in a graph with the wrong key.",
+  "evidence": [
+   "First graders can choose their own ways to sort and make their own graphs"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "Studied mostly at other ages.",
+  "findings": [
+   "data"
+  ],
+  "teacher_name": "Bluebell the Bluebird"
+ },
+ {
+  "land": "Sky Isles",
+  "subject": "Math",
+  "place": "Kite Ridge",
+  "grade": "4",
+  "skill": "change big units to small ones and solve measuring stories",
+  "id": "measurement.convert",
+  "wa": [
+   "M.4.SR.MD.1",
+   "M.4.R.MD.2"
+  ],
+  "national": [
+   "4.MD.1",
+   "4.MD.2"
+  ],
+  "status": "New",
+  "teacher": "albert",
+  "board": "Clock, ruler and scale",
+  "builds_on": null,
+  "animal_does": "opens one wing as wide as a big unit, then taps along it with his beak in tiny ones",
+  "child_thinks": "Will there be more centimeters or more meters? Why?",
+  "research_check": "Changed",
+  "change": "Opens with a worked one, on a two-sided number line.",
+  "evidence": [
+   "Children build an idea of a unit slowly, by grouping units and changing their size"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "Small study, or no comparison group.",
+  "findings": [
+   "unit"
+  ],
+  "teacher_name": "Albert the Albatross"
+ },
+ {
+  "land": "Sky Isles",
+  "subject": "Math",
+  "place": "Cloud Meadow",
+  "grade": "4",
+  "skill": "line plots with fractions, and use a graph to back up a claim",
+  "id": "data.claims",
+  "wa": [
+   "M.4.DA.MD.4",
+   "M.4.DA.DS.1",
+   "M.4.DA.DS.2",
+   "M.4.DA.DS.3",
+   "M.4.DA.DS.4"
+  ],
+  "national": [
+   "4.MD.4"
+  ],
+  "status": "New",
+  "teacher": "bluebell",
+  "board": "Graph board",
+  "builds_on": null,
+  "animal_does": "drops from her perch and lands on the part of the graph the child picks to back up the claim",
+  "child_thinks": "Does the graph back that up, or not?",
+  "research_check": "Changed",
+  "change": "Judges three claims against one graph.",
+  "evidence": [
+   "First graders can choose their own ways to sort and make their own graphs"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "Studied mostly at other ages.",
+  "findings": [
+   "data"
+  ],
+  "teacher_name": "Bluebell the Bluebird"
+ },
+ {
+  "land": "Sky Isles",
+  "subject": "Math",
+  "place": "Kite Ridge",
+  "grade": "5",
+  "skill": "change units inside many-step problems",
+  "id": "measurement.convert_multistep",
+  "wa": [
+   "M.5.SR.MD.1"
+  ],
+  "national": [
+   "5.MD.1"
+  ],
+  "status": "New",
+  "teacher": "albert",
+  "board": "Clock, ruler and scale",
+  "builds_on": null,
+  "animal_does": "glides to each step of the flight plan and tips his wings when the unit changes",
+  "child_thinks": "Which step should come first?",
+  "research_check": "Changed",
+  "change": "Opens with a worked one, then the child plans the steps.",
+  "evidence": [
+   "Children build an idea of a unit slowly, by grouping units and changing their size",
+   "Checking your own work as you solve helps"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "Small study, or no comparison group.",
+  "findings": [
+   "unit",
+   "check"
+  ],
+  "teacher_name": "Albert the Albatross"
+ },
+ {
+  "land": "Sky Isles",
+  "subject": "Math",
+  "place": "Cloud Meadow",
+  "grade": "5",
+  "skill": "fraction line plots, and choose which graph tells the truth best",
+  "id": "data.compare_graphs",
+  "wa": [
+   "M.5.DA.MD.2",
+   "M.5.DA.DS.1",
+   "M.5.DA.DS.2",
+   "M.5.DA.DS.3",
+   "M.5.DA.DS.4"
+  ],
+  "national": [
+   "5.MD.2"
+  ],
+  "status": "New",
+  "teacher": "bluebell",
+  "board": "Graph board",
+  "builds_on": null,
+  "animal_does": "flutters from one graph to the other, then perches on the one the child trusts",
+  "child_thinks": "What makes this graph misleading?",
+  "research_check": "Changed",
+  "change": "Compares an honest graph with a tricky one.",
+  "evidence": [
+   "First graders can choose their own ways to sort and make their own graphs"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "Studied mostly at other ages.",
+  "findings": [
+   "data"
+  ],
+  "teacher_name": "Bluebell the Bluebird"
+ },
+ {
+  "land": "Desert",
+  "subject": "Math",
+  "place": "Oasis",
+  "grade": "K",
+  "skill": "name flat and solid shapes and tell how they differ",
+  "id": "geometry.shapes_2d",
+  "wa": [
+   "M.K.SR.G.2",
+   "M.K.SR.G.3",
+   "M.K.SR.G.4"
+  ],
+  "national": [
+   "K.G.2",
+   "K.G.3",
+   "K.G.4"
+  ],
+  "status": "Designed, not built",
+  "teacher": "cammie",
+  "board": "Sorting baskets, shape and angle board",
+  "builds_on": null,
+  "animal_does": "nudges each shape down the sand with her soft nose to see if it rolls or slides",
+  "child_thinks": "Will it roll, slide or both?",
+  "research_check": "Changed",
+  "change": "Guess first, then test. Adds a real-objects hunt at home.",
+  "evidence": [
+   "Guided play with odd-looking shapes taught the real rules of a shape, and it lasted a week"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "Studied mostly at other ages.",
+  "findings": [
+   "shape"
+  ],
+  "teacher_name": "Cammie the Camel"
+ },
+ {
+  "land": "Desert",
+  "subject": "Math",
+  "place": "Dune Ridge",
+  "grade": "K",
+  "skill": "build shapes from sticks and smaller shapes",
+  "id": "geometry.compose",
+  "wa": [
+   "M.K.SR.G.5",
+   "M.K.SR.G.6"
+  ],
+  "national": [
+   "K.G.5",
+   "K.G.6"
+  ],
+  "status": "Designed, not built",
+  "teacher": "finn",
+  "board": "Shape and angle board",
+  "builds_on": null,
+  "animal_does": "scoops sand up with his paws to hold four sticks in a square",
+  "child_thinks": "Will this piece fit if you turn it?",
+  "research_check": "Changed",
+  "change": "The child pictures the turn before moving. Adds a real-blocks card.",
+  "evidence": [
+   "Practice moving and fitting shapes lifts math a little, and real objects work better than screens",
+   "Teach early shapes, measuring and sorting step by step"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "Studied mostly at other ages.",
+  "findings": [
+   "spat",
+   "p18geo"
+  ],
+  "teacher_name": "Finn the Fennec Fox"
+ },
+ {
+  "land": "Desert",
+  "subject": "Math",
+  "place": "Cactus Garden",
+  "grade": "1",
+  "skill": "tell what makes a triangle a triangle",
+  "id": "geometry.attributes",
+  "wa": [
+   "M.1.SR.G.1"
+  ],
+  "national": [
+   "1.G.1"
+  ],
+  "status": "Designed, not built",
+  "teacher": "rosie",
+  "board": "Shape and angle board",
+  "builds_on": null,
+  "animal_does": "runs each side and stops at every corner",
+  "child_thinks": "This one is long and tilted. Is it still a triangle?",
+  "research_check": "Changed",
+  "change": "Shows odd-looking shapes and near misses, not only perfect ones.",
+  "evidence": [
+   "Guided play with odd-looking shapes taught the real rules of a shape, and it lasted a week"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "Studied mostly at other ages.",
+  "findings": [
+   "shape"
+  ],
+  "teacher_name": "Rosie the Roadrunner"
+ },
+ {
+  "land": "Desert",
+  "subject": "Math",
+  "place": "Dune Ridge",
+  "grade": "1",
+  "skill": "put shapes together to make new ones",
+  "id": "geometry.compose",
+  "wa": [
+   "M.1.SR.G.2"
+  ],
+  "national": [
+   "1.G.2"
+  ],
+  "status": "Designed, not built",
+  "teacher": "finn",
+  "board": "Shape and angle board",
+  "builds_on": null,
+  "animal_does": "digs away the sand between two triangles until they slide together",
+  "child_thinks": "What will these two make together?",
+  "research_check": "Changed",
+  "change": "Same: guess, then move. Adds a real-blocks card.",
+  "evidence": [
+   "Practice moving and fitting shapes lifts math a little, and real objects work better than screens"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "Studied mostly at other ages.",
+  "findings": [
+   "spat"
+  ],
+  "teacher_name": "Finn the Fennec Fox"
+ },
+ {
+  "land": "Desert",
+  "subject": "Math",
+  "place": "Sunset Tent",
+  "grade": "1",
+  "skill": "cut shapes into halves and fourths",
+  "id": "fractions.halves_quarters",
+  "wa": [
+   "M.1.SR.G.3"
+  ],
+  "national": [
+   "1.G.3"
+  ],
+  "status": "Designed, not built",
+  "teacher": "tilly",
+  "board": "Shape and angle board",
+  "builds_on": null,
+  "animal_does": "plods slowly across the flatbread, and her trail cuts it into two parts for the child to check",
+  "child_thinks": "Is that cut fair? How do you know?",
+  "research_check": "Changed",
+  "change": "Includes unfair cuts, and fair ones that look different.",
+  "evidence": [
+   "Fair sharing is a good way into fractions"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "",
+  "findings": [
+   "share"
+  ],
+  "teacher_name": "Tilly the Tortoise"
+ },
+ {
+  "land": "Desert",
+  "subject": "Math",
+  "place": "Cactus Garden",
+  "grade": "2",
+  "skill": "find shapes by their angles and faces",
+  "id": "geometry.quadrilaterals",
+  "wa": [
+   "M.2.SR.G.1"
+  ],
+  "national": [
+   "2.G.1"
+  ],
+  "status": "Designed, not built",
+  "teacher": "rosie",
+  "board": "Shape and angle board",
+  "builds_on": null,
+  "animal_does": "pecks each corner as it is counted",
+  "child_thinks": "What shape is it if it has 4 corners?",
+  "research_check": "Changed",
+  "change": "Shapes are turned and stretched, and the child builds one from clues.",
+  "evidence": [
+   "Guided play with odd-looking shapes taught the real rules of a shape, and it lasted a week"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "Studied mostly at other ages.",
+  "findings": [
+   "shape"
+  ],
+  "teacher_name": "Rosie the Roadrunner"
+ },
+ {
+  "land": "Desert",
+  "subject": "Math",
+  "place": "Dune Ridge",
+  "grade": "2",
+  "skill": "split a rectangle into rows and columns of squares",
+  "id": "geometry.rows_columns",
+  "wa": [
+   "M.2.SR.G.2"
+  ],
+  "national": [
+   "2.G.2"
+  ],
+  "status": "Designed, not built",
+  "teacher": "finn",
+  "board": "Area grid",
+  "builds_on": null,
+  "animal_does": "digs the floor into rows and columns",
+  "child_thinks": "How many squares fit, before we draw them all?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Drawing the full rows and columns of squares helped children understand area best"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "area"
+  ],
+  "teacher_name": "Finn the Fennec Fox"
+ },
+ {
+  "land": "Desert",
+  "subject": "Math",
+  "place": "Sunset Tent",
+  "grade": "2",
+  "skill": "cut shapes into halves, thirds and fourths",
+  "id": "fractions.thirds",
+  "wa": [
+   "M.2.SR.G.3"
+  ],
+  "national": [
+   "2.G.3"
+  ],
+  "status": "Designed, not built",
+  "teacher": "tilly",
+  "board": "Shape and angle board",
+  "builds_on": null,
+  "animal_does": "turns on the spot and presses a foot down after each equal turn, to mark equal shares",
+  "child_thinks": "Which is bigger: a half or a third?",
+  "research_check": "Changed",
+  "change": "Includes unfair cuts, and compares sizes.",
+  "evidence": [
+   "Fair sharing is a good way into fractions"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "",
+  "findings": [
+   "share"
+  ],
+  "teacher_name": "Tilly the Tortoise"
+ },
+ {
+  "land": "Desert",
+  "subject": "Math",
+  "place": "Cactus Garden",
+  "grade": "3",
+  "skill": "sort shapes into families: squares, rectangles, rhombuses",
+  "id": "geometry.families",
+  "wa": [
+   "M.3.SR.G.1"
+  ],
+  "national": [
+   "3.G.1"
+  ],
+  "status": "New",
+  "teacher": "rosie",
+  "board": "Sorting baskets",
+  "builds_on": null,
+  "animal_does": "runs rings around all the four-sided shapes until they stand together as one family",
+  "child_thinks": "Is a square also a rectangle?",
+  "research_check": "Changed",
+  "change": "Always, sometimes or never, with a shape to prove it.",
+  "evidence": [
+   "Guided play with odd-looking shapes taught the real rules of a shape, and it lasted a week"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "Studied mostly at other ages.",
+  "findings": [
+   "shape"
+  ],
+  "teacher_name": "Rosie the Roadrunner"
+ },
+ {
+  "land": "Desert",
+  "subject": "Math",
+  "place": "Sunset Tent",
+  "grade": "3",
+  "skill": "split shapes into equal areas and name each part",
+  "id": "geometry.equal_area",
+  "wa": [
+   "M.3.SR.G.2"
+  ],
+  "national": [
+   "3.G.2"
+  ],
+  "status": "New",
+  "teacher": "tilly",
+  "board": "Area grid",
+  "builds_on": null,
+  "animal_does": "tucks into her shell so that she covers one equal part of the rug",
+  "child_thinks": "Can parts be equal if they aren't the same shape?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Teach fractions as numbers, with number lines"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "frnum"
+  ],
+  "teacher_name": "Tilly the Tortoise"
+ },
+ {
+  "land": "Desert",
+  "subject": "Math",
+  "place": "Cactus Garden",
+  "grade": "4",
+  "skill": "find parallel lines, right angles and lines of symmetry",
+  "id": "geometry.lines_symmetry",
+  "wa": [
+   "M.4.SR.G.1",
+   "M.4.SR.G.2",
+   "M.4.SR.G.3"
+  ],
+  "national": [
+   "4.G.1",
+   "4.G.2",
+   "4.G.3"
+  ],
+  "status": "New",
+  "teacher": "rosie",
+  "board": "Shape and angle board",
+  "builds_on": null,
+  "animal_does": "presses an X-shaped footprint into the sand and looks for the line that folds it in half",
+  "child_thinks": "Where would it fold in half?",
+  "research_check": "Changed",
+  "change": "Guess the fold, then fold it. Adds a paper-folding card.",
+  "evidence": [
+   "Practice moving and fitting shapes lifts math a little, and real objects work better than screens"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "No study of this skill found, only of the teaching method.",
+  "findings": [
+   "spat"
+  ],
+  "teacher_name": "Rosie the Roadrunner"
+ },
+ {
+  "land": "Desert",
+  "subject": "Math",
+  "place": "Sunset Tent",
+  "grade": "4",
+  "skill": "measure and add angles",
+  "id": "geometry.angles",
+  "wa": [
+   "M.4.R.MD.5",
+   "M.4.SR.MD.6",
+   "M.4.R.MD.7"
+  ],
+  "national": [
+   "4.MD.5",
+   "4.MD.6",
+   "4.MD.7"
+  ],
+  "status": "New",
+  "teacher": "tilly",
+  "board": "Shape and angle board",
+  "builds_on": null,
+  "animal_does": "pushes the tent flap open with her shell and stops at each angle",
+  "child_thinks": "Is it more or less than a square corner?",
+  "research_check": "Changed",
+  "change": "Guess first, then measure.",
+  "evidence": [
+   "Practice moving and fitting shapes lifts math a little, and real objects work better than screens"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "No study of this skill found, only of the teaching method.",
+  "findings": [
+   "spat"
+  ],
+  "teacher_name": "Tilly the Tortoise"
+ },
+ {
+  "land": "Desert",
+  "subject": "Math",
+  "place": "Oasis",
+  "grade": "5",
+  "skill": "plot points on a treasure-map grid",
+  "id": "geometry.coordinates",
+  "wa": [
+   "M.5.SR.G.1",
+   "M.5.SR.G.2"
+  ],
+  "national": [
+   "5.G.1",
+   "5.G.2"
+  ],
+  "status": "New",
+  "teacher": "cammie",
+  "board": "Map grid",
+  "builds_on": null,
+  "animal_does": "treks across the sand first, then stretches her long neck up to the treasure",
+  "child_thinks": "Which move swaps the two numbers by mistake?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Practice moving and fitting shapes lifts math a little, and real objects work better than screens"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "No study of this skill found, only of the teaching method.",
+  "findings": [
+   "spat"
+  ],
+  "teacher_name": "Cammie the Camel"
+ },
+ {
+  "land": "Desert",
+  "subject": "Math",
+  "place": "Cactus Garden",
+  "grade": "5",
+  "skill": "build the family tree of flat shapes",
+  "id": "geometry.hierarchy",
+  "wa": [
+   "M.5.SR.G.3",
+   "M.5.SR.G.4"
+  ],
+  "national": [
+   "5.G.3",
+   "5.G.4"
+  ],
+  "status": "New",
+  "teacher": "rosie",
+  "board": "Sorting baskets",
+  "builds_on": null,
+  "animal_does": "dashes along the branches of the family tree and skids to a stop at the one the child picks",
+  "child_thinks": "Which family fits both of these?",
+  "research_check": "Changed",
+  "change": "Always, sometimes or never, with a shape to prove it.",
+  "evidence": [
+   "Guided play with odd-looking shapes taught the real rules of a shape, and it lasted a week"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "Studied mostly at other ages.",
+  "findings": [
+   "shape"
+  ],
+  "teacher_name": "Rosie the Roadrunner"
+ },
+ {
+  "land": "Mountains",
+  "subject": "Math",
+  "place": "Switchback Trail",
+  "grade": "K",
+  "skill": "count to 100 by tens up the trail",
+  "id": "number_sense.count_tens",
+  "wa": [
+   "M.K.Q.CC.1"
+  ],
+  "national": [
+   "K.CC.1"
+  ],
+  "status": "New",
+  "teacher": "gracie",
+  "board": "Number path",
+  "builds_on": null,
+  "animal_does": "leaps from marker to marker by tens",
+  "child_thinks": "Where will 40 be on the trail?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Number lines help children compare and work with numbers"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_line"
+  ],
+  "teacher_name": "Gracie the Mountain Goat"
+ },
+ {
+  "land": "Mountains",
+  "subject": "Math",
+  "place": "Pine Hollow",
+  "grade": "1",
+  "skill": "add within 100 with tens and ones",
+  "id": "base_ten.add_100",
+  "wa": [
+   "M.1.R.NBT.4"
+  ],
+  "national": [
+   "1.NBT.4"
+  ],
+  "status": "Designed, not built",
+  "teacher": "marty",
+  "board": "Tens and ones",
+  "builds_on": null,
+  "animal_does": "hugs ten loose logs into one bundle and whistles when it's full",
+  "child_thinks": "Do we have enough for another bundle?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Objects, then pictures, then numbers help children learn whole numbers and fractions",
+   "Small steps with worked problems and steady review help"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_rep",
+   "m_steps"
+  ],
+  "teacher_name": "Marty the Marmot"
+ },
+ {
+  "land": "Mountains",
+  "subject": "Math",
+  "place": "Switchback Trail",
+  "grade": "2",
+  "skill": "build, read, write and compare numbers to 1,000",
+  "id": "place_value.hundreds",
+  "wa": [
+   "M.2.R.NBT.1",
+   "M.2.Q.NBT.3",
+   "M.2.Q.NBT.4",
+   "M.2.Q.NBT.8"
+  ],
+  "national": [
+   "2.NBT.1",
+   "2.NBT.3",
+   "2.NBT.4",
+   "2.NBT.8"
+  ],
+  "status": "Designed, not built",
+  "teacher": "gracie",
+  "board": "Place-value columns",
+  "builds_on": null,
+  "animal_does": "stamps hard for each hundred, stamps softly for each ten and taps the tip of her hoof for each one",
+  "child_thinks": "Which digit matters most here?",
+  "research_check": "Changed",
+  "change": "Numbers also go on a line from 0 to 1,000.",
+  "evidence": [
+   "Objects, then pictures, then numbers help children learn whole numbers and fractions",
+   "Number lines help children compare and work with numbers"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_rep",
+   "m_line"
+  ],
+  "teacher_name": "Gracie the Mountain Goat"
+ },
+ {
+  "land": "Mountains",
+  "subject": "Math",
+  "place": "Pine Hollow",
+  "grade": "2",
+  "skill": "add within 100, up to four numbers",
+  "id": "base_ten.add_100_regroup",
+  "wa": [
+   "M.2.Q.NBT.5",
+   "M.2.Q.NBT.6"
+  ],
+  "national": [
+   "2.NBT.5",
+   "2.NBT.6"
+  ],
+  "status": "Designed, not built",
+  "teacher": "marty",
+  "board": "Tens and ones",
+  "builds_on": null,
+  "animal_does": "stands up tall like a lookout over all the piles, then gathers the two the child picks first",
+  "child_thinks": "Which two piles would you add first?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Objects, then pictures, then numbers help children learn whole numbers and fractions"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_rep"
+  ],
+  "teacher_name": "Marty the Marmot"
+ },
+ {
+  "land": "Mountains",
+  "subject": "Math",
+  "place": "Snow Lodge",
+  "grade": "2",
+  "skill": "take away within 100, then work within 1,000 and show why it works",
+  "id": "base_ten.subtract_100",
+  "wa": [
+   "M.2.Q.NBT.5",
+   "M.2.Q.NBT.7",
+   "M.2.Q.NBT.9"
+  ],
+  "national": [
+   "2.NBT.5",
+   "2.NBT.7",
+   "2.NBT.9"
+  ],
+  "status": "Designed, not built",
+  "teacher": "luna",
+  "board": "Tens and ones",
+  "builds_on": null,
+  "animal_does": "swats a big snowball with her heavy paw so that it breaks into ten small ones",
+  "child_thinks": "Do you need to break a ten this time?",
+  "research_check": "Changed",
+  "change": "Asks that before solving, and opens with a worked one.",
+  "evidence": [
+   "Objects, then pictures, then numbers help children learn whole numbers and fractions",
+   "Small steps with worked problems and steady review help"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_rep",
+   "m_steps"
+  ],
+  "teacher_name": "Luna the Snow Leopard"
+ },
+ {
+  "land": "Mountains",
+  "subject": "Math",
+  "place": "Summit Market",
+  "grade": "2",
+  "skill": "count and spend coins and dollar bills",
+  "id": "money.coins",
+  "wa": [
+   "M.2.Q.MD.8"
+  ],
+  "national": [
+   "2.MD.8"
+  ],
+  "status": "Designed, not built",
+  "teacher": "yuki",
+  "board": "Place-value columns",
+  "builds_on": null,
+  "animal_does": "shakes her shaggy coat until just enough coins drop out to pay",
+  "child_thinks": "Can you pay it with fewer coins?",
+  "research_check": "Changed",
+  "change": "Any right mix of coins counts, then a second way.",
+  "evidence": [
+   "Objects, then pictures, then numbers help children learn whole numbers and fractions"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "No study of this skill found, only of the teaching method.",
+  "findings": [
+   "m_rep"
+  ],
+  "teacher_name": "Yuki the Yak"
+ },
+ {
+  "land": "Mountains",
+  "subject": "Math",
+  "place": "Switchback Trail",
+  "grade": "3",
+  "skill": "round to the nearest 10 and 100",
+  "id": "base_ten.round",
+  "wa": [
+   "M.3.Q.NBT.1"
+  ],
+  "national": [
+   "3.NBT.1"
+  ],
+  "status": "Designed, not built",
+  "teacher": "gracie",
+  "board": "Number line",
+  "builds_on": null,
+  "animal_does": "looks at the marker on each side, then leaps to the one the child says is nearer",
+  "child_thinks": "Which marker is closer, and what is halfway?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Number lines help children compare and work with numbers"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_line"
+  ],
+  "teacher_name": "Gracie the Mountain Goat"
+ },
+ {
+  "land": "Mountains",
+  "subject": "Math",
+  "place": "Snow Lodge",
+  "grade": "3",
+  "skill": "add and take away within 1,000 smoothly",
+  "id": "base_ten.add_subtract_1000",
+  "wa": [
+   "M.3.Q.NBT.2"
+  ],
+  "national": [
+   "3.NBT.2"
+  ],
+  "status": "Designed, not built",
+  "teacher": "luna",
+  "board": "Place-value columns",
+  "builds_on": null,
+  "animal_does": "sweeps away hundreds, tens or ones with her long, thick tail",
+  "child_thinks": "About how much will be left?",
+  "research_check": "Changed",
+  "change": "Estimate first. Opens with a worked one.",
+  "evidence": [
+   "Objects, then pictures, then numbers help children learn whole numbers and fractions",
+   "Small steps with worked problems and steady review help"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_rep",
+   "m_steps"
+  ],
+  "teacher_name": "Luna the Snow Leopard"
+ },
+ {
+  "land": "Mountains",
+  "subject": "Math",
+  "place": "Switchback Trail",
+  "grade": "4",
+  "skill": "read, compare and estimate numbers to a million",
+  "id": "place_value.million",
+  "wa": [
+   "M.4.R.NBT.1",
+   "M.4.Q.NBT.2",
+   "M.4.Q.NBT.3"
+  ],
+  "national": [
+   "4.NBT.1",
+   "4.NBT.2",
+   "4.NBT.3"
+  ],
+  "status": "New",
+  "teacher": "gracie",
+  "board": "Place-value columns",
+  "builds_on": null,
+  "animal_does": "climbs one ledge for each bigger place",
+  "child_thinks": "About where does it go between 0 and a million?",
+  "research_check": "Changed",
+  "change": "Numbers also go on a line. Finds the mistake in a comparison.",
+  "evidence": [
+   "Number lines help children compare and work with numbers",
+   "Objects, then pictures, then numbers help children learn whole numbers and fractions"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_line",
+   "m_rep"
+  ],
+  "teacher_name": "Gracie the Mountain Goat"
+ },
+ {
+  "land": "Mountains",
+  "subject": "Math",
+  "place": "Snow Lodge",
+  "grade": "4",
+  "skill": "add and take away big numbers",
+  "id": "base_ten.add_subtract_big",
+  "wa": [
+   "M.4.Q.NBT.4"
+  ],
+  "national": [
+   "4.NBT.4"
+  ],
+  "status": "New",
+  "teacher": "luna",
+  "board": "Place-value columns",
+  "builds_on": null,
+  "animal_does": "gathers a full ten in her big paws and leaps with it to the next column",
+  "child_thinks": "Does the answer fit your estimate?",
+  "research_check": "Changed",
+  "change": "Estimate first, then check. The columns of blocks stay on a tap.",
+  "evidence": [
+   "Small steps with worked problems and steady review help",
+   "Checking your own work as you solve helps"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_steps",
+   "check"
+  ],
+  "teacher_name": "Luna the Snow Leopard"
+ },
+ {
+  "land": "Mountains",
+  "subject": "Math",
+  "place": "Switchback Trail",
+  "grade": "5",
+  "skill": "read, write and round decimals, and use powers of ten",
+  "id": "place_value.decimals",
+  "wa": [
+   "M.5.R.NBT.1",
+   "M.5.R.NBT.2",
+   "M.5.Q.NBT.3",
+   "M.5.R.NBT.4"
+  ],
+  "national": [
+   "5.NBT.1",
+   "5.NBT.2",
+   "5.NBT.3",
+   "5.NBT.4"
+  ],
+  "status": "New",
+  "teacher": "gracie",
+  "board": "Place-value columns",
+  "builds_on": null,
+  "animal_does": "steps down to a ledge ten times smaller, then to one ten times smaller again",
+  "child_thinks": "Is 0.35 bigger than 0.4?",
+  "research_check": "Changed",
+  "change": "Decimals go on a line, with a right and a wrong answer side by side.",
+  "evidence": [
+   "Number lines help children compare and work with numbers",
+   "Comparing a wrong decimal answer with a right one beat seeing two right ones"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_line",
+   "wrong"
+  ],
+  "teacher_name": "Gracie the Mountain Goat"
+ },
+ {
+  "land": "Mountains",
+  "subject": "Math",
+  "place": "Summit Market",
+  "grade": "5",
+  "skill": "add, take away, multiply and divide decimals and money",
+  "id": "decimals.operations",
+  "wa": [
+   "M.5.R.NBT.7"
+  ],
+  "national": [
+   "5.NBT.7"
+  ],
+  "status": "New",
+  "teacher": "yuki",
+  "board": "Place-value columns",
+  "builds_on": null,
+  "animal_does": "hangs one price tag from her horn and nudges the other right under it until the dots line up",
+  "child_thinks": "Where did the dot go wrong?",
+  "research_check": "Changed",
+  "change": "A right and a wrong price side by side, after an estimate.",
+  "evidence": [
+   "Comparing a wrong decimal answer with a right one beat seeing two right ones",
+   "Objects, then pictures, then numbers help children learn whole numbers and fractions"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "wrong",
+   "m_rep"
+  ],
+  "teacher_name": "Yuki the Yak"
+ },
+ {
+  "land": "Savanna",
+  "subject": "Math",
+  "place": "Acacia Shade",
+  "grade": "K",
+  "skill": "make fair, equal groups by counting",
+  "id": "ready.equal_groups",
+  "wa": [
+   "M.K.Q.CC.5"
+  ],
+  "national": [
+   "K.CC.5"
+  ],
+  "status": "Getting ready",
+  "teacher": "mo",
+  "board": "Compare",
+  "builds_on": null,
+  "animal_does": "scurries around the group and gives every friend one berry at a time",
+  "child_thinks": "Did everyone get the same?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Early number skills grow in a set order, so teach them in that order"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "p18num"
+  ],
+  "teacher_name": "Mo the Meerkat"
+ },
+ {
+  "land": "Savanna",
+  "subject": "Math",
+  "place": "Acacia Shade",
+  "grade": "1",
+  "skill": "make pairs and doubles",
+  "id": "ready.doubles",
+  "wa": [
+   "M.1.Q.OA.6"
+  ],
+  "national": [
+   "1.OA.6"
+  ],
+  "status": "Getting ready",
+  "teacher": "mo",
+  "board": "Add three",
+  "builds_on": null,
+  "animal_does": "stands up tall like a lookout and brings the birds together two by two",
+  "child_thinks": "Will anyone be left without a partner?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Objects, then pictures, then numbers help children learn whole numbers and fractions"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_rep"
+  ],
+  "teacher_name": "Mo the Meerkat"
+ },
+ {
+  "land": "Savanna",
+  "subject": "Math",
+  "place": "Acacia Shade",
+  "grade": "2",
+  "skill": "odd and even, rows and columns",
+  "id": "multiplication.arrays",
+  "wa": [
+   "M.2.R.OA.3",
+   "M.2.SR.OA.4"
+  ],
+  "national": [
+   "2.OA.3",
+   "2.OA.4"
+  ],
+  "status": "Designed, not built",
+  "teacher": "mo",
+  "board": "Area grid",
+  "builds_on": null,
+  "animal_does": "pops up on his toes to look along each row of nests, then up and down each column",
+  "child_thinks": "What changes if you turn the rows into columns?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Objects, then pictures, then numbers help children learn whole numbers and fractions"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_rep"
+  ],
+  "teacher_name": "Mo the Meerkat"
+ },
+ {
+  "land": "Savanna",
+  "subject": "Math",
+  "place": "Waterhole",
+  "grade": "3",
+  "skill": "see times as equal groups",
+  "id": "multiplication.equal_groups",
+  "wa": [
+   "M.3.Q.OA.1"
+  ],
+  "national": [
+   "3.OA.1"
+  ],
+  "status": "Designed, not built",
+  "teacher": "gigi",
+  "board": "Area grid",
+  "builds_on": null,
+  "animal_does": "bends her long neck down to look at each group in turn",
+  "child_thinks": "Are these groups equal?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Objects, then pictures, then numbers help children learn whole numbers and fractions"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_rep"
+  ],
+  "teacher_name": "Gigi the Giraffe"
+ },
+ {
+  "land": "Savanna",
+  "subject": "Math",
+  "place": "Termite Towers",
+  "grade": "3",
+  "skill": "share and group: what dividing means",
+  "id": "division.share_group",
+  "wa": [
+   "M.3.Q.OA.2",
+   "M.3.Q.OA.6"
+  ],
+  "national": [
+   "3.OA.2",
+   "3.OA.6"
+  ],
+  "status": "Designed, not built",
+  "teacher": "ziggy",
+  "board": "Area grid",
+  "builds_on": null,
+  "animal_does": "flicks out seeds one at a time with his hoof, the same number to every friend",
+  "child_thinks": "Are we finding how many each, or how many groups?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Objects, then pictures, then numbers help children learn whole numbers and fractions",
+   "Teaching one kind of story problem at a time, then mixing them, helps"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_rep",
+   "m_story"
+  ],
+  "teacher_name": "Ziggy the Zebra"
+ },
+ {
+  "land": "Savanna",
+  "subject": "Math",
+  "place": "Baobab Bridge",
+  "grade": "3",
+  "skill": "times and divide facts to 100, and times tens",
+  "id": "multiplication.fluency_100",
+  "wa": [
+   "M.3.Q.OA.5",
+   "M.3.Q.OA.7",
+   "M.3.Q.NBT.3"
+  ],
+  "national": [
+   "3.OA.5",
+   "3.OA.7",
+   "3.NBT.3"
+  ],
+  "status": "Designed, not built",
+  "teacher": "leo",
+  "board": "Area grid",
+  "builds_on": null,
+  "animal_does": "pounces in the middle of a long row of planks so that it splits into two easy ones",
+  "child_thinks": "Which easy facts make this hard one?",
+  "research_check": "Changed",
+  "change": "Splitting comes first, then short fluency rounds.",
+  "evidence": [
+   "Short practice rounds after a strategy is taught build quick, correct facts. The studies used a clock",
+   "Objects, then pictures, then numbers help children learn whole numbers and fractions"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_flu",
+   "m_rep"
+  ],
+  "teacher_name": "Leo the Lion Cub"
+ },
+ {
+  "land": "Savanna",
+  "subject": "Math",
+  "place": "Baobab Bridge",
+  "grade": "4",
+  "skill": "multiply bigger numbers with an area picture",
+  "id": "multiplication.multidigit",
+  "wa": [
+   "M.4.Q.NBT.5"
+  ],
+  "national": [
+   "4.NBT.5"
+  ],
+  "status": "New",
+  "teacher": "leo",
+  "board": "Area grid",
+  "builds_on": null,
+  "animal_does": "scratches one line down and one line across to cut the big floor into four parts",
+  "child_thinks": "Which part of the picture is missing?",
+  "research_check": "Changed",
+  "change": "Opens with a worked one, and finds a missing part.",
+  "evidence": [
+   "Objects, then pictures, then numbers help children learn whole numbers and fractions",
+   "Studying worked examples beats only solving problems"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_rep",
+   "we"
+  ],
+  "teacher_name": "Leo the Lion Cub"
+ },
+ {
+  "land": "Savanna",
+  "subject": "Math",
+  "place": "Termite Towers",
+  "grade": "4",
+  "skill": "divide bigger numbers, with leftovers",
+  "id": "division.multidigit",
+  "wa": [
+   "M.4.Q.NBT.6"
+  ],
+  "national": [
+   "4.NBT.6"
+  ],
+  "status": "New",
+  "teacher": "ziggy",
+  "board": "Area grid",
+  "builds_on": null,
+  "animal_does": "lines up blocks in equal stripes like his own and nudges the leftovers out with his nose",
+  "child_thinks": "What does the leftover mean here?",
+  "research_check": "Changed",
+  "change": "Opens with a worked one, beside its picture.",
+  "evidence": [
+   "Objects, then pictures, then numbers help children learn whole numbers and fractions",
+   "Studying worked examples beats only solving problems"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_rep",
+   "we"
+  ],
+  "teacher_name": "Ziggy the Zebra"
+ },
+ {
+  "land": "Savanna",
+  "subject": "Math",
+  "place": "Baobab Bridge",
+  "grade": "5",
+  "skill": "multiply big numbers",
+  "id": "multiplication.big",
+  "wa": [
+   "M.5.Q.NBT.5"
+  ],
+  "national": [
+   "5.NBT.5"
+  ],
+  "status": "New",
+  "teacher": "leo",
+  "board": "Place-value columns",
+  "builds_on": null,
+  "animal_does": "stalks across the bridge low and slow, one place value at a time",
+  "child_thinks": "Is that answer about the right size?",
+  "research_check": "Changed",
+  "change": "Opens with a worked one, after an estimate.",
+  "evidence": [
+   "Studying worked examples beats only solving problems",
+   "Checking your own work as you solve helps"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "we",
+   "check"
+  ],
+  "teacher_name": "Leo the Lion Cub"
+ },
+ {
+  "land": "Savanna",
+  "subject": "Math",
+  "place": "Termite Towers",
+  "grade": "5",
+  "skill": "divide by two-digit numbers",
+  "id": "division.two_digit",
+  "wa": [
+   "M.5.R.NBT.6"
+  ],
+  "national": [
+   "5.NBT.6"
+  ],
+  "status": "New",
+  "teacher": "ziggy",
+  "board": "Place-value columns",
+  "builds_on": null,
+  "animal_does": "gallops out to a first guess, skids to a stop, then trots on or back to fix it",
+  "child_thinks": "Is your first guess too big or too small?",
+  "research_check": "Changed",
+  "change": "Opens with a worked one, then the steps fade out.",
+  "evidence": [
+   "Studying worked examples beats only solving problems",
+   "Checking your own work as you solve helps"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "we",
+   "check"
+  ],
+  "teacher_name": "Ziggy the Zebra"
+ },
+ {
+  "land": "Polar Ice",
+  "subject": "Math",
+  "place": "Igloo Village",
+  "grade": "K",
+  "skill": "cover a floor with shapes, no gaps",
+  "id": "ready.cover",
+  "wa": [
+   "M.K.SR.G.6"
+  ],
+  "national": [
+   "K.G.6"
+  ],
+  "status": "Getting ready",
+  "teacher": "frost",
+  "board": "Shape and angle board",
+  "builds_on": null,
+  "animal_does": "pounces tiles into place, no gaps",
+  "child_thinks": "Which tile fits this gap?",
+  "research_check": "Changed",
+  "change": "The child pictures the turn before moving. Adds a real-blocks card.",
+  "evidence": [
+   "Practice moving and fitting shapes lifts math a little, and real objects work better than screens"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "Studied mostly at other ages.",
+  "findings": [
+   "spat"
+  ],
+  "teacher_name": "Frost the Arctic Fox"
+ },
+ {
+  "land": "Polar Ice",
+  "subject": "Math",
+  "place": "Puffin Cliffs",
+  "grade": "1",
+  "skill": "share a fish pie fairly in halves and fourths",
+  "id": "ready.fair_shares",
+  "wa": [
+   "M.1.SR.G.3"
+  ],
+  "national": [
+   "1.G.3"
+  ],
+  "status": "Getting ready",
+  "teacher": "poppy",
+  "board": "Fraction bars",
+  "builds_on": null,
+  "animal_does": "cuts the fish pie with the edge of her big beak where the child points, then holds a wing out to each piece",
+  "child_thinks": "Is that fair?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Fair sharing is a good way into fractions"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "",
+  "findings": [
+   "share"
+  ],
+  "teacher_name": "Poppy the Puffin"
+ },
+ {
+  "land": "Polar Ice",
+  "subject": "Math",
+  "place": "Igloo Village",
+  "grade": "2",
+  "skill": "count the ice tiles in rows",
+  "id": "ready.tiles",
+  "wa": [
+   "M.2.SR.G.2"
+  ],
+  "national": [
+   "2.G.2"
+  ],
+  "status": "Getting ready",
+  "teacher": "frost",
+  "board": "Area grid",
+  "builds_on": null,
+  "animal_does": "trots along each row and leaves one paw print on every tile",
+  "child_thinks": "Can you count them without counting every one?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Drawing the full rows and columns of squares helped children understand area best"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "area"
+  ],
+  "teacher_name": "Frost the Arctic Fox"
+ },
+ {
+  "land": "Polar Ice",
+  "subject": "Math",
+  "place": "Puffin Cliffs",
+  "grade": "3",
+  "skill": "name one part, then build fractions from parts",
+  "id": "fractions.unit",
+  "wa": [
+   "M.3.R.NF.1"
+  ],
+  "national": [
+   "3.NF.1"
+  ],
+  "status": "Designed, not built",
+  "teacher": "poppy",
+  "board": "Fraction bars",
+  "builds_on": null,
+  "animal_does": "lines up equal parts in her beak, the way a puffin carries fish",
+  "child_thinks": "Is one third bigger than one fourth?",
+  "research_check": "Changed",
+  "change": "Every bar gets a matching spot on the number line.",
+  "evidence": [
+   "Number lines help children compare and work with numbers",
+   "Teach fractions as numbers, with number lines"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_line",
+   "frnum"
+  ],
+  "teacher_name": "Poppy the Puffin"
+ },
+ {
+  "land": "Polar Ice",
+  "subject": "Math",
+  "place": "Aurora Pond",
+  "grade": "3",
+  "skill": "put fractions on a number line",
+  "id": "fractions.number_line",
+  "wa": [
+   "M.3.R.NF.2"
+  ],
+  "national": [
+   "3.NF.2"
+  ],
+  "status": "Designed, not built",
+  "teacher": "bo",
+  "board": "Fraction line",
+  "builds_on": null,
+  "animal_does": "hops floe to floe in equal jumps, from 0 to 1 and on past it",
+  "child_thinks": "Where is three halves?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Number lines help children compare and work with numbers",
+   "Teach fractions as numbers, with number lines"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_line",
+   "frnum"
+  ],
+  "teacher_name": "Bo the Polar Bear Cub"
+ },
+ {
+  "land": "Polar Ice",
+  "subject": "Math",
+  "place": "Whale Bay",
+  "grade": "3",
+  "skill": "find equal fractions and compare them",
+  "id": "fractions.equivalent",
+  "wa": [
+   "M.3.R.NF.3"
+  ],
+  "national": [
+   "3.NF.3"
+  ],
+  "status": "Designed, not built",
+  "teacher": "bella",
+  "board": "Fraction bars",
+  "builds_on": null,
+  "animal_does": "pushes two ice bars with her round forehead until they end at the same place",
+  "child_thinks": "How can two fractions be the same amount?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Number lines help children compare and work with numbers",
+   "Teach fractions as numbers, with number lines"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_line",
+   "frnum"
+  ],
+  "teacher_name": "Bella the Beluga"
+ },
+ {
+  "land": "Polar Ice",
+  "subject": "Math",
+  "place": "Igloo Village",
+  "grade": "3",
+  "skill": "measure area and the distance around",
+  "id": "area.multiply",
+  "wa": [
+   "M.3.R.MD.5",
+   "M.3.R.MD.6",
+   "M.3.R.MD.7",
+   "M.3.SR.MD.8"
+  ],
+  "national": [
+   "3.MD.5",
+   "3.MD.6",
+   "3.MD.7",
+   "3.MD.8"
+  ],
+  "status": "Designed, not built",
+  "teacher": "frost",
+  "board": "Area grid",
+  "builds_on": null,
+  "animal_does": "tiles the floor, then trots around the fence",
+  "child_thinks": "Can two floors have the same area but different fences?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Drawing the full rows and columns of squares helped children understand area best"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "area"
+  ],
+  "teacher_name": "Frost the Arctic Fox"
+ },
+ {
+  "land": "Polar Ice",
+  "subject": "Math",
+  "place": "Whale Bay",
+  "grade": "4",
+  "skill": "make equal fractions and compare any two",
+  "id": "fractions.compare_any",
+  "wa": [
+   "M.4.R.NF.1",
+   "M.4.R.NF.2"
+  ],
+  "national": [
+   "4.NF.1",
+   "4.NF.2"
+  ],
+  "status": "New",
+  "teacher": "bella",
+  "board": "Fraction bars",
+  "builds_on": null,
+  "animal_does": "blows a bubble ring at the halfway mark, then turns her head to check each bar against it",
+  "child_thinks": "Are they more or less than one half?",
+  "research_check": "Changed",
+  "change": "Uses one half and 1 as landmarks on a number line.",
+  "evidence": [
+   "Number lines help children compare and work with numbers",
+   "Teach fractions as numbers, with number lines"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_line",
+   "frnum"
+  ],
+  "teacher_name": "Bella the Beluga"
+ },
+ {
+  "land": "Polar Ice",
+  "subject": "Math",
+  "place": "Puffin Cliffs",
+  "grade": "4",
+  "skill": "add, take away and multiply fractions with the same bottom number",
+  "id": "fractions.like_ops",
+  "wa": [
+   "M.4.R.NF.3",
+   "M.4.R.NF.4"
+  ],
+  "national": [
+   "4.NF.3",
+   "4.NF.4"
+  ],
+  "status": "New",
+  "teacher": "poppy",
+  "board": "Fraction bars",
+  "builds_on": null,
+  "animal_does": "waddles along the row and sets down one more part of the same size at each step",
+  "child_thinks": "Why doesn't the bottom number change?",
+  "research_check": "Changed",
+  "change": "Adding is shown as jumps on one number line.",
+  "evidence": [
+   "Number lines help children compare and work with numbers",
+   "Show why fraction steps work before practicing them"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_line",
+   "frwhy"
+  ],
+  "teacher_name": "Poppy the Puffin"
+ },
+ {
+  "land": "Polar Ice",
+  "subject": "Math",
+  "place": "Aurora Pond",
+  "grade": "4",
+  "skill": "tenths and hundredths as decimals",
+  "id": "decimals.hundredths",
+  "wa": [
+   "M.4.R.NF.5",
+   "M.4.R.NF.6",
+   "M.4.R.NF.7"
+  ],
+  "national": [
+   "4.NF.5",
+   "4.NF.6",
+   "4.NF.7"
+  ],
+  "status": "New",
+  "teacher": "bo",
+  "board": "Fraction line",
+  "builds_on": null,
+  "animal_does": "hops by tenths, then tiny hundredths",
+  "child_thinks": "Is 0.3 or 0.25 bigger?",
+  "research_check": "Changed",
+  "change": "A right and a wrong answer side by side.",
+  "evidence": [
+   "Number lines help children compare and work with numbers",
+   "Comparing a wrong decimal answer with a right one beat seeing two right ones"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_line",
+   "wrong"
+  ],
+  "teacher_name": "Bo the Polar Bear Cub"
+ },
+ {
+  "land": "Polar Ice",
+  "subject": "Math",
+  "place": "Igloo Village",
+  "grade": "4",
+  "skill": "use area and perimeter to find a missing side",
+  "id": "area.formulas",
+  "wa": [
+   "M.4.SR.MD.3"
+  ],
+  "national": [
+   "4.MD.3"
+  ],
+  "status": "New",
+  "teacher": "frost",
+  "board": "Area grid",
+  "builds_on": null,
+  "animal_does": "paces out the wall it knows, then tips its ears toward the one that's missing",
+  "child_thinks": "What do we know, and what is missing?",
+  "research_check": "Changed",
+  "change": "Opens with a worked one.",
+  "evidence": [
+   "Drawing the full rows and columns of squares helped children understand area best",
+   "Checking your own work as you solve helps"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "No study of this skill found, only of the teaching method.",
+  "findings": [
+   "area",
+   "check"
+  ],
+  "teacher_name": "Frost the Arctic Fox"
+ },
+ {
+  "land": "Polar Ice",
+  "subject": "Math",
+  "place": "Whale Bay",
+  "grade": "5",
+  "skill": "add and take away fractions with different bottom numbers",
+  "id": "fractions.unlike",
+  "wa": [
+   "M.5.Q.NF.1"
+  ],
+  "national": [
+   "5.NF.1"
+  ],
+  "status": "New",
+  "teacher": "bella",
+  "board": "Fraction bars",
+  "builds_on": null,
+  "animal_does": "bumps both ice bars with her head until they crack into parts of the same size",
+  "child_thinks": "Why can't we add them yet?",
+  "research_check": "Changed",
+  "change": "Opens with a worked one, on two matching number lines.",
+  "evidence": [
+   "Show why fraction steps work before practicing them",
+   "Number lines help children compare and work with numbers"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "frwhy",
+   "m_line"
+  ],
+  "teacher_name": "Bella the Beluga"
+ },
+ {
+  "land": "Polar Ice",
+  "subject": "Math",
+  "place": "Puffin Cliffs",
+  "grade": "5",
+  "skill": "fractions as dividing, then multiply and divide them",
+  "id": "fractions.multiply_divide",
+  "wa": [
+   "M.5.Q.NF.3",
+   "M.5.Q.NF.4",
+   "M.5.Q.NF.5",
+   "M.5.Q.NF.7"
+  ],
+  "national": [
+   "5.NF.3",
+   "5.NF.4",
+   "5.NF.5",
+   "5.NF.7"
+  ],
+  "status": "New",
+  "teacher": "poppy",
+  "board": "Fraction bars",
+  "builds_on": null,
+  "animal_does": "snips a part with her beak, then snips that piece again",
+  "child_thinks": "Will half of a third be bigger or smaller?",
+  "research_check": "Changed",
+  "change": "Guess the size first. The picture explains the rule before the rule is used.",
+  "evidence": [
+   "Show why fraction steps work before practicing them"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "frwhy"
+  ],
+  "teacher_name": "Poppy the Puffin"
+ },
+ {
+  "land": "Polar Ice",
+  "subject": "Math",
+  "place": "Igloo Village",
+  "grade": "5",
+  "skill": "measure volume by packing ice cubes",
+  "id": "volume.cubes",
+  "wa": [
+   "M.5.SR.MD.3",
+   "M.5.SR.MD.4",
+   "M.5.SR.MD.5"
+  ],
+  "national": [
+   "5.MD.3",
+   "5.MD.4",
+   "5.MD.5"
+  ],
+  "status": "New",
+  "teacher": "frost",
+  "board": "Ice-cube stack",
+  "builds_on": null,
+  "animal_does": "pounces on each layer of ice cubes to lock it in place before the next one goes on",
+  "child_thinks": "How many cubes are hidden behind?",
+  "research_check": "Changed",
+  "change": "Guess first. Adds a real-boxes card.",
+  "evidence": [
+   "Children build an idea of a unit slowly, by grouping units and changing their size"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "Small study, or no comparison group.",
+  "findings": [
+   "unit"
+  ],
+  "teacher_name": "Frost the Arctic Fox"
+ },
+ {
+  "land": "Starlit Space",
+  "subject": "Science",
+  "place": "Comet Slide",
+  "grade": "K",
+  "skill": "spot a problem and draw a thing that could fix it",
+  "id": "engineering.define_k2",
+  "wa": [
+   "S.K-2.ETS1.1",
+   "S.K-2.ETS1.2"
+  ],
+  "national": [
+   "K-2-ETS1-1",
+   "K-2-ETS1-2"
+  ],
+  "status": "New",
+  "teacher": "nova",
+  "board": "Test bench",
+  "builds_on": null,
+  "animal_does": "squeaks and listens for the echo to find what's in the way, then sketches a fix",
+  "child_thinks": "What is the problem? What might fix it?",
+  "research_check": "Changed",
+  "change": "The child picks what \"fixed\" means, then tries the sketch.",
+  "evidence": [
+   "Building with an adult who asks why helped children reason about what stays standing"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "Only one study, about building blocks, not drawing a fix.",
+  "findings": [
+   "block"
+  ],
+  "teacher_name": "Nova the Bat"
+ },
+ {
+  "land": "Starlit Space",
+  "subject": "Science",
+  "place": "Moon Garden",
+  "grade": "1",
+  "skill": "predict what the sun, moon and stars will do",
+  "id": "science.space.sky_patterns",
+  "wa": [
+   "S.1.ESS1.1"
+  ],
+  "national": [
+   "1-ESS1-1"
+  ],
+  "status": "Designed, not built",
+  "teacher": "lumi",
+  "board": "Graph board",
+  "builds_on": null,
+  "animal_does": "flutters to each night's moon in turn, then hovers at the empty spot",
+  "child_thinks": "What will the moon look like next?",
+  "research_check": "Redone",
+  "change": "Was sorting cards. Now the child keeps a sky record, spots the pattern and predicts the next night.",
+  "evidence": [
+   "Children learned moon patterns and their cause with sky software and guided questions"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "Studied mostly at other ages.",
+  "findings": [
+   "moon"
+  ],
+  "teacher_name": "Lumi the Luna Moth"
+ },
+ {
+  "land": "Starlit Space",
+  "subject": "Science",
+  "place": "Comet Slide",
+  "grade": "2",
+  "skill": "test two designs and compare them",
+  "id": "engineering.test_k2",
+  "wa": [
+   "S.K-2.ETS1.3"
+  ],
+  "national": [
+   "K-2-ETS1-3"
+  ],
+  "status": "New",
+  "teacher": "nova",
+  "board": "Test bench",
+  "builds_on": null,
+  "animal_does": "swoops along beside two little rockets to see which one goes further",
+  "child_thinks": "Which will go further? What makes you think so?",
+  "research_check": "Changed",
+  "change": "Guess, test both, then say why one won.",
+  "evidence": [
+   "A design-and-test engineering course beat a course without those features, in engineering and science",
+   "Testing a set of objects that differ in only a couple of ways made later guesses better"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "eie",
+   "cubes"
+  ],
+  "teacher_name": "Nova the Bat"
+ },
+ {
+  "land": "Starlit Space",
+  "subject": "Science",
+  "place": "Comet Slide",
+  "grade": "3",
+  "skill": "set the goal and the limits for a rocket part",
+  "id": "engineering.criteria",
+  "wa": [
+   "S.3-5.ETS1.1"
+  ],
+  "national": [
+   "3-5-ETS1-1"
+  ],
+  "status": "New",
+  "teacher": "nova",
+  "board": "Test bench",
+  "builds_on": null,
+  "animal_does": "hangs upside down to think, then pins up what the rocket part must do and what we can't use",
+  "child_thinks": "What must it do, and what can't we use?",
+  "research_check": "Changed",
+  "change": "The child sets the goal, then finds which design breaks a limit.",
+  "evidence": [
+   "A design-and-test engineering course beat a course without those features, in engineering and science"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "eie"
+  ],
+  "teacher_name": "Nova the Bat"
+ },
+ {
+  "land": "Starlit Space",
+  "subject": "Science",
+  "place": "Comet Slide",
+  "grade": "4",
+  "skill": "compare several designs against the goal",
+  "id": "engineering.compare",
+  "wa": [
+   "S.3-5.ETS1.2"
+  ],
+  "national": [
+   "3-5-ETS1-2"
+  ],
+  "status": "New",
+  "teacher": "nova",
+  "board": "Test bench",
+  "builds_on": null,
+  "animal_does": "glides past each design and squeaks once for every goal it meets",
+  "child_thinks": "Which design would you choose, and why?",
+  "research_check": "Changed",
+  "change": "No single best answer. The child backs a choice with the test results.",
+  "evidence": [
+   "A design-and-test engineering course beat a course without those features, in engineering and science"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "eie"
+  ],
+  "teacher_name": "Nova the Bat"
+ },
+ {
+  "land": "Starlit Space",
+  "subject": "Science",
+  "place": "Planet Parade",
+  "grade": "5",
+  "skill": "why the sun looks brightest, and which way gravity pulls",
+  "id": "space.stars_gravity",
+  "wa": [
+   "S.5.ESS1.1",
+   "S.5.PS2.1"
+  ],
+  "national": [
+   "5-ESS1-1",
+   "5-PS2-1"
+  ],
+  "status": "New",
+  "teacher": "orbit",
+  "board": "Test bench",
+  "builds_on": null,
+  "animal_does": "swoops to each side of the planet and drops a ball from his feet",
+  "child_thinks": "Which way will it fall on the other side?",
+  "research_check": "Changed",
+  "change": "Guess first, then test on every side of the planet.",
+  "evidence": [
+   "Investigating works better with guidance than alone"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "No study of this skill found, only of the teaching method.",
+  "findings": [
+   "inq"
+  ],
+  "teacher_name": "Orbit the Owl"
+ },
+ {
+  "land": "Starlit Space",
+  "subject": "Science",
+  "place": "Star Bridge",
+  "grade": "5",
+  "skill": "graph day length and the stars of each season",
+  "id": "space.shadows_seasons",
+  "wa": [
+   "S.5.ESS1.2"
+  ],
+  "national": [
+   "5-ESS1-2"
+  ],
+  "status": "New",
+  "teacher": "twinkle",
+  "board": "Graph board",
+  "builds_on": null,
+  "animal_does": "flies from star to star and flashes her tail light at the ones that are out this season",
+  "child_thinks": "How long will the shadow be at noon?",
+  "research_check": "Changed",
+  "change": "Guess from the pattern before the graph fills in.",
+  "evidence": [
+   "Linking an Earth model to what children see from the ground helped them explain day and night"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "Studied mostly at other ages.",
+  "findings": [
+   "day"
+  ],
+  "teacher_name": "Twinkle the Firefly"
+ },
+ {
+  "land": "Starlit Space",
+  "subject": "Science",
+  "place": "Comet Slide",
+  "grade": "5",
+  "skill": "run a fair test and fix what fails",
+  "id": "engineering.fair_test",
+  "wa": [
+   "S.3-5.ETS1.3"
+  ],
+  "national": [
+   "3-5-ETS1-3"
+  ],
+  "status": "New",
+  "teacher": "nova",
+  "board": "Test bench",
+  "builds_on": null,
+  "animal_does": "flips just one switch with the tip of her wing, then launches again",
+  "child_thinks": "What is the one thing to change?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Children can be taught to run a fair test",
+   "A design-and-test engineering course beat a course without those features, in engineering and science"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "cvs",
+   "eie"
+  ],
+  "teacher_name": "Nova the Bat"
+ },
+ {
+  "land": "Word Waterfall",
+  "subject": "Reading",
+  "place": "Rhyme Rocks",
+  "grade": "K",
+  "skill": "hear and make rhymes, and words that start the same",
+  "id": "reading.pa.rhyme",
+  "wa": [
+   "ELA.K.R.2d",
+   "ELA.K.R.2e"
+  ],
+  "national": [],
+  "status": "Designed, not built",
+  "teacher": "dash",
+  "board": "Sound board",
+  "builds_on": null,
+  "animal_does": "dips and pops up beside a rhyming stone",
+  "child_thinks": "Which one doesn't rhyme?",
+  "research_check": "Changed",
+  "change": "Kept short, then moves on to sounds with letters, which has far better evidence.",
+  "evidence": [
+   "Few studies taught mainly by rhyming. Adding letters made sound games work better"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "No study of this skill found, only of the teaching method.",
+  "findings": [
+   "nelp"
+  ],
+  "teacher_name": "Dash the Dipper"
+ },
+ {
+  "land": "Word Waterfall",
+  "subject": "Reading",
+  "place": "Drum Ledge",
+  "grade": "K",
+  "skill": "clap the beats in a word",
+  "id": "reading.pa.syllable",
+  "wa": [
+   "ELA.K.R.2a"
+  ],
+  "national": [],
+  "status": "Designed, not built",
+  "teacher": "kip",
+  "board": "Sound board",
+  "builds_on": null,
+  "animal_does": "taps his long beak on the stone drum once for each beat in the word",
+  "child_thinks": "Which word has more beats?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Teaching sounds together with letters helps children read"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "snd"
+  ],
+  "teacher_name": "Kip the Kingfisher"
+ },
+ {
+  "land": "Word Waterfall",
+  "subject": "Reading",
+  "place": "Sound Pools",
+  "grade": "K",
+  "skill": "hear the first, middle and last sound",
+  "id": "reading.pa.initial",
+  "wa": [
+   "ELA.K.R.2b"
+  ],
+  "national": [],
+  "status": "Designed, not built",
+  "teacher": "paddle",
+  "board": "Sound board",
+  "builds_on": null,
+  "animal_does": "shuts her eyes, sweeps her bill across the three pools and stops at the one the child picks",
+  "child_thinks": "Where do you hear the /m/?",
+  "research_check": "Changed",
+  "change": "Letters show on the pools as soon as the child knows them.",
+  "evidence": [
+   "Teaching sounds together with letters helps children read",
+   "Working on one or two kinds of sound change at a time works best"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "snd",
+   "nrp"
+  ],
+  "teacher_name": "Paddle the Platypus"
+ },
+ {
+  "land": "Word Waterfall",
+  "subject": "Reading",
+  "place": "Slide Rapids",
+  "grade": "K",
+  "skill": "slide the start and end of a word together",
+  "id": "reading.pa.blend",
+  "wa": [
+   "ELA.K.R.2c"
+  ],
+  "national": [],
+  "status": "Designed, not built",
+  "teacher": "ripple",
+  "board": "Sound board",
+  "builds_on": null,
+  "animal_does": "slides down on her belly and bumps the start of the word into the end",
+  "child_thinks": "What word do these make?",
+  "research_check": "Changed",
+  "change": "Letters show on the rafts as soon as the child knows them.",
+  "evidence": [
+   "Teaching sounds together with letters helps children read",
+   "Working on one or two kinds of sound change at a time works best"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "snd",
+   "nrp"
+  ],
+  "teacher_name": "Ripple the River Otter"
+ },
+ {
+  "land": "Word Waterfall",
+  "subject": "Reading",
+  "place": "Swap Spring",
+  "grade": "K",
+  "skill": "swap one sound to make a new word",
+  "id": "reading.pa.substitute",
+  "wa": [
+   "ELA.K.R.2f"
+  ],
+  "national": [],
+  "status": "Designed, not built",
+  "teacher": "nell",
+  "board": "Sound board",
+  "builds_on": null,
+  "animal_does": "flicks one sound bubble away with her long tail and blows a new one in its place",
+  "child_thinks": "What if /k/ becomes /h/?",
+  "research_check": "Changed",
+  "change": "One kind of swap at a time, with letters.",
+  "evidence": [
+   "Teaching sounds together with letters helps children read",
+   "Working on one or two kinds of sound change at a time works best"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "snd",
+   "nrp"
+  ],
+  "teacher_name": "Nell the Newt"
+ },
+ {
+  "land": "Word Waterfall",
+  "subject": "Reading",
+  "place": "Box Bridge",
+  "grade": "1",
+  "skill": "split a word into every one of its sounds",
+  "id": "reading.pa.segment",
+  "wa": [
+   "ELA.1.R.2b"
+  ],
+  "national": [],
+  "status": "Designed, not built",
+  "teacher": "sal",
+  "board": "Sound board",
+  "builds_on": null,
+  "animal_does": "leaps one plank for each sound",
+  "child_thinks": "How many sounds, not letters?",
+  "research_check": "Changed",
+  "change": "Each plank gets its letters after the sound is found.",
+  "evidence": [
+   "Teaching sounds together with letters helps children read",
+   "Working on one or two kinds of sound change at a time works best"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "snd",
+   "nrp"
+  ],
+  "teacher_name": "Sal the Salmon"
+ },
+ {
+  "land": "Word Waterfall",
+  "subject": "Reading",
+  "place": "Slide Rapids",
+  "grade": "1",
+  "skill": "blend sounds like s, t, o, p into a word",
+  "id": "reading.pa.blend_phonemes",
+  "wa": [
+   "ELA.1.R.2c"
+  ],
+  "national": [],
+  "status": "Designed, not built",
+  "teacher": "ripple",
+  "board": "Sound board",
+  "builds_on": null,
+  "animal_does": "slides belly first past each sound in one smooth ride",
+  "child_thinks": "What word do these sounds make?",
+  "research_check": "Changed",
+  "change": "Same, with letters from the start.",
+  "evidence": [
+   "Teaching sounds together with letters helps children read",
+   "Working on one or two kinds of sound change at a time works best"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "snd",
+   "nrp"
+  ],
+  "teacher_name": "Ripple the River Otter"
+ },
+ {
+  "land": "Word Waterfall",
+  "subject": "Reading",
+  "place": "Swap Spring",
+  "grade": "1",
+  "skill": "add, drop or swap a sound",
+  "id": "reading.pa.substitute_1",
+  "wa": [
+   "ELA.1.R.2d"
+  ],
+  "national": [],
+  "status": "Designed, not built",
+  "teacher": "nell",
+  "board": "Sound board",
+  "builds_on": null,
+  "animal_does": "flicks a sound bubble away with her long tail, nudges a new one in, or swaps one for another",
+  "child_thinks": "Which sound changed?",
+  "research_check": "Changed",
+  "change": "One kind of change at a time, with letters.",
+  "evidence": [
+   "Teaching sounds together with letters helps children read",
+   "Working on one or two kinds of sound change at a time works best"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "snd",
+   "nrp"
+  ],
+  "teacher_name": "Nell the Newt"
+ },
+ {
+  "land": "Word Waterfall",
+  "subject": "Reading",
+  "place": "Swap Spring",
+  "grade": "2",
+  "skill": "work with sounds and syllables in longer words",
+  "id": "reading.pa.syllables_2",
+  "wa": [
+   "ELA.2.R.2"
+  ],
+  "national": [],
+  "status": "New",
+  "teacher": "nell",
+  "board": "Word tiles",
+  "builds_on": null,
+  "animal_does": "sweeps one part of the word away with her long tail and nudges a new part in",
+  "child_thinks": "What does the word become without that part?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Sounding out, word parts and building words help children read"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "dec"
+  ],
+  "teacher_name": "Nell the Newt"
+ },
+ {
+  "land": "Word Waterfall",
+  "subject": "Reading",
+  "place": "Rhyme Rocks",
+  "grade": "3",
+  "skill": "words that sound the same, and sayings that do not mean what they say",
+  "id": "language.nonliteral",
+  "wa": [
+   "ELA.3.R.3e",
+   "ELA.3.L.4a"
+  ],
+  "national": [],
+  "status": "New",
+  "teacher": "dash",
+  "board": "Word tiles",
+  "builds_on": null,
+  "animal_does": "bobs on one stone, then bobs just the same way on the other, because they sound alike",
+  "child_thinks": "Which one fits this sentence?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Children under 9 often miss sayings, and they understand many more by 9 to 12"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "Small study, or no comparison group.",
+  "findings": [
+   "idiom"
+  ],
+  "teacher_name": "Dash the Dipper"
+ },
+ {
+  "land": "Word Waterfall",
+  "subject": "Reading",
+  "place": "Drum Ledge",
+  "grade": "4",
+  "skill": "similes, metaphors and idioms, words that mean the same or the opposite",
+  "id": "language.figurative_4",
+  "wa": [
+   "ELA.4.L.4a",
+   "ELA.4.L.4b"
+  ],
+  "national": [],
+  "status": "New",
+  "teacher": "kip",
+  "board": "Story page",
+  "builds_on": null,
+  "animal_does": "dives headfirst for the saying \"dive right in\", then shakes his head: that isn't what it means",
+  "child_thinks": "What does the writer really mean?",
+  "research_check": "Changed",
+  "change": "The saying sits in a short story, so the clues are in the text.",
+  "evidence": [
+   "Children under 9 often miss sayings, and they understand many more by 9 to 12",
+   "Asking and answering questions and finding the main idea help children make sense of a text"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "Small study, or no comparison group.",
+  "findings": [
+   "idiom",
+   "comp4"
+  ],
+  "teacher_name": "Kip the Kingfisher"
+ },
+ {
+  "land": "Word Waterfall",
+  "subject": "Reading",
+  "place": "Drum Ledge",
+  "grade": "5",
+  "skill": "read a poem for its beat, its comparisons and its feeling",
+  "id": "language.poems",
+  "wa": [
+   "ELA.5.L.4a",
+   "ELA.5.L.4b",
+   "ELA.5.R.1a",
+   "ELA.5.R.5a"
+  ],
+  "national": [],
+  "status": "New",
+  "teacher": "kip",
+  "board": "Story page",
+  "builds_on": null,
+  "animal_does": "bobs his head and taps out the beat of the poem with his long beak",
+  "child_thinks": "Which words made you feel that?",
+  "research_check": "Changed",
+  "change": "The child taps the lines that prove it.",
+  "evidence": [
+   "Asking and answering questions and finding the main idea help children make sense of a text"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "No study of this skill found, only of the teaching method.",
+  "findings": [
+   "comp4"
+  ],
+  "teacher_name": "Kip the Kingfisher"
+ },
+ {
+  "land": "Alphabet Orchard",
+  "subject": "Reading",
+  "place": "Letter Garden",
+  "grade": "K",
+  "skill": "name big and small letters and say their sounds",
+  "id": "reading.phon.letter_sound",
+  "wa": [
+   "ELA.K.R.3a",
+   "ELA.K.R.3b"
+  ],
+  "national": [],
+  "status": "Designed, not built",
+  "teacher": "bea",
+  "board": "Word tiles",
+  "builds_on": null,
+  "animal_does": "waggle-dances the shape of the letter",
+  "child_thinks": "Which letter makes that sound?",
+  "research_check": "Changed",
+  "change": "Blending starts after a few letters, not after all 26.",
+  "evidence": [
+   "Teaching sounds together with letters helps children read"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "snd"
+  ],
+  "teacher_name": "Bea the Honeybee"
+ },
+ {
+  "land": "Alphabet Orchard",
+  "subject": "Reading",
+  "place": "Tile Workshop",
+  "grade": "K",
+  "skill": "build and read short words like \"log\"",
+  "id": "reading.phon.cvc_build",
+  "wa": [
+   "ELA.K.R.3c",
+   "ELA.K.R.3d",
+   "ELA.K.L.5b"
+  ],
+  "national": [],
+  "status": "Designed, not built",
+  "teacher": "nutmeg",
+  "board": "Word tiles",
+  "builds_on": null,
+  "animal_does": "digs up three letter tiles like buried nuts and presses them into the frame",
+  "child_thinks": "Read it back. Is it a real word?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Sounding out, word parts and building words help children read"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "dec"
+  ],
+  "teacher_name": "Nutmeg the Squirrel"
+ },
+ {
+  "land": "Alphabet Orchard",
+  "subject": "Reading",
+  "place": "Vowel Switch",
+  "grade": "1",
+  "skill": "silent e and vowel teams: cap to cape, boat",
+  "id": "reading.phon.vowels",
+  "wa": [
+   "ELA.1.R.3a",
+   "ELA.1.R.3c"
+  ],
+  "national": [],
+  "status": "Designed, not built",
+  "teacher": "hazel",
+  "board": "Word tiles",
+  "builds_on": null,
+  "animal_does": "rolls onto the switch and the word changes",
+  "child_thinks": "What happens to cap with an e?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Sounding out, word parts and building words help children read"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "dec"
+  ],
+  "teacher_name": "Hazel the Hedgehog"
+ },
+ {
+  "land": "Alphabet Orchard",
+  "subject": "Reading",
+  "place": "Digraph Docks",
+  "grade": "1",
+  "skill": "two letters that make one sound: sh, ch, th, wh",
+  "id": "reading.phon.digraphs",
+  "wa": [
+   "ELA.1.R.3b"
+  ],
+  "national": [],
+  "status": "Designed, not built",
+  "teacher": "dabble",
+  "board": "Word tiles",
+  "builds_on": null,
+  "animal_does": "tips tail-up in the water and brings up the two letters the child picks, stuck together",
+  "child_thinks": "Which two letters stick together here?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Sounding out, word parts and building words help children read"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "dec"
+  ],
+  "teacher_name": "Dabble the Duck"
+ },
+ {
+  "land": "Alphabet Orchard",
+  "subject": "Reading",
+  "place": "Word Ladder",
+  "grade": "1",
+  "skill": "change one letter at a time to make new words",
+  "id": "reading.phon.word_chain",
+  "wa": [
+   "ELA.1.R.3f",
+   "ELA.1.L.5b"
+  ],
+  "national": [],
+  "status": "Designed, not built",
+  "teacher": "inchy",
+  "board": "Word tiles",
+  "builds_on": null,
+  "animal_does": "inches up one rung for each new word",
+  "child_thinks": "Which one letter has to change?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Sounding out, word parts and building words help children read"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "dec"
+  ],
+  "teacher_name": "Inchy the Inchworm"
+ },
+ {
+  "land": "Alphabet Orchard",
+  "subject": "Reading",
+  "place": "Word Ladder",
+  "grade": "2",
+  "skill": "split longer words, add beginnings and endings like \"un-\" and \"-ful\"",
+  "id": "reading.phon.affixes_2",
+  "wa": [
+   "ELA.2.R.3a",
+   "ELA.2.R.3c",
+   "ELA.2.R.3d",
+   "ELA.2.R.3e",
+   "ELA.2.R.3g",
+   "ELA.2.L.5b"
+  ],
+  "national": [],
+  "status": "New",
+  "teacher": "inchy",
+  "board": "Word tiles",
+  "builds_on": null,
+  "animal_does": "stretches his front end out longer as \"un-\" joins the front of the word",
+  "child_thinks": "What does un- do to the word?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Sounding out, word parts and building words help children read",
+   "Word part lessons helped spelling (0.38) and reading (0.27) right after teaching"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "dec",
+   "morph"
+  ],
+  "teacher_name": "Inchy the Inchworm"
+ },
+ {
+  "land": "Alphabet Orchard",
+  "subject": "Reading",
+  "place": "Word Ladder",
+  "grade": "3",
+  "skill": "use prefixes, suffixes and base words to read and spell new words",
+  "id": "words.parts_3",
+  "wa": [
+   "ELA.3.R.3a",
+   "ELA.3.R.3c",
+   "ELA.3.L.3a",
+   "ELA.3.L.5b"
+  ],
+  "national": [],
+  "status": "New",
+  "teacher": "inchy",
+  "board": "Word tiles",
+  "builds_on": null,
+  "animal_does": "measures the beginning, middle and end of a word",
+  "child_thinks": "Which part tells you the meaning?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Sounding out, word parts and building words help children read",
+   "Word part lessons helped spelling (0.38) and reading (0.27) right after teaching"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "dec",
+   "morph"
+  ],
+  "teacher_name": "Inchy the Inchworm"
+ },
+ {
+  "land": "Alphabet Orchard",
+  "subject": "Reading",
+  "place": "Tile Workshop",
+  "grade": "4",
+  "skill": "build words from Greek and Latin parts, like \"tele\" and \"scope\"",
+  "id": "words.roots_4",
+  "wa": [
+   "ELA.4.R.3a",
+   "ELA.4.R.3b",
+   "ELA.4.L.3a",
+   "ELA.4.L.5b"
+  ],
+  "national": [],
+  "status": "New",
+  "teacher": "nutmeg",
+  "board": "Word tiles",
+  "builds_on": null,
+  "animal_does": "digs up an old word part that was buried long ago, like a nut",
+  "child_thinks": "What could \"telescope\" mean from its parts?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Teaching long words by their parts helps",
+   "Word part lessons helped spelling (0.38) and reading (0.27) right after teaching"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "The studied children were behind in reading.",
+  "findings": [
+   "big",
+   "morph"
+  ],
+  "teacher_name": "Nutmeg the Squirrel"
+ },
+ {
+  "land": "Alphabet Orchard",
+  "subject": "Reading",
+  "place": "Tile Workshop",
+  "grade": "5",
+  "skill": "work out hard words from their roots and spell them",
+  "id": "words.roots_5",
+  "wa": [
+   "ELA.5.R.3a",
+   "ELA.5.R.3b",
+   "ELA.5.L.3a",
+   "ELA.5.L.5b"
+  ],
+  "national": [],
+  "status": "New",
+  "teacher": "nutmeg",
+  "board": "Word tiles",
+  "builds_on": null,
+  "animal_does": "cracks a long word open with her front teeth to find the root inside",
+  "child_thinks": "Does that meaning fit the sentence?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Teaching long words by their parts helps",
+   "Word part lessons helped spelling (0.38) and reading (0.27) right after teaching"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "The studied children were behind in reading.",
+  "findings": [
+   "big",
+   "morph"
+  ],
+  "teacher_name": "Nutmeg the Squirrel"
+ },
+ {
+  "land": "Storybook Town",
+  "subject": "Reading",
+  "place": "Sight Word Stones",
+  "grade": "K",
+  "skill": "read common words at a look",
+  "id": "reading.words.sight",
+  "wa": [
+   "ELA.K.R.3e"
+  ],
+  "national": [],
+  "status": "Designed, not built",
+  "teacher": "penny",
+  "board": "Sound board",
+  "builds_on": null,
+  "animal_does": "bobs her head once for each sound, then stops with a tilt at the part the child says breaks the rule",
+  "child_thinks": "Which part plays fair, and which part breaks the rule?",
+  "research_check": "Redone",
+  "change": "Was memorizing whole words. Now the child sounds out the regular part and marks the odd one.",
+  "evidence": [
+   "For odd words, sound out the regular part and point out the part that breaks the rule"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "odd"
+  ],
+  "teacher_name": "Penny the Pigeon"
+ },
+ {
+  "land": "Storybook Town",
+  "subject": "Reading",
+  "place": "Act-It-Out Stage",
+  "grade": "K",
+  "skill": "read a short sentence, then retell a story heard aloud",
+  "id": "reading.text.sentences",
+  "wa": [
+   "ELA.K.R.3f",
+   "ELA.K.R.4d",
+   "ELA.K.R.4f",
+   "ELA.K.L.2a"
+  ],
+  "national": [],
+  "status": "Designed, not built",
+  "teacher": "ollie",
+  "board": "Story page",
+  "builds_on": null,
+  "animal_does": "acts out the sentence the child reads, then plays dead at the period",
+  "child_thinks": "What happened first?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Reading real sentences every day with help builds smooth reading",
+   "Teaching reading strategies, like guessing ahead and retelling, helps children understand"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "text",
+   "comp"
+  ],
+  "teacher_name": "Ollie the Opossum"
+ },
+ {
+  "land": "Storybook Town",
+  "subject": "Reading",
+  "place": "Picture Match Market",
+  "grade": "1",
+  "skill": "read words and match them to pictures",
+  "id": "reading.words.decode",
+  "wa": [
+   "ELA.1.R.3a",
+   "ELA.1.R.3h"
+  ],
+  "national": [],
+  "status": "Designed, not built",
+  "teacher": "roxie",
+  "board": "Word tiles",
+  "builds_on": null,
+  "animal_does": "feels around in a covered box once the word is read, and pulls out pictures for the child to choose from",
+  "child_thinks": "Which picture matches the word you read?",
+  "research_check": "Redone",
+  "change": "Showed the picture first, which invites guessing. Now the word is read first and the pictures come after.",
+  "evidence": [
+   "Sounding out, word parts and building words help children read"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "dec"
+  ],
+  "teacher_name": "Roxie the Raccoon"
+ },
+ {
+  "land": "Storybook Town",
+  "subject": "Reading",
+  "place": "Syllable Mill",
+  "grade": "1",
+  "skill": "read bigger words by splitting them in parts",
+  "id": "reading.words.multisyllable",
+  "wa": [
+   "ELA.1.R.3d",
+   "ELA.1.R.3e"
+  ],
+  "national": [],
+  "status": "Designed, not built",
+  "teacher": "millie",
+  "board": "Word tiles",
+  "builds_on": null,
+  "animal_does": "nibbles through a big sack where the child splits it, until it's two small ones",
+  "child_thinks": "Where would you split it?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Sounding out, word parts and building words help children read"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "dec"
+  ],
+  "teacher_name": "Millie the Dormouse"
+ },
+ {
+  "land": "Storybook Town",
+  "subject": "Reading",
+  "place": "Echo Library",
+  "grade": "1",
+  "skill": "read short paragraphs, answer who, where and what happened",
+  "id": "reading.text.fluency",
+  "wa": [
+   "ELA.1.R.3i",
+   "ELA.1.R.4e",
+   "ELA.1.R.4f",
+   "ELA.1.R.4g",
+   "ELA.1.L.2b"
+  ],
+  "national": [],
+  "status": "Designed, not built",
+  "teacher": "mimi",
+  "board": "Story page",
+  "builds_on": null,
+  "animal_does": "reads a line, listens to the child's turn, then sings the line back the way a mockingbird copies a song",
+  "child_thinks": "Does that make sense? Read it again.",
+  "research_check": "Changed",
+  "change": "The page is read three times, with a grown-up listening when there is one.",
+  "evidence": [
+   "Reading real sentences every day with help builds smooth reading",
+   "Teaching reading strategies, like guessing ahead and retelling, helps children understand"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "text",
+   "comp"
+  ],
+  "teacher_name": "Mimi the Mockingbird"
+ },
+ {
+  "land": "Storybook Town",
+  "subject": "Reading",
+  "place": "Echo Library",
+  "grade": "2",
+  "skill": "read a page smoothly, find key details and the lesson",
+  "id": "reading.text.lesson_2",
+  "wa": [
+   "ELA.2.R.3i",
+   "ELA.2.R.3j",
+   "ELA.2.R.4f",
+   "ELA.2.R.4g",
+   "ELA.2.R.5b",
+   "ELA.2.L.2a"
+  ],
+  "national": [],
+  "status": "New",
+  "teacher": "mimi",
+  "board": "Story page",
+  "builds_on": null,
+  "animal_does": "sings the last line again, smoother each time, then tilts her head to ask what the lesson is",
+  "child_thinks": "What did the character learn?",
+  "research_check": "Changed",
+  "change": "Same, and the child guesses what comes next before turning the page.",
+  "evidence": [
+   "Teaching reading strategies, like guessing ahead and retelling, helps children understand",
+   "Reading real sentences every day with help builds smooth reading"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "comp",
+   "text"
+  ],
+  "teacher_name": "Mimi the Mockingbird"
+ },
+ {
+  "land": "Storybook Town",
+  "subject": "Reading",
+  "place": "Echo Library",
+  "grade": "3",
+  "skill": "point to the words that prove an answer, find the main idea",
+  "id": "reading.text.evidence_3",
+  "wa": [
+   "ELA.3.R.4c",
+   "ELA.3.R.4f",
+   "ELA.3.R.4g",
+   "ELA.3.R.4h",
+   "ELA.3.R.5b",
+   "ELA.3.L.2a"
+  ],
+  "national": [],
+  "status": "New",
+  "teacher": "mimi",
+  "board": "Story page",
+  "builds_on": null,
+  "animal_does": "hops along the lines and flashes her white wing bars at the words the child picks",
+  "child_thinks": "Which words prove it?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Teaching reading strategies, like guessing ahead and retelling, helps children understand",
+   "Teaching how a text is built helps children understand it"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "comp",
+   "struct"
+  ],
+  "teacher_name": "Mimi the Mockingbird"
+ },
+ {
+  "land": "Storybook Town",
+  "subject": "Reading",
+  "place": "Echo Library",
+  "grade": "4",
+  "skill": "sum up a text, compare two on the same topic",
+  "id": "reading.text.summary_4",
+  "wa": [
+   "ELA.4.R.4c",
+   "ELA.4.R.4f",
+   "ELA.4.R.4i",
+   "ELA.4.R.5b",
+   "ELA.4.R.5c"
+  ],
+  "national": [],
+  "status": "New",
+  "teacher": "mimi",
+  "board": "Story page",
+  "builds_on": null,
+  "animal_does": "sings a bit of one book, a bit of the other, then the part the child says they share",
+  "child_thinks": "What did both writers agree on?",
+  "research_check": "Changed",
+  "change": "The child builds a one-sentence summary for each part.",
+  "evidence": [
+   "Asking and answering questions and finding the main idea help children make sense of a text"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "The studied children were behind in reading.",
+  "findings": [
+   "comp4"
+  ],
+  "teacher_name": "Mimi the Mockingbird"
+ },
+ {
+  "land": "Storybook Town",
+  "subject": "Reading",
+  "place": "Echo Library",
+  "grade": "5",
+  "skill": "quote proof, compare characters, see how a text is built",
+  "id": "reading.text.quote_5",
+  "wa": [
+   "ELA.5.R.4c",
+   "ELA.5.R.4f",
+   "ELA.5.R.4h",
+   "ELA.5.R.4i",
+   "ELA.5.R.5b",
+   "ELA.5.R.5c",
+   "ELA.5.L.2a"
+  ],
+  "national": [],
+  "status": "New",
+  "teacher": "mimi",
+  "board": "Story page",
+  "builds_on": null,
+  "animal_does": "sings the quote back word for word, the way a mockingbird copies a song",
+  "child_thinks": "Which quote proves it best?",
+  "research_check": "Changed",
+  "change": "Compares a strong quote with a weak one.",
+  "evidence": [
+   "Asking and answering questions and finding the main idea help children make sense of a text"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "The studied children were behind in reading.",
+  "findings": [
+   "comp4"
+  ],
+  "teacher_name": "Mimi the Mockingbird"
+ },
+ {
+  "land": "Discovery Grove",
+  "subject": "Science",
+  "place": "Needs Garden",
+  "grade": "K",
+  "skill": "what plants and animals need to live",
+  "id": "science.life.needs",
+  "wa": [
+   "S.K.LS1.1"
+  ],
+  "national": [
+   "K-LS1-1"
+  ],
+  "status": "Designed, not built",
+  "teacher": "dottie",
+  "board": "Test bench",
+  "builds_on": null,
+  "animal_does": "opens her spotted shell, flies off with the plant's water and waits to see what happens",
+  "child_thinks": "What will happen if it gets no water?",
+  "research_check": "Redone",
+  "change": "Was matching cards. Now the child takes one thing away, guesses and watches.",
+  "evidence": [
+   "Children should investigate and explain what they see, with an adult guiding",
+   "Investigating works better with guidance than alone"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "No study of this skill found, only of the teaching method.",
+  "findings": [
+   "nas",
+   "inq"
+  ],
+  "teacher_name": "Dottie the Ladybug"
+ },
+ {
+  "land": "Discovery Grove",
+  "subject": "Science",
+  "place": "Habitat Hills",
+  "grade": "K",
+  "skill": "where living things live and how they change a place",
+  "id": "science.life.habitats",
+  "wa": [
+   "S.K.ESS3.1",
+   "S.K.ESS2.2"
+  ],
+  "national": [
+   "K-ESS3-1",
+   "K-ESS2-2"
+  ],
+  "status": "Designed, not built",
+  "teacher": "clover",
+  "board": "Sort-and-link cards",
+  "builds_on": null,
+  "animal_does": "pops out of a tunnel in each home",
+  "child_thinks": "Could it live over here? What would it be missing?",
+  "research_check": "Changed",
+  "change": "Tries an animal in the wrong home and says what's missing.",
+  "evidence": [
+   "Children should investigate and explain what they see, with an adult guiding",
+   "Investigating works better with guidance than alone"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "No study of this skill found, only of the teaching method.",
+  "findings": [
+   "nas",
+   "inq"
+  ],
+  "teacher_name": "Clover the Rabbit"
+ },
+ {
+  "land": "Discovery Grove",
+  "subject": "Science",
+  "place": "Family Nest",
+  "grade": "1",
+  "skill": "how babies are like their parents, ideas borrowed from animals, plants as food",
+  "id": "science.life.parents_young",
+  "wa": [
+   "S.1.LS1.1",
+   "S.1.LS1.2",
+   "S.1.LS3.1",
+   "S.1.ESE.1"
+  ],
+  "national": [
+   "1-LS1-1",
+   "1-LS1-2",
+   "1-LS3-1"
+  ],
+  "status": "Designed, not built",
+  "teacher": "rory",
+  "board": "Sort-and-link cards",
+  "builds_on": null,
+  "animal_does": "spreads his wing beside the baby's small one to see what's the same and what's different",
+  "child_thinks": "How are they alike, and how are they different?",
+  "research_check": "Redone",
+  "change": "Was matching babies to parents. Now the child finds what stays the same and what changes.",
+  "evidence": [
+   "Children should investigate and explain what they see, with an adult guiding",
+   "Investigating works better with guidance than alone"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "No study of this skill found, only of the teaching method.",
+  "findings": [
+   "nas",
+   "inq"
+  ],
+  "teacher_name": "Rory the Robin"
+ },
+ {
+  "land": "Discovery Grove",
+  "subject": "Science",
+  "place": "Seed Trail",
+  "grade": "2",
+  "skill": "what plants need to grow and how seeds travel",
+  "id": "science.life.plant_growth",
+  "wa": [
+   "S.2.LS2.1",
+   "S.2.LS2.2"
+  ],
+  "national": [
+   "2-LS2-1",
+   "2-LS2-2"
+  ],
+  "status": "Designed, not built",
+  "teacher": "chip",
+  "board": "Test bench",
+  "builds_on": null,
+  "animal_does": "buries a seed in each of two pots with his paws, but waters only one",
+  "child_thinks": "What is the only thing we changed?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Children can be taught to run a fair test"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "The summary doesn't say how old the children were.",
+  "findings": [
+   "cvs"
+  ],
+  "teacher_name": "Chip the Chipmunk"
+ },
+ {
+  "land": "Discovery Grove",
+  "subject": "Science",
+  "place": "Habitat Hills",
+  "grade": "2",
+  "skill": "count how many kinds of life share a place",
+  "id": "science.life.diversity",
+  "wa": [
+   "S.2.LS4.1"
+  ],
+  "national": [
+   "2-LS4-1"
+  ],
+  "status": "Designed, not built",
+  "teacher": "clover",
+  "board": "Graph board",
+  "builds_on": null,
+  "animal_does": "thumps her back foot once for every new kind she spots",
+  "child_thinks": "Which place has more kinds? How sure are you?",
+  "research_check": "Changed",
+  "change": "Guess, count two places, then compare.",
+  "evidence": [
+   "Project units on adaptation, forces, living things in a place, and weather raised science scores"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "Studied mostly at other ages.",
+  "findings": [
+   "pbl"
+  ],
+  "teacher_name": "Clover the Rabbit"
+ },
+ {
+  "land": "Discovery Grove",
+  "subject": "Science",
+  "place": "Family Nest",
+  "grade": "3",
+  "skill": "life cycles, animal groups, traits passed down and traits changed",
+  "id": "life.cycles_traits",
+  "wa": [
+   "S.3.LS1.1",
+   "S.3.LS2.1",
+   "S.3.LS3.1",
+   "S.3.LS3.2"
+  ],
+  "national": [
+   "3-LS1-1",
+   "3-LS2-1",
+   "3-LS3-1",
+   "3-LS3-2"
+  ],
+  "status": "New",
+  "teacher": "rory",
+  "board": "Sort-and-link cards",
+  "builds_on": null,
+  "animal_does": "perches by the egg until it hatches, brings a worm for the chick, then hops on to the next stage",
+  "child_thinks": "What do all of these life cycles share?",
+  "research_check": "Changed",
+  "change": "Compares four life cycles instead of ordering one.",
+  "evidence": [
+   "Project units on adaptation, forces, living things in a place, and weather raised science scores",
+   "A picture story taught children how a kind of animal changes to fit its home"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "pbl",
+   "adapt"
+  ],
+  "teacher_name": "Rory the Robin"
+ },
+ {
+  "land": "Discovery Grove",
+  "subject": "Science",
+  "place": "Habitat Hills",
+  "grade": "3",
+  "skill": "fossils, who survives where, and what happens when a place changes",
+  "id": "life.fossils_survival",
+  "wa": [
+   "S.3.LS4.1",
+   "S.3.LS4.2",
+   "S.3.LS4.3",
+   "S.3.LS4.4",
+   "S.3.ESE.1"
+  ],
+  "national": [
+   "3-LS4-1",
+   "3-LS4-2",
+   "3-LS4-3",
+   "3-LS4-4"
+  ],
+  "status": "New",
+  "teacher": "clover",
+  "board": "Sort-and-link cards",
+  "builds_on": null,
+  "animal_does": "digs with her front paws until a fossil shows, then sniffs it",
+  "child_thinks": "What does this clue tell us about long ago?",
+  "research_check": "Changed",
+  "change": "Picks the claim that the fossil clues support.",
+  "evidence": [
+   "Project units on adaptation, forces, living things in a place, and weather raised science scores",
+   "A picture story taught children how a kind of animal changes to fit its home"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "pbl",
+   "adapt"
+  ],
+  "teacher_name": "Clover the Rabbit"
+ },
+ {
+  "land": "Discovery Grove",
+  "subject": "Science",
+  "place": "Family Nest",
+  "grade": "4",
+  "skill": "body parts and senses: what they are for",
+  "id": "life.structures",
+  "wa": [
+   "S.4.LS1.1",
+   "S.4.LS1.2"
+  ],
+  "national": [
+   "4-LS1-1",
+   "4-LS1-2"
+  ],
+  "status": "New",
+  "teacher": "rory",
+  "board": "Test bench",
+  "builds_on": null,
+  "animal_does": "tugs at a worm with his beak, then tries the same job with a wing",
+  "child_thinks": "What couldn't it do without that part?",
+  "research_check": "Redone",
+  "change": "Was naming body parts. Now the child covers one part, guesses and tests.",
+  "evidence": [
+   "Children should investigate and explain what they see, with an adult guiding",
+   "Investigating works better with guidance than alone"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "No study of this skill found, only of the teaching method.",
+  "findings": [
+   "nas",
+   "inq"
+  ],
+  "teacher_name": "Rory the Robin"
+ },
+ {
+  "land": "Discovery Grove",
+  "subject": "Science",
+  "place": "Needs Garden",
+  "grade": "5",
+  "skill": "follow energy and matter from the sun through a food web",
+  "id": "life.food_web",
+  "wa": [
+   "S.5.PS3.1",
+   "S.5.LS1.1",
+   "S.5.LS2.1"
+  ],
+  "national": [
+   "5-PS3-1",
+   "5-LS1-1",
+   "5-LS2-1"
+  ],
+  "status": "New",
+  "teacher": "dottie",
+  "board": "Sort-and-link cards",
+  "builds_on": null,
+  "animal_does": "climbs the arrows from the sun to a leaf to a tiny aphid, and points to herself as the next one",
+  "child_thinks": "What happens if the plants are gone?",
+  "research_check": "Changed",
+  "change": "Builds the food web, removes one part, then predicts.",
+  "evidence": [
+   "Children often watch one animal and miss effects that travel through the food web"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "Small study, or no comparison group.",
+  "findings": [
+   "food"
+  ],
+  "teacher_name": "Dottie the Ladybug"
+ },
+ {
+  "land": "Tinker Canyon",
+  "subject": "Science",
+  "place": "Push Park",
+  "grade": "K",
+  "skill": "pushes and pulls, hard and soft",
+  "id": "science.phys.push_pull",
+  "wa": [
+   "S.K.PS2.1",
+   "S.K.PS2.2"
+  ],
+  "national": [
+   "K-PS2-1",
+   "K-PS2-2"
+  ],
+  "status": "Designed, not built",
+  "teacher": "bruno",
+  "board": "Test bench",
+  "builds_on": null,
+  "animal_does": "pushes the cart with his big horns, soft and then hard",
+  "child_thinks": "Will a harder push go further?",
+  "research_check": "Changed",
+  "change": "Guess first, then test.",
+  "evidence": [
+   "Project units on adaptation, forces, living things in a place, and weather raised science scores"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "Studied mostly at other ages.",
+  "findings": [
+   "pbl"
+  ],
+  "teacher_name": "Bruno the Bighorn"
+ },
+ {
+  "land": "Tinker Canyon",
+  "subject": "Science",
+  "place": "Warm Ledge",
+  "grade": "K",
+  "skill": "how the sun warms things, and making shade",
+  "id": "science.phys.sun_warmth",
+  "wa": [
+   "S.K.PS3.1",
+   "S.K.PS3.2"
+  ],
+  "national": [
+   "K-PS3-1",
+   "K-PS3-2"
+  ],
+  "status": "Designed, not built",
+  "teacher": "sunny",
+  "board": "Test bench",
+  "builds_on": null,
+  "animal_does": "lifts one foot, then another, off the hot rock, then opens an umbrella for shade",
+  "child_thinks": "Which rock will be warmer?",
+  "research_check": "Changed",
+  "change": "Guess first. Adds a try-it-at-home card.",
+  "evidence": [
+   "Children should investigate and explain what they see, with an adult guiding",
+   "Investigating works better with guidance than alone"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "No study of this skill found, only of the teaching method.",
+  "findings": [
+   "nas",
+   "inq"
+  ],
+  "teacher_name": "Sunny the Lizard"
+ },
+ {
+  "land": "Tinker Canyon",
+  "subject": "Science",
+  "place": "Glow Cave",
+  "grade": "1",
+  "skill": "what light does when things block it",
+  "id": "science.phys.light",
+  "wa": [
+   "S.1.PS4.2",
+   "S.1.PS4.3"
+  ],
+  "national": [
+   "1-PS4-2",
+   "1-PS4-3"
+  ],
+  "status": "Designed, not built",
+  "teacher": "ringo",
+  "board": "Test bench",
+  "builds_on": null,
+  "animal_does": "peers at the lantern with his big night eyes through glass, then paper, then wood",
+  "child_thinks": "Which one will let the light through?",
+  "research_check": "Changed",
+  "change": "Guess first, then test each.",
+  "evidence": [
+   "Classrooms from kindergarten to 4th grade learned about light and shadow by testing it"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "Small study, or no comparison group.",
+  "findings": [
+   "lightc"
+  ],
+  "teacher_name": "Ringo the Ringtail"
+ },
+ {
+  "land": "Tinker Canyon",
+  "subject": "Science",
+  "place": "Drum Hollow",
+  "grade": "1",
+  "skill": "how shaking makes sound, and sending a message",
+  "id": "science.phys.sound",
+  "wa": [
+   "S.1.PS4.1",
+   "S.1.PS4.4"
+  ],
+  "national": [
+   "1-PS4-1",
+   "1-PS4-4"
+  ],
+  "status": "Designed, not built",
+  "teacher": "tucker",
+  "board": "Test bench",
+  "builds_on": null,
+  "animal_does": "drums, then touches the shaking drum skin",
+  "child_thinks": "What do you feel when it's loud?",
+  "research_check": "Changed",
+  "change": "Guess first. Adds a try-it-at-home card.",
+  "evidence": [
+   "Children should investigate and explain what they see, with an adult guiding",
+   "Investigating works better with guidance than alone"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "No study of this skill found, only of the teaching method.",
+  "findings": [
+   "nas",
+   "inq"
+  ],
+  "teacher_name": "Tucker the Woodpecker"
+ },
+ {
+  "land": "Tinker Canyon",
+  "subject": "Science",
+  "place": "Materials Market",
+  "grade": "2",
+  "skill": "test materials, rebuild things, heat and cool, waste less",
+  "id": "science.matter.properties",
+  "wa": [
+   "S.2.PS1.1",
+   "S.2.PS1.2",
+   "S.2.PS1.3",
+   "S.2.PS1.4",
+   "S.2.ESE.1"
+  ],
+  "national": [
+   "2-PS1-1",
+   "2-PS1-2",
+   "2-PS1-3",
+   "2-PS1-4"
+  ],
+  "status": "Designed, not built",
+  "teacher": "patch",
+  "board": "Test bench",
+  "builds_on": null,
+  "animal_does": "nibbles, bends and wets each piece from his pile to see which holds up",
+  "child_thinks": "Which is best for a raincoat? What was your test?",
+  "research_check": "Kept",
+  "change": "",
+  "evidence": [
+   "Testing a set of objects that differ in only a couple of ways made later guesses better",
+   "Children can be taught to run a fair test"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "cubes",
+   "cvs"
+  ],
+  "teacher_name": "Patch the Pack Rat"
+ },
+ {
+  "land": "Tinker Canyon",
+  "subject": "Science",
+  "place": "Push Park",
+  "grade": "3",
+  "skill": "balanced forces, predicting motion, magnets",
+  "id": "phys.forces_magnets",
+  "wa": [
+   "S.3.PS2.1",
+   "S.3.PS2.2",
+   "S.3.PS2.3",
+   "S.3.PS2.4"
+  ],
+  "national": [
+   "3-PS2-1",
+   "3-PS2-2",
+   "3-PS2-3",
+   "3-PS2-4"
+  ],
+  "status": "New",
+  "teacher": "bruno",
+  "board": "Test bench",
+  "builds_on": null,
+  "animal_does": "lowers his horns and pushes back just as hard as the child pushes",
+  "child_thinks": "What will happen if both push the same?",
+  "research_check": "Changed",
+  "change": "Guess first, and change one thing at a time.",
+  "evidence": [
+   "Project units on adaptation, forces, living things in a place, and weather raised science scores"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "pbl"
+  ],
+  "teacher_name": "Bruno the Bighorn"
+ },
+ {
+  "land": "Tinker Canyon",
+  "subject": "Science",
+  "place": "Drum Hollow",
+  "grade": "4",
+  "skill": "energy on the move: speed, crashes, currents, saving energy",
+  "id": "phys.energy",
+  "wa": [
+   "S.4.PS3.1",
+   "S.4.PS3.2",
+   "S.4.PS3.3",
+   "S.4.PS3.4",
+   "S.4.ESE.1"
+  ],
+  "national": [
+   "4-PS3-1",
+   "4-PS3-2",
+   "4-PS3-3",
+   "4-PS3-4"
+  ],
+  "status": "New",
+  "teacher": "tucker",
+  "board": "Test bench",
+  "builds_on": null,
+  "animal_does": "knocks one ball with his beak so that it rolls into another",
+  "child_thinks": "Where did the ball's energy go?",
+  "research_check": "Changed",
+  "change": "Guess first, and change one thing at a time.",
+  "evidence": [
+   "Light and energy lessons joined with reading and writing raised science understanding more",
+   "Children can be taught to run a fair test"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "light4",
+   "cvs"
+  ],
+  "teacher_name": "Tucker the Woodpecker"
+ },
+ {
+  "land": "Tinker Canyon",
+  "subject": "Science",
+  "place": "Glow Cave",
+  "grade": "4",
+  "skill": "waves, how we see, and codes that carry a message",
+  "id": "phys.waves",
+  "wa": [
+   "S.4.PS4.1",
+   "S.4.PS4.2",
+   "S.4.PS4.3"
+  ],
+  "national": [
+   "4-PS4-1",
+   "4-PS4-2",
+   "4-PS4-3"
+  ],
+  "status": "New",
+  "teacher": "ringo",
+  "board": "Test bench",
+  "builds_on": null,
+  "animal_does": "waves his long ringed tail to send a ripple, then blinks a code with his big eyes",
+  "child_thinks": "Which code would be easier to read?",
+  "research_check": "Changed",
+  "change": "The child designs a code, tests it and fixes it.",
+  "evidence": [
+   "Light and energy lessons joined with reading and writing raised science understanding more"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "light4"
+  ],
+  "teacher_name": "Ringo the Ringtail"
+ },
+ {
+  "land": "Tinker Canyon",
+  "subject": "Science",
+  "place": "Materials Market",
+  "grade": "5",
+  "skill": "tiny particles, mixing, and why the weight stays the same",
+  "id": "matter.particles",
+  "wa": [
+   "S.5.PS1.1",
+   "S.5.PS1.2",
+   "S.5.PS1.3",
+   "S.5.PS1.4"
+  ],
+  "national": [
+   "5-PS1-1",
+   "5-PS1-2",
+   "5-PS1-3",
+   "5-PS1-4"
+  ],
+  "status": "New",
+  "teacher": "patch",
+  "board": "Test bench",
+  "builds_on": null,
+  "animal_does": "gathers every last crumb into the bowl, the way a pack rat collects things, then weighs it again",
+  "child_thinks": "Will it weigh more, less or the same?",
+  "research_check": "Changed",
+  "change": "Guess first, then explain with the tiny-particle picture.",
+  "evidence": [
+   "Weighing water before and after freezing pushed 5th graders to improve their particle drawings",
+   "Even kindergartners can start to use simple particle pictures"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "Small study, or no comparison group.",
+  "findings": [
+   "part5",
+   "partk"
+  ],
+  "teacher_name": "Patch the Pack Rat"
+ },
+ {
+  "land": "Rainy Wetlands",
+  "subject": "Science",
+  "place": "Weather Tower",
+  "grade": "K",
+  "skill": "watch the weather and get ready for storms",
+  "id": "science.earth.weather",
+  "wa": [
+   "S.K.ESS2.1",
+   "S.K.ESS3.2"
+  ],
+  "national": [
+   "K-ESS2-1",
+   "K-ESS3-2"
+  ],
+  "status": "Designed, not built",
+  "teacher": "hattie",
+  "board": "Graph board",
+  "builds_on": null,
+  "animal_does": "stretches up her long neck to check the sky, then spreads her wings overhead like an umbrella",
+  "child_thinks": "What do you think tomorrow will be like?",
+  "research_check": "Changed",
+  "change": "Records real weather outside, then predicts.",
+  "evidence": [
+   "Project units on adaptation, forces, living things in a place, and weather raised science scores"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "Studied mostly at other ages.",
+  "findings": [
+   "pbl"
+  ],
+  "teacher_name": "Hattie the Heron"
+ },
+ {
+  "land": "Rainy Wetlands",
+  "subject": "Science",
+  "place": "Clean-Up Creek",
+  "grade": "K",
+  "skill": "care for land and water",
+  "id": "science.earth.care",
+  "wa": [
+   "S.K.ESS3.3",
+   "S.K.ESE.1"
+  ],
+  "national": [
+   "K-ESS3-3"
+  ],
+  "status": "Designed, not built",
+  "teacher": "newton",
+  "board": "Sorting baskets",
+  "builds_on": null,
+  "animal_does": "sorts litter with his trunk",
+  "child_thinks": "What would happen if nobody did this?",
+  "research_check": "Changed",
+  "change": "Adds a cause and effect step after sorting.",
+  "evidence": [
+   "Children should investigate and explain what they see, with an adult guiding",
+   "Investigating works better with guidance than alone"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "No study of this skill found, only of the teaching method.",
+  "findings": [
+   "nas",
+   "inq"
+  ],
+  "teacher_name": "Newton the Elephant"
+ },
+ {
+  "land": "Rainy Wetlands",
+  "subject": "Science",
+  "place": "Sun & Moon Hill",
+  "grade": "1",
+  "skill": "how daylight changes through the year",
+  "id": "science.earth.daylight",
+  "wa": [
+   "S.1.ESS1.2"
+  ],
+  "national": [
+   "1-ESS1-2"
+  ],
+  "status": "Designed, not built",
+  "teacher": "moss",
+  "board": "Graph board",
+  "builds_on": null,
+  "animal_does": "stretches his neck up high for the summer sun and keeps it low for the winter sun",
+  "child_thinks": "Will it be dark at dinner in winter?",
+  "research_check": "Changed",
+  "change": "Guess first, then check the record.",
+  "evidence": [
+   "Linking an Earth model to what children see from the ground helped them explain day and night",
+   "Children learned moon patterns and their cause with sky software and guided questions"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "Studied mostly at other ages.",
+  "findings": [
+   "day",
+   "moon"
+  ],
+  "teacher_name": "Moss the Turtle"
+ },
+ {
+  "land": "Rainy Wetlands",
+  "subject": "Science",
+  "place": "Water Map Bay",
+  "grade": "2",
+  "skill": "map the land and find where water is",
+  "id": "science.earth.water_maps",
+  "wa": [
+   "S.2.ESS2.2",
+   "S.2.ESS2.3"
+  ],
+  "national": [
+   "2-ESS2-2",
+   "2-ESS2-3"
+  ],
+  "status": "Designed, not built",
+  "teacher": "zip",
+  "board": "Map and layers",
+  "builds_on": null,
+  "animal_does": "flies over the map and hovers where the child thinks there's water",
+  "child_thinks": "Which way would the river flow?",
+  "research_check": "Changed",
+  "change": "Guess the flow from the map before the water runs.",
+  "evidence": [
+   "Children read a map better when they wrote down the clues they used"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "Studied mostly at other ages.",
+  "findings": [
+   "map"
+  ],
+  "teacher_name": "Zip the Dragonfly"
+ },
+ {
+  "land": "Rainy Wetlands",
+  "subject": "Science",
+  "place": "Washaway Banks",
+  "grade": "2",
+  "skill": "fast and slow changes, and stopping the bank washing away",
+  "id": "science.earth.erosion",
+  "wa": [
+   "S.2.ESS1.1",
+   "S.2.ESS2.1"
+  ],
+  "national": [
+   "2-ESS1-1",
+   "2-ESS2-1"
+  ],
+  "status": "Designed, not built",
+  "teacher": "benny",
+  "board": "Map and layers",
+  "builds_on": null,
+  "animal_does": "packs sticks and mud into a wall with his front paws, then lets the water come",
+  "child_thinks": "Which wall will hold? What did you change?",
+  "research_check": "Changed",
+  "change": "Guess, test two, and change one thing at a time.",
+  "evidence": [
+   "Children can be taught to run a fair test",
+   "Children should investigate and explain what they see, with an adult guiding"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "No study of this skill found, only of the teaching method.",
+  "findings": [
+   "cvs",
+   "nas"
+  ],
+  "teacher_name": "Benny the Beaver"
+ },
+ {
+  "land": "Rainy Wetlands",
+  "subject": "Science",
+  "place": "Weather Tower",
+  "grade": "3",
+  "skill": "weather by season, climates of the world, storm-proof designs",
+  "id": "earth.climate",
+  "wa": [
+   "S.3.ESS2.1",
+   "S.3.ESS2.2",
+   "S.3.ESS3.1"
+  ],
+  "national": [
+   "3-ESS2-1",
+   "3-ESS2-2",
+   "3-ESS3-1"
+  ],
+  "status": "New",
+  "teacher": "hattie",
+  "board": "Graph board",
+  "builds_on": null,
+  "animal_does": "wades along a year of weather on her long legs, one slow step for each month",
+  "child_thinks": "Which place is this, going by its weather?",
+  "research_check": "Changed",
+  "change": "Uses a year of weather as clues.",
+  "evidence": [
+   "Project units on adaptation, forces, living things in a place, and weather raised science scores"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "pbl"
+  ],
+  "teacher_name": "Hattie the Heron"
+ },
+ {
+  "land": "Rainy Wetlands",
+  "subject": "Science",
+  "place": "Washaway Banks",
+  "grade": "4",
+  "skill": "rock layers, erosion, maps of Earth, fuels, staying safe",
+  "id": "earth.landscape",
+  "wa": [
+   "S.4.ESS1.1",
+   "S.4.ESS2.1",
+   "S.4.ESS2.2",
+   "S.4.ESS3.1",
+   "S.4.ESS3.2"
+  ],
+  "national": [
+   "4-ESS1-1",
+   "4-ESS2-1",
+   "4-ESS2-2",
+   "4-ESS3-1",
+   "4-ESS3-2"
+  ],
+  "status": "New",
+  "teacher": "benny",
+  "board": "Map and layers",
+  "builds_on": null,
+  "animal_does": "digs down through the rock layers",
+  "child_thinks": "Which layer is oldest? How do you know?",
+  "research_check": "Changed",
+  "change": "Picks the story that fits the clues.",
+  "evidence": [
+   "Children should investigate and explain what they see, with an adult guiding",
+   "Investigating works better with guidance than alone"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "No study of this skill found, only of the teaching method.",
+  "findings": [
+   "nas",
+   "inq"
+  ],
+  "teacher_name": "Benny the Beaver"
+ },
+ {
+  "land": "Rainy Wetlands",
+  "subject": "Science",
+  "place": "Water Map Bay",
+  "grade": "5",
+  "skill": "where Earth's water is, and how air, water, rock and life connect",
+  "id": "earth.systems",
+  "wa": [
+   "S.5.ESS2.1",
+   "S.5.ESS2.2"
+  ],
+  "national": [
+   "5-ESS2-1",
+   "5-ESS2-2"
+  ],
+  "status": "New",
+  "teacher": "zip",
+  "board": "Map and layers",
+  "builds_on": null,
+  "animal_does": "skims low over all of Earth's water, then touches one toe to the part the child thinks we could drink",
+  "child_thinks": "How much of it could we drink?",
+  "research_check": "Changed",
+  "change": "Guess first. Usually a surprise.",
+  "evidence": [
+   "Children should investigate and explain what they see, with an adult guiding",
+   "Investigating works better with guidance than alone"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "No study of this skill found, only of the teaching method.",
+  "findings": [
+   "nas",
+   "inq"
+  ],
+  "teacher_name": "Zip the Dragonfly"
+ },
+ {
+  "land": "Rainy Wetlands",
+  "subject": "Science",
+  "place": "Clean-Up Creek",
+  "grade": "5",
+  "skill": "how people help keep air and water clean",
+  "id": "earth.care_5",
+  "wa": [
+   "S.5.ESS3.1",
+   "S.5.ESE.1"
+  ],
+  "national": [
+   "5-ESS3-1"
+  ],
+  "status": "New",
+  "teacher": "newton",
+  "board": "Graph board",
+  "builds_on": null,
+  "animal_does": "draws water up his trunk and squirts it into a clear cup to see how clean it is",
+  "child_thinks": "Which plan helps most? What's your proof?",
+  "research_check": "Changed",
+  "change": "Compares two plans with creek results, then backs one.",
+  "evidence": [
+   "Lessons about climate raise knowledge, but most studies are with older students"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "Studied mostly at other ages.",
+  "findings": [
+   "env"
+  ],
+  "teacher_name": "Newton the Elephant"
+ },
+ {
+  "land": "Jungle",
+  "subject": "Math",
+  "place": "Jaguar Rocks",
+  "grade": "4",
+  "skill": "tell \"6 more\" from \"6 times as many\"",
+  "id": "compare.more_or_times",
+  "wa": [
+   "M.4.Q.OA.2"
+  ],
+  "national": [
+   "4.OA.2"
+  ],
+  "status": "New",
+  "teacher": "sage",
+  "board": "Quick look, compare",
+  "builds_on": "stories.multistep",
+  "animal_does": "presses a row of paw prints, then the same row again and again",
+  "child_thinks": "Is it more by adding, or by times? How can you tell?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Teaching one kind of story problem at a time, then mixing them, helps",
+   "Objects, then pictures, then numbers help children learn whole numbers and fractions"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_story",
+   "m_rep"
+  ],
+  "teacher_name": "Sage the Jaguar"
+ },
+ {
+  "land": "Jungle",
+  "subject": "Math",
+  "place": "Jaguar Rocks",
+  "grade": "5",
+  "skill": "tell which decimal is bigger, like 0.7 or 0.65",
+  "id": "decimals.compare",
+  "wa": [
+   "M.5.Q.NBT.3"
+  ],
+  "national": [
+   "5.NBT.3"
+  ],
+  "status": "New",
+  "teacher": "sage",
+  "board": "Quick look, compare",
+  "builds_on": "place_value.decimals",
+  "animal_does": "creeps up to the two numbers and pounces on the tenths first",
+  "child_thinks": "Does a longer decimal always mean a bigger number?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Comparing a wrong decimal answer with a right one beat seeing two right ones"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "wrong"
+  ],
+  "teacher_name": "Sage the Jaguar"
+ },
+ {
+  "land": "Jungle",
+  "subject": "Math",
+  "place": "Hammock Hollow",
+  "grade": "1",
+  "skill": "swap and regroup numbers to make adding easier",
+  "id": "operations.regroup_add",
+  "wa": [
+   "M.1.Q.OA.3"
+  ],
+  "national": [
+   "1.OA.3"
+  ],
+  "status": "New",
+  "teacher": "zen",
+  "board": "Number bond",
+  "builds_on": "fluency.make_ten",
+  "animal_does": "reaches one long arm across and slowly swings two coconuts over to the other side",
+  "child_thinks": "Which two would you add first, and why?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Objects, then pictures, then numbers help children learn whole numbers and fractions"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_rep"
+  ],
+  "teacher_name": "Zen the Sloth"
+ },
+ {
+  "land": "Jungle",
+  "subject": "Math",
+  "place": "Hammock Hollow",
+  "grade": "4",
+  "skill": "break a fraction into parts in more than one way",
+  "id": "fractions.decompose",
+  "wa": [
+   "M.4.R.NF.3"
+  ],
+  "national": [
+   "4.NF.3"
+  ],
+  "status": "New",
+  "teacher": "zen",
+  "board": "Number bond, fraction bars",
+  "builds_on": "fractions.unit",
+  "animal_does": "hooks the pieces of a coconut shell on her long claws, then moves one piece to her other hand",
+  "child_thinks": "Can you split it another way and still have the same amount?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Show why fraction steps work before practicing them",
+   "Objects, then pictures, then numbers help children learn whole numbers and fractions"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "frwhy",
+   "m_rep"
+  ],
+  "teacher_name": "Zen the Sloth"
+ },
+ {
+  "land": "Jungle",
+  "subject": "Math",
+  "place": "Butterfly Meadow",
+  "grade": "3",
+  "skill": "guess and weigh in grams and kilograms",
+  "id": "measurement.weight_units",
+  "wa": [
+   "M.3.DA.MD.2"
+  ],
+  "national": [
+   "3.MD.2"
+  ],
+  "status": "New",
+  "teacher": "journey",
+  "board": "Seesaw scale",
+  "builds_on": "measurement.compare_weight",
+  "animal_does": "touches down so lightly that the pan barely dips, as if only a gram had landed",
+  "child_thinks": "Is it closer to a paper clip or to a big book?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Children build an idea of a unit slowly, by grouping units and changing their size"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "No study of this skill found, only of the teaching method.",
+  "findings": [
+   "unit"
+  ],
+  "teacher_name": "Journey the Butterfly"
+ },
+ {
+  "land": "Jungle",
+  "subject": "Math",
+  "place": "Butterfly Meadow",
+  "grade": "5",
+  "skill": "find mystery weights on a hanging balance",
+  "id": "equality.mystery_weights",
+  "wa": [
+   "M.5.R.OA.2"
+  ],
+  "national": [
+   "5.OA.2"
+  ],
+  "status": "New",
+  "teacher": "journey",
+  "board": "Seesaw scale",
+  "builds_on": "equality.times_unknown",
+  "animal_does": "flutters in the middle and lifts one matching flower off each side once the child picks them, so the balance stays level",
+  "child_thinks": "What could you take off both sides and keep it level?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "After six lessons with a hanging balance, more children solved for unknowns: 44% right at first, 77% at the end",
+   "Lessons on what the equals sign means beat practice alone, and carried over to new problems"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "Small study, or no comparison group.",
+  "findings": [
+   "mobile",
+   "icue"
+  ],
+  "teacher_name": "Journey the Butterfly"
+ },
+ {
+  "land": "Jungle",
+  "subject": "Math",
+  "place": "Parrot Perch",
+  "grade": "3",
+  "skill": "picture what a shape looks like after a turn or a flip",
+  "id": "ready.turn_flip",
+  "wa": [],
+  "national": [],
+  "status": "New, getting ready",
+  "teacher": "echo",
+  "board": "Shape and angle board",
+  "builds_on": "geometry.position",
+  "animal_does": "turns upside down on the branch, then holds still",
+  "child_thinks": "What will it look like after a half turn?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "A few minutes of on-screen practice turning shapes improved that skill, and missing-number problems a little",
+   "Practice moving and fitting shapes lifts math a little, and real objects work better than screens"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "rot8",
+   "spat"
+  ],
+  "teacher_name": "Echo the Parrot"
+ },
+ {
+  "land": "Jungle",
+  "subject": "Math",
+  "place": "Parrot Perch",
+  "grade": "5",
+  "skill": "picture a cube building from the top, front and side, and count the hidden cubes",
+  "id": "volume.views",
+  "wa": [
+   "M.5.SR.MD.4"
+  ],
+  "national": [
+   "5.MD.4"
+  ],
+  "status": "New",
+  "teacher": "echo",
+  "board": "Ice-cube stack",
+  "builds_on": "volume.cubes",
+  "animal_does": "climbs the building with her beak and feet to look down from the top, then climbs down to look from the front and the side",
+  "child_thinks": "How many cubes can't you see?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Ten weeks of lessons on turning, viewing and picturing shapes raised spatial skill more than regular math class"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "spat36"
+  ],
+  "teacher_name": "Echo the Parrot"
+ },
+ {
+  "land": "Reef",
+  "subject": "Math",
+  "place": "Shell Beach",
+  "grade": "2",
+  "skill": "make up a story for a number sentence",
+  "id": "stories.make_up",
+  "wa": [
+   "M.2.R.OA.1"
+  ],
+  "national": [
+   "2.OA.1"
+  ],
+  "status": "New",
+  "teacher": "shelly",
+  "board": "Picture story",
+  "builds_on": "operations.story_problems_20",
+  "animal_does": "ducks into her shell, then pops out with the next part of the story",
+  "child_thinks": "What question could this number sentence answer?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Teaching people to make up their own math problems makes them better at it (0.72)",
+   "Teaching one kind of story problem at a time, then mixing them, helps"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "The studies mix ages, from kindergarten to teachers.",
+  "findings": [
+   "pose",
+   "m_story"
+  ],
+  "teacher_name": "Shelly the Hermit Crab"
+ },
+ {
+  "land": "Reef",
+  "subject": "Math",
+  "place": "Shell Beach",
+  "grade": "4",
+  "skill": "estimate first, then check if a story's answer makes sense",
+  "id": "stories.makes_sense",
+  "wa": [
+   "M.4.Q.OA.3"
+  ],
+  "national": [
+   "4.OA.3"
+  ],
+  "status": "New",
+  "teacher": "shelly",
+  "board": "Picture story",
+  "builds_on": "stories.times_divide",
+  "animal_does": "feels an empty shell with her claws to see if it's about the right size before she climbs in",
+  "child_thinks": "Is that answer about right, or way off?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Checking your own work as you solve helps",
+   "Teaching one kind of story problem at a time, then mixing them, helps"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "check",
+   "m_story"
+  ],
+  "teacher_name": "Shelly the Hermit Crab"
+ },
+ {
+  "land": "Reef",
+  "subject": "Math",
+  "place": "Octopus Cave",
+  "grade": "2",
+  "skill": "guess where a number belongs on an empty line to 1,000",
+  "id": "number_sense.empty_line",
+  "wa": [
+   "M.2.Q.MD.6"
+  ],
+  "national": [
+   "2.MD.6"
+  ],
+  "status": "New",
+  "teacher": "inky",
+  "board": "Number line",
+  "builds_on": "place_value.hundreds",
+  "animal_does": "stretches one arm to each end of the line",
+  "child_thinks": "What number is in the middle? Is yours before it or after it?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Showing children how far off their guess was fixed their whole number line to 1,000, often after one try",
+   "Number lines help children compare and work with numbers"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "line2",
+   "m_line"
+  ],
+  "teacher_name": "Inky the Octopus"
+ },
+ {
+  "land": "Reef",
+  "subject": "Math",
+  "place": "Octopus Cave",
+  "grade": "5",
+  "skill": "guess where fractions belong on an empty line, and use one half to judge",
+  "id": "fractions.empty_line",
+  "wa": [
+   "M.5.Q.NF.2"
+  ],
+  "national": [
+   "5.NF.2"
+  ],
+  "status": "New",
+  "teacher": "inky",
+  "board": "Fraction line",
+  "builds_on": "fractions.number_line",
+  "animal_does": "holds the ends of the line and ties a knot at one half",
+  "child_thinks": "Is it more or less than one half? How do you know?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Under 15 minutes of a game that places fractions on a number line cut errors from 18% to 10%. Practice without feedback did not",
+   "Number lines help children compare and work with numbers"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "frgame",
+   "m_line"
+  ],
+  "teacher_name": "Inky the Octopus"
+ },
+ {
+  "land": "Sky Isles",
+  "subject": "Math",
+  "place": "Balloon Port",
+  "grade": "3",
+  "skill": "jump by equal steps to find times facts",
+  "id": "multiplication.equal_jumps",
+  "wa": [
+   "M.3.Q.OA.7"
+  ],
+  "national": [
+   "3.OA.7"
+  ],
+  "status": "New",
+  "teacher": "hummy",
+  "board": "Number line",
+  "builds_on": "skip_count.fives_tens",
+  "animal_does": "hovers over each landing spot as the balloon hops",
+  "child_thinks": "Which fact you know gets you close?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Number lines help children compare and work with numbers",
+   "Short practice rounds after a strategy is taught build quick, correct facts. The studies used a clock"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_line",
+   "m_flu"
+  ],
+  "teacher_name": "Hummy the Hummingbird"
+ },
+ {
+  "land": "Sky Isles",
+  "subject": "Math",
+  "place": "Balloon Port",
+  "grade": "5",
+  "skill": "find how many fourths fit in 3, by jumping",
+  "id": "fractions.how_many_fit",
+  "wa": [
+   "M.5.Q.NF.7"
+  ],
+  "national": [
+   "5.NF.7"
+  ],
+  "status": "New",
+  "teacher": "hummy",
+  "board": "Fraction line",
+  "builds_on": "fractions.like_ops",
+  "animal_does": "darts ahead in small jumps of the same size",
+  "child_thinks": "Why is the answer bigger than 3?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Show why fraction steps work before practicing them",
+   "Number lines help children compare and work with numbers"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "frwhy",
+   "m_line"
+  ],
+  "teacher_name": "Hummy the Hummingbird"
+ },
+ {
+  "land": "Savanna",
+  "subject": "Math",
+  "place": "Waterhole",
+  "grade": "2",
+  "skill": "make equal groups and add them up",
+  "id": "multiplication.add_groups",
+  "wa": [
+   "M.2.SR.OA.4"
+  ],
+  "national": [
+   "2.OA.4"
+  ],
+  "status": "New",
+  "teacher": "gigi",
+  "board": "Compare",
+  "builds_on": "ready.equal_groups",
+  "animal_does": "bends down and nudges each group to the same size",
+  "child_thinks": "What happens to the total if one more group comes?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Objects, then pictures, then numbers help children learn whole numbers and fractions"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "m_rep"
+  ],
+  "teacher_name": "Gigi the Giraffe"
+ },
+ {
+  "land": "Savanna",
+  "subject": "Math",
+  "place": "Waterhole",
+  "grade": "5",
+  "skill": "share when it doesn't come out even: 3 melons for 4 friends",
+  "id": "fractions.fair_share_leftover",
+  "wa": [
+   "M.5.Q.NF.3"
+  ],
+  "national": [
+   "5.NF.3"
+  ],
+  "status": "New",
+  "teacher": "gigi",
+  "board": "Fraction bars",
+  "builds_on": "division.share_group",
+  "animal_does": "stretches her long neck to each friend in turn with an equal piece of every melon",
+  "child_thinks": "Does each friend get more or less than one melon?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Fair sharing is a good way into fractions",
+   "Show why fraction steps work before practicing them"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "The federal guide rates its own evidence thin here.",
+  "findings": [
+   "share",
+   "frwhy"
+  ],
+  "teacher_name": "Gigi the Giraffe"
+ },
+ {
+  "land": "Word Waterfall",
+  "subject": "Reading",
+  "place": "Sound Pools",
+  "grade": "2",
+  "skill": "hear a long or short vowel, then pick its spelling",
+  "id": "spelling.long_short",
+  "wa": [
+   "ELA.2.R.3b",
+   "ELA.2.L.5b"
+  ],
+  "national": [],
+  "status": "New",
+  "teacher": "paddle",
+  "board": "Sound board",
+  "builds_on": "reading.phon.vowels",
+  "animal_does": "glides a long way for a long vowel and just plops in for a short one",
+  "child_thinks": "What in the spelling tells you the vowel is long?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Sounding out, word parts and building words help children read",
+   "Teaching spelling directly helps children spell (0.54)"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "dec",
+   "spell"
+  ],
+  "teacher_name": "Paddle the Platypus"
+ },
+ {
+  "land": "Word Waterfall",
+  "subject": "Reading",
+  "place": "Sound Pools",
+  "grade": "3",
+  "skill": "add endings: double a letter, drop an e, change y to i",
+  "id": "spelling.endings",
+  "wa": [
+   "ELA.3.R.3b",
+   "ELA.3.L.5b"
+  ],
+  "national": [],
+  "status": "New",
+  "teacher": "paddle",
+  "board": "Word tiles",
+  "builds_on": "spelling.long_short",
+  "animal_does": "tucks one letter tile into her cheek and pushes out the one that takes its place",
+  "child_thinks": "What has to change before \"-ing\" goes on? Why?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Sounding out, word parts and building words help children read",
+   "Teaching spelling directly helps children spell (0.54)"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "dec",
+   "spell"
+  ],
+  "teacher_name": "Paddle the Platypus"
+ },
+ {
+  "land": "Word Waterfall",
+  "subject": "Reading",
+  "place": "Box Bridge",
+  "grade": "2",
+  "skill": "join and split words, like \"rainbow\" and \"can't\"",
+  "id": "words.compounds",
+  "wa": [
+   "ELA.2.R.3h",
+   "ELA.2.L.5g"
+  ],
+  "national": [],
+  "status": "New",
+  "teacher": "sal",
+  "board": "Word tiles",
+  "builds_on": "reading.pa.segment",
+  "animal_does": "leaps from one word to the next and pushes them together",
+  "child_thinks": "Which letters did the little mark take away?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Sounding out, word parts and building words help children read"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "dec"
+  ],
+  "teacher_name": "Sal the Salmon"
+ },
+ {
+  "land": "Word Waterfall",
+  "subject": "Reading",
+  "place": "Box Bridge",
+  "grade": "4",
+  "skill": "join short sentences into one that says it better",
+  "id": "sentences.combine",
+  "wa": [
+   "ELA.4.L.2a",
+   "ELA.4.L.5a"
+  ],
+  "national": [],
+  "status": "New",
+  "teacher": "sal",
+  "board": "Word tiles",
+  "builds_on": "words.compounds",
+  "animal_does": "leaps the gap between two sentences and lands on the joining word the child picks",
+  "child_thinks": "Which joining word fits the meaning: because, but or so?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Teach handwriting, spelling and building sentences until they come easily",
+   "Lessons on joining sentences led to smoother, better and longer essays"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "sent",
+   "sent2"
+  ],
+  "teacher_name": "Sal the Salmon"
+ },
+ {
+  "land": "Alphabet Orchard",
+  "subject": "Reading",
+  "place": "Letter Garden",
+  "grade": "1",
+  "skill": "write letters the easy way and spell common words",
+  "id": "writing.letters_words",
+  "wa": [
+   "ELA.1.L.5a",
+   "ELA.1.L.5c"
+  ],
+  "national": [],
+  "status": "New",
+  "teacher": "bea",
+  "board": "Word tiles",
+  "builds_on": "reading.phon.letter_sound",
+  "animal_does": "flies the path of the letter, then waits",
+  "child_thinks": "Which letters start the same way?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Teach handwriting, spelling and building sentences until they come easily",
+   "Teaching handwriting makes writing clearer (0.59) and smoother (0.63)"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "sent",
+   "hand"
+  ],
+  "teacher_name": "Bea the Honeybee"
+ },
+ {
+  "land": "Alphabet Orchard",
+  "subject": "Reading",
+  "place": "Letter Garden",
+  "grade": "4",
+  "skill": "build a paragraph: main point, reasons, ending",
+  "id": "writing.paragraph",
+  "wa": [
+   "ELA.4.W.4b",
+   "ELA.4.W.4c"
+  ],
+  "national": [],
+  "status": "New",
+  "teacher": "bea",
+  "board": "Story page",
+  "builds_on": "sentences.combine",
+  "animal_does": "sets down the main sentence like the first cell of a honeycomb, then builds the reasons onto it",
+  "child_thinks": "Which sentence doesn't belong here?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Teach children to plan, draft and revise for different purposes"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "The studies had children write whole pieces, not put sentences in place.",
+  "findings": [
+   "write"
+  ],
+  "teacher_name": "Bea the Honeybee"
+ },
+ {
+  "land": "Alphabet Orchard",
+  "subject": "Reading",
+  "place": "Vowel Switch",
+  "grade": "2",
+  "skill": "read vowels that change sound, like \"ar\", \"oi\" and \"ow\"",
+  "id": "reading.phon.vowel_r",
+  "wa": [
+   "ELA.2.R.3a",
+   "ELA.2.R.3c"
+  ],
+  "national": [],
+  "status": "New",
+  "teacher": "hazel",
+  "board": "Word tiles",
+  "builds_on": "reading.phon.vowels",
+  "animal_does": "curls up around two letters, then uncurls to show the new sound they make",
+  "child_thinks": "Does \"ow\" say what it says in \"cow\" or in \"snow\"?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Sounding out, word parts and building words help children read"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "dec"
+  ],
+  "teacher_name": "Hazel the Hedgehog"
+ },
+ {
+  "land": "Alphabet Orchard",
+  "subject": "Reading",
+  "place": "Vowel Switch",
+  "grade": "3",
+  "skill": "try the other vowel sound until it makes a real word",
+  "id": "reading.phon.flex",
+  "wa": [
+   "ELA.3.R.3b"
+  ],
+  "national": [],
+  "status": "New",
+  "teacher": "hazel",
+  "board": "Word tiles",
+  "builds_on": "reading.phon.vowel_r",
+  "animal_does": "rolls back over the switch to try the other sound",
+  "child_thinks": "That isn't a word I know. What else could this letter say?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Children taught to fix a word that came out wrong read more odd words, including some new ones",
+   "Sounding out, word parts and building words help children read"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "Studied mostly at other ages.",
+  "findings": [
+   "flex",
+   "dec"
+  ],
+  "teacher_name": "Hazel the Hedgehog"
+ },
+ {
+  "land": "Alphabet Orchard",
+  "subject": "Reading",
+  "place": "Digraph Docks",
+  "grade": "2",
+  "skill": "read letter teams with a quiet letter, like \"kn\", \"wr\" and \"igh\"",
+  "id": "reading.phon.silent",
+  "wa": [
+   "ELA.2.R.3a"
+  ],
+  "national": [],
+  "status": "New",
+  "teacher": "dabble",
+  "board": "Word tiles",
+  "builds_on": "reading.phon.digraphs",
+  "animal_does": "paddles along without a sound, then lifts a wing to his beak at the letter the child says is quiet",
+  "child_thinks": "Which letter is keeping quiet?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Sounding out, word parts and building words help children read"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "dec"
+  ],
+  "teacher_name": "Dabble the Duck"
+ },
+ {
+  "land": "Alphabet Orchard",
+  "subject": "Reading",
+  "place": "Digraph Docks",
+  "grade": "3",
+  "skill": "read and spell endings like \"-tion\" and \"-ture\"",
+  "id": "words.endings_3",
+  "wa": [
+   "ELA.3.R.3c",
+   "ELA.3.L.5b"
+  ],
+  "national": [],
+  "status": "New",
+  "teacher": "dabble",
+  "board": "Word tiles",
+  "builds_on": "reading.phon.affixes_2",
+  "animal_does": "swims across with the whole ending bobbing along behind him",
+  "child_thinks": "What does the ending do to the word?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Sounding out, word parts and building words help children read",
+   "Word part lessons helped spelling (0.38) and reading (0.27) right after teaching"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "dec",
+   "morph"
+  ],
+  "teacher_name": "Dabble the Duck"
+ },
+ {
+  "land": "Storybook Town",
+  "subject": "Reading",
+  "place": "Sight Word Stones",
+  "grade": "2",
+  "skill": "read and spell odd words, like \"does\" and \"gone\"",
+  "id": "reading.words.odd_2",
+  "wa": [
+   "ELA.2.R.3f",
+   "ELA.2.R.3i",
+   "ELA.2.L.5c"
+  ],
+  "national": [],
+  "status": "New",
+  "teacher": "penny",
+  "board": "Sound board",
+  "builds_on": "reading.words.sight",
+  "animal_does": "pecks up the sounds one by one like seeds, and leaves the one the child says is odd",
+  "child_thinks": "Which part plays fair, and which part breaks the rule?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "For odd words, sound out the regular part and point out the part that breaks the rule"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "odd"
+  ],
+  "teacher_name": "Penny the Pigeon"
+ },
+ {
+  "land": "Storybook Town",
+  "subject": "Reading",
+  "place": "Sight Word Stones",
+  "grade": "5",
+  "skill": "read a page smoothly, in phrases that sound like talking",
+  "id": "reading.text.fluency_5",
+  "wa": [
+   "ELA.5.R.3c"
+  ],
+  "national": [],
+  "status": "New",
+  "teacher": "penny",
+  "board": "Story page",
+  "builds_on": "reading.text.evidence_3",
+  "animal_does": "struts along the words in groups, head bobbing, and stops at every comma",
+  "child_thinks": "Where would you pause, and why there?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Practice that builds smooth reading, with a purpose, helps"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "The studied children were behind in reading.",
+  "findings": [
+   "flu4"
+  ],
+  "teacher_name": "Penny the Pigeon"
+ },
+ {
+  "land": "Storybook Town",
+  "subject": "Reading",
+  "place": "Act-It-Out Stage",
+  "grade": "1",
+  "skill": "guess what happens next, then check the story",
+  "id": "reading.text.predict",
+  "wa": [
+   "ELA.1.R.4c"
+  ],
+  "national": [],
+  "status": "New",
+  "teacher": "ollie",
+  "board": "Story page",
+  "builds_on": "reading.text.sentences",
+  "animal_does": "plays dead just before the page turns, and opens one eye to see the child's guess",
+  "child_thinks": "What in the story made you think so?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Teaching reading strategies, like guessing ahead and retelling, helps children understand"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "comp"
+  ],
+  "teacher_name": "Ollie the Opossum"
+ },
+ {
+  "land": "Storybook Town",
+  "subject": "Reading",
+  "place": "Act-It-Out Stage",
+  "grade": "2",
+  "skill": "move the pieces to act out what you read",
+  "id": "reading.text.act_out",
+  "wa": [
+   "ELA.2.R.4b",
+   "ELA.2.R.4g"
+  ],
+  "national": [],
+  "status": "New",
+  "teacher": "ollie",
+  "board": "Story page",
+  "builds_on": "reading.text.predict",
+  "animal_does": "carries each character onto the stage on his back, the way a mother opossum carries her babies",
+  "child_thinks": "Who is where now? Did anything change?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Moving toys to act out a story, or picturing it, beat reading it again",
+   "Teaching reading strategies, like guessing ahead and retelling, helps children understand"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "",
+  "findings": [
+   "act",
+   "comp"
+  ],
+  "teacher_name": "Ollie the Opossum"
+ },
+ {
+  "land": "Storybook Town",
+  "subject": "Reading",
+  "place": "Picture Match Market",
+  "grade": "3",
+  "skill": "find the two meanings of a word, like \"bat\" and \"bark\"",
+  "id": "words.two_meanings",
+  "wa": [
+   "ELA.3.R.3e",
+   "ELA.3.L.4b"
+  ],
+  "national": [],
+  "status": "New",
+  "teacher": "roxie",
+  "board": "Word tiles",
+  "builds_on": "reading.words.decode",
+  "animal_does": "lifts two lids at once, one with each quick paw, to show both meanings",
+  "child_thinks": "Which meaning fits this sentence? What told you?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Lessons on words and sentences with two meanings helped children spot them, and helped on one of two reading tests"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "ambig"
+  ],
+  "teacher_name": "Roxie the Raccoon"
+ },
+ {
+  "land": "Storybook Town",
+  "subject": "Reading",
+  "place": "Picture Match Market",
+  "grade": "5",
+  "skill": "work out a new word from the words around it",
+  "id": "words.context",
+  "wa": [
+   "ELA.5.L.3a",
+   "ELA.5.L.4b"
+  ],
+  "national": [],
+  "status": "New",
+  "teacher": "roxie",
+  "board": "Story page",
+  "builds_on": "words.two_meanings",
+  "animal_does": "feels along the words around the covered one with both paws, hunting for clues",
+  "child_thinks": "Which words in the sentence gave it away?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Teaching children to work out a word from the text around it helps (0.43)",
+   "Asking and answering questions and finding the main idea help children make sense of a text"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "The summary doesn't say how old the children were.",
+  "findings": [
+   "ctx",
+   "comp4"
+  ],
+  "teacher_name": "Roxie the Raccoon"
+ },
+ {
+  "land": "Storybook Town",
+  "subject": "Reading",
+  "place": "Syllable Mill",
+  "grade": "4",
+  "skill": "grind a paragraph down to one sentence",
+  "id": "reading.text.gist",
+  "wa": [
+   "ELA.4.R.4f"
+  ],
+  "national": [],
+  "status": "New",
+  "teacher": "millie",
+  "board": "Story page",
+  "builds_on": "reading.text.evidence_3",
+  "animal_does": "gathers up a whole paragraph, then curls up tight around the one sentence the child keeps",
+  "child_thinks": "Who or what is it about, and what matters most?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Asking and answering questions and finding the main idea help children make sense of a text"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "The studied children were behind in reading.",
+  "findings": [
+   "comp4"
+  ],
+  "teacher_name": "Millie the Dormouse"
+ },
+ {
+  "land": "Storybook Town",
+  "subject": "Reading",
+  "place": "Syllable Mill",
+  "grade": "5",
+  "skill": "stop, ask a question, and answer it from the text",
+  "id": "reading.text.ask",
+  "wa": [
+   "ELA.5.R.4d",
+   "ELA.5.RML.1a"
+  ],
+  "national": [],
+  "status": "New",
+  "teacher": "millie",
+  "board": "Story page",
+  "builds_on": "reading.text.gist",
+  "animal_does": "stops at a hard part, whiskers twitching, and sniffs back along the words for the answer",
+  "child_thinks": "What do you still wonder? Is the answer here?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Asking and answering questions and finding the main idea help children make sense of a text"
+  ],
+  "evidence_strength": "Strong",
+  "evidence_gap": "The studied children were behind in reading.",
+  "findings": [
+   "comp4"
+  ],
+  "teacher_name": "Millie the Dormouse"
+ },
+ {
+  "land": "Starlit Space",
+  "subject": "Science",
+  "place": "Moon Garden",
+  "grade": "3",
+  "skill": "turn the Earth to make day and night",
+  "id": "ready.day_night",
+  "wa": [],
+  "national": [],
+  "status": "New, getting ready",
+  "teacher": "lumi",
+  "board": "Test bench",
+  "builds_on": "science.space.sky_patterns",
+  "animal_does": "sleeps on the turning Earth by day with her wings still, and flutters awake when night comes",
+  "child_thinks": "Is the sun moving, or are we?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Linking an Earth model to what children see from the ground helped them explain day and night"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "day"
+  ],
+  "teacher_name": "Lumi the Luna Moth"
+ },
+ {
+  "land": "Starlit Space",
+  "subject": "Science",
+  "place": "Moon Garden",
+  "grade": "4",
+  "skill": "keep a moon diary and find out why its shape seems to change",
+  "id": "ready.moon_shapes",
+  "wa": [],
+  "national": [],
+  "status": "New, getting ready",
+  "teacher": "lumi",
+  "board": "Graph board",
+  "builds_on": "ready.day_night",
+  "animal_does": "opens one pale wing and then the other as the moon fills up, then closes them in the same order as it shrinks",
+  "child_thinks": "Which side is lit? Where must the sun be?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Children were tested on the moon before and after lessons about it",
+   "Children learned moon patterns and their cause with sky software and guided questions"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "Small study, or no comparison group.",
+  "findings": [
+   "moon4",
+   "moon"
+  ],
+  "teacher_name": "Lumi the Luna Moth"
+ },
+ {
+  "land": "Starlit Space",
+  "subject": "Science",
+  "place": "Planet Parade",
+  "grade": "1",
+  "skill": "find out why nobody falls off the round Earth",
+  "id": "ready.round_earth",
+  "wa": [],
+  "national": [],
+  "status": "New, getting ready",
+  "teacher": "orbit",
+  "board": "Test bench",
+  "builds_on": "science.space.sky_patterns",
+  "animal_does": "walks all the way around a little Earth and swivels his head to look for the sky at each stop",
+  "child_thinks": "Which way is down for a friend on the other side?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Teaching both why the Earth looks flat and how gravity pulls led more children to a round Earth. Teaching only one did not"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "earth6"
+  ],
+  "teacher_name": "Orbit the Owl"
+ },
+ {
+  "land": "Starlit Space",
+  "subject": "Science",
+  "place": "Planet Parade",
+  "grade": "3",
+  "skill": "drop two things and see which lands first",
+  "id": "phys.falling",
+  "wa": [
+   "S.3.PS2.1",
+   "S.3.PS2.2"
+  ],
+  "national": [
+   "3-PS2-1",
+   "3-PS2-2"
+  ],
+  "status": "New",
+  "teacher": "orbit",
+  "board": "Test bench",
+  "builds_on": "science.phys.push_pull",
+  "animal_does": "hovers on quiet wings and lets go of both balls at the same moment",
+  "child_thinks": "Will the heavy one win? What does the slow replay show?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Children who guessed on screen, then judged whether the fall looked right, learned more about falling than children who did not"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "drop"
+  ],
+  "teacher_name": "Orbit the Owl"
+ },
+ {
+  "land": "Starlit Space",
+  "subject": "Science",
+  "place": "Star Bridge",
+  "grade": "K",
+  "skill": "make a shadow, and guess where it will fall",
+  "id": "ready.shadows",
+  "wa": [],
+  "national": [],
+  "status": "New, getting ready",
+  "teacher": "twinkle",
+  "board": "Test bench",
+  "builds_on": "",
+  "animal_does": "glows on one side of a toy, then flies to the other",
+  "child_thinks": "Where will the shadow go if the light moves?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Lessons built around how a shadow forms helped children explain shadows"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "Small study, or no comparison group.",
+  "findings": [
+   "shadow"
+  ],
+  "teacher_name": "Twinkle the Firefly"
+ },
+ {
+  "land": "Starlit Space",
+  "subject": "Science",
+  "place": "Star Bridge",
+  "grade": "4",
+  "skill": "build a circuit that lights a lamp",
+  "id": "phys.circuits",
+  "wa": [
+   "S.4.PS3.2",
+   "S.4.PS3.4"
+  ],
+  "national": [
+   "4-PS3-2",
+   "4-PS3-4"
+  ],
+  "status": "New",
+  "teacher": "twinkle",
+  "board": "Test bench",
+  "builds_on": "science.phys.light",
+  "animal_does": "glows when the loop is closed and goes dark when it opens",
+  "child_thinks": "Where is the gap that stops the light?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "On-screen circuits together with real ones taught more than either one alone"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "circ"
+  ],
+  "teacher_name": "Twinkle the Firefly"
+ },
+ {
+  "land": "Discovery Grove",
+  "subject": "Science",
+  "place": "Seed Trail",
+  "grade": "K",
+  "skill": "decide what's alive: plants, animals or toys",
+  "id": "science.life.alive",
+  "wa": [
+   "S.K.LS1.1"
+  ],
+  "national": [
+   "K-LS1-1"
+  ],
+  "status": "New",
+  "teacher": "chip",
+  "board": "Sorting baskets",
+  "builds_on": "",
+  "animal_does": "climbs up beside the vine as it grows toward the light, then sniffs at its tip",
+  "child_thinks": "A plant can't walk. How do you know it's alive?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Learning that plants move toward what they need led most children to see that plants are alive"
+  ],
+  "evidence_strength": "Moderate",
+  "evidence_gap": "",
+  "findings": [
+   "alive"
+  ],
+  "teacher_name": "Chip the Chipmunk"
+ },
+ {
+  "land": "Discovery Grove",
+  "subject": "Science",
+  "place": "Seed Trail",
+  "grade": "5",
+  "skill": "find out what a plant is built from",
+  "id": "life.plant_matter",
+  "wa": [
+   "S.5.LS1.1"
+  ],
+  "national": [
+   "5-LS1-1"
+  ],
+  "status": "New",
+  "teacher": "chip",
+  "board": "Test bench",
+  "builds_on": "science.life.plant_growth",
+  "animal_does": "digs the soil out of the pot and piles it on the scale, once before the plant grows and once after",
+  "child_thinks": "If it isn't the soil, where did all that plant come from?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Children should investigate and explain what they see, with an adult guiding",
+   "A class dropped the idea that plants are made of soil after growing them without it"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "No study of this skill found, only of the teaching method.",
+  "findings": [
+   "nas",
+   "plant5"
+  ],
+  "teacher_name": "Chip the Chipmunk"
+ },
+ {
+  "land": "Tinker Canyon",
+  "subject": "Science",
+  "place": "Warm Ledge",
+  "grade": "2",
+  "skill": "melt, freeze and cook: which changes can be undone?",
+  "id": "matter.undo",
+  "wa": [
+   "S.2.PS1.4"
+  ],
+  "national": [
+   "2-PS1-4"
+  ],
+  "status": "New",
+  "teacher": "sunny",
+  "board": "Test bench",
+  "builds_on": "science.phys.sun_warmth",
+  "animal_does": "basks beside the ice until it melts, then pushes its dish into the cooler to see if it freezes again",
+  "child_thinks": "Can we get it back the way it was?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "About half the children built a steady idea of melting and freezing through guided guessing and testing"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "Studied mostly at other ages.",
+  "findings": [
+   "melt"
+  ],
+  "teacher_name": "Sunny the Lizard"
+ },
+ {
+  "land": "Tinker Canyon",
+  "subject": "Science",
+  "place": "Warm Ledge",
+  "grade": "4",
+  "skill": "follow heat from warm to cool, and slow it down",
+  "id": "phys.heat_flow",
+  "wa": [
+   "S.4.PS3.2"
+  ],
+  "national": [
+   "4-PS3-2"
+  ],
+  "status": "New",
+  "teacher": "sunny",
+  "board": "Test bench",
+  "builds_on": "matter.undo",
+  "animal_does": "warms up on a hot rock, then pulls a blanket over his back to see if the heat stays",
+  "child_thinks": "Does the blanket make heat, or keep it in?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Children learned to talk about heat moving from warm to cool, but some still expected the wrong cup to warm up"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "Small study, or no comparison group.",
+  "findings": [
+   "heat4"
+  ],
+  "teacher_name": "Sunny the Lizard"
+ },
+ {
+  "land": "Rainy Wetlands",
+  "subject": "Science",
+  "place": "Sun & Moon Hill",
+  "grade": "2",
+  "skill": "trace the sun's path from morning to night",
+  "id": "ready.sun_path",
+  "wa": [],
+  "national": [],
+  "status": "New, getting ready",
+  "teacher": "moss",
+  "board": "Graph board",
+  "builds_on": "science.earth.daylight",
+  "animal_does": "basks on his log with his eyes shut and turns his face to keep the warm sun on it, from one side to the other",
+  "child_thinks": "Where will the sun be at lunch?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Children described the paths of the sun, moon and stars better after moving along with them in a planetarium"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "Small study, or no comparison group.",
+  "findings": [
+   "path"
+  ],
+  "teacher_name": "Moss the Turtle"
+ },
+ {
+  "land": "Rainy Wetlands",
+  "subject": "Science",
+  "place": "Sun & Moon Hill",
+  "grade": "5",
+  "skill": "use a stick's shadow to track the day and the year",
+  "id": "space.stick_shadow",
+  "wa": [
+   "S.5.ESS1.2"
+  ],
+  "national": [
+   "5-ESS1-2"
+  ],
+  "status": "New",
+  "teacher": "moss",
+  "board": "Graph board",
+  "builds_on": "ready.sun_path",
+  "animal_does": "creeps along with the tip of the shadow, one slow step for each hour",
+  "child_thinks": "When is the shadow shortest, and why then?",
+  "research_check": "New",
+  "change": "New on December 26.",
+  "evidence": [
+   "Linking an Earth model to what children see from the ground helped them explain day and night",
+   "Children described the paths of the sun, moon and stars better after moving along with them in a planetarium"
+  ],
+  "evidence_strength": "Thin",
+  "evidence_gap": "Studied mostly at other ages.",
+  "findings": [
+   "day",
+   "path"
+  ],
+  "teacher_name": "Moss the Turtle"
+ }
+]
