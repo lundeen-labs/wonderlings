@@ -6,6 +6,9 @@ import { useEffect, useState } from "react";
  */
 export const SHORT_SCREEN_QUERY = "(max-height: 500px)";
 
+/** A phone or compact viewport where maps switch to docked flex-column chrome and collision-free labels. */
+export const PHONE_SCREEN_QUERY = "(max-width: 899px), (max-height: 500px)";
+
 /** The current answer to a media query, without subscribing (for layout measurements). */
 export function matchesMedia(query: string): boolean {
   try {
@@ -31,4 +34,8 @@ export function useMediaQuery(query: string): boolean {
 
 export function useShortScreen(): boolean {
   return useMediaQuery(SHORT_SCREEN_QUERY);
+}
+
+export function usePhoneScreen(): boolean {
+  return useMediaQuery(PHONE_SCREEN_QUERY);
 }

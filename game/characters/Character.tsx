@@ -50,10 +50,8 @@ const CONFETTI_COLOURS = [
 ];
 
 function livelyExpressionAt(ageMs: number, stagger: number): "B" | "E" | null {
-  const c = (Math.max(0, ageMs) + stagger) % 3400;
-  if (c >= 900 && c < 1350) return "B";
-  if (c >= 1650 && c < 2050) return "E";
-  if (c >= 2600 && c < 2850) return "B";
+  const c = (Math.max(0, ageMs) + stagger) % 14_000;
+  if (c >= 5200 && c < 5800) return "B";
   return null;
 }
 

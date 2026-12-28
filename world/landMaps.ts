@@ -36,11 +36,42 @@ export interface LandInsets {
  * The map of one land, or null when it has no painting yet. Input: the land's id. Returns its painting's size and
  * stages, read from `land-maps.json` (the JSON's `_doc` key is skipped by never being a land id).
  */
+/** Solid-ground offsets ported from Godot `land_scene.gd` `NUDGE` (kept out of `land-maps.json` so Godot does not double-apply). */
+const LAND_GROUND_NUDGE: Readonly<Record<string, Point>> = {
+  picture_match_market: { x: -66, y: 0 },
+  oasis: { x: 45, y: 40 },
+  weather_tower: { x: 100, y: 158 },
+  star_bridge: { x: -45, y: -72 },
+  planet_parade: { x: 6, y: -18 },
+  comet_slide: { x: 0, y: -20 },
+  igloo_village: { x: -34, y: -20 },
+  water_map_bay: { x: -115, y: -4 },
+  waterhole: { x: 30, y: 40 },
+  sight_word_stones: { x: 78, y: -20 },
+  kelp_forest: { x: 0, y: -24 },
+  moon_garden: { x: 0, y: 16 },
+  tile_workshop: { x: 0, y: -26 },
+  word_ladder: { x: -40, y: 6 },
+  glow_cave: { x: 0, y: -14 },
+  cactus_garden: { x: -10, y: -16 },
+  dune_ridge: { x: 10, y: -16 },
+  acacia_shade: { x: 0, y: -14 },
+  baobab_bridge: { x: 8, y: -14 },
+  termite_towers: { x: 0, y: -16 },
+  sound_pools: { x: 0, y: -14 },
+  puffin_cliffs: { x: 10, y: -14 },
+};
+
 export function landMap(landId: string): LandMap | null {
   const entry = (maps as Record<string, unknown>)[landId]; // this land's row, if it has one
   if (landId.startsWith("_") || !entry || typeof entry !== "object") return null; // no painting yet
   const m = entry as { width: number; height: number; stages: Record<string, Point> }; // the row's shape (land-maps.json)
-  return { landId, width: m.width, height: m.height, stages: m.stages }; // the map
+  const stages: Record<string, Point> = {};
+  for (const [placeId, pt] of Object.entries(m.stages)) {
+    const nudge = LAND_GROUND_NUDGE[placeId];
+    stages[placeId] = nudge ? { x: pt.x + nudge.x, y: pt.y + nudge.y } : pt;
+  }
+  return { landId, width: m.width, height: m.height, stages }; // the map
 }
 
 /** The URL of a land's painting (packed by `pack.py land`). */
@@ -58,7 +89,7 @@ export function landMaskUrl(landId: string): string {
  * as large as possible. Inputs: the map, the screen box's size in CSS px and the insets. Returns the painting's
  * rectangle in CSS px of that box (the painting continues past it as its mirror image, so nothing is left blank).
  */
-export function landPlacement(map: LandMap, viewW: number, viewH: number, insets: LandInsets): PaintRect {
+export function landPlacement(map: LandMap, viewW: number, viewH: number, insets: LandInsets, bannerPx = BANNER_PX): PaintRect {
   const guide = LAND_GUIDE_SHARE * map.width; // a guide's height in painting pixels
   const pts = Object.values(map.stages); // every stage
   const box = {
@@ -67,7 +98,7 @@ export function landPlacement(map: LandMap, viewW: number, viewH: number, insets
     y0: Math.min(...pts.map((p) => p.y)) - guide, // the highest guide's head
     y1: Math.max(...pts.map((p) => p.y)) + guide * 0.15, // the lowest guide's feet and shadow
   };
-  const frame: MapFrame = { top: insets.top, bottom: insets.bottom, banner: BANNER_PX }; // the card over the highest guide gets its own room
+  const frame: MapFrame = { top: insets.top, bottom: insets.bottom, banner: bannerPx }; // the card over the highest guide gets its own room
   const innerW = Math.max(1, viewW - insets.left - insets.right); // width between the side insets
   const r = fitBox(box, map.width, map.height, innerW, viewH, frame); // placed in that width
   return { ...r, left: r.left + insets.left }; // shifted past the left inset

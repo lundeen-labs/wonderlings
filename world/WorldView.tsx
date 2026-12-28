@@ -13,7 +13,7 @@
 
 import { type CSSProperties, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { speakText } from "../audio/narration";
-import { useMediaQuery } from "../game/viewport";
+import { useMediaQuery, useShortScreen } from "../game/viewport";
 import type { StoryState } from "../story/progress";
 import { WORLD_PATHS, WORLD_TITLE, type WorldLand } from "./graph";
 import { AreaDot, BiomePainting, HostFace, OKABE_ITO, PaintbrushMark, SubjectIcon, tint } from "./pieces";
@@ -150,6 +150,8 @@ const HERE_RING: CSSProperties = { outline: "5px solid #E69F00", outlineOffset: 
  */
 export default function WorldView({ story, mastery, currentLandId, onOpenLand, audioEnabled = false, calmMode = false }: WorldViewProps) {
   const upright = useMediaQuery("(orientation: portrait)"); // an upright phone turns the grid
+  const shortScreen = useShortScreen();
+  const stackedHeader = upright || shortScreen;
   const tracks = useMemo(() => tracksFor(upright), [upright]); // column and row weights for this way up
   const lands = shownLands(); // the lands on the map
   const gridRef = useRef<HTMLDivElement | null>(null); // the grid's box, measured for sizing
@@ -180,8 +182,8 @@ export default function WorldView({ story, mastery, currentLandId, onOpenLand, a
   return (
     <section data-testid="world-view" data-layout={upright ? "portrait" : "landscape"} aria-labelledby="world-title" className="relative flex min-h-0 flex-1 flex-col">
       {/* The title, small and see-through, so the map fills the screen. Upright it has its own row; sideways it floats over the starry band. */}
-      <header className={`z-30 flex items-center ${upright ? "mb-1 h-14 pr-16" : "pointer-events-none absolute top-0 left-0"}`}>
-        <h1 id="world-title" className="m-0 rounded-2xl border-2 border-jg-ink/50 bg-white/80 px-3 py-1 text-lg font-black leading-tight text-jg-ink short:text-base">
+      <header className={`z-30 flex w-fit max-w-[calc(100%-76px)] items-center ${stackedHeader ? "mb-1 shrink-0 min-h-[64px] short:min-h-[44px]" : "pointer-events-none absolute top-0 left-0"}`}>
+        <h1 id="world-title" className="m-0 rounded-2xl border-2 border-jg-ink/50 bg-white/80 px-3 py-1 text-lg font-black leading-tight text-jg-ink short:px-2 short:py-0.5 short:text-sm">
           {WORLD_TITLE} {/* "The Wonderlings World" (one constant, world-design §7.7) */}
         </h1>
       </header>

@@ -3,6 +3,7 @@ import { Character, type CharacterState, ANIMALS } from "../game/characters";
 import { biomeFor } from "../game/environment/biomes";
 import { type DisturbanceSource, habitatPoseStyle } from "../game/environment/habitat";
 import type { ActiveReaction } from "../game/environment/useHabitatInteraction";
+import type { LabelOffset } from "../game/stationLabels";
 import { PALETTE } from "../game/palette";
 import type { Region } from "../rewards/catalog";
 import { type JourneyLayout } from "./journey";
@@ -39,6 +40,10 @@ export interface MapStationProps {
   still: boolean;
   calm: boolean;
   reducedMotion: boolean;
+  /** Compact wrapping label styling for phone layouts. */
+  compact?: boolean;
+  /** Collision-resolved offset relative to the station button's top-left corner. */
+  labelOffset?: LabelOffset;
   gust?: number;
   phase?: number;
   reaction?: ActiveReaction;
@@ -62,6 +67,8 @@ export function MapStation({
   still,
   calm,
   reducedMotion,
+  compact = false,
+  labelOffset,
   gust = 0.3,
   phase = 0,
   reaction,
@@ -90,14 +97,25 @@ export function MapStation({
 
   const climate = biomeFor("jungle");
   const pose = habitatPoseStyle(region.guide, "jungle", phase, gust, still, index, Boolean(reaction));
-  const shadowStyle: CSSProperties = {
-    left: "16%",
-    right: "16%",
+  // Compensate for the ~6.6% transparent padding below character sprite soles so feet plant firmly on the rock.
+  const footDropPx = Math.round(guideSize * 0.06);
+  const ambientShadowStyle: CSSProperties = {
+    left: "12%",
+    right: "12%",
     bottom: -3,
-    height: "14%",
+    height: "15%",
     borderRadius: "50%",
-    background: climate.shadowTint,
-    filter: "blur(2.5px)",
+    background: `radial-gradient(ellipse at 50% 50%, ${climate.shadowTint} 0%, rgba(16, 36, 22, 0.22) 55%, transparent 80%)`,
+    mixBlendMode: "multiply",
+  };
+  const coreShadowStyle: CSSProperties = {
+    left: "24%",
+    right: "24%",
+    bottom: 0,
+    height: "7.5%",
+    borderRadius: "50%",
+    background: "radial-gradient(ellipse at 50% 50%, rgba(10, 24, 16, 0.72) 0%, rgba(10, 24, 16, 0.28) 58%, transparent 100%)",
+    mixBlendMode: "multiply",
   };
   const stageU = stage.x / layout.width;
   const stageV = stage.y / layout.height;
@@ -130,42 +148,61 @@ export function MapStation({
       onMouseEnter={onFocusStation}
       onTouchStart={onFocusStation}
       onFocus={onFocusStation}
-      className={`jg-station jg-card-in absolute flex cursor-pointer flex-col items-center border-0 bg-transparent p-0 ${focused ? "z-30" : "z-10"}`}
+      className={`jg-station jg-card-in absolute flex cursor-pointer flex-col items-center justify-end border-0 bg-transparent p-0 ${focused ? "z-30" : "z-10"}`}
       style={style}
     >
-      {/* the banner over the guide's head, kept inside the map when the place is near its edge */}
+      {/* the banner over the guide's head, collision-resolved on phones or kept inside the map on desktop */}
       <span
-        className={`absolute bottom-full mb-1 flex flex-col ${edge === "right" ? "items-end" : edge === "left" ? "items-start" : "items-center"}`}
-        style={edge === "right" ? { right: -6 } : edge === "left" ? { left: -6 } : { left: "50%", transform: "translateX(-50%)" }}
+        className={`absolute flex flex-col ${labelOffset ? "items-center" : `bottom-full mb-1 ${edge === "right" ? "items-end" : edge === "left" ? "items-start" : "items-center"}`}`}
+        style={
+          labelOffset
+            ? { left: labelOffset.dx, top: labelOffset.dy, width: labelOffset.maxWidth }
+            : edge === "right"
+              ? { right: -6 }
+              : edge === "left"
+                ? { left: -6 }
+                : { left: "50%", transform: "translateX(-50%)" }
+        }
       >
         {/* What this place teaches, on a see-through card so the painting shows behind it. */}
         <span
           data-testid={`topic-${region.id}`}
           aria-hidden="true" // the button's own label already says all of this aloud
-          className={`relative flex flex-col items-center whitespace-nowrap rounded-2xl border-2 border-jg-ink/60 bg-white/75 px-2.5 py-0.5 leading-tight text-jg-ink shadow-[0_2px_0_rgba(43,35,64,0.25)] backdrop-blur-sm short:px-2 short:py-0 ${focused && open ? "jg-pulse" : ""}`}
+          className={`relative flex flex-col items-center rounded-2xl border-2 border-jg-ink/60 bg-white/85 leading-tight text-jg-ink shadow-[0_2px_0_rgba(43,35,64,0.25)] backdrop-blur-sm ${
+            compact
+              ? "w-full whitespace-normal px-1.5 py-0.5 text-center"
+              : "whitespace-nowrap bg-white/75 px-2.5 py-0.5 short:px-2 short:py-0"
+          } ${focused && open ? "jg-pulse" : ""}`}
         >
           {/* first line: a subject tag and the topic, the part a grown-up scans for */}
-          <span className="flex items-center gap-1.5 text-[0.95rem] font-black short:gap-1 short:text-[0.8rem]">
+          <span
+            className={`flex items-center justify-center font-black ${
+              compact ? "flex-wrap gap-x-1 gap-y-0 text-[11px] leading-[1.08]" : "gap-1.5 text-[0.95rem] short:gap-1 short:text-[0.8rem]"
+            }`}
+          >
             {/* the place's colour as a small dot only; the words carry the meaning */}
-            <span className="block h-2.5 w-2.5 rounded-full border border-jg-ink" style={{ background: look.colour }} />
+            <span className={`block rounded-full border border-jg-ink ${compact ? "h-2 w-2" : "h-2.5 w-2.5"}`} style={{ background: look.colour }} />
             {/* the subject as a small dark tag, e.g. MATH */}
-            <span className="rounded-full bg-jg-ink px-1.5 text-[0.62rem] uppercase tracking-wider text-white">{look.subject}</span>
-            {look.topic}
+            <span className={`rounded-full bg-jg-ink uppercase tracking-wider text-white ${compact ? "px-1 text-[9px]" : "px-1.5 text-[0.62rem]"}`}>{look.subject}</span>
+            <span>{look.topic}</span>
           </span>
         </span>
       </span>
       <span id={`practise-${region.id}`} className="sr-only">
         {look.practise} with {guide.name}
       </span>
-      {/* the guide on its stage, integrated with biome shadow and ecological home motion */}
+      {/* the guide on its stage, integrated with two-layer multiply contact shadow and grounded feet */}
       <span aria-hidden="true" className="relative block" style={{ width: guideSize, height: guideSize }}>
-        <span className="absolute block" style={shadowStyle} />
+        <span className="absolute block" style={ambientShadowStyle} />
+        <span className="absolute block" style={coreShadowStyle} />
         <span
           className="relative block"
           style={{
             opacity: open ? 1 : 0.75,
             filter: open ? (calm ? undefined : climate.ambientFilter) : "saturate(0.45)",
-            transform: still ? undefined : `translate3d(${pose.dx.toFixed(1)}px, ${pose.dy.toFixed(1)}px, 0) rotate(${pose.rotDeg.toFixed(2)}deg) scale(${pose.scaleX.toFixed(3)}, ${pose.scaleY.toFixed(3)})`,
+            transform: still
+              ? `translate3d(0px, ${footDropPx}px, 0)`
+              : `translate3d(${pose.dx.toFixed(1)}px, ${(pose.dy + footDropPx).toFixed(1)}px, 0) rotate(${pose.rotDeg.toFixed(2)}deg) scale(${pose.scaleX.toFixed(3)}, ${pose.scaleY.toFixed(3)})`,
             transformOrigin: "50% 94%",
             transition: still ? "none" : "transform 64ms linear",
           }}

@@ -25,6 +25,7 @@ export interface ActiveReaction {
 const MAX_RIPPLES = 4;
 const RIPPLE_TTL_MS = 2200;
 const REACTION_MS = 2200;
+const GLOBAL_AUTONOMOUS_COOLDOWN_MS = 7000;
 
 export function useHabitatInteraction(biomeId: string, residents: readonly HabitatResident[], still: boolean) {
   const ripplesRef = useRef<WorldRipple[]>([]);
@@ -33,6 +34,7 @@ export function useHabitatInteraction(biomeId: string, residents: readonly Habit
   residentsRef.current = residents;
   const brainsRef = useRef<Record<string, AnimalBrain>>({});
   const reactionsRef = useRef<Readonly<Record<string, ActiveReaction>>>({});
+  const lastAutonomousAtRef = useRef(0);
   const nextRippleId = useRef(1);
   const pulseCounter = useRef(1);
   const [gust, setGust] = useState(gustRef.current);
@@ -119,13 +121,18 @@ export function useHabitatInteraction(biomeId: string, residents: readonly Habit
           else changed = true;
         }
 
+        const canAutonomous =
+          now - lastAutonomousAtRef.current >= GLOBAL_AUTONOMOUS_COOLDOWN_MS && Object.keys(next).length === 0;
+        let triggered = false;
         for (const r of residentsRef.current) {
           const curBrain = brainsRef.current[r.id] ?? createAnimalBrain(r.id, now);
-          const isBusy = Boolean(next[r.id]);
+          const isBusy = Boolean(next[r.id]) || !canAutonomous || triggered;
           const res = stepAnimalBrain(curBrain, now, isBusy);
           brainsRef.current[r.id] = res.brain;
           if (res.action) {
             next[r.id] = { state: res.action, pulse: pulseCounter.current++, until: now + REACTION_MS };
+            lastAutonomousAtRef.current = now;
+            triggered = true;
             changed = true;
           }
         }
