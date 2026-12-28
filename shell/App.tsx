@@ -17,7 +17,6 @@ import {
   getNameAudio, // the grown-up's recording of the name
   putNameAudio, // save the recording
   deleteNameAudio, // remove the recording only
-  getOwnedRewards, // kept for schema continuity
   getChoices, // the child's picks (background, theme, buddy)
   type WonderlingsDB,
   type NameAudioRow,
@@ -270,7 +269,6 @@ export default function App() {
       const profile = await getProfile(database); // the child's name, when given
       const recording = await getNameAudio(database); // its recording, when made
       const nameAsked = (await getSetting(database, NAME_ASKED_KEY)) === true; // the name screen has been shown before
-      await getOwnedRewards(database);
       const picks = (await getChoices(database)) as Choices; // the child's saved picks
       if (!live) {
         database.close();

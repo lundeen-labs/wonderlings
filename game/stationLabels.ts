@@ -27,9 +27,9 @@ export interface ResolvedLabel {
 }
 
 export interface LabelOffset {
-  /** Horizontal offset from the station button's top-left corner `(x - guideSize/2, y - guideSize)`. */
+  /** Horizontal offset from the station button's top-left corner `(x - max(guideSize, 56)/2, y - max(guideSize, 56))`. */
   dx: number;
-  /** Vertical offset from the station button's top-left corner `(x - guideSize/2, y - guideSize)`. */
+  /** Vertical offset from the station button's top-left corner `(x - max(guideSize, 56)/2, y - max(guideSize, 56))`. */
   dy: number;
   /** Maximum width applied to the label box. */
   maxWidth: number;

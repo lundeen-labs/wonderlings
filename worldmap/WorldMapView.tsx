@@ -201,7 +201,7 @@ export default function WorldMapView({
   const labelOffsets = useMemo<Record<string, LabelOffset>>(() => {
     if (!phoneLayout) return {};
     const labelW = layout.name === "portrait" ? 114 : 128;
-    const labelH = layout.name === "portrait" ? 44 : 44;
+    const labelH = 44;
     const anchors: StationAnchor[] = stationPx.map((p) => ({ id: p.id, x: p.x, y: p.y, guideSize, labelW, labelH }));
     const resolved = resolveStationLabels(anchors, stageW, stageH, 4);
     return Object.fromEntries(anchors.map((a) => [a.id, toLabelOffset(a, resolved[a.id])]));

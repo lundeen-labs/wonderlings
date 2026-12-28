@@ -45,10 +45,15 @@ export function usePwaInstall() {
 
   const promptInstall = useCallback(async () => {
     if (!deferred) return;
-    await deferred.prompt();
-    const choice = await deferred.userChoice;
-    if (choice.outcome === "accepted") setInstalled(true);
-    setDeferred(null);
+    try {
+      await deferred.prompt();
+      const choice = await deferred.userChoice;
+      if (choice.outcome === "accepted") setInstalled(true);
+    } catch {
+      // Browser dismissed or rejected the prompt; clear stale deferred event safely.
+    } finally {
+      setDeferred(null);
+    }
   }, [deferred]);
 
   return {
