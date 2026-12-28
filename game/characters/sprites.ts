@@ -32,12 +32,12 @@ export const SEQUENCE_FRAMES = {
 export type Sequence = keyof typeof SEQUENCE_FRAMES;
 
 /** First personality gesture this long into an idle stretch, then one every GESTURE_EVERY_MS. */
-export const GESTURE_FIRST_MS = 4000;
-export const GESTURE_EVERY_MS = 9000;
+export const GESTURE_FIRST_MS = 14_000;
+export const GESTURE_EVERY_MS = 28_000;
 export const GESTURE_MS = 2000;
 
 /** Gaps between blinks: a fixed cycle inside the spec's "subtle eye blinks every 3-4 seconds". */
-export const BLINK_GAPS_MS = [3200, 3700, 3400, 3900] as const;
+export const BLINK_GAPS_MS = [4200, 5100, 4600, 5600] as const;
 export const BLINK_MS = 180;
 
 const STEP_MS = 1000 / 60;
