@@ -1,0 +1,17 @@
+v=lambda x,y,w:[round(x/1664,4),round(y/928,4),round(w/1664,4),round(w/1664,4)]
+LANDS=[
+ dict(id='waterfall',name='Word Waterfall',close=[v(440,190,800),v(1020,60,644),v(0,0,640)],note="Nano Banana repainted the water calm from this map. The flow, foam, drops and dragonflies are code. Everything else is your painting."),
+ dict(id='reef',name='Coral Reef',close=[v(600,260,700),v(60,40,700),v(1000,380,664)],note="Your painting with the painted bubbles taken out, so the new ones can rise. The kelp and anemones bend from their roots, and the net of light and the water are code."),
+ dict(id='desert',name='Sunny Desert',close=[v(0,320,820),v(1100,340,564),v(900,120,764)],note="The palms, tent flag and rug tassels bend in place. The pool, blowing sand and heat shimmer are code. The shimmer is kept off the ruins so the stones stay straight."),
+ dict(id='wetlands',name='Rainy Wetlands',close=[v(400,380,760),v(960,120,704),v(980,580,620)],note="One painted cloud was lifted out so it can cross the sky. The rain, rings, river and the four small water striders are code."),
+ dict(id='jungle',name='Mathlings Jungle',map='jungle-landscape',close=[v(120,60,760),v(1000,460,664),v(180,420,700)],note="This is the wide trail map. The game also has a second jungle map, up in the canopy, and that one doesn't move yet."),
+ dict(id='savanna',name='Sunny Savanna',close=[v(1000,240,664),v(0,60,800),v(0,380,820)],note="The grass and acacia crowns sway in place, and cloud shadows slide over the land. This is one of the quietest lands."),
+ dict(id='polar',name='Polar Ice',close=[v(900,120,764),v(0,440,760),v(1000,0,664)],note="The painted snow was taken out so new snow can fall. The aurora, the lapping water and the breath puffs move all the time."),
+ dict(id='orchard',name='Alphabet Orchard',close=[v(560,80,740),v(1140,160,524),v(1100,480,564)],note="The apples swing on their own trees. The blossoms are cut from your painting, and the background bees are code."),
+ dict(id='mountains',name='Snowy Mountains',close=[v(1100,360,564),v(100,140,760),v(640,480,660)],note="The painted snow was taken out so new snow can fall in three depths. The mist, chimney steam and glitter are code."),
+ dict(id='sky',name='Sky Isles',close=[v(900,0,764),v(240,0,660),v(900,380,764)],note="Each island rises and sinks at its own pace, and so does the balloon. The petals and one cloud are lifted from your painting."),
+ dict(id='space',name='Starlit Space',close=[v(220,20,700),v(620,320,560),v(0,480,760)],note="The painted stars were lifted out so each one can twinkle. The ring itself stays still while lights run round it, because turning it would have meant repainting the planet."),
+ dict(id='town',name='Storybook Town',close=[v(560,20,620),v(1080,360,584),v(420,380,700)],note="One painted sail was cut out and used four times so the windmill can turn. I redrew what the sails hid: part of the roof, the wall, the balcony and the hillside."),
+ dict(id='grove',name='Discovery Grove',close=[v(40,380,700),v(820,0,760),v(900,420,740)],note="The three butterflies, the leaves and two clouds were lifted out of your painting so they can move, and the gaps behind them were filled in."),
+ dict(id='canyon',name='Tinker Canyon',close=[v(900,180,520),v(1100,60,564),v(420,0,700)],note="The eight gears are redrawn in code in the same places, sizes and colors, because the painted ones overlap and couldn't turn. Tell me if you want them closer to the painting."),
+]

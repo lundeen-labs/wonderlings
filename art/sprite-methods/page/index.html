@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Beaker, made two ways</title>
+<meta name="claude:search" content="A side-by-side test of one game animal, Beaker the monkey, drawn two ways: as sheets of painted pictures and as painted parts that move. Press Wave, Tap, Nod or Talk, drag a finger so he looks at it, and use slow motion to compare smoothness. Shows the download and graphics memory of each.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#2b1d08);--ink:light-dark(#2f1606,#ffeccb);--stage:light-dark(#c9ecd9,#1d4a3a);--panel:light-dark(#fff7df,#3b2a10);--btn:#b8370b;--line:light-dark(#2f1606,#ffd23f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1120px;margin:auto;padding:22px 16px 40px}
+h1,h2,b.n{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05}
+h1{font-size:clamp(32px,6vw,50px);margin:0 0 6px}h2{font-size:24px;margin:0}
+p{margin:0;max-width:68ch}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0 12px}
+figure{margin:0;background:var(--stage);border-radius:26px;overflow:hidden}
+figcaption{padding:12px 16px 14px;background:var(--panel)}
+figcaption p{font-size:15px}
+canvas{display:block;width:100%;aspect-ratio:1;touch-action:none;cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;gap:10px;position:sticky;bottom:0;padding:10px 0;background:var(--bg)}
+button{font:700 18px "Baloo 2",Nunito,sans-serif;min-height:50px;padding:6px 20px;border:0;border-radius:25px;background:var(--btn);color:#fff;cursor:pointer}
+button[aria-pressed]{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 3px var(--line)}
+button[aria-pressed=true]{background:var(--line);color:var(--bg)}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 28px;margin:26px 0}
+.facts b.n{display:block;font-size:clamp(25px,4.4vw,38px)}
+.facts span{display:block;font-size:15px}
+.notes{display:grid;gap:10px}
+@media(max-width:600px){.facts{grid-template-columns:1fr;gap:14px}figcaption{padding:9px 10px}figcaption p{font-size:13.5px}h2{font-size:19px}.pair{gap:8px}button{padding:6px 15px;font-size:16px}}
+</style></head><body><main>
+<h1>Beaker, made two ways</h1>
+<p>Both use the same painted art. Press a move, then try <b>Slow motion</b>. Drag a finger across either picture and see who follows it.</p>
+<div class="pair">
+<figure><canvas id="now" width="700" height="700" aria-label="Beaker played from sheets of painted pictures"></canvas><figcaption><h2>Painted pictures</h2><p>The current method: every step is its own picture, 30 a second.</p></figcaption></figure>
+<figure><canvas id="rig" width="1050" height="1050" aria-label="Beaker moved from twelve painted parts"></canvas><figcaption><h2>Painted parts that move</h2><p id="rigtext">The test: 12 painted parts, a new position on every screen refresh.</p></figcaption></figure>
+</div>
+<div class="bar"><button id="wave">Wave</button><button id="tap">Tap him</button><button id="nod">Nod</button><button id="talk">Talk</button><button id="slow" aria-pressed="false">Slow motion</button></div>
+<div class="facts">
+<div><b class="n">10.8 MB → 0.09 MB</b><span>to download Beaker: ten movements as pictures, against the parts for the moves here</span></div>
+<div><b class="n">405 MB → 2.4 MB</b><span>of graphics memory if all of it is loaded, uncompressed</span></div>
+<div><b class="n">30 → 60 a second</b><span>new pictures on an ordinary screen, more on a faster one</span></div>
+</div>
+<div class="notes">
+<p><b>Still rough in the test:</b> only the arm on the left moves, the shoulder is patched, and the hand keeps one shape. The parts were cut out of finished pictures. For the real game each animal gets its parts painted separately.</p>
+<p><b>Not tested yet:</b> this runs in a web page, not in Godot or on a tablet.</p>
+</div>
+</main>
+<script src="data.js"></script><script src="rig.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),R=BeakerRig,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let speed=1,finger=null,awake=!calm;
+// ---- left: the sheets
+const c=$('now').getContext('2d'),pics={};
+for(const n in SHEETS){const im=new Image();im.src=n+'.webp';im.onload=()=>pics[n]=im}
+let cur={n:'breathe',t:0},loops=0;
+const start=(n,l)=>{cur={n,t:0};loops=l||0};
+function left(dt){
+  let n=cur.n,m=SHEETS[n];cur.t+=dt;let i=Math.floor(cur.t*m.fps);
+  if(n==='talk'&&cur.t>1.8){start('breathe');n='breathe';m=SHEETS[n];i=0}
+  if(i>=m.play.length){if(n==='breathe'||n==='talk')i%=m.play.length;else{start('breathe');n='breathe';m=SHEETS[n];i=0}}
+  if(finger&&n==='breathe'){n='look';m=SHEETS.look;i=Math.round((Math.max(-1,Math.min(1,(finger[0]-300)/260))+1)/2*(m.play.length-1))}
+  if(!pics[n])return;const f=m.play[i],k=f%m.columns,r=Math.floor(f/m.columns);
+  c.clearRect(0,0,700,700);c.drawImage(pics[n],k*m.w,r*m.h,m.w,m.h,300+m.x,640+m.y,m.w,m.h);
+}
+// ---- right: the parts
+const act=R.actor(),cv=$('rig'),gl=cv.getContext('webgl',{premultipliedAlpha:true,antialias:true});let draw=null;
+if(!gl)$('rigtext').textContent='This browser has 3D drawing switched off, so the parts can\'t be shown here.';
+else{
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},p=gl.createProgram();
+  gl.attachShader(p,sh(gl.VERTEX_SHADER,'attribute vec2 a,u;varying vec2 v;uniform vec2 s;void main(){v=u/s;gl_Position=vec4(a.x/350.-1.,1.-a.y/350.,0,1);}'));
+  gl.attachShader(p,sh(gl.FRAGMENT_SHADER,'precision mediump float;varying vec2 v;uniform sampler2D t;uniform float k;void main(){gl_FragColor=texture2D(t,v)*k;}'));
+  gl.linkProgram(p);gl.useProgram(p);gl.uniform2f(gl.getUniformLocation(p,'s'),ATLAS.w,ATLAS.h);
+  const K=gl.getUniformLocation(p,'k'),aA=gl.getAttribLocation(p,'a'),aU=gl.getAttribLocation(p,'u'),M=R.meshes(ATLAS);
+  gl.enableVertexAttribArray(aA);gl.enableVertexAttribArray(aU);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+  for(const n in M){const m=M[n];m.b=gl.createBuffer();m.f=new Float32Array(m.pts.length*2);m.u=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,m.u);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(m.uv.flat()),gl.STATIC_DRAW);m.i=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.i);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(m.tri),gl.STATIC_DRAW)}
+  const im=new Image();im.onload=()=>{
+    gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
+    for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);
+    draw=s=>{gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+      for(const n of R.ORDER){const k=R.alpha(n,s);if(k<.004)continue;const m=M[n];m.pts.forEach((q,i)=>{const w=R.move(n,q[0],q[1],s);m.f[i*2]=w[0];m.f[i*2+1]=w[1]});
+        gl.bindBuffer(gl.ARRAY_BUFFER,m.b);gl.bufferData(gl.ARRAY_BUFFER,m.f,gl.DYNAMIC_DRAW);gl.vertexAttribPointer(aA,2,gl.FLOAT,false,0,0);
+        gl.bindBuffer(gl.ARRAY_BUFFER,m.u);gl.vertexAttribPointer(aU,2,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.i);gl.uniform1f(K,k);gl.drawElements(gl.TRIANGLES,m.tri.length,gl.UNSIGNED_SHORT,0)}};
+    draw(act.state)};
+  im.src=ATLAS_IMG;
+}
+// ---- both at once
+const go=(l,r)=>{awake=true;start(l);r()};
+$('wave').onclick=()=>go('welcome',()=>act.play('wave'));$('tap').onclick=()=>go('tap',()=>act.play('tap'));
+$('nod').onclick=()=>go('nod',()=>act.play('nod'));$('talk').onclick=()=>go('talk',()=>act.talk(1.8));
+$('slow').onclick=e=>{speed=speed===1?.15:1;e.currentTarget.setAttribute('aria-pressed',speed!==1)};
+for(const id of['now','rig']){const el=$(id);let down=0;
+  const at=e=>{const b=el.getBoundingClientRect();return[(e.clientX-b.left)/b.width*700,(e.clientY-b.top)/b.height*700]};
+  el.onpointerdown=e=>{down=performance.now();finger=at(e);awake=true;el.setPointerCapture(e.pointerId)};
+  el.onpointermove=e=>{if(e.pointerType==='mouse'||e.buttons)finger=at(e)};
+  el.onpointerup=e=>{if(performance.now()-down<250)$('tap').click();if(e.pointerType!=='mouse')finger=null};
+  el.onpointerleave=()=>finger=null;el.onpointercancel=()=>finger=null}
+let last=performance.now();
+const tick=now=>{const dt=Math.min(.05,(now-last)/1000)*speed;last=now;
+  if(awake||cur.t===0){left(dt);act.look(finger);const s=act.step(Math.max(dt,1e-5));if(draw)draw(s);
+    if(calm&&!act.playing&&!finger&&cur.n==='breathe'&&pics.breathe)awake=false}
+  requestAnimationFrame(tick)};
+requestAnimationFrame(tick);
+}
+</script></body></html>

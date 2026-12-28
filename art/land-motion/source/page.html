@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Wonderlings lands moving</title>
+<meta name="claude:search" content="A viewer for the painted lands of the Wonderlings kids' game, with each map playing its moving water, plants, light and small creatures. Pick a land from the strip of pictures, pause it, switch single motions on and off, and compare it with the still painting. Animated game level maps, living backgrounds.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0c4348;--deep:#083338;--ink:#f4fbf8;--soft:#b9dcd8;--sun:#ffc93c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1320px;margin:auto;padding:clamp(12px,2vw,28px) max(16px,2.4vw) 48px}
+header{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;margin-bottom:12px}
+h1,h2{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}h1{font-size:clamp(28px,4vw,44px)}h2{font-size:22px;margin:26px 0 10px}
+#count{color:var(--soft);margin:0}
+#stage{position:relative;border-radius:22px;overflow:hidden;background:var(--deep);aspect-ratio:1664/928;box-shadow:0 14px 0 var(--deep)}
+#stage canvas,#stage img{position:absolute;inset:0;width:100%;height:100%;display:block}#stage img{object-fit:cover}
+#msg{position:absolute;inset:auto 0 16px;text-align:center;font-weight:700;margin:0;text-shadow:0 1px 6px #000}
+#bar{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0}
+button{font:700 16px Nunito,system-ui,sans-serif;color:var(--ink);background:var(--deep);border:0;border-radius:16px;min-height:44px;padding:8px 18px;cursor:pointer}
+[hidden]{display:none!important}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+#play{background:var(--sun);color:#3a2600;min-width:104px}
+#loops{display:flex;flex-wrap:wrap;gap:10px}
+#loops button[aria-pressed=true]{background:#e8f7f3;color:#083338}#loops button[aria-pressed=false]{color:var(--soft);text-decoration:line-through}
+#pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+#pick button{padding:0 0 8px;overflow:hidden;text-align:center;line-height:1.25}#pick img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;margin-bottom:8px}
+#pick button[aria-pressed=true]{background:var(--sun);color:#3a2600}
+#note{color:var(--soft);max-width:70ch;margin:12px 0 0}
+@media(max-width:600px){#pick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body><main>
+<header><h1 id="name">Word Waterfall</h1><p id="count"></p></header>
+<div id="stage"><canvas id="c" role="img" aria-label="The land, moving"></canvas><img id="still" alt="The still painting" hidden><p id="msg">Loading the land…</p></div>
+<div id="bar"><button id="play">Pause</button><button id="cmp" aria-pressed="false">Show the still painting</button><button id="zoom">Closer</button><button id="full">Full screen</button></div>
+<h2>What moves here</h2><div id="loops"></div><p id="note"></p>
+<h2>Lands</h2><div id="pick"></div>
+</main>
+<script src="core.js"></script><script src="engine.js"></script>
+<script>{
+const LANDS=/*LANDS*/[];
+const $=i=>document.getElementById(i),cv=$("c");let V,cur=0,play=!matchMedia("(prefers-reduced-motion:reduce)").matches,t=2,last=0,zoom=0,ready=false;
+$("count").textContent=LANDS.length<14?LANDS.length+" of 14 lands ready":"All 14 lands";
+$("pick").innerHTML=LANDS.map((l,i)=>`<button data-i="${i}" aria-pressed="false"><img src="lands/${l.id}/thumb.webp" alt="">${l.name}</button>`).join("");
+const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2),w=Math.min(1664,Math.round(r.width*d));if(cv.width!==w){cv.width=w;cv.height=Math.round(w*928/1664);}};
+const views=()=>[[0,0,1,1],...LANDS[cur].close];
+const paint=()=>{if(ready){size();V.draw(t);}};
+async function show(i){cur=i;ready=false;zoom=0;const l=LANDS[i];$("name").textContent=l.name;$("note").textContent=l.note;$("msg").hidden=false;$("msg").textContent="Loading the land…";$("still").src="lands/"+l.id+"/map.webp";
+  document.querySelectorAll("#pick button").forEach((b,k)=>b.setAttribute("aria-pressed",k===i));
+  try{const d=await V.load(l.id);if(cur!==i)return;V.view=[0,0,1,1];$("zoom").textContent="Closer";
+    $("loops").innerHTML=d.loops.map(q=>`<button data-l="${q[0]}" aria-pressed="true">${q[1]}</button>`).join("");$("msg").hidden=true;ready=true;paint();}
+  catch(e){$("msg").textContent="This land didn't load. "+e.message;}}
+function tick(n){const dt=Math.min(.1,(n-last)/1000);last=n;if(play&&ready&&!document.hidden){t+=dt;paint();}requestAnimationFrame(tick);}
+$("play").onclick=()=>{play=!play;$("play").textContent=play?"Pause":"Play";};
+$("cmp").onclick=()=>{const s=$("still");s.hidden=!s.hidden;$("cmp").setAttribute("aria-pressed",!s.hidden);$("cmp").textContent=s.hidden?"Show the still painting":"Show it moving";};
+$("zoom").onclick=()=>{const w=views();zoom=(zoom+1)%w.length;V.view=w[zoom];$("zoom").textContent=zoom===w.length-1?"Whole land":"Closer";$("still").hidden=true;$("cmp").textContent="Show the still painting";paint();};
+$("full").onclick=()=>{const f=document.fullscreenElement?document.exitFullscreen():$("stage").requestFullscreen&&$("stage").requestFullscreen();f&&f.catch&&f.catch(()=>{});};
+$("loops").onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.l,on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);V.off[k]=!on;V.mix(k,on);paint();};
+$("pick").onclick=e=>{const b=e.target.closest("button");if(!b)return;show(+b.dataset.i).then(()=>history.replaceState(null,"","#"+LANDS[cur].id));$("name").scrollIntoView({block:"start"});};
+addEventListener("resize",paint);addEventListener("hashchange",()=>{const i=LANDS.findIndex(l=>"#"+l.id===location.hash);if(i>=0&&i!==cur)show(i);});
+$("play").textContent=play?"Pause":"Play";
+try{V=new LandView(cv);show(Math.max(0,LANDS.findIndex(l=>"#"+l.id===location.hash)));requestAnimationFrame(tick);}catch(e){$("msg").textContent=e.message;}
+}</script></body></html>
