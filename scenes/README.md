@@ -11,6 +11,7 @@ Pure builder functions translating `(activity, cpaLevel)` pairs into backend-agn
 ## Progress Log
 
 ### 2026-12-27
+- Renamed `layout: "chain"` slot labels in `tenFrameScene.ts` from `"link N"` to `"basket space N"` and updated doc comments to vertical banana baskets.
 - Kept full themed habitat piece dimensions on both `concrete` and `pictorial` tiers across `tier.ts`, `balanceScene.ts`, and `baseTenScene.ts` (removed shrinking dot/stick sizing and unused `DOT_R` / `STICK_W` constants).
 
 ### 2026-12-10

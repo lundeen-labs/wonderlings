@@ -41,7 +41,7 @@ export const GROUP_A: Backstory[] = [
     id: "atlas",
     home: "Atlas lives at Tower Cliffs in the Wonderlings Jungle, on a grassy ledge halfway up the cliffs.",
     story:
-      "Atlas is big and strong, but he moves with care. He builds towers from bamboo tens and single nuts. He likes to build them together with a friend.",
+      "Atlas is big and strong, but he moves with care. He builds towers from bamboo tens and young bamboo shoots. He likes to build them together with a friend.",
     fact: "Gorillas build a new nest of leaves to sleep in every night.",
     tryAgain:
       "Atlas's first towers tipped over. He tried again, putting tens on one side and ones on the other.",

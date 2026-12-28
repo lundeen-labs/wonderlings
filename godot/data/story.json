@@ -53,9 +53,9 @@
         "frames": 1,
         "layout": "chain"
       },
-      "story_ask": "Ooh! A barrel of monkeys! Hook 3 monkeys onto the branch!",
-      "first_try_praise": "Wow! You hooked 3 monkeys, one at a time!",
-      "retry_praise": "You kept trying! You hooked 3 monkeys, one at a time!"
+      "story_ask": "Ooh, bananas! Put 3 bananas in my basket!",
+      "first_try_praise": "Wow! You put in 3 bananas, one at a time!",
+      "retry_praise": "You kept trying! You put in 3 bananas, one at a time!"
     },
     {
       "activity_id": "ten_frame_build:4",
@@ -82,9 +82,9 @@
         "frames": 1,
         "layout": "chain"
       },
-      "story_ask": "Ooh! A barrel of monkeys! Hook 4 monkeys onto the branch!",
-      "first_try_praise": "Wow! You hooked 4 monkeys, one at a time!",
-      "retry_praise": "You kept trying! You hooked 4 monkeys, one at a time!"
+      "story_ask": "Ooh, bananas! Put 4 bananas in my basket!",
+      "first_try_praise": "Wow! You put in 4 bananas, one at a time!",
+      "retry_praise": "You kept trying! You put in 4 bananas, one at a time!"
     },
     {
       "activity_id": "ten_frame_build:5",
@@ -111,9 +111,9 @@
         "frames": 1,
         "layout": "chain"
       },
-      "story_ask": "Ooh! A barrel of monkeys! Hook 5 monkeys onto the branch!",
-      "first_try_praise": "Wow! You hooked 5 monkeys, one at a time!",
-      "retry_praise": "You kept trying! You hooked 5 monkeys, one at a time!"
+      "story_ask": "Ooh, bananas! Put 5 bananas in my basket!",
+      "first_try_praise": "Wow! You put in 5 bananas, one at a time!",
+      "retry_praise": "You kept trying! You put in 5 bananas, one at a time!"
     },
     {
       "activity_id": "ten_frame_build:6",
@@ -140,9 +140,9 @@
         "frames": 1,
         "layout": "chain"
       },
-      "story_ask": "Ooh! A barrel of monkeys! Hook 6 monkeys onto the branch!",
-      "first_try_praise": "Wow! You hooked 6 monkeys, one at a time!",
-      "retry_praise": "You kept trying! You hooked 6 monkeys, one at a time!"
+      "story_ask": "Ooh, bananas! Put 6 bananas in my basket!",
+      "first_try_praise": "Wow! You put in 6 bananas, one at a time!",
+      "retry_praise": "You kept trying! You put in 6 bananas, one at a time!"
     },
     {
       "activity_id": "ten_frame_build:7",
@@ -169,9 +169,9 @@
         "frames": 1,
         "layout": "chain"
       },
-      "story_ask": "Ooh! A barrel of monkeys! Hook 7 monkeys onto the branch!",
-      "first_try_praise": "Wow! You hooked 7 monkeys, one at a time!",
-      "retry_praise": "You kept trying! You hooked 7 monkeys, one at a time!"
+      "story_ask": "Ooh, bananas! Put 7 bananas in my basket!",
+      "first_try_praise": "Wow! You put in 7 bananas, one at a time!",
+      "retry_praise": "You kept trying! You put in 7 bananas, one at a time!"
     },
     {
       "activity_id": "ten_frame_build:8",
@@ -198,9 +198,9 @@
         "frames": 1,
         "layout": "chain"
       },
-      "story_ask": "Ooh! A barrel of monkeys! Hook 8 monkeys onto the branch!",
-      "first_try_praise": "Wow! You hooked 8 monkeys, one at a time!",
-      "retry_praise": "You kept trying! You hooked 8 monkeys, one at a time!"
+      "story_ask": "Ooh, bananas! Put 8 bananas in my basket!",
+      "first_try_praise": "Wow! You put in 8 bananas, one at a time!",
+      "retry_praise": "You kept trying! You put in 8 bananas, one at a time!"
     },
     {
       "activity_id": "ten_frame_build:9",
@@ -227,9 +227,9 @@
         "frames": 1,
         "layout": "chain"
       },
-      "story_ask": "Ooh! A barrel of monkeys! Hook 9 monkeys onto the branch!",
-      "first_try_praise": "Wow! You hooked 9 monkeys, one at a time!",
-      "retry_praise": "You kept trying! You hooked 9 monkeys, one at a time!"
+      "story_ask": "Ooh, bananas! Put 9 bananas in my basket!",
+      "first_try_praise": "Wow! You put in 9 bananas, one at a time!",
+      "retry_praise": "You kept trying! You put in 9 bananas, one at a time!"
     },
     {
       "activity_id": "ten_frame_build:10",
@@ -256,9 +256,9 @@
         "frames": 1,
         "layout": "chain"
       },
-      "story_ask": "Ooh! A barrel of monkeys! Hook 10 monkeys onto the branch!",
-      "first_try_praise": "Wow! You hooked 10 monkeys, one at a time!",
-      "retry_praise": "You kept trying! You hooked 10 monkeys, one at a time!"
+      "story_ask": "Ooh, bananas! Put 10 bananas in my basket!",
+      "first_try_praise": "Wow! You put in 10 bananas, one at a time!",
+      "retry_praise": "You kept trying! You put in 10 bananas, one at a time!"
     },
     {
       "activity_id": "ten_frame_build:11",

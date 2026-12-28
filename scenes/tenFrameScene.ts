@@ -78,9 +78,9 @@ function buildCells(frames: 1 | 2): SnapTarget[] {
 }
 
 /**
- * Barrel of Monkeys (`layout: "chain"`): the ten-frame stood on its side. Two chains of five links
- * hang from a branch, so a placed monkey hooks under the one above it and the 5-and-5 structure of
- * the ten-frame is kept (left chain first, top to bottom). The supply waits to the right.
+ * Vertical banana-basket layout (`layout: "chain"`): the ten-frame stood on its side. Two columns
+ * of five basket spaces preserve the 5-and-5 structure of the ten-frame (left basket first, top to
+ * bottom). The banana supply waits to the right.
  */
 export const CHAIN = {
   /** Distance between the two chains' centres. */
@@ -112,12 +112,12 @@ function buildChainCells(): SnapTarget[] {
     capacity: 1,
     occupants: [],
     accepts: ["counter"],
-    a11yLabel: `link ${i + 1}`,
+    a11yLabel: `basket space ${i + 1}`,
     size: { w: CELL, h: CELL },
   }));
 }
 
-/** The monkeys waiting beside the chains, in rows of five. */
+/** The bananas waiting beside the vertical baskets, in rows of five. */
 function buildChainTray(tier: SceneTier): Entity[] {
   const { width } = chainSize();
   const r = markSize(COUNTER_R, tier);

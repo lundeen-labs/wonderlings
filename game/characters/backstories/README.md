@@ -23,5 +23,8 @@ Every one of the 67 animals (the Jungle's 10 and the 57 natives of the other 13 
 
 ## Progress Log
 
+### 2026-12-27
+- Updated Atlas the Gorilla's backstory in `groupA.ts` from `"single nuts"` to `"young bamboo shoots"`.
+
 ### 2026-12-09
 - Switched `backstories.test.ts` from parsing retired `scripts/blender/animals/specs.py` to reading `game/characters/land-cast.json` (verified 67/67 animals passing).
