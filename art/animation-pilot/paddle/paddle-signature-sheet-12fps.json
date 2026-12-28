@@ -1,0 +1,20 @@
+{
+ "animal": "paddle",
+ "clip": "signature",
+ "seconds": 5.0,
+ "frame_width": 532,
+ "frame_height": 300,
+ "columns": 7,
+ "rows": 9,
+ "frames": 60,
+ "fps": 12,
+ "loop": true,
+ "feet": [
+  226,
+  233
+ ],
+ "godot": {
+  "hframes": 7,
+  "vframes": 9
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "animal": "pixel",
+ "clip": "signature",
+ "seconds": 4.92,
+ "frame_width": 512,
+ "frame_height": 300,
+ "columns": 7,
+ "rows": 9,
+ "frames": 59,
+ "fps": 12,
+ "loop": true,
+ "feet": [
+  295,
+  275
+ ],
+ "godot": {
+  "hframes": 7,
+  "vframes": 9
+ }
+}

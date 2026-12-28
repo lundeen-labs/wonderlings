@@ -1,0 +1,20 @@
+{
+ "animal": "ollie",
+ "clip": "signature",
+ "seconds": 5.0,
+ "frame_width": 268,
+ "frame_height": 300,
+ "columns": 10,
+ "rows": 6,
+ "frames": 60,
+ "fps": 12,
+ "loop": true,
+ "feet": [
+  135,
+  271
+ ],
+ "godot": {
+  "hframes": 10,
+  "vframes": 6
+ }
+}

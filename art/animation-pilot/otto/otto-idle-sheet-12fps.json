@@ -1,0 +1,20 @@
+{
+ "animal": "otto",
+ "clip": "idle",
+ "seconds": 4.21,
+ "frame_width": 391,
+ "frame_height": 300,
+ "columns": 10,
+ "rows": 6,
+ "frames": 51,
+ "fps": 12,
+ "loop": true,
+ "feet": [
+  195,
+  242
+ ],
+ "godot": {
+  "hframes": 10,
+  "vframes": 6
+ }
+}

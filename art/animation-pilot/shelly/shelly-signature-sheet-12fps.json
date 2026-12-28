@@ -1,0 +1,20 @@
+{
+ "animal": "shelly",
+ "clip": "signature",
+ "seconds": 5.29,
+ "frame_width": 551,
+ "frame_height": 300,
+ "columns": 7,
+ "rows": 10,
+ "frames": 64,
+ "fps": 12,
+ "loop": true,
+ "feet": [
+  271,
+  285
+ ],
+ "godot": {
+  "hframes": 7,
+  "vframes": 10
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "animal": "rhythm",
+ "clip": "idle",
+ "seconds": 3.21,
+ "frame_width": 234,
+ "frame_height": 300,
+ "columns": 10,
+ "rows": 4,
+ "frames": 39,
+ "fps": 12,
+ "loop": true,
+ "feet": [
+  117,
+  237
+ ],
+ "godot": {
+  "hframes": 10,
+  "vframes": 4
+ }
+}

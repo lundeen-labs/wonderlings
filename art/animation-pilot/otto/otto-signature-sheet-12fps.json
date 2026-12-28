@@ -1,0 +1,20 @@
+{
+ "animal": "otto",
+ "clip": "signature",
+ "seconds": 5.0,
+ "frame_width": 497,
+ "frame_height": 300,
+ "columns": 8,
+ "rows": 8,
+ "frames": 60,
+ "fps": 12,
+ "loop": true,
+ "feet": [
+  248,
+  242
+ ],
+ "godot": {
+  "hframes": 8,
+  "vframes": 8
+ }
+}

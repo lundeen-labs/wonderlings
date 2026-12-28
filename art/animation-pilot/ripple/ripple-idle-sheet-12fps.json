@@ -1,0 +1,20 @@
+{
+ "animal": "ripple",
+ "clip": "idle",
+ "seconds": 4.0,
+ "frame_width": 397,
+ "frame_height": 300,
+ "columns": 10,
+ "rows": 5,
+ "frames": 48,
+ "fps": 12,
+ "loop": true,
+ "feet": [
+  191,
+  294
+ ],
+ "godot": {
+  "hframes": 10,
+  "vframes": 5
+ }
+}

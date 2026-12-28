@@ -1,0 +1,20 @@
+{
+ "animal": "poppy",
+ "clip": "idle",
+ "seconds": 3.92,
+ "frame_width": 329,
+ "frame_height": 300,
+ "columns": 10,
+ "rows": 5,
+ "frames": 47,
+ "fps": 12,
+ "loop": true,
+ "feet": [
+  134,
+  296
+ ],
+ "godot": {
+  "hframes": 10,
+  "vframes": 5
+ }
+}

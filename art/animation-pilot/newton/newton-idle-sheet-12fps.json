@@ -1,0 +1,20 @@
+{
+ "animal": "newton",
+ "clip": "idle",
+ "seconds": 3.88,
+ "frame_width": 409,
+ "frame_height": 300,
+ "columns": 9,
+ "rows": 6,
+ "frames": 47,
+ "fps": 12,
+ "loop": true,
+ "feet": [
+  219,
+  267
+ ],
+ "godot": {
+  "hframes": 9,
+  "vframes": 6
+ }
+}

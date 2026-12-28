@@ -1,0 +1,20 @@
+{
+ "animal": "tilly",
+ "clip": "idle",
+ "seconds": 5.5,
+ "frame_width": 337,
+ "frame_height": 300,
+ "columns": 10,
+ "rows": 7,
+ "frames": 66,
+ "fps": 12,
+ "loop": true,
+ "feet": [
+  210,
+  295
+ ],
+ "godot": {
+  "hframes": 10,
+  "vframes": 7
+ }
+}

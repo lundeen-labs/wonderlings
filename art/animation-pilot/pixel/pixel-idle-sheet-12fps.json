@@ -1,0 +1,20 @@
+{
+ "animal": "pixel",
+ "clip": "idle",
+ "seconds": 3.75,
+ "frame_width": 222,
+ "frame_height": 300,
+ "columns": 10,
+ "rows": 5,
+ "frames": 45,
+ "fps": 12,
+ "loop": true,
+ "feet": [
+  111,
+  228
+ ],
+ "godot": {
+  "hframes": 10,
+  "vframes": 5
+ }
+}

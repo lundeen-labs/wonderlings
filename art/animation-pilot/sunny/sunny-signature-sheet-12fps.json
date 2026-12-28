@@ -1,0 +1,20 @@
+{
+ "animal": "sunny",
+ "clip": "signature",
+ "seconds": 5.29,
+ "frame_width": 441,
+ "frame_height": 300,
+ "columns": 9,
+ "rows": 8,
+ "frames": 64,
+ "fps": 12,
+ "loop": true,
+ "feet": [
+  242,
+  263
+ ],
+ "godot": {
+  "hframes": 9,
+  "vframes": 8
+ }
+}

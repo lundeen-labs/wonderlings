@@ -1,0 +1,20 @@
+{
+ "animal": "penny",
+ "clip": "signature",
+ "seconds": 5.08,
+ "frame_width": 586,
+ "frame_height": 300,
+ "columns": 6,
+ "rows": 11,
+ "frames": 61,
+ "fps": 12,
+ "loop": true,
+ "feet": [
+  298,
+  248
+ ],
+ "godot": {
+  "hframes": 6,
+  "vframes": 11
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "animal": "millie",
+ "clip": "signature",
+ "seconds": 5.0,
+ "frame_width": 631,
+ "frame_height": 300,
+ "columns": 6,
+ "rows": 10,
+ "frames": 60,
+ "fps": 12,
+ "loop": true,
+ "feet": [
+  329,
+  287
+ ],
+ "godot": {
+  "hframes": 6,
+  "vframes": 10
+ }
+}

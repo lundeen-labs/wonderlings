@@ -1,0 +1,20 @@
+{
+ "animal": "roxie",
+ "clip": "signature",
+ "seconds": 4.54,
+ "frame_width": 575,
+ "frame_height": 300,
+ "columns": 6,
+ "rows": 10,
+ "frames": 55,
+ "fps": 12,
+ "loop": true,
+ "feet": [
+  250,
+  270
+ ],
+ "godot": {
+  "hframes": 6,
+  "vframes": 10
+ }
+}

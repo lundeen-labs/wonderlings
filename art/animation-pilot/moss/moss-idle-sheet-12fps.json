@@ -1,0 +1,20 @@
+{
+ "animal": "moss",
+ "clip": "idle",
+ "seconds": 5.21,
+ "frame_width": 336,
+ "frame_height": 300,
+ "columns": 10,
+ "rows": 7,
+ "frames": 63,
+ "fps": 12,
+ "loop": true,
+ "feet": [
+  193,
+  243
+ ],
+ "godot": {
+  "hframes": 10,
+  "vframes": 7
+ }
+}

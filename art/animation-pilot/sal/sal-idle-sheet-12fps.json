@@ -1,0 +1,20 @@
+{
+ "animal": "sal",
+ "clip": "idle",
+ "seconds": 3.79,
+ "frame_width": 464,
+ "frame_height": 300,
+ "columns": 8,
+ "rows": 6,
+ "frames": 46,
+ "fps": 12,
+ "loop": true,
+ "feet": [
+  235,
+  227
+ ],
+ "godot": {
+  "hframes": 8,
+  "vframes": 6
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "animal": "tucker",
+ "clip": "signature",
+ "seconds": 4.46,
+ "frame_width": 443,
+ "frame_height": 300,
+ "columns": 9,
+ "rows": 6,
+ "frames": 54,
+ "fps": 12,
+ "loop": true,
+ "feet": [
+  156,
+  277
+ ],
+ "godot": {
+  "hframes": 9,
+  "vframes": 6
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "animal": "rosie",
+ "clip": "idle",
+ "seconds": 4.08,
+ "frame_width": 326,
+ "frame_height": 300,
+ "columns": 10,
+ "rows": 5,
+ "frames": 49,
+ "fps": 12,
+ "loop": true,
+ "feet": [
+  165,
+  293
+ ],
+ "godot": {
+  "hframes": 10,
+  "vframes": 5
+ }
+}

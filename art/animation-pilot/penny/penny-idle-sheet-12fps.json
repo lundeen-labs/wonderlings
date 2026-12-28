@@ -1,0 +1,20 @@
+{
+ "animal": "penny",
+ "clip": "idle",
+ "seconds": 3.5,
+ "frame_width": 309,
+ "frame_height": 300,
+ "columns": 10,
+ "rows": 5,
+ "frames": 42,
+ "fps": 12,
+ "loop": true,
+ "feet": [
+  152,
+  296
+ ],
+ "godot": {
+  "hframes": 10,
+  "vframes": 5
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "animal": "orbit",
+ "clip": "signature",
+ "seconds": 5.0,
+ "frame_width": 547,
+ "frame_height": 300,
+ "columns": 7,
+ "rows": 9,
+ "frames": 60,
+ "fps": 12,
+ "loop": true,
+ "feet": [
+  273,
+  226
+ ],
+ "godot": {
+  "hframes": 7,
+  "vframes": 9
+ }
+}

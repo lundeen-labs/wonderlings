@@ -1,0 +1,20 @@
+{
+ "animal": "nutmeg",
+ "clip": "signature",
+ "seconds": 4.5,
+ "frame_width": 549,
+ "frame_height": 300,
+ "columns": 7,
+ "rows": 8,
+ "frames": 54,
+ "fps": 12,
+ "loop": true,
+ "feet": [
+  295,
+  294
+ ],
+ "godot": {
+  "hframes": 7,
+  "vframes": 8
+ }
+}
