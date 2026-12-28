@@ -14,6 +14,9 @@ Contains the visual game chrome, manipulative stage wrappers, palette tokens, ph
 
 ## Progress Log
 
+### 2026-12-27
+- Added `themedSlots?: boolean` opt-in on `Stage.tsx` (keeping file under the `896`-line ceiling) so Banana Grove keeps woven basket pockets on the pictorial tier, and removed the now-unused `MonkeyBranch` export from `boards.tsx`.
+
 ### 2026-12-25
 - Upgraded `PagedGrid.tsx` page-turner arrows from 56 px Unicode glyphs to 64 px buttons with crisp 28 px bold SVG chevrons.
 

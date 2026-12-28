@@ -117,5 +117,8 @@ no two manipulatives share mutable geometry.
 
 ## Progress Log
 
+### 2026-12-27
+- Kept Banana Grove (`TenFrame`, `frames === 1`) visually rendered as yellow bananas and woven banana baskets (`BasketFrame`, `pieceSkin={() => "banana"}`, `themedSlots`) at both `concrete` and `pictorial` tiers, including the vertical five-by-two `chain` layout, removing generic blue circle dots and white dashed worksheet boxes.
+
 ### 2026-12-10
 - Synced complete board, layout helper, and test file inventory in `manipulatives/README.md`.

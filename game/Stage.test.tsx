@@ -249,29 +249,54 @@ describe("Stage — hint highlight overlay", () => {
 });
 
 describe("Stage — pictorial tier", () => {
-  it("the same pieces stay real buttons, named for what is drawn; only the drawing changes to plain marks", () => {
-    const { unmount } = render(<TenFrame activity={tf} reducedMotion onAnswer={vi.fn()} cpaLevel="concrete" />);
-    const concreteIds = screen.getAllByTestId("entity-node").map((n) => n.getAttribute("data-entity-id"));
-    const concreteLabels = screen.getAllByTestId("entity-node").map((n) => n.getAttribute("aria-label"));
-    expect(concreteLabels.every((l) => /^banana \d+$/.test(l ?? ""))).toBe(true);
-    expect(screen.getAllByTestId("entity-node")[0].querySelectorAll("path").length).toBeGreaterThan(0);
-    unmount();
-
-    render(<TenFrame activity={tf} reducedMotion onAnswer={vi.fn()} cpaLevel="pictorial" />);
+  it("Banana Grove keeps bananas and a woven basket even at pictorial tier (zero generic dots)", () => {
+    const { container } = render(<TenFrame activity={tf} reducedMotion onAnswer={vi.fn()} cpaLevel="pictorial" />);
     expect(screen.getByTestId("ten-frame")).toHaveAttribute("data-tier", "pictorial");
     expect(screen.getByTestId("dom-mirror")).toHaveAttribute("data-tier", "pictorial");
     const nodes = screen.getAllByTestId("entity-node");
-    expect(nodes.map((n) => n.getAttribute("data-entity-id"))).toEqual(concreteIds);
-    // the same piece, named for the mark drawn: "banana 3" is "dot 3"
-    expect(nodes.map((n) => n.getAttribute("aria-label"))).toEqual(concreteLabels.map((l) => l?.replace("banana", "dot")));
+    expect(nodes.every((n) => /^banana \d+$/.test(n.getAttribute("aria-label") ?? ""))).toBe(true);
+    expect(nodes[0].querySelectorAll("path").length).toBeGreaterThan(0);
+    expect(container.querySelectorAll('[data-board="basket"]')).toHaveLength(1);
     for (const n of nodes) expect(n.tagName).toBe("BUTTON");
-    // a dot is one plain circle: no leaf or crown path, no highlight ellipse
+  });
+
+  it("Banana Grove chain layout keeps bananas and two woven baskets at pictorial tier", () => {
+    const chainTf: Activity = { ...tf, id: "tf-chain", layout: "chain" };
+    const { container } = render(<TenFrame activity={chainTf} reducedMotion onAnswer={vi.fn()} cpaLevel="pictorial" />);
+    expect(screen.getByTestId("ten-frame")).toHaveAttribute("data-tier", "pictorial");
+    const nodes = screen.getAllByTestId("entity-node");
+    expect(nodes.every((n) => /^banana \d+$/.test(n.getAttribute("aria-label") ?? ""))).toBe(true);
+    expect(nodes[0].querySelectorAll("path").length).toBeGreaterThan(0);
+    expect(container.querySelectorAll('[data-board="basket"]')).toHaveLength(2);
+    expect(container.querySelectorAll('[data-board="chain"]')).toHaveLength(0);
+  });
+
+  it("Stage generic pictorial skin still draws plain dots on boards that do not opt into themedSlots", () => {
+    const mt: Activity = {
+      id: "mt",
+      type: "make_ten",
+      addend: 4,
+      skills: ["fluency.make_ten"],
+      cpa: "concrete",
+      promptAudio: "m",
+    };
+    const { unmount } = render(<MakeTen activity={mt} reducedMotion onAnswer={vi.fn()} cpaLevel="concrete" />);
+    const concreteIds = screen.getAllByTestId("entity-node").map((n) => n.getAttribute("data-entity-id"));
+    const concreteLabels = screen.getAllByTestId("entity-node").map((n) => n.getAttribute("aria-label"));
+    unmount();
+
+    render(<MakeTen activity={mt} reducedMotion onAnswer={vi.fn()} cpaLevel="pictorial" />);
+    expect(screen.getByTestId("make-ten")).toHaveAttribute("data-tier", "pictorial");
+    expect(screen.getByTestId("dom-mirror")).toHaveAttribute("data-tier", "pictorial");
+    const nodes = screen.getAllByTestId("entity-node");
+    expect(nodes.map((n) => n.getAttribute("data-entity-id"))).toEqual(concreteIds);
+    expect(nodes.map((n) => n.getAttribute("aria-label"))).toEqual(concreteLabels.map((l) => l?.replace("coconut", "dot")));
     expect(nodes[0].querySelectorAll("path")).toHaveLength(0);
     expect(nodes[0].querySelectorAll("ellipse")).toHaveLength(0);
     expect(nodes[0].querySelectorAll("circle")).toHaveLength(1);
   });
 
-  it("pictorial ten-frame plays exactly like concrete: keyboard place three dots, Done commits count 3", async () => {
+  it("pictorial ten-frame plays exactly like concrete: keyboard place three bananas, Done commits count 3", async () => {
     const user = userEvent.setup();
     const onAnswer = vi.fn<(a: Answer) => void>();
     render(<TenFrame activity={tf} reducedMotion onAnswer={onAnswer} cpaLevel="pictorial" />);

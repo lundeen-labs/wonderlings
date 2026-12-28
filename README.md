@@ -127,6 +127,7 @@ No timers, no punitive streaks, no leaderboards, no loot/variable-ratio rewards.
 ## Progress Log
 
 ### 2026-12-27
+- Fixed Banana Grove (`manipulatives/TenFrame.tsx`) to always render yellow bananas and woven banana baskets (`BasketFrame`, `Stage.tsx` `themedSlots`) across both horizontal and vertical five-by-two layouts even at the pictorial tier (removing generic blue circle dots, white dashed boxes, and unused `MonkeyBranch` from `game/boards.tsx`).
 - Consolidated repository and art versioning: archived `152` current AI Studio `4096×4096` sprite sheets, `29` superseded sheets, and `1,056` legacy `art/animals/` frames (`68` dirs) in the dedicated private Git LFS repository `lundeen-labs/wonderlings-art` (commit `c7f3d67`), untracked legacy `art/animals/` from `main` (keeping local copies on disk), added the compact `26.7 KB` SHA-256 provenance manifest (`docs/art-manifest.json`), removed all `7` merged stale worktrees (`6` nested `Mathlings-*` + `1` external Kepler worktree, reclaiming `>4.1 GB`; tracked dirty diffs saved as patches, while `15` untracked draft paths in `Mathlings-jungle` were not archived), and removed `10` stray untracked root screenshots.
 
 ### 2026-12-25
