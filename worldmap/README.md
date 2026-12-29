@@ -27,6 +27,9 @@ The jungle behind it renders through `game/environment`'s WebGL2 `LivingPainting
 
 ## Progress Log
 
+### 2026-12-29
+- Cleared the foreground moss patch overlapping Pixel's right leg and foot at Seesaw River in `fg_map_landscape_wide.webp` (synced identically to Godot) while keeping the Lily Pond foreground rim intact so Pixel stands cleanly on top of the painted mossy rock.
+
 ### 2026-12-28
 - Added compact grade pills (`PK`, `K` via `gradeBadgeLabel`) and non-revocable `AreaDot` mastery stars/half-rings/rings to Jungle stations in `MapStation.tsx` driven by `areaDot` in `WorldMapView.tsx`, matching outer-land `LandStation` (`WorldMapView.test.tsx`).
 - Wired `motionLandId` into `JourneyScene.tsx` (`jungle` for landscape trail, `canopy` for Canopy & Glade) so Godot-parity moving-land WebGL2 shaders run seamlessly over the mirrored outer bleed.
