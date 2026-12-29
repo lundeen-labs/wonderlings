@@ -437,13 +437,13 @@ describe("ActivityPlayer — CPA tiers on the real renderers", () => {
     expect(screen.getByTestId("dom-mirror")).toHaveAttribute("data-tier", "concrete");
   });
 
-  it("mastery above the progression line moves concrete → pictorial; 'Show me with blocks' switches back to concrete", () => {
-    play(item, 0.9);
+  it("mastery above 0.55 moves concrete → bridge, above 0.70 → pictorial, above 0.85 → abstract; 'Show me with bananas' drops back to concrete", () => {
+    play(item, 0.75);
     expect(screen.getByRole("region", { name: "activity" })).toHaveAttribute("data-cpa-level", "pictorial");
     expect(screen.getByTestId("ten-frame")).toHaveAttribute("data-tier", "pictorial");
     expect(screen.getByTestId("dom-mirror")).toHaveAttribute("data-tier", "pictorial");
 
-    // A miss (empty frame) opens the hint and offers the blocks.
+    // A miss (empty frame) opens the hint and offers the concrete prop.
     fireEvent.click(screen.getByTestId("tenframe-done"));
     expect(screen.getByTestId("hint-panel")).toBeInTheDocument();
     fireEvent.click(screen.getByTestId("drop-to-concrete"));
@@ -713,5 +713,70 @@ describe("ActivityPlayer — the jungle cast follows the lifecycle", () => {
     expect(guideState()).toBe("idle");
     act(() => clock.advance(10_000));
     expect(guideState()).toBe("attention");
+  });
+
+  it("routes hints outside the Jungle to the place's own guide voice and speaks CalmBreath after 3 misses", () => {
+    vi.mocked(speakText).mockClear();
+    clearRenderers();
+    registerRenderer("number_line_jump", StubRenderer);
+    const beachItem: Activity = {
+      id: "reef-1",
+      type: "number_line_jump",
+      start: 5,
+      target: 3,
+      place: "shell_beach",
+      skills: ["subtraction.take_away_10"],
+      cpa: "concrete",
+      promptAudio: "a",
+    };
+    render(
+      <ClockContext.Provider value={createManualClock(0)}>
+        <ActivityPlayer activity={beachItem} reducedMotion audioEnabled calmMode={false} onComplete={vi.fn()} />
+      </ClockContext.Provider>,
+    );
+    fireEvent.click(screen.getByText("wrong"));
+    // Outside the Jungle: Shelly speaks the hint/correction, NOT Newton.
+    expect(vi.mocked(speakText).mock.calls.every(([, voice]) => voice === "shelly")).toBe(true);
+    // Third miss opens CalmBreath without Zen attribution.
+    fireEvent.click(screen.getByText("wrong"));
+    fireEvent.click(screen.getByText("wrong"));
+    const breath = screen.getByTestId("zen-support");
+    expect(breath).toHaveTextContent("slow breath");
+    expect(breath).not.toHaveTextContent("Zen says:");
+    act(() => { vi.advanceTimersByTime(3000); });
+    expect(vi.mocked(speakText).mock.calls.some(([text, voice]) => text.includes("slow breath") && voice === "shelly")).toBe(true);
+  });
+
+  it("sequences CorrectionPanel speech before HintPanel without concatenating or muting", () => {
+    vi.mocked(speakText).mockClear();
+    vi.mocked(narrationDurationMs).mockReturnValue(400);
+    const offByOneItem: Activity = { ...item, target: 5 }; // StubRenderer wrong=4 triggers tenframe.off-by-one
+    render(
+      <ClockContext.Provider value={createManualClock(0)}>
+        <ActivityPlayer activity={offByOneItem} reducedMotion audioEnabled calmMode={false} onComplete={vi.fn()} />
+      </ClockContext.Provider>,
+    );
+    fireEvent.click(screen.getByText("wrong"));
+    // Correction speaks immediately; Hint waits for correction clip + 250 ms gap.
+    expect(vi.mocked(speakText)).toHaveBeenCalledTimes(1);
+    act(() => { vi.advanceTimersByTime(650); });
+    expect(vi.mocked(speakText)).toHaveBeenCalledTimes(2);
+    // Each call is a separate cached line (never concatenated).
+    const first = vi.mocked(speakText).mock.calls[0][0];
+    const second = vi.mocked(speakText).mock.calls[1][0];
+    expect(second).not.toContain(first);
+  });
+
+  it("shows a skippable consequence banner when consequenceBeatMs is enabled", () => {
+    const onComplete = vi.fn();
+    render(
+      <ClockContext.Provider value={createManualClock(0)}>
+        <ActivityPlayer activity={item} reducedMotion audioEnabled={false} calmMode={false} consequenceBeatMs={1200} onComplete={onComplete} />
+      </ClockContext.Provider>,
+    );
+    fireEvent.click(screen.getByText("right"));
+    expect(screen.getByTestId("consequence-banner")).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId("consequence-skip"));
+    expect(screen.getByTestId("beat-continue")).toBeInTheDocument();
   });
 });

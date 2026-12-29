@@ -100,3 +100,20 @@ Always run verification commands before reporting tasks complete. Use the follow
 * **Standards Authority & Git Hooks**: Follow `docs/architecture/coding-standards.md`. Tracked Git hooks live in `.githooks/` (`pre-commit`, `commit-msg`, `pre-push`), installed via `npm run hooks:install`. Never bypass hooks with `--no-verify`.
 * **READMEs**: Maintain folder documentation. Every tracked first-party directory must contain a `README.md` with an overview, full file/subfolder inventory, `Tried, Superseded & Do-Not-Duplicate`, and dated `## Progress Log` entries.
 * **Documentation**: Major classes and complex methods must have docstrings describing *what* they do and *why*.
+
+---
+
+## 6. Documented Research & Product Plan Implementation Mandate
+
+Every agent working on Wonderlings MUST consult and implement the researched designs before designing or modifying features, curricula, art pipelines, audio, or world flows:
+
+* **`docs/product/`**: `world-design.md`, `expansion-plan.md`, `mobile-companion.md`, `chibi-animation-spec.md`, `moving-lands.md`, `piece-art-pipeline.md`, `land-roster.md`.
+* **`docs/curriculum/`**: `architecture.md`, `land-alignment.md`, `standards.md`.
+* **`docs/plans/specs/`**: `math-engine-upgrade.md`, `reading-engine.md`, `science-engine.md`, `reward-engine.md`, `audio-music-sfx.md`, `zones-and-paths.md`, `space-universe.md`.
+* **`docs/research/`**: `engagement-ux.md`, `curriculum.md`, `competitors.md`.
+
+### Standing Gameplay & Repository Rules
+* **Pre-K through Grade 5 Scope (`PK`, `K`, `1`, `2`, `3`, `4`, `5`)**: Curriculum design, skill graphs, content generators, and world progression span Pre-K through Grade 5 rather than stopping at K–2.
+* **Visible Grade-Level Progression**: Every land and area functions as a clear grade-level progression with visible grade badges (`PK`, `K`, `1`, `2`, `3`, `4`, `5`) shown to learners and grown-ups.
+* **Strict 1-Animal = 1-Signature-Activity-Type**: Every animal explicitly runs ONLY its single assigned activity type. An animal must never switch boards or appear on another animal's play screen.
+* **Skip CI on All Commits**: Every commit message (including merge commits) must contain `[skip ci]` so GitHub Actions workflows are not triggered.

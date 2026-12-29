@@ -5,7 +5,7 @@ import NumberLine from "./NumberLine";
 import type { Activity } from "../core/types";
 import type { Answer } from "../player/kernel";
 
-function makeActivity(start: number, target: number, step?: number): Activity {
+function makeActivity(start: number, target: number, step?: number): Extract<Activity, { type: "number_line_jump" }> {
   return {
     id: "nl",
     type: "number_line_jump",
@@ -166,5 +166,29 @@ describe("NumberLine (direct-manipulation, DOM mirror path)", () => {
     await hop(user, 3);
     await user.click(screen.getByTestId("numberline-done"));
     expect(onAnswer).toHaveBeenCalledWith({ kind: "position", value: 3 });
+  });
+
+  it("supports fractions, decimals, and length scaled number lines", async () => {
+    const user = userEvent.setup();
+    const onAnswer = vi.fn<(a: Answer) => void>();
+    const fracAct: Activity = {
+      ...makeActivity(0, 0.75),
+      unit: "fractions",
+      denominator: 4,
+      max: 1,
+    };
+    const { unmount } = render(<NumberLine activity={fracAct} reducedMotion onAnswer={onAnswer} testHarness />);
+    expect(screen.getByTestId("scaled-number-line")).toHaveAttribute("data-unit", "fractions");
+    await user.click(screen.getByTestId("scaled-step-right"));
+    await user.click(screen.getByTestId("scaled-step-right"));
+    await user.click(screen.getByTestId("scaled-step-right"));
+    expect(screen.getByTestId("scaled-readout")).toHaveTextContent("3/4");
+    await user.click(screen.getByTestId("numberline-done"));
+    expect(onAnswer).toHaveBeenCalledWith({ kind: "position", value: 0.75 });
+    unmount();
+
+    const lenAct: Activity = { ...makeActivity(0, 5), unit: "length", max: 10 };
+    render(<NumberLine activity={lenAct} reducedMotion onAnswer={onAnswer} testHarness />);
+    expect(screen.getByTestId("scaled-number-line")).toHaveAttribute("data-unit", "length");
   });
 });

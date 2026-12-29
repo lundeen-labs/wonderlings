@@ -26,9 +26,11 @@ import { isUnlocked, prerequisitesOf } from "../mastery/dag";
 import { type MasteryState, masteredSet } from "../mastery/select";
 import { REGIONS, type Region } from "../rewards/catalog";
 import { landById, livePlaces } from "../story/lands";
+import { storyState } from "../story/progress";
 import { HOME_LAND } from "../world/graph";
 import { GlobeButton } from "../world/pieces";
 import { Signposts } from "../world/Signposts";
+import { areaDot, type AreaDot as AreaDotState } from "../world/state";
 import { MapBackdrop, MapForeground } from "./JourneyScene";
 import { CANOPY_STAGE_IDS, type JourneyLayout, journeyLayout, type JungleZone, mapPlacement, SHORT_FRAME } from "./journey";
 import { JungleNav } from "./JungleNav";
@@ -227,6 +229,24 @@ export default function WorldMapView({
   const compact = layout.name === "portrait" || shortScreen || phoneLayout;
   const backdropRect = phoneLayout ? { ...rect, top: rect.top + stageBox.top } : rect;
 
+  const jungleLand = useMemo(() => landById(HOME_LAND), []);
+  const jungleStory = useMemo(
+    () =>
+      storyState({
+        pKnown: Object.fromEntries(Object.entries(mastery).map(([k, v]) => [k, v.pKnown])),
+        bypassLocks,
+      }),
+    [mastery, bypassLocks],
+  );
+  const dotFor = useCallback(
+    (regionId: string): AreaDotState => {
+      const place = jungleLand?.places.find((p) => p.id === regionId);
+      if (!jungleLand || !place) return "ring";
+      return areaDot(jungleLand, place, jungleStory, mastery);
+    },
+    [jungleLand, jungleStory, mastery],
+  );
+
   const journeyLayer = (
     <div
       data-testid="journey"
@@ -241,7 +261,7 @@ export default function WorldMapView({
           <MapStation
             key={region.id} region={region} index={index} layout={layout} guideSize={guideSize}
             open={open} waitingOn={waitingOn} focused={active === region.id} still={still}
-            calm={calmMode} reducedMotion={reducedMotion} compact={phoneLayout}
+            calm={calmMode} reducedMotion={reducedMotion} compact={phoneLayout} dot={dotFor(region.id)}
             labelOffset={phoneLayout ? labelOffsets[region.id] : undefined}
             gust={gust} phase={phase} reaction={reactions[region.guide]}
             onDisturb={onStationDisturb} onFocusStation={() => setActive(region.id)}

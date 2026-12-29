@@ -136,6 +136,38 @@ describe("activity lifecycle", () => {
     }
   });
 
+  it("supports a skippable consequence beat before celebrating or hinting", () => {
+    let phase: ActivityPhase = reduceActivity(initialPhase(), { type: "PROMPT_DONE" });
+    phase = reduceActivity(phase, { type: "COMMIT", grade: RIGHT, withConsequence: true });
+    expect(phase).toEqual({
+      name: "consequence",
+      grade: RIGHT,
+      firstTry: true,
+      missCount: 0,
+      next: "celebrating",
+    });
+    phase = reduceActivity(phase, { type: "CONSEQUENCE_DONE" });
+    expect(phase).toEqual({ name: "celebrating", grade: RIGHT, firstTry: true });
+
+    let missPhase: ActivityPhase = reduceActivity(initialPhase(), { type: "PROMPT_DONE" });
+    missPhase = reduceActivity(missPhase, { type: "COMMIT", grade: WRONG, withConsequence: true });
+    expect(missPhase).toEqual({
+      name: "consequence",
+      grade: WRONG,
+      firstTry: true,
+      missCount: 1,
+      misconceptionTag: "off_by_one",
+      next: "hinting",
+    });
+    missPhase = reduceActivity(missPhase, { type: "BEAT_DONE" });
+    expect(missPhase).toEqual({
+      name: "hinting",
+      step: "nudge",
+      misconceptionTag: "off_by_one",
+      missCount: 1,
+    });
+  });
+
   it("irrelevant events in a phase return the phase unchanged (no throw)", () => {
     const presenting = initialPhase();
     expect(reduceActivity(presenting, { type: "COMMIT", grade: RIGHT })).toBe(presenting);

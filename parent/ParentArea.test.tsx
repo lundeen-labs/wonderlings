@@ -41,17 +41,21 @@ describe("ParentArea", () => {
     expect(onBack).toHaveBeenCalledTimes(1);
   });
 
-  it("shows the World key: 3 subjects, 14 lands, 64 areas, each column explained", () => {
+  it("shows the World key: 3 subjects, 14 lands, 64 open areas, and PK–Grade 5 breakdown", () => {
     render(<ParentArea onExport={vi.fn()} onRestoreFile={vi.fn()} onBack={vi.fn()} mastered={new Set(["number_sense.count"])} />); // one skill mastered
-    expect(screen.getByTestId("world-key-summary")).toHaveTextContent(`3 subjects, 14 lands and 64 areas; ${PLAYABLE} areas can be played now.`); // the headline numbers
+    expect(screen.getByTestId("world-key-summary")).toHaveTextContent(`3 subjects, 14 lands and 64 areas across Pre-K through Grade 5; ${PLAYABLE} areas can be played now.`);
     const total = screen.getByTestId("world-key-total-Whole World"); // the total row
     expect(total).toHaveTextContent("Whole World (3 subjects)"); // the subjects count
     expect(total.querySelectorAll("td")[0]).toHaveTextContent("14"); // lands
     expect(total.querySelectorAll("td")[1]).toHaveTextContent("64"); // areas
-    expect(total.querySelectorAll("td")[2]).toHaveTextContent(String(PLAYABLE)); // playable now: every live place of an open land
+    expect(total.querySelectorAll("td")[2]).toHaveTextContent(String(PLAYABLE)); // playable now
     expect(screen.getByTestId("world-key-subject-Reading").querySelectorAll("td")[1]).toHaveTextContent("16"); // reading areas
     expect(screen.getByTestId("world-key-land-Wonderlings Jungle").querySelectorAll("td")[3].textContent).toMatch(/^\d+%$/); // a whole percentage
-    for (const head of screen.getAllByRole("columnheader").slice(1)) expect(head).toHaveAttribute("title"); // every column says how it is counted
+    const grades = screen.getByTestId("world-key-grades");
+    for (const g of ["PK", "K", "1", "2", "3", "4", "5"]) {
+      expect(grades.querySelector(`[data-testid="world-key-grade-${g}"]`)).not.toBeNull();
+    }
+    for (const head of screen.getAllByRole("columnheader").slice(1, 5)) expect(head).toHaveAttribute("title"); // every main column says how it is counted
   });
 
   it("renders the backup-reminder copy", () => {

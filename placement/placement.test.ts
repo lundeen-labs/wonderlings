@@ -18,6 +18,7 @@ import {
 import { initBkt, updateBkt } from "../mastery/bkt";
 import { CPA_PROGRESS_MASTERY, MASTERY_THRESHOLD } from "../core/constants";
 import { SKILL_DAG } from "../mastery/dag";
+import { REGIONS } from "../rewards/catalog";
 import { openWonderlingsDB, putMastery } from "../persistence/db";
 import { exportSnapshot } from "../persistence/transfer";
 
@@ -47,8 +48,9 @@ describe("placement plan", () => {
       "place_value.two_digit",
       "equality.relation",
     ]);
-    // every Jungle gateway in the DAG is a placement gate (a later land's gateway, like the reef's, is not probed)
-    const gateways = Object.values(SKILL_DAG).filter((n) => n.gateway && n.id !== "subtraction.within_20").map((n) => n.id);
+    // every Jungle gateway in the DAG is a placement gate (later lands' gateways are not probed on first launch)
+    const jungleSkills = new Set(REGIONS.flatMap((r) => r.skills));
+    const gateways = Object.values(SKILL_DAG).filter((n) => n.gateway && jungleSkills.has(n.id)).map((n) => n.id);
     expect([...gatewayOrder()].sort()).toEqual([...gateways].sort());
   });
 
@@ -71,7 +73,7 @@ describe("advancePlacement — the adaptive rule", () => {
     const { shown, state } = run([true, true, true, true, true, true]);
     expect(shown).toEqual([
       "ten_frame_build:3",
-      "number_line_jump:0-4",
+      "ten_frame_build:4",
       "ten_frame_build:5",
       "fact:5+3",
       "base_ten:23",

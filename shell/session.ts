@@ -1,7 +1,8 @@
 import type { IDBPDatabase } from "idb";
 import type { Activity, SkillId } from "../core/types";
-import { CONTENT } from "../content/index";
+import { getLandContentSync, loadLandContent } from "../content/lands";
 import { BKT_DEFAULTS } from "../core/constants";
+import { isBalanceTrueFalse } from "../core/balance";
 import { type BktParams, initBkt, isMastered, updateBkt } from "../mastery/bkt";
 import { gatedPKnown, rangeShown, recordSolved, rungCost, skillLadders, solvedFromAttempts } from "../mastery/evidence";
 import { selectNextItem, predictSuccess, masteredSet, type MasteryState } from "../mastery/select";
@@ -21,8 +22,9 @@ import {
   type WonderlingsDB,
 } from "../persistence/db";
 import { REGIONS, newlyEarned, type Wonderling } from "../rewards/index";
-import { openPlaceById } from "../story/lands"; // the skills of a place outside the Jungle
-import { earnedItems } from "../rewards/earn"; // the reward catalogue's deterministic earning rules
+import { PLACE_GRADE_CATALOG } from "../story/gradeCatalog";
+import { openPlaceById } from "../story/lands";
+import { earnedItems } from "../rewards/earn";
 
 /** Serve a spaced review roughly every Nth new-learning item while reviews are
  *  due, so practice interleaves old and new (the spacing/interleaving that makes
@@ -32,12 +34,29 @@ const REVIEW_CADENCE = 4;
 /** Items not served again until this many others have come between. */
 const RECENT_WINDOW = 3;
 
+/** Fixed visit round length so young learners reach a natural stopping point. */
+export const ROUND_SIZE = 5;
+
 /**
- * BKT's guess rate per kind of item: a three-way compare is a 1-in-3 guess, while a number pad or
- * a board the child builds has a large answer space, so a lucky right answer is rare.
+ * BKT's guess rate per activity:
+ *   - true/false balance equality (`judge: true`): 0.5
+ *   - 3-way compare (`compare_quantity`, `fraction_bar` compare): 1/3
+ *   - constructed answers: 0.1
  */
-export function bktParamsFor(type: Activity["type"]): BktParams {
-  if (type === "compare_quantity") return { ...BKT_DEFAULTS, pGuess: 1 / 3 };
+export function bktParamsFor(activityOrType: Activity | Activity["type"]): BktParams {
+  if (typeof activityOrType !== "string") {
+    if (activityOrType.type === "balance_equation" && isBalanceTrueFalse(activityOrType)) {
+      return { ...BKT_DEFAULTS, pGuess: 0.5 };
+    }
+    if (activityOrType.type === "fraction_bar" && activityOrType.mode === "compare") {
+      return { ...BKT_DEFAULTS, pGuess: 1 / 3 };
+    }
+    if (activityOrType.type === "compare_quantity") {
+      return { ...BKT_DEFAULTS, pGuess: 1 / 3 };
+    }
+    return { ...BKT_DEFAULTS, pGuess: 0.1 };
+  }
+  if (activityOrType === "compare_quantity") return { ...BKT_DEFAULTS, pGuess: 1 / 3 };
   return { ...BKT_DEFAULTS, pGuess: 0.1 };
 }
 
@@ -56,6 +75,14 @@ export interface Session {
   wouldMaster(correct: boolean): boolean;
   /** Live read of collected Wonderling ids. */
   owned(): ReadonlySet<string>;
+  /** 0-based index within the current 5-item visit round. */
+  roundIndex(): number;
+  /** Number of items per visit round (`5`). */
+  roundSize(): number;
+  /** True once all 5 items in the current visit round have been completed. */
+  roundComplete(): boolean;
+  /** Start the next 5-item visit round (resets round progress to 0). */
+  startNextRound(): void;
   /** Close the IndexedDB connection (call on unmount / before deleteDB in tests). */
   close(): void;
 }
@@ -103,24 +130,47 @@ export async function createSession(
   const owned = new Set<string>(collectionRows.map((c) => c.id));
   const ownedRewards = new Set<string>((await getOwnedRewards(database)).map((r) => r.id)); // every reward already owned (stickers, characters, backgrounds, themes)
 
-  // Region scope: restrict the pool to activities touching the region's skills.
-  // No region (or an unknown id) → the full content pool.
-  const regionSkills = regionId
-    ? new Set(REGIONS.find((r) => r.id === regionId)?.skills ?? openPlaceById(regionId)?.place.skills ?? []) // a Jungle region, or a live place of another open land
-    : null;
-  const basePool =
-    regionSkills && regionSkills.size > 0
-      ? CONTENT.filter((c) => c.skills.some((s) => regionSkills.has(s)))
-      : CONTENT;
+  // Load land-specific content lazily so `content/index` stays out of the entry bundle.
+  const placeEntry = regionId ? openPlaceById(regionId) : undefined;
+  const catalogMeta = regionId ? PLACE_GRADE_CATALOG[regionId] : undefined;
+  let allPool: Activity[];
+  if (placeEntry) {
+    const landItems = getLandContentSync(placeEntry.land.id) ?? (await loadLandContent(placeEntry.land.id));
+    allPool = landItems.length > 0 ? landItems : (await import("../content/index")).CONTENT;
+  } else {
+    allPool = (await import("../content/index")).CONTENT;
+  }
 
-  const ladders = skillLadders(CONTENT);
+  // Exact-place single-activity scope: strict `item.place === regionId && item.type === place.activityType`
+  // when `regionId` matches a known place in the catalog; fallback to skill-set scoping otherwise.
+  const placeSkillList = REGIONS.find((r) => r.id === regionId)?.skills ?? placeEntry?.place.skills ?? [];
+  const intraPlaceSkills = regionId && placeSkillList.length > 0 ? new Set<SkillId>(placeSkillList) : undefined;
+  let basePool: Activity[];
+  if (regionId && catalogMeta && placeEntry) {
+    const strict = allPool.filter((c) => c.place === regionId && c.type === catalogMeta.activityType);
+    basePool =
+      strict.length > 0
+        ? strict
+        : (await import("../content/index")).CONTENT.filter((c) => c.place === regionId && c.type === catalogMeta.activityType);
+    if (basePool.length === 0 && intraPlaceSkills && intraPlaceSkills.size > 0) {
+      basePool = allPool.filter((c) => c.skills.some((s) => intraPlaceSkills.has(s)));
+    }
+  } else if (intraPlaceSkills && intraPlaceSkills.size > 0) {
+    basePool = allPool.filter((c) => c.skills.some((s) => intraPlaceSkills.has(s)));
+  } else {
+    basePool = allPool;
+  }
+
+  const ladders = skillLadders(basePool.length > 0 ? basePool : allPool);
   const recent: string[] = [];
   let sinceReview = 0;
+  let stretchCursor = 0;
+  let roundDoneCount = 0;
 
   /** BKT's update for one skill, held under the threshold until its range is shown. */
   function nextState(skill: SkillId, item: Activity, correct: boolean, solvedNow: typeof solved) {
     const before = mastery[skill] ?? initBkt();
-    const after = updateBkt(before, correct, bktParamsFor(item.type));
+    const after = updateBkt(before, correct, bktParamsFor(item));
     return { pKnown: gatedPKnown(before.pKnown, after.pKnown, rangeShown(skill, solvedNow, ladders)) };
   }
 
@@ -171,25 +221,47 @@ export async function createSession(
   }
 
   /**
-   * Practice past mastery, so a finished region never dead-ends: the items of its mastered skills
-   * not yet answered right, easiest first, then the rest in turn. It never gates or unlocks anything.
+   * Smart stretch practice past mastery: rotate unsolved items first, then top-rung
+   * and varied items via a rotating cursor so finished places never loop the 4 easiest items.
    */
   function pickStretch(): Activity | null {
     const mastered = masteredSet(mastery);
     const open = basePool.filter((c) => !recent.includes(c.id) && c.skills.every((s) => mastered.has(s)));
-    return open.find((c) => !c.skills.every((s) => solved.get(s)?.has(c.id))) ?? open[0] ?? null;
+    const pool = open.length > 0 ? open : basePool.filter((c) => c.skills.every((s) => mastered.has(s)));
+    if (pool.length === 0) return null;
+    const unsolved = pool.filter((c) => !c.skills.every((s) => solved.get(s)?.has(c.id)));
+    if (unsolved.length > 0) {
+      const sorted = [...unsolved].sort((a, b) => (b.rung ?? 0) - (a.rung ?? 0) || a.id.localeCompare(b.id));
+      const pickItem = sorted[stretchCursor % sorted.length];
+      stretchCursor += 1;
+      return pickItem;
+    }
+    const maxRung = Math.max(...pool.map((c) => c.rung ?? 0));
+    const topAndVaried = [...pool].sort((a, b) => {
+      const aTop = (a.rung ?? 0) === maxRung ? 0 : 1;
+      const bTop = (b.rung ?? 0) === maxRung ? 0 : 1;
+      if (aTop !== bTop) return aTop - bTop;
+      const aVar = a.variant ?? "";
+      const bVar = b.variant ?? "";
+      return aVar.localeCompare(bVar) || a.id.localeCompare(b.id);
+    });
+    const pickItem = topAndVaried[stretchCursor % topAndVaried.length];
+    stretchCursor += 1;
+    return pickItem;
   }
 
   function pick(): Activity | null {
     const nowMs = now();
     const pool = basePool.filter((c) => !recent.includes(c.id));
+    const paramsForPool = pool.length > 0 ? bktParamsFor(pool[0]) : BKT_DEFAULTS;
     const newItem = selectNextItem(
       pool,
       mastery,
-      undefined,
+      paramsForPool,
       (a) => expectedSuccess(elo, a.id),
       bypassLocks,
       (a) => rungCost(a, solved, ladders),
+      intraPlaceSkills,
     );
     const reviewItem = pickReview(nowMs);
 
@@ -213,6 +285,12 @@ export async function createSession(
     current: () => current,
     mastery: () => mastery,
     owned: () => owned,
+    roundIndex: () => Math.min(roundDoneCount, ROUND_SIZE - 1),
+    roundSize: () => ROUND_SIZE,
+    roundComplete: () => roundDoneCount >= ROUND_SIZE,
+    startNextRound: () => {
+      roundDoneCount = 0;
+    },
     close: () => database.close(),
     wouldMaster(correct) {
       if (!current || !correct) return false;
@@ -225,9 +303,9 @@ export async function createSession(
       const answered = current;
       const nowMs = now();
 
-      // Predicted success at serve time (mean over the item's skills) — logged so
-      // the calibration pass can compare prediction vs. outcome.
-      const preds = answered.skills.map((s) => predictSuccess(mastery[s] ?? initBkt()));
+      // Predicted success at serve time using the same item BKT parameters as updateBkt & selectNextItem.
+      const itemParams = bktParamsFor(answered);
+      const preds = answered.skills.map((s) => predictSuccess(mastery[s] ?? initBkt(), itemParams));
       const predicted = preds.reduce((a, b) => a + b, 0) / preds.length;
 
       const solvedNow = solvedAfter(answered, grade.correct);
@@ -277,6 +355,7 @@ export async function createSession(
       }
 
       current = pick();
+      roundDoneCount += 1;
       return fresh;
     },
   };

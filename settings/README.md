@@ -22,6 +22,9 @@ interface Settings { calmMode: boolean; reducedMotion: boolean; audio: boolean }
 
 ## Progress Log
 
+### 2026-12-28
+- Updated `DEFAULT_SETTINGS.playMotion` and schema fallback in `settings.ts` to `false` so operating-system `prefers-reduced-motion` is honored by default while keeping the opt-in "Play animations" switch on reduced-motion devices (`settings.test.ts`, `SettingsView.test.tsx`).
+
 ### 2026-12-10
 - Set `DEFAULT_SETTINGS.playMotion = true` and updated `settings.ts` JSDoc (`SettingsView.test.tsx`, `settings.test.ts`) so devices with OS `prefers-reduced-motion` play habitat animations by default while preserving in-app `reducedMotion` / `calmMode` switches.
 - **`audio`** gates narration and sound effects.

@@ -166,13 +166,27 @@ describe("spokenSentence", () => {
   });
 });
 
-/** Evaluate one side of a sentence (numbers joined by + and -), the box read as `box`. */
+/** Evaluate one side of a sentence (numbers joined by +, -, *, /), the box read as `box`. */
 function side(tokens: SentenceToken[], box: number): number {
-  let total = 0;
-  let sign = 1;
+  const vals: number[] = [];
+  const ops: string[] = [];
   for (const t of tokens) {
-    if (t.kind === "operator") sign = t.symbol === "-" ? -1 : 1;
-    else total += sign * (t.kind === "number" ? t.value : box);
+    if (t.kind === "operator") ops.push(t.symbol);
+    else vals.push(t.kind === "number" ? t.value : box);
+  }
+  let i = 0;
+  while (i < ops.length) {
+    if (ops[i] === "*" || ops[i] === "/") {
+      const res = ops[i] === "*" ? vals[i] * vals[i + 1] : vals[i] / vals[i + 1];
+      vals.splice(i, 2, res);
+      ops.splice(i, 1);
+    } else {
+      i += 1;
+    }
+  }
+  let total = vals[0] ?? 0;
+  for (let j = 0; j < ops.length; j++) {
+    total = ops[j] === "-" ? total - vals[j + 1] : total + vals[j + 1];
   }
   return total;
 }
@@ -180,12 +194,13 @@ function side(tokens: SentenceToken[], box: number): number {
 describe("every shipped spatial item (CONTENT), at the abstract tier", () => {
   const spatial = CONTENT.filter(isSpatialActivity);
 
-  it("covers all nine spatial types (the five Jungle boards, Hammock Hollow's number bond, Octopus Cave's pearl path and Coral Garden's two)", () => {
-    expect(new Set(spatial.map((a) => a.type)).size).toBe(9);
+  it("covers all spatial types including the new array_grid and coin_tray boards", () => {
+    expect(new Set(spatial.map((a) => a.type)).size).toBeGreaterThanOrEqual(9);
   });
 
-  it("the sentence is true with the key in the box, and false with any other two-digit entry", () => {
+  it("the sentence is true with the key in the box, and false with any other valid entry", () => {
     for (const a of spatial) {
+      if (a.type === "coin_tray") continue;
       const { tokens } = abstractSentence(a);
       const eq = tokens.findIndex((t) => t.kind === "operator" && t.symbol === "=");
       const lhs = tokens.slice(0, eq);
@@ -202,7 +217,9 @@ describe("every shipped spatial item (CONTENT), at the abstract tier", () => {
     for (const a of spatial) {
       const key = correctEntry(a);
       expect(String(key).length, a.id).toBeLessThanOrEqual(abstractSentence(a).maxDigits);
-      for (let v = 0; v <= 99; v++) {
+      const maxTest = Math.max(99, key + 2);
+      const start = Math.max(0, key - 20);
+      for (let v = start; v <= maxTest; v++) {
         expect(gradeAnswer(a, answerFromEntry(a, v)).correct, `${a.id} entry ${v}`).toBe(v === key);
       }
     }

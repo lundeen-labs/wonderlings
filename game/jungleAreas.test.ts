@@ -29,7 +29,7 @@ describe("Hammock Hollow and Jaguar Rocks", () => {
     }
     expect(SKILL_DAG["number_sense.subitize"]).toBeDefined();
     expect(rocks.length).toBeGreaterThanOrEqual(40);
-    expect(new Set(hollow.map((a) => a.type))).toEqual(new Set(["number_bond", "fact_recall"]));
+    expect(new Set(hollow.map((a) => a.type))).toEqual(new Set(["number_bond"])); // fact_recall moved to Kelp Forest under 1-animal = 1-activity-type
     expect(new Set(rocks.map((a) => a.type))).toEqual(new Set(["quick_look"]));
   });
 
@@ -41,7 +41,6 @@ describe("Hammock Hollow and Jaguar Rocks", () => {
     expect(skinFor(split, "counter")).toBe("coconut");
     expect(skinFor(split, "counter", "pictorial")).toBe("coconut"); // keeps themed coconuts at every tier
     expect(boardThemeFor(find("rocks:dice:5"))).toBe("rocks");
-    expect(numberLookFor(find("hollow:fact:2+3"))).toBe("coconut");
     expect(numberLookFor(find("rocks:dice:5"))).toBe("stone");
   });
 

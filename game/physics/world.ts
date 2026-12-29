@@ -47,7 +47,7 @@ export type Motion =
       /** Steps to wait before launching (a stagger). */
       delay: number;
       /** Bounce once on landing (a drop) or stop dead (a hop, a jump, the bounce itself). */
-      bounce: boolean;
+      bounce: boolean; puff?: boolean;
       /** Set when the flight launches: the velocity that lands it at step `steps`. */
       launched: boolean;
     }
@@ -300,8 +300,8 @@ function command(world: World, b: Body, motion: Motion, then: Motion[] = []): vo
   if (world.instant) finishBody(world, b);
 }
 
-function flight(to: Vec, steps: number, bounce: boolean, delay = 0): Motion {
-  return { kind: "flight", tx: to.x, ty: to.y, steps, elapsed: 0, delay, bounce, launched: false };
+function flight(to: Vec, steps: number, bounce: boolean, delay = 0, puff = false): Motion {
+  return { kind: "flight", tx: to.x, ty: to.y, steps, elapsed: 0, delay, bounce, puff, launched: false };
 }
 
 function spring(to: Vec, stiffness: number, damping: number, kick = 0, within = 0.4, delay = 0): Motion {
@@ -437,7 +437,7 @@ export function hopAlong(world: World, id: string, path: Vec[], opts: { carrier?
   b.held = false;
   b.carrier = opts.carrier ?? null;
   const n = hopSteps(path.length);
-  const hops = path.map((p) => flight(p, n, false));
+  const hops = path.map((p) => flight(p, n, false, 0, true));
   command(world, b, hops[0], hops.slice(1));
 }
 
@@ -521,8 +521,8 @@ function land(world: World, b: Body, m: Extract<Motion, { kind: "flight" }>): vo
     b.carrierWeight = 1;
     b.landed = true;
   }
+  if (m.bounce || m.puff) world.landings.push({ id: b.id, x: m.tx, y: m.ty });
   if (m.bounce) {
-    world.landings.push({ id: b.id, x: m.tx, y: m.ty });
     const speed = Math.min(BOUNCE_MAX, Math.max(BOUNCE_MIN, impact * RESTITUTION));
     const n = jumpSteps((speed * speed) / (2 * GRAVITY));
     b.vx = 0;

@@ -81,4 +81,22 @@ describe("FactRecall tiers", () => {
     render(<FactRecall activity={fact} reducedMotion cpaLevel="abstract" onAnswer={() => {}} />);
     expect(screen.queryByTestId("fact-picture")).not.toBeInTheDocument();
   });
+
+  it("supports multiplication, division, onUntouchedDone, and auto-clearing stale 2-digit entry", async () => {
+    const user = userEvent.setup();
+    const onUntouched = vi.fn();
+    const onAnswer = vi.fn<(a: Answer) => void>();
+    const mul: Activity = { id: "fact:6*7", type: "fact_recall", fact: [6, "*", 7], skills: ["mul.facts"], cpa: "concrete", promptAudio: "a" };
+    render(<FactRecall activity={mul} reducedMotion onAnswer={onAnswer} onUntouchedDone={onUntouched} />);
+    expect(screen.getByTestId("equation")).toHaveTextContent("6 × 7 =");
+    await user.click(screen.getByTestId("fact-done"));
+    expect(onUntouched).toHaveBeenCalledTimes(1);
+    await user.click(screen.getByTestId("pad-1"));
+    await user.click(screen.getByTestId("pad-2"));
+    await user.click(screen.getByTestId("fact-done"));
+    expect(onAnswer).toHaveBeenCalledWith({ kind: "count", value: 12 });
+    await user.click(screen.getByTestId("pad-4"));
+    await user.click(screen.getByTestId("pad-2"));
+    expect(screen.getByTestId("answer-display")).toHaveTextContent("42");
+  });
 });

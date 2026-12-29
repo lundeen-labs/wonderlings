@@ -1,5 +1,6 @@
-import type { Activity, Expr, Op, HintStep, HintHighlight, TreetopPiece } from "../core/types";
+import type { Activity, HintStep, HintHighlight, TreetopPiece } from "../core/types";
 import { addThreeHints, barModelHints } from "./gardenHints";
+import { balanceJudgeHints, extendedBaseTenHints, extendedFactHints, extraHintsFor } from "./hintExtra";
 import { countOf, expectedCounts, PIECE_WORDS, type PatternStrip, type SortBins } from "../core/treetops"; // Toucan Treetops' piece names and counts
 
 // `HintHighlight` is canonical in core/types; re-exported here for the existing
@@ -49,27 +50,12 @@ const ICON: Record<HintStep, string> = {
   worked: "📝",
 };
 
-function evalExpr(e: Expr): number {
-  return typeof e === "number" ? e : e.op === "+" ? e.left + e.right : e.left - e.right;
-}
+import { evalExpr, type Expr, type Op } from "../core/math";
 
-function exprText(e: Expr): string {
-  return typeof e === "number" ? String(e) : `${e.left} ${e.op} ${e.right}`;
-}
-
-function opWord(op: Op): string {
-  return op === "+" ? "plus" : "minus";
-}
-
-/** "1 space", "3 spaces": a count with its noun in the right number. */
-function counted(n: number, one: string, many: string): string {
-  return `${n} ${n === 1 ? one : many}`;
-}
-
-/** "is" for one, "are" for more. */
-function isAre(n: number): string {
-  return n === 1 ? "is" : "are";
-}
+function exprText(e: Expr): string { return typeof e === "number" ? String(e) : `${e.left} ${e.op} ${e.right}`; }
+function opWord(op: Op): string { return op === "+" ? "plus" : "minus"; }
+function counted(n: number, one: string, many: string): string { return `${n} ${n === 1 ? one : many}`; }
+function isAre(n: number): string { return n === 1 ? "is" : "are"; }
 
 /*
  * Board words. The same ladder is shown over the story board (bananas in a basket, nuts in crates,
@@ -94,13 +80,19 @@ export function hintsFor(activity: Activity): Record<HintStep, ResolvedHint> {
     case "number_line_jump":
       return numberLineJump(activity.start, activity.target, activity.step ?? 1);
     case "base_ten_compose":
-      return baseTenCompose(activity.value);
+      return activity.mode === "hundreds" || activity.mode === "decimals"
+        ? extendedBaseTenHints(activity)
+        : baseTenCompose(activity.value);
     case "compare_quantity":
       return compareQuantity(activity.a, activity.b);
     case "fact_recall":
-      return factRecall(activity.fact[0], activity.fact[1], activity.fact[2]);
+      return activity.fact[1] === "*" || activity.fact[1] === "/"
+        ? extendedFactHints(activity.fact[0], activity.fact[1], activity.fact[2])
+        : factRecall(activity.fact[0], activity.fact[1], activity.fact[2]);
     case "balance_equation":
-      return balanceEquation(activity.left, activity.right, activity.missing);
+      return activity.judge
+        ? balanceJudgeHints(activity)
+        : balanceEquation(activity.left, activity.right, activity.missing);
     case "number_path":
       return numberPath(activity.start, activity.target, activity.step);
     case "bar_model":
@@ -115,10 +107,8 @@ export function hintsFor(activity: Activity): Record<HintStep, ResolvedHint> {
       return numberBond(activity.whole, activity.parts, activity.missing);
     case "quick_look":
       return quickLook(activity.count, activity.groups);
-    default: {
-      const _exhaustive: never = activity;
-      return _exhaustive;
-    }
+    default:
+      return extraHintsFor(activity);
   }
 }
 

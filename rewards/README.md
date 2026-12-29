@@ -53,9 +53,12 @@ after each mastery update and persists any new ids via `putCollected`.
 
 ## Complete Module & Test Inventory
 
-- `index.ts`, `catalog.ts`, `catalog.test.ts`, `award.ts`, `award.test.ts`, `earn.ts`, `earn.test.ts`, `rewardTypes.ts`, `rewardCatalog.ts`, `rewardCatalog.test.ts`, `applyTheme.ts`, `applyTheme.test.ts`, `friends.ts`, `friends.test.ts`, `noVariableRatio.test.ts`, `CollectionView.tsx`, `CollectionView.test.tsx`, `ChooserView.tsx`, `ChooserView.test.tsx`, `MyJungleView.tsx`, `MyJungleView.test.tsx`, `StickerBookView.tsx`, `StickerBookView.test.tsx`, `FriendshipMoment.tsx`, `rewardArt.tsx`.
+- `index.ts`, `catalog.ts`, `catalog.test.ts`, `award.ts`, `award.test.ts`, `earn.ts`, `earn.test.ts`, `stars.ts`, `stars.test.ts`, `rewardTypes.ts`, `rewardCatalog.ts`, `rewardCatalog.test.ts`, `applyTheme.ts`, `applyTheme.test.ts`, `friends.ts`, `friends.test.ts`, `noVariableRatio.test.ts`, `CollectionView.tsx`, `CollectionView.test.tsx`, `ChooserView.tsx`, `ChooserView.test.tsx`, `MyJungleView.tsx`, `MyJungleView.test.tsx`, `StickerBookView.tsx`, `StickerBookView.test.tsx`, `FriendshipMoment.tsx`, `rewardArt.tsx`.
 
 ## Progress Log
+
+### 2026-12-28
+- Added `stars.ts` / `stars.test.ts` providing non-revocable high-water Little Star tracking across all 117+ skills in `SKILL_DAG` (Math, Reading, Science; PK–Grade 5), `isStarHome`, `starLabel`, `starRewardId`, `earnedSkillsFromOwnership`, and `earnedLittleStars`; updated `earn.test.ts` for all 14 open lands.
 
 ### 2026-12-10
 - Added complete module, view, and test inventory to `rewards/README.md`.

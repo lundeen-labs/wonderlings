@@ -27,6 +27,7 @@ import { praiseFor, storyFor } from "../game/story";
 import { isTreetopActivity } from "../game/treetopsStory"; // Toucan Treetops' boards play at every tier too
 import { abstractHint, isSpatialActivity } from "../manipulatives/abstractSentence";
 import { allStoryBeats, beatSpeech } from "../story/progress";
+import { openPlaceById } from "../story/lands";
 import { worldLines } from "../world/state"; // every line the World map, land pages and signposts speak
 import { nameLinePieces } from "../profile/nameLines"; // the pieces of the lines that carry the child's name
 import { narrationLineId, normalizeNarrationText } from "./lineId";
@@ -45,7 +46,7 @@ interface NarrationLine {
 }
 
 const HINT_RUNGS = ["nudge", "strategy", "narrowed", "worked"] as const;
-const LEVELS: readonly CpaLevel[] = ["concrete", "pictorial", "abstract"];
+const LEVELS: readonly CpaLevel[] = ["concrete", "bridge", "pictorial", "abstract"];
 
 /** Every string the app can speak, with its speaker, deduplicated by id, in a stable order. */
 export function allNarrationLines(items: readonly Activity[] = CONTENT): NarrationLine[] {
@@ -66,8 +67,12 @@ export function allNarrationLines(items: readonly Activity[] = CONTENT): Narrati
     if (!existing.kinds.includes(kind)) existing.kinds.push(kind);
   };
 
+  const isJungleItem = (item: Activity): boolean =>
+    item.place === undefined || openPlaceById(item.place)?.land.id === "jungle";
+
   for (const item of items) {
     const guide = guideFor(item);
+    const hintVoice = isJungleItem(item) ? HINT_GUIDE : guide;
     add(TAP_ME_LINE, guide, "nudge"); // the guide offers to explain again after quiet time
     // The ask as it is shown at every tier the item can be played at (tapping the guide says it again).
     for (const level of isSpatialActivity(item) || isTreetopActivity(item) ? LEVELS : (["concrete"] as const)) {
@@ -77,15 +82,20 @@ export function allNarrationLines(items: readonly Activity[] = CONTENT): Narrati
     }
     const hints = hintsFor(item);
     for (const rung of HINT_RUNGS) {
-      add(hints[rung].speech, HINT_GUIDE, "hint");
+      add(hints[rung].speech, hintVoice, "hint");
       // On the abstract pad the rung is re-said about the sentence.
-      if (isSpatialActivity(item)) add(abstractHint(item, hints[rung]).speech, HINT_GUIDE, "hint");
+      if (isSpatialActivity(item)) add(abstractHint(item, hints[rung]).speech, hintVoice, "hint");
     }
   }
   // Every correction an item can be given (the tags it declares; content validation ties them to CORRECTIONS),
-  // so a place's own corrections belong to its items' batch.
-  const declared = new Set(items.flatMap((item) => item.misconceptionTags ?? []));
-  for (const tag of Object.keys(CORRECTIONS).sort()) if (declared.has(tag)) add(CORRECTIONS[tag].speech, HINT_GUIDE, "correction");
+  // routed to the place's own guide voice outside the Jungle and Newton inside the Jungle.
+  for (const item of items) {
+    const hintVoice = isJungleItem(item) ? HINT_GUIDE : guideFor(item);
+    for (const tag of item.misconceptionTags ?? []) {
+      const c = CORRECTIONS[tag];
+      if (c) add(c.speech, hintVoice, "correction");
+    }
+  }
   for (const beat of allStoryBeats()) add(beatSpeech(beat), beat.speaker, "story");
   for (const line of worldLines()) add(line.text, line.speaker, "world"); // the World's hello, host lines and signpost lines
   for (const piece of nameLinePieces()) add(piece.text, piece.speaker, "name"); // the words around the child's name, and each line without it

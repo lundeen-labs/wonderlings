@@ -4,7 +4,7 @@ Contains the visual game chrome, manipulative stage wrappers, palette tokens, ph
 
 ## Inventory
 
-- **Stage & Chrome**: `Stage.tsx`, `Stage.test.tsx`, `DoneButton.tsx`, `FruitCounter.tsx`, `PagedGrid.tsx`, `boardFit.ts`, `viewport.ts`, `stationLabels.ts`, `stationLabels.test.ts`, `usePwaInstall.ts`, `usePwaInstall.test.tsx`, `InstallAppButton.tsx`, `guides.ts`, `guides.test.ts`, `story.ts`, `particles.ts`, `palette.ts`, `palette.test.ts`, `usePhysics.ts`, `usePhysics.test.tsx`, `game.test.ts`
+- **Stage & Chrome**: `Stage.tsx`, `Stage.test.tsx`, `DoneButton.tsx`, `FruitCounter.tsx`, `PagedGrid.tsx`, `boardFit.ts`, `viewport.ts`, `stationLabels.ts`, `stationLabels.test.ts`, `usePwaInstall.ts`, `usePwaInstall.test.tsx`, `InstallAppButton.tsx`, `guides.ts`, `guides.test.ts`, `story.ts`, `storyExtra.ts`, `particles.ts`, `palette.ts`, `palette.test.ts`, `usePhysics.ts`, `usePhysics.test.tsx`, `game.test.ts`
 - **Piece, Area & Environment Art**: `art.tsx`, `boards.tsx`, `bondSnapArt.tsx`, `padArt.tsx`, `gardenArt.tsx`, `garden.test.ts`, `gardenStory.ts`, `rocksArt.tsx`, `hammockArt.tsx`, `areaStory.ts`, `jungleAreas.test.ts`, `treetops.tsx`, `treetops.test.tsx`, `treetopsStory.ts`, `octopusCave.ts`, `octopusCave.test.ts`, `reef.test.ts`, `jungle.css`, `octopusCave.css`, `pieceSprites.tsx`, `pieceSprites.test.tsx`, `areaSprites.tsx`, `gardenSprites.ts`, `treetopsSprites.ts`, `caveArt.tsx`, `piece-sprites/`
 - **Subdomains**: `characters/` (sprites, state machine, LRU frame cache, backstories, roster), `environment/` (`SpriteLoop`), `physics/` (`world.ts`, `clock.ts`, `lever.ts`, `ballistic.ts`)
 
@@ -15,6 +15,7 @@ Contains the visual game chrome, manipulative stage wrappers, palette tokens, ph
 ## Progress Log
 
 ### 2026-12-28
+- Added `storyExtra.ts` (`CONCRETE_NOUN` covering every `PieceSkin`, plus `storyExtraFor` and `praiseExtraFor` with short process praise across all 14 new Math, Reading, and Science activity types), updated `guides.ts` and `story.ts` exhaustively for all 28 activity types (including `*`/`/` facts, `judge` balance, hundreds/decimals base-ten), raised `MAX_PARTICLES` to `400` (`particles.ts`), emitted `LAND_PUFF` splashes on `NumberLine` hops (`physics/world.ts`), and added `data-wiggle` press feedback (`DoneButton.tsx`).
 - Added `PHONE_SCREEN_QUERY` / `usePhoneScreen` (`viewport.ts`), pure deterministic collision-free phone label layout helpers (`stationLabels.ts`, `stationLabels.test.ts`, accounting for the global `56px` button minimum width/height in `toLabelOffset`), and installable Progressive Web App hooks/UI (`usePwaInstall.ts`, `usePwaInstall.test.tsx`, `InstallAppButton.tsx`).
 - Guarded `deferred.prompt()` and `deferred.userChoice` in `usePwaInstall.ts` with `try/catch/finally` so dismissed or rejected install prompts clear stale events cleanly.
 

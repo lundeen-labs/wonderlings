@@ -3,7 +3,7 @@ import type { SkillId } from "../core/types";
 import { jungleButton } from "../game/environment/ui";
 import { LANDS } from "../story/lands";
 import type { StoryState } from "../story/progress";
-import { percent, worldKey } from "../world/state"; // the World key's counts, computed from the lands and mastery
+import { WorldKey } from "./WorldKey";
 
 export interface ParentAreaProps {
   /** Trigger a JSON snapshot export (write). The shell owns the actual write. */
@@ -18,69 +18,6 @@ export interface ParentAreaProps {
   mastered?: ReadonlySet<SkillId>;
 }
 
-/** How each column of the World key is counted, shown as the column's hover text and in the caption. */
-const KEY_COLUMNS = [
-  { head: "Lands", how: "Lands in this subject (or 1 for a land), from the World map's 14 lands." }, // lands
-  { head: "Areas", how: "Places in those lands, built or still being painted, counted from the story's land list." }, // areas
-  { head: "Playable now", how: "Areas a child can play today: the places of open lands that are not marked as still being designed." }, // playable areas
-  { head: "Skills mastered", how: "Different skills taught in those areas that your child has mastered (95% sure or more, or earned for good), divided by all the different skills taught there, as a whole percentage." }, // mastery share
-] as const;
-
-/**
- * The World key for grown-ups (world-design §4): per subject and per land, how many lands and areas there
- * are, how many areas are playable now, and the share of skills mastered, with totals for the whole World.
- * Input: the mastered skills. Returns a table whose every number is computed, never typed in.
- */
-function WorldKey({ mastered }: { mastered: ReadonlySet<SkillId> }) {
-  const rows = worldKey(mastered); // subject rows, their land rows, then the total
-  const total = rows[rows.length - 1]; // the whole World's row
-  return (
-    <section data-testid="world-key" aria-labelledby="world-key-title" className="flex flex-col gap-2">
-      <h3 id="world-key-title" className="m-0 text-xl font-black">
-        World key {/* the section's title */}
-      </h3>
-      <p data-testid="world-key-summary" className="m-0 text-base leading-relaxed">
-        {/* The headline numbers in one sentence, all read from the total row. */}
-        {total.subjects} subjects, {total.lands} lands and {total.areas} areas; {total.playable} areas can be played now. Children see one dot per
-        area on the World map instead of these numbers.
-      </p>
-      <table className="w-full border-collapse text-left text-sm">
-        <caption className="pb-1 text-left text-xs leading-snug">
-          {/* How every column is computed, in plain words. */}
-          {KEY_COLUMNS.map((c) => `${c.head}: ${c.how}`).join(" ")}
-        </caption>
-        <thead>
-          <tr>
-            <th scope="col" className="border-b-2 border-jg-ink py-1">
-              Subject or land {/* the row's name */}
-            </th>
-            {KEY_COLUMNS.map((c) => (
-              <th key={c.head} scope="col" title={c.how} className="border-b-2 border-jg-ink py-1 text-right">
-                {c.head} {/* the column, with how it is counted on hover */}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={`${r.kind}-${r.name}`} data-testid={`world-key-${r.kind}-${r.name}`} className={r.kind === "land" ? "" : "font-black"}>
-              <th scope="row" className={`py-0.5 font-[inherit] ${r.kind === "land" ? "pl-4" : ""} ${r.kind === "total" ? "border-t-2 border-jg-ink" : ""}`}>
-                {r.kind === "total" ? `${r.name} (${r.subjects} subjects)` : r.name /* a land is indented under its subject */}
-              </th>
-              <td className="py-0.5 text-right">{r.lands /* lands */}</td>
-              <td className="py-0.5 text-right">{r.areas /* areas */}</td>
-              <td className="py-0.5 text-right">{r.playable /* playable now */}</td>
-              <td className="py-0.5 text-right" title={`${r.mastered} of ${r.skills} skills mastered`}>
-                {percent(r.mastered, r.skills) /* the share of skills mastered, with the counts on hover */}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </section>
-  );
-}
-
 /**
  * The learning path a grown-up reads: every land of the story, what it teaches, and how far the
  * child has come, in plain words. The child is told in the journal that grown-ups can see this
@@ -93,18 +30,19 @@ function LearningPath({ story }: { story: StoryState }) {
         The learning path
       </h3>
       <p className="m-0 text-base leading-relaxed">
-        Wonderlings is one story across {LANDS.length} lands. A place opens when the skills before it are mastered (95% sure), never by time
-        spent. Mastered skills come back for short review visits so they stick.
+        Wonderlings spans Pre-K through Grade 5 across {LANDS.length} open lands. Mastered skills come back for short
+        review visits so they stick, and earned stars are kept for good.
       </p>
       <ol className="m-0 flex list-none flex-col gap-2 p-0">
         {LANDS.map((land) => {
           const stamps = land.places.filter((p) => story.places[p.id] === "helped").length;
-          const where = land.status === "charted" ? "being built" : story.helpedLands.includes(land.id) ? "complete" : `${stamps} of ${land.places.length} places mastered`;
+          const where = story.helpedLands.includes(land.id) ? "complete" : `${stamps} of ${land.places.length} places mastered`;
           return (
             <li key={land.id} data-testid={`learning-path-${land.id}`} className="rounded-2xl border-[3px] border-jg-ink bg-white px-3 py-2">
               <strong className="text-base">
                 {land.order}. {land.name}
               </strong>{" "}
+              <span className="rounded-full border border-jg-ink/60 bg-white px-1.5 text-xs font-black">{land.gradeBand}</span>{" "}
               <span className="text-sm font-black">({where})</span>
               <p className="m-0 text-sm leading-snug">{land.teaches}</p>
             </li>

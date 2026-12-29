@@ -12,5 +12,8 @@ Deterministic fixed-timestep (120 Hz) rigid-body and lever physics driving playf
 
 ## Progress Log
 
+### 2026-12-28
+- Added optional `puff` flag on `flight` motions in `world.ts` so `hopAlong` number-line hops emit `LAND_PUFF` splashes on each touchdown without adding bounce (`physics.test.ts`).
+
 ### 2026-12-10
 - Added folder README and complete inventory for `game/physics/`.

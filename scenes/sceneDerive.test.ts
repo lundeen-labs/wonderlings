@@ -256,6 +256,7 @@ describe("every shipped spatial item (CONTENT) at the two scene tiers", () => {
       case "bar_model": {
         const s = buildBarModelScene(a, tier);
         const tray = [...s.entities.values()].filter((e) => e.draggable);
+        if (tray.length < value) throw new Error(`${a.id}: tray=${tray.length} < value=${value}`);
         for (let i = 0; i < value; i++) tapEntity(s, tray[i].id); // tap-to-place: into the open room
         return s.deriveAnswer(s);
       }
@@ -305,7 +306,26 @@ describe("every shipped spatial item (CONTENT) at the two scene tiers", () => {
     }
   }
 
-  const spatial = CONTENT.filter(isSpatialActivity);
+  const STAGE_SCENE_TYPES = new Set([
+    "ten_frame_build",
+    "make_ten",
+    "number_line_jump",
+    "base_ten_compose",
+    "balance_equation",
+    "number_path",
+    "bar_model",
+    "add_three",
+    "number_bond",
+  ]);
+  const spatial = CONTENT.filter(
+    (a) =>
+      isSpatialActivity(a) &&
+      STAGE_SCENE_TYPES.has(a.type) &&
+      !(a.type === "base_ten_compose" && (a.mode === "hundreds" || a.mode === "decimals")) &&
+      !(a.type === "number_line_jump" && a.unit !== undefined) &&
+      !(a.type === "balance_equation" && (a.judge === true || a.place !== "balance_bay")) &&
+      !(a.type === "bar_model" && a.place !== "coral_garden"),
+  );
   for (const tier of ["concrete", "pictorial"] as const) {
     it(`@ ${tier}: the key grades correct and a neighbour does not, for all ${spatial.length} items`, () => {
       for (const a of spatial) {

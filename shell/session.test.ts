@@ -1,7 +1,7 @@
 import "fake-indexeddb/auto";
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { deleteDB } from "idb";
-import { createSession, type Session } from "./session";
+import { bktParamsFor, createSession, ROUND_SIZE, type Session } from "./session";
 import { getOwnedRewards, openWonderlingsDB } from "../persistence/db"; // read saved rewards back
 
 const open: Session[] = [];
@@ -35,7 +35,7 @@ describe("session loop", () => {
   });
 
   it("awards (and persists) a Wonderling once a skill is mastered", async () => {
-    const s = track(await createSession());
+    const s = track(await createSession(undefined, "number_meadow"));
     const earnedIds = new Set<string>();
     // Repeated correct answers drive the root counting skill past the mastery
     // threshold; the first skill mastered is number_sense.count -> "tally".
@@ -49,12 +49,12 @@ describe("session loop", () => {
 
     // The award persisted: a fresh session reads it back from the collection store.
     s.close();
-    const s2 = track(await createSession());
+    const s2 = track(await createSession(undefined, "number_meadow"));
     expect(s2.owned().has("tally")).toBe(true);
   });
 
   it("saves the rewards a mastered skill earns: its character and its sticker, once each", async () => {
-    const s = track(await createSession()); // a new learner
+    const s = track(await createSession(undefined, "number_meadow")); // a new learner in Banana Grove
     for (let i = 0; i < 40 && !s.owned().has("tally"); i += 1) await s.submit({ correct: true }); // master counting
     s.close(); // done playing
     const db = await openWonderlingsDB(); // read the store directly
@@ -161,5 +161,66 @@ describe("session loop", () => {
       const after = Object.keys(s1.mastery()).filter((k) => s1.mastery()[k as never].pKnown >= 0.95 && !before.has(k));
       expect(predicted).toBe(after.length > 0);
     }
+  });
+
+  it("tracks 5-item visit rounds and resets cleanly on startNextRound", async () => {
+    const s = track(await createSession(undefined, "number_meadow", undefined, true));
+    expect(s.roundSize()).toBe(ROUND_SIZE);
+    expect(s.roundIndex()).toBe(0);
+    expect(s.roundComplete()).toBe(false);
+    for (let i = 0; i < ROUND_SIZE; i++) {
+      expect(s.roundComplete()).toBe(false);
+      await s.submit({ correct: true });
+    }
+    expect(s.roundComplete()).toBe(true);
+    s.startNextRound();
+    expect(s.roundComplete()).toBe(false);
+    expect(s.roundIndex()).toBe(0);
+  });
+
+  it("aligns BKT guess rate by activity: 0.5 for balance judge, 1/3 for compare, 0.1 constructed", () => {
+    expect(
+      bktParamsFor({
+        id: "j",
+        type: "balance_equation",
+        left: 3,
+        right: 3,
+        missing: "right",
+        judge: true,
+        skills: [],
+        cpa: "concrete",
+        promptAudio: "a",
+      }).pGuess,
+    ).toBe(0.5);
+    expect(
+      bktParamsFor({
+        id: "c",
+        type: "compare_quantity",
+        a: 3,
+        b: 5,
+        skills: [],
+        cpa: "concrete",
+        promptAudio: "a",
+      }).pGuess,
+    ).toBeCloseTo(1 / 3, 10);
+    expect(
+      bktParamsFor({
+        id: "t",
+        type: "ten_frame_build",
+        target: 4,
+        frames: 1,
+        skills: [],
+        cpa: "concrete",
+        promptAudio: "a",
+      }).pGuess,
+    ).toBe(0.1);
+  });
+
+  it("enforces exact-place single-activity filtering and intra-place prerequisites under bypassLocks", async () => {
+    const s = track(await createSession(undefined, "number_meadow", undefined, true));
+    const first = s.current();
+    expect(first?.place).toBe("number_meadow");
+    expect(first?.type).toBe("ten_frame_build");
+    expect(first?.skills).toContain("number_sense.count");
   });
 });

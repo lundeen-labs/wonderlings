@@ -100,4 +100,25 @@ describe("Counters (compare_quantity)", () => {
     expect(screen.getByTestId("group-a")).toHaveAccessibleName("bunch A has 0 bananas. Bunch A has more");
     expect(screen.queryByTestId("b-empty")).not.toBeInTheDocument();
   });
+
+  it("supports numerals mode, custom labels, and hint highlight ring", () => {
+    const act: Activity = {
+      id: "cq-num",
+      type: "compare_quantity",
+      a: 24,
+      b: 19,
+      aLabel: "Oasis A",
+      bLabel: "Oasis B",
+      mode: "numerals",
+      skills: ["compare.numerals"],
+      cpa: "abstract",
+      promptAudio: "a",
+    };
+    render(<Counters activity={act} reducedMotion onAnswer={vi.fn()} hintHighlight={{ kind: "pulse-cells", cells: [0] }} />);
+    expect(screen.getByTestId("a-numeral")).toHaveTextContent("24");
+    expect(screen.getByTestId("b-numeral")).toHaveTextContent("19");
+    expect(screen.queryAllByTestId("a-dot")).toHaveLength(0);
+    expect(screen.getByTestId("group-a")).toHaveAttribute("data-highlight", "true");
+    expect(screen.getByTestId("choose-a")).toHaveTextContent("Oasis A more");
+  });
 });

@@ -1,6 +1,6 @@
 # Wonderlings — Project Guide
 
-**What:** A free, no-accounts, web + tablet PWA (Progressive Web App) that teaches **K-2 math** by letting kids *manipulate the concept itself* (ten-frames, number lines, base-ten blocks, balance scale), with an adaptive mastery engine underneath and a pet/avatar reward layer (the "Wonderlings"). No timers, no streaks, no ads, no data collection.
+**What:** A free, no-accounts, web + tablet PWA (Progressive Web App) that teaches **Pre-K through Grade 5 (`PK`–`5`) math, reading, and science** by letting kids *manipulate the concept itself* (ten-frames, number lines, base-ten blocks, balance scale, and subject-specific boards), with an adaptive mastery engine underneath and a pet/avatar reward layer (the "Wonderlings"). No timers, no streaks, no ads, no data collection.
 
 **Renamed to Wonderlings (2026-12-08):** Tyler: *"Rename the application 'cause the application's not just doing math … change it everywhere."* Every Mathlings/Mathling in the repo is now Wonderlings/Wonderling: title, PWA manifest, Capacitor `appName`, the World title, the Jungle ("Wonderlings Jungle"), the collectible creatures, the code identifiers (`Wonderling`, `WONDERLINGS`, `upgradeWonderlingsDB`), docs, notebooks, scripts, and the icons (`public/wonderlings-icon-{192,512}.png`). **Kept on purpose:** the IndexedDB name `mathlings` (`persistence/db.ts` `DB_NAME`; renaming it would wipe every child's progress), the app id `com.lundeenlabs.mathlings` and its Java package, the Firebase project and `lundeen-labs-mathlings.web.app`, the GitHub repo name, the local folder `E:\source\repos\Apps\Mathlings`, the Android signing key (`mathlings-upload.jks`, alias `mathlings`, `MATHLINGS_ANDROID_*`), the Godot save file `user://mathlings_save.json`, the Zoho project, and the trademark research about the third-party MATHLINGS filing. Narration: 16 spoken lines changed text; they are a pending batch in `audio/lines.test.ts` (device voice until `npm run narration:build` on the GPU machine), and their 9 stale clips were dropped from `public/audio/narration.json`. Music: only credit text and comments changed, so the sheets hash was re-stamped without a re-render. The name Wonderlings has not been trademark-searched (`docs/plans/longevity/stores-and-compliance.md` D1/G1). Gates: vitest 1493, tsc, Biome, build and bundle budget passed; e2e not run.
 
@@ -155,6 +155,22 @@ model recall is unreliable. **Reach for these connected MCP servers by default**
 ## Non-negotiables (from the research)
 
 No timers · no punitive streaks · no leaderboards · no loot/variable-ratio rewards · process praise, not ability praise · CPA (Concrete-Pictorial-Abstract) progression per concept · mastery-gated, never coverage-gated · COPPA-clean (no child PII, no third-party ads/analytics) · voice-first for pre-readers · accessibility-first (dyslexia fonts, color+icon, reduce-motion, calm mode).
+
+## Documented Research & Product Plan Implementation Mandate
+
+Every agent working on Wonderlings MUST consult and implement the researched designs before designing or modifying features, curricula, art pipelines, audio, or world flows:
+
+- **`docs/product/`**: `world-design.md`, `expansion-plan.md`, `mobile-companion.md`, `chibi-animation-spec.md`, `moving-lands.md`, `piece-art-pipeline.md`, `land-roster.md`.
+- **`docs/curriculum/`**: `architecture.md`, `land-alignment.md`, `standards.md`.
+- **`docs/plans/specs/`**: `math-engine-upgrade.md`, `reading-engine.md`, `science-engine.md`, `reward-engine.md`, `audio-music-sfx.md`, `zones-and-paths.md`, `space-universe.md`.
+- **`docs/research/`**: `engagement-ux.md`, `curriculum.md`, `competitors.md`.
+
+**Standing gameplay & repository rules:**
+
+- **Pre-K through Grade 5 scope (`PK`, `K`, `1`, `2`, `3`, `4`, `5`)**: All curriculum planning, skill graphs, content generators, and world progression cover Pre-K through Grade 5.
+- **Visible grade-level progression**: Every land and area acts as a clear grade-level progression with visible grade badges (`PK`, `K`, `1`, `2`, `3`, `4`, `5`).
+- **Strict 1-Animal = 1-Signature-Activity-Type**: Every animal explicitly runs ONLY its single assigned activity type and never switches boards or appears on another animal's play screen.
+- **All commit messages include `[skip ci]`**: Every commit message, including merge commits, must include `[skip ci]`.
 
 ## Visualize every explanation
 

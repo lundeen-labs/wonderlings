@@ -187,7 +187,8 @@ describe("the sound engine", () => {
     expect(areas.sort()).toEqual([...new Set(areas)].sort()); // each once
     expect(areas).toHaveLength(7); // the Jungle's seven places all play
     engine.setView(view({ landId: "sky" })); // left within 2 s: the sky's prefetch is cancelled
-    engine.setView(view({ landId: "polar" })); // a land being painted: none of its places play
+    engine.setView(view({ landId: "polar" })); // Polar Ice is now open; leaving within 2 s cancels its prefetch too
+    engine.setView(view({ landId: "jungle" }));
     await settle(2300);
     expect(asked.filter((u) => /^(sky|polar)\/(cloud_meadow|kite_ridge|balloon_port|sundial_peak|igloo_village|puffin_cliffs|aurora_pond|whale_bay)\./.test(u))).toEqual([]);
   }, 10_000);

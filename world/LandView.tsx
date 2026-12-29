@@ -8,8 +8,8 @@
  * alive, and each area's guide stands on the stage painted for it with its card overhead; upright, the painting is the
  * page's backdrop behind the cards. A land whose painting is not packed yet shows the cards on the plain page.
  *
- * A land being painted says so through its host ("Newton is still painting this land!"); its cards show
- * what is coming and are not buttons. A built land's playable areas are buttons that start the area.
+ * All 14 lands are open and playable. Every guide stands on its painted stage with a subject, grade,
+ * topic, and mastery dot pill, and tapping starts the place directly.
  */
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -21,6 +21,7 @@ import { type HabitatResident, useHabitatInteraction } from "../game/environment
 import { PagedGrid } from "../game/PagedGrid";
 import { fitPhoneGuideSize, type LabelOffset, resolveStationLabels, type StationAnchor, toLabelOffset } from "../game/stationLabels";
 import { useMediaQuery, usePhoneScreen, useShortScreen } from "../game/viewport";
+import { gradeBadgeLabel } from "../story/gradeCatalog";
 import type { StoryState } from "../story/progress";
 import type { Place } from "../story/types";
 import { SUBJECT_LOOK } from "./graph";
@@ -68,6 +69,7 @@ const GUTTER_Y = SIGNPOST_H + 12; // 72 px for top/bottom plaques
  */
 function AreaCard({ place, dot, subject, playable, onStart, onHello, onDisturb }: { place: Place; dot: AreaDotState; subject: ReturnType<typeof mapLand>["subject"]; playable: boolean; onStart: () => void; onHello: () => void; onDisturb?: () => void }) {
   const look = SUBJECT_LOOK[subject]; // the subject's word and colour
+  const gradePill = gradeBadgeLabel(place.grade);
   const inside = (
     <>
       <span className="absolute top-1 right-1">
@@ -78,14 +80,17 @@ function AreaCard({ place, dot, subject, playable, onStart, onHello, onDisturb }
         <HostFace name={place.guide.name} sprite={place.guide.sprite} size={26} /> {/* the area's guide */}
         <span className="min-w-0 text-left text-[0.75rem] font-black leading-tight">{place.name}</span> {/* the area's name; 12 px so the longest word ("Octopus") fits beside the guide without breaking */}
       </span>
-      {/* The topic card: the subject's icon and word, then the topic (it may wrap onto a second line). */}
-      <span className="flex w-full min-w-0 items-center gap-1 rounded-xl border-2 bg-white px-1 text-left text-[0.65rem] font-black leading-tight" style={{ borderColor: look.colour }}>
+      {/* The topic card: the subject's icon, grade pill, word and topic. */}
+      <span className="flex w-full min-w-0 flex-wrap items-center gap-1 rounded-xl border-2 bg-white px-1 text-left text-[0.65rem] font-black leading-tight" style={{ borderColor: look.colour }}>
         <SubjectIcon subject={subject} size={12} /> {/* the subject's picture */}
+        <span data-testid={`grade-${place.id}`} className="rounded-full border border-jg-ink/60 bg-white px-1 text-[0.6rem] font-black text-jg-ink">
+          {gradePill}
+        </span>
         <span className="min-w-0">
           {look.word.toUpperCase()} · {place.topic ?? place.name} {/* e.g. MATH · Taking Away */}
         </span>
       </span>
-      <span className="sr-only">{`, ${DOT_WORDS[dot]}${playable ? "" : ", being painted"}`}</span> {/* the dot and the state, in words */}
+      <span className="sr-only">{`, ${DOT_WORDS[dot]}`}</span> {/* the dot state, in words */}
     </>
   );
   const frame = "relative flex h-full w-full flex-col items-stretch justify-center gap-1 rounded-2xl border-[3px] border-jg-ink bg-white/90 p-1.5 text-jg-ink"; // the card's look
@@ -110,13 +115,13 @@ function AreaCard({ place, dot, subject, playable, onStart, onHello, onDisturb }
     );
   }
   return (
-    // Being painted: the card cannot be played yet, so tapping it lets the area's guide say hello in its own voice.
+    // Inactive fallback: tapping lets the area's guide say hello in its own voice.
     <button
       type="button"
       data-testid={`area-${place.id}`}
       data-dot={dot}
       data-hello=""
-      aria-label={`${place.name}: ${look.word}, ${place.topic ?? place.name}, being painted. Hear ${place.guide.name}.`}
+      aria-label={`${place.name}: ${look.word}, ${place.topic ?? place.name}. Hear ${place.guide.name}.`}
       onPointerEnter={() => onDisturb?.()}
       onClick={() => {
         onDisturb?.();

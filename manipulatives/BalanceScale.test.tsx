@@ -5,7 +5,7 @@ import BalanceScale from "./BalanceScale";
 import type { Activity, Expr } from "../core/types";
 import type { Answer } from "../player/kernel";
 
-function makeActivity(left: Expr, right: Expr, missing: "left" | "right"): Activity {
+function makeActivity(left: Expr, right: Expr, missing: "left" | "right"): Extract<Activity, { type: "balance_equation" }> {
   return {
     id: "bal",
     type: "balance_equation",
@@ -167,5 +167,20 @@ describe("BalanceScale (direct-manipulation, DOM mirror path)", () => {
       render(<BalanceScale activity={wrong} reducedMotion={false} onAnswer={vi.fn()} testHarness />),
     ).toThrow(/ten_frame_build/);
     spy.mockRestore();
+  });
+
+  it("judge mode commits true/false choice and renders snow/baobab themes", async () => {
+    const user = userEvent.setup();
+    const onAnswer = vi.fn<(a: Answer) => void>();
+    const judgeAct: Activity = {
+      ...makeActivity({ left: 3, op: "+", right: 4 }, { left: 2, op: "+", right: 5 }, "right"),
+      judge: true,
+      place: "snow_lodge",
+    };
+    render(<BalanceScale activity={judgeAct} reducedMotion onAnswer={onAnswer} testHarness />);
+    expect(screen.getByTestId("balance-judge")).toBeInTheDocument();
+    expect(document.querySelector('[data-board="snow"]')).not.toBeNull();
+    await user.click(screen.getByTestId("balance-judge-true"));
+    expect(onAnswer).toHaveBeenCalledWith({ kind: "choice", value: "true" });
   });
 });

@@ -35,9 +35,9 @@ function assertUniqueIds(items: { id: string }[]) {
 }
 
 describe("generators", () => {
-  it("makeTenItems covers addends 1..9, all valid, unique ids", () => {
+  it("makeTenItems covers addends 1..9 with frame + bridge variants (>= 16), all valid, unique ids", () => {
     const items = makeTenItems();
-    expect(items).toHaveLength(9);
+    expect(items).toHaveLength(18);
     assertAllValid(items);
     assertUniqueIds(items);
     assertMisconceptionTags(items);
@@ -100,12 +100,19 @@ describe("generators", () => {
     }
   });
 
-  it("balanceEquationItems are valid equalities", () => {
+  it("balanceEquationItems are valid equalities plus both-sides and judge items", () => {
     const items = balanceEquationItems();
     assertAllValid(items);
     assertUniqueIds(items);
     assertMisconceptionTags(items);
-    expect(items.length).toBe(50); // 25 addition combinations * 2 (left/right missing)
+    expect(items.length).toBe(64); // 50 missing-left/right + 6 both-sides + 8 judge
+    expect(items.some((i) => i.type === "balance_equation" && i.judge === true)).toBe(true);
+    // Missing-left must never be the legacy `? = 5` single-number right side.
+    for (const i of items) {
+      if (i.type === "balance_equation" && i.missing === "left" && !i.judge) {
+        expect(typeof i.right).toBe("object");
+      }
+    }
   });
 
   it("numberLineJumpItems covers targets 1..10 with various start points", () => {
@@ -119,7 +126,10 @@ describe("generators", () => {
         expect(item.start).toBeGreaterThanOrEqual(0);
         expect(item.target).toBeGreaterThanOrEqual(0);
         expect(item.target).toBeLessThanOrEqual(10);
-        expect(item.skills).toContain("number_sense.count");
+        expect(
+          item.skills.includes("subtraction.take_away_10") ||
+            item.skills.includes("subtraction.part_whole"),
+        ).toBe(true);
       }
     }
   });

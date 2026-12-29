@@ -31,22 +31,26 @@ describe("StoryMoment", () => {
 });
 
 describe("JournalView", () => {
-  it("opens on the current land, stamps helped places, and keeps facts for friends not met yet", () => {
-    const pKnown = Object.fromEntries(LANDS[0].places[0].skills.map((s) => [s, 0.99]));
+  it("opens on the Jungle in PK→K order, stamps helped places, and keeps unvisited facts hidden", () => {
+    const firstPlace = LANDS[0].places[0]; // jaguar_rocks (PK)
+    expect(firstPlace.id).toBe("jaguar_rocks");
+    const pKnown = Object.fromEntries(firstPlace.skills.map((s) => [s, 0.99]));
     render(<JournalView story={storyState({ pKnown })} onBack={vi.fn()} reducedMotion />);
     expect(screen.getByTestId("journal-land-jungle")).toBeInTheDocument();
     expect(screen.getByTestId("journal-count")).toHaveTextContent("1 stamp, 0 souvenirs");
-    expect(screen.getByTestId("journal-place-number_meadow")).toHaveAttribute("data-state", "helped");
-    expect(screen.getByTestId("journal-place-number_meadow")).toHaveTextContent("Stamp!");
-    expect(screen.getByTestId("journal-place-number_meadow")).toHaveTextContent(LANDS[0].places[0].guide.fact);
-    expect(screen.getByTestId("journal-place-balance_bay")).not.toHaveTextContent(LANDS[0].places[3].guide.fact);
+    expect(screen.getByTestId("journal-place-jaguar_rocks")).toHaveAttribute("data-state", "helped");
+    expect(screen.getByTestId("journal-place-jaguar_rocks")).toHaveTextContent("Stamp!");
+    expect(screen.getByTestId("journal-place-jaguar_rocks")).toHaveTextContent(firstPlace.guide.fact);
+    expect(screen.getByTestId("journal-place-balance_bay")).not.toHaveTextContent(LANDS[0].places[6].guide.fact);
   });
 
-  it("shows a land still being built as coming soon", async () => {
+  it("shows all 14 lands including Sky Isles as open", async () => {
     const user = userEvent.setup();
     render(<JournalView story={storyState({ pKnown: {} })} onBack={vi.fn()} reducedMotion />);
-    while (!screen.queryByTestId("journal-tab-sky")) await user.click(screen.getByTestId("journal-next-land")); // walk the ▶ arrow to the Sky Isles
-    expect(screen.getByTestId("journal-land-sky")).toHaveTextContent("Coming soon");
-    expect(screen.getByTestId("journal-place-cloud_meadow")).toHaveAttribute("data-state", "charted");
+    while (!screen.queryByTestId("journal-tab-sky")) await user.click(screen.getByTestId("journal-next-land"));
+    expect(LANDS).toHaveLength(14);
+    expect(LANDS.every((l) => l.status === "open")).toBe(true);
+    expect(screen.getByTestId("journal-land-sky")).not.toHaveTextContent("Coming soon");
+    expect(screen.getByTestId("journal-place-cloud_meadow")).not.toHaveAttribute("data-state", "charted");
   });
 });

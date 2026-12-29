@@ -24,6 +24,40 @@ export function barModelHints(a: BarModel): Record<HintStep, ResolvedHint> {
   const whole = barWhole(a);
   const key = barKey(a);
   const highlight: HintHighlight = { kind: "pulse-snap", snapId: barSnapId(slot) };
+  if (a.unknown === "difference" || a.unknown === "larger" || a.unknown === "smaller") {
+    const [p, q] = a.parts;
+    const big = Math.max(p, q);
+    const small = Math.min(p, q);
+    const diff = big - small;
+    if (a.unknown === "difference") {
+      return {
+        nudge: rung("nudge", "Compare the two groups. How many more are in the bigger group?", "Compare both parts. Find the difference."),
+        strategy: rung("strategy", "Start at the smaller group and count up to the bigger group.", "Count up from the smaller to the bigger."),
+        narrowed: rung("narrowed", `Line up ${small} with ${big}. Count the extra ones left over.`, `Count up from ${small} to ${big}.`, { highlight }),
+        worked: rung("worked", `Watch: ${big} take away ${small} is ${diff}. The difference is ${diff}. Now you try.`, `${big} − ${small} = ${diff}. Now you try!`, {
+          workedExample: { steps: [`Bigger group: ${big}.`, `Smaller group: ${small}.`, `${big} − ${small} = ${diff}.`, "Now you try."] },
+        }),
+      };
+    }
+    if (a.unknown === "larger") {
+      return {
+        nudge: rung("nudge", `We have ${small} and a difference of ${diff}. What is the bigger group?`, "Find the bigger group from the two parts."),
+        strategy: rung("strategy", "Put the smaller group and the extra amount together.", "Add the smaller group and the difference."),
+        narrowed: rung("narrowed", `Start at ${small} and count on ${diff} more.`, `Start at ${small}, count on ${diff}.`, { highlight }),
+        worked: rung("worked", `Watch: ${small} plus ${diff} equals ${key}. Now you try.`, `${small} + ${diff} = ${key}. Now you try!`, {
+          workedExample: { steps: [`Smaller group: ${small}.`, `Difference: ${diff}.`, `${small} + ${diff} = ${key}.`, "Now you try."] },
+        }),
+      };
+    }
+    return {
+      nudge: rung("nudge", `The bigger group is ${big} with a difference of ${diff}. What is the smaller group?`, "Find the smaller group."),
+      strategy: rung("strategy", "Take the difference away from the bigger group.", "Subtract the difference from the bigger group."),
+      narrowed: rung("narrowed", `Start at ${big} and count back ${diff}.`, `Start at ${big}, count back ${diff}.`, { highlight }),
+      worked: rung("worked", `Watch: ${big} take away ${diff} is ${key}. Now you try.`, `${big} − ${diff} = ${key}. Now you try!`, {
+        workedExample: { steps: [`Bigger group: ${big}.`, `Difference: ${diff}.`, `${big} − ${diff} = ${key}.`, "Now you try."] },
+      }),
+    };
+  }
   if (slot === "whole") {
     const [p, q] = a.parts;
     return {

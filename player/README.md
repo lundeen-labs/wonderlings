@@ -10,7 +10,7 @@ The activity-playing engine that sits between the app shell and the manipulative
 - **`registry.ts`** (`registry.test.ts`) — `Activity["type"] → renderer component` map. Adding an activity kind =
   register one renderer; the engine never changes (spec §7). `getRenderer` returns `null` for an
   unregistered type so the caller can render a safe fallback (spec §17).
-- **`lifecycle.ts`** (`lifecycle.test.ts`), **`useActivityMachine.ts`** (`useActivityMachine.test.ts`), **`cpa.ts`** (`cpa.test.ts`), **`hints.ts`** (`hints.test.ts`), **`diagnose.ts`** (`diagnose.test.ts`), **`guideTalk.ts`**, **`lastInput.ts`**, **`PlayWords.tsx`** (`PlayWords.test.tsx`), and **`feedback/`** (`HintPanel`, `CorrectionPanel`, `FeedbackBeat`) — pure activity state machine, graduated hint ladder, CPA fallback, misconception diagnosis, input-modality tracking, and playable word prompts.
+- **`lifecycle.ts`** (`lifecycle.test.ts`), **`useActivityMachine.ts`** (`useActivityMachine.test.ts`), **`cpa.ts`** (`cpa.test.ts`), **`hints.ts`** (`hints.test.ts`), **`diagnose.ts`** (`diagnose.test.ts`), **`guideTalk.ts`**, **`lastInput.ts`**, **`FitToBox.tsx`**, **`PlayWords.tsx`** (`PlayWords.test.tsx`), and **`feedback/`** (`HintPanel`, `CorrectionPanel`, `FeedbackBeat`, `CalmBreath`, `ConsequenceBanner`) — pure activity state machine, 4-tier CPA progression/fallback, graduated hint ladder, misconception diagnosis, input-modality tracking, skippable consequence beat, and playable word prompts.
 - **`ActivityPlayer.tsx`** (`ActivityPlayer.test.tsx`) — mounts the registered renderer for the current activity, grades the
   committed answer via the kernel, shows encouraging color+icon feedback ("not yet" / "yes!"),
   and reports the `Grade` to the session loop via `onComplete`.
@@ -25,6 +25,10 @@ The activity-playing engine that sits between the app shell and the manipulative
 `core/` (Activity union, Expr), `a11y/` (reduced-motion), React.
 
 ## Progress Log
+
+### 2026-12-28
+- Memoized `speak`, cleared `sayAskAgain` timer on unmount, sequenced `CorrectionPanel` → `HintPanel` speech without muting or concatenating, routed hints outside the Jungle to the place's own guide voice (removing cross-land Zen/Journey bleed), extracted `FitToBox.tsx`, `feedback/CalmBreath.tsx` (with spoken breathing cue), and `feedback/ConsequenceBanner.tsx` (skippable consequence beat in `lifecycle.ts` / `useActivityMachine.ts`), and upgraded `cpa.ts` to 4 tiers (`concrete -> bridge -> pictorial -> abstract`) honoring `cpaHint: "drop-to-concrete"`.
+- Extended `Answer` union (`time`, `fraction`, `coords`, `text`, `multiChoice`, `simRun`, widened `choice`/`compose`) and implemented exhaustive `gradeAnswer` and `diagnose` + `PRODUCIBLE_TAGS` across all 28 activity types in `kernel.ts`, `diagnose.ts`, `kernel.test.ts`, and `diagnose.test.ts`.
 
 ### 2026-12-27
 - Updated `CONCRETE_NOUN` in `ActivityPlayer.tsx` (`shoot: "bamboo shoots"`, `bamboo: "bamboo and shoots"`) and the pictorial fallback praise expectation in `ActivityPlayer.test.tsx` to Beaker's themed vine-swing wording.

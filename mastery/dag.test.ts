@@ -26,4 +26,10 @@ describe("skill DAG", () => {
   it("prerequisitesOf returns the declared prerequisites", () => {
     expect(prerequisitesOf("fluency.make_ten")).toEqual(["number_sense.cardinality"]);
   });
+
+  it("covers math, reading, and science subjects with PK-5 grades", () => {
+    const subjects = new Set(Object.values(SKILL_DAG).map((n) => n.subject));
+    expect(subjects).toEqual(new Set(["math", "reading", "science"]));
+    expect(Object.keys(SKILL_DAG).length).toBeGreaterThanOrEqual(90);
+  });
 });

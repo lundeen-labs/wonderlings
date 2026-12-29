@@ -5,6 +5,7 @@ import { WORLD_LANDS } from "../world/graph"; // the World map's 14 lands, to ma
 import { LANDS, livePlaces } from "./lands"; // the story's lands, and the filter that skips charted areas
 import { allStoryBeats, dueBeats, localDay, nextBeat, storyState } from "./progress"; // allStoryBeats: what the narration renders
 import { CHARTED_SKILLS } from "./skills";
+import { GRADE_ORDER, gradeBadgeLabel, LAND_GRADE_BANDS, PLACE_GRADE_CATALOG } from "./gradeCatalog";
 import { BANNED_CHILD_WORDS, TERMS } from "./terms"; // the banned words, and the frozen terminology table (story bible §3)
 
 describe("the story's terminology table", () => {
@@ -62,20 +63,60 @@ describe("the saga's lands", () => {
     for (const land of LANDS) for (const p of land.places) expect(p.topic?.trim().length ?? 0, p.id).toBeGreaterThan(0); // a topic word on every card
   });
 
-  it("opens the Jungle on the world map's own regions, ids and skills unchanged", () => {
+  it("opens all 14 lands and 64 places with non-decreasing grade order and no charted flag", () => {
+    expect(LANDS.every((l) => l.status === "open")).toBe(true);
+    expect(LANDS.flatMap((l) => l.places)).toHaveLength(64);
+    for (const land of LANDS) {
+      expect(land.gradeBand).toBe(LAND_GRADE_BANDS[land.id]);
+      for (let i = 0; i < land.places.length; i++) {
+        const p = land.places[i];
+        expect(p.charted, p.id).toBeUndefined();
+        const meta = PLACE_GRADE_CATALOG[p.id];
+        expect(meta, p.id).toBeDefined();
+        expect(p.grade).toBe(meta.grade);
+        expect(p.guide.cast).toBe(meta.cast);
+        expect(p.activityType).toBe(meta.activityType);
+        if (i > 0) {
+          expect(GRADE_ORDER[p.grade], `${land.id}:${land.places[i - 1].id}->${p.id}`).toBeGreaterThanOrEqual(
+            GRADE_ORDER[land.places[i - 1].grade],
+          );
+        }
+      }
+    }
+    expect(gradeBadgeLabel("PK")).toBe("PK");
+    expect(gradeBadgeLabel("K")).toBe("K");
+    expect(gradeBadgeLabel("1")).toBe("G1");
+    expect(gradeBadgeLabel("5")).toBe("G5");
+  });
+
+  it("keeps the Jungle's four regions and three newer areas live, ordered PK to K", () => {
     const jungle = LANDS[0];
     expect(jungle.status).toBe("open");
     const regionIds = new Set(REGIONS.map((r) => r.id));
-    expect(livePlaces(jungle).filter((p) => regionIds.has(p.id)).map((p) => [p.id, p.name, p.skills])).toEqual(REGIONS.map((r) => [r.id, r.name, r.skills])); // every region is a live place, unchanged
-    expect(livePlaces(jungle).filter((p) => !regionIds.has(p.id)).map((p) => p.id)).toEqual(["jaguar_rocks", "toucan_treetops", "hammock_hollow"]); // and its three newer areas play beside them
-    for (const p of livePlaces(jungle)) for (const s of p.skills) expect(SKILL_DAG[s], s).toBeDefined(); // every live place's skills are taught
+    expect(jungle.places.map((p) => p.id)).toEqual([
+      "jaguar_rocks",
+      "toucan_treetops",
+      "number_meadow",
+      "hammock_hollow",
+      "fact_forest",
+      "place_valley",
+      "balance_bay",
+    ]);
+    for (const r of REGIONS) {
+      const found = jungle.places.find((p) => p.id === r.id);
+      expect(found, r.id).toBeDefined();
+      expect(found?.name).toBe(r.name);
+      expect(found?.skills).toEqual(r.skills);
+      expect(regionIds.has(r.id)).toBe(true);
+    }
+    for (const p of livePlaces(jungle)) for (const s of p.skills) expect(SKILL_DAG[s], s).toBeDefined();
   });
 
-  it("lists the Jungle's three new areas after its four regions, charting those not open yet, and nowhere else", () => {
-    expect(LANDS[0].places.map((p) => p.charted === true)).toEqual([false, false, false, false, false, false, false]); // the regions, then Jaguar Rocks, Toucan Treetops and Hammock Hollow, all open
-    expect(LANDS[0].places.slice(4).map((p) => p.id)).toEqual(["jaguar_rocks", "toucan_treetops", "hammock_hollow"]); // world-design §3 table 1
-    for (const land of LANDS.filter((l) => l.status !== "open")) for (const p of land.places) expect(p.charted, p.id).toBeUndefined(); // the flag only marks areas of an open land
-    for (const p of LANDS[0].places.filter((x) => x.charted)) for (const s of p.skills) expect(SKILL_DAG[s], s).toBeUndefined(); // a charted area has no playable skill
+  it("leaves zero charted places anywhere in the world", () => {
+    for (const land of LANDS) {
+      expect(livePlaces(land)).toHaveLength(land.places.length);
+      for (const p of land.places) expect(p.charted, p.id).toBeUndefined();
+    }
   });
 
   it("gives every skill exactly one home, and every home skill exists", () => {
@@ -145,38 +186,43 @@ describe("story progress", () => {
   const all = (ids: string[]) => Object.fromEntries(ids.map((s) => [s, 0.99]));
   const jungleSkills = livePlaces(LANDS[0]).flatMap((p) => p.skills); // the skills of the Jungle's four live places
 
-  it("starts with Newton's prologue and only Banana Grove open", () => {
+  it("starts with Newton's prologue and root places open across the open world", () => {
     const state = storyState({ pKnown: {} });
+    expect(state.places.toucan_treetops).toBe("open");
     expect(state.places.number_meadow).toBe("open");
     expect([state.places.fact_forest, state.places.place_valley, state.places.balance_bay]).toEqual(["waiting", "waiting", "waiting"]);
-    const reef = LANDS.find((l) => l.id === "reef")!; // the Coral Reef
-    expect(livePlaces(reef).map((p) => p.id)).toEqual(["shell_beach", "kelp_forest", "coral_garden", "octopus_cave"]); // all four of its places play
-    for (const place of livePlaces(reef)) expect(state.places[place.id], place.id).toBe("waiting"); // the reef is open, after the Jungle
-    expect(state.places.cloud_meadow).toBe("charted"); // a place of a land still being painted stays charted
+    const reef = LANDS.find((l) => l.id === "reef")!;
+    expect(livePlaces(reef).map((p) => p.id)).toEqual(["shell_beach", "kelp_forest", "coral_garden", "octopus_cave"]);
+    for (const place of livePlaces(reef)) expect(state.places[place.id], place.id).toBe("waiting");
+    expect(state.places.cloud_meadow).toBe("waiting");
+    expect(state.places.rhyme_rocks).toBe("open");
     const beat = nextBeat({ pKnown: {} }, new Set());
     expect(beat?.key).toBe("prologue");
-    expect(beat?.ask?.placeId).toBe("number_meadow");
+    expect(beat?.ask?.placeId).toBe("toucan_treetops");
   });
 
-  it("keeps the Jungle's charted area out of every story state and moment, and opens the two that play", () => {
-    const state = storyState({ pKnown: {}, bypassLocks: true }); // even with the grown-up's unlock
-    const charted = LANDS[0].places.filter((p) => p.charted).map((p) => p.id); // the Jungle's areas still being painted
-    for (const id of charted) expect(state.places[id], id).toBe("charted"); // never open, never waiting
-    for (const place of livePlaces(LANDS[0])) expect(state.places[place.id], place.id).toBe("open"); // every live place opens with the unlock
-    expect(livePlaces(LANDS[0])).toHaveLength(7); // the journey's four regions and the three newer areas
-    const keys = allStoryBeats().map((b) => `${b.key} ${b.placeId ?? ""} ${b.ask?.placeId ?? ""}`); // every moment the narration renders, with the places it names
-    expect(keys.some((k) => charted.some((id) => k.includes(id)))).toBe(false); // no moment names a charted area
-    for (const id of ["toucan_treetops", "hammock_hollow"]) expect(keys.some((k) => k.includes(id)), id).toBe(true); // the open ones have their moments
+  it("opens all 64 places with bypassLocks and generates allStoryBeats without exponential blowup", () => {
+    const state = storyState({ pKnown: {}, bypassLocks: true });
+    for (const land of LANDS) {
+      for (const place of land.places) expect(state.places[place.id], place.id).toBe("open");
+    }
+    const beats = allStoryBeats();
+    expect(beats.length).toBeGreaterThan(64);
+    for (const id of ["jaguar_rocks", "toucan_treetops", "hammock_hollow", "washaway_banks"]) {
+      expect(beats.some((b) => b.placeId === id || b.ask?.placeId === id), id).toBe(true);
+    }
   });
 
-  it("thanks the child for a helped place, stamps it, and points to the next open place", () => {
-    const pKnown = all(LANDS[0].places[0].skills);
+  it("thanks the child for a helped place without broken stamp lines, and points to the next open place", () => {
+    const meadow = LANDS[0].places.find((p) => p.id === "number_meadow")!;
+    const pKnown = all(meadow.skills);
     const state = storyState({ pKnown });
     expect(state.stamps).toEqual(["number_meadow"]);
-    const beat = nextBeat({ pKnown }, new Set(["prologue"]));
+    const beat = dueBeats({ pKnown }).find((b) => b.key === "place_helped:number_meadow");
     expect(beat?.kind).toBe("place_helped");
     expect(beat?.speaker).toBe("beaker");
-    expect(beat?.ask?.placeId).toBe("fact_forest");
+    expect(beat?.lines.join(" ")).not.toMatch(/stamp goes in your journal/i);
+    expect(beat?.ask?.placeId).toBeDefined();
   });
 
   it("gives the souvenir when the whole Jungle is helped, and says the reef is ready", () => {
@@ -184,7 +230,7 @@ describe("story progress", () => {
     const state = storyState({ pKnown });
     expect(state.helpedLands).toEqual(["jungle"]);
     expect(state.souvenirs).toEqual(["Newton's compass"]);
-    expect(state.currentLand.id).toBe("reef"); // the story moves on to the open reef
+    expect(state.currentLand.id).toBe("reef");
     const land = dueBeats({ pKnown }).find((b) => b.kind === "land_helped");
     expect(land?.lines.join(" ")).toMatch(/Coral Reef is ready for us/);
   });
@@ -197,34 +243,32 @@ describe("story progress", () => {
       shown.push(b.key);
       seen.add(b.key);
     }
-    expect(shown).toEqual(["prologue", ...livePlaces(LANDS[0]).map((p) => `place_helped:${p.id}`), "land_helped:jungle", "arrive_land:reef"]); // four stamps, the souvenir, then the reef
+    expect(shown).toEqual(["prologue", ...livePlaces(LANDS[0]).map((p) => `place_helped:${p.id}`), "land_helped:jungle", "arrive_land:reef"]);
   });
 
-  it("asks the child back to a place once a day when a mastered skill is due for review", () => {
+  it("invites the child back with curiosity copy (no parasocial pressure) once a day", () => {
     const pKnown = all(jungleSkills);
     const input = { pKnown, dueReview: new Set(["fluency.make_ten"]), today: "2026-10-18" };
     const visit = dueBeats(input).find((b) => b.kind === "visit_back");
     expect(visit?.key).toBe("visit_back:2026-10-18");
     expect(visit?.placeId).toBe("fact_forest");
-    expect(visit?.lines.join(" ")).not.toMatch(/forgot/i);
+    expect(visit?.lines.join(" ")).not.toMatch(/forgot|miss you|waiting for you|lonely|sad/i);
     expect(dueBeats({ ...input, today: "2026-10-19" }).find((b) => b.kind === "visit_back")?.key).toBe("visit_back:2026-10-19");
   });
 
-  it("opens every place of an open land with the grown-up's unlock, never a charted one", () => {
+  it("opens every place across all 14 lands with bypassLocks", () => {
     const state = storyState({ pKnown: {}, bypassLocks: true });
-    expect(livePlaces(LANDS[0]).every((p) => state.places[p.id] === "open")).toBe(true); // every live place opens
-    expect(LANDS[0].places.filter((p) => p.charted).every((p) => state.places[p.id] === "charted")).toBe(true); // a charted area never does
-    for (const place of livePlaces(LANDS.find((l) => l.id === "reef")!)) expect(state.places[place.id], place.id).toBe("open"); // the reef is open: its live places open too
-    expect(state.places.coral_garden).toBe("open"); // Clementine's bar models and three schools play
-    expect(state.places.octopus_cave).toBe("open"); // Inky's pearl path plays too
-    expect(state.places.cloud_meadow).toBe("charted"); // nor does a land still being painted
+    expect(LANDS.every((l) => l.places.every((p) => state.places[p.id] === "open"))).toBe(true);
+    expect(state.places.coral_garden).toBe("open");
+    expect(state.places.octopus_cave).toBe("open");
+    expect(state.places.cloud_meadow).toBe("open");
   });
 
   it("keeps a stamp once earned, even when one review slip drops the skill under the bar", () => {
-    const skills = LANDS[0].places[0].skills;
-    const pKnown = { ...all(skills), [skills[0]]: 0.92 };
+    const meadow = LANDS[0].places.find((p) => p.id === "number_meadow")!;
+    const pKnown = { ...all(meadow.skills), [meadow.skills[0]]: 0.92 };
     expect(storyState({ pKnown }).places.number_meadow).not.toBe("helped");
-    expect(storyState({ pKnown, earned: new Set(skills) }).places.number_meadow).toBe("helped");
+    expect(storyState({ pKnown, earned: new Set(meadow.skills) }).places.number_meadow).toBe("helped");
   });
 
   it("uses the local calendar day for the once-a-day visit", () => {

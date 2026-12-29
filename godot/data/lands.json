@@ -7,12 +7,39 @@
       "subject_colour": "#0072B2",
       "places": [
         {
+          "place_id": "jaguar_rocks",
+          "name": "Jaguar Rocks",
+          "topic": "Quick Looks",
+          "guide_id": "sage",
+          "guide_name": "Sage the Jaguar",
+          "hello": "Mrrr. I am Sage the Jaguar. One quick look!",
+          "stage": null
+        },
+        {
+          "place_id": "toucan_treetops",
+          "name": "Toucan Treetops",
+          "topic": "Patterns & Sorting",
+          "guide_id": "palette",
+          "guide_name": "Palette the Toucan",
+          "hello": "Kraa! I am Palette the Toucan. What comes next?",
+          "stage": null
+        },
+        {
           "place_id": "number_meadow",
           "name": "Banana Grove",
           "topic": "Counting",
           "guide_id": "beaker",
           "guide_name": "Beaker the Monkey",
           "hello": "Ooh! I am Beaker the Monkey. Wow, let's count!",
+          "stage": null
+        },
+        {
+          "place_id": "hammock_hollow",
+          "name": "Hammock Hollow",
+          "topic": "Adding & Taking Away",
+          "guide_id": "zen",
+          "guide_name": "Zen the Sloth",
+          "hello": "Mmm, slowly. I am Zen the Sloth. Slowly, one at a time.",
           "stage": null
         },
         {
@@ -40,33 +67,6 @@
           "guide_id": "pixel",
           "guide_name": "Pixel the Chameleon",
           "hello": "Blink, blink! I am Pixel the Chameleon. A puzzle for us!",
-          "stage": null
-        },
-        {
-          "place_id": "jaguar_rocks",
-          "name": "Jaguar Rocks",
-          "topic": "Quick Looks",
-          "guide_id": "sage",
-          "guide_name": "Sage the Jaguar",
-          "hello": "Mrrr. I am Sage the Jaguar. One quick look!",
-          "stage": null
-        },
-        {
-          "place_id": "toucan_treetops",
-          "name": "Toucan Treetops",
-          "topic": "Patterns & Sorting",
-          "guide_id": "palette",
-          "guide_name": "Palette the Toucan",
-          "hello": "Kraa! I am Palette the Toucan. What comes next?",
-          "stage": null
-        },
-        {
-          "place_id": "hammock_hollow",
-          "name": "Hammock Hollow",
-          "topic": "Adding & Taking Away",
-          "guide_id": "zen",
-          "guide_name": "Zen the Sloth",
-          "hello": "Mmm, slowly. I am Zen the Sloth. Slowly, one at a time.",
           "stage": null
         }
       ]

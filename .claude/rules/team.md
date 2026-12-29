@@ -59,3 +59,19 @@ accounts, terms and signatures, installs or settings on his PC.
 **Keep a record:** besides what `CLAUDE.md` asks for, log each job in Zoho project TY-2 with who did it,
 the result and the verdict. A lead without a Zoho tool puts that line in its report, and the session it
 reports to records it. Write down failures as plainly as successes.
+
+## Documented Research & Product Plan Implementation Mandate
+
+Every agent working on Wonderlings MUST consult and implement the researched designs before designing or modifying features, curricula, art pipelines, audio, or world flows:
+
+- **`docs/product/`**: `world-design.md`, `expansion-plan.md`, `mobile-companion.md`, `chibi-animation-spec.md`, `moving-lands.md`, `piece-art-pipeline.md`, `land-roster.md`.
+- **`docs/curriculum/`**: `architecture.md`, `land-alignment.md`, `standards.md`.
+- **`docs/plans/specs/`**: `math-engine-upgrade.md`, `reading-engine.md`, `science-engine.md`, `reward-engine.md`, `audio-music-sfx.md`, `zones-and-paths.md`, `space-universe.md`.
+- **`docs/research/`**: `engagement-ux.md`, `curriculum.md`, `competitors.md`.
+
+Standing gameplay and repository rules:
+
+- **Pre-K through Grade 5 scope (`PK`, `K`, `1`, `2`, `3`, `4`, `5`)**: Curriculum, skill graphs, content generators, and world progression span Pre-K through Grade 5.
+- **Visible grade-level progression**: Every land and area acts as a clear grade-level progression with visible grade badges (`PK`, `K`, `1`, `2`, `3`, `4`, `5`).
+- **Strict 1-Animal = 1-Signature-Activity-Type**: Every animal explicitly runs ONLY its single assigned activity type and never switches boards or appears on another animal's play screen.
+- **Commit messages include `[skip ci]`**: Every commit message, including merge commits, contains `[skip ci]`.

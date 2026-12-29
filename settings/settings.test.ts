@@ -22,6 +22,13 @@ describe("settings persistence", () => {
     db.close();
   });
 
+  it("defaults playMotion to false so OS prefers-reduced-motion is respected out of the box", async () => {
+    const db = await openWonderlingsDB();
+    const loaded = await loadSettings(db);
+    expect(loaded.playMotion).toBe(false);
+    db.close();
+  });
+
   it("round-trips a full settings object", async () => {
     const db = await openWonderlingsDB();
     const s: Settings = { calmMode: true, reducedMotion: true, audio: false, bypassLocks: true, placementDone: true, playMotion: true, volume: 0.4, music: false, musicVolume: 0.2, effects: true, effectsVolume: 1 };

@@ -13,7 +13,7 @@
  * moments the child has already seen.
  */
 
-import type { SkillId } from "../core/types";
+import type { Activity, GradeLevel, SkillId } from "../core/types";
 import type { AnimalId, CastId } from "../game/characters/types"; // the drawn cast and every animal
 
 /** `open`: playable now (its skills, art and activities ship). `charted`: designed, being built (the child sees it as "being painted"). */
@@ -40,6 +40,10 @@ export interface Place {
   /** Stable id: saved progress and the map key on it (the Jungle's are the region ids). */
   id: string;
   name: string;
+  /** Grade level assigned to this place (PK–5), sourced from `story/gradeCatalog.ts`. */
+  grade: GradeLevel;
+  /** Single primary activity type hosted by this place's guide (1-animal = 1-activity-type). */
+  activityType: Activity["type"];
   guide: Guide;
   /** The spot painted for the guide to stand on. */
   stage: string;
@@ -52,13 +56,12 @@ export interface Place {
   /** Said when the place's skills are all mastered. */
   thanks: string;
   /** The topic card word over the guide's head, after the subject ("Counting", "Rhymes"): world-design §3. */
-  topic?: string; // optional: the topic card's word, e.g. "Counting" for Banana Grove
+  topic?: string;
   /**
    * Designed, not playable yet: an area inside an open land whose skills still wait for their
-   * activities. It counts toward nothing (no state but `charted`, no stamp, no beat, not in the
-   * land's "helped") until it ships and this flag is removed.
+   * activities. Kept optional on the type for backward compatibility; no live place sets it.
    */
-  charted?: true; // present only on a designed area of an open land
+  charted?: true;
 }
 
 export interface Land {
@@ -66,6 +69,8 @@ export interface Land {
   /** Order in the saga, from 1. */
   order: number;
   name: string;
+  /** Human-readable grade band for this land (e.g. "PK–K", "Grade 1"), sourced from `story/gradeCatalog.ts`. */
+  gradeBand: string;
   status: LandStatus;
   /** One line a grown-up reads: what the land teaches. */
   teaches: string;
@@ -86,15 +91,13 @@ export interface Land {
   places: Place[];
 }
 
-/** A skill the jungle's engine does not teach yet: designed, ordered, waiting for its activities. */
+/** Legacy charted skill shape retained so external imports stay typed while all skills live in `SKILL_DAG`. */
 export interface ChartedSkill {
   id: SkillId;
   label: string;
-  /** Grade band of the skill (K, 1, 2 or 3), from the Common Core map in docs/research/curriculum.md. */
-  grade: "K" | "1" | "2" | "3";
+  grade: GradeLevel;
   prerequisites: SkillId[];
   gateway?: boolean;
-  /** The manipulative the skill is first taught with (concrete tier). */
   tool: string;
 }
 

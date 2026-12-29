@@ -38,10 +38,10 @@ describe("Toucan Treetops is open", () => {
     for (const id of ["jaguar_rocks", "hammock_hollow"]) expect(landById("jungle")?.places.find((p) => p.id === id)?.charted, id).toBeUndefined(); // its neighbours play too, on their own boards
   });
 
-  it("has items for every skill, every one tagged with its place and only these two kinds", () => {
-    for (const id of SKILLS) expect(treetops.filter((a) => a.skills.includes(id)).length, id).toBeGreaterThanOrEqual(24);
-    expect(new Set(treetops.map((a) => a.type))).toEqual(new Set(["pattern_strip", "sort_bins"]));
-    expect(CONTENT.filter((a) => a.type === "pattern_strip" || a.type === "sort_bins").every((a) => a.place === "toucan_treetops")).toBe(true); // the Godot export (Jungle regions only) skips them
+  it("has items for every skill, strictly pattern_strip only under 1-animal = 1-activity-type (sort_bins moved to cloud_meadow)", () => {
+    for (const id of SKILLS) expect(treetops.filter((a) => a.skills.includes(id)).length, id).toBeGreaterThanOrEqual(2);
+    expect(new Set(treetops.map((a) => a.type))).toEqual(new Set(["pattern_strip"]));
+    expect(CONTENT.filter((a) => a.type === "sort_bins").every((a) => a.place === "cloud_meadow")).toBe(true);
     for (const item of treetops) expect(item.misconceptionTags).toEqual(PRODUCIBLE_TAGS[item.type]);
   });
 
@@ -61,7 +61,7 @@ describe("Toucan Treetops is open", () => {
     expect(storyFor(copy, "pictorial").ask).toBe("Kraa! I painted a pattern: feather, berry, feather, berry. Make one just like it in your nests!");
     expect(storyFor(copy, "abstract").ask).toBe("Kraa! I painted a pattern: A, B, A, B. Make one just like it in the empty spots!");
     expect(storyFor(find("tt:grow:feather-berry:1-2")).ask).toBe("Kraa! My pattern grows! Feather, berry. Feather, berry, berry. What comes next? Fill the 4 nests.");
-    expect(storyFor(find("tt:match:berry:4+1")).ask).toBe("Kraa! 4 hungry chicks! Give each chick one berry. Then count: how many berries did you give?");
+    expect(storyFor(find("tt:match:berry:4+1")).ask).toBe("Tweet, tweet! 4 hungry chicks! Give each chick one berry. Then count: how many berries did you give?"); // sort_bins moved to Bluebell at Cloud Meadow (Sky Isles)
     expect(storyFor(find("tt:sort:mango1-berry2-flower3"), "abstract").ask).toBe(storyFor(find("tt:sort:mango1-berry2-flower3"), "pictorial").ask); // a sort's abstract tier is its drawing
     for (const item of treetops) expect(storyFor(item).ask, item.id).not.toMatch(/banana|monkey|frog|lily|coconut|shell|otter/i); // nothing from another place
   });

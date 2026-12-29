@@ -52,7 +52,7 @@ interface GodotData {
 }
 
 /** Fields every Activity shares; everything else is a type-specific parameter. */
-const SHARED_FIELDS = new Set(["id", "type", "skills", "cpa", "promptAudio", "misconceptionTags", "place"]);
+const SHARED_FIELDS = new Set(["id", "type", "skills", "cpa", "promptAudio", "misconceptionTags", "place", "grade"]);
 
 export function buildSkillsExport(): SkillsExport {
   const regionOf = new Map<string, string>();
@@ -90,9 +90,15 @@ export function buildSkillsExport(): SkillsExport {
   };
 }
 
+const GODOT_STORY_PREFIXES = ["ten_frame_build:", "make_ten:", "fact:", "base_ten:", "balance:", "number_line_jump:", "compare:"];
+
+function isGodotCoreActivity(activity: Activity): boolean {
+  return GODOT_STORY_PREFIXES.some((prefix) => activity.id.startsWith(prefix));
+}
+
 export function buildStoryExport(): StoryExport {
   return {
-    activities: CONTENT.filter((activity) => activity.place === undefined).map((activity): StoryRecord => { // the Jungle's items only
+    activities: CONTENT.filter(isGodotCoreActivity).map((activity): StoryRecord => {
       const parameters: Record<string, unknown> = {};
       for (const [key, value] of Object.entries(activity)) {
         if (!SHARED_FIELDS.has(key)) parameters[key] = value;

@@ -29,6 +29,8 @@ describe("WorldMapView", () => {
     const topic = screen.getByTestId("topic-number_meadow"); // the see-through card over the guide's head
     expect(topic).toHaveTextContent("Math"); // the subject tag
     expect(topic).toHaveTextContent("Counting"); // the topic
+    expect(screen.getByTestId("grade-number_meadow")).toHaveTextContent("K");
+    expect(topic.querySelector("[data-dot]")).toHaveAttribute("data-dot", "half"); // started: 1 of 3 mastered
     expect(topic).not.toHaveTextContent("Banana Grove"); // the name is spoken, not printed over the scenery
     expect(card).toHaveAccessibleName("Banana Grove: Math, Counting"); // what a screen reader hears
     expect(card).toHaveTextContent(/with Beaker/); // the guide is still described

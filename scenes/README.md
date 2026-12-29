@@ -7,8 +7,13 @@ Pure builder functions translating `(activity, cpaLevel)` pairs into backend-agn
 - `tier.ts` — CPA tier presentation helpers (`Concrete` vs `Pictorial` scene styling).
 - **Math Scenes**: `tenFrameScene.ts`, `tenFrameScene.test.ts`, `numberLineScene.ts`, `numberLineScene.test.ts`, `baseTenScene.ts`, `baseTenScene.test.ts`, `balanceScene.ts`, `balanceScene.test.ts`, `makeTenScene.ts`, `makeTenScene.test.ts`, `numberPathScene.ts`, `numberBondScene.ts`, `barModelScene.ts`, `addThreeScene.ts`.
 - **Treetops & Parity**: `patternStripScene.ts`, `sortBinsScene.ts`, `treetopsScenes.test.ts`, `sceneDerive.test.ts`.
+- **Subfolders**: `sim/` — deterministic science simulation kernel (`scienceSim.ts`, `scienceSim.test.ts`, `README.md`) powering all 11 Next Generation Science Standards (NGSS) inquiry simulations.
 
 ## Progress Log
+
+### 2026-12-28
+- Added `sim/` subfolder (`scienceSim.ts`, `scienceSim.test.ts`, `README.md`) for deterministic, zero-RNG science inquiry simulation state evaluation.
+- Hardened `balanceScene.ts` weight-supply clamping for larger Grade 3–4 or non-finite expression values while keeping the single-pan `Stage` contract intact.
 
 ### 2026-12-27
 - Renamed `layout: "chain"` slot labels in `tenFrameScene.ts` from `"link N"` to `"basket space N"` and updated doc comments to vertical banana baskets.

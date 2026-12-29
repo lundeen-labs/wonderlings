@@ -1,39 +1,23 @@
 /**
- * AbstractPad — the ABSTRACT CPA tier shared by the five spatial activities. The
- * child sees only the number sentence (for example `6 + ☐ = 10`), drawn big, and
- * types the missing number on a large numeral pad; Done commits it.
- *
- * Grading is untouched: the commit goes through {@link answerFromEntry}, which
- * produces exactly the {@link Answer} the activity's concrete scene derives, so
- * `gradeAnswer`, misconception diagnosis and the hint ladder run as they do for
- * the concrete and pictorial tiers.
- *
- * Pad style follows FactRecall's: keys of at least 56px (64px here), tap-only, no
- * text input (so a tablet never raises its on-screen keyboard). Every key is a real
- * button, so Tab + Enter works; with focus on the pad a hardware keyboard may also
- * type digits, Backspace and Delete. Entry is up to two digits, with Back (delete one) and Clear (delete
- * all). Done stays disabled until a digit is entered.
- *
- * Hint highlight: when a hint carries any highlight, the unknown box gets the same
- * orange-and-dashed hint ring the Stage draws on slots. The ring is aria-hidden
- * (the hint panel's text announces the hint) and pulses only when motion is allowed.
+ * AbstractPad — the ABSTRACT (and BRIDGE) CPA tier shared by spatial/numeric activities.
+ * Renders the number sentence (`+`, `−`, `×`, `÷`, `=`) and a large >= 56 px numeral pad.
  */
-
 import { useCallback, useMemo, useState } from "react";
+import { opSymbol } from "../core/math";
 import type { RendererProps } from "../player/kernel";
 import DoneButton from "../game/DoneButton";
 import { PALETTE } from "../game/palette";
 import { abstractSentence, answerFromEntry, spokenSentence } from "./abstractSentence";
+import BoardConfetti from "./BoardConfetti";
 
 const INK = PALETTE.ink;
-/** A key's face: cream, like the carved bark numbers of Newton's math station. */
 const KEY_FACE = "#FFF8E7";
 const PAD_ROWS: readonly (readonly number[])[] = [
   [1, 2, 3],
   [4, 5, 6],
   [7, 8, 9],
 ];
-const KEY = 64; // px — above the 56px pad minimum and the 44px target minimum
+const KEY = 64;
 
 const keyStyle: React.CSSProperties = {
   width: KEY,
@@ -54,7 +38,7 @@ const keyStyle: React.CSSProperties = {
 
 export type AbstractPadProps = Pick<
   RendererProps,
-  "activity" | "onAnswer" | "reducedMotion" | "calmMode" | "celebrating" | "hintHighlight"
+  "activity" | "onAnswer" | "reducedMotion" | "calmMode" | "celebrating" | "bigCelebration" | "hintHighlight" | "cpaLevel"
 >;
 
 export default function AbstractPad({
@@ -63,8 +47,11 @@ export default function AbstractPad({
   reducedMotion,
   calmMode = false,
   celebrating = false,
+  bigCelebration = false,
   hintHighlight,
+  cpaLevel,
 }: AbstractPadProps) {
+  const level = cpaLevel ?? activity.cpa;
   const sentence = useMemo(() => abstractSentence(activity), [activity]);
   const [entry, setEntry] = useState("");
   const motion = !reducedMotion && !calmMode;
@@ -72,7 +59,6 @@ export default function AbstractPad({
   const typeDigit = useCallback(
     (digit: number) => {
       setEntry((prev) => {
-        // A lone leading zero is replaced, so "0" then "7" reads 7, not "07".
         const base = prev === "0" ? "" : prev;
         return base.length >= sentence.maxDigits ? prev : base + String(digit);
       });
@@ -104,8 +90,16 @@ export default function AbstractPad({
     <div
       data-testid="abstract-pad"
       data-activity-type={activity.type}
+      data-tier={level}
       className="flex flex-col items-center gap-6"
     >
+      <BoardConfetti
+        celebrating={celebrating}
+        bigCelebration={bigCelebration}
+        reducedMotion={reducedMotion}
+        calmMode={calmMode}
+      />
+
       <p className="sr-only" data-testid="abstract-spoken">
         {spokenSentence(sentence)}
       </p>
@@ -155,7 +149,9 @@ export default function AbstractPad({
               )}
             </span>
           ) : (
-            <span key={i}>{t.kind === "number" ? t.value : t.symbol === "-" ? "−" : t.symbol}</span>
+            <span key={i}>
+              {t.kind === "number" ? t.value : t.symbol === "=" ? "=" : opSymbol(t.symbol)}
+            </span>
           ),
         )}
       </div>
@@ -185,6 +181,7 @@ export default function AbstractPad({
             disabled={celebrating}
             onKeyDown={onKeyDown}
             onClick={() => typeDigit(digit)}
+            className="transition-transform duration-100 active:translate-y-1 active:scale-95"
             style={keyStyle}
           >
             {digit}
@@ -197,6 +194,7 @@ export default function AbstractPad({
           disabled={celebrating}
           onKeyDown={onKeyDown}
           onClick={clear}
+          className="transition-transform duration-100 active:translate-y-1 active:scale-95"
           style={{ ...keyStyle, fontSize: 17 }}
         >
           Clear
@@ -208,6 +206,7 @@ export default function AbstractPad({
           disabled={celebrating}
           onKeyDown={onKeyDown}
           onClick={() => typeDigit(0)}
+          className="transition-transform duration-100 active:translate-y-1 active:scale-95"
           style={keyStyle}
         >
           0
@@ -219,6 +218,7 @@ export default function AbstractPad({
           disabled={celebrating}
           onKeyDown={onKeyDown}
           onClick={back}
+          className="transition-transform duration-100 active:translate-y-1 active:scale-95"
           style={{ ...keyStyle, fontSize: 26 }}
         >
           <span aria-hidden="true">⌫</span>

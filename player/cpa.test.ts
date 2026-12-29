@@ -3,12 +3,13 @@ import { fallbackLevel, progressLevel, effectiveLevel } from "./cpa";
 import { CPA_FALLBACK_MISSES, CPA_PROGRESS_MASTERY } from "../core/constants";
 import type { CpaLevel } from "../core/types";
 
-const LEVELS: CpaLevel[] = ["concrete", "pictorial", "abstract"];
+const LEVELS: CpaLevel[] = ["concrete", "bridge", "pictorial", "abstract"];
 
 describe("fallbackLevel", () => {
   it("steps one level toward concrete", () => {
     expect(fallbackLevel("abstract")).toBe("pictorial");
-    expect(fallbackLevel("pictorial")).toBe("concrete");
+    expect(fallbackLevel("pictorial")).toBe("bridge");
+    expect(fallbackLevel("bridge")).toBe("concrete");
   });
   it("clamps at concrete (the most concrete level)", () => {
     expect(fallbackLevel("concrete")).toBe("concrete");
@@ -17,7 +18,8 @@ describe("fallbackLevel", () => {
 
 describe("progressLevel", () => {
   it("steps one level toward abstract", () => {
-    expect(progressLevel("concrete")).toBe("pictorial");
+    expect(progressLevel("concrete")).toBe("bridge");
+    expect(progressLevel("bridge")).toBe("pictorial");
     expect(progressLevel("pictorial")).toBe("abstract");
   });
   it("clamps at abstract (the most abstract level)", () => {
@@ -26,7 +28,7 @@ describe("progressLevel", () => {
 });
 
 describe("effectiveLevel — progression on mastery", () => {
-  it("high mastery + 0 misses steps one level more abstract than authored", () => {
+  it("high mastery + 0 misses steps pictorial -> abstract", () => {
     expect(
       effectiveLevel({
         authored: "pictorial",
@@ -37,18 +39,24 @@ describe("effectiveLevel — progression on mastery", () => {
     ).toBe("abstract");
   });
 
-  it("authored concrete + high mastery -> pictorial", () => {
+  it("authored concrete progresses across bridge (0.55–0.70), pictorial (0.70–0.85), abstract (>0.85)", () => {
+    expect(effectiveLevel({ authored: "concrete", skillMastery: 0.6, missCount: 0, forcedConcrete: false })).toBe("bridge");
+    expect(effectiveLevel({ authored: "concrete", skillMastery: 0.75, missCount: 0, forcedConcrete: false })).toBe("pictorial");
+    expect(effectiveLevel({ authored: "concrete", skillMastery: 0.95, missCount: 0, forcedConcrete: false })).toBe("abstract");
+  });
+
+  it("mastery exactly at bridge threshold (0.55) stays concrete (strict >)", () => {
     expect(
       effectiveLevel({
         authored: "concrete",
-        skillMastery: 0.95,
+        skillMastery: 0.55,
         missCount: 0,
         forcedConcrete: false,
       })
-    ).toBe("pictorial");
+    ).toBe("concrete");
   });
 
-  it("mastery exactly at threshold does not progress (strict >)", () => {
+  it("authored concrete at exactly 0.70 stays bridge (strict >)", () => {
     expect(
       effectiveLevel({
         authored: "concrete",
@@ -56,7 +64,7 @@ describe("effectiveLevel — progression on mastery", () => {
         missCount: 0,
         forcedConcrete: false,
       })
-    ).toBe("concrete");
+    ).toBe("bridge");
   });
 
   it("authored abstract + high mastery stays abstract (clamp)", () => {
@@ -72,7 +80,7 @@ describe("effectiveLevel — progression on mastery", () => {
 });
 
 describe("effectiveLevel — reactive fallback", () => {
-  it("authored pictorial + missCount >= CPA_FALLBACK_MISSES -> concrete (one step)", () => {
+  it("authored pictorial + missCount >= CPA_FALLBACK_MISSES -> bridge (one step)", () => {
     expect(
       effectiveLevel({
         authored: "pictorial",
@@ -80,7 +88,7 @@ describe("effectiveLevel — reactive fallback", () => {
         missCount: CPA_FALLBACK_MISSES,
         forcedConcrete: false,
       })
-    ).toBe("concrete");
+    ).toBe("bridge");
   });
 
   it("authored abstract + one fallback step -> pictorial", () => {
@@ -119,8 +127,7 @@ describe("effectiveLevel — reactive fallback", () => {
 
 describe("effectiveLevel — progression vs fallback precedence", () => {
   it("fallback wins over progression when both apply (struggling child drops down)", () => {
-    // High mastery would progress concrete->pictorial, but a struggling child
-    // (missCount >= threshold) must fall back; net result stays concrete.
+    // High mastery would progress concrete->abstract, but threshold misses step back to pictorial.
     expect(
       effectiveLevel({
         authored: "concrete",
@@ -128,7 +135,19 @@ describe("effectiveLevel — progression vs fallback precedence", () => {
         missCount: CPA_FALLBACK_MISSES,
         forcedConcrete: false,
       })
-    ).toBe("concrete");
+    ).toBe("pictorial");
+  });
+
+  it("cpaHint drop-to-concrete immediately drops a missed item one step toward concrete", () => {
+    expect(
+      effectiveLevel({
+        authored: "pictorial",
+        skillMastery: 0.9,
+        missCount: 1,
+        forcedConcrete: false,
+        cpaHint: "drop-to-concrete",
+      })
+    ).toBe("pictorial");
   });
 
   it("progression then fallback: pictorial authored, high mastery, threshold misses -> concrete", () => {
@@ -188,14 +207,14 @@ describe("effectiveLevel — undefined mastery", () => {
         missCount: CPA_FALLBACK_MISSES,
         forcedConcrete: false,
       })
-    ).toBe("concrete");
+    ).toBe("bridge");
   });
 });
 
 describe("effectiveLevel — bounds", () => {
-  it("never returns outside the three levels across a grid of inputs", () => {
+  it("never returns outside the four levels across a grid of inputs", () => {
     for (const authored of LEVELS) {
-      for (const skillMastery of [undefined, 0, 0.5, 0.7, 0.71, 0.95, 1]) {
+      for (const skillMastery of [undefined, 0, 0.5, 0.56, 0.7, 0.71, 0.86, 0.95, 1]) {
         for (const missCount of [0, 1, 2, 3, 4, 5, 10]) {
           for (const forcedConcrete of [true, false]) {
             const out = effectiveLevel({ authored, skillMastery, missCount, forcedConcrete });

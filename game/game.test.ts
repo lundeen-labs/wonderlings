@@ -101,7 +101,7 @@ describe("story framing + process praise", () => {
 
   it("praises the process with the real numbers, opening with the guide's cheer on a first try", () => {
     expect(praiseFor(tf, true)).toBe("Wow! You put in 7 bananas, one at a time!");
-    expect(praiseFor(teen, true)).toBe("Steady work! You filled the crates with 14 bamboo shoots, one at a time!");
+    expect(praiseFor(teen, true)).toBe("Wow! You filled the crates with 14 bamboo shoots, one at a time!");
     expect(praiseFor(mt, true)).toBe("Hop, hop, hooray! 4 and 6 make 10!");
     expect(praiseFor(bt, true)).toBe("Steady work! 3 tens and 4 ones make 34!");
     expect(praiseFor(bal, true)).toBe("Nice thinking! Both sides are 7. The seesaw is level!");

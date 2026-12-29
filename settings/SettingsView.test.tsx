@@ -65,7 +65,7 @@ describe("SettingsView", () => {
     const user = userEvent.setup();
     const { onChange } = renderView({ calmMode: true, reducedMotion: true, audio: false, bypassLocks: false });
     await user.click(screen.getByTestId("toggle-audio"));
-    expect(onChange).toHaveBeenCalledWith({ calmMode: true, reducedMotion: true, audio: true, bypassLocks: false, placementDone: false, playMotion: true, volume: 0.6, music: true, musicVolume: 0.6, effects: true, effectsVolume: 0.8 });
+    expect(onChange).toHaveBeenCalledWith({ calmMode: true, reducedMotion: true, audio: true, bypassLocks: false, placementDone: false, playMotion: false, volume: 0.6, music: true, musicVolume: 0.6, effects: true, effectsVolume: 0.8 });
   });
 
   it("Back/Done calls onBack", async () => {

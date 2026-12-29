@@ -1,14 +1,16 @@
-import { type ComponentType, lazy, type ReactNode, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, type ReactNode, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { IDBPDatabase } from "idb";
 import type { Activity } from "../core/types";
-import { ActivityPlayer } from "../player/ActivityPlayer";
-import type { Grade, RendererProps } from "../player/kernel";
-import { registerRenderer } from "../player/registry";
+import type { Grade } from "../player/kernel";
+const ActivityPlayer = lazy(() => import("../player/ActivityPlayer").then((m) => ({ default: m.ActivityPlayer })));
 import { useReducedMotion } from "../a11y/motion";
 import { createSession, type Session } from "./session";
+import { registerAllRenderers, warmRenderers } from "./rendererLoaders";
+import { RoundCompleteCard } from "./RoundCompleteCard";
 import {
   openWonderlingsDB,
   getCollection,
+  getOwnedRewards,
   getSetting,
   putSetting,
   getProfile, // the child's name row
@@ -38,7 +40,7 @@ import { FriendshipMoment } from "../rewards/FriendshipMoment";
 import { JungleBackdrop, type JungleVariant, REGION_VARIANT } from "../game/environment";
 import { HostSpeech, jungleButton, useTapWiggle } from "../game/environment/ui";
 import { InstallAppButton } from "../game/InstallAppButton";
-import { needsPlacement, seedPlacement } from "../placement/placement";
+import { needsPlacement } from "../placement/boot";
 import type { MasteryState } from "../mastery/select";
 import { isDueForReview } from "../mastery/retention";
 import { dueBeats, localDay, nextBeat, storyState } from "../story/progress";
@@ -46,7 +48,8 @@ import { StoryMoment } from "../story/StoryMoment";
 import type { Beat } from "../story/types";
 import { regionUnlocked } from "../worldmap/WorldMapView";
 import type { Wonderling } from "../rewards/index";
-import { REGIONS, WONDERLINGS } from "../rewards/catalog";
+import { earnedSkillsFromOwnership } from "../rewards/stars";
+import { REGIONS } from "../rewards/catalog";
 import type { SkillId } from "../core/types";
 import type { SoundLandId } from "../audio/soundIds";
 import { ALL_AREAS_OPEN, AUDIO_FEATURE_ENABLED, SHOW_PLAY_GUIDES } from "../core/constants";
@@ -58,52 +61,7 @@ import { openPlaceById } from "../story/lands"; // a place outside the Jungle, f
 import { landIsBuilt } from "../world/state"; // whether a land has anything to play yet
 import { TripFade } from "../world/Trip"; // the fade between lands
 
-// Register the renderers this build ships with. Adding a manipulative = one line
-// here + one renderer component (spec §7). gradeAnswer covers every activity type.
-/**
- * Every board is its own chunk, loaded when an activity first needs it, so the app entry does not grow with each
- * new activity kind (the entry was at 100% of its budget on 2026-11-29). The chunks are fetched in idle time after
- * start-up (`warmRenderers`), so opening an activity stays instant, and the service worker precaches them for offline play.
- */
-const RENDERER_LOADERS = {
-  ten_frame_build: () => import("../manipulatives/TenFrame"),
-  number_line_jump: () => import("../manipulatives/NumberLine"),
-  base_ten_compose: () => import("../manipulatives/BaseTenBlocks"),
-  balance_equation: () => import("../manipulatives/BalanceScale"),
-  compare_quantity: () => import("../manipulatives/Counters"),
-  make_ten: () => import("../manipulatives/MakeTen"),
-  fact_recall: () => import("../manipulatives/FactRecall"),
-  number_path: () => import("../manipulatives/NumberPath"), // Octopus Cave: Inky's pearl path to 120
-  bar_model: () => import("../manipulatives/BarModel"), // Coral Garden: Clementine's story problems on the bar model
-  add_three: () => import("../manipulatives/AddThree"), // Coral Garden: three schools to add, make ten first
-  pattern_strip: () => import("../manipulatives/PatternStrip"), // Toucan Treetops: Palette's patterns
-  sort_bins: () => import("../manipulatives/SortBins"), // Toucan Treetops: sort, match and count
-  number_bond: () => import("../manipulatives/NumberBond"), // Hammock Hollow: Zen's number bonds
-  quick_look: () => import("../manipulatives/QuickLook"), // Jaguar Rocks: Sage's quick looks
-} satisfies Record<Activity["type"], () => Promise<{ default: ComponentType<RendererProps> }>>;
-
-/** A board behind its lazy chunk: renders nothing for the moment the chunk loads (from the offline cache). */
-function lazyRenderer(load: () => Promise<{ default: ComponentType<RendererProps> }>): ComponentType<RendererProps> {
-  const Board = lazy(load);
-  return function LazyBoard(props: RendererProps) {
-    return (
-      <Suspense fallback={null}>
-        <Board {...props} />
-      </Suspense>
-    );
-  };
-}
-for (const [type, load] of Object.entries(RENDERER_LOADERS)) registerRenderer(type as Activity["type"], lazyRenderer(load));
-
-/** Fetch every board's chunk once the app is idle, so the first activity opens without waiting. Changes nothing else. */
-function warmRenderers(): void {
-  const warm = () => {
-    for (const load of Object.values(RENDERER_LOADERS)) void load().catch(() => {}); // a failed fetch is retried when the board is needed
-  };
-  if (typeof window === "undefined") return;
-  if ("requestIdleCallback" in window) window.requestIdleCallback(warm, { timeout: 4000 });
-  else setTimeout(warm, 1500);
-}
+registerAllRenderers();
 warmRenderers();
 
 type View = "name" | "name-edit" | "placement" | "home" | "activity" | "parent" | "settings" | "world" | "land";
@@ -155,6 +113,7 @@ async function loadStoryMemory(
   db: IDBPDatabase<WonderlingsDB>,
   masteryRows: readonly { skill: SkillId; pKnown: number; lastSeenAt?: number }[],
   ownedIds: readonly string[],
+  ownedRewardIds: readonly string[],
 ): Promise<{ seen: Set<string>; due: Set<SkillId> }> {
   const raw = await getSetting(db, STORY_SEEN_KEY);
   const now = Date.now();
@@ -163,7 +122,7 @@ async function loadStoryMemory(
   );
   if (Array.isArray(raw)) return { seen: new Set(raw.filter((k): k is string => typeof k === "string")), due };
   const pKnown = Object.fromEntries(masteryRows.map((r) => [r.skill, r.pKnown]));
-  const earned = new Set(WONDERLINGS.filter((m) => ownedIds.includes(m.id)).map((m) => m.skill));
+  const earned = earnedSkillsFromOwnership(new Set(ownedIds), new Set(ownedRewardIds));
   const backlog = dueBeats({ pKnown, earned }).filter((b) => b.kind === "place_helped" || b.kind === "land_helped").map((b) => b.key);
   return { seen: new Set(backlog), due };
 }
@@ -230,10 +189,13 @@ export default function App() {
   const openAllAreas = ALL_AREAS_OPEN || settings.bypassLocks;
   const [mastery, setMastery] = useState<MasteryState>({});
   const [owned, setOwned] = useState<ReadonlySet<string>>(new Set());
+  const [ownedRewards, setOwnedRewards] = useState<ReadonlySet<string>>(new Set());
   const [view, setView] = useState<View>("home");
   const [gateOpen, setGateOpen] = useState(false);
   const [activity, setActivity] = useState<Activity | null>(null);
   const [celebration, setCelebration] = useState<Wonderling[]>([]);
+  const [roundDone, setRoundDone] = useState(false);
+  const [roundEarned, setRoundEarned] = useState<Wonderling[]>([]);
   const [regionId, setRegionId] = useState<string | null>(null);
   // The land the child is in (the Jungle until they travel), the trip being played, and whether the land page greets them.
   const [currentLandId, setCurrentLandId] = useState<string>(HOME_LAND); // the land the child is in, ringed on the World map
@@ -264,7 +226,9 @@ export default function App() {
       const m: MasteryState = {};
       for (const row of masteryRows) m[row.skill] = { pKnown: row.pKnown };
       const collected = await getCollection(database);
-      const { seen, due } = await loadStoryMemory(database, masteryRows, collected.map((c) => c.id));
+      const rewardRows = await getOwnedRewards(database);
+      const rewardIds = rewardRows.map((r) => r.id);
+      const { seen, due } = await loadStoryMemory(database, masteryRows, collected.map((c) => c.id), rewardIds);
       const attempts = await database.count("attempts");
       const profile = await getProfile(database); // the child's name, when given
       const recording = await getNameAudio(database); // its recording, when made
@@ -278,6 +242,7 @@ export default function App() {
       setSettings(loadedSettings);
       setMastery(m);
       setOwned(new Set(collected.map((c) => c.id)));
+      setOwnedRewards(new Set(rewardIds));
       setStorySeen(seen);
       setDueReview(due);
       setChildName(profile?.name ?? null); // the name the characters say
@@ -320,12 +285,12 @@ export default function App() {
   }, [reducedMotion, settings.playMotion]);
 
   const pKnown = useMemo(() => Object.fromEntries(Object.entries(mastery).map(([k, v]) => [k, v.pKnown])), [mastery]);
-  // Skills whose Wonderling is collected count as helped for good, even after a review slip.
-  const earned = useMemo(() => new Set(WONDERLINGS.filter((m) => owned.has(m.id)).map((m) => m.skill)), [owned]);
+  // High-water mark across all 117+ live skills: Wonderlings and skill stickers never revoke on review slips.
+  const earned = useMemo(() => earnedSkillsFromOwnership(owned, ownedRewards), [owned, ownedRewards]);
   const story = useMemo(() => storyState({ pKnown, earned, bypassLocks: openAllAreas }), [pKnown, earned, openAllAreas]);
   const beat = useMemo(
     () =>
-      ready && view === "home" && !gateOpen
+      ready && (view === "home" || view === "land") && !gateOpen
         ? nextBeat({ pKnown, earned, dueReview, bypassLocks: openAllAreas, today: localDay() }, storySeen)
         : null,
     [ready, view, gateOpen, pKnown, earned, dueReview, openAllAreas, storySeen],
@@ -339,6 +304,8 @@ export default function App() {
     setRegionId(regionId);
     setActivity(s.current());
     setCelebration([]);
+    setRoundDone(false);
+    setRoundEarned([]);
     setServed(0);
     setView("activity");
   }, [openAllAreas]);
@@ -349,10 +316,12 @@ export default function App() {
 
   const goHome = useCallback(() => {
     const s = sessionRef.current;
+    const db = dbRef.current;
     if (s) {
       const refresh = () => {
         setMastery({ ...s.mastery() });
         setOwned(new Set(s.owned()));
+        if (db) void getOwnedRewards(db).then((rows) => setOwnedRewards(new Set(rows.map((r) => r.id))));
       };
       refresh();
       // An answer recorded during the beat the child just left: show its effect once it is saved.
@@ -362,6 +331,8 @@ export default function App() {
     sessionRef.current = null;
     setActivity(null);
     setCelebration([]);
+    setRoundDone(false);
+    setRoundEarned([]);
     setView(currentLandId === HOME_LAND ? "home" : "land"); // back to the map of the land the child is in
   }, [currentLandId]);
 
@@ -385,8 +356,14 @@ export default function App() {
       setStorySeen(next);
       const db = dbRef.current;
       if (db) void putSetting(db, STORY_SEEN_KEY, [...next]);
-      const target = go ? REGIONS.find((r) => r.id === done.ask?.placeId) : undefined;
-      if (target && regionUnlocked(target.skills, mastery, openAllAreas)) void startRegion(target.id);
+      const askPlaceId = go ? done.ask?.placeId : undefined;
+      const regionTarget = askPlaceId ? REGIONS.find((r) => r.id === askPlaceId) : undefined;
+      const placeEntry = askPlaceId && !regionTarget ? openPlaceById(askPlaceId) : undefined;
+      const target = regionTarget ?? placeEntry?.place;
+      if (target && regionUnlocked(target.skills, mastery, openAllAreas)) {
+        if (placeEntry) setCurrentLandId(placeEntry.land.id);
+        void startRegion(target.id);
+      }
     },
     [mastery, openAllAreas, startRegion, storySeen],
   );
@@ -413,12 +390,21 @@ export default function App() {
     if (!s) return;
     try {
       if (!pendingRef.current) handleAnswered(grade, firstTry);
-      const earned = (await pendingRef.current?.earned) ?? [];
+      const earnedNow = (await pendingRef.current?.earned) ?? [];
       pendingRef.current = null;
       setServed((n) => n + 1);
-      setCelebration(earned); // empty array clears any prior banner
       setMastery({ ...s.mastery() });
       setOwned(new Set(s.owned()));
+      const db = dbRef.current;
+      if (db) void getOwnedRewards(db).then((rows) => setOwnedRewards(new Set(rows.map((r) => r.id))));
+      if (s.roundComplete()) {
+        setRoundEarned((prev) => [...prev, ...earnedNow]);
+        setCelebration([]);
+        setRoundDone(true);
+        return;
+      }
+      if (earnedNow.length > 0) setRoundEarned((prev) => [...prev, ...earnedNow]);
+      setCelebration(earnedNow); // empty array clears any prior banner
       setActivity(s.current());
     } catch (err) {
       console.error("Critical error in game session loop during handleComplete:", err);
@@ -429,6 +415,16 @@ export default function App() {
         console.error("Failed to recover session activity:", nestedErr);
       }
     }
+  }, [handleAnswered]);
+
+  const handleKeepPlaying = useCallback(() => {
+    const s = sessionRef.current;
+    if (!s) return;
+    s.startNextRound();
+    setRoundDone(false);
+    setRoundEarned([]);
+    setCelebration([]);
+    setActivity(s.current());
   }, []);
 
   const persistSettings = useCallback((next: Settings) => {
@@ -470,6 +466,7 @@ export default function App() {
       const db = dbRef.current;
       if (db) {
         try {
+          const { seedPlacement } = await import("../placement/placement");
           const seeded = await seedPlacement(db, passedGates);
           setMastery((m) => ({ ...m, ...seeded }));
         } catch (err) {
@@ -555,8 +552,10 @@ export default function App() {
     setMastery(m);
     const collected = await getCollection(db);
     setOwned(new Set(collected.map((c) => c.id)));
+    const rewardIds = (await getOwnedRewards(db)).map((r) => r.id);
+    setOwnedRewards(new Set(rewardIds));
     setSettings(await loadSettings(db));
-    const { seen, due } = await loadStoryMemory(db, masteryRows, collected.map((c) => c.id));
+    const { seen, due } = await loadStoryMemory(db, masteryRows, collected.map((c) => c.id), rewardIds);
     setStorySeen(seen);
     setDueReview(due);
     setChildName((await getProfile(db))?.name ?? null); // the name, as the backup left it
@@ -705,6 +704,25 @@ export default function App() {
         </Screen>
       );
     }
+    const placeLabel = regionId
+      ? (REGIONS.find((r) => r.id === regionId)?.name ?? openPlaceById(regionId)?.place.name)
+      : undefined;
+    if (roundDone) {
+      return (
+        <Screen background={backgroundId} view="round-complete" variant={variant} backdrop={awayBackdrop} calm={calm} reducedMotion={reducedMotion}>
+          <div className="absolute top-0 right-0 z-30 short:right-auto short:left-[8.5rem]">{soundButton}</div>
+          <RoundCompleteCard
+            roundSize={sessionRef.current?.roundSize() ?? 5}
+            earned={roundEarned}
+            placeName={placeLabel}
+            reducedMotion={reducedMotion}
+            calmMode={calm}
+            onKeepPlaying={handleKeepPlaying}
+            onBackToMap={goHome}
+          />
+        </Screen>
+      );
+    }
     return (
       <Screen background={backgroundId} view="activity" variant={variant} backdrop={awayBackdrop} calm={calm} reducedMotion={reducedMotion}>
         {/* The sound button sits in the top-right corner, beside the words; on a sideways phone it moves next to
@@ -721,22 +739,24 @@ export default function App() {
           <span aria-hidden="true">← </span>Map
         </button>
         <FriendshipMoment earned={celebration} owned={owned} reducedMotion={reducedMotion} calmMode={calm} />
-        <ActivityPlayer
-          key={activity.id}
-          activity={activity}
-          reducedMotion={reducedMotion}
-          audioEnabled={AUDIO_FEATURE_ENABLED && settings.audio}
-          calmMode={calm}
-          skillMastery={activity.skills.length ? mastery[activity.skills[0]]?.pKnown : undefined}
-          firstOfSession={served === 0}
-          masteredBy={(firstTry) => {
-            const pending = pendingRef.current;
-            if (pending?.id === activity.id) return firstTry && pending.mastered;
-            return sessionRef.current?.wouldMaster(firstTry) ?? false;
-          }}
-          onAnswered={handleAnswered}
-          onComplete={handleComplete}
-        />
+        <Suspense fallback={null}>
+          <ActivityPlayer
+            key={activity.id}
+            activity={activity}
+            reducedMotion={reducedMotion}
+            audioEnabled={AUDIO_FEATURE_ENABLED && settings.audio}
+            calmMode={calm}
+            skillMastery={activity.skills.length ? mastery[activity.skills[0]]?.pKnown : undefined}
+            firstOfSession={served === 0}
+            masteredBy={(firstTry) => {
+              const pending = pendingRef.current;
+              if (pending?.id === activity.id) return firstTry && pending.mastered;
+              return sessionRef.current?.wouldMaster(firstTry) ?? false;
+            }}
+            onAnswered={handleAnswered}
+            onComplete={handleComplete}
+          />
+        </Suspense>
       </Screen>
     );
   }
@@ -769,21 +789,26 @@ export default function App() {
         reducedMotion={reducedMotion}
         backdrop={landMap(currentLandId) ? <div aria-hidden="true" className="absolute inset-0 bg-[#2f6f8f]" /> : <BiomePainting landId={currentLandId} muted={!landIsBuilt(currentLandId)} />}
       >
-        <div className="absolute top-0 right-0 z-40">{soundButton}</div> {/* the sound button, top-right as on every map */}
-        <LandView
-          key={currentLandId}
-          landId={currentLandId}
-          story={story}
-          mastery={mastery}
-          onOpenWorld={() => setView("world")} // the globe
-          onGo={(to) => openLand(to, "signpost")} // a signpost
-          onStartArea={(placeId) => void startRegion(placeId)} // a playable area of a built land
-          greet={greetLand}
-          audioEnabled={speechOn}
-          reducedMotion={reducedMotion}
-          calmMode={calm}
-        />
+        <div className="flex min-h-0 flex-1 flex-col" inert={beat !== null}>
+          <div className="absolute top-0 right-0 z-40">{soundButton}</div> {/* the sound button, top-right as on every map */}
+          <LandView
+            key={currentLandId}
+            landId={currentLandId}
+            story={story}
+            mastery={mastery}
+            onOpenWorld={() => setView("world")} // the globe
+            onGo={(to) => openLand(to, "signpost")} // a signpost
+            onStartArea={(placeId) => void startRegion(placeId)} // a playable area of a built land
+            greet={greetLand}
+            audioEnabled={speechOn}
+            reducedMotion={reducedMotion}
+            calmMode={calm}
+          />
+        </div>
         {tripLayer} {/* the fade into this land */}
+        {beat && (
+          <StoryMoment beat={beat} onDone={finishBeat} reducedMotion={reducedMotion} calmMode={calm} audioEnabled={AUDIO_FEATURE_ENABLED && settings.audio} />
+        )}
       </Screen>
     );
   }

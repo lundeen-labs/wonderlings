@@ -37,7 +37,10 @@ import { type JungleRegionId, numberLineTheme, placeGuide, regionByType } from "
 import { pearlPathPraise, pearlPathStory } from "./octopusCave"; // Octopus Cave's pearl path, in Inky's words
 import { gardenPraise, gardenStory } from "./gardenStory"; // Coral Garden's story problems and three schools
 import { isTreetopActivity, isTreetopSkin, treetopNoun, treetopPraise, treetopSkin, treetopStory, type TreetopSkin } from "./treetopsStory"; // Toucan Treetops' words and skins
+import { applyOp } from "../core/math";
+import { balanceAnswerValue, isBalanceTrueFalse } from "../core/balance";
 import { bondPraise, jungleAreaStory, lookPraise } from "./areaStory"; // Hammock Hollow's and Jaguar Rocks' words
+import { isExtraActivity, praiseExtraFor, storyExtraFor } from "./storyExtra";
 
 /**
  * How a scene entity kind is skinned for a given activity. Every non-abstract tier wears its habitat's
@@ -142,6 +145,7 @@ export function storyFor(activity: Activity, level: CpaLevel = "concrete"): Stor
   }
   const garden = gardenStory(activity, level); // Coral Garden, in Clementine's words
   if (garden) return garden;
+  if (isExtraActivity(activity)) return storyExtraFor(activity, placeGuide(activity)?.sound ?? "", level);
   const reef = placeStory(activity, level);
   if (reef) return reef; // a place guide's own words (the reef, Hammock Hollow, Jaguar Rocks)
   switch (activity.type) {
@@ -213,7 +217,9 @@ export function storyFor(activity: Activity, level: CpaLevel = "concrete"): Stor
       };
     case "balance_equation":
       return {
-        ask: "A puzzle for us! Put stones on the empty side until the seesaw is level.",
+        ask: isBalanceTrueFalse(activity)
+          ? "A puzzle for us! Are both sides the same, or not the same?"
+          : "A puzzle for us! Put stones on the empty side until the seesaw is level.",
         icon: "⚖️",
         prop: "stone",
         pieces: "stones",
@@ -227,8 +233,9 @@ export function storyFor(activity: Activity, level: CpaLevel = "concrete"): Stor
       };
     case "fact_recall": {
       const [a, op, b] = activity.fact;
+      const opWord = op === "+" ? "plus" : op === "-" ? "minus" : op === "*" ? "times" : "divided by";
       return {
-        ask: `Ribbit, ribbit! What is ${a} ${op === "+" ? "plus" : "minus"} ${b}?`,
+        ask: `Ribbit, ribbit! What is ${a} ${opWord} ${b}?`,
         icon: "🐸",
         prop: "coconut",
         pieces: "numbers",
@@ -244,10 +251,8 @@ export function storyFor(activity: Activity, level: CpaLevel = "concrete"): Stor
       return { ask: "Two parts make a whole. Fill the empty one!", icon: "🥥", prop: "coconut", pieces: "coconuts" };
     case "quick_look":
       return { ask: "One quick look! How many do you see? Tap the number.", icon: "👀", prop: "stone", pieces: "number cards" };
-    default: {
-      const _exhaustive: never = activity;
-      return _exhaustive;
-    }
+    default:
+      return storyExtraFor(activity, placeGuide(activity)?.sound ?? "", level);
   }
 }
 
@@ -320,8 +325,7 @@ export function pieceLabel(label: string, kind: string, skin: PieceSkin): string
 }
 
 function balanceValue(activity: Extract<Activity, { type: "balance_equation" }>): number {
-  const side = activity.missing === "right" ? activity.left : activity.right;
-  return typeof side === "number" ? side : side.op === "+" ? side.left + side.right : side.left - side.right;
+  return balanceAnswerValue(activity);
 }
 
 /**
@@ -361,18 +365,21 @@ export function praiseFor(activity: Activity, firstTry: boolean, level: CpaLevel
           return `${lead}You leaped Rhythm to lily pad ${activity.target}!`;
       }
     case "base_ten_compose": {
+      if (activity.mode === "decimals") return `${lead}You built ${activity.value} with place-value blocks!`;
+      if (activity.mode === "hundreds") return `${lead}You grouped hundreds, tens, and ones for ${activity.value}!`;
       const tens = Math.floor(activity.value / 10);
       const ones = activity.value % 10;
       return `${lead}${tens} ${plural(tens, "ten", "tens")} and ${ones} ${plural(ones, "one", "ones")} make ${activity.value}!`;
     }
     case "balance_equation":
+      if (isBalanceTrueFalse(activity)) return `${lead}You checked both sides carefully!`;
       if (placeGuide(activity)) return `${lead}Both sides are ${balanceValue(activity)}. The clam is level!`; // Shell Beach's clam seesaw
       return `${lead}Both sides are ${balanceValue(activity)}. The seesaw is level!`;
     case "compare_quantity":
       return `${lead}You looked carefully at ${activity.a} and ${activity.b}!`;
     case "fact_recall": {
       const [a, op, b] = activity.fact;
-      return `${lead}${a} ${op} ${b} = ${op === "+" ? a + b : a - b}!`;
+      return `${lead}${a} ${op} ${b} = ${applyOp(a, op, b)}!`;
     }
     case "number_path":
       return pearlPathPraise(activity, lead, "concrete");
@@ -383,9 +390,7 @@ export function praiseFor(activity: Activity, firstTry: boolean, level: CpaLevel
       return bondPraise(activity, lead);
     case "quick_look":
       return lookPraise(activity, lead);
-    default: {
-      const _exhaustive: never = activity;
-      return _exhaustive;
-    }
+    default:
+      return praiseExtraFor(activity, lead, level);
   }
 }

@@ -28,13 +28,17 @@ describe("the jungle guides", () => {
       skills: ["equality.relation"],
     };
     expect(guideFor(ten)).toBe("beaker");
-    expect(guideFor(teen)).toBe("atlas");
+    expect(guideFor(teen)).toBe("atlas"); // `regionOf` checks REGIONS (`place_value.teen` -> place_valley)
     expect(guideFor(fact)).toBe("rhythm");
     expect(guideFor(bal)).toBe("pixel");
   });
 
-  it("the type rule the story copy uses agrees with the skill tags for every item the session serves", () => {
-    for (const activity of CONTENT) expect(regionByType(activity), activity.id).toBe(regionOf(activity));
+  it("the type rule routes every item to a valid Jungle region (strict 1-animal = 1-activity-type keeps ten_frame_build in number_meadow)", () => {
+    for (const activity of CONTENT) {
+      if (activity.type === "ten_frame_build") expect(regionByType(activity), activity.id).toBe("number_meadow");
+      else if (activity.place === undefined) expect(regionByType(activity), activity.id).toBe(regionOf(activity));
+      else expect(["number_meadow", "fact_forest", "place_valley", "balance_bay"]).toContain(regionByType(activity));
+    }
   });
 
   it("an activity with no skill tag falls back to the type rule", () => {

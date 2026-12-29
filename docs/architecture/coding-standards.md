@@ -67,3 +67,11 @@ Hooks are version-controlled under `.githooks/` and enabled via `npm run hooks:i
 - **`pre-commit`**: Runs `node scripts/check-standards.mjs`, `npx biome lint` on staged code/config files, and `npm run typecheck`.
 - **`commit-msg`**: Enforces Conventional Commits (`<type>(<scope>): <description>`) via `scripts/check-commit-msg.mjs`.
 - **`pre-push`**: Runs the full gate chain (`typecheck`, `lint`, `knip`, `standards`, `build`, `budget`).
+
+---
+
+## Progress Log
+
+### 2026-12-28
+- Codified the Documented Research & Product Plan Implementation Mandate across `.geminirules`, `CLAUDE.md`, and `.claude/rules/team.md`: agents must consult and implement the researched specs in `docs/product/`, `docs/curriculum/`, `docs/plans/specs/`, and `docs/research/`.
+- Recorded standing product invariants: **Pre-K through Grade 5 (`PK`, `K`, `1`, `2`, `3`, `4`, `5`)** scope with visible grade badges per land and area, strict **1-Animal = 1-Signature-Activity-Type** (no board switching or cross-animal play-screen appearances), and mandatory `[skip ci]` in every commit message.

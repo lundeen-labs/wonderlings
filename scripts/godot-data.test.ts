@@ -6,6 +6,7 @@ import { CONTENT } from "../content";
 import { SKILL_DAG } from "../mastery/dag";
 import { REGIONS } from "../rewards/catalog";
 import { FIRST_TRY_CHEER } from "../game/story";
+import { placeGuide } from "../game/guides";
 import { buildGodotData, buildSkillsExport, buildStoryExport, serializeGodotData } from "./godot-data";
 
 const dataDirectory = join(dirname(fileURLToPath(import.meta.url)), "..", "godot", "data");
@@ -43,10 +44,14 @@ describe("godot data export", () => {
     ]);
   });
 
-  it("exports the story copy of every CONTENT activity, once, in CONTENT order", () => {
+  it("exports the story copy of every core activity, once, in CONTENT order", () => {
     const { activities } = buildStoryExport();
-    expect(activities.map((a) => a.activity_id)).toEqual(CONTENT.filter((a) => a.place === undefined).map((a) => a.id)); // the Jungle's items
+    const expectedIds = CONTENT.filter((a) =>
+      ["ten_frame_build:", "make_ten:", "fact:", "base_ten:", "balance:", "number_line_jump:", "compare:"].some((p) => a.id.startsWith(p)),
+    ).map((a) => a.id);
+    expect(activities.map((a) => a.activity_id)).toEqual(expectedIds);
     expect(new Set(activities.map((a) => a.activity_type)).size).toBe(7);
+    const byId = new Map(CONTENT.map((a) => [a.id, a]));
     for (const record of activities) {
       expect(record.story_ask).not.toBe("");
       expect(record.first_try_praise).not.toBe("");
@@ -54,7 +59,10 @@ describe("godot data export", () => {
       // both then name the same work.
       expect(record.retry_praise.startsWith("You kept trying! ")).toBe(true);
       const work = record.retry_praise.slice("You kept trying! ".length);
-      const cheer = Object.values(FIRST_TRY_CHEER).find((c) => record.first_try_praise === `${c} ${work}`);
+      const src = byId.get(record.activity_id);
+      const guideSound = src ? placeGuide(src)?.sound : undefined;
+      const cheers = [...Object.values(FIRST_TRY_CHEER), ...(guideSound ? [guideSound] : [])];
+      const cheer = cheers.find((c) => record.first_try_praise === `${c} ${work}`);
       expect(cheer, record.activity_id).toBeDefined();
     }
   });
@@ -64,7 +72,7 @@ describe("godot data export", () => {
     const fact = activities.find((a) => a.activity_id === "fact:7-3");
     expect(fact?.parameters).toEqual({ fact: [7, "-", 3] });
     const balance = activities.find((a) => a.activity_id === "balance:2+3:r");
-    expect(balance?.parameters).toEqual({ left: { left: 2, op: "+", right: 3 }, right: 5, missing: "right" });
+    expect(balance?.parameters).toEqual({ left: { left: 2, op: "+", right: 3 }, right: 5, missing: "right", rightMissing: true });
     for (const record of activities) {
       for (const shared of ["id", "type", "skills", "cpa", "promptAudio", "misconceptionTags"]) {
         expect(record.parameters).not.toHaveProperty(shared);

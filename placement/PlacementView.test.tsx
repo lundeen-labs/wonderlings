@@ -107,7 +107,7 @@ describe("PlacementView — the silent warm-up", () => {
     }
     expect(seen).toEqual([
       "ten_frame_build:3",
-      "number_line_jump:0-4",
+      "ten_frame_build:4",
       "ten_frame_build:5",
       "fact:5+3",
       "base_ten:23",
@@ -164,7 +164,7 @@ describe("PlacementView — the silent warm-up", () => {
     // A stray second commit while acknowledging does not advance the warm-up.
     within(board).getByRole("button", { name: "answer wrong", hidden: true }).click();
     await user.click(screen.getByTestId("placement-next"));
-    expect(screen.getByTestId("stub-renderer")).toHaveAttribute("data-activity", "number_line_jump:0-4");
+    expect(screen.getByTestId("stub-renderer")).toHaveAttribute("data-activity", "ten_frame_build:4");
     expect(onFinish).not.toHaveBeenCalled();
   });
 

@@ -15,6 +15,7 @@ Automation utilities for bundle budgeting, coding standards & SOLID verification
 ## Progress Log
 
 ### 2026-12-28
+- Re-baselined `TOTAL_JS_BUDGET` in `check-bundle-budget.mjs` to `457,870 B` gzip (`398,146 B` measured + 15% headroom) for the 14 new lazy PK–5 boards, 7 lazy per-land content chunks, and lazy `ActivityPlayer`, keeping `index-*.js` at `171,843 B` (under `191,350 B`) and `index-*.css` at `10,707 B` (under `10,960 B`); updated `godot-data.ts` core activity prefix filter + `grade` in `SHARED_FIELDS`, updated `.github/workflows/godot.yml` trigger paths, and regenerated `godot/data/*.json`.
 - Added `sync-web-land-motion.mjs` (`npm run motion:sync`) to copy Godot's 15 approved moving-land runtime packs (`107` files, `~7.6 MB`) into `public/motion/lands/`, and updated `sync-ai-studio-preview.mjs` to auto-sync calm cadence constants (`IDLE_LOOP_MS`, `GESTURE_FIRST_MS`, `GESTURE_EVERY_MS`, `BLINK_GAPS_MS`) onto preview overrides while keeping `public/motion/lands/` out of the `< 1,000`-file mirror.
 - Added `sync-ai-studio-preview.mjs` (`npm run preview:sync`) to sync `main` cleanly onto the `652`-file `ai-studio/preview` branch and mirror it to `lundeen-labs/wonderlings-preview` (`refs/heads/main`) for Google AI Studio imports (supports `--dry-run`).
 

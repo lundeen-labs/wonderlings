@@ -35,13 +35,15 @@ export type ActivityPhase =
   | { name: "presenting" }
   | { name: "awaitingAttempt"; missCount: number }
   | { name: "diagnosing"; misconceptionTag?: string; missCount: number }
+  | { name: "consequence"; grade: Grade; firstTry: boolean; missCount: number; misconceptionTag?: string; next: "celebrating" | "hinting" }
   | { name: "hinting"; step: HintStep; misconceptionTag?: string; missCount: number }
   | { name: "celebrating"; grade: Grade; firstTry: boolean }
   | { name: "advancing"; grade: Grade; firstTry: boolean };
 
 export type ActivityEvent =
   | { type: "PROMPT_DONE" }
-  | { type: "COMMIT"; grade: Grade } // grade computed by caller; firstTry derived from missCount
+  | { type: "COMMIT"; grade: Grade; withConsequence?: boolean } // grade computed by caller; firstTry derived from missCount
+  | { type: "CONSEQUENCE_DONE" }
   | { type: "HINT_REQUESTED" }
   | { type: "BEAT_DONE" }
   | { type: "RETRY" };
@@ -63,18 +65,39 @@ export function ladderStep(missCount: number): HintStep {
   return "nudge";
 }
 
-function commit(missCount: number, grade: Grade): ActivityPhase {
+function resolveAfterConsequence(
+  grade: Grade,
+  firstTry: boolean,
+  missCount: number,
+  misconceptionTag?: string,
+): ActivityPhase {
   if (grade.correct) {
-    return { name: "celebrating", grade, firstTry: missCount === 0 };
+    return { name: "celebrating", grade, firstTry };
   }
-  const nextMiss = missCount + 1;
   const phase: ActivityPhase = {
     name: "hinting",
-    step: ladderStep(nextMiss),
-    missCount: nextMiss,
+    step: ladderStep(missCount),
+    missCount,
   };
-  if (grade.misconceptionTag !== undefined) phase.misconceptionTag = grade.misconceptionTag;
+  if (misconceptionTag !== undefined) phase.misconceptionTag = misconceptionTag;
   return phase;
+}
+
+function commit(missCount: number, grade: Grade, withConsequence = false): ActivityPhase {
+  const firstTry = missCount === 0;
+  const nextMiss = grade.correct ? missCount : missCount + 1;
+  if (withConsequence) {
+    const phase: ActivityPhase = {
+      name: "consequence",
+      grade,
+      firstTry,
+      missCount: nextMiss,
+      next: grade.correct ? "celebrating" : "hinting",
+    };
+    if (grade.misconceptionTag !== undefined) phase.misconceptionTag = grade.misconceptionTag;
+    return phase;
+  }
+  return resolveAfterConsequence(grade, firstTry, nextMiss, grade.misconceptionTag);
 }
 
 export function reduceActivity(phase: ActivityPhase, ev: ActivityEvent): ActivityPhase {
@@ -85,17 +108,23 @@ export function reduceActivity(phase: ActivityPhase, ev: ActivityEvent): Activit
     case "awaitingAttempt":
       switch (ev.type) {
         case "COMMIT":
-          return commit(phase.missCount, ev.grade);
+          return commit(phase.missCount, ev.grade, ev.withConsequence);
         case "HINT_REQUESTED":
           return { name: "hinting", step: ladderStep(phase.missCount), missCount: phase.missCount };
         default:
           return phase;
       }
 
+    case "consequence":
+      if (ev.type === "CONSEQUENCE_DONE" || ev.type === "BEAT_DONE") {
+        return resolveAfterConsequence(phase.grade, phase.firstTry, phase.missCount, phase.misconceptionTag);
+      }
+      return phase;
+
     case "hinting":
       switch (ev.type) {
         case "COMMIT":
-          return commit(phase.missCount, ev.grade);
+          return commit(phase.missCount, ev.grade, ev.withConsequence);
         case "RETRY":
           return { name: "awaitingAttempt", missCount: phase.missCount };
         default:

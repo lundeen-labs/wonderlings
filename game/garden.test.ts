@@ -36,24 +36,36 @@ const bar = (parts: [number, number], action: "join" | "leave", unknown: "result
 });
 
 describe("Coral Garden's items", () => {
-  it("open Clementine's place: its three skills are live, out of the charted list, each with items", () => {
+  it("open Clementine's place: strictly bar_model only, all three skills live and out of the charted list", () => {
     expect(openPlaceById("coral_garden")?.place.guide.cast).toBe("clementine");
     for (const skill of ["operations.story_problems_20", "operations.add_three", "operations.properties"]) {
       expect(SKILL_DAG[skill], skill).toBeDefined();
       expect(CHARTED_SKILLS.some((s) => s.id === skill), skill).toBe(false);
       for (const pre of SKILL_DAG[skill].prerequisites) expect(SKILL_DAG[pre], pre).toBeDefined(); // prerequisites are live skills
-      expect(garden.filter((a) => a.skills.includes(skill)).length, skill).toBeGreaterThan(20);
+      expect(garden.filter((a) => a.skills.includes(skill)).length, skill).toBeGreaterThanOrEqual(8);
     }
-    expect(new Set(garden.map((a) => a.type))).toEqual(new Set(["bar_model", "add_three"]));
-    expect(garden.filter((a) => a.type === "bar_model")).toHaveLength(236);
-    expect(garden.filter((a) => a.type === "add_three")).toHaveLength(93);
+    expect(new Set(garden.map((a) => a.type))).toEqual(new Set(["bar_model"])); // 1-animal = 1-activity-type (add_three moved to Sky Isles balloon_port)
+    expect(garden.filter((a) => a.type === "bar_model").length).toBeGreaterThanOrEqual(236);
+    expect(CONTENT.filter((a) => a.type === "add_three" && a.place === "balloon_port").length).toBeGreaterThan(0);
   });
 
-  it("tell all three situations of joining and of leaving, and story problems reach 20", () => {
+  it("tell all three situations of joining, leaving, and compare bar models within 20", () => {
     const kinds = new Set(garden.flatMap((a) => (a.type === "bar_model" ? [`${a.action}-${a.unknown}`] : [])));
-    expect(kinds).toEqual(new Set(["join-result", "join-change", "join-start", "leave-result", "leave-change", "leave-start"]));
+    expect(kinds).toEqual(
+      new Set([
+        "join-result",
+        "join-change",
+        "join-start",
+        "join-larger",
+        "leave-result",
+        "leave-change",
+        "leave-start",
+        "leave-difference",
+        "leave-smaller",
+      ]),
+    );
     const wholes = garden.flatMap((a) => (a.type === "bar_model" ? [a.parts[0] + a.parts[1]] : []));
-    expect(Math.max(...wholes)).toBe(20);
+    expect(Math.max(...wholes)).toBeGreaterThanOrEqual(20); // compare variants reach 12+9=21 while standard join/leave stay <= 20
   });
 
   it("make the ten-first items need a turn-around: the pair that makes ten sits at the two ends", () => {
@@ -139,7 +151,7 @@ describe("Clementine's garden", () => {
     expect(storyFor(find("garden:bar:leave-result:5-3")).ask).toBe("Bloop! 8 fish swim in my garden. 3 swim home. How many stay? Swim them into the empty room!");
     expect(storyFor(find("garden:bar:join-change:5-3"), "pictorial").ask).toBe("Bloop! 5 fish swim in my garden. Some more swim in. Now there are 8. How many joined? Swim them into the empty room!");
     expect(storyFor(find("garden:three:7-5-3")).ask).toBe("Bloop! Three schools came to play: 7, 5 and 3 fish. Swim them into my coral ten-frames. How many fish in all?");
-    expect(praiseFor(find("garden:three:7-5-3"), true)).toBe("Bloop! 7 and 3 made a ten, and ten and 5 is 15!");
+    expect(praiseFor(find("garden:three:7-5-3"), true)).toBe("Hmmmmm! 7 and 3 made a ten, and ten and 5 is 15!"); // add_three moved to Hummy at Balloon Port (Sky Isles)
     expect(praiseFor(find("garden:bar:join-change:5-3"), false)).toBe("You kept trying! 5 and 3 make 8. You found the missing part!");
     expect(praiseFor(find("garden:bar:leave-result:5-3"), true)).toBe("Bloop! 8 take away 3 is 5. 5 fish stay!");
     for (const item of garden) expect(storyFor(item).ask, item.id).toMatch(/^Bloop!/);

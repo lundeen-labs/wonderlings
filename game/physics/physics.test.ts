@@ -284,6 +284,7 @@ describe("frog hop: one ballistic arc per tick, landing on each", () => {
     expect(squash).toBeGreaterThan(0.05);
     const b = world.bodies.get("frog")!;
     expect([b.x, b.y]).toEqual([208, 90]);
+    expect(world.landings).toHaveLength(ticks.length); // each hop emits a LAND_PUFF splash
   });
 });
 

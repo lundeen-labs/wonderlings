@@ -164,6 +164,7 @@ test.describe("responsive painted maps and WebGL2 moving-land engine", () => {
     page.on("console", (m) => {
       if (m.type() === "error") errors.push(m.text());
     });
+    await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.setViewportSize({ width: 1280, height: 800 });
     await openWorldMap(page);
     await expect(page.getByTestId("living-painting")).toHaveAttribute("data-motion-engine", "godot-webgl2", { timeout: 10_000 });

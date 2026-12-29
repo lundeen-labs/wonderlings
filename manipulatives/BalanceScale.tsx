@@ -1,28 +1,17 @@
 /**
- * Balance scale on Seesaw River: a log seesaw on a boulder, with the known side's
- * woven pan already loaded (its river stones are drawn, its expression labelled); the
- * child puts stones on the empty pan until the log levels. Pixel the Chameleon lies
- * along the log, each half the colour of its side, and turns one colour from nose to
- * tail when both sides weigh the same. The beam is a real lever (the stage's physics): it tilts from the
- * torque of the stones resting on each pan, the pans ride up and down on its ends,
- * and it wobbles and settles level when both sides weigh the same. The visible
- * "balanced / needs more / too many" read-out says the same thing in words. Plays on
- * the shared {@link Stage}.
+ * Balance scale on Seesaw River (and themed siblings: Shell Beach clam seesaw,
+ * Snow Lodge icy seesaw, Baobab Bridge rope seesaw).
  *
- * CPA tiers (from `cpaLevel`, else the authored `activity.cpa`):
- *   concrete  — a wooden seesaw with grey stones;
- *   pictorial — the same pan, moves, tilt and read-out drawn as an ink line drawing
- *               with plain dots for weights (the known side's weights are the same dots);
- *   abstract  — the sentence only, missing side as "?" ("3 + 4 = ?"), on the
- *               {@link AbstractPad}.
- * The board is keyed on the tier, so a tier change builds a fresh scene.
- *
- * Hint highlight: the hint copy names the missing side ("balance-right"); here that
- * is the one missing pan, so it is aliased to the pan snap for the ring.
+ * Supports:
+ *   - Fill-in-the-blank (`missing-left` / `missing-right` / both-sides expressions)
+ *     via the shared `Stage` direct-manipulation runtime.
+ *   - True/False equality judgment (`judge: true`) with `Same` / `Not the same`
+ *     buttons committing `{ kind: "choice", value: "true" | "false" }`.
+ *   - Pixel the Chameleon & balance glow synced to the lever's resting angle.
  */
-
 import { useId, useMemo } from "react";
 import type { LeverView, StageLever } from "../game/usePhysics";
+import type { Activity } from "../core/types";
 import type { RendererProps } from "../player/kernel";
 import { useInteraction } from "../interaction/useInteraction";
 import { buildBalanceScene, PAN_SNAP_ID } from "../scenes/balanceScene";
@@ -42,29 +31,108 @@ import {
   SCENE_H,
   discPositions,
   DISC_R,
+  type BalanceSpec,
 } from "./balanceLayout";
 import Stage from "../game/Stage";
 import DoneButton from "../game/DoneButton";
 import AbstractPad from "./AbstractPad";
+import BoardConfetti from "./BoardConfetti";
 import { Boulder, ClamPan, LogBeam, PixelOnLog, RiverBed, SeaFloor, WovenPan } from "../game/boards";
 import { boardThemeFor } from "../game/guides";
 import { PALETTE } from "../game/palette";
 
 const INK = PALETTE.ink;
 
+type BalanceTheme = "river" | "clam" | "snow" | "baobab";
 type BalanceState = "balanced" | "needs more" | "too many";
+
+function resolveBalanceTheme(activity: Activity): BalanceTheme {
+  if (activity.place === "snow_lodge") return "snow";
+  if (activity.place === "baobab_bridge") return "baobab";
+  if (activity.place === "shell_beach") return "clam";
+  try {
+    return boardThemeFor(activity) === "clam" ? "clam" : "river";
+  } catch {
+    return "river";
+  }
+}
 
 function balanceState(placed: number, key: number): BalanceState {
   if (placed === key) return "balanced";
   return placed < key ? "needs more" : "too many";
 }
 
-/** Icon beside the state words — meaning is in the words, never colour alone. */
 const STATE_ICON: Record<BalanceState, string> = {
   balanced: "⚖️",
   "needs more": "⬆️",
   "too many": "⬇️",
 };
+
+function SnowFloor({ width, floorY }: { width: number; floorY: number }) {
+  return (
+    <g data-board="snow">
+      <rect x={0} y={floorY - 4} width={width} height={24} rx={12} fill="#E0F2FE" stroke={INK} strokeWidth={2.5} />
+      <path d={`M 18 ${floorY + 6} q 20 -6 40 0 t 40 0 M ${width - 108} ${floorY + 8} q 18 -5 36 0 t 36 0`} stroke="#FFFFFF" strokeWidth={3} fill="none" strokeLinecap="round" />
+    </g>
+  );
+}
+
+function BaobabFloor({ width, floorY }: { width: number; floorY: number }) {
+  return (
+    <g data-board="baobab">
+      <rect x={0} y={floorY - 4} width={width} height={24} rx={12} fill="#EBC07F" stroke={INK} strokeWidth={2.5} />
+      <path d={`M 16 ${floorY + 8} h 48 M ${width - 84} ${floorY + 8} h 52`} stroke="#A8723F" strokeWidth={3} strokeLinecap="round" opacity={0.6} />
+    </g>
+  );
+}
+
+function ThemePan({ theme, x, panY }: { theme: BalanceTheme; x: number; panY: number }) {
+  if (theme === "clam") {
+    return <ClamPan x={x} top={PIVOT_Y} panY={panY} halfWidth={PAN_HALF_W} height={PAN_H} />;
+  }
+  if (theme === "snow") {
+    return (
+      <g data-pan="snow">
+        <path d={`M ${x} ${PIVOT_Y} L ${x - PAN_HALF_W + 6} ${panY} M ${x} ${PIVOT_Y} L ${x + PAN_HALF_W - 6} ${panY}`} stroke="#0072B2" strokeWidth={2.4} />
+        <rect x={x - PAN_HALF_W} y={panY} width={PAN_HALF_W * 2} height={PAN_H} rx={6} fill="#BAE6FD" stroke={INK} strokeWidth={2.6} />
+      </g>
+    );
+  }
+  if (theme === "baobab") {
+    return (
+      <g data-pan="baobab">
+        <path d={`M ${x} ${PIVOT_Y} L ${x - PAN_HALF_W + 6} ${panY} M ${x} ${PIVOT_Y} L ${x + PAN_HALF_W - 6} ${panY}`} stroke="#7A5233" strokeWidth={2.8} />
+        <rect x={x - PAN_HALF_W} y={panY} width={PAN_HALF_W * 2} height={PAN_H} rx={4} fill="#D7A169" stroke={INK} strokeWidth={2.6} />
+      </g>
+    );
+  }
+  return <WovenPan x={x} top={PIVOT_Y} panY={panY} halfWidth={PAN_HALF_W} height={PAN_H} />;
+}
+
+function PanWeight({ theme, x, y, i }: { theme: BalanceTheme; x: number; y: number; i: number }) {
+  if (theme === "clam") {
+    return (
+      <g key={i} transform={`translate(${x} ${y})`}>
+        <path d={`M 0 ${DISC_R} C ${-DISC_R * 1.2} ${DISC_R}, ${-DISC_R * 1.2} ${-DISC_R}, 0 ${-DISC_R} C ${DISC_R * 1.2} ${-DISC_R}, ${DISC_R * 1.2} ${DISC_R}, 0 ${DISC_R} Z`} fill={PALETTE.peach} stroke={INK} strokeWidth={1.8} />
+        <path d={`M 0 ${DISC_R} L ${-DISC_R * 0.5} ${-DISC_R * 0.7} M 0 ${DISC_R} L 0 ${-DISC_R} M 0 ${DISC_R} L ${DISC_R * 0.5} ${-DISC_R * 0.7}`} stroke={INK} strokeWidth={1} opacity={0.5} />
+      </g>
+    );
+  }
+  if (theme === "snow") {
+    return <circle key={i} cx={x} cy={y} r={DISC_R * 0.9} fill="#F8FAFC" stroke="#0072B2" strokeWidth={2} />;
+  }
+  if (theme === "baobab") {
+    return <rect key={i} x={x - DISC_R * 0.85} y={y - DISC_R * 0.75} width={DISC_R * 1.7} height={DISC_R * 1.5} rx={4} fill="#E69F00" stroke={INK} strokeWidth={1.8} />;
+  }
+  return <ellipse key={i} cx={x} cy={y} rx={DISC_R} ry={DISC_R * 0.82} fill="#B7C0CB" stroke={INK} strokeWidth={1.8} />;
+}
+
+function ThemeFloor({ theme }: { theme: BalanceTheme }) {
+  if (theme === "clam") return <SeaFloor width={SCENE_W} floorY={FLOOR_Y} />;
+  if (theme === "snow") return <SnowFloor width={SCENE_W} floorY={FLOOR_Y} />;
+  if (theme === "baobab") return <BaobabFloor width={SCENE_W} floorY={FLOOR_Y} />;
+  return <RiverBed width={SCENE_W} floorY={FLOOR_Y} />;
+}
 
 export interface BalanceScaleProps extends RendererProps {
   /** Kept for API compatibility; the stage is always the DOM/SVG path. */
@@ -73,15 +141,101 @@ export interface BalanceScaleProps extends RendererProps {
 
 export default function BalanceScale(props: BalanceScaleProps) {
   const level = props.cpaLevel ?? props.activity.cpa;
+  const spec = useMemo(() => asBalance(props.activity), [props.activity]);
   return (
     <div data-testid="balance" data-tier={level}>
-      {level === "abstract" ? <AbstractPad {...props} /> : <BalanceBoard key={level} {...props} tier={level} />}
+      {spec.judge ? (
+        <BalanceJudgeBoard {...props} spec={spec} />
+      ) : level === "abstract" ? (
+        <AbstractPad {...props} />
+      ) : (
+        <BalanceBoard key={level} {...props} tier={level} spec={spec} />
+      )}
+    </div>
+  );
+}
+
+function BalanceJudgeBoard({
+  activity,
+  spec,
+  reducedMotion,
+  calmMode = false,
+  celebrating = false,
+  bigCelebration = false,
+  onAnswer,
+}: BalanceScaleProps & { spec: BalanceSpec }) {
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const theme = resolveBalanceTheme(activity);
+  const diff = spec.rightValue - spec.leftValue;
+  const angle = diff === 0 ? 0 : Math.max(-14, Math.min(14, diff * 2.5));
+  const panY = PIVOT_Y + PAN_DROP;
+  const leftX = PIVOT_X - BEAM_HALF;
+  const rightX = PIVOT_X + BEAM_HALF;
+  const rad = (angle * Math.PI) / 180;
+  const dy = Math.sin(rad) * BEAM_HALF;
+
+  return (
+    <div data-testid="balance-judge" className="flex flex-col items-center gap-4 px-2 pb-2">
+      <BoardConfetti celebrating={celebrating} bigCelebration={bigCelebration} reducedMotion={reducedMotion} calmMode={calmMode} />
+      <div className="rounded-2xl border-[3px] border-jg-ink bg-white px-5 py-2 text-2xl font-black text-jg-ink">
+        {spec.leftLabel} = {spec.rightLabel}
+      </div>
+      <svg viewBox={`0 0 ${SCENE_W} ${SCENE_H}`} width={360} height={240} role="img" aria-label={`Balance scale comparing ${spec.leftLabel} and ${spec.rightLabel}`} className="h-auto w-full max-w-md">
+        <ThemeFloor theme={theme} />
+        <Boulder cx={PIVOT_X} top={PIVOT_Y} bottom={FLOOR_Y + 4} halfWidth={FULCRUM_HALF_W + 6} />
+        <g data-testid="balance-beam" data-angle={angle} transform={`rotate(${angle.toFixed(2)} ${PIVOT_X} ${PIVOT_Y})`}>
+          <LogBeam cx={PIVOT_X} cy={PIVOT_Y} half={BEAM_HALF} thick={BEAM_H} />
+          {theme !== "clam" && (
+            <>
+              {spec.isBalanced && (
+                <ellipse cx={PIVOT_X} cy={PIVOT_Y - 26} rx={58} ry={22} fill="#009E73" opacity={0.22} />
+              )}
+              <PixelOnLog cx={PIVOT_X} cy={PIVOT_Y - BEAM_H / 2 - 1} balanced={spec.isBalanced} uid={uid} />
+            </>
+          )}
+        </g>
+        <g transform={`translate(0 ${(-dy).toFixed(2)})`}>
+          <ThemePan theme={theme} x={leftX} panY={panY} />
+          {discPositions(Math.min(15, Math.max(0, Math.round(spec.leftValue)))).map((p, i) => (
+            <PanWeight key={i} theme={theme} x={leftX + p.x} y={panY + PAN_H / 2 + p.y} i={i} />
+          ))}
+        </g>
+        <g transform={`translate(0 ${dy.toFixed(2)})`}>
+          <ThemePan theme={theme} x={rightX} panY={panY} />
+          {discPositions(Math.min(15, Math.max(0, Math.round(spec.rightValue)))).map((p, i) => (
+            <PanWeight key={i} theme={theme} x={rightX + p.x} y={panY + PAN_H / 2 + p.y} i={i} />
+          ))}
+        </g>
+      </svg>
+      <div className="flex flex-wrap justify-center gap-4">
+        <button
+          type="button"
+          data-testid="balance-judge-true"
+          aria-label="True, both sides are the same"
+          disabled={celebrating}
+          onClick={() => onAnswer({ kind: "choice", value: "true" })}
+          className="min-h-16 min-w-40 cursor-pointer rounded-2xl border-[3px] border-jg-ink bg-[#A8E6CF] px-6 text-xl font-black text-jg-ink shadow-[0_5px_0_var(--color-jg-ink)] transition-transform duration-100 hover:scale-105 active:translate-y-1 disabled:opacity-50"
+        >
+          <span aria-hidden="true">✓ </span>Same
+        </button>
+        <button
+          type="button"
+          data-testid="balance-judge-false"
+          aria-label="False, the sides are not the same"
+          disabled={celebrating}
+          onClick={() => onAnswer({ kind: "choice", value: "false" })}
+          className="min-h-16 min-w-40 cursor-pointer rounded-2xl border-[3px] border-jg-ink bg-[#FFD3B0] px-6 text-xl font-black text-jg-ink shadow-[0_5px_0_var(--color-jg-ink)] transition-transform duration-100 hover:scale-105 active:translate-y-1 disabled:opacity-50"
+        >
+          <span aria-hidden="true">✗ </span>Not the same
+        </button>
+      </div>
     </div>
   );
 }
 
 function BalanceBoard({
   activity,
+  spec,
   reducedMotion,
   calmMode,
   celebrating,
@@ -92,9 +246,7 @@ function BalanceBoard({
   onSceneEvent,
   hintHighlight,
   tier,
-}: BalanceScaleProps & { tier: SceneTier }) {
-  // asBalance throws on the wrong activity type before the scene is built.
-  const spec = useMemo(() => asBalance(activity), [activity]);
+}: BalanceScaleProps & { tier: SceneTier; spec: BalanceSpec }) {
   const snapAliases = useMemo(() => ({ [`balance-${spec.missing}`]: [PAN_SNAP_ID] }), [spec.missing]);
   const interaction = useInteraction(() => buildBalanceScene(activity, tier), onAnswer, {
     reducedMotion,
@@ -106,9 +258,9 @@ function BalanceBoard({
   const pan = scene.snaps.find((s) => s.id === PAN_SNAP_ID);
   const placed = pan ? pan.occupants.length : 0;
   const state = balanceState(placed, spec.shownValue);
-  const clam = boardThemeFor(activity) === "clam"; // Shell Beach: shells on a clam seesaw, no river and no chameleon
+  const theme = resolveBalanceTheme(activity);
+  const clam = theme === "clam";
 
-  // The known side's weight is drawn (not pieces); the missing side's weight is the stones on its pan.
   const lever: StageLever = useMemo(
     () => ({
       pivot: { x: PIVOT_X, y: PIVOT_Y },
@@ -121,9 +273,8 @@ function BalanceBoard({
 
   const knownX = spec.shownSide === "left" ? PIVOT_X - BEAM_HALF : PIVOT_X + BEAM_HALF;
   const panY = PIVOT_Y + PAN_DROP;
-  const knownStones = discPositions(spec.shownValue);
+  const knownStones = discPositions(Math.max(0, Math.round(spec.shownValue)));
 
-  /** The beam turns on the pivot; each pan (and what is drawn on it) hangs from its beam end. */
   const beam = (view: LeverView | null, body: React.ReactNode) => (
     <g
       data-testid="balance-beam"
@@ -144,56 +295,49 @@ function BalanceBoard({
     );
   };
 
-  const decor = (view: LeverView | null) => (
-    <g>
-      {clam ? <SeaFloor width={SCENE_W} floorY={FLOOR_Y} /> : <RiverBed width={SCENE_W} floorY={FLOOR_Y} />}
-      <Boulder cx={PIVOT_X} top={PIVOT_Y} bottom={FLOOR_Y + 4} halfWidth={FULCRUM_HALF_W + 6} />
-      {beam(
-        view,
-        <>
-          <LogBeam cx={PIVOT_X} cy={PIVOT_Y} half={BEAM_HALF} thick={BEAM_H} />
-          {!clam && <PixelOnLog cx={PIVOT_X} cy={PIVOT_Y - BEAM_H / 2 - 1} balanced={state === "balanced"} uid={uid} />}
-        </>,
-      )}
-      {[PIVOT_X - BEAM_HALF, PIVOT_X + BEAM_HALF].map((x) =>
-        hangPan(
+  const decor = (view: LeverView | null) => {
+    const restBalanced = view === null ? state === "balanced" : Math.abs(view.restAngle) < 0.5 && state === "balanced";
+    return (
+      <g>
+        <ThemeFloor theme={theme} />
+        <Boulder cx={PIVOT_X} top={PIVOT_Y} bottom={FLOOR_Y + 4} halfWidth={FULCRUM_HALF_W + 6} />
+        {beam(
           view,
-          x,
           <>
-            {clam ? <ClamPan x={x} top={PIVOT_Y} panY={panY} halfWidth={PAN_HALF_W} height={PAN_H} /> : <WovenPan x={x} top={PIVOT_Y} panY={panY} halfWidth={PAN_HALF_W} height={PAN_H} />}
-            {/* The known side's river stones, already resting on its pan. */}
-            {x === knownX &&
-              knownStones.map((p, i) =>
-                clam ? (
-                  // Shell Beach: the same little scallops the child puts on the other pan
-                  <g key={i} transform={`translate(${knownX + p.x} ${panY + PAN_H / 2 + p.y})`}>
-                    <path d={`M 0 ${DISC_R} C ${-DISC_R * 1.2} ${DISC_R}, ${-DISC_R * 1.2} ${-DISC_R}, 0 ${-DISC_R} C ${DISC_R * 1.2} ${-DISC_R}, ${DISC_R * 1.2} ${DISC_R}, 0 ${DISC_R} Z`} fill={PALETTE.peach} stroke={INK} strokeWidth={1.8} />
-                    <path d={`M 0 ${DISC_R} L ${-DISC_R * 0.5} ${-DISC_R * 0.7} M 0 ${DISC_R} L 0 ${-DISC_R} M 0 ${DISC_R} L ${DISC_R * 0.5} ${-DISC_R * 0.7}`} stroke={INK} strokeWidth={1} opacity={0.5} />
-                  </g>
-                ) : (
-                <ellipse
-                  key={i}
-                  cx={knownX + p.x}
-                  cy={panY + PAN_H / 2 + p.y}
-                  rx={DISC_R}
-                  ry={DISC_R * 0.82}
-                  fill="#B7C0CB"
-                  stroke={INK}
-                  strokeWidth={1.8}
-                />
-                ),
-              )}
+            <LogBeam cx={PIVOT_X} cy={PIVOT_Y} half={BEAM_HALF} thick={BEAM_H} />
+            {!clam && (
+              <>
+                {restBalanced && (
+                  <ellipse cx={PIVOT_X} cy={PIVOT_Y - 26} rx={58} ry={22} fill="#009E73" opacity={0.22} />
+                )}
+                <PixelOnLog cx={PIVOT_X} cy={PIVOT_Y - BEAM_H / 2 - 1} balanced={restBalanced} uid={uid} />
+              </>
+            )}
           </>,
-        ),
-      )}
-      <text x={knownX} y={PIVOT_Y - 56} textAnchor="middle" fontSize={22} fontWeight={900} fill={INK} stroke="#FFFFFF" strokeWidth={4} paintOrder="stroke">
-        {spec.shownLabel}
-      </text>
-    </g>
-  );
+        )}
+        {[PIVOT_X - BEAM_HALF, PIVOT_X + BEAM_HALF].map((x) =>
+          hangPan(
+            view,
+            x,
+            <>
+              <ThemePan theme={theme} x={x} panY={panY} />
+              {x === knownX &&
+                knownStones.map((p, i) => (
+                  <PanWeight key={i} theme={theme} x={knownX + p.x} y={panY + PAN_H / 2 + p.y} i={i} />
+                ))}
+            </>,
+          ),
+        )}
+        <text x={knownX} y={PIVOT_Y - 56} textAnchor="middle" fontSize={22} fontWeight={900} fill={INK} stroke="#FFFFFF" strokeWidth={4} paintOrder="stroke">
+          {spec.shownLabel}
+        </text>
+      </g>
+    );
+  };
 
   return (
     <>
+      <BoardConfetti celebrating={celebrating} bigCelebration={bigCelebration} reducedMotion={reducedMotion} calmMode={calmMode} />
       <p data-testid="balance-known" className="sr-only">
         <span>{spec.shownLabel}</span> <span aria-hidden="true">({spec.shownValue})</span>
       </p>
@@ -217,7 +361,6 @@ function BalanceBoard({
         lever={lever}
         decorBounds={{ x: 0, y: PIVOT_Y - 82, w: SCENE_W, h: SCENE_H - PIVOT_Y + 82 }}
       />
-      {/* The read-out sits beside the Done button, so the whole seesaw fits a tablet screen. */}
       <div className="flex flex-wrap items-end justify-center gap-x-6">
         <p
           data-testid="balance-state"

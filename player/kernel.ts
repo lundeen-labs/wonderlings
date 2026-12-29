@@ -1,8 +1,10 @@
 import type { SceneEvent } from "../interaction/scene";
-import type { Activity, CpaLevel, Expr, HintHighlight } from "../core/types";
-import { diagnose } from "./diagnose";
+import type { Activity, CpaLevel, HintHighlight } from "../core/types";
+import { checkBalanceJudgment, checkBalanceNumeric, isBalanceTrueFalse } from "../core/balance";
 import { addThreeTotal, barKey } from "../core/garden";
-import { expectedCounts } from "../core/treetops"; // what a sort asks to count
+import { applyOp, nearlyEqual } from "../core/math";
+import { expectedCounts } from "../core/treetops";
+import { diagnose } from "./diagnose";
 
 /**
  * What a child commits from a manipulative. Each renderer maps its interaction
@@ -10,12 +12,18 @@ import { expectedCounts } from "../core/treetops"; // what a sort asks to count
  * correctness so renderers stay free of grading logic.
  */
 export type Answer =
-  | { kind: "count"; value: number } // ten-frame fill, fact recall, balance value
-  | { kind: "position"; value: number } // number-line landing tick
-  | { kind: "choice"; value: "a" | "b" | "equal" } // compare quantity
-  | { kind: "compose"; tens: number; ones: number } // base-ten composition
-  | { kind: "sequence"; value: string[] } // pattern strip: the piece in each nest, in order ("" = empty)
-  | { kind: "sort"; bins: string[][]; counts: (number | null)[] }; // sort bins: the pieces in each bin, and the counts given (null = not given)
+  | { kind: "count"; value: number }
+  | { kind: "position"; value: number }
+  | { kind: "choice"; value: "a" | "b" | "equal" | (string & {}) }
+  | { kind: "compose"; tens: number; ones: number; hundreds?: number; tenths?: number; hundredths?: number }
+  | { kind: "sequence"; value: string[] }
+  | { kind: "sort"; bins: string[][]; counts: (number | null)[] }
+  | { kind: "time"; hour: number; minute: number; elapsedMinutes?: number }
+  | { kind: "fraction"; numerator: number; denominator: number }
+  | { kind: "coords"; x: number; y: number; points?: { x: number; y: number }[] }
+  | { kind: "text"; value: string }
+  | { kind: "multiChoice"; values: string[] }
+  | { kind: "simRun"; optionId: string; explainId: string };
 
 export interface Grade {
   correct: boolean;
@@ -27,50 +35,52 @@ export interface Grade {
 export interface RendererProps {
   activity: Activity;
   reducedMotion: boolean;
-  /** Called when the child commits an answer. */
   onAnswer: (answer: Answer) => void;
-  /**
-   * The CPA level to render this item at. Optional and additive — when absent a
-   * renderer falls back to `activity.cpa`. The policy that computes it lives in
-   * `player/cpa.ts` (`effectiveLevel`); a renderer branches its visual layer on it.
-   */
   cpaLevel?: CpaLevel;
-  /**
-   * A declarative overlay directive a renderer may honor to draw attention to the
-   * relevant part of its manipulative during a hint. Optional — renderers that
-   * don't support overlays simply ignore it.
-   */
   hintHighlight?: HintHighlight;
-  /** Calm / low-stimulation mode — the stage drops particles and celebration motion. */
   calmMode?: boolean;
-  /**
-   * True through the celebration beat. The board stays on screen (non-interactive)
-   * and celebrates — confetti, placed pieces dance — instead of vanishing.
-   */
   celebrating?: boolean;
-  /**
-   * Done pressed before the child moved anything. The player answers with a hint instead of
-   * grading an empty board as a miss. Without it (the warm-up), an untouched board commits as usual.
-   */
   onUntouchedDone?: () => void;
-  /** Every pickup / drop on the board, for the guide to notice (each one counts as a touch). */
   onSceneEvent?: (ev: SceneEvent) => void;
-  /**
-   * True while the guide demonstrates how to play (the first item of a session): a board draws a
-   * see-through piece carried to its slot and back. Renderers without a board ignore it.
-   */
   demonstrating?: boolean;
-  /** True through the celebration of a mastered skill: the board throws the big confetti burst. */
   bigCelebration?: boolean;
 }
 
-function evalExpr(e: Expr): number {
-  return typeof e === "number" ? e : e.op === "+" ? e.left + e.right : e.left - e.right;
+function norm(s: string): string {
+  return s.trim().toLowerCase();
+}
+
+function matchSortedItems(
+  bins: readonly string[],
+  items: readonly { id: string; bin: string; word?: string; label?: string }[],
+  answerBins: readonly (readonly string[])[],
+): boolean {
+  if (answerBins.length !== bins.length) return false;
+  const byId = new Map(items.map((it) => [it.id, it.bin]));
+  const totalPlaced = answerBins.reduce((sum, b) => sum + b.length, 0);
+  if (totalPlaced !== items.length) return false;
+  const seen = new Set<string>();
+  for (let i = 0; i < bins.length; i++) {
+    const binName = bins[i];
+    for (const entry of answerBins[i]) {
+      const targetBin = byId.get(entry) ?? items.find((it) => it.word === entry || it.label === entry)?.bin;
+      if (targetBin !== binName) return false;
+      if (byId.has(entry)) {
+        if (seen.has(entry)) return false;
+        seen.add(entry);
+      }
+    }
+  }
+  return true;
+}
+
+function pointKey(p: { x: number; y: number }): string {
+  return `${p.x},${p.y}`;
 }
 
 /**
- * Grade a committed answer against an activity. Total over the discriminated
- * union — adding an activity variant forces a case here (compile error otherwise).
+ * Grade a committed answer against an activity. Total over all 28 activity types —
+ * adding a variant forces a case here (compile error otherwise).
  */
 export function gradeAnswer(activity: Activity, answer: Answer): Grade {
   let correct: boolean;
@@ -79,7 +89,6 @@ export function gradeAnswer(activity: Activity, answer: Answer): Grade {
       correct = answer.kind === "count" && answer.value === activity.target;
       break;
     case "make_ten":
-      // "how many more to reach ten?" — the complement of the addend.
       correct = answer.kind === "count" && answer.value === 10 - activity.addend;
       break;
     case "compare_quantity": {
@@ -87,40 +96,61 @@ export function gradeAnswer(activity: Activity, answer: Answer): Grade {
       correct = answer.kind === "choice" && answer.value === want;
       break;
     }
-    case "base_ten_compose":
-      correct = answer.kind === "compose" && answer.tens * 10 + answer.ones === activity.value;
+    case "base_ten_compose": {
+      if (answer.kind !== "compose") {
+        correct = false;
+        break;
+      }
+      const total =
+        (answer.hundreds ?? 0) * 100 +
+        answer.tens * 10 +
+        answer.ones +
+        (answer.tenths ?? 0) * 0.1 +
+        (answer.hundredths ?? 0) * 0.01;
+      correct = nearlyEqual(total, activity.value);
       break;
+    }
     case "number_line_jump":
-    case "number_path": // the pearl Inky ends on
+      correct = answer.kind === "position" && nearlyEqual(answer.value, activity.target);
+      break;
+    case "number_path":
       correct = answer.kind === "position" && answer.value === activity.target;
       break;
     case "fact_recall": {
       const [a, op, b] = activity.fact;
-      const result = op === "+" ? a + b : a - b;
-      correct = answer.kind === "count" && answer.value === result;
+      correct = answer.kind === "count" && nearlyEqual(answer.value, applyOp(a, op, b));
       break;
     }
     case "balance_equation":
-      // The hidden side's value in content is the answer key; the child supplies it.
-      correct = answer.kind === "count" && answer.value === evalExpr(activity[activity.missing]);
+      if (isBalanceTrueFalse(activity)) {
+        correct = answer.kind === "choice" && (answer.value === "true" || answer.value === "false") && checkBalanceJudgment(activity, answer.value === "true");
+      } else {
+        correct = answer.kind === "count" && checkBalanceNumeric(activity, answer.value);
+      }
       break;
-    case "bar_model":
-      // The number in the story's unknown box (the whole, or the missing part).
-      correct = answer.kind === "count" && answer.value === barKey(activity);
+    case "bar_model": {
+      const [p0, p1] = activity.parts;
+      const expected =
+        activity.unknown === "difference"
+          ? Math.abs(p0 - p1)
+          : activity.unknown === "larger"
+            ? Math.max(p0, p1)
+            : activity.unknown === "smaller"
+              ? Math.min(p0, p1)
+              : barKey(activity);
+      correct = answer.kind === "count" && nearlyEqual(answer.value, expected);
       break;
+    }
     case "add_three":
       correct = answer.kind === "count" && answer.value === addThreeTotal(activity);
       break;
     case "pattern_strip":
-      // Graded on the sequence: every nest holds the right piece, in order.
       correct =
         answer.kind === "sequence" &&
         answer.value.length === activity.answer.length &&
         answer.value.every((p, i) => p === activity.answer[i]);
       break;
     case "sort_bins": {
-      // Every piece in a bin of its own kind, every piece placed (a match: one in each nest), and
-      // every count right.
       const want = expectedCounts(activity);
       if (answer.kind !== "sort" || answer.bins.length !== activity.bins.length) {
         correct = false;
@@ -136,17 +166,127 @@ export function gradeAnswer(activity: Activity, answer: Answer): Grade {
       break;
     }
     case "number_bond":
-      // The missing number of the bond: the whole, or the second part.
       correct = answer.kind === "count" && answer.value === (activity.missing === "whole" ? activity.whole : activity.parts[1]);
       break;
     case "quick_look":
       correct = answer.kind === "count" && answer.value === activity.count;
+      break;
+    case "clock_time":
+      if (activity.mode === "elapsed") {
+        correct =
+          (answer.kind === "count" && answer.value === activity.elapsedMinutes) ||
+          (answer.kind === "time" && answer.elapsedMinutes === activity.elapsedMinutes);
+      } else {
+        correct =
+          answer.kind === "time" &&
+          answer.hour % 12 === activity.hour % 12 &&
+          answer.minute === activity.minute;
+      }
+      break;
+    case "shape_forge":
+      if (typeof activity.target === "number") {
+        correct = answer.kind === "count" && answer.value === activity.target;
+      } else if (answer.kind === "choice" || answer.kind === "text") {
+        correct = norm(answer.value) === norm(activity.target);
+      } else {
+        correct = false;
+      }
+      break;
+    case "array_grid": {
+      const expected =
+        activity.mode === "perimeter"
+          ? 2 * (activity.rows + activity.cols)
+          : activity.mode === "volume"
+            ? activity.rows * activity.cols * (activity.layers ?? 1)
+            : activity.rows * activity.cols;
+      correct = answer.kind === "count" && answer.value === expected;
+      break;
+    }
+    case "fraction_bar": {
+      if (activity.mode === "compare") {
+        const left = activity.numerator / activity.denominator;
+        const right = (activity.otherNumerator ?? 0) / (activity.otherDenominator ?? 1);
+        const want = nearlyEqual(left, right) ? "equal" : left > right ? "a" : "b";
+        correct = answer.kind === "choice" && answer.value === want;
+      } else if (answer.kind !== "fraction" || answer.denominator <= 0) {
+        correct = false;
+      } else if (activity.mode === "build") {
+        correct = answer.numerator === activity.numerator && answer.denominator === activity.denominator;
+      } else if (activity.mode === "equivalent") {
+        correct = nearlyEqual(answer.numerator / answer.denominator, activity.numerator / activity.denominator);
+      } else {
+        const target = activity.numerator / activity.denominator + (activity.otherNumerator ?? 0) / (activity.otherDenominator ?? 1);
+        correct = nearlyEqual(answer.numerator / answer.denominator, target);
+      }
+      break;
+    }
+    case "coin_tray":
+      correct = answer.kind === "count" && answer.value === activity.targetCents;
+      break;
+    case "coordinate_grid":
+      if (activity.mode === "line_plot" && activity.points && answer.kind === "coords" && answer.points) {
+        const want = activity.points.map(pointKey).sort();
+        const got = answer.points.map(pointKey).sort();
+        correct = want.length === got.length && want.every((p, i) => p === got[i]);
+      } else {
+        correct = answer.kind === "coords" && nearlyEqual(answer.x, activity.targetX) && nearlyEqual(answer.y, activity.targetY);
+      }
+      break;
+    case "rhyme_match":
+      correct = (answer.kind === "choice" || answer.kind === "text") && answer.value === activity.answerId;
+      break;
+    case "syllable_drum":
+      if (activity.mode === "clap") {
+        correct = answer.kind === "count" && answer.value === activity.syllables.length;
+      } else {
+        correct =
+          answer.kind === "sequence" &&
+          answer.value.length === activity.syllables.length &&
+          answer.value.every((s, i) => norm(s) === norm(activity.syllables[i]));
+      }
+      break;
+    case "sound_sort":
+      correct = answer.kind === "sort" && matchSortedItems(activity.bins, activity.items, answer.bins);
+      break;
+    case "sound_boxes":
+      correct =
+        (answer.kind === "sequence" &&
+          answer.value.length === activity.phonemes.length &&
+          answer.value.every((p, i) => norm(p) === norm(activity.phonemes[i]))) ||
+        (answer.kind === "count" && answer.value === activity.phonemes.length);
+      break;
+    case "word_build":
+      if (answer.kind === "text") {
+        correct = norm(answer.value) === norm(activity.targetWord);
+      } else if (answer.kind === "sequence") {
+        correct = norm(answer.value.join("")) === norm(activity.targetWord);
+      } else {
+        correct = false;
+      }
+      break;
+    case "sentence_build":
+      if (activity.mode === "build" || !activity.answerId) {
+        correct =
+          answer.kind === "sequence" &&
+          answer.value.length === activity.answerTokens.length &&
+          answer.value.every((t, i) => t === activity.answerTokens[i]);
+      } else {
+        correct = answer.kind === "choice" && answer.value === activity.answerId;
+      }
+      break;
+    case "science_lab":
+      correct =
+        answer.kind === "simRun" &&
+        answer.optionId === activity.targetOptionId &&
+        answer.explainId === activity.explainAnswerId;
+      break;
+    case "science_sort":
+      correct = answer.kind === "sort" && matchSortedItems(activity.bins, activity.items, answer.bins);
       break;
     default: {
       const _exhaustive: never = activity;
       return _exhaustive;
     }
   }
-  // Only wrong answers carry a misconception tag; correct answers stay tag-free.
   return correct ? { correct: true } : { correct: false, misconceptionTag: diagnose(activity, answer) };
 }

@@ -5,7 +5,7 @@ import BaseTenBlocks from "./BaseTenBlocks";
 import type { Activity } from "../core/types";
 import type { Answer } from "../player/kernel";
 
-function makeActivity(value: number): Activity {
+function makeActivity(value: number): Extract<Activity, { type: "base_ten_compose" }> {
   return {
     id: "bt",
     type: "base_ten_compose",
@@ -158,5 +158,35 @@ describe("BaseTenBlocks (direct-manipulation, DOM mirror path)", () => {
     await placeUnits(user, 3);
     await user.click(screen.getByTestId("baseten-done"));
     expect(onAnswer).toHaveBeenCalledWith({ kind: "compose", tens: 2, ones: 3 });
+  });
+
+  it("supports hundreds mode up to 1,000", async () => {
+    const user = userEvent.setup();
+    const onAnswer = vi.fn<(a: Answer) => void>();
+    const act: Activity = { ...makeActivity(234), mode: "hundreds" };
+    render(<BaseTenBlocks activity={act} reducedMotion onAnswer={onAnswer} testHarness />);
+    await user.click(screen.getByTestId("plus-hundreds"));
+    await user.click(screen.getByTestId("plus-hundreds"));
+    await user.click(screen.getByTestId("plus-tens"));
+    await user.click(screen.getByTestId("plus-tens"));
+    await user.click(screen.getByTestId("plus-tens"));
+    await user.click(screen.getByTestId("plus-ones"));
+    expect(screen.getByTestId("baseten-hundreds-total")).toHaveTextContent("231");
+    await user.click(screen.getByTestId("baseten-done"));
+    expect(onAnswer).toHaveBeenCalledWith({ kind: "compose", hundreds: 2, tens: 3, ones: 1 });
+  });
+
+  it("supports decimals mode (ones, tenths, hundredths)", async () => {
+    const user = userEvent.setup();
+    const onAnswer = vi.fn<(a: Answer) => void>();
+    const act: Activity = { ...makeActivity(1.25), mode: "decimals" };
+    render(<BaseTenBlocks activity={act} reducedMotion onAnswer={onAnswer} testHarness />);
+    await user.click(screen.getByTestId("plus-ones"));
+    await user.click(screen.getByTestId("plus-tenths"));
+    await user.click(screen.getByTestId("plus-tenths"));
+    await user.click(screen.getByTestId("plus-hundredths"));
+    expect(screen.getByTestId("baseten-decimals-total")).toHaveTextContent("1.21");
+    await user.click(screen.getByTestId("baseten-done"));
+    expect(onAnswer).toHaveBeenCalledWith({ kind: "compose", tens: 0, ones: 1, tenths: 2, hundredths: 1 });
   });
 });

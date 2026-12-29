@@ -29,17 +29,18 @@ describe("LandView", () => {
     expect(onOpenWorld).toHaveBeenCalledTimes(1); // opens the World map
   });
 
-  it("has the host say the land is being painted, and a painted card lets its own guide say hello", async () => {
-    renderLand("waterfall");
-    expect(screen.getByTestId("land-host")).toHaveTextContent("Newton is still painting this land!"); // Dash's line
+  it("opens Word Waterfall with its host arrival line, grade pill, and playable areas", async () => {
+    const { onStartArea } = renderLand("waterfall");
+    expect(screen.getByTestId("land-host").textContent?.length).toBeGreaterThan(0);
+    expect(screen.getByTestId("land-host")).not.toHaveTextContent("Newton is still painting this land!");
     const card = screen.getByTestId("area-rhyme_rocks"); // the first area
     expect(card).toHaveTextContent("Rhyme Rocks"); // its name
-    expect(card.textContent).toMatch(/READING.*Rhymes/); // its topic (a card's "READING · Rhymes", or the subject tag and topic over a guide on a painted map)
+    expect(card.textContent).toMatch(/READING.*Rhymes/); // its topic
+    expect(screen.getByTestId("grade-rhyme_rocks")).toHaveTextContent("PK");
     expect(card).toHaveAttribute("data-dot", "ring"); // not started
-    expect(card).toHaveAccessibleName("Rhyme Rocks: Reading, Rhymes, being painted. Hear Dash the Dipper."); // says it cannot be played yet, and who answers
-    speakText.mockClear(); // forget the host's greeting
-    await userEvent.setup().click(card); // tap the painted card
-    expect(speakText).toHaveBeenCalledWith("Bob, bob! I am Dash the Dipper. Say it back to me!", "dash"); // Dash's own hello, in Dash's voice
+    expect(card).toHaveAccessibleName("Rhyme Rocks: Reading, Rhymes, not started");
+    await userEvent.setup().click(card);
+    expect(onStartArea).toHaveBeenCalledWith("rhyme_rocks");
   });
 
   it("draws a painted land held sideways like the Jungle: its living painting, each guide on its stage, every place a button", async () => {

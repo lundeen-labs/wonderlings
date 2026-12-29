@@ -90,4 +90,18 @@ describe("item selection", () => {
     };
     expect(selectNextItem(candidates, mastery)).toBeNull();
   });
+
+  it("enforces intraPlaceSkills prerequisites even when bypassLocks is true", () => {
+    const intra = new Set(["subtraction.take_away_10", "subtraction.part_whole"]);
+    const candidates = [
+      item("part_whole", "subtraction.part_whole"),
+      item("take_away", "subtraction.take_away_10"),
+    ];
+    // Cross-place prereq `number_sense.cardinality` is bypassed, but intra-place prereq
+    // `subtraction.take_away_10` must be mastered before `subtraction.part_whole`.
+    expect(selectNextItem(candidates, {}, undefined, undefined, true, undefined, intra)?.id).toBe("take_away");
+
+    const afterFirst: MasteryState = { "subtraction.take_away_10": { pKnown: MASTERY_THRESHOLD } };
+    expect(selectNextItem(candidates, afterFirst, undefined, undefined, true, undefined, intra)?.id).toBe("part_whole");
+  });
 });

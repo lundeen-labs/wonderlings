@@ -70,13 +70,10 @@ async function passTwoGatesThenMiss(user: User) {
     await user.click(screen.getByTestId("tenframe-done"));
   };
 
-  // Gate 1 (counting): 3 berries, hop the frog to 4, 5 berries — all right.
+  // Gate 1 (counting): 3 bananas, 4 bananas, 5 bananas — all right.
   await berries(3);
   await next();
-  await screen.findByTestId("numberline-done"); // the number line's chunk
-  piece("marker").focus();
-  await user.keyboard("{Enter}{ArrowRight}{ArrowRight}{ArrowRight}{ArrowRight}{Enter}");
-  await user.click(screen.getByTestId("numberline-done"));
+  await berries(4);
   await next();
   await berries(5);
   await next();

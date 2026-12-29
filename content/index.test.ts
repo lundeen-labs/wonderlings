@@ -48,7 +48,7 @@ describe("content registry", () => {
         skills: ["equality.relation"],
         cpa: "pictorial",
         promptAudio: "balance.ok",
-        misconceptionTags: ["equality.operator-on-equals", "equality.off-by-one"],
+        misconceptionTags: ["equality.operator-on-equals", "equality.off-by-one", "equality.false-judgment"],
       },
     ] as never;
     expect(() => validateContent(good)).not.toThrow();

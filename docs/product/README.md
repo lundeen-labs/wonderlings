@@ -14,6 +14,10 @@ Product specifications governing expansion land rollout, offline painted art pip
 
 ## Progress Log
 
+### 2026-12-28
+- Enforced mandatory consultation and implementation of `world-design.md`, `expansion-plan.md`, `mobile-companion.md`, `chibi-animation-spec.md`, `moving-lands.md`, `piece-art-pipeline.md`, and `land-roster.md` via `.geminirules`, `CLAUDE.md`, and `.claude/rules/team.md`.
+- Aligned standing product rules to **Pre-K through Grade 5 (`PK`–`5`)** progression with visible grade badges per land/area and strict **1-Animal = 1-Signature-Activity-Type** (one animal owns one activity type with no board switching or cross-animal play-screen appearances).
+
 ### 2026-12-13
 - Integrated chibi animation spec, frame manifest, land roster, and landscape plan docs from `claude/cool-mayer-anbxg7`.
 

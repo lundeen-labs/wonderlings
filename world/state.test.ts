@@ -17,8 +17,8 @@ describe("world state", () => {
     for (const l of WORLD_LANDS) expect(shownSignposts(l.id)).toEqual(signpostsOf(l.id)); // no arrow hidden
   });
 
-  it("knows the Jungle and the Coral Reef are the built lands today", () => {
-    expect(WORLD_LANDS.filter((l) => landIsBuilt(l.id)).map((l) => l.id).sort()).toEqual(["jungle", "reef"]); // story/lands.ts: the open lands
+  it("knows all 14 lands are open and built", () => {
+    expect(WORLD_LANDS.filter((l) => landIsBuilt(l.id))).toHaveLength(14);
   });
 
   it("paints every land", () => {
@@ -33,18 +33,18 @@ describe("world state", () => {
     expect(areaDot(jungle, grove, storyState({ pKnown: all }), Object.fromEntries(grove.skills.map((s) => [s, { pKnown: 0.99 }])))).toBe("star"); // helped
     expect(areaDot(jungle, grove, story, { [grove.skills[0]]: { pKnown: 0.4 } })).toBe("half"); // started
     expect(areaDot(jungle, grove, story, {})).toBe("ring"); // not started
-    const charted = { ...grove, charted: true as const }; // an area marked charted (none is since every Jungle area opened)
+    const charted = { ...grove, charted: true as const }; // a hypothetical charted area stays a ring
     expect(areaDot(jungle, charted, story, { [charted.skills[0]]: { pKnown: 0.4 } })).toBe("ring"); // charted areas stay rings
-    const sky = storyLand("sky"); // a land still being painted
-    expect(areaDot(sky, sky.places[0], story, { [sky.places[0].skills[0]]: { pKnown: 0.4 } })).toBe("ring"); // so are its places
+    const sky = storyLand("sky"); // open land
+    expect(areaDot(sky, sky.places[0], story, { [sky.places[0].skills[0]]: { pKnown: 0.4 } })).toBe("half"); // started in an open land
   });
 
   it("says a land's counts in words, with its subject and host", () => {
     const reef = storyLand("reef"); // Coral Reef, four areas
-    expect(landLabel("reef", ["star", "ring", "half", "ring"])).toBe("Coral Reef. Math. Four places, one helped. Host: Shelly the Hermit Crab."); // world-design §4 example: the reef is open
-    expect(landLabel("sky", ["ring", "ring", "ring", "ring"])).toBe("Sky Isles. Math. Four places, none helped. Host: Bluebell the Bluebird. Being painted."); // a land not built yet says so
+    expect(landLabel("reef", ["star", "ring", "half", "ring"])).toBe("Coral Reef. Math. Four places, one helped. Host: Shelly the Hermit Crab.");
+    expect(landLabel("sky", ["ring", "ring", "ring", "ring"])).toBe("Sky Isles. Math. Four places, none helped. Host: Bluebell the Bluebird.");
     expect(reef.places).toHaveLength(4); // the label's "Four" comes from the data
-    expect(landLabel("jungle", landDots("jungle", story, {}))).toBe("Wonderlings Jungle. Math. Seven places, none helped. Host: Newton the Elephant."); // a built land has no painted note
+    expect(landLabel("jungle", landDots("jungle", story, {}))).toBe("Wonderlings Jungle. Math. Seven places, none helped. Host: Newton the Elephant.");
   });
 
   it("labels a signpost with direction, land, subject and area count", () => {
@@ -53,10 +53,10 @@ describe("world state", () => {
     expect(signpostLine("waterfall")).toBe("This way to Word Waterfall, for reading!"); // the host's line
   });
 
-  it("has a being-painted line for every unbuilt land, said by the land's own host", () => {
-    expect(hostLine("sky")).toBe("Newton is still painting this land!"); // Bluebell's line
-    expect(hostLine("reef")).toBe("Splash! We are under the sea. Who lives here?"); // the open reef's host says its arrival
-    expect(hostLine("space")).toBe("Newton is still painting this land!"); // Lumi hosts Starlit Space now
+  it("has each open land's own arrival line, spoken in the host's own voice", () => {
+    expect(hostLine("sky")).toBe(storyLand("sky").arrival);
+    expect(hostLine("reef")).toBe("Splash! We are under the sea. Who lives here?");
+    expect(hostLine("space")).toBe(storyLand("space").arrival);
     expect(hostVoice("space")).toBe("lumi"); // in Lumi's own voice
   });
 

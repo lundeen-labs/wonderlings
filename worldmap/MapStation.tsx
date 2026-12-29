@@ -6,6 +6,9 @@ import type { ActiveReaction } from "../game/environment/useHabitatInteraction";
 import type { LabelOffset } from "../game/stationLabels";
 import { PALETTE } from "../game/palette";
 import type { Region } from "../rewards/catalog";
+import { gradeBadgeLabel, PLACE_GRADE_CATALOG } from "../story/gradeCatalog";
+import { AreaDot } from "../world/pieces";
+import type { AreaDot as AreaDotState } from "../world/state";
 import { type JourneyLayout } from "./journey";
 import { useEffect, useRef, useState } from "react";
 
@@ -42,6 +45,8 @@ export interface MapStationProps {
   reducedMotion: boolean;
   /** Compact wrapping label styling for phone layouts. */
   compact?: boolean;
+  /** Mastery progress dot matching outer-land `LandStation` (ring / half / star). */
+  dot?: AreaDotState;
   /** Collision-resolved offset relative to the station button's top-left corner. */
   labelOffset?: LabelOffset;
   gust?: number;
@@ -68,6 +73,7 @@ export function MapStation({
   calm,
   reducedMotion,
   compact = false,
+  dot = "ring",
   labelOffset,
   gust = 0.3,
   phase = 0,
@@ -79,6 +85,8 @@ export function MapStation({
   const look = STATION_LOOK[region.id] ?? STATION_LOOK.number_meadow;
   const stage = layout.stages[region.id];
   const guide = ANIMALS[region.guide];
+  const gradeMeta = PLACE_GRADE_CATALOG[region.id];
+  const gradePill = gradeMeta ? gradeBadgeLabel(gradeMeta.grade) : null;
   // The guide waves each time the child comes to the place.
   const [pulse, setPulse] = useState(0);
   const pulseSeqRef = useRef(0);
@@ -170,11 +178,14 @@ export function MapStation({
           aria-hidden="true" // the button's own label already says all of this aloud
           className={`relative flex flex-col items-center rounded-2xl border-2 border-jg-ink/60 bg-white/85 leading-tight text-jg-ink shadow-[0_2px_0_rgba(43,35,64,0.25)] backdrop-blur-sm ${
             compact
-              ? "w-full whitespace-normal px-1.5 py-0.5 text-center"
-              : "whitespace-nowrap bg-white/75 px-2.5 py-0.5 short:px-2 short:py-0"
+              ? "w-full whitespace-normal px-1.5 py-0.5 pr-4 text-center"
+              : "whitespace-nowrap bg-white/75 px-2.5 py-0.5 pr-6 short:px-2 short:py-0 short:pr-5"
           } ${focused && open ? "jg-pulse" : ""}`}
         >
-          {/* first line: a subject tag and the topic, the part a grown-up scans for */}
+          <span className="absolute top-0.5 right-1">
+            <AreaDot state={dot} size={compact ? 10 : 12} />
+          </span>
+          {/* first line: a subject tag, grade pill, and topic */}
           <span
             className={`flex items-center justify-center font-black ${
               compact ? "flex-wrap gap-x-1 gap-y-0 text-[11px] leading-[1.08]" : "gap-1.5 text-[0.95rem] short:gap-1 short:text-[0.8rem]"
@@ -184,6 +195,14 @@ export function MapStation({
             <span className={`block rounded-full border border-jg-ink ${compact ? "h-2 w-2" : "h-2.5 w-2.5"}`} style={{ background: look.colour }} />
             {/* the subject as a small dark tag, e.g. MATH */}
             <span className={`rounded-full bg-jg-ink uppercase tracking-wider text-white ${compact ? "px-1 text-[9px]" : "px-1.5 text-[0.62rem]"}`}>{look.subject}</span>
+            {gradePill && (
+              <span
+                data-testid={`grade-${region.id}`}
+                className={`rounded-full border border-jg-ink/60 bg-white font-black text-jg-ink ${compact ? "px-1 text-[8px]" : "px-1 text-[0.62rem]"}`}
+              >
+                {gradePill}
+              </span>
+            )}
             <span>{look.topic}</span>
           </span>
         </span>

@@ -298,12 +298,57 @@ describe("diagnose", () => {
       "sort_bins",
       "number_bond",
       "quick_look",
+      "clock_time",
+      "shape_forge",
+      "array_grid",
+      "fraction_bar",
+      "coin_tray",
+      "coordinate_grid",
+      "rhyme_match",
+      "syllable_drum",
+      "sound_sort",
+      "sound_boxes",
+      "word_build",
+      "sentence_build",
+      "science_lab",
+      "science_sort",
     ];
     for (const t of types) {
       expect(PRODUCIBLE_TAGS[t]).toBeDefined();
       expect(PRODUCIBLE_TAGS[t].length).toBeGreaterThan(0);
     }
     expect(Object.keys(PRODUCIBLE_TAGS).sort()).toEqual([...types].sort());
+  });
+
+  it("diagnoses new math, reading, and science misconceptions", () => {
+    expect(diagnose({ ...base, id: "m", type: "fact_recall", fact: [3, "*", 4] }, { kind: "count", value: 7 })).toBe("fact.added-not-multiplied");
+    expect(diagnose({ ...base, id: "c", type: "coordinate_grid", mode: "plot", gridMax: 10, targetX: 2, targetY: 7 }, { kind: "coords", x: 7, y: 2 })).toBe("coord.swapped-xy");
+    expect(diagnose({ ...base, id: "p", type: "array_grid", rows: 3, cols: 4, mode: "perimeter" }, { kind: "count", value: 12 })).toBe("array.area-for-perimeter");
+    expect(diagnose({ ...base, id: "w", type: "word_build", mode: "cvc", targetWord: "cat", tiles: ["c", "a", "t"] }, { kind: "text", value: "ca" })).toBe("word.wrong-length");
+    expect(
+      diagnose(
+        {
+          ...base,
+          id: "l",
+          type: "science_lab",
+          sim: "push_pull",
+          controlLabel: "Push",
+          options: [
+            { id: "a", label: "A", effect: "e" },
+            { id: "b", label: "B", effect: "f" },
+          ],
+          targetOptionId: "b",
+          predictQuestion: "Q",
+          observeFact: "O",
+          explainOptions: [
+            { id: "x", label: "X" },
+            { id: "y", label: "Y" },
+          ],
+          explainAnswerId: "x",
+        },
+        { kind: "simRun", optionId: "a", explainId: "x" },
+      ),
+    ).toBe("science.wrong-variable");
   });
 
   it("every expected tag in the table is declared in PRODUCIBLE_TAGS", () => {

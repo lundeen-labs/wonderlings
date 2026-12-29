@@ -2,7 +2,7 @@ import type { Activity, SkillId } from "../core/types";
 import { BKT_DEFAULTS, SUCCESS_BAND } from "../core/constants";
 import type { BktParams, BktState } from "./bkt";
 import { isMastered } from "./bkt";
-import { isUnlocked } from "./dag";
+import { isUnlocked, prerequisitesOf } from "./dag";
 
 export type MasteryState = Record<SkillId, BktState>;
 
@@ -33,18 +33,26 @@ export function selectNextItem(
   bypassLocks?: boolean,
   /** Optional extra distance per item (the ladder rung, see `mastery/evidence.ts`). */
   cost?: (a: Activity) => number,
+  /**
+   * Optional set of skills belonging to the active place. When `bypassLocks` is true,
+   * cross-place prerequisites are bypassed while intra-place prerequisites inside this
+   * set remain enforced so a first miss never jumps ahead to a dependent skill.
+   */
+  intraPlaceSkills?: ReadonlySet<SkillId>,
 ): Activity | null {
   if (candidates.length === 0) return null;
   const target = (SUCCESS_BAND.min + SUCCESS_BAND.max) / 2;
 
-  // Spec §157: select among unlocked, non-mastered skills. A candidate is
-  // playable only if every skill it exercises is unlocked (all prerequisites
-  // mastered) OR we bypass locks AND not every skill is already mastered.
+  // Spec §157: select among unlocked, non-mastered skills. When `bypassLocks` opens
+  // all areas, intra-place prerequisites still apply if `intraPlaceSkills` is given.
   const mastered = masteredSet(mastery);
+  const prereqsSatisfied = (skill: SkillId): boolean => {
+    if (!bypassLocks) return isUnlocked(skill, mastered);
+    if (!intraPlaceSkills) return true;
+    return prerequisitesOf(skill).every((p) => !intraPlaceSkills.has(p) || mastered.has(p));
+  };
   const playable = candidates.filter(
-    (c) =>
-      (bypassLocks || c.skills.every((s) => isUnlocked(s, mastered))) &&
-      !c.skills.every((s) => mastered.has(s)),
+    (c) => c.skills.every(prereqsSatisfied) && !c.skills.every((s) => mastered.has(s)),
   );
   if (playable.length === 0) return null;
 

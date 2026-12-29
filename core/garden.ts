@@ -38,8 +38,11 @@ export function barUnknownSlot(a: BarModel): BarSlot {
   return a.unknown === "result" ? 0 : "whole";
 }
 
-/** The number that answers a bar model: the value of its unknown box. */
+/** The number that answers a bar model: the value of its unknown box or compare target. */
 export function barKey(a: BarModel): number {
+  if (a.unknown === "difference") return Math.abs(a.parts[0] - a.parts[1]);
+  if (a.unknown === "larger") return Math.max(a.parts[0], a.parts[1]);
+  if (a.unknown === "smaller") return Math.min(a.parts[0], a.parts[1]);
   const slot = barUnknownSlot(a);
   return slot === "whole" ? barWhole(a) : a.parts[slot];
 }

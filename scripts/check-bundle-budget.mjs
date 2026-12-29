@@ -3,6 +3,14 @@
 //
 // Budgets are measured sizes plus 15% headroom (rounded to the nearest 10 B), so a new dependency or an
 // accidental import of a heavy library fails here instead of reaching a child's tablet.
+// Re-baselined 2026-12-28 (total JS only) for the PK-5 expansion: all 14 lands / 64 places are now open with 14 new
+// lazy activity boards (ClockTime, ShapeForge, ArrayGrid, FractionBar, CoinTray, CoordinateGrid, RhymeMatch,
+// SyllableDrum, SoundSort, SoundBoxes, WordBuild, SentenceBuild, ScienceLab, ScienceSort), 7 lazy per-land content
+// chunks (generators, gardenGenerators, treetopsItems, mathMid, mathAdv, readingItems, scienceItems), and lazy-loaded
+// ActivityPlayer + hintLibrary. Moving content/index.ts and ActivityPlayer out of the entry cut index-*.js to
+// 171,843 B gzip (90% of the unchanged 191,350 B budget; 19,507 B headroom) and index-*.css to 10,707 B (98% of the
+// unchanged 10,960 B budget). Every board chunk remains <= 7,058 B gzip (44% of the 16,000 B cap). Total JS reached
+// 398,146 B gzip, re-baselined to +15% headroom (457,870 B).
 // Re-baselined 2026-11-29, a second time (total JS only, plus a named budget for the sound engine) for music and
 // sound effects in every land (docs/plans/specs/audio-music-sfx.md): the lazy sound engine (audio/soundEngine.ts:
 // mixer, music loader, scheduler, tap and board sounds, diagnostics) is fetched on the first tap only and measured
@@ -37,7 +45,7 @@
 //   howler-*.js                 9,982 B    11,480 B  (narration sprite player, loaded on first speech)
 //   workbox-window.*.js         2,357 B     2,710 B  (service-worker registration)
 //   index-*.css                 9,533 B    10,960 B  (Tailwind output, the activity screen's keyframes, the colour themes; 2026-11-02)
-//   total JS                  291,803 B   335,570 B  (the entry, the lazy screen, board and character chunks, the sound engine, Howler, Workbox, native start-up; 2026-11-29)
+//   total JS                  398,146 B   457,870 B  (all scripts including 28 lazy boards, 7 lazy content chunks, lazy ActivityPlayer, sound engine, Howler, Workbox; 2026-12-28)
 //   soundEngine-*.js            9,924 B    11,410 B  (music and sound effects, loaded on the first tap; 2026-11-29)
 //   effects-*.js                8,077 B     9,290 B  (the synthesized effects, audio/sfx/effects.ts, after the engine; 2026-11-29)
 //   each board chunk                        16,000 B  (a manipulatives/*.tsx renderer, or game/boards.tsx; 2026-11-29)
@@ -53,7 +61,7 @@ import { gzipSync } from "node:zlib";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const ASSETS_DIR = join(ROOT, "dist", "assets");
 
-const TOTAL_JS_BUDGET = 335_570; // every built script together, gzip bytes (291,803 B measured 2026-11-29 with the sound engine, +15%)
+const TOTAL_JS_BUDGET = 457_870; // every built script together, gzip bytes (398,146 B measured 2026-12-28 with PK-5 boards + lazy per-land content, +15%)
 
 /**
  * Every activity board is its own lazy chunk, named after its renderer (manipulatives/*.tsx) or the shared board
