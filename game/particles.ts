@@ -49,8 +49,8 @@ export const SPARKLE = [PALETTE.lemon, PALETTE.golden, "#FFFFFF", PALETTE.peach]
 
 /** Downward acceleration (scene px / s²). */
 const GRAVITY = 900;
-/** Hard cap so a burst-happy child can never tank frame rate. */
-export const MAX_PARTICLES = 240;
+/** Hard cap so a burst-happy child can never tank frame rate (room for big mastery center bursts). */
+export const MAX_PARTICLES = 400;
 
 export function createEmitter(seed = 1): Emitter {
   return { particles: [], seed: seed >>> 0 || 1 };

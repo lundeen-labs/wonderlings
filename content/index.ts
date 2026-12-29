@@ -1,4 +1,5 @@
-import type { Activity, Expr, HintStep } from "../core/types";
+import type { Activity, HintStep } from "../core/types";
+import { evalExpr } from "../core/math";
 import { activitySchema } from "./schema";
 import {
   tenFrameBuildItems,
@@ -13,8 +14,12 @@ import {
   octopusCaveItems,
   jungleAreaItems,
 } from "./generators";
-import { gardenItems } from "./gardenGenerators"; // Coral Garden: story problems and three schools
-import { patternStripItems, sortBinsItems } from "./treetopsItems"; // Toucan Treetops
+import { balloonPortAddThreeItems, gardenItems } from "./gardenGenerators"; // Coral Garden + Balloon Port
+import { patternStripItems, sortBinsItems } from "./treetopsItems"; // Toucan Treetops + Cloud Meadow
+import { mathMidItems } from "./mathMid";
+import { mathAdvItems } from "./mathAdv";
+import { readingItems } from "./readingItems";
+import { scienceItems } from "./scienceItems";
 import { growsByOne, repeatsUnit } from "../core/treetops"; // a pattern's own rule
 import { PRODUCIBLE_TAGS } from "../player/diagnose";
 import { CORRECTIONS } from "./misconceptions";
@@ -43,13 +48,7 @@ export function assertHintCoverage(
   }
 }
 
-/** Evaluate an Expr to its numeric value. The unknown side of a balance
- *  equation is encoded in the content data as its intended answer, so both
- *  sides are fully evaluable here. */
-function evalExpr(e: Expr): number {
-  if (typeof e === "number") return e;
-  return e.op === "+" ? e.left + e.right : e.left - e.right;
-}
+/** Build-failing check for balanced equations (skipping judge=true true/false checks). */
 
 /**
  * A pattern strip's answer must follow its own rule, so its nests can be filled one right way: a
@@ -83,7 +82,7 @@ export function validateContent(items: Activity[]): void {
     activitySchema.parse(item);
     if (ids.has(item.id)) throw new Error(`Duplicate activity id: ${item.id}`);
     ids.add(item.id);
-    if (item.type === "balance_equation") {
+    if (item.type === "balance_equation" && !item.judge) {
       const lhs = evalExpr(item.left);
       const rhs = evalExpr(item.right);
       if (lhs !== rhs) {
@@ -141,9 +140,14 @@ function assembleContent(): Activity[] {
     ...reefItems(),
     ...octopusCaveItems(), // Octopus Cave: Inky's pearl path to 120
     ...gardenItems(),
+    ...balloonPortAddThreeItems(),
     ...patternStripItems(),
     ...sortBinsItems(),
     ...jungleAreaItems(),
+    ...mathMidItems(),
+    ...mathAdvItems(),
+    ...readingItems(),
+    ...scienceItems(),
   ];
   validateContent(items); // fail the build/import on any invalid content row
   return items;

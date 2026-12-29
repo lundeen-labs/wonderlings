@@ -14,10 +14,16 @@
 import { type CSSProperties, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { speakText } from "../audio/narration";
 import { useMediaQuery, useShortScreen } from "../game/viewport";
+import { LAND_GRADE_BANDS } from "../story/gradeCatalog";
 import type { StoryState } from "../story/progress";
 import { WORLD_PATHS, WORLD_TITLE, type WorldLand } from "./graph";
 import { AreaDot, BiomePainting, HostFace, OKABE_ITO, PaintbrushMark, SubjectIcon, tint } from "./pieces";
 import { landDots, landIsBuilt, landIsShown, landLabel, shownLands, type SkillProgress, storyLand, WORLD_HELLO } from "./state";
+
+/** Compact grade-band badge for land tiles ("Grade 1" -> "G1", "Grade 3–4" -> "G3–4", "PK–K" -> "PK–K"). */
+function compactGradeBand(band: string): string {
+  return band.replace(/^Grade\s+/i, "G");
+}
 
 export interface WorldViewProps {
   /** Where the child is in the story (which areas are helped). */
@@ -93,6 +99,7 @@ function LandTile({
 }) {
   const built = landIsBuilt(land.id); // something here can be played
   const name = storyLand(land.id).name; // the land's name
+  const gradeBand = compactGradeBand(LAND_GRADE_BANDS[land.id] ?? storyLand(land.id).gradeBand);
   const wide = cell.w > cell.h * 1.4; // a wide, short tile (a sideways phone): the name stays on one line
   const face = Math.round(Math.max(16, Math.min(30, cell.h * 0.24, cell.w * 0.3))); // the host's face: about a quarter of the cell's height, never too wide for a narrow cell
   const icon = Math.round(face * 0.7); // the subject icon, a little smaller than the face
@@ -101,8 +108,12 @@ function LandTile({
   const share = wide ? room - face - icon - 16 : room; // wide: the dots share the strip's one row with the face and icon; tall: they get a row of their own
   const dot = Math.max(7, Math.min(12, Math.floor(share / slots))); // one area dot: as big as fits, 7 to 12 px
   const font = Math.max(11, Math.min(15, Math.round(cell.w / 11.5))); // the name's size, sized to the cell's width (11 px on the smallest phones)
-  // A wide tile keeps the name on one line (a second line would slide under the bottom strip): shrink it to the width left, never below 9 px.
-  const fitted = wide ? Math.max(9, Math.min(font, Math.floor((cell.w - 16) / (0.6 * name.length)))) : font;
+  const badgeFont = Math.max(8, Math.min(10, font - 3));
+  const longestWord = Math.max(...name.split(/\s+/).map((w) => w.length));
+  // Keep every single word unclipped inside narrow portrait tiles and keep wide landscape tiles on one line.
+  const fitted = wide
+    ? Math.max(9, Math.min(font, Math.floor((cell.w - 16) / (0.6 * name.length))))
+    : Math.max(8, Math.min(font, Math.floor((cell.w - 18) / (0.62 * longestWord))));
   return (
     <button
       type="button"
@@ -117,10 +128,18 @@ function LandTile({
     >
       <BiomePainting landId={land.id} muted={!built} /> {/* the land's small painted scene, over a white card so trails never show through */}
       <span className="relative flex min-h-0 min-w-0 flex-1 flex-col items-stretch justify-between gap-0.5">
-        {/* The land's name on a see-through strip, so the painting shows around it. */}
-        <span className="flex shrink-0 items-start gap-0.5">
-          <span className={`mx-auto rounded-lg bg-white/80 px-1 text-center font-black leading-tight ${wide ? "whitespace-nowrap" : ""}`} style={{ fontSize: fitted }}>
+        {/* The land's name and compact grade-band pill on a see-through strip. */}
+        <span className="flex shrink-0 flex-wrap items-center justify-center gap-0.5">
+          <span className={`break-words rounded-lg bg-white/80 px-1 text-center font-black leading-tight ${wide ? "whitespace-nowrap" : ""}`} style={{ fontSize: fitted }}>
             {name} {/* e.g. Coral Reef; one line in a wide tile */}
+          </span>
+          <span
+            data-testid={`grade-band-${land.id}`}
+            aria-hidden="true"
+            className="shrink-0 rounded-full border border-jg-ink/60 bg-white/95 px-1 font-black leading-tight text-jg-ink"
+            style={{ fontSize: badgeFont }}
+          >
+            {gradeBand}
           </span>
         </span>
         {/* The host's face, the subject's icon, and one dot per area (after a paintbrush while being painted), on a see-through strip. */}
@@ -174,7 +193,7 @@ export default function WorldView({ story, mastery, currentLandId, onOpenLand, a
 
   const cell = { w: box.w / total(tracks.cols), h: box.h / total(tracks.rows) }; // the size of one weight unit of the grid, in CSS px
   const bandStyle: CSSProperties = upright
-    ? { left: 0, top: 0, bottom: 0, width: `${(BAND / total(tracks.cols)) * 100}%` } // upright: the band is the first column
+    ? { left: 0, top: 0, bottom: 0, width: `${(1 / total(tracks.cols)) * 100}%` } // upright: matches the full Starlit Space column track
     : { left: 0, right: 0, top: 0, height: `${(BAND / total(tracks.rows)) * 100}%` }; // sideways: the band is the first row
   const width = total(tracks.cols); // the trails' drawing width, in track units
   const height = total(tracks.rows); // the trails' drawing height, in track units
@@ -189,12 +208,21 @@ export default function WorldView({ story, mastery, currentLandId, onOpenLand, a
       </header>
       <div ref={gridRef} data-testid="world-grid" className="relative min-h-0 flex-1">
         {/* The starry band Starlit Space floats in. */}
-        <div aria-hidden="true" data-testid="starry-band" className="absolute rounded-2xl" style={{ ...bandStyle, background: `radial-gradient(circle at 30% 40%, ${tint(OKABE_ITO.purple, 0.2)}, ${OKABE_ITO.blue} 70%)` }}>
-          <svg aria-hidden="true" className="h-full w-full" viewBox="0 0 100 30" preserveAspectRatio="none">
-            {[8, 22, 37, 55, 71, 88, 15, 64, 93].map((x, i) => (
-              <circle key={x} cx={x} cy={i % 2 ? 8 : 20} r={0.9} fill={OKABE_ITO.yellow} /> // a scatter of lemon stars
-            ))}
-          </svg>
+        <div aria-hidden="true" data-testid="starry-band" className="absolute overflow-hidden rounded-2xl" style={{ ...bandStyle, background: `radial-gradient(circle at 30% 40%, ${tint(OKABE_ITO.purple, 0.2)}, ${OKABE_ITO.blue} 70%)` }}>
+          {[8, 22, 37, 55, 71, 88, 15, 64, 93].map((pos, i) => {
+            const cross = i % 2 ? 26 : 68;
+            return (
+              <span
+                key={pos}
+                className="absolute block h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full"
+                style={{
+                  left: `${upright ? cross : pos}%`,
+                  top: `${upright ? pos : cross}%`,
+                  backgroundColor: OKABE_ITO.yellow,
+                }}
+              />
+            );
+          })}
         </div>
         {/* The dotted trails between land centres, drawn from the same 19 paths as the signposts. */}
         <svg aria-hidden="true" data-testid="world-trails" className="pointer-events-none absolute inset-0 h-full w-full" viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none">

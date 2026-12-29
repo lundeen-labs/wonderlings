@@ -13,6 +13,7 @@ import { type DisturbanceSource, type HabitatAnchor, habitatPoseStyle, type Worl
 import { LivingPainting } from "../game/environment/LivingPainting";
 import type { ActiveReaction } from "../game/environment/useHabitatInteraction";
 import type { LabelOffset } from "../game/stationLabels";
+import { gradeBadgeLabel } from "../story/gradeCatalog";
 import type { Place } from "../story/types";
 import type { PaintRect } from "../worldmap/journey";
 import { SUBJECT_LOOK, type Subject } from "./graph";
@@ -141,6 +142,7 @@ export function LandStation({
   const stage = map.stages[place.id]; // where the guide's feet rest
   const look = SUBJECT_LOOK[subject]; // the subject's word and colour
   const topic = place.topic ?? place.name; // what the place teaches
+  const gradePill = gradeBadgeLabel(place.grade);
   const still = usePoseOnly(reducedMotion, calm);
   const climate = biomeFor(map.landId);
   const pose = habitatPoseStyle(place.guide.cast, map.landId, phase, gust, still, index, Boolean(reaction));
@@ -167,7 +169,7 @@ export function LandStation({
   const edge = stage.x > map.width * 0.8 ? "right" : stage.x < map.width * 0.2 ? "left" : "middle"; // keep the card inside the map near its edges
   const label = playable
     ? `${place.name}: ${look.word}, ${topic}, ${DOT_WORDS[dot]}` // a playable area
-    : `${place.name}: ${look.word}, ${topic}, being painted. Hear ${place.guide.name}.`; // a painted-only area: its guide says hello
+    : `${place.name}: ${look.word}, ${topic}. Hear ${place.guide.name}.`; // fallback when inactive: its guide says hello
   const u = stage.x / map.width;
   const v = stage.y / map.height;
   return (
@@ -216,6 +218,12 @@ export function LandStation({
           <span className={`flex flex-wrap items-center gap-x-1 gap-y-0 ${compact ? "text-[9.5px] font-bold leading-[1.08]" : "text-[0.7rem] font-black short:text-[0.62rem]"}`}>
             <SubjectIcon subject={subject} size={compact ? 10 : 11} /> {/* the subject's picture */}
             <span className={`rounded-full bg-jg-ink px-1 text-white ${compact ? "text-[8px]" : ""}`}>{look.word.toUpperCase()}</span> {/* e.g. MATH, on a dark tag */}
+            <span
+              data-testid={`grade-${place.id}`}
+              className={`rounded-full border border-jg-ink/60 bg-white px-1 font-black text-jg-ink ${compact ? "text-[8px]" : "text-[0.62rem]"}`}
+            >
+              {gradePill}
+            </span>
             <span>{topic}</span> {/* e.g. Taking Away */}
           </span>
         </span>

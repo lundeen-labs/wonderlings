@@ -58,7 +58,7 @@ function isJungleRegion(id: string): id is JungleRegionId {
 export function regionByType(activity: Activity): JungleRegionId {
   switch (activity.type) {
     case "ten_frame_build":
-      return activity.target > 10 ? "place_valley" : "number_meadow";
+      return "number_meadow";
     case "number_line_jump":
       // Leap Frog crosses ten at Lily Pond; the grove's vine and bed stay within 10.
       return activity.target > 10 ? "fact_forest" : "number_meadow";
@@ -82,6 +82,22 @@ export function regionByType(activity: Activity): JungleRegionId {
     case "sort_bins":
       // Toucan Treetops is not one of the four regions: its items carry `place`, so their guide is
       // Palette (`placeGuide`). Banana Grove is only the fallback for its cheer and copy tables.
+      return "number_meadow";
+    case "clock_time":
+    case "shape_forge":
+    case "array_grid":
+    case "fraction_bar":
+    case "coin_tray":
+    case "coordinate_grid":
+    case "rhyme_match":
+    case "syllable_drum":
+    case "sound_sort":
+    case "sound_boxes":
+    case "word_build":
+    case "sentence_build":
+    case "science_lab":
+    case "science_sort":
+      // Outside the Jungle: these items carry `place`, so `guideFor` uses their place's guide.
       return "number_meadow";
     default: {
       const _exhaustive: never = activity;
@@ -115,7 +131,32 @@ export function guideFor(activity: Activity): AnimalId {
 }
 
 /** Which board an activity is played on, so its slots and frame are drawn as that place. */
-export type BoardTheme = "basket" | "chain" | "crate" | "raft" | "pond" | "vines" | "bed" | "cliff" | "river" | "tide" | "kelp" | "clam" | "pearls" | "garden" | "treetops" | "hammock" | "rocks"; // the Coral Reef: Shell Beach's sandbar of clams, Kelp Forest's line of bubbles, the clam seesaw, Octopus Cave's pearl path, Coral Garden's anemone rooms; the Jungle: Toucan Treetops' branch, Hammock Hollow's number bond, Jaguar Rocks' quick looks
+export type BoardTheme =
+  | "basket"
+  | "chain"
+  | "crate"
+  | "raft"
+  | "pond"
+  | "vines"
+  | "bed"
+  | "cliff"
+  | "river"
+  | "tide"
+  | "kelp"
+  | "clam"
+  | "pearls"
+  | "garden"
+  | "treetops"
+  | "hammock"
+  | "rocks"
+  | "clock"
+  | "shapes"
+  | "array"
+  | "fractions"
+  | "market"
+  | "grid"
+  | "reading"
+  | "science";
 
 /**
  * How a number-line activity is played in the place it belongs to (Tyler, 2026-10-18: every game
@@ -169,6 +210,28 @@ export function boardThemeFor(activity: Activity): BoardTheme {
       return "hammock"; // Zen's hammock over two leaf nests
     case "quick_look":
       return "rocks"; // Sage's sunny rock
+    case "clock_time":
+      return "clock";
+    case "shape_forge":
+      return "shapes";
+    case "array_grid":
+      return "array";
+    case "fraction_bar":
+      return "fractions";
+    case "coin_tray":
+      return "market";
+    case "coordinate_grid":
+      return "grid";
+    case "rhyme_match":
+    case "syllable_drum":
+    case "sound_sort":
+    case "sound_boxes":
+    case "word_build":
+    case "sentence_build":
+      return "reading";
+    case "science_lab":
+    case "science_sort":
+      return "science";
     default: {
       const _exhaustive: never = activity;
       return _exhaustive;

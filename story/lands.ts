@@ -13,19 +13,15 @@
  * opens when its skills have activities and its paintings are drawn.
  *
  * Every guide's fact is a true, child-simple fact about the real animal, with the zoo, aquarium,
- * museum or National Geographic page that says it.
- *
- * Order (Tyler, 2026-10-17: aquatic, flying, desert, mountains): the Coral Reef follows the Jungle
- * because subtraction is the next Grade 1 core; the Sky Isles and the Desert teach the measurement
- * and shape strands; the Mountains carry base ten to 1000; the Savanna's herds and nests are equal
- * groups (multiplication); the Polar Ice's floes cut into equal parts are fractions; Starlit Space is
- * the finale, where every land's souvenir becomes a part of the Star Rocket.
+ * museum or National Geographic page that says it. All 14 lands and 64 places are open and ordered
+ * non-decreasingly by grade via `story/gradeCatalog.ts`.
  *
  * Copy follows the writing rules in the bible: short sentences, present tense, "you" and "we", one
  * math word at a time, no idioms, process praise only.
  */
 
 import { REGIONS } from "../rewards/catalog";
+import { applyGradeCatalog, type RawPlace } from "./gradeCatalog";
 import type { Guide, Land, Place } from "./types";
 import { castInfo } from "../game/characters/roster"; // every animal's name
 import { isDrawn } from "../game/characters/types"; // whether an animal's frames ship
@@ -36,7 +32,7 @@ const region = (id: string) => {
   return r;
 };
 
-const jungle = (id: string, rest: Omit<Place, "id" | "name" | "skills">): Place => ({
+const jungle = (id: string, rest: Omit<RawPlace, "id" | "name" | "skills">): RawPlace => ({
   id,
   name: region(id).name,
   skills: region(id).skills,
@@ -85,7 +81,7 @@ const SAGE_SPOTS: CastGuide = {
   factSource: "https://animals.sandiegozoo.org/animals/jaguar", // the page that says it
 };
 
-export const LANDS: readonly Land[] = [
+export const LANDS: readonly Land[] = applyGradeCatalog([
   {
     id: "jungle",
     order: 1,
@@ -100,6 +96,28 @@ export const LANDS: readonly Land[] = [
     arrival: "Welcome to the jungle! The Wonderlings are hiding here.",
     farewell: "You helped every friend in the jungle! Newton's compass shows the way to the sea.",
     places: [
+      {
+        id: "jaguar_rocks",
+        name: "Jaguar Rocks",
+        topic: "Quick Looks",
+        guide: guide(cast(SAGE_SPOTS, "One quick look!")),
+        stage: "A flat, sunny rock on the jaguar's rocky hill.",
+        props: "Spots on rock dice, paw prints, fireflies and fingers, shown in groups to see at a glance; stone number cards.",
+        skills: ["number_sense.subitize"],
+        need: "Sage shows his spots in little groups. How many do you see?",
+        thanks: "You saw how many in one quick look!",
+      },
+      {
+        id: "toucan_treetops",
+        name: "Toucan Treetops",
+        topic: "Patterns & Sorting",
+        guide: guide(cast(PALETTE_BEAK, "What comes next?")),
+        stage: "A painted perch high in the treetops.",
+        props: "Feather patterns to copy, extend and grow; fruit to match and sort into baskets.",
+        skills: ["number_sense.match", "patterns.repeat", "patterns.extend_create", "patterns.growing", "data.sort_classify"],
+        need: "Palette paints patterns. Can you see what comes next?",
+        thanks: "You found the part that repeats, every time!",
+      },
       jungle("number_meadow", {
         topic: "Counting", // the topic card over the guide: MATH · Counting
         guide: guide({
@@ -115,6 +133,17 @@ export const LANDS: readonly Land[] = [
         need: "Beaker's baskets are empty. Can you fill them?",
         thanks: "My baskets are full! You counted every banana, one at a time.",
       }),
+      {
+        id: "hammock_hollow",
+        name: "Hammock Hollow",
+        topic: "Adding & Taking Away",
+        guide: guide(cast(ZEN_HANG, "Slowly, one at a time.")),
+        stage: "A hammock between two trees in a quiet hollow.",
+        props: "Coconuts that drop into the hammock and roll out; frogs that hop on and off a log.",
+        skills: ["operations.join_separate_10", "operations.story_problems_10", "operations.number_bonds_10", "fluency.within_5"],
+        need: "Coconuts drop in and roll out. How many does Zen have now?",
+        thanks: "You counted what came in and what rolled out!",
+      },
       jungle("fact_forest", {
         topic: "Adding to 20", // the topic card over the guide: MATH · Adding to 20
         guide: guide({
@@ -160,41 +189,6 @@ export const LANDS: readonly Land[] = [
         need: "The seesaw tips! Pixel needs both sides the same.",
         thanks: "The seesaw is balanced! You made both sides equal.",
       }),
-      // The Jungle's three new areas (world-design §3 table 1), all playing: Jaguar Rocks (quick looks), Toucan
-      // Treetops (patterns and sorting) and Hammock Hollow (number bonds).
-      {
-        id: "jaguar_rocks", // stable id (docs/curriculum/architecture.md)
-        name: "Jaguar Rocks", // the area's name
-        topic: "Quick Looks", // the topic card: MATH · Quick Looks
-        guide: guide(cast(SAGE_SPOTS, "One quick look!")), // Sage, whose spots are the quick looks
-        stage: "A flat, sunny rock on the jaguar's rocky hill.", // where Sage stands
-        props: "Spots on rock dice, paw prints, fireflies and fingers, shown in groups to see at a glance; stone number cards.", // never flashed or hidden: the groups stay in view
-        skills: ["number_sense.subitize"], // quick looks
-        need: "Sage shows his spots in little groups. How many do you see?", // what the place needs
-        thanks: "You saw how many in one quick look!", // said when the area is helped
-      },
-      {
-        id: "toucan_treetops", // stable id (docs/curriculum/architecture.md)
-        name: "Toucan Treetops", // the area's name
-        topic: "Patterns & Sorting", // the topic card: MATH · Patterns & Sorting (open: pattern strips and sort bins)
-        guide: guide(cast(PALETTE_BEAK, "What comes next?")), // Palette, the artist of colours and patterns
-        stage: "A painted perch high in the treetops.", // where Palette stands
-        props: "Feather patterns to copy, extend and grow; fruit to match and sort into baskets.", // what the favours are made of
-        skills: ["number_sense.match", "patterns.repeat", "patterns.extend_create", "patterns.growing", "data.sort_classify"], // world-design §3: five skills
-        need: "Palette paints patterns. Can you see what comes next?", // what the place needs
-        thanks: "You found the part that repeats, every time!", // said when the area is helped
-      },
-      {
-        id: "hammock_hollow", // stable id (docs/curriculum/architecture.md)
-        name: "Hammock Hollow", // the area's name
-        topic: "Adding & Taking Away", // the topic card: MATH · Adding & Taking Away
-        guide: guide(cast(ZEN_HANG, "Slowly, one at a time.")), // Zen, who drops and gathers coconuts slowly
-        stage: "A hammock between two trees in a quiet hollow.", // where Zen hangs
-        props: "Coconuts that drop into the hammock and roll out; frogs that hop on and off a log.", // what the favours are made of
-        skills: ["operations.join_separate_10", "operations.story_problems_10", "operations.number_bonds_10", "fluency.within_5"], // world-design §3
-        need: "Coconuts drop in and roll out. How many does Zen have now?", // what the place needs
-        thanks: "You counted what came in and what rolled out!", // said when the area is helped
-      },
     ],
   },
   {
@@ -289,7 +283,7 @@ export const LANDS: readonly Land[] = [
     id: "sky",
     order: 3,
     name: "Sky Isles",
-    status: "charted",
+    status: "open",
     teaches: "Comparing and measuring length, rulers, telling time, picture and bar graphs, skip counting by 5s and 10s.",
     vehicle: "A striped hot-air balloon that floats up through the clouds.",
     souvenir: "a balloon sail",
@@ -377,7 +371,7 @@ export const LANDS: readonly Land[] = [
     id: "desert",
     order: 4,
     name: "Sunny Desert",
-    status: "charted",
+    status: "open",
     teaches: "Flat and solid shapes, what makes a shape, building shapes, rows and columns, halves, quarters and thirds.",
     vehicle: "A camel caravan across the dunes.",
     souvenir: "a tiled star window",
@@ -465,7 +459,7 @@ export const LANDS: readonly Land[] = [
     id: "mountains",
     order: 5,
     name: "Snowy Mountains",
-    status: "charted",
+    status: "open",
     teaches: "Hundreds, tens and ones, comparing big numbers, adding and subtracting within 100 and 1000, coins and money.",
     vehicle: "A little red mountain train that climbs the switchbacks.",
     souvenir: "a brass bell",
@@ -553,7 +547,7 @@ export const LANDS: readonly Land[] = [
     id: "savanna",
     order: 6,
     name: "Sunny Savanna",
-    status: "charted",
+    status: "open",
     teaches: "Odd and even, arrays, equal groups, multiplication facts to 100, sharing and grouping (division).",
     vehicle: "A wobbly safari jeep along the dusty track.",
     souvenir: "a pair of jeep wheels",
@@ -641,7 +635,7 @@ export const LANDS: readonly Land[] = [
     id: "polar",
     order: 7,
     name: "Polar Ice",
-    status: "charted",
+    status: "open",
     teaches: "Area with tiles, area as rows times columns, perimeter, unit fractions, fractions on the number line, equivalent fractions.",
     vehicle: "A little icebreaker ship through the floating ice.",
     souvenir: "a pair of warm rocket fins",
@@ -729,7 +723,7 @@ export const LANDS: readonly Land[] = [
     id: "space",
     order: 8,
     name: "Starlit Space",
-    status: "charted",
+    status: "open",
     teaches: "Rounding, elapsed time, line plots, number patterns, and a review of every land.",
     vehicle: "The Star Rocket, built from a souvenir from every land.",
     souvenir: "the Star Map",
@@ -817,7 +811,7 @@ export const LANDS: readonly Land[] = [
     id: "waterfall", // world-design §3 land 9
     order: 9, // first reading land
     name: "Word Waterfall", // the land's name
-    status: "charted", // designed, being painted
+    status: "open", // designed, being painted
     teaches: "Hearing the sounds in words: rhymes, word beats, first, last and middle sounds, blending, splitting and swapping sounds.", // phonological awareness, RF.K.2
     vehicle: "A leaf raft that floats down the river from the Jungle.", // the short trip there
     souvenir: "a rainbow streamer", // the keepsake for helping every area
@@ -941,7 +935,7 @@ export const LANDS: readonly Land[] = [
     id: "orchard", // world-design §3 land 10
     order: 10, // second reading land
     name: "Alphabet Orchard", // the land's name
-    status: "charted", // designed, being painted
+    status: "open", // designed, being painted
     teaches: "Letters and their sounds, building words from letter tiles, word chains, long and short vowels, and two letters that make one sound.", // print and phonics, RF.K.1, RF.K.3, RF.1.2, RF.1.3
     vehicle: "A pony cart along the orchard lane.", // the short trip there
     souvenir: "an apple-wood steering wheel", // the keepsake for helping every area
@@ -1047,7 +1041,7 @@ export const LANDS: readonly Land[] = [
     id: "town", // world-design §3 land 11
     order: 11, // third reading land
     name: "Storybook Town", // the land's name
-    status: "charted", // designed, being painted
+    status: "open", // designed, being painted
     teaches: "Sight words, reading and matching words, big words in parts, reading sentences, and reading again until it sounds smooth.", // words and text, RF.K.3.c, RF.1.3, RF.K.4, RF.1.4
     vehicle: "A little town tram that rings its bell.", // the short trip there
     souvenir: "a library lantern", // the keepsake for helping every area
@@ -1153,7 +1147,7 @@ export const LANDS: readonly Land[] = [
     id: "grove", // world-design §3 land 12
     order: 12, // first science land
     name: "Discovery Grove", // the land's name
-    status: "charted", // designed, being painted
+    status: "open", // designed, being painted
     teaches: "What plants and animals need, homes for animals, how many kinds live in a place, how plants grow and spread, and how babies are like their parents.", // life science, K-LS1-1 to 2-LS4-1
     vehicle: "A dandelion glider, floating down the flower path.", // the short trip there
     souvenir: "a pair of petal wings", // the keepsake for helping every area
@@ -1241,7 +1235,7 @@ export const LANDS: readonly Land[] = [
     id: "canyon", // world-design §3 land 13
     order: 13, // second science land
     name: "Tinker Canyon", // the land's name
-    status: "charted", // designed, being painted
+    status: "open", // designed, being painted
     teaches: "Pushes and pulls, ramps, sunlight and heat, light and shadow, sound and signals, and what things are made of.", // physical science, K-PS2-1 to 2-PS1-4
     vehicle: "A mine cart that rolls down into the canyon.", // the short trip there
     souvenir: "a set of copper gears", // the keepsake for helping every area
@@ -1347,7 +1341,7 @@ export const LANDS: readonly Land[] = [
     id: "wetlands", // world-design §3 land 14
     order: 14, // third science land
     name: "Rainy Wetlands", // the land's name
-    status: "charted", // designed, being painted
+    status: "open", // designed, being painted
     teaches: "Weather and getting ready for it, patterns of the sun, moon and seasons, maps of land and water, and how wind and water change the land.", // earth and space science, K-ESS2-1 to 2-ESS2-3
     vehicle: "A lily-pad canoe that paddles through the reeds.", // the short trip there
     souvenir: "a weather vane", // the keepsake for helping every area
@@ -1431,7 +1425,7 @@ export const LANDS: readonly Land[] = [
       },
     ],
   },
-];
+]);
 
 /**
  * The places of a land that count today: every place except a charted area of an open land.

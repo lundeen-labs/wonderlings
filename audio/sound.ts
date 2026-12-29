@@ -80,6 +80,9 @@ let prefs: SoundPrefs = { music: 0, effects: 0, calm: false }; // silent until t
 let view: AudioView | null = null; // unknown until the shell says
 let holds = 0; // lines being spoken
 let deviceHolds = 0; // of which in the device's own voice
+let fallbackChimeEndAt = 0; // epoch ms when the last fallback chime finishes its main energy
+const FALLBACK_SUCCESS_OFFSET_MS = 450;
+const FALLBACK_RETRY_OFFSET_MS = 360;
 const releases = new Set<() => void>(); // every open hold's release
 
 /**
@@ -127,8 +130,13 @@ export function setAudioView(next: AudioView): void {
 export function playSfx(event: SfxEvent, opts: SfxOptions = {}): void {
   if (!soundscapeOn()) {
     if (!AUDIO_FEATURE_ENABLED) return;
-    if (event === "correct" || event === "celebrate") playSuccessChime();
-    else if (event === "tryAgain") playRetryChime();
+    if (event === "correct" || event === "celebrate") {
+      fallbackChimeEndAt = Date.now() + FALLBACK_SUCCESS_OFFSET_MS;
+      playSuccessChime();
+    } else if (event === "tryAgain") {
+      fallbackChimeEndAt = Date.now() + FALLBACK_RETRY_OFFSET_MS;
+      playRetryChime();
+    }
     return;
   }
   engine?.play(event, opts);
@@ -178,9 +186,11 @@ export function releaseAllVoice(): void {
   for (const release of [...releases]) release();
 }
 
-/** A line is about to start: the ms it should wait so it does not land on an effect (0 when nothing plays). */
+/** A line is about to start: the ms it should wait so it does not land on an effect or fallback chime. */
 export function beforeSpeech(text: string, speaker: string): number {
-  return engine?.beforeSpeech(text, speaker) ?? 0;
+  if (engine) return engine.beforeSpeech(text, speaker);
+  if (fallbackChimeEndAt <= 0) return 0;
+  return Math.max(0, Math.min(FALLBACK_SUCCESS_OFFSET_MS, fallbackChimeEndAt - Date.now()));
 }
 
 /** A grown-up changed a level in Settings: play a short preview at the new level (0..1, the effective level). */
@@ -249,5 +259,6 @@ export function resetSoundForTests(): void {
   view = null;
   holds = 0;
   deviceHolds = 0;
+  fallbackChimeEndAt = 0;
   releases.clear();
 }

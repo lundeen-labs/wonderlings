@@ -1,77 +1,31 @@
+/**
+ * Shared foundation types for Wonderlings. Zero dependencies on other domains.
+ * Extended Activity discriminated union lives in `core/activityTypes.ts` and
+ * arithmetic primitives live in `core/math.ts`; both are re-exported here so
+ * existing callers importing from `core/types` stay compatible.
+ */
+
 export type SkillId = string;
-export type Op = "+" | "-";
 export type AudioRef = string;
-export type CpaLevel = "concrete" | "pictorial" | "abstract";
 
-export type Expr = number | { left: number; op: Op; right: number };
+/** PK–5 curriculum grade levels. */
+export type GradeLevel = "PK" | "K" | "1" | "2" | "3" | "4" | "5";
 
-export interface ActivityBase {
-  id: string;
-  skills: SkillId[];
-  cpa: CpaLevel;
-  promptAudio: AudioRef;
-  misconceptionTags?: string[];
-  /**
-   * The story place an item is played in when it lives outside the Jungle (a place id from
-   * `story/lands.ts`, e.g. "shell_beach"). It picks the guide, the board, the pieces and the copy.
-   * Absent on every Jungle item, whose place follows from its skills (`game/guides.ts` `regionOf`).
-   */
-  place?: string;
-}
+/** Four-tier Concrete–Bridge–Pictorial–Abstract representation level. */
+export type CpaLevel = "concrete" | "bridge" | "pictorial" | "abstract";
 
-/**
- * A Toucan Treetops piece (Palette's patterns and fruit). Each one differs from every other by its
- * SHAPE as well as its Okabe-Ito colour, so a pattern never rests on colour alone: a long feather, a
- * round berry cluster, a five-petal flower, a pointed leaf and an oval mango (`game/treetops.tsx`).
- */
-export type TreetopPiece = "feather" | "berry" | "flower" | "leaf" | "mango";
-
-/**
- * How a pattern strip is played: copy the whole pattern under the model (`copy`), put the next
- * pieces after it (`extend`), build the part that repeats (`unit`), or continue a pattern that grows
- * by one piece each time (`grow`, readiness for skip counting, 2.NBT.2).
- */
-export type PatternMode = "copy" | "extend" | "unit" | "grow";
-
-export type Activity =
-  // `layout: "chain"` is Barrel of Monkeys in Banana Grove: the ten-frame stood on its side, two
-  // chains of five monkeys hooked arm to arm from a branch (the same 5-and-5 structure, same grading).
-  | (ActivityBase & { type: "ten_frame_build"; target: number; frames: 1 | 2; layout?: "chain" })
-  | (ActivityBase & { type: "number_line_jump"; start: number; target: number; step?: number })
-  | (ActivityBase & { type: "make_ten"; addend: number })
-  | (ActivityBase & { type: "base_ten_compose"; value: number })
-  | (ActivityBase & { type: "balance_equation"; left: Expr; right: Expr; missing: "left" | "right" })
-  | (ActivityBase & { type: "compare_quantity"; a: number; b: number })
-  | (ActivityBase & { type: "fact_recall"; fact: [number, Op, number] })
-  // Octopus Cave's pearl path to 120, in rows of ten (a hundred-chart window): from `start`, find
-  // `target` by moving pearl by pearl (`step: 1`, counting on or back) or string by string (`step: 10`:
-  // ten more or ten less is the pearl straight below or above). Numbers run 1..120.
-  | (ActivityBase & { type: "number_path"; start: number; target: number; step: 1 | 10 })
-  // Coral Garden (Clementine): a part-part-whole story problem within 20 (CCSS 1.OA.1). `parts[0]` is
-  // the school that was there first (join) or stayed (leave); `parts[1]` the fish that joined or left.
-  // The whole is their sum. `unknown` is the story's unknown: the result, the change or the start.
-  | (ActivityBase & { type: "bar_model"; parts: [number, number]; action: "join" | "leave"; unknown: "result" | "change" | "start" })
-  // Coral Garden: three schools of fish to add (1.OA.2), solved by making a ten first (1.OA.3).
-  | (ActivityBase & { type: "add_three"; addends: [number, number, number] })
-  // Toucan Treetops. `shown` is the pattern Palette paints (the model row, or the start of the strip);
-  // `answer` is what the empty nests must hold, in order; `unit` is the part that repeats (for `grow`,
-  // the two pieces whose second one grows by one each time).
-  | (ActivityBase & { type: "pattern_strip"; mode: PatternMode; unit: TreetopPiece[]; shown: TreetopPiece[]; answer: TreetopPiece[] })
-  // `sort`: every item into the basket of its kind, then how many in each basket (K.MD.3).
-  // `match`: one item into each chick's nest (one-to-one, K.CC.4a), then how many were given.
-  // `bins[i]` is the kind bin i takes (every nest of a match takes the same kind).
-  | (ActivityBase & { type: "sort_bins"; mode: "sort" | "match"; items: TreetopPiece[]; bins: TreetopPiece[] })
-  // A number bond (Hammock Hollow): two parts make a whole. `missing: "whole"` asks for the whole from
-  // both parts (putting together); `missing: "part"` shows the whole and `parts[0]` and asks for `parts[1]`.
-  | (ActivityBase & { type: "number_bond"; whole: number; parts: [number, number]; missing: "whole" | "part" })
-  // A quick look (Jaguar Rocks): `count` things in an open arrangement, never flashed or hidden; the
-  // child taps the matching number card. `groups` are the parts the eye sees (5 on a die is 4 and 1).
-  | (ActivityBase & { type: "quick_look"; count: number; arrangement: QuickLookArrangement; groups: number[] });
-
-/** How a quick look's things are laid out: a die face, a ten-frame, two hands, a domino, or a small scatter. */
-export type QuickLookArrangement = "dice" | "ten_frame" | "fingers" | "domino" | "scatter";
-
-export type ActivityType = Activity["type"];
+export type { Op, Expr } from "./math";
+export type {
+  Activity,
+  ActivityBase,
+  ActivityType,
+  CoinKind,
+  PatternMode,
+  QuickLookArrangement,
+  ScienceSimKind,
+  ScienceSortDomain,
+  TreetopPiece,
+} from "./activityTypes";
 
 /**
  * One graded interaction, appended to the on-device response log. This is the
@@ -90,20 +44,16 @@ export interface Attempt {
 }
 
 /**
- * The hint-ladder rung (spec §8). Canonical home — `player/lifecycle.ts` and
- * `content/hintLibrary.ts` declare structurally identical aliases that a later
- * integration step reconciles to import from here. Four members, escalating from
- * a gentle nudge to a fully worked example; the first miss never reaches "worked".
+ * The hint-ladder rung (spec §8). Four members, escalating from a gentle nudge
+ * to a fully worked example; the first miss never reaches "worked".
  */
 export type HintStep = "nudge" | "strategy" | "narrowed" | "worked";
 
 /**
  * A declarative overlay directive a renderer may honor to draw attention to the
- * relevant part of its manipulative during a hint. Canonical home (mirrors the
- * alias in `content/hintLibrary.ts`). Renderers branch on `kind`.
+ * relevant part of its manipulative during a hint. Renderers branch on `kind`.
  */
 export type HintHighlight =
   | { kind: "pulse-cells"; cells: number[] }
   | { kind: "pulse-ticks"; from: number; to: number }
   | { kind: "pulse-snap"; snapId: string };
-

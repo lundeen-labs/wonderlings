@@ -64,7 +64,7 @@ export function playSuccessChime(): void {
   notes([523.25, 659.25, 783.99, 1046.5], "triangle", 0.1, 0.15, 0.02, 0.12);
 }
 
-/** An encouraging two-tone chime, A4 then F4 on a sine: a try-again. */
+/** A warm, curious rising two-tone chime (G4 then A4 on a sine, 6 dB under success): a gentle try-again (spec §1.7). */
 export function playRetryChime(): void {
-  notes([440.0, 349.23], "sine", 0.15, 0.25, 0.03, 0.1);
+  notes([392.0, 440.0], "sine", 0.14, 0.22, 0.025, 0.06);
 }

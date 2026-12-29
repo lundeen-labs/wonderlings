@@ -1,40 +1,36 @@
 import type { Activity, Expr } from "../core/types";
+import { evalExpr, opSymbol, type Op } from "../core/math";
+import { balanceAnswerValue, balanceMissingSide } from "../core/balance";
 import { addThreeTotal, barKey, barWhole } from "../core/garden";
 import type { Answer } from "../player/kernel";
 import type { ResolvedHint } from "../content/hintLibrary";
 
 /**
- * The ABSTRACT CPA tier for the five spatial activities, as pure data: the number
+ * The ABSTRACT CPA tier for spatial/numeric activities, as pure data: the number
  * sentence the child reads, and the {@link Answer} a typed number commits.
- *
- * The sentence always has exactly one unknown (drawn as a box) and the child
- * types the number that belongs in it. `answerFromEntry` turns that number into
- * EXACTLY the Answer shape the activity's concrete scene derives, so `gradeAnswer`,
- * `diagnose` and the hint ladder treat an abstract answer like any other:
- *
- *   ten_frame_build  "(t-1) + 1 = ?" (t ≤ 5), "5 + (t-5) = ?" (6–10),
- *                    "10 + (t-10) = ?" (teens)          → { count: n }
- *   make_ten         "addend + ? = 10"                  → { count: n }
- *   number_line_jump "start + d = ?" / "start - d = ?"  → { position: n }
- *   base_ten_compose "tens×10 + ones = ?" ("30 + 4")    → { compose: ⌊n/10⌋ tens, n mod 10 ones }
- *   balance_equation both sides, the missing side "?"   → { count: n }
- *   number_path      "start + d = ?" / "start - d = ?"  → { position: n } (d is 10 for ten more / less)
- *
- * The ten-frame sentence anchors the target to 5 and 10 (the ten-frame's own two
- * landmarks), so the abstract item is still the ten-frame idea, written down.
- *
- * `abstractHint` re-says each hint rung about the sentence, because the generated
- * ladder talks about the board (cells, hops, rods), which the pad does not show.
  */
 
 export type SpatialActivity = Extract<
   Activity,
-  { type: "ten_frame_build" | "make_ten" | "number_line_jump" | "base_ten_compose" | "balance_equation" | "number_bond" | "number_path" | "bar_model" | "add_three" }
+  {
+    type:
+      | "ten_frame_build"
+      | "make_ten"
+      | "number_line_jump"
+      | "base_ten_compose"
+      | "balance_equation"
+      | "number_bond"
+      | "number_path"
+      | "bar_model"
+      | "add_three"
+      | "array_grid"
+      | "coin_tray";
+  }
 >;
 
 export type SentenceToken =
   | { kind: "number"; value: number }
-  | { kind: "operator"; symbol: "+" | "-" | "=" }
+  | { kind: "operator"; symbol: Op | "=" }
   | { kind: "unknown" };
 
 export interface AbstractSentence {
@@ -50,16 +46,22 @@ const SPATIAL_TYPES: ReadonlySet<Activity["type"]> = new Set([
   "base_ten_compose",
   "balance_equation",
   "number_path",
-  "bar_model", // Coral Garden
+  "bar_model",
   "add_three",
   "number_bond",
+  "array_grid",
+  "coin_tray",
 ]);
 
 export function isSpatialActivity(activity: Activity): activity is SpatialActivity {
-  return SPATIAL_TYPES.has(activity.type);
+  if (!SPATIAL_TYPES.has(activity.type)) return false;
+  if (activity.type === "balance_equation" && activity.judge === true) return false;
+  if (activity.type === "base_ten_compose" && activity.mode === "decimals") return false;
+  if (activity.type === "number_line_jump" && (activity.unit === "fractions" || activity.unit === "decimals")) return false;
+  return true;
 }
 
-/** Narrow to the five spatial activities (the only ones with an abstract sentence here). */
+/** Narrow to activities supported by the abstract numeric sentence pad. */
 export function asSpatial(activity: Activity): SpatialActivity {
   if (!isSpatialActivity(activity)) {
     throw new Error(`AbstractPad received a ${activity.type} activity`);
@@ -68,7 +70,7 @@ export function asSpatial(activity: Activity): SpatialActivity {
 }
 
 const num = (value: number): SentenceToken => ({ kind: "number", value });
-const op = (symbol: "+" | "-" | "="): SentenceToken => ({ kind: "operator", symbol });
+const op = (symbol: Op | "="): SentenceToken => ({ kind: "operator", symbol });
 const UNKNOWN: SentenceToken = { kind: "unknown" };
 
 function exprTokens(e: Expr): SentenceToken[] {
@@ -95,25 +97,49 @@ export function abstractSentence(activity: Activity): AbstractSentence {
       };
     }
     case "base_ten_compose": {
+      if (a.mode === "hundreds" || a.value >= 100) {
+        const hundreds = Math.floor(a.value / 100);
+        const rem = a.value % 100;
+        const tens = Math.floor(rem / 10);
+        const ones = rem % 10;
+        return {
+          tokens: [num(hundreds * 100), op("+"), num(tens * 10), op("+"), num(ones), op("="), UNKNOWN],
+          maxDigits: 4,
+        };
+      }
       const tens = Math.floor(a.value / 10);
       const ones = a.value % 10;
       return { tokens: [num(tens * 10), op("+"), num(ones), op("="), UNKNOWN], maxDigits: 2 };
     }
     case "balance_equation": {
-      const left = a.missing === "left" ? [UNKNOWN] : exprTokens(a.left);
-      const right = a.missing === "right" ? [UNKNOWN] : exprTokens(a.right);
-      return { tokens: [...left, op("="), ...right], maxDigits: 2 };
+      const missing = balanceMissingSide(a);
+      const left = missing === "left" ? [UNKNOWN] : exprTokens(a.left);
+      const right = missing === "right" ? [UNKNOWN] : exprTokens(a.right);
+      const ans = balanceAnswerValue(a);
+      return { tokens: [...left, op("="), ...right], maxDigits: Math.abs(ans) >= 100 ? 3 : 2 };
     }
     case "number_path": {
       const forward = a.target >= a.start;
-      // Up to 120, so the box takes three digits.
-      return { tokens: [num(a.start), op(forward ? "+" : "-"), num(Math.abs(a.target - a.start)), op("="), UNKNOWN], maxDigits: 3 };
+      return {
+        tokens: [num(a.start), op(forward ? "+" : "-"), num(Math.abs(a.target - a.start)), op("="), UNKNOWN],
+        maxDigits: 3,
+      };
     }
     case "bar_model": {
-      // The story's own sentence: join is a + b = c, leave is c - b = a, with the unknown boxed.
       const [p, q] = a.parts;
       const w = barWhole(a);
       const box = (v: number, isUnknown: boolean) => (isUnknown ? UNKNOWN : num(v));
+      if (a.unknown === "difference") {
+        return { tokens: [num(Math.max(p, q)), op("-"), num(Math.min(p, q)), op("="), UNKNOWN], maxDigits: 3 };
+      }
+      if (a.unknown === "larger" || a.unknown === "smaller") {
+        const diff = Math.abs(p - q);
+        const baseVal = a.unknown === "larger" ? Math.min(p, q) : Math.max(p, q);
+        return {
+          tokens: [num(baseVal), op(a.unknown === "larger" ? "+" : "-"), num(diff), op("="), UNKNOWN],
+          maxDigits: 3,
+        };
+      }
       if (a.action === "join") {
         return { tokens: [box(p, a.unknown === "start"), op("+"), box(q, a.unknown === "change"), op("="), box(w, a.unknown === "result")], maxDigits: 2 };
       }
@@ -124,10 +150,24 @@ export function abstractSentence(activity: Activity): AbstractSentence {
       return { tokens: [num(x), op("+"), num(y), op("+"), num(z), op("="), UNKNOWN], maxDigits: 2 };
     }
     case "number_bond":
-      // Two parts make the whole: "3 + 2 = ?" for the whole, "3 + ? = 5" for a part.
       return a.missing === "whole"
         ? { tokens: [num(a.parts[0]), op("+"), num(a.parts[1]), op("="), UNKNOWN], maxDigits: 2 }
         : { tokens: [num(a.parts[0]), op("+"), UNKNOWN, op("="), num(a.whole)], maxDigits: 2 };
+    case "array_grid": {
+      if (a.mode === "perimeter") {
+        return { tokens: [num(a.rows + a.cols), op("*"), num(2), op("="), UNKNOWN], maxDigits: 3 };
+      }
+      if (a.mode === "volume") {
+        return { tokens: [num(a.rows), op("*"), num(a.cols), op("*"), num(a.layers ?? 1), op("="), UNKNOWN], maxDigits: 3 };
+      }
+      return { tokens: [num(a.rows), op("*"), num(a.cols), op("="), UNKNOWN], maxDigits: 3 };
+    }
+    case "coin_tray": {
+      if (a.mode === "change") {
+        return { tokens: [num(a.paidCents ?? a.targetCents), op("-"), num(a.priceCents ?? 0), op("="), UNKNOWN], maxDigits: 4 };
+      }
+      return { tokens: [num(a.targetCents), op("="), UNKNOWN], maxDigits: 4 };
+    }
     default: {
       const _exhaustive: never = a;
       return _exhaustive;
@@ -145,21 +185,25 @@ export function answerFromEntry(activity: Activity, value: number): Answer {
     case "bar_model":
     case "add_three":
     case "number_bond":
+    case "array_grid":
+    case "coin_tray":
       return { kind: "count", value };
     case "number_line_jump":
     case "number_path":
       return { kind: "position", value };
-    case "base_ten_compose":
+    case "base_ten_compose": {
+      if (a.mode === "hundreds" || value >= 100) {
+        const hundreds = Math.floor(value / 100);
+        const rem = value % 100;
+        return { kind: "compose", hundreds, tens: Math.floor(rem / 10), ones: rem % 10 };
+      }
       return { kind: "compose", tens: Math.floor(value / 10), ones: value % 10 };
+    }
     default: {
       const _exhaustive: never = a;
       return _exhaustive;
     }
   }
-}
-
-function evalExpr(e: Expr): number {
-  return typeof e === "number" ? e : e.op === "+" ? e.left + e.right : e.left - e.right;
 }
 
 /** The number that belongs in the box — the answer key `gradeAnswer` checks, as an entry. */
@@ -176,13 +220,26 @@ export function correctEntry(activity: Activity): number {
     case "base_ten_compose":
       return a.value;
     case "balance_equation":
-      return evalExpr(a[a.missing]);
-    case "bar_model":
+      return evalExpr(a[balanceMissingSide(a)]);
+    case "bar_model": {
+      const [p0, p1] = a.parts;
+      if (a.unknown === "difference") return Math.abs(p0 - p1);
+      if (a.unknown === "larger") return Math.max(p0, p1);
+      if (a.unknown === "smaller") return Math.min(p0, p1);
       return barKey(a);
+    }
     case "add_three":
       return addThreeTotal(a);
     case "number_bond":
       return a.missing === "whole" ? a.whole : a.parts[1];
+    case "array_grid":
+      return a.mode === "perimeter"
+        ? 2 * (a.rows + a.cols)
+        : a.mode === "volume"
+          ? a.rows * a.cols * (a.layers ?? 1)
+          : a.rows * a.cols;
+    case "coin_tray":
+      return a.targetCents;
     default: {
       const _exhaustive: never = a;
       return _exhaustive;
@@ -190,9 +247,13 @@ export function correctEntry(activity: Activity): number {
   }
 }
 
+function tokenSymbol(symbol: Op | "="): string {
+  return symbol === "=" ? "=" : opSymbol(symbol);
+}
+
 function sentenceWith(sentence: AbstractSentence, box: string): string {
   return sentence.tokens
-    .map((t) => (t.kind === "number" ? String(t.value) : t.kind === "operator" ? (t.symbol === "-" ? "−" : t.symbol) : box))
+    .map((t) => (t.kind === "number" ? String(t.value) : t.kind === "operator" ? tokenSymbol(t.symbol) : box))
     .join(" ");
 }
 
@@ -206,12 +267,15 @@ export function sentenceText(sentence: AbstractSentence): string {
   return sentenceWith(sentence, "?");
 }
 
-const SPOKEN_OP: Record<"+" | "-" | "=", string> = { "+": "plus", "-": "minus", "=": "equals" };
+const SPOKEN_OP: Record<Op | "=", string> = {
+  "+": "plus",
+  "-": "minus",
+  "*": "times",
+  "/": "divided by",
+  "=": "equals",
+};
 
-/**
- * The sentence in words for a screen reader ("6 plus what number equals 10?").
- * With an `entry`, the unknown is read as the typed number instead.
- */
+/** The sentence in words for a screen reader ("6 plus what number equals 10?"). */
 export function spokenSentence(sentence: AbstractSentence, entry?: string): string {
   const words = sentence.tokens.map((t) =>
     t.kind === "number"
@@ -226,16 +290,18 @@ export function spokenSentence(sentence: AbstractSentence, entry?: string): stri
   return entry !== undefined && entry !== "" ? text : `${text}?`;
 }
 
-/**
- * How to work a sentence out, in counting words, without saying the answer:
- *   "a + b = ?" / "a − b = ?" (either side) → start at a and count on / back b;
- *   "a + ? = c"                            → start at a and count on to c;
- *   "? = n" / "n = ?"                      → the equals sign means the same amount.
- */
 function sentenceStrategy(sentence: AbstractSentence): string {
   const eq = sentence.tokens.findIndex((t) => t.kind === "operator" && t.symbol === "=");
   const sides = [sentence.tokens.slice(0, eq), sentence.tokens.slice(eq + 1)];
-  if (sides.some((s) => s.length === 5)) return "Look for two numbers that make ten. Add them first, then add the last one."; // three addends
+  if (sides.some((s) => s.some((t) => t.kind === "operator" && t.symbol === "*"))) {
+    return "Think of equal groups and add them together.";
+  }
+  if (sides.some((s) => s.some((t) => t.kind === "operator" && t.symbol === "/"))) {
+    return "Think about sharing equally into groups.";
+  }
+  if (sides.some((s) => s.length === 5)) {
+    return "Look for two numbers that make ten. Add them first, then add the last one.";
+  }
   const known = sides.find((s) => s.length === 3 && s.every((t) => t.kind !== "unknown"));
   if (known !== undefined) {
     const [a, o, b] = known;
@@ -251,26 +317,19 @@ function sentenceStrategy(sentence: AbstractSentence): string {
     const minus = o.kind === "operator" && o.symbol === "-";
     if (a.kind === "number" && c.kind === "number") {
       return minus
-        ? `Start at ${a.value} and count back until you reach ${c.value}.` // c - ? = a (Coral Garden)
+        ? `Start at ${a.value} and count back until you reach ${c.value}.`
         : `Start at ${a.value} and count on until you reach ${c.value}.`;
     }
     if (a.kind === "unknown" && b.kind === "number" && c.kind === "number") {
       return minus
-        ? `Start at ${c.value} and count on ${b.value}.` // ? - b = a: the start is a and b together
-        : `Start at ${b.value} and count on until you reach ${c.value}.`; // ? + b = c, turned around
+        ? `Start at ${c.value} and count on ${b.value}.`
+        : `Start at ${b.value} and count on until you reach ${c.value}.`;
     }
   }
   return "The equals sign means both sides are the same amount.";
 }
 
-/**
- * The hint ladder's rung for the ABSTRACT tier. The generated ladder (and the
- * misconception corrections) talk about the board — cells, hops, rods, the scale —
- * which is not on screen when the child is answering a sentence on the pad, so here
- * the same rung is re-said about the sentence. The rung, its icon and its highlight
- * (which rings the box on the pad) are kept; only the words change, and as in the
- * generated ladder only the `worked` rung says the answer.
- */
+/** The hint ladder's rung re-said about the sentence on the AbstractPad. */
 export function abstractHint(activity: Activity, generated: ResolvedHint): ResolvedHint {
   const sentence = abstractSentence(activity);
   const text = sentenceText(sentence);

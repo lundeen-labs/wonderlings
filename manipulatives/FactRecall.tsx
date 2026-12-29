@@ -1,9 +1,11 @@
 import { useCallback, useState } from "react";
 import type { Activity } from "../core/types";
+import { applyOp, opSymbol, type Op } from "../core/math";
 import type { Answer, RendererProps } from "../player/kernel";
 import { PALETTE } from "../game/palette";
 import { PieceArt } from "../game/art";
-import { type NumberLook, NUMERAL_HALO, NumberShape, NumberShapeArt, numberLookFor } from "../game/padArt"; // each place's numbers: lily pads, clams, bubbles
+import { type NumberLook, NUMERAL_HALO, NumberShape, NumberShapeArt, numberLookFor } from "../game/padArt";
+import BoardConfetti from "./BoardConfetti";
 
 const INK = PALETTE.ink;
 
@@ -23,22 +25,38 @@ export interface FactRecallProps extends RendererProps {
   testHarness?: boolean;
 }
 
+function TokenArt({ look, r }: { look: NumberLook; r: number }) {
+  if (look === "clam" || look === "bubble") {
+    return (
+      <svg width={r * 2} height={r * 2} viewBox="0 0 100 100" overflow="visible" aria-hidden="true">
+        <NumberShapeArt look={look} />
+      </svg>
+    );
+  }
+  return (
+    <foreignObject x={0} y={0} width={r * 2} height={r * 2}>
+      <PieceArt skin="coconut" w={r * 2} h={r * 2} />
+    </foreignObject>
+  );
+}
+
 /**
- * Fact-recall manipulative — the *abstract* CPA stage for addition/subtraction
- * fluency. Shows a math fact (e.g. "3 + 5 = ?") and a child-friendly number pad.
- * The child taps digits to build their answer, then presses Done to commit.
- *
- * Design: large, legible equation, oversized tap targets (≥56px), no keyboard
- * required (pre-readers tap). A backspace clears the last digit. Done commits
- * the entered number as a `count` answer for the kernel to grade.
+ * Concrete and pictorial tiers: the fact drawn as things to count above the equation.
+ * Supports `+` (two groups), `-` (crossed-out items), `*` (equal rows/groups), and `/` (shared groups).
  */
-/**
- * The concrete and pictorial tiers: the fact drawn as things to count above the equation. Adding
- * shows the two groups side by side; taking away shows the first group with the taken ones crossed
- * out. Both concrete and pictorial draw the place's own things (coconuts at Lily Pond, shells at
- * Shell Beach, bubbles in Kelp Forest) in rows of five, so a group reads at a glance.
- */
-function FactPicture({ a, op, b, level, look }: { a: number; op: "+" | "-"; b: number; level: "concrete" | "pictorial"; look: NumberLook }) {
+function FactPicture({
+  a,
+  op,
+  b,
+  level,
+  look,
+}: {
+  a: number;
+  op: Op;
+  b: number;
+  level: "concrete" | "pictorial";
+  look: NumberLook;
+}) {
   const r = 13;
   const gap = r * 2 + 6;
   const group = (count: number, x0: number, crossFrom: number, key: string) =>
@@ -48,21 +66,47 @@ function FactPicture({ a, op, b, level, look }: { a: number; op: "+" | "-"; b: n
       const crossed = i >= crossFrom;
       return (
         <g key={`${key}${i}`} opacity={crossed ? 0.45 : 1}>
-          {look === "clam" || look === "bubble" ? (
-            <g transform={`translate(${cx - r} ${cy - r})`}>
-              <svg width={r * 2} height={r * 2} viewBox="0 0 100 100" overflow="visible" aria-hidden="true">
-                <NumberShapeArt look={look} />
-              </svg>
-            </g>
-          ) : (
-            <foreignObject x={cx - r} y={cy - r} width={r * 2} height={r * 2}>
-              <PieceArt skin="coconut" w={r * 2} h={r * 2} />
-            </foreignObject>
+          <g transform={`translate(${cx - r} ${cy - r})`}>
+            <TokenArt look={look} r={r} />
+          </g>
+          {crossed && (
+            <path d={`M${cx - r} ${cy - r}L${cx + r} ${cy + r}`} stroke={INK} strokeWidth={3} strokeLinecap="round" />
           )}
-          {crossed && <path d={`M${cx - r} ${cy - r}L${cx + r} ${cy + r}`} stroke={INK} strokeWidth={3} strokeLinecap="round" />}
         </g>
       );
     });
+
+  if (op === "*" || op === "/") {
+    const groups = op === "*" ? Math.min(6, a) : Math.max(1, Math.min(6, b));
+    const perGroup = op === "*" ? Math.min(8, b) : Math.max(1, Math.min(8, Math.round(a / Math.max(1, b))));
+    const itemR = 10;
+    const itemGap = itemR * 2 + 4;
+    const rowW = perGroup * itemGap;
+    const totalH = groups * itemGap + 8;
+    const label = op === "*" ? `${a} equal groups of ${b}` : `${a} shared into ${b} equal groups`;
+    return (
+      <svg data-testid="fact-picture" data-level={level} role="img" aria-label={label} width={rowW + 24} height={totalH}>
+        {Array.from({ length: groups }, (_, g) => (
+          <g key={g}>
+            <rect
+              x={4}
+              y={g * itemGap + 2}
+              width={rowW + 12}
+              height={itemGap - 2}
+              rx={10}
+              fill={g % 2 === 0 ? "#E6F4FB" : "#FFF0D6"}
+              stroke="#2B2340"
+              strokeWidth={1.6}
+            />
+            {Array.from({ length: perGroup }, (_, i) => (
+              <circle key={i} cx={14 + i * itemGap + itemR} cy={g * itemGap + itemR + 3} r={itemR - 3} fill={g % 2 === 0 ? "#0072B2" : "#E69F00"} stroke="#2B2340" strokeWidth={1.4} />
+            ))}
+          </g>
+        ))}
+      </svg>
+    );
+  }
+
   const width = (n: number) => Math.min(5, Math.max(1, n)) * gap;
   const rows = (n: number) => Math.max(1, Math.ceil(n / 5));
   const adding = op === "+";
@@ -91,39 +135,97 @@ function FactPicture({ a, op, b, level, look }: { a: number; op: "+" | "-"; b: n
   );
 }
 
-export default function FactRecall({ activity, onAnswer, cpaLevel }: FactRecallProps) {
+export default function FactRecall({
+  activity,
+  reducedMotion,
+  calmMode = false,
+  celebrating = false,
+  bigCelebration = false,
+  onAnswer,
+  onUntouchedDone,
+  cpaLevel,
+  hintHighlight,
+}: FactRecallProps) {
   const spec = asFactRecall(activity);
   const level = cpaLevel ?? spec.cpa;
   const [a, op, b] = spec.fact;
+  const expected = applyOp(a, op, b);
+  const maxDigits = Math.abs(expected) >= 100 ? 3 : 2;
   const [input, setInput] = useState("");
+  const [stale, setStale] = useState(false);
 
-  const handleDigit = useCallback((digit: number) => {
-    setInput((prev) => {
-      // Cap at 2 digits (K-2 math never exceeds 20).
-      if (prev.length >= 2) return prev;
-      return prev + digit.toString();
-    });
-  }, []);
+  const handleDigit = useCallback(
+    (digit: number) => {
+      setInput((prev) => {
+        // After a submitted wrong attempt, auto-clear the stale entry on the next digit press.
+        if (stale) {
+          setStale(false);
+          return digit.toString();
+        }
+        if (prev.length >= maxDigits) return prev;
+        return prev + digit.toString();
+      });
+    },
+    [maxDigits, stale],
+  );
 
   const handleBackspace = useCallback(() => {
+    setStale(false);
     setInput((prev) => prev.slice(0, -1));
   }, []);
 
   const handleDone = useCallback(() => {
+    if (celebrating) return;
+    if (input === "" && onUntouchedDone) {
+      onUntouchedDone();
+      return;
+    }
     const value = input === "" ? -1 : parseInt(input, 10);
+    setStale(true);
     onAnswer({ kind: "count", value } satisfies Answer);
-  }, [onAnswer, input]);
+  }, [celebrating, input, onUntouchedDone, onAnswer]);
 
-  const opSymbol = op === "+" ? "+" : "−";
-  const look = numberLookFor(activity); // the place's numbers
+  const onKeyDown = useCallback(
+    (ev: React.KeyboardEvent) => {
+      if (celebrating) return;
+      if (/^[0-9]$/.test(ev.key)) {
+        ev.preventDefault();
+        handleDigit(Number(ev.key));
+      } else if (ev.key === "Backspace") {
+        ev.preventDefault();
+        handleBackspace();
+      } else if (ev.key === "Delete") {
+        ev.preventDefault();
+        setStale(false);
+        setInput("");
+      }
+    },
+    [celebrating, handleDigit, handleBackspace],
+  );
+
+  const sym = opSymbol(op);
+  const look = numberLookFor(activity);
   const themed = look !== "plain";
+  const motion = !reducedMotion && !calmMode;
 
   return (
+    // biome-ignore lint/a11y/noStaticElementInteractions: captures keyboard digits/Enter across child keypad buttons
+    // biome-ignore lint/a11y/noNoninteractiveElementInteractions: captures keyboard digits/Enter across child keypad buttons
     <div
       data-testid="fact-recall"
+      onKeyDown={onKeyDown}
       style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 28 }}
     >
-      {level !== "abstract" && <FactPicture a={a} op={op} b={b} level={level} look={look} />}
+      <BoardConfetti
+        celebrating={celebrating}
+        bigCelebration={bigCelebration}
+        reducedMotion={reducedMotion}
+        calmMode={calmMode}
+      />
+
+      {level !== "abstract" && level !== "bridge" && (
+        <FactPicture a={a} op={op} b={b} level={level} look={look} />
+      )}
 
       {/* Equation display */}
       <div
@@ -136,7 +238,7 @@ export default function FactRecall({ activity, onAnswer, cpaLevel }: FactRecallP
           letterSpacing: 4,
         }}
       >
-        {a} {opSymbol} {b} ={" "}
+        {a} {sym} {b} ={" "}
         <span
           data-testid="answer-display"
           data-look={look}
@@ -144,6 +246,7 @@ export default function FactRecall({ activity, onAnswer, cpaLevel }: FactRecallP
             themed
               ? { position: "relative", display: "inline-flex", alignItems: "center", justifyContent: "center", width: 96, height: 96, verticalAlign: "middle", textShadow: NUMERAL_HALO }
               : {
+                  position: "relative",
                   display: "inline-block",
                   minWidth: 72,
                   padding: "4px 12px",
@@ -155,6 +258,23 @@ export default function FactRecall({ activity, onAnswer, cpaLevel }: FactRecallP
         >
           <NumberShape look={look} lit={input !== ""} />
           <span style={{ position: "relative" }}>{input || "?"}</span>
+          {hintHighlight !== undefined && (
+            <span
+              aria-hidden="true"
+              data-testid="hint-ring"
+              data-pulse={motion ? "true" : "false"}
+              className={motion ? "hint-ring-pulse" : undefined}
+              style={{
+                position: "absolute",
+                inset: -10,
+                borderRadius: 18,
+                border: "5px solid #E69F00",
+                outline: `2px dashed ${INK}`,
+                outlineOffset: -9,
+                pointerEvents: "none",
+              }}
+            />
+          )}
         </span>
       </div>
 
@@ -179,7 +299,9 @@ export default function FactRecall({ activity, onAnswer, cpaLevel }: FactRecallP
             data-testid={`pad-${digit}`}
             data-look={look}
             aria-label={`${digit}`}
+            disabled={celebrating}
             onClick={() => handleDigit(digit)}
+            className="transition-transform duration-100 active:translate-y-1 active:scale-95"
             style={{
               position: "relative",
               width: themed ? 64 : 60,
@@ -192,7 +314,7 @@ export default function FactRecall({ activity, onAnswer, cpaLevel }: FactRecallP
               boxShadow: themed ? "none" : `0 4px 0 ${INK}`,
               color: INK,
               textShadow: themed ? NUMERAL_HALO : undefined,
-              cursor: "pointer",
+              cursor: celebrating ? "default" : "pointer",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -210,7 +332,9 @@ export default function FactRecall({ activity, onAnswer, cpaLevel }: FactRecallP
           type="button"
           data-testid="fact-backspace"
           aria-label="Delete last digit"
+          disabled={celebrating}
           onClick={handleBackspace}
+          className="transition-transform duration-100 active:translate-y-1"
           style={{
             minWidth: 80,
             minHeight: 56,
@@ -222,7 +346,7 @@ export default function FactRecall({ activity, onAnswer, cpaLevel }: FactRecallP
             background: PALETTE.peach,
             boxShadow: `0 4px 0 ${INK}`,
             color: INK,
-            cursor: "pointer",
+            cursor: celebrating ? "default" : "pointer",
           }}
         >
           ← Back
@@ -231,7 +355,9 @@ export default function FactRecall({ activity, onAnswer, cpaLevel }: FactRecallP
           type="button"
           data-testid="fact-done"
           aria-label={`Done, submitting ${input || "nothing"}`}
+          disabled={celebrating}
           onClick={handleDone}
+          className="transition-transform duration-100 active:translate-y-1"
           style={{
             minWidth: 100,
             minHeight: 56,
@@ -243,7 +369,7 @@ export default function FactRecall({ activity, onAnswer, cpaLevel }: FactRecallP
             background: PALETTE.golden,
             boxShadow: `0 4px 0 ${INK}`,
             color: INK,
-            cursor: "pointer",
+            cursor: celebrating ? "default" : "pointer",
           }}
         >
           Done

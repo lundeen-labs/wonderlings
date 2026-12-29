@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useReducer, useRef } from "react";
+import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { CELEBRATE_MS, CELEBRATE_MS_CALM } from "../core/constants";
 import type { Activity } from "../core/types";
 import { playSfx } from "../audio/sound";
@@ -20,10 +20,14 @@ import { initialPhase, reduceActivity, type ActivityPhase } from "./lifecycle";
  */
 export interface ActivityMachine {
   phase: ActivityPhase;
+  /** Most recently committed answer, for the consequence banner outcome readout. */
+  lastAnswer: Answer | null;
   /** Grade via `gradeAnswer`, dispatch COMMIT, play the try-again sound on a miss (a win sounds as its beat opens). */
   commit(answer: Answer): void;
   /** Dispatch HINT_REQUESTED (open the hint ladder without a miss). */
   requestHint(): void;
+  /** Dispatch CONSEQUENCE_DONE early — tap-to-skip the consequence beat. */
+  skipConsequence(): void;
   /** Dispatch BEAT_DONE early — tap-to-continue cuts the celebration short. */
   skipBeat(): void;
   /** Dispatch RETRY — dismiss the hint and return to the manipulative. */
@@ -56,13 +60,16 @@ export function useActivityMachine(args: {
    * H3). Omitted, every win plays the correct-answer sound.
    */
   winSound?: (firstTry: boolean) => "correct" | "celebrate";
+  /** Optional brief skippable consequence beat duration (ms) before praise or hint. Omitted or 0 skips the extra phase. */
+  consequenceBeatMs?: number;
   /** Called once as the celebration opens, so the answer is saved even if the child leaves mid-beat. */
   onAnswered?: (grade: Grade, firstTry: boolean) => void;
   onComplete: (grade: Grade, firstTry: boolean) => void;
 }): ActivityMachine {
-  const { activity, audioEnabled, reducedMotion, calmMode, beatHoldMs, beatMs: beatLength, winSound, onAnswered, onComplete } = args;
+  const { activity, audioEnabled, reducedMotion, calmMode, beatHoldMs, beatMs: beatLength, winSound, consequenceBeatMs = 0, onAnswered, onComplete } = args;
 
   const [phase, dispatch] = useReducer(reduceActivity, undefined, initialPhase);
+  const [lastAnswer, setLastAnswer] = useState<Answer | null>(null);
 
   // Keep the latest onComplete without re-arming effects when the caller passes
   // a fresh closure each render — onComplete must fire exactly once per advance.
@@ -85,8 +92,20 @@ export function useActivityMachine(args: {
   // interactive throughout; this just clears the prompt-setup state so the child
   // can commit immediately (prompt narration is owned by ActivityPlayer, A3).
   useEffect(() => {
+    setLastAnswer(null);
     dispatch({ type: "PROMPT_DONE" });
   }, [activity]);
+
+  // Brief skippable consequence beat before praise or hint (when enabled by consequenceBeatMs > 0).
+  useEffect(() => {
+    if (phase.name !== "consequence") return;
+    if (consequenceBeatMs <= 0) {
+      dispatch({ type: "CONSEQUENCE_DONE" });
+      return;
+    }
+    const id = setTimeout(() => dispatch({ type: "CONSEQUENCE_DONE" }), consequenceBeatMs);
+    return () => clearTimeout(id);
+  }, [phase.name, consequenceBeatMs]);
 
   // The celebration timer — the crux. When (and only when) the phase becomes
   // `celebrating`, hold for the beat duration, then dispatch BEAT_DONE. Cleanup
@@ -124,17 +143,19 @@ export function useActivityMachine(args: {
     (answer: Answer) => {
       const grade = gradeAnswer(activity, answer);
       const settled = phaseRef.current.name === "celebrating" || phaseRef.current.name === "advancing"; // the reducer ignores it
-      dispatch({ type: "COMMIT", grade });
+      if (!settled) setLastAnswer(answer);
+      dispatch({ type: "COMMIT", grade, withConsequence: consequenceBeatMs > 0 });
       // A miss sounds a soft, rising "hmm?" (never a buzzer) as the hints open; a win sounds as its beat opens.
       if (audioEnabled && !grade.correct && !settled) playSfx("tryAgain");
     },
-    [activity, audioEnabled],
+    [activity, audioEnabled, consequenceBeatMs],
   );
 
   const requestHint = useCallback(() => dispatch({ type: "HINT_REQUESTED" }), []);
+  const skipConsequence = useCallback(() => dispatch({ type: "CONSEQUENCE_DONE" }), []);
   const skipBeat = useCallback(() => dispatch({ type: "BEAT_DONE" }), []);
   const retry = useCallback(() => dispatch({ type: "RETRY" }), []);
   const promptDone = useCallback(() => dispatch({ type: "PROMPT_DONE" }), []);
 
-  return { phase, commit, requestHint, skipBeat, retry, promptDone };
+  return { phase, lastAnswer, commit, requestHint, skipConsequence, skipBeat, retry, promptDone };
 }

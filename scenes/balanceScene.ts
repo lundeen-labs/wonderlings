@@ -146,8 +146,9 @@ export function buildBalanceScene(activity: Activity, cpaLevel: CpaLevel): Scene
   const tier = sceneTier(cpaLevel);
 
   const pan = buildPan(spec.missing);
-  // Supply enough to reach the key with headroom (the key is `shownValue`).
-  const supply = Math.min(PAN_CAPACITY, Math.max(spec.shownValue + 4, 12));
+  // Supply enough to reach the key with headroom (clamped cleanly for larger Grade 3-4 values).
+  const safeValue = Number.isFinite(spec.shownValue) ? Math.max(0, Math.round(spec.shownValue)) : 12;
+  const supply = Math.min(PAN_CAPACITY, Math.max(safeValue + 4, 12));
   const weights = buildTray(supply, pan.pos.x, tier);
 
   const entities = new Map<string, Entity>();

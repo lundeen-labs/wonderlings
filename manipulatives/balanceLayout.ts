@@ -1,17 +1,10 @@
 import type { Activity, Expr } from "../core/types";
-
-/**
- * Local evaluator for an `Expr` (number or `{ left, op, right }`). Mirrors the
- * private helper in `player/kernel.ts`; defined here so this module pulls in no
- * private grading helpers — the renderer narrows + describes, the kernel grades.
- */
-function evalExpr(e: Expr): number {
-  return typeof e === "number" ? e : e.op === "+" ? e.left + e.right : e.left - e.right;
-}
+import { evalExpr, opSymbol } from "../core/math";
+import { balanceMissingSide, isBalanceTrueFalse, isEquationBalanced } from "../core/balance";
 
 /** Human-readable label for an `Expr`: a number renders bare, an expr as `a op b`. */
-function labelExpr(e: Expr): string {
-  return typeof e === "number" ? String(e) : `${e.left} ${e.op} ${e.right}`;
+export function labelExpr(e: Expr): string {
+  return typeof e === "number" ? String(e) : `${e.left} ${opSymbol(e.op)} ${e.right}`;
 }
 
 export interface BalanceSpec {
@@ -23,6 +16,14 @@ export interface BalanceSpec {
   shownValue: number;
   /** Display label for the known pan (e.g. "3 + 4" or "7"). */
   shownLabel: string;
+  /** True when the activity asks the child to judge whether the equation is true or false. */
+  judge: boolean;
+  /** Full left/right labels and numeric values (used for judge mode and both-sides equations). */
+  leftLabel: string;
+  rightLabel: string;
+  leftValue: number;
+  rightValue: number;
+  isBalanced: boolean;
 }
 
 /** Narrow the activity union to the balance variant (the only kind this renderer plays). */
@@ -30,17 +31,26 @@ export function asBalance(activity: Activity): BalanceSpec {
   if (activity.type !== "balance_equation") {
     throw new Error(`BalanceScale received a ${activity.type} activity`);
   }
-  const shownSide: "left" | "right" = activity.missing === "right" ? "left" : "right";
+  const missing = balanceMissingSide(activity);
+  const shownSide: "left" | "right" = missing === "right" ? "left" : "right";
   const shownExpr = activity[shownSide];
+  const leftValue = evalExpr(activity.left);
+  const rightValue = evalExpr(activity.right);
   return {
-    missing: activity.missing,
+    missing,
     shownSide,
     shownValue: evalExpr(shownExpr),
     shownLabel: labelExpr(shownExpr),
+    judge: isBalanceTrueFalse(activity),
+    leftLabel: labelExpr(activity.left),
+    rightLabel: labelExpr(activity.right),
+    leftValue,
+    rightValue,
+    isBalanced: isEquationBalanced(activity.left, activity.right),
   };
 }
 
-// --- Pixel geometry for the Pixi pan-balance scene -------------------------
+// --- Pixel geometry for the pan-balance scene -------------------------------
 
 /** Overall scene size. */
 export const SCENE_W = 360;

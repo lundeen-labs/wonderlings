@@ -56,6 +56,7 @@ function pattern(mode: PatternMode, skill: string, unit: TreetopPiece[], shown: 
     skills: [skill],
     cpa,
     place: PLACE,
+    grade: "PK",
     promptAudio: `tt.${mode}.${key}`,
     misconceptionTags: PRODUCIBLE_TAGS.pattern_strip,
   };
@@ -65,10 +66,10 @@ export function patternStripItems(): Activity[] {
   const items: Activity[] = [];
   const ab = pairs();
   const abc = triples();
-  // Copy (patterns.repeat): two repeats of AB, AAB and ABC.
-  for (const [x, y] of ab) items.push(pattern("copy", "patterns.repeat", [x, y], repeat([x, y], 4), repeat([x, y], 4), "concrete", ""));
+  // Copy (patterns.repeat + number_sense.match): two repeats of AB, AAB and ABC.
+  ab.forEach(([x, y], i) => items.push(pattern("copy", i < 4 ? "number_sense.match" : "patterns.repeat", [x, y], repeat([x, y], 4), repeat([x, y], 4), "concrete", "")));
   for (const [x, y] of ab) items.push(pattern("copy", "patterns.repeat", [x, x, y], repeat([x, x, y], 6), repeat([x, x, y], 6), "concrete", ""));
-  abc.forEach((u, i) => items.push(pattern("copy", "patterns.repeat", u, repeat(u, 6), repeat(u, 6), i % 2 === 0 ? "concrete" : "pictorial", "")));
+  abc.forEach((u, i) => items.push(pattern("copy", i < 2 ? "data.sort_classify" : "patterns.repeat", u, repeat(u, 6), repeat(u, 6), i % 2 === 0 ? "concrete" : "pictorial", "")));
   // Extend (patterns.extend_create): the next three pieces after two or three repeats.
   for (const [x, y] of ab) items.push(pattern("extend", "patterns.extend_create", [x, y], repeat([x, y], 6), repeat([x, y], 9).slice(6), "concrete", ""));
   for (const [x, y] of ab) items.push(pattern("extend", "patterns.extend_create", [x, x, y], repeat([x, x, y], 6), [x, x, y], "concrete", ""));
@@ -112,9 +113,10 @@ function sort(kinds: TreetopPiece[], counts: number[], cpa: CpaLevel): Activity 
     mode: "sort",
     items: deal(kinds, counts),
     bins: kinds,
-    skills: ["data.sort_classify"],
+    skills: ["data.picture_graph"],
     cpa,
-    place: PLACE,
+    place: "cloud_meadow",
+    grade: "2",
     promptAudio: `tt.sort.${key}`,
     misconceptionTags: PRODUCIBLE_TAGS.sort_bins,
   };
@@ -152,9 +154,10 @@ export function sortBinsItems(): Activity[] {
           mode: "match",
           items: Array.from({ length: chicks + spare }, () => kind),
           bins: Array.from({ length: chicks }, () => kind),
-          skills: ["number_sense.match"],
+          skills: ["data.bar_graph"],
           cpa: chicks <= 4 ? "concrete" : "pictorial",
-          place: PLACE,
+          place: "cloud_meadow",
+          grade: "2",
           promptAudio: `tt.match.${kind}.${chicks}.${spare}`,
           misconceptionTags: PRODUCIBLE_TAGS.sort_bins,
         });

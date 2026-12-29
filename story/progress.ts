@@ -10,10 +10,10 @@
  * Story moments (beats), shown one at a time on the map, each once:
  *   prologue      Newton tells why the Wonderlings are hiding and points at the first place.
  *   arrive_land   arriving in a newly opened land (after the Jungle).
- *   place_helped  the guide says thank you, a stamp goes in the journal, Newton points onward.
+ *   place_helped  the guide says thank you, the story is saved, Newton points onward.
  *   land_helped   the souvenir, and a glimpse of the next land's vehicle.
- *   visit_back    a friend asks the child back when a mastered skill is due for review
- *                 ("Beaker misses you!", never "you forgot"); keyed by day, so at most one a day.
+ *   visit_back    a friend shares warm news when a mastered skill is due for review
+ *                 (never parasocial pressure or "you forgot"); keyed by day, so at most one a day.
  * Mastery decides the order; nothing is gated by time, and nothing is lost by skipping a moment.
  */
 
@@ -148,7 +148,7 @@ export function dueBeats(input: StoryInput, lands: readonly Land[] = LANDS): Bea
         landId: land.id,
         placeId: place.id,
         speaker: speakerOf(place),
-        lines: [place.thanks, `A ${place.name} stamp goes in your journal!`],
+        lines: [place.thanks, `We saved this adventure at ${place.name}!`],
         ...(next ? { ask: { say: `${next.guide.name.split(" ")[0]} needs you next, at ${next.name}.`, button: "Let's go!", placeId: next.id } } : {}),
       });
     }
@@ -182,7 +182,7 @@ export function dueBeats(input: StoryInput, lands: readonly Land[] = LANDS): Bea
         landId: land?.id ?? first.id,
         placeId: place.id,
         speaker: speakerOf(place),
-        lines: [`${place.guide.sound} I miss you!`, `Come and play at ${place.name} again?`],
+        lines: [`${place.guide.sound} Something new is ready at ${place.name}!`, `Shall we play at ${place.name}?`],
         ask: { say: `Tap ${place.name} to visit.`, button: "Let's visit!", placeId: place.id },
       });
     }
@@ -206,17 +206,35 @@ export function beatSpeech(beat: Beat): string {
  * moments are built by the same `dueBeats`, so what is rendered is exactly what is said.
  */
 export function allStoryBeats(lands: readonly Land[] = LANDS): Beat[] {
-  const open = lands.filter((l) => l.status === "open").flatMap(livePlaces); // live places of open lands: charted areas say nothing yet
+  const openLands = lands.filter((l) => l.status === "open");
+  const openPlaces = openLands.flatMap(livePlaces);
   const byKey = new Map<string, Beat>();
-  for (let mask = 0; mask < 1 << open.length; mask++) {
-    const helped = open.filter((_, i) => mask & (1 << i));
-    const pKnown = Object.fromEntries(helped.flatMap((p) => p.skills.map((s) => [s, 0.99])));
-    for (const bypassLocks of [false, true]) {
-      for (const due of [null, ...open]) {
-        const input: StoryInput = { pKnown, bypassLocks, today: "day", ...(due ? { dueReview: new Set(due.skills) } : {}) };
-        for (const beat of dueBeats(input, lands)) byKey.set(`${beat.speaker}|${beatSpeech(beat)}`, beat);
-      }
-    }
+  const record = (beats: readonly Beat[]) => {
+    for (const beat of beats) byKey.set(`${beat.speaker}|${beatSpeech(beat)}`, beat);
+  };
+
+  // Fresh state prologue and review-visit prompt for each live place.
+  record(dueBeats({ pKnown: {} }, lands));
+  for (const place of openPlaces) {
+    record(dueBeats({ pKnown: {}, dueReview: new Set(place.skills), today: "day" }, lands));
+    record(dueBeats({ pKnown: {}, bypassLocks: true, dueReview: new Set(place.skills), today: "day" }, lands));
   }
+
+  // Each individual place helped (both locked and bypassed progression).
+  for (const place of openPlaces) {
+    const pKnown = Object.fromEntries(place.skills.map((s) => [s, 0.99]));
+    record(dueBeats({ pKnown }, lands));
+    record(dueBeats({ pKnown, bypassLocks: true }, lands));
+  }
+
+  // Cumulative land-by-land completion covers land_helped and arrive_land beats in O(lands).
+  const cumulative: Record<SkillId, number> = {};
+  for (const land of openLands) {
+    for (const place of livePlaces(land)) {
+      for (const s of place.skills) cumulative[s] = 0.99;
+    }
+    record(dueBeats({ pKnown: { ...cumulative } }, lands));
+  }
+
   return [...byKey.values()];
 }

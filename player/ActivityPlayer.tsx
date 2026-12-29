@@ -1,4 +1,4 @@
-import { type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { CELEBRATE_MS_CALM, NARRATION_RATE, SHOW_PLAY_GUIDES } from "../core/constants";
 import type { Activity, CpaLevel } from "../core/types";
 import type { Grade } from "./kernel";
@@ -7,6 +7,8 @@ import { useActivityMachine } from "./useActivityMachine";
 import { FeedbackBeat } from "./feedback/FeedbackBeat";
 import { HintPanel } from "./feedback/HintPanel";
 import { CorrectionPanel } from "./feedback/CorrectionPanel";
+import { CalmBreath } from "./feedback/CalmBreath";
+import { ConsequenceBanner, describeConsequence } from "./feedback/ConsequenceBanner";
 import { selectHint } from "./hints";
 import { effectiveLevel } from "./cpa";
 import { correctionFor } from "../content/misconceptions";
@@ -14,11 +16,13 @@ import { narrationDurationMs, speakPrompt, speakText, stopSpeaking } from "../au
 import { PropIcon } from "../game/art";
 import { Character, STATE_DURATION_MS, useCharacterDirector } from "../game/characters";
 import { usePoseOnly } from "../game/characters/motionGate";
-import { CALMER, guideFor, HINT_GUIDE, MILESTONE, regionOf } from "../game/guides";
-import { PALETTE } from "../game/palette";
-import { type PieceSkin, praiseFor, storyFor } from "../game/story";
+import { guideFor, HINT_GUIDE, MILESTONE, regionOf } from "../game/guides";
+import { praiseFor, storyFor } from "../game/story";
+import { CONCRETE_NOUN } from "../game/storyExtra";
+import { openPlaceById } from "../story/lands";
 import { useMediaQuery, useShortScreen } from "../game/viewport";
 import { BoardFitContext } from "../game/boardFit"; // the box the board must fit (no scrolling)
+import { FitToBox } from "./FitToBox";
 import { PlayWords } from "./PlayWords"; // the task, hint and praise in their own row, never over the board
 import { TAP_ME_LINE } from "./guideTalk"; // the guide's "tap me" offer
 import { abstractHint, isSpatialActivity } from "../manipulatives/abstractSentence";
@@ -32,16 +36,10 @@ const PRAISE_BREATH_MS = 400;
  * the end; the excited human-reference praise clips run a few seconds when recorded.
  */
 const PRAISE_HOLD_CAP_MS = 8000 / NARRATION_RATE;
-/** What "Show me with ..." offers, by the concrete story prop. */
-const CONCRETE_NOUN: Partial<Record<PieceSkin, string>> = {
-  banana: "bananas",
-  coconut: "coconuts",
-  shoot: "bamboo shoots",
-  bamboo: "bamboo and shoots",
-  frog: "Rhythm",
-  stone: "stones",
-  inky: "Inky's pearls",
-};
+/** Gap left after a correction finishes speaking before the hint speaks aloud. */
+const CORRECTION_GAP_MS = 250;
+/** Default fallback estimate when correction clip length is unavailable (device voice). */
+const CORRECTION_EST_MS = 2200;
 
 type Celebration = "celebrate1" | "celebrate2" | "celebrate3";
 
@@ -78,6 +76,8 @@ export interface ActivityPlayerProps {
    * for the guide's celebration length before `advancing`), so the feedback is seen
    * before the next activity swaps in: the fix for the "flashcard feel" bug.
    */
+  /** Optional brief skippable consequence beat duration (ms) before praise or hint. */
+  consequenceBeatMs?: number;
   /** Fired as the celebration opens, so the answer is recorded even if the child leaves mid-beat. */
   onAnswered?: (grade: Grade, firstTry: boolean) => void;
   onComplete: (grade: Grade, firstTry: boolean) => void;
@@ -89,32 +89,6 @@ export function celebrationState(firstTry: boolean, mastered: boolean): Celebrat
   return firstTry ? "celebrate2" : "celebrate1";
 }
 
-/** Zen the Sloth's offer after a third miss: one slow breath together (the spec's 4 s extended support). */
-function ZenBreath({ misses, motion, reducedMotion, calm }: { misses: number; motion: boolean; reducedMotion: boolean; calm: boolean }) {
-  return (
-    <div
-      data-testid="zen-support"
-      data-animal={SHOW_PLAY_GUIDES ? CALMER : undefined}
-      className={`${motion ? "slide-in " : ""}flex items-center gap-4 rounded-[24px] border-[3px] border-jg-ink bg-[#EEF9F4] px-4 py-2 text-jg-ink`}
-    >
-      <div aria-hidden="true" className="relative shrink-0" style={{ width: SHOW_PLAY_GUIDES ? 76 : 40, height: SHOW_PLAY_GUIDES ? 76 : 40 }}>
-        {/* a breathing circle; with the guides drawn, Zen sits in it */}
-        <svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 92 92" style={{ position: "absolute", inset: 0 }}>
-          <circle className={motion ? "zen-breath" : undefined} cx={46} cy={50} r={42} fill={PALETTE.mint} />
-        </svg>
-        {SHOW_PLAY_GUIDES && (
-          <div style={{ position: "relative" }}>
-            <Character animal={CALMER} state="support" pulse={misses} size={76} reducedMotion={reducedMotion} calm={calm} />
-          </div>
-        )}
-      </div>
-      <p className="m-0 text-lg font-bold">
-        Zen says: let&apos;s take a slow breath together. Breathe in… and out. Then we&apos;ll try again.
-      </p>
-    </div>
-  );
-}
-
 /**
  * Boards that need the screen's whole width (ten pearls to a string, the bar model's long rooms, two ten-frames side by side): on a sideways phone their words sit in
  * the top band beside the Map and sound buttons rather than in a column beside the board.
@@ -123,73 +97,6 @@ const WIDE_BOARDS: ReadonlySet<Activity["type"]> = new Set<Activity["type"]>(["n
 
 /** Boards laid out as plain HTML and answered by taps only: `FitToBox` may shrink these to their box. */
 const TAP_BOARDS: ReadonlySet<Activity["type"]> = new Set<Activity["type"]>(["compare_quantity", "fact_recall", "quick_look"]);
-
-/** A board drawn smaller than this fraction of its size is not worth shrinking for (rounding, a pixel or two). */
-const FIT_SLACK = 0.985;
-
-/**
- * Shrinks a board that is taller or wider than its box until it fits, so no control falls off the bottom of
- * the screen. Boards drawn on the Stage size themselves to the box already and are left at full size; the
- * boards laid out as plain HTML (the banana bunches, the number pad, the quick-look cards) are shrunk here
- * when a phone is too small for them. Only tap-only boards are shrunk (`enabled`): a board a child drags on maps
- * the pointer through its own scale, which a CSS transform here would throw off. `sceneRoomInBox` looks through this wrapper (`data-board-fit`) to the
- * renderer itself, so the Stage's own fit is measured exactly as before.
- */
-function FitToBox({ enabled, children }: { enabled: boolean; children: ReactNode }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(1);
-  useLayoutEffect(() => {
-    if (!enabled) {
-      setScale(1);
-      return;
-    }
-    const el = ref.current;
-    // The board box is this wrapper's parent. (Not the board's ref: a parent's ref is attached after this
-    // child's layout effect runs, so it would still be empty here.)
-    const outer = el?.parentElement;
-    if (!el || !outer) return;
-    const measure = () => {
-      const h = el.scrollHeight; // the board's height, including anything that spills past the box (a transform does not change it)
-      const w = el.scrollWidth;
-      if (!h || !outer.clientHeight) return; // not laid out yet
-      const raw = Math.min(1, outer.clientHeight / h, outer.clientWidth / Math.max(w, 1));
-      const next = raw >= FIT_SLACK ? 1 : raw;
-      setScale((s) => (Math.abs(s - next) < 0.002 ? s : next));
-    };
-    measure();
-    if (typeof ResizeObserver === "undefined") return;
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    ro.observe(outer);
-    for (const child of Array.from(el.children)) ro.observe(child);
-    // A board loads as its own chunk, so the renderer's root can arrive after this runs: watch for it.
-    const mo =
-      typeof MutationObserver === "undefined"
-        ? null
-        : new MutationObserver(() => {
-            for (const child of Array.from(el.children)) ro.observe(child);
-            measure();
-          });
-    mo?.observe(el, { childList: true });
-    return () => {
-      ro.disconnect();
-      mo?.disconnect();
-    };
-  }, [enabled]);
-  const shrunk = scale < 1;
-  return (
-    <div
-      ref={ref}
-      data-board-fit=""
-      data-fit-scale={shrunk ? scale.toFixed(3) : undefined}
-      // As tall as the box, so a board that fills its box (h-full) still does; a board that spills past it is shrunk.
-      className="h-full"
-      style={shrunk ? { transform: `scale(${scale})`, transformOrigin: "top center" } : undefined}
-    >
-      {children}
-    </div>
-  );
-}
 
 /**
  * Mounts the registered renderer for `activity` and drives it through the activity lifecycle via
@@ -217,6 +124,7 @@ export function ActivityPlayer({
   skillMastery,
   firstOfSession = false,
   masteredBy,
+  consequenceBeatMs,
   onAnswered,
   onComplete,
 }: ActivityPlayerProps) {
@@ -232,6 +140,10 @@ export function ActivityPlayer({
 
   const region = regionOf(activity);
   const guide = guideFor(activity);
+  const inJungle = activity.place === undefined || openPlaceById(activity.place)?.land.id === "jungle";
+  const hintVoice = inJungle ? HINT_GUIDE : guide;
+  const speakLine = useCallback((text: string) => { void speakText(text, hintVoice); }, [hintVoice]);
+  const speak = audioEnabled ? speakLine : undefined;
 
   // Mastery is predicted from the model as it stands before this answer.
   const masteredByRef = useRef(masteredBy);
@@ -262,7 +174,7 @@ export function ActivityPlayer({
   );
   // A mastered skill's win (the big celebration) plays the land's celebration cue in place of the correct-answer sound.
   const winSound = useCallback((firstTry: boolean) => (celebrationFor(firstTry) === "celebrate3" ? "celebrate" : "correct") as "correct" | "celebrate", [celebrationFor]);
-  const machine = useActivityMachine({ activity, audioEnabled, reducedMotion, calmMode, beatHoldMs, beatMs, winSound, onAnswered, onComplete });
+  const machine = useActivityMachine({ activity, audioEnabled, reducedMotion, calmMode, beatHoldMs, beatMs, winSound, consequenceBeatMs, onAnswered, onComplete });
   const Renderer = getRenderer(activity.type);
   const { phase } = machine;
 
@@ -353,17 +265,43 @@ export function ActivityPlayer({
   }, [activity, audioEnabled, guide]);
 
   // Tapping the guide says the task again, in the guide's own voice (its clip is already in the sprite).
+  const sayTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => {
+    if (sayTimerRef.current !== null) clearTimeout(sayTimerRef.current);
+  }, []);
   const sayAskAgain = useCallback(() => {
     if (!audioEnabled) return; // sound off: the bubble alone carries it
     speakPrompt(activity, levelRef.current, guide);
     setSpeaking(true);
-    const sayMs = narrationDurationMs(storyFor(activity, levelRef.current).ask, guide) ?? 3000; // its real length, or 3 s for the device voice
-    setTimeout(() => setSpeaking(false), sayMs); // the highlight lasts as long as the guide talks
+    const sayMs = narrationDurationMs(storyFor(activity, levelRef.current).ask, guide) ?? 3000;
+    if (sayTimerRef.current !== null) clearTimeout(sayTimerRef.current);
+    sayTimerRef.current = setTimeout(() => setSpeaking(false), sayMs);
   }, [activity, audioEnabled, guide]);
   // The guide's offer to explain again, said in its voice.
   const sayNudge = useCallback(() => {
     if (audioEnabled) void speakText(TAP_ME_LINE, guide);
   }, [audioEnabled, guide]);
+
+  // Sequence CorrectionPanel -> HintPanel speech so neither is muted nor concatenated.
+  const [hintSerial, setHintSerial] = useState(0);
+  useEffect(() => {
+    if (phase.name === "hinting") setHintSerial((n) => n + 1);
+  }, [phase]);
+  const rawTag = phase.name === "hinting" ? phase.misconceptionTag : undefined;
+  const rawMiss = phase.name === "hinting" ? phase.missCount : 0;
+  const tagSeen = useRef<{ miss: number; tag: string | undefined; before: string | undefined }>({ miss: 0, tag: undefined, before: undefined });
+  if (rawMiss > tagSeen.current.miss) tagSeen.current = { miss: rawMiss, tag: rawTag, before: tagSeen.current.tag };
+  const repeatedTag = rawTag !== undefined && tagSeen.current.before === rawTag;
+  const rawCorrection = phase.name === "hinting" && !repeatedTag ? correctionFor(rawTag) : undefined;
+  const [hintReadySerial, setHintReadySerial] = useState<number | null>(null);
+  const hintSpeakReady = !rawCorrection || !audioEnabled || hintReadySerial === hintSerial;
+  useEffect(() => {
+    if (phase.name !== "hinting" || !rawCorrection || !audioEnabled) return;
+    const waitMs = (narrationDurationMs(rawCorrection.speech, hintVoice) ?? CORRECTION_EST_MS) + CORRECTION_GAP_MS;
+    const serial = hintSerial;
+    const id = setTimeout(() => setHintReadySerial(serial), waitMs);
+    return () => clearTimeout(id);
+  }, [phase.name, hintSerial, rawCorrection, audioEnabled, hintVoice]);
 
   if (!Renderer) {
     // Safe fallback for an unregistered activity type (spec §17).
@@ -381,46 +319,70 @@ export function ActivityPlayer({
   const bigCelebration = celebrating && won === "celebrate3";
 
   // Effective presentation level: authored start, nudged by mastery, dropped toward
-  // concrete on repeated misses or on demand. Renderers branch their visual layer on it.
-  const cpaLevel = effectiveLevel({ authored: activity.cpa, skillMastery, missCount, forcedConcrete });
+  // concrete on repeated misses, diagnosed drop-to-concrete hint, or on demand.
+  const cpaLevel = effectiveLevel({
+    authored: activity.cpa,
+    skillMastery,
+    missCount,
+    forcedConcrete,
+    cpaHint: rawCorrection?.cpaHint,
+  });
   levelRef.current = cpaLevel;
   // The ask follows what is on screen: story pieces, plain marks, or the sentence.
   const story = storyFor(activity, cpaLevel);
 
   // Graduated hint + misconception correction for the current rung (hinting only).
   // On the abstract pad there is no board, so the rung is re-said about the sentence
-  // and the board-specific correction ("recount your hops") is held back; the
-  // grade and its misconception tag are unchanged, only the words on screen differ.
+  // and the board-specific correction ("recount your hops") is held back.
   const onPad = cpaLevel === "abstract" && isSpatialActivity(activity);
   const rung = phase.name === "hinting" ? selectHint(activity, phase.step) : null;
   const hint = rung !== null && onPad ? abstractHint(activity, rung) : rung;
-  // Newton names a misconception once: the same mistake again gets the next hint rung on its own
-  // instead of the identical "So close" line a second time.
-  const tagNow = phase.name === "hinting" ? phase.misconceptionTag : undefined;
-  const missNow = phase.name === "hinting" ? phase.missCount : 0;
-  const tagSeen = useRef<{ miss: number; tag: string | undefined; before: string | undefined }>({ miss: 0, tag: undefined, before: undefined });
-  if (missNow > tagSeen.current.miss) tagSeen.current = { miss: missNow, tag: tagNow, before: tagSeen.current.tag };
-  const repeated = tagNow !== undefined && tagSeen.current.before === tagNow;
-  const correction = phase.name === "hinting" && !onPad && !repeated ? correctionFor(phase.misconceptionTag) : undefined;
-  // Newton gives every hint and correction, in his voice.
-  const speak = audioEnabled ? (text: string) => speakText(text, HINT_GUIDE) : undefined;
+  const correction = !onPad ? rawCorrection : undefined;
   const hintMisses = phase.name === "hinting" ? phase.missCount : 0;
-  // Counts every hint that begins (a miss, or Done on an untouched board, which hints without a miss),
-  // so Newton's bubble opens for each one.
-  const [hintSerial, setHintSerial] = useState(0);
-  useEffect(() => {
-    if (phase.name === "hinting") setHintSerial((n) => n + 1); // a new hinting phase object = a new hint
-  }, [phase]);
   const concreteProp = storyFor(activity).prop;
+  const consequenceNode =
+    phase.name === "consequence" && machine.lastAnswer !== null ? (
+      <ConsequenceBanner
+        message={describeConsequence(activity, machine.lastAnswer, phase.grade)}
+        correct={phase.grade.correct}
+        motion={motion}
+        onSkip={machine.skipConsequence}
+      />
+    ) : null;
 
-  // Newton's bubble after a miss: the correction and/or the hint, Zen's breath after a third miss, and the
-  // "show me with ..." offer. The panels speak as they open (so re-opening the bubble says it again).
+  // Support bubble after a miss: correction + sequenced hint + calm breath after 3rd miss + drop-to-concrete offer.
   const hintNode =
     phase.name === "hinting" ? (
       <>
-        {correction && <CorrectionPanel correction={correction} audioEnabled={audioEnabled} onSpeak={speak} />}
-        {hint && <HintPanel key={hintSerial} hint={hint} audioEnabled={audioEnabled} onSpeak={correction ? undefined : speak} onReplay={speak ? () => speak(correction ? `${correction.speech} ${hint.speech}` : hint.speech) : undefined} />}
-        {hintMisses >= 3 && <ZenBreath misses={hintMisses} motion={motion} reducedMotion={reducedMotion} calm={calmMode} />}
+        {correction && (
+          <CorrectionPanel
+            correction={correction}
+            audioEnabled={audioEnabled}
+            onSpeak={speak}
+            onReplay={speak ? () => speak(correction.speech) : undefined}
+          />
+        )}
+        {hint && (
+          <HintPanel
+            key={hintSerial}
+            hint={hint}
+            audioEnabled={audioEnabled}
+            onSpeak={hintSpeakReady ? speak : undefined}
+            onReplay={speak ? () => speak(hint.speech) : undefined}
+          />
+        )}
+        {hintMisses >= 3 && (
+          <CalmBreath
+            misses={hintMisses}
+            motion={motion}
+            reducedMotion={reducedMotion}
+            calm={calmMode}
+            audioEnabled={audioEnabled}
+            guide={guide}
+            inJungle={inJungle}
+            onSpeak={hintSpeakReady ? speak : undefined}
+          />
+        )}
         {cpaLevel !== "concrete" && (isSpatialActivity(activity) || activity.type === "fact_recall") && (
           <button
             type="button"
@@ -429,7 +391,7 @@ export function ActivityPlayer({
             className="flex min-h-14 cursor-pointer items-center gap-2 self-start rounded-2xl border-[3px] border-jg-ink bg-jg-mint px-4 py-2 font-bold text-jg-ink shadow-[0_4px_0_var(--color-jg-ink)] transition-transform duration-150 hover:scale-105 active:translate-y-1"
           >
             <PropIcon skin={concreteProp} size={26} figures={SHOW_PLAY_GUIDES} />
-            Show me with {CONCRETE_NOUN[concreteProp] ?? "real things"}
+            Show me with {CONCRETE_NOUN[concreteProp]}
           </button>
         )}
       </>
@@ -480,14 +442,14 @@ export function ActivityPlayer({
           speaking={speaking}
           onSayAsk={sayAskAgain}
           onSayNudge={sayNudge}
-          hint={hintNode}
+          hint={hintNode ?? consequenceNode}
           praise={praiseCard}
           quietKey={quietKey}
           awaiting={phase.name === "awaitingAttempt" || phase.name === "hinting"}
           compact={compact}
           motion={motion}
           guide={guide}
-          hintGuide={HINT_GUIDE}
+          hintGuide={hintVoice}
           guideState={director.state}
           pulse={director.pulse}
           reducedMotion={reducedMotion}
@@ -524,8 +486,8 @@ export function ActivityPlayer({
           </div>
         </BoardFitContext.Provider>
 
-        {/* A mastered skill: Journey the Butterfly flies in to celebrate the growth (only with the guides drawn). */}
-        {SHOW_PLAY_GUIDES && phase.name === "celebrating" && won === "celebrate3" && (
+        {/* A mastered skill in the Jungle: Journey the Butterfly flies in to celebrate growth (only with guides drawn). */}
+        {inJungle && SHOW_PLAY_GUIDES && phase.name === "celebrating" && won === "celebrate3" && (
           <div aria-hidden="true" data-testid="journey" data-animal={MILESTONE} className="pointer-events-none absolute right-[4%] top-0 z-30">
             <div className={motion ? "journey-flight" : undefined}>
               <Character animal={MILESTONE} state="celebrate3" size={120} reducedMotion={reducedMotion} calm={calmMode} />
