@@ -6,7 +6,7 @@ Active local ComfyUI character animation, world map extension, extended gesture 
 
 - **Specs & Prompts**: `cast.py` (core animal definitions and prompt templates), `cast_extras.py` (extended variant sequences).
 - **Generation & Extension**: `generate.py` (drives local ComfyUI workflow), `extend.py` (extends wide/portrait world maps beyond viewport bleed).
-- **Packing & QC Sheets**: `pack.py` (foot/center registration, breathing stretch frames, WebP export), `pack_extras.py` (extended library manifests), `land_sheet.py` (per-land visual QC contact sheets).
+- **Packing & QC Sheets**: `pack.py` (foot/center registration, breathing stretch frames, WebP export), `pack_extras.py` (extended library manifests), `land_sheet.py` (per-land visual QC contact sheets), `measure_frame_scales.py` (computes per-frame size-lock multipliers into `public/sprites/frame-scales.json` and mirrors to `godot/assets/sprites/frame-scales.json` so all 67 animals hold constant visual size across animation frames).
 - **Godot**: `godot_blinks.py` (an animal's standing picture with only its eyes shut, `shut_01.webp`; needs scipy), `godot_land_pieces.py` (lifts a land's moving pieces whole out of its painting and paints in behind them; needs scipy), `godot_land_bits.py` (swaps moving pictures that were drawn by code for cut-outs of the paintings, or takes them out; needs scipy), `godot_land_layers.py` (mends the painting, sway and sky of all 15 maps; `--check` finds plants that tear, `--note` tells the game's tests what was taken out; needs scipy), `godot_land_water.py` (makes water and falls slide with the painting's own pixels, and keeps stems and rocks out of it; needs scipy), `godot_land_gears.py` (Tinker Canyon only: turns its painted gears; needs scipy), run in that order, `godot_edges.py` (finishes Albert's wing and Sal's outline, which their frame cut off; run after `godot_blinks.py`). `patches/town.png` is the mill behind its sails, painted by code.
 - **Runner Scripts**: `queue_natives.sh`, `repack.ps1`, `reroll.ps1`, `ship_animal.sh`, `ship_extras.ps1`, `ship_natives.ps1`.
 
@@ -15,6 +15,9 @@ Active local ComfyUI character animation, world map extension, extended gesture 
 - **Baked-In Orphan Branches in Prompts (Superseded 2026-12-10)**: Replaced floating branch clauses for `palette`, `zen`, `pixel`, and `echo` in `cast.py` with prop-free feet/seated descriptions (and explicit single curled tail for `pixel`) so perches come from world scenery rather than floating sprite cutouts.
 
 ## Progress Log
+
+### 2026-12-29
+- Added `measure_frame_scales.py` and generated `public/sprites/frame-scales.json` (mirrored identically to `godot/assets/sprites/frame-scales.json`, 67/67 animals compensated, 1,249 frame entries clamped to `[0.78, 1.38]`) plus `public/sprites/jungle/river_stage_base.webp` and `prop_river_log.webp` (synced to Godot) for Seesaw River's live pivoting painted wooden plank.
 
 ### 2026-12-27
 - Water now runs three to four times as fast (12 map pixels a second in rivers against 3.4), and `godot_land_gears.py` turns the canyon's eight gears again, with the painting's own metal, light, hubs, grass and dust. Change on the screen against the first version, before and now: Jungle trail 69% and 83%, wetlands 57% and 68%, Polar Ice 63% and 85%, canyon 39% and 82%. A patch-by-patch fill behind the gears left red blocks, so the ground behind them is blended from between the painted teeth.

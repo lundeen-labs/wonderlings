@@ -56,6 +56,13 @@ export type PieceSkin =
   | "monkey"
   | "stone"
   | "shell"
+  | "date"
+  | "pinecone"
+  | "pod"
+  | "snowball"
+  | "star_crystal"
+  | "lantern"
+  | "raindrop"
   | "shelly"
   | "otto"
   | "inky"
@@ -100,36 +107,96 @@ function reefMarker(activity: Activity): PieceSkin {
 }
 
 /**
- * The concrete ask of an item played outside the Jungle (Coral Reef), in its guide's sound and words.
- * Input: an activity with a `place`. Returns undefined when the item has no open place (a Jungle item).
+ * Place-specific story prompts keyed explicitly by `activity.place`, so Jungle (`balance_bay`),
+ * Mountains (`snow_lodge`), Savanna (`baobab_bridge`, `waterhole`), Sky (`kite_ridge`), Polar
+ * (`aurora_pond`), Desert (`oasis`), and Reef (`shell_beach`, `kelp_forest`) never cross-contaminate.
  */
 function placeStory(activity: Activity, level: CpaLevel = "concrete"): Story | undefined {
   const guide = placeGuide(activity);
   if (guide === undefined) return undefined;
   const area = jungleAreaStory(activity, guide, level);
   if (area) return area; // Zen's and Sage's own words
-  const otters = guide.sprite === "otto"; // Kelp Forest's raft of otters; else Shell Beach's shells
+  const p = activity.place;
   switch (activity.type) {
     case "number_line_jump": {
-      const take = activity.start - activity.target;
-      return otters
-        ? { ask: `${guide.sound} ${activity.start} otters float on the raft. ${take} swim away. Hop me back ${take}. How many stay?`, icon: "🦦", prop: "otto", pieces: "hops" }
-        : { ask: `${guide.sound} The waves took ${take} of my ${activity.start} shells. Hop me back ${take}. How many are left?`, icon: "🐚", prop: "shelly", pieces: "hops" };
+      if (p === "kite_ridge") {
+        return { ask: `${guide.sound} Follow the kite string from ${activity.start} to ${activity.target}!`, icon: "🪁", prop: "lantern", pieces: "units" };
+      }
+      if (p === "aurora_pond") {
+        return { ask: `${guide.sound} Glide along the aurora ice from ${activity.start} to ${activity.target}!`, icon: "❄️", prop: "snowball", pieces: "hops" };
+      }
+      if (p === "kelp_forest") {
+        const diff = activity.target - activity.start;
+        if (diff < 0) {
+          const take = -diff;
+          return { ask: `${guide.sound} ${activity.start} otters float on the raft. ${take} swim away. Hop me back ${take}. How many stay?`, icon: "🦦", prop: "otto", pieces: "hops" };
+        }
+        return { ask: `${guide.sound} Hop me forward from ${activity.start} to ${activity.target} bubbles!`, icon: "🫧", prop: "otto", pieces: "hops" };
+      }
+      if (p === "shell_beach") {
+        const diff = activity.target - activity.start;
+        if (diff < 0) {
+          const take = -diff;
+          return { ask: `${guide.sound} The waves took ${take} of my ${activity.start} ${plural(activity.start, "shell", "shells")}. Hop me back ${take}. How many are left?`, icon: "🐚", prop: "shelly", pieces: "hops" };
+        }
+        return { ask: `${guide.sound} Hop me along the clams from ${activity.start} to ${activity.target}!`, icon: "🐚", prop: "shelly", pieces: "hops" };
+      }
+      return undefined; // Jungle number lines use the default handler below
     }
     case "balance_equation": {
-      const shown = activity.missing === "right" ? activity.left : activity.right;
-      const [whole, part] = typeof shown === "number" ? [shown, 0] : [shown.left, shown.right];
-      return { ask: `${guide.sound} I had ${whole} shells. ${part} ${plural(part, "is", "are")} in my shell. Put the rest on the empty side to level the clam!`, icon: "🐚", prop: "shell", pieces: "shells" };
+      if (isBalanceTrueFalse(activity)) {
+        if (p === "snow_lodge") return { ask: `${guide.sound} Are both sides of the alpine seesaw the same?`, icon: "❄️", prop: "snowball", pieces: "snowballs" };
+        if (p === "baobab_bridge") return { ask: `${guide.sound} Are both sides of the baobab seesaw the same?`, icon: "🌳", prop: "pod", pieces: "pods" };
+        if (p === "shell_beach") return { ask: `${guide.sound} Are both sides of my clam seesaw the same?`, icon: "🐚", prop: "shell", pieces: "shells" };
+        return { ask: `${guide.sound} A puzzle for us! Are both sides of the log seesaw the same?`, icon: "🪨", prop: "stone", pieces: "stones" };
+      }
+      if (p === "shell_beach") {
+        const shown = activity.missing === "right" ? activity.left : activity.right;
+        const [whole, part] = typeof shown === "number" ? [shown, 0] : [shown.left, shown.right];
+        return {
+          ask: part > 0
+            ? `${guide.sound} I had ${whole} ${plural(whole, "shell", "shells")}. ${part} ${plural(part, "is", "are")} in my clam. Put the rest on the empty side to level the clam!`
+            : `${guide.sound} Put ${plural(whole, "shell", "shells")} on the empty clam until both sides match ${whole}!`,
+          icon: "🐚",
+          prop: "shell",
+          pieces: "shells",
+        };
+      }
+      if (p === "snow_lodge") return { ask: `${guide.sound} Add snowballs to the empty side until the alpine seesaw is level!`, icon: "❄️", prop: "snowball", pieces: "snowballs" };
+      if (p === "baobab_bridge") return { ask: `${guide.sound} Add baobab pods to the empty side until the seesaw is level!`, icon: "🌳", prop: "pod", pieces: "pods" };
+      return { ask: `${guide.sound} A puzzle for us! Put river stones on the log seesaw until both sides are level!`, icon: "🪨", prop: "stone", pieces: "stones" };
     }
     case "fact_recall": {
-      const [a, , b] = activity.fact;
-      if (activity.skills.includes("subtraction.missing_addend")) {
-        return { ask: `${guide.sound} There were ${a} otters. ${b} are still here. Count on from ${b} to ${a}. How many swam away?`, icon: "🦦", prop: "otto", pieces: "numbers" };
+      const [a, op, b] = activity.fact;
+      const opWord = op === "+" ? "plus" : op === "-" ? "minus" : op === "*" ? "times" : "divided by";
+      if (p === "waterhole") {
+        return { ask: `${guide.sound} What is ${a} ${opWord} ${b}?`, icon: "💧", prop: "stone", pieces: "numbers" };
       }
-      return { ask: `${guide.sound} What is ${a} minus ${b}?`, icon: otters ? "🦦" : "🐚", prop: otters ? "otto" : "shell", pieces: "numbers" };
+      if (p === "kelp_forest") {
+        if (activity.skills.includes("subtraction.missing_addend")) {
+          return { ask: `${guide.sound} There were ${a} otters. ${b} are still here. Count on from ${b} to ${a}. How many swam away?`, icon: "🦦", prop: "otto", pieces: "numbers" };
+        }
+        return { ask: `${guide.sound} What is ${a} ${opWord} ${b}?`, icon: "🫧", prop: "otto", pieces: "numbers" };
+      }
+      return undefined;
+    }
+    case "compare_quantity": {
+      if (p === "oasis") {
+        return { ask: `${guide.sound} Two oasis piles of palm dates! Which side has more, or are they the same?`, icon: "🌴", prop: "date", pieces: "palm dates" };
+      }
+      return undefined;
+    }
+    case "base_ten_compose": {
+      if (p === "switchback_trail") {
+        return { ask: `${guide.sound} Build ${activity.value} with hundreds, tens, and ones trail blocks.`, icon: "⛰️", prop: "stone", pieces: "trail blocks" };
+      }
+      if (p === "moon_garden") {
+        return { ask: `${guide.sound} Build ${activity.value} with ones, tenths, and hundredths star crystals.`, icon: "🌙", prop: "star_crystal", pieces: "star crystals" };
+      }
+      return undefined;
     }
     default:
-      return undefined; // the reef plays only these three boards
+      return undefined;
   }
 }
 
@@ -151,7 +218,7 @@ export function storyFor(activity: Activity, level: CpaLevel = "concrete"): Stor
   switch (activity.type) {
     case "ten_frame_build": {
       const n = activity.target;
-      if (n > 10) {
+      if (n > 10 && activity.place !== "number_meadow") {
         return {
           ask: `Let's fill my crates with ${n} bamboo shoots together. Ten bamboo shoots fill one crate.`,
           icon: "🎋",
@@ -276,7 +343,12 @@ export function skinFor(activity: Activity, kind: string, _tier: SceneTier = "co
   if (kind === "rod") return "bamboo";
   const theme = numberLineTheme(activity);
   if (kind === "marker") return theme === "tide" || theme === "kelp" ? reefMarker(activity) : theme === "pond" ? "frog" : "beaker";
-  if (kind === "weight") return placeGuide(activity) ? "shell" : "stone"; // Shell Beach's clam holds shells
+  if (kind === "weight") {
+    if (activity.place === "shell_beach") return "shell";
+    if (activity.place === "snow_lodge") return "snowball";
+    if (activity.place === "baobab_bridge") return "pod";
+    return "stone";
+  }
   return "plain";
 }
 
@@ -291,6 +363,13 @@ const SKIN_NOUN: Record<Exclude<PieceSkin, TreetopSkin>, string> = {
   monkey: "little monkey",
   stone: "stone",
   shell: "shell",
+  date: "palm date",
+  pinecone: "pinecone",
+  pod: "baobab pod",
+  snowball: "snowball",
+  star_crystal: "star crystal",
+  lantern: "sky lantern",
+  raindrop: "cloud puff",
   shelly: "Shelly the hermit crab",
   otto: "Otto the sea otter",
   inky: "Inky the octopus",
@@ -344,18 +423,26 @@ export function praiseFor(activity: Activity, firstTry: boolean, level: CpaLevel
   switch (activity.type) {
     case "ten_frame_build": {
       const n = activity.target;
-      if (n > 10) return `${lead}You filled the crates with ${n} bamboo shoots, one at a time!`;
+      if (n > 10 && activity.place !== "number_meadow") return `${lead}You filled the crates with ${n} bamboo shoots, one at a time!`;
       return `${lead}You put in ${n} ${plural(n, "banana", "bananas")}, one at a time!`;
     }
     case "make_ten":
       return `${lead}${activity.addend} and ${10 - activity.addend} make 10!`;
     case "number_line_jump":
       switch (numberLineTheme(activity)) {
+        case "sky":
+          return `${lead}You measured to ${activity.target} along the kite line!`;
+        case "polar":
+          return `${lead}You glided along the aurora ice to ${activity.target}!`;
         case "tide":
         case "kelp": {
-          const take = activity.start - activity.target;
-          const noun = reefMarker(activity) === "otto" ? plural(activity.target, "otter stays", "otters stay") : plural(activity.target, "shell is", "shells are");
-          return `${lead}${activity.start} take away ${take} is ${activity.target}. ${activity.target} ${noun}!`;
+          const diff = activity.target - activity.start;
+          if (diff < 0) {
+            const take = -diff;
+            const noun = reefMarker(activity) === "otto" ? plural(activity.target, "otter stays", "otters stay") : plural(activity.target, "shell is", "shells are");
+            return `${lead}${activity.start} take away ${take} is ${activity.target}. ${activity.target} ${noun}!`;
+          }
+          return `${lead}You hopped from ${activity.start} to ${activity.target}!`;
         }
         case "bed":
           return `${lead}${activity.start} take away ${activity.start - activity.target} leaves ${activity.target} ${plural(activity.target, "monkey", "monkeys")} on the bed!`;
@@ -373,7 +460,9 @@ export function praiseFor(activity: Activity, firstTry: boolean, level: CpaLevel
     }
     case "balance_equation":
       if (isBalanceTrueFalse(activity)) return `${lead}You checked both sides carefully!`;
-      if (placeGuide(activity)) return `${lead}Both sides are ${balanceValue(activity)}. The clam is level!`; // Shell Beach's clam seesaw
+      if (activity.place === "shell_beach") return `${lead}Both sides are ${balanceValue(activity)}. The clam is level!`;
+      if (activity.place === "snow_lodge") return `${lead}Both sides are ${balanceValue(activity)}. The alpine seesaw is level!`;
+      if (activity.place === "baobab_bridge") return `${lead}Both sides are ${balanceValue(activity)}. The baobab seesaw is level!`;
       return `${lead}Both sides are ${balanceValue(activity)}. The seesaw is level!`;
     case "compare_quantity":
       return `${lead}You looked carefully at ${activity.a} and ${activity.b}!`;
@@ -381,16 +470,11 @@ export function praiseFor(activity: Activity, firstTry: boolean, level: CpaLevel
       const [a, op, b] = activity.fact;
       return `${lead}${a} ${op} ${b} = ${applyOp(a, op, b)}!`;
     }
-    case "number_path":
-      return pearlPathPraise(activity, lead, "concrete");
+    case "number_path": return pearlPathPraise(activity, lead, "concrete");
     case "bar_model":
-    case "add_three":
-      return gardenPraise(activity, lead);
-    case "number_bond":
-      return bondPraise(activity, lead);
-    case "quick_look":
-      return lookPraise(activity, lead);
-    default:
-      return praiseExtraFor(activity, lead, level);
+    case "add_three": return gardenPraise(activity, lead);
+    case "number_bond": return bondPraise(activity, lead);
+    case "quick_look": return lookPraise(activity, lead);
+    default: return praiseExtraFor(activity, lead, level);
   }
 }

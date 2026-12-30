@@ -23,26 +23,13 @@ interface Box {
   h: number;
 }
 
-/** Beaker's woven basket: a wicker frame with a rope rim, holding the ten-frame's cells. */
+/** Beaker's open stage tray: translucent timber rim seated straight on Banana Grove's painted wooden platform. */
 export function BasketFrame({ x, y, w, h }: Box) {
-  const strands = Math.floor(w / 14);
   return (
     <g data-board="basket">
-      <rect x={x} y={y + 4} width={w} height={h} rx={22} fill={INK} opacity={0.18} />
-      <rect x={x} y={y} width={w} height={h} rx={22} fill={WICKER} stroke={INK} strokeWidth={4} />
-      {/* the weave: upright canes with a woven band every other row */}
-      <g stroke={WICKER_DARK} strokeWidth={2.2} opacity={0.55}>
-        {Array.from({ length: strands }, (_, i) => (
-          <line key={i} x1={x + 10 + i * 14} y1={y + 6} x2={x + 10 + i * 14} y2={y + h - 6} />
-        ))}
-      </g>
-      <g stroke={PALETTE.peach} strokeWidth={5} opacity={0.6} strokeDasharray="10 4">
-        {Array.from({ length: Math.floor(h / 18) }, (_, i) => (
-          <line key={i} x1={x + 8} y1={y + 12 + i * 18} x2={x + w - 8} y2={y + 12 + i * 18} />
-        ))}
-      </g>
-      {/* the rope rim */}
-      <rect x={x + 3} y={y + 3} width={w - 6} height={h - 6} rx={19} fill="none" stroke={PALETTE.bark} strokeWidth={4} strokeDasharray="6 3" />
+      <rect x={x} y={y + 4} width={w} height={h} rx={22} fill={INK} opacity={0.14} />
+      <rect x={x} y={y} width={w} height={h} rx={22} fill={WICKER} fillOpacity={0.28} stroke="#5B3A1E" strokeWidth={4} />
+      <rect x={x + 4} y={y + 4} width={w - 8} height={h - 8} rx={18} fill="none" stroke={PALETTE.bark} strokeOpacity={0.55} strokeWidth={2.5} strokeDasharray="8 4" />
     </g>
   );
 }
@@ -74,39 +61,42 @@ export function CrateFrame({ x, y, w, h }: Box) {
   );
 }
 
-/** Rhythm's raft on Lily Pond: bamboo poles lashed together, floating on a ring of water. */
+/**
+ * Lily Pond's ten-frame seated DIRECTLY on the giant painted lily pad (`pond_01.webp`):
+ * no opaque floating blue oval or bamboo raft hiding the real lily pad underneath.
+ */
 export function RaftFrame({ x, y, w, h }: Box) {
-  const poles = 5;
-  const pole = (h - 8) / poles;
+  const midX = x + w / 2;
+  const midY = y + h / 2;
   return (
     <g data-board="raft">
-      <ellipse cx={x + w / 2} cy={y + h / 2 + 6} rx={w / 2 + 22} ry={h / 2 + 18} fill={PALETTE.sky} opacity={0.55} />
-      <path
-        d={`M ${x - 10} ${y + h + 12} q 24 -8 48 0 t 48 0 M ${x + w - 80} ${y + h + 14} q 24 -8 48 0 t 48 0`}
-        stroke="#FFFFFF"
-        strokeWidth={3}
-        fill="none"
-        strokeLinecap="round"
+      <rect
+        x={x}
+        y={y}
+        width={w}
+        height={h}
+        rx={28}
+        fill="#E6FAF0"
+        fillOpacity={0.18}
+        stroke="#265D4B"
+        strokeWidth={3.5}
       />
-      {Array.from({ length: poles }, (_, i) => (
-        <rect
-          key={i}
-          x={x}
-          y={y + 4 + i * pole}
-          width={w}
-          height={pole - 1}
-          rx={pole / 2}
-          fill={i % 2 === 0 ? PALETTE.mint : "#BDEBD8"}
-          stroke={INK}
-          strokeWidth={2.4}
-        />
-      ))}
-      {/* twine lashings */}
-      <g stroke={PALETTE.bark} strokeWidth={4} strokeLinecap="round">
-        {[x + 18, x + w / 2, x + w - 18].map((lx) => (
-          <line key={lx} x1={lx} y1={y + 1} x2={lx} y2={y + h - 1} />
-        ))}
+      <g stroke="#265D4B" strokeWidth={1.8} opacity={0.28} strokeLinecap="round">
+        <line x1={x + 16} y1={midY} x2={x + w - 16} y2={midY} />
+        <line x1={midX} y1={y + 12} x2={midX} y2={y + h - 12} />
       </g>
+      <rect
+        x={x + 5}
+        y={y + 5}
+        width={w - 10}
+        height={h - 10}
+        rx={23}
+        fill="none"
+        stroke="#FFFFFF"
+        strokeOpacity={0.65}
+        strokeWidth={2}
+        strokeDasharray="10 6"
+      />
     </g>
   );
 }
@@ -201,17 +191,7 @@ export function MonkeyBed({ cx, y, onBed, fell, still }: { cx: number; y: number
   );
 }
 
-/** The river and its bank under the seesaw. */
-export function RiverBed({ width, floorY }: { width: number; floorY: number }) {
-  return (
-    <g data-board="river">
-      <rect x={0} y={floorY - 4} width={width} height={22} rx={11} fill={PALETTE.aqua} opacity={0.75} />
-      <path d={`M 14 ${floorY + 6} q 16 -5 32 0 t 32 0 M ${width - 90} ${floorY + 8} q 16 -5 32 0 t 32 0`} stroke="#FFFFFF" strokeWidth={2.5} fill="none" strokeLinecap="round" />
-    </g>
-  );
-}
-
-/** The boulder the log seesaw pivots on: a lumpy river rock, narrow at the top where the log rests. */
+/** The boulder the alpine/baobab/clam seesaw pivots on. */
 export function Boulder({ cx, top, bottom, halfWidth }: { cx: number; top: number; bottom: number; halfWidth: number }) {
   const w = halfWidth;
   const h = bottom - top;
@@ -244,73 +224,6 @@ export function LogBeam({ cx, cy, half, thick }: { cx: number; cy: number; half:
       {[cx - half - 12, cx + half + 12].map((ex) => (
         <ellipse key={ex} cx={ex} cy={cy} rx={4} ry={h / 2} fill={PALETTE.peach} stroke={INK} strokeWidth={2} />
       ))}
-    </g>
-  );
-}
-
-/** A woven pan hanging from the log on two ropes. */
-export function WovenPan({ x, top, panY, halfWidth, height }: { x: number; top: number; panY: number; halfWidth: number; height: number }) {
-  return (
-    <g>
-      <path d={`M ${x} ${top} L ${x - halfWidth + 6} ${panY} M ${x} ${top} L ${x + halfWidth - 6} ${panY}`} stroke={PALETTE.bark} strokeWidth={2.4} />
-      <path
-        d={`M ${x - halfWidth} ${panY} L ${x + halfWidth} ${panY} L ${x + halfWidth - 8} ${panY + height} L ${x - halfWidth + 8} ${panY + height} Z`}
-        fill={WICKER}
-        stroke={INK}
-        strokeWidth={2.6}
-        strokeLinejoin="round"
-      />
-      <line x1={x - halfWidth + 4} y1={panY + height / 2} x2={x + halfWidth - 4} y2={panY + height / 2} stroke={WICKER_DARK} strokeWidth={2} strokeDasharray="5 3" />
-    </g>
-  );
-}
-
-/**
- * Pixel the Chameleon, perched on the middle of the seesaw log: head toward the left end, curled
- * tail toward the right. His front half wears the left side's colour and his back half the right
- * side's, and when both sides weigh the same he turns one colour from nose to tail (turquoise), the
- * spec's colour-changing problem solver. The words under the board ("balanced", "needs more", "too
- * many") and their icons say the same thing, so the colour is never the only cue.
- */
-export function PixelOnLog({ cx, cy, balanced, uid }: { cx: number; cy: number; balanced: boolean; uid: string }) {
-  const front = balanced ? PALETTE.turquoise : PALETTE.orange;
-  const back = balanced ? PALETTE.turquoise : PALETTE.purple;
-  const grad = `pixel-skin-${uid}`;
-  // Drawn on a 120 by 60 board standing on the log at (cx, cy).
-  const x = cx - 60;
-  const y = cy - 52;
-  return (
-    <g data-testid="pixel-on-log" data-balanced={balanced ? "true" : "false"} transform={`translate(${x} ${y})`}>
-      <defs>
-        <linearGradient id={grad} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0.42" stopColor={front} />
-          <stop offset="0.58" stopColor={back} />
-        </linearGradient>
-      </defs>
-      {/* the curled tail */}
-      <path d="M 88 40 C 108 40, 116 26, 108 16 C 100 8, 88 14, 92 22 C 95 28, 102 24, 100 20" fill="none" stroke={INK} strokeWidth={10} strokeLinecap="round" />
-      <path d="M 88 40 C 108 40, 116 26, 108 16 C 100 8, 88 14, 92 22 C 95 28, 102 24, 100 20" fill="none" stroke={back} strokeWidth={5.5} strokeLinecap="round" />
-      {/* legs gripping the log */}
-      <g stroke={INK} strokeWidth={7} strokeLinecap="round">
-        <path d="M 40 42 L 36 52" />
-        <path d="M 74 42 L 78 52" />
-      </g>
-      <g stroke={front} strokeWidth={3.5} strokeLinecap="round">
-        <path d="M 40 42 L 36 52" />
-      </g>
-      <g stroke={back} strokeWidth={3.5} strokeLinecap="round">
-        <path d="M 74 42 L 78 52" />
-      </g>
-      {/* the body with its crest */}
-      <path d="M 22 36 C 26 14, 76 8, 92 30 C 96 40, 88 46, 70 46 L 34 46 C 24 46, 20 42, 22 36 Z" fill={`url(#${grad})`} stroke={INK} strokeWidth={3} strokeLinejoin="round" />
-      <path d="M 36 18 q 5 -7 10 0 q 5 -7 10 0 q 5 -7 10 0 q 5 -7 10 0" fill="none" stroke={INK} strokeWidth={2} strokeLinejoin="round" opacity={0.55} />
-      <path d="M 40 32 q 8 4 16 0 M 60 30 q 8 4 16 0" fill="none" stroke="#FFFFFF" strokeWidth={2.5} strokeLinecap="round" opacity={0.6} />
-      {/* the head, with Pixel's big swivel eye and a smile */}
-      <path d="M 26 40 C 10 42, 2 34, 4 26 C 6 16, 18 12, 30 18 C 34 24, 34 34, 26 40 Z" fill={front} stroke={INK} strokeWidth={3} strokeLinejoin="round" />
-      <circle cx={18} cy={24} r={8} fill="#FFFFFF" stroke={INK} strokeWidth={2.5} />
-      <circle cx={16} cy={24} r={3.6} fill={INK} />
-      <circle cx={14.8} cy={22.6} r={1.2} fill="#FFFFFF" />
-      <path d="M 6 32 q 7 5 14 2" stroke={INK} strokeWidth={2} fill="none" strokeLinecap="round" />
     </g>
   );
 }

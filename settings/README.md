@@ -22,6 +22,9 @@ interface Settings { calmMode: boolean; reducedMotion: boolean; audio: boolean }
 
 ## Progress Log
 
+### 2026-12-29
+- Mounted Echo the Parrot (`data-testid="settings-echo"`, `data-animal="echo"`) beside the Sound switch in `SettingsView.tsx` so all 67 cast animals are live inside the app.
+
 ### 2026-12-28
 - Updated `DEFAULT_SETTINGS.playMotion` and schema fallback in `settings.ts` to `false` so operating-system `prefers-reduced-motion` is honored by default while keeping the opt-in "Play animations" switch on reduced-motion devices (`settings.test.ts`, `SettingsView.test.tsx`).
 

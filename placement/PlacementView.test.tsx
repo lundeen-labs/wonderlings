@@ -70,8 +70,7 @@ describe("PlacementView — the silent warm-up", () => {
     setup();
     expect(screen.getByRole("heading", { name: "Warm-up with Newton" })).toBeInTheDocument();
     const host = screen.getByTestId("companion");
-    expect(host).not.toHaveAttribute("data-animal"); // no guide drawn while a child plays (SHOW_PLAY_GUIDES off): words and voice only
-    expect(host.querySelector("[data-animal]")).toBeNull(); // no character drawn
+    expect(host).toHaveAttribute("data-animal", "newton");
     expect(host).toHaveAttribute("data-state", "welcome");
     expect(host).toHaveTextContent("Hello, I'm Newton!");
     expect(screen.getByTestId("placement-start")).toHaveTextContent("Let's play");

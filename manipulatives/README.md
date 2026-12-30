@@ -117,6 +117,11 @@ no two manipulatives share mutable geometry.
 
 ## Progress Log
 
+### 2026-12-29
+- Added vertical flex wrappers in `BaseTenBlocks.tsx` / `NumberBond.tsx` (compact narrow `bond-count` pill) and responsive Seesaw River padding in `BalanceScale.tsx` aligned with `river_stage_base.webp`'s mossy boulder posts (paired with `balance_equation` in `WIDE_BOARDS`).
+- Upgraded Seesaw River in `BalanceScale.tsx` to pivot the real painted wooden log plank (`prop_river_log.webp`) directly over `river_stage_base.webp`'s mossy boulder fulcrum with painted river stone weights, removing duplicate generic SVG seesaw/boulder/river-bed/wicker-pan/PixelOnLog art (and removing wrong PixelOnLog overlays from `snow`/`baobab`).
+- Upgraded all remaining spatial and standalone boards (`BarModel`, `AddThree`, `PatternStrip`, `SortBins`, `Counters`, `NumberLine`, `BaseTenBlocks`, `MakeTen`, `FactRecall`, `ClockTime`, `ShapeForge`, `ArrayGrid`, `FractionBar`, `CoinTray`, `CoordinateGrid`, `RhymeMatch`, `SyllableDrum`, `SoundSort`, `SoundBoxes`, `WordBuild`, `SentenceBuild`, `ScienceLab`, `ScienceSort`) to translucent `activitySurfaceStyle(...)` environment overlays; fixed `digraph_docks` container copy to `"dock crate"`.
+
 ### 2026-12-28
 - Fixed `ClockTime.tsx` visual/accessibility defects from screenshot review (shortened hour/minute hands to clear numerals, added high-contrast pill backing on `Hour`/`Minute` legend, and replaced spoiling `read`-mode `aria-label`); fixed Biome a11y rules across `ArrayGrid.tsx`, `BoardConfetti.tsx`, `ClockTime.tsx`, `CoinTray.tsx`, `CoordinateGrid.tsx`, `FactRecall.tsx`, and `NumberLine.tsx`.
 - Added `RhymeMatch.tsx`, `SyllableDrum.tsx`, `SoundSort.tsx`, `SoundBoxes.tsx`, `WordBuild.tsx`, `SentenceBuild.tsx`, `ScienceLab.tsx`, and `ScienceSort.tsx` with co-located Vitest suites covering PK–Grade 5 reading and science inquiry mechanics (`choice`, `count`, `sequence`, `sort`, `simRun`), semantic `<fieldset>` groups, Okabe-Ito color+shape+text coding, zero-microphone tap-to-hear `speakText`, and `reducedMotion`/`calmMode` gating.

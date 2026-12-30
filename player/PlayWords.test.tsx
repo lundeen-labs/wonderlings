@@ -33,13 +33,13 @@ function words(hint: React.ReactNode | null) {
   );
 }
 
-describe("PlayWords with SHOW_PLAY_GUIDES on", () => {
-  it("draws the place's guide as the say-again button and Newton beside the hint", () => {
+describe("PlayWords — clean replay icon without duplicate character heads", () => {
+  it("renders the replay icon button and hint text cleanly (the full host stands in StageHost)", () => {
     render(words(<p>Count each bunch.</p>));
     const again = screen.getByTestId("say-again");
-    expect(again).toHaveAttribute("data-animal", "beaker"); // its tap plays the guide's sting
-    expect(again.querySelector('[data-testid="character"][data-animal="beaker"]')).not.toBeNull();
-    expect(screen.getByTestId("hint-area")).toHaveAttribute("data-animal", "newton");
-    expect(screen.getByTestId("hint-guide").querySelector('[data-animal="newton"]')).not.toBeNull();
+    expect(again.querySelector("svg")).not.toBeNull();
+    expect(again.querySelector('[data-testid="character"]')).toBeNull();
+    expect(screen.getByTestId("hint-area")).toHaveTextContent("Count each bunch.");
+    expect(screen.queryByTestId("hint-guide")).not.toBeInTheDocument();
   });
 });

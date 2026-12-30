@@ -10,6 +10,7 @@ import { useState } from "react";
 import type { Activity } from "../core/types";
 import type { RendererProps } from "../player/kernel";
 import { speakText } from "../audio/narration";
+import { activitySurfaceStyle } from "../game/environment/EnvironmentSurface";
 import DoneButton from "../game/DoneButton";
 
 type SortSpec = Extract<Activity, { type: "sound_sort" }>;
@@ -89,22 +90,23 @@ export default function SoundSort({
       data-mode={activity.mode}
       className="mx-auto flex w-full max-w-3xl flex-col gap-4 px-2 py-2"
     >
-      <div className="rounded-[22px] border-[3px] border-jg-ink bg-white px-4 py-2 text-center shadow-[0_4px_0_var(--color-jg-ink)]">
+      <div className="rounded-[22px] border-[3px] px-4 py-2 text-center shadow-[0_4px_0_var(--color-jg-ink)]" style={activitySurfaceStyle(activity)}>
         <p className="text-sm font-bold text-jg-ink/80">{MODE_LABELS[activity.mode]}</p>
         <p className="text-lg font-black text-jg-ink">
           {selectedId
-            ? `Tap a sound pool for "${byId.get(selectedId)?.word ?? ""}"`
-            : "Tap a word, then tap its sound pool"}
+            ? `Tap a ${activity.place === "digraph_docks" ? "dock crate" : "sound pool"} for "${byId.get(selectedId)?.word ?? ""}"`
+            : `Tap a word, then tap its ${activity.place === "digraph_docks" ? "dock crate" : "sound pool"}`}
         </p>
       </div>
 
       <fieldset
         aria-label="Words to sort"
         data-testid="sound-sort-tray"
-        className="m-0 flex min-h-20 min-w-0 flex-wrap items-center justify-center gap-2 rounded-[22px] border-[3px] border-dashed border-jg-ink/60 bg-white/90 p-3"
+        className="m-0 flex min-h-20 min-w-0 flex-wrap items-center justify-center gap-2 rounded-[22px] border-[3px] border-dashed p-3"
+        style={activitySurfaceStyle(activity)}
       >
         {unplaced.length === 0 ? (
-          <p className="text-base font-bold text-jg-ink/70">All words placed in pools</p>
+          <p className="text-base font-bold text-jg-ink/70">All words placed</p>
         ) : (
           unplaced.map((item) => {
             const active = selectedId === item.id;

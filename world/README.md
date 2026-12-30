@@ -13,6 +13,9 @@ Continent-scale World map and individual Land screens connecting all 14 lands vi
 
 ## Progress Log
 
+### 2026-12-29
+- Removed `pose.scaleX`/`pose.scaleY` scaling from `LandPainting.tsx` so outer-land guides maintain a constant visual size during idle, hover, and autonomous actions.
+
 ### 2026-12-28
 - Fixed `WorldView.tsx` visual defects from screenshot review: replaced stretched starry-band SVG with crisp circular dots, aligned portrait starry-band width to the full column track (`1 / total`), and word-fitted portrait land titles so `"Wonderlings Jungle"` never clips at `360×640`.
 - Added compact grade-band badges (`PK–K`, `G1`..`G5`) to every land tile in `WorldView.tsx` and compact grade pills (`PK`, `K`, `G1`..`G5` via `gradeBadgeLabel`) to `LandPainting.tsx` (`LandStation`) and `LandView.tsx` (`AreaCard`). Removed `"being painted"` dead copy across `LandView.tsx` and `LandPainting.tsx` now that all 14 lands and 64 places are open (`WorldView.test.tsx`, `LandView.test.tsx`, `state.test.ts`).

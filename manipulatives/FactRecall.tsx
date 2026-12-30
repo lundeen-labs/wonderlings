@@ -26,7 +26,7 @@ export interface FactRecallProps extends RendererProps {
 }
 
 function TokenArt({ look, r }: { look: NumberLook; r: number }) {
-  if (look === "clam" || look === "bubble") {
+  if (look === "clam" || look === "bubble" || look === "stone") {
     return (
       <svg width={r * 2} height={r * 2} viewBox="0 0 100 100" overflow="visible" aria-hidden="true">
         <NumberShapeArt look={look} />

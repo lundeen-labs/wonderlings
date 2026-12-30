@@ -36,6 +36,9 @@ Transitioned to active multi-land shell (`App.tsx`, `App.test.tsx`, `session.ts`
 
 ## Progress Log
 
+### 2026-12-29
+- Wired `<PlaceBackdrop>` for activity, empty, and round-complete views in `App.tsx` so every one of the 64 open places plays over its own painted landmark environment.
+
 ### 2026-12-28
 - Removed static `content/index.ts` import from `session.ts` and lazy-loaded `ActivityPlayer` (prefetched inside `rendererLoaders.ts`) plus `placement/boot.ts` in `App.tsx`, dropping the app entry chunk to `171,843 B` gzipped (`90%` of the unchanged `191,350 B` budget). Fixed Biome a11y semantics on `RoundCompleteCard.tsx` (`<output>` / `<fieldset>`).
 - Updated `session.ts` and `session.test.ts`: lazy land content loading via `loadLandContent` / `getLandContentSync`, strict exact-place single-activity filtering (`item.place === regionId && item.type === place.activityType`), `intraPlaceSkills` prerequisite enforcement under `bypassLocks`, aligned `bktParamsFor(activity)` (`0.5` for balance `judge: true`, `1/3` for 3-way compare, `0.1` constructed) across `updateBkt`/`selectNextItem`/`Attempt.predicted`, smart stretch rotation, and 5-item visit round API (`roundIndex`, `roundSize`, `roundComplete`, `startNextRound`).

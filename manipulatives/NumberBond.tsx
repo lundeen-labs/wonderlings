@@ -70,7 +70,7 @@ function NumberBondBoard({
       : `The whole is ${bond.whole}. One part is ${bond.parts[0]}.`;
 
   return (
-    <>
+    <div className="flex flex-col">
       <p data-testid="bond-known" className="sr-only">
         {known}
       </p>
@@ -88,17 +88,17 @@ function NumberBondBoard({
         decor={<BondBoard circles={circles} placed={placed} pictorial={false} />}
         decorBounds={{ x: 0, y: 0, w: BOND_W, h: BOND_H }}
       />
-      <div className="flex flex-wrap items-end justify-center gap-x-6">
+      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 pt-1 sm:items-end sm:gap-x-6">
         <p
           data-testid="bond-count"
           aria-live="polite"
-          className="m-0 mb-3 flex w-fit items-center justify-center gap-2 rounded-full border-[3px] border-jg-ink bg-white px-5 py-1 text-xl font-black text-jg-ink"
+          className="m-0 flex w-fit items-center justify-center gap-1.5 rounded-full border-[3px] border-jg-ink bg-white px-3 py-0.5 text-sm font-black text-jg-ink sm:mb-3 sm:gap-2 sm:px-5 sm:py-1 sm:text-xl"
         >
           <span aria-hidden="true">🥥</span>
           {placed} {placed === 1 ? things.slice(0, -1) : things} in {missing === "whole" ? "the hammock" : "the nest"}
         </p>
         <DoneButton testId="bond-done" onClick={interaction.touched || !onUntouchedDone ? interaction.commit : onUntouchedDone} disabled={celebrating} />
       </div>
-    </>
+    </div>
   );
 }

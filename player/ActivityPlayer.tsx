@@ -16,7 +16,9 @@ import { narrationDurationMs, speakPrompt, speakText, stopSpeaking } from "../au
 import { PropIcon } from "../game/art";
 import { Character, STATE_DURATION_MS, useCharacterDirector } from "../game/characters";
 import { usePoseOnly } from "../game/characters/motionGate";
-import { guideFor, HINT_GUIDE, MILESTONE, regionOf } from "../game/guides";
+import { StageHost } from "../game/environment/StageHost";
+import { guideFor, MILESTONE, regionOf } from "../game/guides";
+import { placeThemeFor } from "../game/placeThemes";
 import { praiseFor, storyFor } from "../game/story";
 import { CONCRETE_NOUN } from "../game/storyExtra";
 import { openPlaceById } from "../story/lands";
@@ -93,7 +95,7 @@ export function celebrationState(firstTry: boolean, mastered: boolean): Celebrat
  * Boards that need the screen's whole width (ten pearls to a string, the bar model's long rooms, two ten-frames side by side): on a sideways phone their words sit in
  * the top band beside the Map and sound buttons rather than in a column beside the board.
  */
-const WIDE_BOARDS: ReadonlySet<Activity["type"]> = new Set<Activity["type"]>(["number_path", "bar_model", "add_three"]);
+const WIDE_BOARDS: ReadonlySet<Activity["type"]> = new Set<Activity["type"]>(["number_path", "bar_model", "add_three", "balance_equation"]);
 
 /** Boards laid out as plain HTML and answered by taps only: `FitToBox` may shrink these to their box. */
 const TAP_BOARDS: ReadonlySet<Activity["type"]> = new Set<Activity["type"]>(["compare_quantity", "fact_recall", "quick_look"]);
@@ -140,18 +142,18 @@ export function ActivityPlayer({
 
   const region = regionOf(activity);
   const guide = guideFor(activity);
+  const placeTheme = placeThemeFor(activity);
   const inJungle = activity.place === undefined || openPlaceById(activity.place)?.land.id === "jungle";
-  const hintVoice = inJungle ? HINT_GUIDE : guide;
+  // Every animal hosts, speaks hints, and cheers in its own voice (no Newton hijack inside other places).
+  const hintVoice = guide;
+  // Suppress StageHost only when the active animal itself IS the hopping piece on the board.
+  const guideIsBoardPiece = SHOW_PLAY_GUIDES && ((activity.type === "number_path" && guide === "inky") || (activity.type === "number_line_jump" && (activity.unit ?? "ones") === "ones" && (guide === "rhythm" || guide === "beaker" || guide === "shelly" || guide === "otto")));
+  const showStageHost = SHOW_PLAY_GUIDES && !guideIsBoardPiece;
   const speakLine = useCallback((text: string) => { void speakText(text, hintVoice); }, [hintVoice]);
   const speak = audioEnabled ? speakLine : undefined;
-
-  // Mastery is predicted from the model as it stands before this answer.
   const masteredByRef = useRef(masteredBy);
   masteredByRef.current = masteredBy;
-  const celebrationFor = useCallback(
-    (firstTry: boolean) => celebrationState(firstTry, firstTry && (masteredByRef.current?.(true) ?? false)),
-    [],
-  );
+  const celebrationFor = useCallback((firstTry: boolean) => celebrationState(firstTry, firstTry && (masteredByRef.current?.(true) ?? false)), []);
 
   // The CPA level on screen, for the words spoken (set below, once it is known this render).
   const levelRef = useRef<CpaLevel>(activity.cpa);
@@ -457,8 +459,26 @@ export function ActivityPlayer({
         />
       </div>
 
-      {/* The board fills the room left below (or beside) the words. */}
-      <div className={`relative flex min-h-0 min-w-0 flex-1 flex-col pt-2 ${wideBoard ? "short:pt-0" : "short:pt-1"}`}>
+      {/* The board and its live grounded host share a clean non-overlapping flex row. */}
+      <div
+        className={`relative flex min-h-0 min-w-0 flex-1 items-stretch gap-2 pt-2 ${
+          wideBoard ? "short:pt-0" : "short:pt-1"
+        }`}
+      >
+        {showStageHost && placeTheme.hostSide === "left" && (
+          <div className="relative z-10 flex shrink-0 items-end pb-2">
+            <StageHost
+              animal={guide}
+              state={director.state}
+              pulse={director.pulse}
+              speaking={speaking}
+              calm={calmMode}
+              reducedMotion={reducedMotion}
+              side="left"
+              onTap={sayAskAgain}
+            />
+          </div>
+        )}
         <BoardFitContext.Provider value={boardRef}>
           <div
             ref={boardRef}
@@ -466,7 +486,7 @@ export function ActivityPlayer({
             data-celebrating={celebrating ? "true" : undefined}
             inert={celebrating}
             // No frame and no glow: the pieces sit straight on the place's stage in the scene.
-            className={`relative min-h-0 flex-1 ${nudging ? "board-nudge" : ""}`}
+            className={`relative min-h-0 min-w-0 flex-1 ${nudging ? "board-nudge" : ""}`}
           >
             <FitToBox enabled={TAP_BOARDS.has(activity.type) || cpaLevel === "abstract"}>
               <Renderer
@@ -485,9 +505,23 @@ export function ActivityPlayer({
             </FitToBox>
           </div>
         </BoardFitContext.Provider>
+        {showStageHost && placeTheme.hostSide === "right" && (
+          <div className="relative z-10 flex shrink-0 items-end pb-2">
+            <StageHost
+              animal={guide}
+              state={director.state}
+              pulse={director.pulse}
+              speaking={speaking}
+              calm={calmMode}
+              reducedMotion={reducedMotion}
+              side="right"
+              onTap={sayAskAgain}
+            />
+          </div>
+        )}
 
-        {/* A mastered skill in the Jungle: Journey the Butterfly flies in to celebrate growth (only with guides drawn). */}
-        {inJungle && SHOW_PLAY_GUIDES && phase.name === "celebrating" && won === "celebrate3" && (
+        {/* A mastered skill in any land: Journey the Butterfly flies in to celebrate growth. */}
+        {SHOW_PLAY_GUIDES && phase.name === "celebrating" && won === "celebrate3" && (
           <div aria-hidden="true" data-testid="journey" data-animal={MILESTONE} className="pointer-events-none absolute right-[4%] top-0 z-30">
             <div className={motion ? "journey-flight" : undefined}>
               <Character animal={MILESTONE} state="celebrate3" size={120} reducedMotion={reducedMotion} calm={calmMode} />

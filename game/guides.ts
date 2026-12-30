@@ -143,6 +143,8 @@ export type BoardTheme =
   | "river"
   | "tide"
   | "kelp"
+  | "sky"
+  | "polar"
   | "clam"
   | "pearls"
   | "garden"
@@ -164,37 +166,38 @@ export type BoardTheme =
  * Grove, Beaker swings vine to vine counting on, and counting back is Five Little Monkeys Jumping
  * on the Bed (one falls off each hop back, and the bed shows how many are still jumping).
  */
-export type NumberLineTheme = "pond" | "vines" | "bed" | "tide" | "kelp"; // "tide": Shelly hops clam to clam; "kelp": Otto hops bubble to bubble
+export type NumberLineTheme = "pond" | "vines" | "bed" | "tide" | "kelp" | "sky" | "polar"; // per-place number line art
 
 export function numberLineTheme(activity: Activity): NumberLineTheme {
   if (activity.type !== "number_line_jump") return "pond";
-  const reef = placeGuide(activity)?.sprite; // the Coral Reef: the place's guide hops along the sandbar
-  if (reef !== undefined) return reef === "otto" ? "kelp" : "tide";
+  if (activity.place === "shell_beach") return "tide";
+  if (activity.place === "kelp_forest") return "kelp";
+  if (activity.place === "kite_ridge") return "sky";
+  if (activity.place === "aurora_pond") return "polar";
+  if (activity.place === "fact_forest") return "pond";
+  if (activity.place === "number_meadow") return (activity.step ?? activity.target - activity.start) < 0 ? "bed" : "vines";
   if (regionOf(activity) === "fact_forest") return "pond";
   return (activity.step ?? activity.target - activity.start) < 0 ? "bed" : "vines";
 }
 
 /**
- * The board for an activity: Beaker's woven banana basket, Atlas's nut crates (teen ten-frames),
- * Rhythm's coconut raft, the lily pads on the pond log, the bamboo and nut mats on Tower Cliffs, and
- * the log seesaw on Seesaw River.
+ * The board for an activity: explicitly keyed by `activity.place` so Jungle places tagged with
+ * `place: "balance_bay"` (or Mountains/Savanna seesaws) never leak into Coral Reef's clam board.
  */
 export function boardThemeFor(activity: Activity): BoardTheme {
-  if (placeGuide(activity)) {
-    if (activity.type === "number_line_jump") return numberLineTheme(activity); // clams on the sandbar, or bubbles in the kelp
-    if (activity.type === "balance_equation") return "clam"; // the clam seesaw on the sand
+  if (activity.type === "number_line_jump") return numberLineTheme(activity);
+  if (activity.type === "balance_equation") {
+    if (activity.place === "shell_beach") return "clam";
+    return "river";
   }
   switch (activity.type) {
     case "ten_frame_build":
+      if (activity.place === "number_meadow") return activity.layout === "chain" ? "chain" : "basket";
       return activity.target > 10 ? "crate" : activity.layout === "chain" ? "chain" : "basket";
     case "make_ten":
       return "raft";
-    case "number_line_jump":
-      return numberLineTheme(activity);
     case "base_ten_compose":
       return "cliff";
-    case "balance_equation":
-      return "river";
     case "compare_quantity":
     case "fact_recall":
       return "basket";

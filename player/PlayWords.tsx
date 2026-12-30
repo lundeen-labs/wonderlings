@@ -14,8 +14,8 @@
  * the hint, as before; with it off (the default) there is no character figure here at all.
  */
 import { type ReactNode, type RefObject, useEffect, useState } from "react";
-import { NUDGE_FIRST_MS, NUDGE_REPEAT_MS, NUDGE_SHOW_MS, SHOW_PLAY_GUIDES } from "../core/constants";
-import { type AnimalId, Character, type CharacterState } from "../game/characters";
+import { NUDGE_FIRST_MS, NUDGE_REPEAT_MS, NUDGE_SHOW_MS } from "../core/constants";
+import type { AnimalId, CharacterState } from "../game/characters";
 import { TAP_ME_LINE } from "./guideTalk";
 
 export interface PlayWordsProps {
@@ -93,6 +93,13 @@ export function PlayWords(props: PlayWordsProps) {
     return () => clearTimeout(id);
   }, [nudging]);
 
+  // The live StageHost renders the active place's own animal grounded beside the board (avoiding duplicate tiny heads here).
+  void guide;
+  void hintGuide;
+  void guideState;
+  void pulse;
+  void reducedMotion;
+  void calm;
   const replaced = praise !== null || hint !== null; // the task's words make room for the hint or the praise
   const size = compact ? 52 : 64; // a big round target, never under 44 px
   return (
@@ -103,17 +110,12 @@ export function PlayWords(props: PlayWordsProps) {
       <button
         type="button"
         data-testid="say-again"
-        data-animal={SHOW_PLAY_GUIDES ? guide : undefined} // a drawn guide plays its sting when tapped
         aria-label="Hear what to do again"
         onClick={onSayAsk}
-        className={`${nudging && motion ? "soft-pulse " : ""}flex shrink-0 cursor-pointer items-center justify-center rounded-full border-[3px] ${nudging ? "border-jg-golden ring-4 ring-jg-golden" : "border-jg-ink"} ${SHOW_PLAY_GUIDES ? "bg-transparent p-0" : "bg-white"} text-jg-ink shadow-[0_3px_0_var(--color-jg-ink)] transition-transform duration-100 hover:scale-105 active:scale-95`}
+        className={`${nudging && motion ? "soft-pulse " : ""}flex shrink-0 cursor-pointer items-center justify-center rounded-full border-[3px] ${nudging ? "border-jg-golden ring-4 ring-jg-golden" : "border-jg-ink"} bg-white text-jg-ink shadow-[0_3px_0_var(--color-jg-ink)] transition-transform duration-100 hover:scale-105 active:scale-95`}
         style={{ width: size, height: size }}
       >
-        {SHOW_PLAY_GUIDES ? (
-          <Character animal={guide} state={nudging ? "attention" : guideState} pulse={pulse} size={size} reducedMotion={reducedMotion} calm={calm} />
-        ) : (
-          <SayAgainIcon />
-        )}
+        <SayAgainIcon />
       </button>
       {nudging && (
         <output data-testid="guide-nudge" className="sr-only">
@@ -130,7 +132,7 @@ export function PlayWords(props: PlayWordsProps) {
           className={
             replaced
               ? "sr-only"
-              : `m-0 rounded-[20px] border-[3px] border-jg-ink bg-white px-3 py-1.5 font-black leading-snug text-jg-ink ${speaking ? "outline outline-4 outline-jg-golden" : ""}`
+              : `m-0 rounded-[20px] border-[3px] border-jg-ink bg-white/90 px-3 py-1.5 font-black leading-snug text-jg-ink backdrop-blur-sm ${speaking ? "outline outline-4 outline-jg-golden" : ""}`
           }
         >
           {ask}
@@ -139,14 +141,8 @@ export function PlayWords(props: PlayWordsProps) {
         {praise === null && hint !== null && (
           <div
             data-testid="hint-area"
-            data-animal={SHOW_PLAY_GUIDES ? hintGuide : undefined}
             className={`${motion ? "bubble-pop " : ""}flex flex-col gap-2 ${compact ? "play-words-compact" : ""}`}
           >
-            {SHOW_PLAY_GUIDES && (
-              <span aria-hidden="true" data-testid="hint-guide" className="block self-start">
-                <Character animal={hintGuide} state="idle" pulse={pulse} size={compact ? 48 : 64} reducedMotion={reducedMotion} calm={calm} />
-              </span>
-            )}
             {hint}
           </div>
         )}

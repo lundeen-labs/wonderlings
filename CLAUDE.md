@@ -170,6 +170,8 @@ Every agent working on Wonderlings MUST consult and implement the researched des
 - **Pre-K through Grade 5 scope (`PK`, `K`, `1`, `2`, `3`, `4`, `5`)**: All curriculum planning, skill graphs, content generators, and world progression cover Pre-K through Grade 5.
 - **Visible grade-level progression**: Every land and area acts as a clear grade-level progression with visible grade badges (`PK`, `K`, `1`, `2`, `3`, `4`, `5`).
 - **Strict 1-Animal = 1-Signature-Activity-Type**: Every animal explicitly runs ONLY its single assigned activity type and never switches boards or appears on another animal's play screen.
+- **Environment-as-Teaching-Tool**: Painted land and close-up environments serve directly as the teaching surface and manipulative mechanism (for example, Seesaw River's painted wooden log plank pivoting over its mossy boulder fulcrum, translucent habitat slots and boards over painted lilies, trays, cliffs, and outer-land landmarks, and pre-rendered item sprites). Never paint duplicate generic seesaws, boulders, beds, or opaque boxes over painted landmarks.
+- **All 67 Animals Visible & Constant Size**: Every cast animal (64 place hosts across 14 open lands + 3 companions: Newton, Journey, and Echo) stays visibly rendered in its rightful screen and hint voice without cross-place hijacks. Animals keep a constant visual size while moving or animating (zero CSS/React hover/focus/pose `scale(...)` transforms and per-frame size-lock normalization from `public/sprites/frame-scales.json`).
 - **All commit messages include `[skip ci]`**: Every commit message, including merge commits, must include `[skip ci]`.
 
 ## Visualize every explanation

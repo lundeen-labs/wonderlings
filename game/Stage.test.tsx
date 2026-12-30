@@ -255,7 +255,7 @@ describe("Stage — pictorial tier", () => {
     expect(screen.getByTestId("dom-mirror")).toHaveAttribute("data-tier", "pictorial");
     const nodes = screen.getAllByTestId("entity-node");
     expect(nodes.every((n) => /^banana \d+$/.test(n.getAttribute("aria-label") ?? ""))).toBe(true);
-    expect(nodes[0].querySelectorAll("path").length).toBeGreaterThan(0);
+    expect(nodes[0].querySelectorAll("path, image").length).toBeGreaterThan(0);
     expect(container.querySelectorAll('[data-board="basket"]')).toHaveLength(1);
     for (const n of nodes) expect(n.tagName).toBe("BUTTON");
   });
@@ -266,7 +266,7 @@ describe("Stage — pictorial tier", () => {
     expect(screen.getByTestId("ten-frame")).toHaveAttribute("data-tier", "pictorial");
     const nodes = screen.getAllByTestId("entity-node");
     expect(nodes.every((n) => /^banana \d+$/.test(n.getAttribute("aria-label") ?? ""))).toBe(true);
-    expect(nodes[0].querySelectorAll("path").length).toBeGreaterThan(0);
+    expect(nodes[0].querySelectorAll("path, image").length).toBeGreaterThan(0);
     expect(container.querySelectorAll('[data-board="basket"]')).toHaveLength(2);
     expect(container.querySelectorAll('[data-board="chain"]')).toHaveLength(0);
   });

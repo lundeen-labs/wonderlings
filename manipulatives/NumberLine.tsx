@@ -16,6 +16,7 @@ import DoneButton from "../game/DoneButton";
 import AbstractPad from "./AbstractPad";
 import BoardConfetti from "./BoardConfetti";
 import { MonkeyBed, PondLog, Sandbar, VineRope } from "../game/boards";
+import { activitySurfaceStyle } from "../game/environment/EnvironmentSurface";
 import { numberLineTheme, placeGuide } from "../game/guides";
 import { usePoseOnly } from "../game/characters/motionGate";
 
@@ -99,18 +100,19 @@ function ScaledNumberLineBoard({
   const span = w - pad * 2;
   const xOf = (i: number) => pad + (i / count) * span;
   const currentVal = ticks[idx] ?? spec.start;
+  const surface = activitySurfaceStyle(spec);
 
   return (
     <div data-testid="scaled-number-line" data-unit={unit} className="flex flex-col items-center gap-4 px-2 pb-2 text-[#2B2340]">
       <BoardConfetti celebrating={celebrating} bigCelebration={bigCelebration} reducedMotion={reducedMotion} calmMode={calmMode} />
 
-      <div className="rounded-2xl border-[3px] border-[#2B2340] bg-[#FFF07A] px-5 py-1.5 text-xl font-black tabular-nums">
+      <div className="rounded-2xl border-[3px] border-[#2B2340] bg-[#FFF07A]/90 px-5 py-1.5 text-xl font-black tabular-nums backdrop-blur-sm">
         {unit === "length"
           ? `Measure to ${spec.target}`
           : `Move to ${formatTick(Math.round(spec.target / stepVal), spec.target)}`}
       </div>
 
-      <div className="w-full max-w-2xl overflow-x-auto rounded-3xl border-[3px] border-[#2B2340] bg-white p-3">
+      <div className="w-full max-w-2xl overflow-x-auto rounded-3xl border-[3px] p-3" style={surface}>
         {/* biome-ignore lint/a11y/useSemanticElements: interactive SVG number line cannot use HTML <fieldset> */}
         <svg
           viewBox={`0 0 ${w} 130`}

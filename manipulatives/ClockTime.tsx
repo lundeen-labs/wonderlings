@@ -11,6 +11,7 @@ import type { Activity } from "../core/types";
 import type { RendererProps } from "../player/kernel";
 import DoneButton from "../game/DoneButton";
 import BoardConfetti from "./BoardConfetti";
+import { activitySurfaceStyle } from "../game/environment/EnvironmentSurface";
 
 type ClockSpec = Extract<Activity, { type: "clock_time" }>;
 
@@ -246,7 +247,7 @@ export default function ClockTime({
 
       {spec.mode === "elapsed" ? (
         <div className="flex flex-wrap items-center justify-center gap-4">
-          <div className="flex flex-col items-center gap-1 rounded-3xl border-[3px] border-[#2B2340] bg-white p-3">
+          <div className="flex flex-col items-center gap-1 rounded-3xl border-[3px] p-3" style={activitySurfaceStyle(spec)}>
             <span className="text-sm font-black uppercase tracking-wide text-[#0072B2]">Start</span>
             <AnalogFace
               hour={spec.hour}
@@ -260,7 +261,7 @@ export default function ClockTime({
           <span aria-hidden="true" className="text-3xl font-black text-[#0072B2]">
             →
           </span>
-          <div className="flex flex-col items-center gap-1 rounded-3xl border-[3px] border-[#2B2340] bg-white p-3">
+          <div className="flex flex-col items-center gap-1 rounded-3xl border-[3px] p-3" style={activitySurfaceStyle(spec)}>
             <span className="text-sm font-black uppercase tracking-wide text-[#009E73]">End</span>
             <AnalogFace
               hour={endHour}
@@ -322,7 +323,8 @@ export default function ClockTime({
           <div
             data-testid="clock-readout"
             aria-live="polite"
-            className="rounded-2xl border-[3px] border-[#2B2340] bg-white px-6 py-2 text-4xl font-black tabular-nums"
+            className="rounded-2xl border-[3px] px-6 py-2 text-4xl font-black tabular-nums"
+            style={activitySurfaceStyle(spec)}
           >
             {formatTime(hour, minute)}
           </div>

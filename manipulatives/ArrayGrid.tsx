@@ -8,6 +8,7 @@ import type { Activity } from "../core/types";
 import type { RendererProps } from "../player/kernel";
 import DoneButton from "../game/DoneButton";
 import BoardConfetti from "./BoardConfetti";
+import { activitySurfaceStyle } from "../game/environment/EnvironmentSurface";
 
 type ArraySpec = Extract<Activity, { type: "array_grid" }>;
 
@@ -137,7 +138,7 @@ export default function ArrayGrid({
         calmMode={calmMode}
       />
 
-      <div className="rounded-2xl border-[3px] border-[#2B2340] bg-white px-4 py-1.5 text-lg font-black">
+      <div className="rounded-2xl border-[3px] px-4 py-1.5 text-lg font-black" style={activitySurfaceStyle(spec)}>
         {spec.mode === "volume"
           ? `${spec.rows} × ${spec.cols} × ${layers} layers`
           : spec.mode === "perimeter"
@@ -148,7 +149,7 @@ export default function ArrayGrid({
       </div>
 
       {spec.mode === "volume" ? (
-        <div className="flex flex-col items-center gap-2 rounded-3xl border-[3px] border-[#2B2340] bg-white p-3">
+        <div className="flex flex-col items-center gap-2 rounded-3xl border-[3px] p-3" style={activitySurfaceStyle(spec)}>
           <IsometricVolume rows={spec.rows} cols={spec.cols} layers={layers} visibleLayers={visibleLayers} />
           <div className="flex items-center gap-2">
             <button
@@ -179,7 +180,8 @@ export default function ArrayGrid({
       ) : (
         <div className="flex flex-col items-center gap-2">
           <div
-            className={`relative rounded-2xl bg-white p-3 ${spec.mode === "perimeter" ? "border-[6px] border-[#E69F00]" : "border-[3px] border-[#2B2340]"} ${hasHint ? "ring-4 ring-dashed ring-[#E69F00]" : ""} ${hasHint && motion ? "hint-ring-pulse" : ""}`}
+            className={`relative rounded-2xl p-3 ${spec.mode === "perimeter" ? "border-[6px] border-[#E69F00]" : "border-[3px] border-[#2B2340]"} ${hasHint ? "ring-4 ring-dashed ring-[#E69F00]" : ""} ${hasHint && motion ? "hint-ring-pulse" : ""}`}
+            style={activitySurfaceStyle(spec)}
           >
             {spec.mode === "perimeter" && (
               <div className="mb-1 text-center text-sm font-black text-[#0072B2]">

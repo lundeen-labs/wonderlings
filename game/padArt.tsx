@@ -6,7 +6,6 @@
  */
 
 import type { Activity } from "../core/types";
-import { placeGuide } from "./guides";
 import { PALETTE } from "./palette";
 
 const INK = PALETTE.ink;
@@ -16,12 +15,11 @@ export type NumberLook = "lily" | "clam" | "bubble" | "coconut" | "stone" | "pla
 
 /** The look of an activity's numbers: the reef's place, else Lily Pond's lily pads for the Jungle's facts. */
 export function numberLookFor(activity: Activity): NumberLook {
-  const guide = placeGuide(activity)?.sprite; // the guide of a place outside the Jungle
-  if (guide === "shelly") return "clam"; // Shell Beach
-  if (guide === "otto") return "bubble"; // Kelp Forest
-  if (guide === "zen") return "coconut"; // Hammock Hollow
-  if (guide === "sage") return "stone"; // Jaguar Rocks
-  if (guide === undefined && activity.type === "fact_recall") return "lily"; // Rhythm's facts at Lily Pond
+  if (activity.place === "shell_beach") return "clam";
+  if (activity.place === "kelp_forest") return "bubble";
+  if (activity.place === "hammock_hollow") return "coconut";
+  if (activity.place === "jaguar_rocks") return "stone";
+  if (activity.place === "fact_forest" || (activity.place === undefined && activity.type === "fact_recall")) return "lily";
   return "plain";
 }
 

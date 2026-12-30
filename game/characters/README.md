@@ -5,7 +5,7 @@ Manages character identities, land-to-cast mappings, frame schedules, extended s
 ## Inventory
 
 - **Core Definitions**: `types.ts`, `roster.ts`, `land-cast.json`, `index.ts`
-- **Animation & Variants**: `clock.ts`, `director.ts`, `sprites.ts`, `extras.ts`, `motionGate.ts`, `confetti.ts`, `Character.tsx`
+- **Animation & Variants**: `clock.ts`, `director.ts`, `sprites.ts`, `extras.ts`, `motionGate.ts`, `confetti.ts`, `frameScale.ts`, `frameScale.test.ts`, `Character.tsx`
 - **Decoded Frame Cache**: `registry.ts`, `registry.test.ts` (`MAX_HELD_FRAMES = 256` O(1) LRU bitmap retention via `createFrameCache`, `deleteWhere`, `releasePrefix`, and cancellable ref-counted `createPrefetchScheduler`)
 - **Stories & Parity Tests**: `backstory.ts`, `backstories/`, `roster.test.ts`, `director.test.ts`, `extras.test.ts`, `Character.test.tsx`
 
@@ -19,6 +19,9 @@ Manages character identities, land-to-cast mappings, frame schedules, extended s
 - **Hardcoded Cadence Literals in `extras.test.ts` (Superseded 2026-12-28)**: Replaced hardcoded `4000`/`9000` ms gesture-slot literals with imports of `GESTURE_FIRST_MS` and `GESTURE_EVERY_MS` from `sprites.ts` so tests stay aligned with calm cadence tuning.
 
 ## Progress Log
+
+### 2026-12-29
+- Added `frameScale.ts` / `frameScale.test.ts` and wired per-frame size-lock normalization from `public/sprites/frame-scales.json` into `Character.tsx` (`transformOrigin: "50% 93%"`) so all 67 animals hold constant visual size across idle, welcome, hint, and celebrate frames.
 
 ### 2026-12-28
 - Calmed idle animal cadence across maps: slowed `IDLE_LOOP_MS` (`2000 -> 3400` ms in `types.ts`), idle gestures (`GESTURE_FIRST_MS` `4s -> 14s`, `GESTURE_EVERY_MS` `9s -> 28s` in `sprites.ts`), blinks (`BLINK_GAPS_MS` `[4.2, 5.1, 4.6, 5.6]` s), and `livelyExpressionAt` (`Character.tsx`: single brief smile every `14s` instead of 3 switches every `3.4s`).

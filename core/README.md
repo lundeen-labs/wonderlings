@@ -13,6 +13,9 @@ Shared types and constants. No dependencies on other domains.
 
 ## Progress Log
 
+### 2026-12-29
+- Turned `SHOW_PLAY_GUIDES` on in `constants.ts` so every place's own host animal stays visible beside its painted teaching surface during play, with zero cross-place hijacks.
+
 ### 2026-12-28
 - Removed unused `balanceSideValue` export from `balance.ts` (knip clean) and updated `barKey()` in `garden.ts` to compute `difference`, `larger`, and `smaller` compare targets matching `player/kernel.ts`.
 - Added `GradeLevel` (PK–5) and 4-tier `CpaLevel` (`concrete | bridge | pictorial | abstract`) in `types.ts`.

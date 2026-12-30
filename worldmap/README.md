@@ -28,6 +28,7 @@ The jungle behind it renders through `game/environment`'s WebGL2 `LivingPainting
 ## Progress Log
 
 ### 2026-12-29
+- Removed `scale(1.06)` focus transform and `pose.scaleX`/`pose.scaleY` scaling from `MapStation.tsx` so every guide stays constant visual size while moving or focused.
 - Cleared the foreground moss patch overlapping Pixel's right leg and foot at Seesaw River in `fg_map_landscape_wide.webp` (synced identically to Godot) while keeping the Lily Pond foreground rim intact so Pixel stands cleanly on top of the painted mossy rock.
 
 ### 2026-12-28

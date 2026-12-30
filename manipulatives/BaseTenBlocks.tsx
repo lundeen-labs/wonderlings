@@ -21,6 +21,7 @@ import Stage from "../game/Stage";
 import DoneButton from "../game/DoneButton";
 import AbstractPad from "./AbstractPad";
 import BoardConfetti from "./BoardConfetti";
+import { activitySurfaceStyle } from "../game/environment/EnvironmentSurface";
 
 const SNAP_ALIASES = { "place-value-mat": [TENS_ZONE, ONES_ZONE] } as const;
 
@@ -65,11 +66,12 @@ function HundredsBoard({
   const [tens, setTens] = useState(0);
   const [ones, setOnes] = useState(0);
   const total = hundreds * 100 + tens * 10 + ones;
+  const surface = activitySurfaceStyle(spec);
 
   return (
     <div data-testid="baseten-hundreds" className="flex flex-col items-center gap-4 px-2 pb-2 text-[#2B2340]">
       <BoardConfetti celebrating={celebrating} bigCelebration={bigCelebration} reducedMotion={reducedMotion} calmMode={calmMode} />
-      <div className="rounded-2xl border-[3px] border-[#2B2340] bg-[#FFF07A] px-5 py-2 text-2xl font-black tabular-nums">
+      <div className="rounded-2xl border-[3px] border-[#2B2340] bg-[#FFF07A]/90 px-5 py-2 text-2xl font-black tabular-nums backdrop-blur-sm">
         Build {spec.value}
       </div>
       <div className="grid w-full max-w-xl grid-cols-3 gap-3">
@@ -78,7 +80,7 @@ function HundredsBoard({
           { label: "Tens", count: tens, set: setTens, max: 10, color: "#E69F00", test: "tens", shape: "h-12 w-4 rounded-sm border-2 border-[#2B2340]" },
           { label: "Ones", count: ones, set: setOnes, max: 10, color: "#009E73", test: "ones", shape: "h-5 w-5 rounded-sm border-2 border-[#2B2340]" },
         ].map((col) => (
-          <div key={col.test} className="flex flex-col items-center gap-2 rounded-3xl border-[3px] border-[#2B2340] bg-white p-3">
+          <div key={col.test} className="flex flex-col items-center gap-2 rounded-3xl border-[3px] p-3" style={surface}>
             <span className="text-base font-black">{col.label}</span>
             <div className="flex min-h-16 flex-wrap items-center justify-center gap-1">
               {Array.from({ length: col.count }, (_, i) => (
@@ -137,11 +139,12 @@ function DecimalsBoard({
   const [tenths, setTenths] = useState(0);
   const [hundredths, setHundredths] = useState(0);
   const total = (ones + tenths * 0.1 + hundredths * 0.01).toFixed(2);
+  const surface = activitySurfaceStyle(spec);
 
   return (
     <div data-testid="baseten-decimals" className="flex flex-col items-center gap-4 px-2 pb-2 text-[#2B2340]">
       <BoardConfetti celebrating={celebrating} bigCelebration={bigCelebration} reducedMotion={reducedMotion} calmMode={calmMode} />
-      <div className="rounded-2xl border-[3px] border-[#2B2340] bg-[#FFF07A] px-5 py-2 text-2xl font-black tabular-nums">
+      <div className="rounded-2xl border-[3px] border-[#2B2340] bg-[#FFF07A]/90 px-5 py-2 text-2xl font-black tabular-nums backdrop-blur-sm">
         Build {spec.value}
       </div>
       <div className="grid w-full max-w-xl grid-cols-3 gap-3">
@@ -150,7 +153,7 @@ function DecimalsBoard({
           { label: "Tenths (0.1)", count: tenths, set: setTenths, max: 10, color: "#56B4E9", test: "tenths", shape: "h-12 w-3.5 rounded-sm border-2 border-[#2B2340]" },
           { label: "Hundredths (0.01)", count: hundredths, set: setHundredths, max: 10, color: "#E69F00", test: "hundredths", shape: "h-4 w-4 rounded-sm border-2 border-[#2B2340]" },
         ].map((col) => (
-          <div key={col.test} className="flex flex-col items-center gap-2 rounded-3xl border-[3px] border-[#2B2340] bg-white p-3">
+          <div key={col.test} className="flex flex-col items-center gap-2 rounded-3xl border-[3px] p-3" style={surface}>
             <span className="text-center text-sm font-black">{col.label}</span>
             <div className="flex min-h-16 flex-wrap items-center justify-center gap-1">
               {Array.from({ length: col.count }, (_, i) => (
@@ -236,7 +239,7 @@ function BaseTenBoard({
   }, [scene, version, tier]);
 
   return (
-    <>
+    <div className="flex flex-col">
       <BoardConfetti celebrating={celebrating} bigCelebration={bigCelebration} reducedMotion={reducedMotion} calmMode={calmMode} />
       <Stage
         interaction={interaction}
@@ -254,6 +257,6 @@ function BaseTenBoard({
         decorBounds={unitHomesBounds()}
       />
       <DoneButton testId="baseten-done" onClick={interaction.touched || !onUntouchedDone ? interaction.commit : onUntouchedDone} disabled={celebrating} />
-    </>
+    </div>
   );
 }

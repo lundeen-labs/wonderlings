@@ -13,6 +13,7 @@ import { useState } from "react";
 import type { Activity } from "../core/types";
 import type { RendererProps } from "../player/kernel";
 import { speakText } from "../audio/narration";
+import { activitySurfaceStyle } from "../game/environment/EnvironmentSurface";
 
 type RhymeSpec = Extract<Activity, { type: "rhyme_match" }>;
 
@@ -115,8 +116,8 @@ export default function RhymeMatch({
     >
       {/* Clue card with illustrated SVG + tap-to-hear speaker */}
       <div
-        className="flex w-full items-center justify-between gap-3 rounded-[26px] border-[3px] border-jg-ink bg-white px-4 py-3 shadow-[0_5px_0_var(--color-jg-ink)]"
-        style={{ borderTopWidth: 8, borderTopColor: meta.accent }}
+        className="flex w-full items-center justify-between gap-3 rounded-[26px] border-[3px] px-4 py-3 shadow-[0_5px_0_var(--color-jg-ink)]"
+        style={activitySurfaceStyle(activity, { borderTopWidth: 8, borderTopColor: meta.accent })}
       >
         <div className="flex min-w-0 items-center gap-3">
           <ClueArtwork mode={activity.mode} cue={activity.cue} />

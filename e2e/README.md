@@ -9,6 +9,9 @@ Browser-level Playwright specifications verifying play flows, responsive phone/t
 
 ## Progress Log
 
+### 2026-12-29
+- Updated `no-cover.spec.ts` to confirm the active place's grounded guide figure stays visible (`>= 1`) across all 8 responsive sizes while still never covering any control or overlapping the words column and board.
+
 ### 2026-12-28
 - Added `gameplay-mechanics.spec.ts` verifying all 14 open lands with PK–G5 grade-band badges (zero `"being painted"` marks) and representative Math, Reading, and Science areas (`balance_bay`, `kelp_forest`, `sundial_peak`, `sunset_tent`, `summit_market`, `comet_slide`, `rhyme_rocks`, `drum_ledge`, `box_bridge`, `push_park`) render each animal's exact signature activity type with zero console/CSP errors and zero viewport overlaps at `360×640` and `1280×800`; updated `mobile-layout.spec.ts` to opt into `reducedMotion: "no-preference"` for the moving-land WebGL2 test now that `settings.playMotion` defaults to `false`.
 - Added `mobile-layout.spec.ts` enforcing 0 overlaps / 0 off-screen / 0 blocked taps across all 6 viewports (`360x640` through `1280x800`), painted Coral Reef maps, and `data-motion-engine="godot-webgl2"` activation on Jungle Trail and Tinker Canyon; updated `a11y.spec.ts`, `features.spec.ts`, `physics.spec.ts`, `privacy.spec.ts`, and `helpers.ts` after removing Free play, Jungle Friends, and My Journal from the home screen.

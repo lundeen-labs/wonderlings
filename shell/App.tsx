@@ -37,7 +37,7 @@ import { setMasterVolume } from "../audio/volume";
 import { playSfx, previewSound, setAudioView, setSoundPrefs, soundscapeOn } from "../audio/sound"; // music and effects in every land
 import WorldMapView from "../worldmap/WorldMapView";
 import { FriendshipMoment } from "../rewards/FriendshipMoment";
-import { JungleBackdrop, type JungleVariant, REGION_VARIANT } from "../game/environment";
+import { JungleBackdrop, type JungleVariant, PlaceBackdrop, REGION_VARIANT } from "../game/environment";
 import { HostSpeech, jungleButton, useTapWiggle } from "../game/environment/ui";
 import { InstallAppButton } from "../game/InstallAppButton";
 import { needsPlacement } from "../placement/boot";
@@ -56,7 +56,7 @@ import { ALL_AREAS_OPEN, AUDIO_FEATURE_ENABLED, SHOW_PLAY_GUIDES } from "../core
 import { masteredSkills } from "../story/progress"; // the skills at or above the mastery bar, for the grown-ups' World key
 import { HOME_LAND } from "../world/graph"; // the Jungle, where the child starts
 import { BiomePainting, OKABE_ITO, tint } from "../world/pieces"; // a land's painting and the World map's sea colours
-import { landMap, landMapUrl } from "../world/landMaps"; // whether a land has its painted map, and its painting
+import { landMap } from "../world/landMaps"; // whether a land has its painted map
 import { openPlaceById } from "../story/lands"; // a place outside the Jungle, for its land's painting
 import { landIsBuilt } from "../world/state"; // whether a land has anything to play yet
 import { TripFade } from "../world/Trip"; // the fade between lands
@@ -682,15 +682,20 @@ export default function App() {
 
   if (view === "activity") {
     const picked = choices.background !== undefined; // the child chose a background in My Jungle
-    // The play screen stands in the child's chosen background when there is one, else in its place's own painting.
+    // Every place renders its own painted landmark backdrop (Jungle Trail close-ups, Canopy zoomed habitats,
+    // and Lands 2–14 zoomed landmarks) unless the child explicitly picked a custom background in My Jungle.
     const variant = picked ? undefined : (regionId && REGION_VARIANT[regionId]) || "journey";
-    // A place in another land (the Coral Reef) stands on that land's painting instead of the jungle path.
-    const awayLand = !picked && regionId && !REGION_VARIANT[regionId] ? openPlaceById(regionId)?.land.id : undefined;
-    const awayBackdrop =
-      awayLand && landMap(awayLand) ? <div aria-hidden="true" data-testid="land-backdrop" data-land={awayLand} className="absolute inset-0" style={{ backgroundImage: `url(${landMapUrl(awayLand)})`, backgroundSize: "cover", backgroundPosition: "center" }} /> : undefined;
+    const placeBackdrop = !picked ? (
+      <PlaceBackdrop
+        regionId={regionId}
+        calm={calm}
+        calmGuide={!SHOW_PLAY_GUIDES}
+        reducedMotion={reducedMotion}
+      />
+    ) : undefined;
     if (!activity) {
       return (
-        <Screen background={backgroundId} view="activity-empty" variant={variant} backdrop={awayBackdrop} calm={calm} reducedMotion={reducedMotion}>
+        <Screen background={backgroundId} view="activity-empty" variant={variant} backdrop={placeBackdrop} calm={calm} reducedMotion={reducedMotion}>
           <div className="mx-auto flex max-w-2xl flex-col items-center gap-6">
             <HostSpeech animal="newton" state="celebrate1" reducedMotion={reducedMotion} calm={calm} figure={SHOW_PLAY_GUIDES}>
               <output className="block text-xl font-bold leading-snug">
@@ -709,7 +714,7 @@ export default function App() {
       : undefined;
     if (roundDone) {
       return (
-        <Screen background={backgroundId} view="round-complete" variant={variant} backdrop={awayBackdrop} calm={calm} reducedMotion={reducedMotion}>
+        <Screen background={backgroundId} view="round-complete" variant={variant} backdrop={placeBackdrop} calm={calm} reducedMotion={reducedMotion}>
           <div className="absolute top-0 right-0 z-30 short:right-auto short:left-[8.5rem]">{soundButton}</div>
           <RoundCompleteCard
             roundSize={sessionRef.current?.roundSize() ?? 5}
@@ -724,7 +729,7 @@ export default function App() {
       );
     }
     return (
-      <Screen background={backgroundId} view="activity" variant={variant} backdrop={awayBackdrop} calm={calm} reducedMotion={reducedMotion}>
+      <Screen background={backgroundId} view="activity" variant={variant} backdrop={placeBackdrop} calm={calm} reducedMotion={reducedMotion}>
         {/* The sound button sits in the top-right corner, beside the words; on a sideways phone it moves next to
             the Map button at the top of the words column, so the board on the right is never under it. */}
         <div className="absolute top-0 right-0 z-30 short:right-auto short:left-[8.5rem]">{soundButton}</div>

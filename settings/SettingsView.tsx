@@ -208,9 +208,14 @@ export default function SettingsView({
         <ToggleRow
           testid="toggle-audio"
           label="Sound"
-          description={soundscapeAvailable ? "Play voices, music and sound effects." : "Play voices and sound effects."}
+          description={soundscapeAvailable ? "Play Echo's voices, music and sound effects." : "Play Echo's voices and sound effects."}
           on={settings.audio}
           onToggle={() => onChange({ ...settings, audio: !settings.audio })}
+          friend={
+            <span aria-hidden="true" data-testid="settings-echo" data-animal="echo" className="-my-2 block shrink-0">
+              <Character animal="echo" state="idle" size={68} reducedMotion={reducedMotion} calm={settings.calmMode} />
+            </span>
+          }
         />
       )}
 

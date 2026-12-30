@@ -1,9 +1,8 @@
 import { expect, type Page, test } from "@playwright/test";
 import { openWorldMap } from "./helpers";
 
-// Tyler, 2026-12-06 ("when I'm selecting bunch B [it] is not [working] ... no navigation button ... There
-// should be no guide right now at all"): on the play screen the words (task, hint, praise) sit in their own
-// row beside the board and never over it, nothing covers a control, and no guide figure is drawn.
+// On the play screen the words (task, hint, praise) sit in their own row beside the board and never over it,
+// nothing covers a control, and the active place's guide figure stays visible without blocking any button.
 // Every activity kind the Jungle serves is opened (mastery seeded where a kind needs it), and at each screen
 // size every visible button must answer a tap at its centre, presenting and again after one wrong answer.
 
@@ -22,18 +21,19 @@ type Seed = Record<string, number>;
 interface Scenario {
   /** The activity kind the station serves with this mastery. */
   kind: string;
-  /** A Jungle station's region id, or a Coral Reef place's name (opened from the reef's land page). */
+  /** A Jungle station's region id, or a Coral Reef place's name, or an outer land/place pair. */
   region?: string;
   reefPlace?: string;
+  landId?: string;
+  placeId?: string;
   seed?: Seed;
 }
 
-// Mastery that steers each station to the kind under test (the session's pick is deterministic).
+// Mastery that steers each station to the kind under test (strict 1-animal = 1-activity-type).
 const SCENARIOS: Scenario[] = [
   { kind: "ten_frame_build", region: "number_meadow" },
-  { kind: "compare_quantity", region: "number_meadow", seed: { "number_sense.count": 0.99, "number_sense.cardinality": 0.99, "number_sense.compare": 0.3 } },
+  { kind: "compare_quantity", landId: "desert", placeId: "oasis" },
   { kind: "make_ten", region: "fact_forest" },
-  { kind: "fact_recall", region: "fact_forest", seed: { "fluency.make_ten": 0.99, "fluency.add_within_20": 0.3 } },
   { kind: "base_ten_compose", region: "place_valley", seed: { "number_sense.count": 0.99, "number_sense.cardinality": 0.99, "place_value.teen": 0.99, "place_value.two_digit": 0.3 } },
   { kind: "balance_equation", region: "balance_bay" },
   { kind: "pattern_strip", region: "toucan_treetops" },
@@ -73,7 +73,13 @@ async function seedMastery(page: Page, seed: Seed): Promise<void> {
 async function openStation(page: Page, scenario: Scenario): Promise<void> {
   await openWorldMap(page);
   if (scenario.seed) await seedMastery(page, scenario.seed);
-  if (scenario.reefPlace) {
+  if (scenario.landId && scenario.placeId) {
+    await page.getByTestId("globe-button").click();
+    await page.getByTestId(`land-${scenario.landId}`).click();
+    const later = page.getByTestId("story-later");
+    if ((await later.count()) > 0 && (await later.first().isVisible())) await later.first().click();
+    await page.getByTestId(`area-${scenario.placeId}`).click();
+  } else if (scenario.reefPlace) {
     await page.getByRole("button", { name: "World map" }).first().click(); // the globe
     await page.getByTestId("land-reef").click();
     await page.getByRole("button", { name: new RegExp(`^${scenario.reefPlace}: Math`) }).click();
@@ -141,7 +147,7 @@ async function missOnce(page: Page, kind: string): Promise<void> {
   await expect(page.getByTestId("hint-panel").first()).toBeVisible();
 }
 
-/** Check every size: nothing covers a control, no guide is drawn, the words are not on the board. */
+/** Check every size: nothing covers a control, the active guide stays visible, and the words never overlap the board. */
 async function checkAllSizes(page: Page, state: string, kind: string): Promise<void> {
   const problems: string[] = [];
   for (const size of SIZES) {
@@ -152,7 +158,7 @@ async function checkAllSizes(page: Page, state: string, kind: string): Promise<v
     const blocked = await blockedControls(page);
     if (blocked.length) problems.push(`${size.name} ${state}: ${blocked.join(", ")}`);
     const figures = await guideFigures(page);
-    if (figures) problems.push(`${size.name} ${state}: ${figures} guide figure(s) drawn`);
+    if (!figures) problems.push(`${size.name} ${state}: active guide figure missing`);
     const overlap = await page.evaluate(() => {
       const words = document.querySelector('[data-testid="play-words"]')?.getBoundingClientRect();
       const board = document.querySelector('[data-testid="board"]')?.getBoundingClientRect();
@@ -172,7 +178,7 @@ test.describe("the play screen's words never cover the board or a control", () =
   });
 
   for (const scenario of SCENARIOS) {
-    test(`${scenario.reefPlace ?? scenario.region} ${scenario.kind}: every control answers a tap at every size, presenting and after a miss`, async ({ page }) => {
+    test(`${scenario.placeId ?? scenario.reefPlace ?? scenario.region} ${scenario.kind}: every control answers a tap at every size, presenting and after a miss`, async ({ page }) => {
       test.setTimeout(90_000);
       await openStation(page, scenario);
       await checkAllSizes(page, "presenting", scenario.kind);

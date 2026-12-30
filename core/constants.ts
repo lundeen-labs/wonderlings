@@ -106,13 +106,13 @@ export const ALL_AREAS_OPEN = true as const; // true: no locked places, padlocks
 export const SHOW_UNBUILT_LANDS: boolean = true; // true: the whole world is visible; false: only shipped lands
 
 /**
- * Draw the guides on the play screen (Tyler, 2026-12-06: "The elephant doesn't need to be the guide.
- * There should be no guide right now at all."). false: no place host, no Newton, no Zen, no Journey,
- * no friendship figures and no guide standing in as a board marker while a child plays; a plain
- * speaker button says the task again and a plain marker hops the number lines. Narration is unchanged:
- * every line is still spoken in its character's voice. true brings every figure back where it was.
+ * Draw each place's own animal guide visibly during gameplay (Tyler, 2026-12-29: every animal must
+ * be visible in its own activity — Pixel at Seesaw River, Rhythm at Lily Pond, Beaker at Banana
+ * Grove, and all 64 place hosts across the 14 lands). Newton the Elephant never hijacks other
+ * animals' places: `ActivityPlayer` renders the active place's own host via `StageHost` and speaks
+ * hints in that host's voice.
  */
-export const SHOW_PLAY_GUIDES: boolean = false; // false: no character figures on the play screen; the voices stay
+export const SHOW_PLAY_GUIDES: boolean = true; // true: every place's own animal hosts visibly during play
 
 /**
  * How fast every voice speaks, as a playback rate (1 = as recorded). Tyler, 2026-11-01: "slow down 0.5",

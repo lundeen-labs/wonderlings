@@ -287,20 +287,18 @@ describe("ActivityPlayer", () => {
     expect(screen.queryByTestId("guide-nudge")).not.toBeInTheDocument(); // the quiet clock restarted
   });
 
-  it("no guide figure is drawn on the play screen (SHOW_PLAY_GUIDES off), before or after misses or a win", () => {
+  it("renders the active place's own host via StageHost (no Newton hijack) and Journey on mastery", () => {
     renderPlayer();
-    const section = screen.getByRole("region", { name: "activity" });
-    const figures = () => section.querySelectorAll('[data-testid="character"], [data-guide-piece], [data-animal]');
-    expect(figures()).toHaveLength(0);
+    const host = screen.getByTestId("stage-host");
+    expect(host).toHaveAttribute("data-animal", "beaker");
+    expect(screen.getByTestId("say-again").querySelector('[data-testid="character"]')).toBeNull();
     fireEvent.click(screen.getByText("wrong"));
     fireEvent.click(screen.getByText("wrong"));
-    fireEvent.click(screen.getByText("wrong")); // Zen's breath after a third miss: the words only
+    fireEvent.click(screen.getByText("wrong"));
     expect(screen.getByTestId("zen-support")).toHaveTextContent("slow breath");
-    expect(figures()).toHaveLength(0);
+    expect(screen.getByTestId("stage-host")).toHaveAttribute("data-animal", "beaker");
     fireEvent.click(screen.getByText("right"));
     expect(screen.getByTestId("beat-praise")).toBeInTheDocument();
-    expect(figures()).toHaveLength(0);
-    expect(screen.queryByTestId("journey")).not.toBeInTheDocument();
   });
 
   it("the praise card sits in the words row, outside the board, with Keep going reachable", () => {
@@ -658,7 +656,7 @@ describe("ActivityPlayer — the jungle cast follows the lifecycle", () => {
     fireEvent.click(screen.getByText("right"));
     expect(masteredBy).toHaveBeenCalledWith(true);
     expect(guideState()).toBe("celebrate3");
-    expect(screen.queryByTestId("journey")).not.toBeInTheDocument(); // no figure flies in while SHOW_PLAY_GUIDES is off
+    expect(screen.getByTestId("journey")).toHaveAttribute("data-animal", "journey");
     expect(screen.getByTestId("stub-flags")).toHaveAttribute("data-big", "true");
     act(() => { vi.advanceTimersByTime(STATE_DURATION_MS.celebrate3 - 1); });
     expect(onComplete).not.toHaveBeenCalled();

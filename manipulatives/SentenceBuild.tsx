@@ -12,6 +12,7 @@ import type { Activity } from "../core/types";
 import type { RendererProps } from "../player/kernel";
 import { speakText } from "../audio/narration";
 import DoneButton from "../game/DoneButton";
+import { activitySurfaceStyle } from "../game/environment/EnvironmentSurface";
 
 type SentenceSpec = Extract<Activity, { type: "sentence_build" }>;
 
@@ -71,8 +72,8 @@ export default function SentenceBuild({
     >
       {/* Header & mini-passage card */}
       <div
-        className="flex flex-col gap-3 rounded-[26px] border-[3px] border-jg-ink bg-white p-4 shadow-[0_5px_0_var(--color-jg-ink)]"
-        style={{ borderTopWidth: 8, borderTopColor: meta.accent }}
+        className="flex flex-col gap-3 rounded-[26px] border-[3px] p-4 shadow-[0_5px_0_var(--color-jg-ink)]"
+        style={activitySurfaceStyle(activity, { borderTopWidth: 8, borderTopColor: meta.accent })}
       >
         <div className="flex items-center justify-between gap-2">
           <p className="text-sm font-black uppercase tracking-wide" style={{ color: meta.accent }}>
@@ -134,7 +135,8 @@ export default function SentenceBuild({
           {/* Word tile bank */}
           <fieldset
             aria-label="Word bank"
-            className="m-0 flex min-w-0 flex-wrap justify-center gap-2 rounded-[24px] border-[3px] border-dashed border-jg-ink/60 bg-white/95 p-4"
+            className="m-0 flex min-w-0 flex-wrap justify-center gap-2 rounded-[24px] border-[3px] border-dashed p-4"
+            style={activitySurfaceStyle(activity)}
           >
             {activity.tokens.map((tok, idx) => {
               const used = selectedIndices.includes(idx);
