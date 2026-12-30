@@ -57,6 +57,9 @@ preview). Tests: `e2e/sound.spec.ts` with the fixture in `e2e/soundFixture.ts`, 
 
 ## Progress Log
 
+### 2026-12-30
+- Updated `sound.test.ts` speech-guard duration assertions for `NARRATION_RATE = 0.88` (35-word prologue guard `~29.5 s`, still well past the `15 s` floor).
+
 ### 2026-12-29
 - Upgraded `pickVoice()` in `narration.ts` to rank natural/neural local voices ahead of legacy `Zira` (strictly keeping the `localService` COPPA filter) and replaced distorted `0.7x`/`1.15` fallback prosody with natural `0.92x`/`1.02` (`speech.test.ts`).
 - Switched hint and correction speakers in `lines.ts` (`lines.test.ts`) from `HINT_GUIDE` (Newton) to each active place's own `guideFor(item)` voice so pre-generated narration IDs match `ActivityPlayer.tsx` with zero Newton hijack.

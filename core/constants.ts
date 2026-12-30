@@ -126,7 +126,7 @@ export const SHOW_PLAY_GUIDES: boolean = true; // true: every place's own animal
  * which Tyler heard as "a lot of reverb". Changing it needs a re-render (`npm run narration:build`).
  * The device-voice fallback speaks at this rate, and waits for a device-voice line divide by it.
  */
-export const NARRATION_RATE = 0.7; // 70% speed: slow and clear for little kids, still natural
+export const NARRATION_RATE = 0.88; // 88% speed: clear and warm for little kids without stretched-vowel distortion
 
 export const CPA_FALLBACK_MISSES = 2 as const; // misses before stepping one level toward concrete
 export const CPA_PROGRESS_MASTERY = 0.7 as const; // pKnown above which to present one step more abstract

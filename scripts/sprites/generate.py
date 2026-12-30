@@ -77,7 +77,39 @@ def _free_comfy_cache() -> None:
     time.sleep(1.5)
 
 
+# All 17 bird characters ordered by visual-audit defect severity (most severe base defects first).
+BIRD_IDS = (
+    "hummy", "albert", "kip", "echo", "palette",
+    "rory", "dabble", "penny", "poppy", "orbit",
+    "tucker", "rosie", "mimi", "hattie", "dash",
+    "bluebell", "gus",
+)
+
+
+def wait_for_gpu_budget(max_compute: float = 50.0, max_vram: float = 60.0, poll_s: float = 3.0) -> None:
+    """Pause before queueing ComfyUI work whenever GPU compute or VRAM exceeds 50%/60%."""
+    import os
+    import subprocess
+
+    if os.environ.get("SPRITE_GPU_GUARD") == "0":
+        return
+    while True:
+        res = subprocess.run(
+            ["nvidia-smi", "--query-gpu=utilization.gpu,memory.used,memory.total", "--format=csv,noheader,nounits"],
+            capture_output=True, text=True, check=False,
+        )
+        if res.returncode != 0 or not res.stdout.strip():
+            return
+        util, used, total = (float(x.strip()) for x in res.stdout.strip().splitlines()[0].split(","))
+        vram_pct = (used / total * 100.0) if total > 0 else 0.0
+        if util <= max_compute and vram_pct <= max_vram:
+            return
+        print(f"gpu guard: compute {util:.0f}% (cap {max_compute:.0f}%), vram {vram_pct:.0f}% (cap {max_vram:.0f}%) — waiting", flush=True)
+        time.sleep(poll_s)
+
+
 def post(graph: dict) -> list[Path]:
+    wait_for_gpu_budget()
     body = json.dumps({"prompt": graph, "client_id": str(uuid.uuid4())}).encode()
     req = urllib.request.Request(f"{HOST}/prompt", body, {"Content-Type": "application/json"})
     pid = json.load(urllib.request.urlopen(req))["prompt_id"]
@@ -206,7 +238,7 @@ def keep(files: list[Path], dest_dir: Path, stem: str) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=["base", "frames", "background", "world", "scene", "land"])  # "land": a land's adventure map
+    ap.add_argument("what", choices=["base", "frames", "background", "world", "scene", "land", "birds"])  # "birds": batch all 17 birds in defect priority order
     ap.add_argument("id", nargs="?")
     ap.add_argument("--seeds", type=int, default=4)
     ap.add_argument("--base", type=int, default=0)
@@ -218,7 +250,23 @@ def main() -> None:
     ap.add_argument("--dry-run", action="store_true", help="frames: print prompts only")
     a = ap.parse_args()
 
-    if a.what == "base":
+    if a.what == "birds":
+        if not a.dry_run:
+            try:
+                urllib.request.urlopen(f"{HOST}/system_stats", timeout=3).read()
+            except OSError as exc:
+                raise SystemExit(f"ComfyUI is not running at {HOST}; start it before regenerating birds ({exc})")
+        for bird in BIRD_IDS:
+            seqs = cast.sequences(bird)
+            if a.dry_run:
+                print(f"{bird}: {sum(len(v) for k, v in seqs.items() if k != 'idle')} frames queued (hardened prompt)", flush=True)
+                continue
+            print(f"=== regenerating bird base: {bird} ===", flush=True)
+            for s in range(a.seeds):
+                t = time.time()
+                keep(text_to_image(cast.base_prompt(bird), 1000 + s + a.seed_offset, 1024, 1024, f"jg/{bird}_base{s}", True), RAW / bird, f"base{s}")
+                print(f"{bird} base {s}: {time.time() - t:.0f}s", flush=True)
+    elif a.what == "base":
         for s in range(a.seeds):
             t = time.time()
             keep(text_to_image(cast.base_prompt(a.id), 1000 + s, 1024, 1024, f"jg/{a.id}_base{s}", True), RAW / a.id, f"base{s}")

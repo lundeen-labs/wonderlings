@@ -43,7 +43,7 @@ run(process.execPath, ["scripts/narration/export-lines.mjs"]); // write lines.js
 if (kokoro) {
   run(python, ["-I", "scripts/narration/render.py", ...defaults, ...extra]); // render, lip-sync and pack in one process
 } else {
-  // Chatterbox: several GPU workers, added and retired to keep the GPU at or below 80% (Tyler, 2026-11-01),
+  // Chatterbox: several GPU workers capped at 50% GPU compute / 60% VRAM,
   // then one final pass for leftovers, lip sync and packing.
-  run(python, ["-I", "scripts/narration/render_parallel.py", "--cap", "80", "--", ...defaults, ...extra]);
+  run(python, ["-I", "scripts/narration/render_parallel.py", "--cap", "50", "--vram-cap", "60", "--", ...defaults, ...extra]);
 }

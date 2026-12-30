@@ -9,6 +9,9 @@ Browser-level Playwright specifications verifying play flows, responsive phone/t
 
 ## Progress Log
 
+### 2026-12-30
+- Expanded `visual.spec.ts` to lock deterministic golden visual baselines for all 9 Jungle screens on `desktop-chromium` (`world-map`, `canopy-map`, `activity`, `jungle-lily-pond`, `jungle-tower-cliffs`, `jungle-seesaw-river`, `jungle-jaguar-rocks`, `jungle-toucan-treetops`, `jungle-hammock-hollow`), visually inspected by eye and verified clean against a second non-updating run.
+
 ### 2026-12-29
 - Updated `no-cover.spec.ts` to confirm the active place's grounded guide figure stays visible (`>= 1`) across all 8 responsive sizes while still never covering any control or overlapping the words column and board.
 

@@ -16,6 +16,9 @@ Active local ComfyUI character animation, world map extension, extended gesture 
 
 ## Progress Log
 
+### 2026-12-30
+- Added `BIRD_IDS` (all 17 birds ordered by audit defect severity), `wait_for_gpu_budget(50%, 60%)` GPU/VRAM guard in `post()`, and the `birds` CLI subcommand in `generate.py` (supports `--dry-run`).
+
 ### 2026-12-29
 - Removed broad `except Exception:` in `pack.py` `defringe_white_remnants` (imports `scipy.ndimage` directly like `faults()`), aligned its docstring/comments to `alpha < 24` border-seed flood-fill, and updated `nell`'s `cast.py` pointing cue to `"pointing with one tiny front foot"`.
 - Hardened `cast.py` with `_body_plan(a)` covering all 9 anatomy plans (`wing`, `fin`, `hoof`, `foot`, `claw`, `tentacle`, `worm`, `trunk`, `paw`) so zero birds/non-paw animals receive `"hands"`/`"arms"`/`"hand on heart"` prompts, removed literalized `"belted"` (`kip`), cloud perch (`bluebell`), and `"drummer"` (`tucker`) clauses, fixed `hummy`/`albert` anatomy wording, and added explicit wing/beak/plumage `KEEP` locks for all 17 birds.

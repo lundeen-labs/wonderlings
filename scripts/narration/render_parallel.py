@@ -36,18 +36,22 @@ MIN_FREE_RAM_GB = 4.0  # never start a worker that would leave less system memor
 BELOW_NORMAL = 0x00004000  # Windows BELOW_NORMAL_PRIORITY_CLASS: workers yield the CPU to everything else
 
 
-def gpu_sample(samples: int = 5) -> tuple[float, float]:
-    """Mean GPU utilisation (percent) over `samples` one-second reads, and free VRAM (GB) at the end."""
-    utils: list[float] = []  # utilisation reads
-    free_gb = 0.0  # last free-memory read
-    for _ in range(samples):  # one read per second smooths the bursty token loop
-        out = subprocess.run(["nvidia-smi", "--query-gpu=utilization.gpu,memory.free", "--format=csv,noheader,nounits"],
-                             capture_output=True, text=True, check=True).stdout.strip().splitlines()[0]  # first GPU
-        util, free_mb = (float(v) for v in out.split(","))  # "37, 9123"
+def gpu_sample(samples: int = 5) -> tuple[float, float, float]:
+    """Mean GPU utilisation (%), free VRAM (GB), and used VRAM (%) over `samples` one-second reads."""
+    utils: list[float] = []
+    free_gb = 0.0
+    vram_pct = 0.0
+    for _ in range(samples):
+        out = subprocess.run(
+            ["nvidia-smi", "--query-gpu=utilization.gpu,memory.used,memory.total,memory.free", "--format=csv,noheader,nounits"],
+            capture_output=True, text=True, check=True,
+        ).stdout.strip().splitlines()[0]
+        util, used_mb, total_mb, free_mb = (float(v) for v in out.split(","))
         utils.append(util)
-        free_gb = free_mb / 1024  # MiB to GiB
+        free_gb = free_mb / 1024
+        vram_pct = (used_mb / total_mb * 100.0) if total_mb > 0 else 0.0
         time.sleep(1)
-    return sum(utils) / len(utils), free_gb
+    return sum(utils) / len(utils), free_gb, vram_pct
 
 
 def free_ram_gb() -> float:
@@ -74,8 +78,9 @@ def start_worker(passthrough: list[str], cache: Path, logs: Path, number: int) -
 def main() -> int:
     """Supervise the workers until every clip is rendered, then run the final pack. Returns the final exit code."""
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--cap", type=float, default=80.0, help="GPU utilisation ceiling, percent")
-    parser.add_argument("--margin", type=float, default=15.0, help="add a worker only while utilisation is below cap minus this")
+    parser.add_argument("--cap", type=float, default=50.0, help="GPU utilisation ceiling, percent")
+    parser.add_argument("--vram-cap", type=float, default=60.0, help="GPU VRAM usage ceiling, percent")
+    parser.add_argument("--margin", type=float, default=10.0, help="add a worker only while utilisation is below cap minus this")
     parser.add_argument("--max-workers", type=int, default=6, help="never run more workers than this")
     parser.add_argument("passthrough", nargs=argparse.REMAINDER, help="render.py options after --")
     args = parser.parse_args()
@@ -100,21 +105,23 @@ def main() -> int:
             (cache / f"STOP-{w.worker_id}").unlink(missing_ok=True)  # tidy a stop file it never read
         if not workers and not work_left:  # everyone is done
             break
-        util, free_vram = gpu_sample()  # measure the GPU now
-        settled = time.time() - last_add > ADD_COOLDOWN_SECONDS  # the newest worker has warmed up
-        over = over + 1 if util > args.cap else 0  # count sustained overload
-        active = [w for w in workers if w.worker_id not in retiring]  # workers not already told to stop
-        action = "hold"  # what this check decided
-        if not workers and work_left:  # first worker, or every worker was retired
+        util, free_vram, vram_pct = gpu_sample()
+        total_gb = free_vram / max(1.0 - vram_pct / 100.0, 1e-6)
+        next_vram_pct = vram_pct + (VRAM_PER_WORKER_GB / max(total_gb, 1.0) * 100.0)
+        settled = time.time() - last_add > ADD_COOLDOWN_SECONDS
+        over = over + 1 if (util > args.cap or vram_pct > args.vram_cap) else 0
+        active = [w for w in workers if w.worker_id not in retiring]
+        action = "hold"
+        if not workers and work_left:
             workers.append(start_worker(passthrough, cache, logs, started)); started += 1; last_add = time.time(); action = "start"
-        elif over >= 2 and len(active) > 1:  # above the cap twice in a row: retire the newest worker still running
-            victim = active[-1].worker_id  # the newest worker not already stopping
+        elif over >= 2 and len(active) > 1:
+            victim = active[-1].worker_id
             (cache / f"STOP-{victim}").touch(); retiring.add(victim); action = f"retire worker {victim}"; over = 0
-        elif (work_left and settled and util < args.cap - args.margin and len(active) < args.max_workers
-              and free_vram > VRAM_PER_WORKER_GB + 1 and free_ram_gb() > MIN_FREE_RAM_GB):  # room for one more
+        elif (work_left and settled and util < args.cap - args.margin and next_vram_pct <= args.vram_cap
+              and len(active) < args.max_workers and free_vram > VRAM_PER_WORKER_GB + 1 and free_ram_gb() > MIN_FREE_RAM_GB):
             workers.append(start_worker(passthrough, cache, logs, started)); started += 1; last_add = time.time(); action = "add"
-        done = sum(1 for p in cache.glob("*.wav") if ".partial" not in p.name)  # finished clips in the cache
-        print(f"{time.strftime('%H:%M:%S')} gpu {util:.0f}% (cap {args.cap:.0f}%), vram free {free_vram:.1f} GB, "
+        done = sum(1 for p in cache.glob("*.wav") if ".partial" not in p.name)
+        print(f"{time.strftime('%H:%M:%S')} gpu {util:.0f}% (cap {args.cap:.0f}%), vram {vram_pct:.0f}% (cap {args.vram_cap:.0f}%, free {free_vram:.1f} GB), "
               f"workers {len(active)} (+{len(retiring)} stopping), cached clips {done}, {action}", flush=True)
         time.sleep(CHECK_SECONDS)
 

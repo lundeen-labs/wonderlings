@@ -66,4 +66,55 @@ test.describe("visual snapshots", () => {
     await expect(page.getByTestId("demo-ghost")).toHaveCount(0);
     await expect(page).toHaveScreenshot("activity.png", { fullPage: true, stylePath: STILL });
   });
+
+  async function waitActivitySettled(page: import("@playwright/test").Page) {
+    await expect(page.locator('[data-testid="character"][data-loading]')).toHaveCount(0);
+    await expect(page.getByRole("region", { name: "activity" })).toHaveAttribute("data-guide-state", "idle", {
+      timeout: 12_000,
+    });
+    await expect(page.getByTestId("demo-ghost")).toHaveCount(0);
+  }
+
+  test("canopy map", async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== "desktop-chromium");
+    await openWorldMap(page);
+    await disablePlayMotion(page);
+    await page.getByTestId("toggle-jungle-zone").click();
+    await expect(page.getByTestId("world-map")).toBeVisible();
+    await expect(page.locator('[data-testid="character"][data-loading]')).toHaveCount(0);
+    await expect(page).toHaveScreenshot("canopy-map.png", { fullPage: true, stylePath: STILL });
+  });
+
+  const TRAIL_SNAPSHOTS: Array<[string, string]> = [
+    ["region-fact_forest", "jungle-lily-pond.png"],
+    ["region-place_valley", "jungle-tower-cliffs.png"],
+    ["region-balance_bay", "jungle-seesaw-river.png"],
+  ];
+  for (const [testId, filename] of TRAIL_SNAPSHOTS) {
+    test(`jungle trail: ${filename}`, async ({ page }, testInfo) => {
+      test.skip(testInfo.project.name !== "desktop-chromium");
+      await openWorldMap(page);
+      await disablePlayMotion(page);
+      await page.getByTestId(testId).click();
+      await waitActivitySettled(page);
+      await expect(page).toHaveScreenshot(filename, { fullPage: true, stylePath: STILL });
+    });
+  }
+
+  const CANOPY_SNAPSHOTS: Array<[string, string]> = [
+    ["region-jaguar_rocks", "jungle-jaguar-rocks.png"],
+    ["region-toucan_treetops", "jungle-toucan-treetops.png"],
+    ["region-hammock_hollow", "jungle-hammock-hollow.png"],
+  ];
+  for (const [testId, filename] of CANOPY_SNAPSHOTS) {
+    test(`canopy activity: ${filename}`, async ({ page }, testInfo) => {
+      test.skip(testInfo.project.name !== "desktop-chromium");
+      await openWorldMap(page);
+      await disablePlayMotion(page);
+      await page.getByTestId("toggle-jungle-zone").click();
+      await page.getByTestId(testId).click();
+      await waitActivitySettled(page);
+      await expect(page).toHaveScreenshot(filename, { fullPage: true, stylePath: STILL });
+    });
+  }
 });

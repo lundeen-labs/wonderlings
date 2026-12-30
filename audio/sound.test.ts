@@ -100,11 +100,11 @@ describe("the sound facade", () => {
   });
 
   it("sizes the guard of a line with no known end from its words, so a long device-voice line keeps its duck", () => {
-    // Newton's first-launch prologue: 35 words, the longest line (16.2 s recorded at 70%; slower on a device voice).
+    // Newton's first-launch prologue: 35 words, the longest line (scales inversely with NARRATION_RATE; ~29.5 s at 88%).
     const prologue =
       "Hello, explorer! I'm Newton. A big storm blew the Wonderlings out of the sky. They are hiding all over the jungle. Atlas needs help. Then a Wonderling can come home! Tap Tower Cliffs to help!";
     expect(prologue.split(/\s+/)).toHaveLength(35);
-    expect(sound.speechGuardMs(prologue)).toBeGreaterThan(30_000); // well past the 15 s it used to let go at
+    expect(sound.speechGuardMs(prologue)).toBeGreaterThan(25_000); // well past the 15 s it used to let go at
     expect(sound.speechGuardMs(prologue)).toBeLessThanOrEqual(60_000);
     expect(sound.speechGuardMs("Hi!")).toBe(15_000); // a short line keeps the old floor
     expect(sound.speechGuardMs("word ".repeat(400))).toBe(60_000); // capped
@@ -225,12 +225,12 @@ describe("the sound facade", () => {
     expect(engine.duck).toHaveBeenLastCalledWith(true, true);
     vi.advanceTimersByTime(2);
     expect(engine.duck).toHaveBeenLastCalledWith(false, false);
-    // With its text, the guard waits as long as the words take to say (a 35-word device-voice line: over 30 s).
+    // With its text, the guard waits as long as the words take to say (a 35-word device-voice line: over 25 s at 0.88x).
     const words = Array.from({ length: 35 }, (_, i) => `word${i}`).join(" ");
     sound.holdVoice(undefined, { deviceVoice: true, text: words });
-    vi.advanceTimersByTime(30_000);
+    vi.advanceTimersByTime(25_000);
     expect(engine.duck).toHaveBeenLastCalledWith(true, true);
-    vi.advanceTimersByTime(sound.speechGuardMs(words) - 30_000 + 1);
+    vi.advanceTimersByTime(sound.speechGuardMs(words) - 25_000 + 1);
     expect(engine.duck).toHaveBeenLastCalledWith(false, false);
   });
 

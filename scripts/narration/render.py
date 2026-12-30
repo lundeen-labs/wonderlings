@@ -30,6 +30,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -72,6 +73,24 @@ def load_voices(path: Path) -> dict[str, dict]:
     return {k: v for k, v in voices.items() if not k.startswith("_")}
 
 
+def _find_ffmpeg() -> str:
+    """Resolve ffmpeg from FFMPEG env, PATH, or WinGet Gyan.FFmpeg package install."""
+    env = os.environ.get("FFMPEG")
+    if env:
+        return env
+    found = shutil.which("ffmpeg")
+    if found:
+        return found
+    winget = Path(os.environ.get("LOCALAPPDATA", "")) / "Microsoft" / "WinGet" / "Packages"
+    if winget.is_dir():
+        for cand in sorted(winget.glob("Gyan.FFmpeg_*/ffmpeg-*/bin/ffmpeg.exe"), reverse=True):
+            return str(cand)
+    return "ffmpeg"
+
+
+FFMPEG = _find_ffmpeg()
+
+
 def shift_pitch(path: Path, semitones: float) -> None:
     """Raise or lower the clip's pitch without changing its length (ffmpeg rubberband)."""
     if not semitones:
@@ -79,7 +98,7 @@ def shift_pitch(path: Path, semitones: float) -> None:
     ratio = 2 ** (semitones / 12)
     tmp = path.with_name(path.stem + ".pitch.wav")
     subprocess.run(
-        ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(path), "-af", f"rubberband=pitch={ratio:.5f}",
+        [FFMPEG, "-hide_banner", "-loglevel", "error", "-y", "-i", str(path), "-af", f"rubberband=pitch={ratio:.5f}",
          "-ar", str(SAMPLE_RATE), "-ac", "1", str(tmp)],
         check=True,
     )
@@ -374,7 +393,7 @@ def render_clip(model, line: dict, ref: Path | None, flt: str | None, scratch: P
     if flt:  # bake in the slow speed with pitch kept
         sf.write(scratch, audio, SAMPLE_RATE, subtype="FLOAT")  # hand the clip to ffmpeg
         slowed = scratch.with_suffix(".slow.wav")  # stretched copy
-        subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(scratch), "-af", flt,
+        subprocess.run([FFMPEG, "-hide_banner", "-loglevel", "error", "-y", "-i", str(scratch), "-af", flt,
                         "-ar", str(SAMPLE_RATE), "-ac", "1", "-c:a", "pcm_f32le", str(slowed)], check=True)  # stretch
         audio, _ = sf.read(slowed, dtype="float32")  # read it back
         slowed.unlink()  # tidy up
@@ -498,7 +517,7 @@ def pack(lines: list[dict], paths: dict[str, Path], out_dir: Path, work: Path) -
 
     out_dir.mkdir(parents=True, exist_ok=True)
     base = [
-        "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+        FFMPEG, "-hide_banner", "-loglevel", "error", "-y",
         "-f", "concat", "-safe", "0", "-i", str(list_file), "-ac", "1",
     ]
     encodings = {
@@ -648,7 +667,7 @@ def synthesise_gemini(lines: list[dict], cache: Path, voices: dict[str, dict]) -
             check=True,
         )
         subprocess.run(
-            ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(raw_wav), "-ar", str(SAMPLE_RATE), "-ac", "1", str(out_wav)],
+            [FFMPEG, "-hide_banner", "-loglevel", "error", "-y", "-i", str(raw_wav), "-ar", str(SAMPLE_RATE), "-ac", "1", str(out_wav)],
             check=True,
         )
         raw_wav.unlink(missing_ok=True)
@@ -678,15 +697,35 @@ def main() -> int:
     parser.add_argument("--repair-below", type=float, default=None, help="chatterbox workers: re-generate clips scored below this, keeping the best take")
     parser.add_argument("--tries", type=int, default=3, help="chatterbox repair: fresh takes per weak clip")
     parser.add_argument("--renormalise", action="store_true", help="re-apply loudness normalisation to every cached clip before packing")
+    parser.add_argument("--speakers", default="", help="comma-separated speaker ids to include (default: all)")
+    parser.add_argument("--cached-only", action="store_true", help="CPU-only: reuse cached raw WAVs only, skipping GPU synthesis")
     args = parser.parse_args()
 
     lines = json.loads(args.lines.read_text(encoding="utf-8"))["lines"]
+    if args.speakers:
+        allowed = {s.strip() for s in args.speakers.split(",") if s.strip()}
+        lines = [line for line in lines if line.get("speaker", STORYTELLER) in allowed]
     voices = load_voices(args.voices)
     missing = sorted({line.get("speaker", "narrator") for line in lines} - set(voices))
     if missing:
         raise SystemExit("voices.json has no voice for: " + ", ".join(missing))
     args.cache.mkdir(parents=True, exist_ok=True)
-    if args.engine == "gemini":  # offline build-time Google Gemini TTS studio voices (zero runtime cloud calls)
+    if args.cached_only:
+        raw_by_id: dict[str, Path] = {}
+        for p in sorted(args.cache.glob("*.wav")):
+            if ".toon-" in p.name or ".partial" in p.name:
+                continue
+            lid = p.stem.split("_", 1)[0]
+            raw_by_id.setdefault(lid, p)
+        before_count = len(lines)
+        lines = [line for line in lines if line["id"] in raw_by_id]
+        paths = {line["id"]: raw_by_id[line["id"]] for line in lines}
+        print(f"cached-only: {len(lines)}/{before_count} lines have cached raw WAVs (0% GPU synthesis)")
+        if not lines:
+            raise SystemExit("no cached raw WAVs matched the requested lines")
+        if args.renormalise:
+            renormalise_clips(paths)
+    elif args.engine == "gemini":  # offline build-time Google Gemini TTS studio voices (zero runtime cloud calls)
         paths = synthesise_gemini(lines, args.cache, voices)
     elif args.engine == "chatterbox":  # natural voices with per-line emotion and the slow speed baked in
         if args.ref_dir:  # every speaker needs its reference clip before hours of rendering start

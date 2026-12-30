@@ -13,6 +13,9 @@ Shared types and constants. No dependencies on other domains.
 
 ## Progress Log
 
+### 2026-12-30
+- Raised `NARRATION_RATE` in `constants.ts` from `0.7` to `0.88` to match the direct by-ear auditory audit winner (warm, clear, zero stretched-vowel distortion).
+
 ### 2026-12-29
 - Turned `SHOW_PLAY_GUIDES` on in `constants.ts` so every place's own host animal stays visible beside its painted teaching surface during play, with zero cross-place hijacks.
 
