@@ -96,7 +96,7 @@ function RealRiverLog({ cx, cy, half }: { cx: number; cy: number; half: number }
 }
 
 /** Natural flat timber cradle integrated straight at a seesaw beam end (no dangling vertical rope/post). */
-function TimberPad({ x, panY, halfWidth }: { x: number; top: number; panY: number; halfWidth: number }) {
+function TimberPad({ x, panY, halfWidth }: { x: number; panY: number; halfWidth: number }) {
   return (
     <g data-pan="river">
       <rect x={x - halfWidth} y={panY - 4} width={halfWidth * 2} height={12} rx={6} fill="#A8723F" fillOpacity={0.92} stroke="#3D2410" strokeWidth={2.2} />
@@ -123,7 +123,7 @@ function ThemePan({ theme, x, panY }: { theme: BalanceTheme; x: number; panY: nu
       </g>
     );
   }
-  return <TimberPad x={x} top={PIVOT_Y} panY={panY} halfWidth={PAN_HALF_W} />;
+  return <TimberPad x={x} panY={panY} halfWidth={PAN_HALF_W} />;
 }
 
 function PanWeight({ theme, x, y, i }: { theme: BalanceTheme; x: number; y: number; i: number }) {

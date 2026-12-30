@@ -147,10 +147,11 @@ export function unitHomes(): Array<{ x: number; y: number }> {
 /** The area the tray's homes cover, so the stage leaves room for the spare row. */
 export function unitHomesBounds(): { x: number; y: number; w: number; h: number } {
   const homes = unitHomes();
-  const x0 = Math.min(...homes.map((p) => p.x)) - UNIT / 2;
-  const y0 = Math.min(...homes.map((p) => p.y)) - UNIT / 2;
-  const x1 = Math.max(...homes.map((p) => p.x)) + UNIT / 2;
-  const y1 = Math.max(...homes.map((p) => p.y)) + UNIT / 2;
+  const half = Math.max(UNIT, 34) / 2;
+  const x0 = Math.min(...homes.map((p) => p.x)) - half;
+  const y0 = Math.min(...homes.map((p) => p.y)) - half;
+  const x1 = Math.max(...homes.map((p) => p.x)) + half;
+  const y1 = Math.max(...homes.map((p) => p.y)) + half;
   return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
 }
 
