@@ -123,7 +123,7 @@ export function PlayWords(props: PlayWordsProps) {
         </output>
       )}
 
-      <div className="flex min-w-0 flex-1 flex-col gap-2">
+      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
         <p
           ref={askRef}
           tabIndex={-1}
@@ -132,7 +132,7 @@ export function PlayWords(props: PlayWordsProps) {
           className={
             replaced
               ? "sr-only"
-              : `m-0 rounded-[20px] border-[3px] border-jg-ink bg-white/90 px-3 py-1.5 font-black leading-snug text-jg-ink backdrop-blur-sm ${speaking ? "outline outline-4 outline-jg-golden" : ""}`
+              : `m-0 rounded-[20px] border-[3px] border-jg-ink bg-white/95 px-3 py-1.5 font-black leading-snug text-jg-ink backdrop-blur-sm ${speaking ? "outline outline-4 outline-jg-golden" : ""}`
           }
         >
           {ask}
@@ -141,7 +141,7 @@ export function PlayWords(props: PlayWordsProps) {
         {praise === null && hint !== null && (
           <div
             data-testid="hint-area"
-            className={`${motion ? "bubble-pop " : ""}flex flex-col gap-2 ${compact ? "play-words-compact" : ""}`}
+            className={`${motion ? "bubble-pop " : ""}flex flex-col gap-1.5 ${compact ? "play-words-compact" : ""}`}
           >
             {hint}
           </div>

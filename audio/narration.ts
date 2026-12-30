@@ -87,13 +87,32 @@ export async function onDeviceVoices(): Promise<SpeechSynthesisVoice[]> { // sha
   return synth.getVoices().filter((voice) => voice.localService);
 }
 
+/** Natural fallback prosody so legacy on-device voices stay warm and human-like instead of slow/metallic. */
+const DEVICE_FALLBACK_RATE = Math.max(NARRATION_RATE, 0.92);
+const DEVICE_FALLBACK_PITCH = 1.02;
+
+/** Ranked natural/neural local voice preferences (strictly filtered to `localService` for COPPA). */
+const PREFERRED_VOICE_TOKENS = [
+  "Natural",
+  "Aria",
+  "Jenny",
+  "Ana",
+  "Guy",
+  "Samantha",
+  "Karen",
+  "Daniel",
+  "Google",
+  "Zira",
+] as const;
+
 /** A warm, natural-sounding English voice among the on-device ones. */
 export function pickVoice(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | undefined { // shared voice choice
   const english = voices.filter((voice) => voice.lang.startsWith("en"));
-  return (
-    english.find((v) => v.name.includes("Natural") || v.name.includes("Zira") || v.name.includes("Google")) ??
-    english[0]
-  );
+  for (const token of PREFERRED_VOICE_TOKENS) {
+    const match = english.find((v) => v.name.includes(token));
+    if (match) return match;
+  }
+  return english[0];
 }
 
 /** Pause for some milliseconds. Input: the wait. */
@@ -167,9 +186,9 @@ async function speakWithDeviceVoice(text: string, speaker: string, generation: n
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.voice = voice;
   utterance.lang = voice.lang;
-  // Kid-friendly speech properties.
-  utterance.rate = NARRATION_RATE; // the same slow speed as the recorded voices (NARRATION_RATE)
-  utterance.pitch = 1.15; // Slightly higher pitch, friendly
+  // Kid-friendly natural speech properties (avoid 0.7x/1.15 robotic distortion on OS fallback voices).
+  utterance.rate = DEVICE_FALLBACK_RATE;
+  utterance.pitch = DEVICE_FALLBACK_PITCH;
   utterance.volume = masterVolume(); // the player's volume, not the device's full speech volume
   const hold = holdVoice(undefined, { deviceVoice: true, text }); // released on end or error; else as long as its words take
   setLineHold(hold);

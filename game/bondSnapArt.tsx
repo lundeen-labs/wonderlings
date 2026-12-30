@@ -25,7 +25,7 @@ export function BondSnapArt({ snap, box, hot }: { snap: SnapTarget; box: { w: nu
         rx={20}
         fill="none"
         stroke={INK}
-        strokeOpacity={0.4}
+        strokeOpacity={hot ? 0.55 : 0}
         strokeWidth={2}
         strokeDasharray="8 7"
       />

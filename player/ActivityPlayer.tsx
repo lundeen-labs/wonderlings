@@ -131,9 +131,8 @@ export function ActivityPlayer({
   onComplete,
 }: ActivityPlayerProps) {
   const [speaking, setSpeaking] = useState(false);
-  // "Show me with bananas": the child can drop the presentation to concrete on demand (spec §4.3).
-  // Resets per activity because App keys this component on id.
   const [forcedConcrete, setForcedConcrete] = useState(false);
+  const [forcedConcreteAtMiss, setForcedConcreteAtMiss] = useState<number | null>(null);
   const motion = !usePoseOnly(reducedMotion, calmMode);
   const narrow = useMediaQuery("(max-width: 639px)"); // a phone held upright
   const short = useShortScreen(); // a phone held sideways
@@ -339,7 +338,9 @@ export function ActivityPlayer({
   const onPad = cpaLevel === "abstract" && isSpatialActivity(activity);
   const rung = phase.name === "hinting" ? selectHint(activity, phase.step) : null;
   const hint = rung !== null && onPad ? abstractHint(activity, rung) : rung;
-  const correction = !onPad ? rawCorrection : undefined;
+  // Dropping onto an empty base-ten board right after an abstract miss must not show stale "recount the singles" copy.
+  const staleBaseTenCorrection = activity.type === "base_ten_compose" && forcedConcreteAtMiss === rawMiss;
+  const correction = !onPad && !staleBaseTenCorrection ? rawCorrection : undefined;
   const hintMisses = phase.name === "hinting" ? phase.missCount : 0;
   const concreteProp = storyFor(activity).prop;
   const consequenceNode =
@@ -389,7 +390,7 @@ export function ActivityPlayer({
           <button
             type="button"
             data-testid="drop-to-concrete"
-            onClick={() => setForcedConcrete(true)}
+            onClick={() => { setForcedConcrete(true); setForcedConcreteAtMiss(rawMiss); }}
             className="flex min-h-14 cursor-pointer items-center gap-2 self-start rounded-2xl border-[3px] border-jg-ink bg-jg-mint px-4 py-2 font-bold text-jg-ink shadow-[0_4px_0_var(--color-jg-ink)] transition-transform duration-150 hover:scale-105 active:translate-y-1"
           >
             <PropIcon skin={concreteProp} size={26} figures={SHOW_PLAY_GUIDES} />

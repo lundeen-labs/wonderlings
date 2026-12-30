@@ -672,9 +672,9 @@ export function SnapArt({ snap, box, hot, caption, theme = "basket" }: SnapArtPr
             height={box.h}
             rx={18}
             fill={theme === "river" ? "#FFF7E0" : "#FFFFFF"}
-            fillOpacity={theme === "river" ? 0.18 : 0.30}
+            fillOpacity={theme === "river" ? (hot ? 0.24 : 0.08) : 0.30}
             stroke={theme === "river" ? "#5B3A1E" : INK}
-            strokeOpacity={0.55}
+            strokeOpacity={theme === "river" ? (hot ? 0.7 : 0) : 0.55}
             strokeWidth={2.2}
             strokeDasharray="8 6"
           />

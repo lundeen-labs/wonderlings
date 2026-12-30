@@ -106,7 +106,7 @@ export default function AbstractPad({
       <div
         data-testid="abstract-sentence"
         aria-hidden="true"
-        className="flex flex-wrap items-center justify-center gap-3"
+        className="flex flex-wrap items-center justify-center gap-3 rounded-2xl border-[3px] border-jg-ink bg-white/90 px-5 py-2 shadow-[0_3px_0_var(--color-jg-ink)] backdrop-blur-sm"
         style={{ fontSize: 56, fontWeight: 900, color: INK, lineHeight: 1.1 }}
       >
         {sentence.tokens.map((t, i) =>

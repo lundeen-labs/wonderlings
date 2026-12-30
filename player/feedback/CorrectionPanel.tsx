@@ -40,7 +40,7 @@ export function CorrectionPanel({
       role="status"
       data-feedback="correction"
       data-cpa-hint={correction.cpaHint}
-      className="flex items-center gap-3 rounded-[24px] border-[3px] border-jg-ink bg-[#FFF3E6] px-4 py-3 text-jg-ink"
+      className="flex items-center gap-2.5 rounded-[22px] border-[3px] border-jg-ink bg-[#FFF3E6] px-4 py-2 text-jg-ink shadow-[0_3px_0_var(--color-jg-ink)]"
     >
       <span aria-hidden="true" className="text-3xl">
         {correction.icon}
@@ -52,7 +52,7 @@ export function CorrectionPanel({
           data-testid="correction-replay"
           aria-label="Hear it again"
           onClick={onReplay}
-          className="flex min-h-12 min-w-12 items-center justify-center rounded-xl border-[3px] border-jg-ink bg-jg-peach text-2xl text-jg-ink transition-transform duration-150 hover:scale-105 active:scale-95"
+          className="flex min-h-12 min-w-12 shrink-0 items-center justify-center rounded-xl border-[3px] border-jg-ink bg-jg-peach text-2xl text-jg-ink transition-transform duration-150 hover:scale-105 active:scale-95"
         >
           <span aria-hidden="true">🔊</span>
         </button>
