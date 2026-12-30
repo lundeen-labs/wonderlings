@@ -118,6 +118,7 @@ no two manipulatives share mutable geometry.
 ## Progress Log
 
 ### 2026-12-29
+- Lowered `BoardConfetti.tsx` to `z-10` (behind `PlayWords` `z-20`), backed `AbstractPad.tsx`'s equation on a crisp translucent card (`bg-white/90`), centered `BalanceScale.tsx`'s Seesaw River layout without fragile top padding so hints never detach the log from its painted posts, and turned `TimberPad` into a clean beam-end cradle with no dangling vertical post.
 - Added vertical flex wrappers in `BaseTenBlocks.tsx` / `NumberBond.tsx` (compact narrow `bond-count` pill) and responsive Seesaw River padding in `BalanceScale.tsx` aligned with `river_stage_base.webp`'s mossy boulder posts (paired with `balance_equation` in `WIDE_BOARDS`).
 - Upgraded Seesaw River in `BalanceScale.tsx` to pivot the real painted wooden log plank (`prop_river_log.webp`) directly over `river_stage_base.webp`'s mossy boulder fulcrum with painted river stone weights, removing duplicate generic SVG seesaw/boulder/river-bed/wicker-pan/PixelOnLog art (and removing wrong PixelOnLog overlays from `snow`/`baobab`).
 - Upgraded all remaining spatial and standalone boards (`BarModel`, `AddThree`, `PatternStrip`, `SortBins`, `Counters`, `NumberLine`, `BaseTenBlocks`, `MakeTen`, `FactRecall`, `ClockTime`, `ShapeForge`, `ArrayGrid`, `FractionBar`, `CoinTray`, `CoordinateGrid`, `RhymeMatch`, `SyllableDrum`, `SoundSort`, `SoundBoxes`, `WordBuild`, `SentenceBuild`, `ScienceLab`, `ScienceSort`) to translucent `activitySurfaceStyle(...)` environment overlays; fixed `digraph_docks` container copy to `"dock crate"`.

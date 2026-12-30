@@ -75,14 +75,14 @@ function TENS_CAPACITY_W(): number {
   return 10 * (ROD_W + 6) + 6;
 }
 /** Build-area width (both zones + the gap). The tray below spans the same width. */
-const BUILD_W = PAD * 2 + TENS_W + ZONE_GAP_X + ONES_W;
+const BUILD_W = Math.max(PAD * 2 + TENS_W + ZONE_GAP_X + ONES_W, 560);
 /** Magnetic capture radius — reaches every corner of its zone, so any drop inside clicks in. */
 const zoneRadius = (w: number) => Math.ceil(Math.hypot(w / 2, ZONE_H / 2)) + 8;
 
 /** Gap below the build area where the tray of draggable source pieces lives. */
 const TRAY_GAP = 28;
-/** Horizontal pitch of tray pieces. */
-const TRAY_PITCH = UNIT + 14;
+/** Horizontal pitch of tray pieces (56 px clears every touch target without occlusion). */
+const TRAY_PITCH = 56;
 
 /**
  * Build the two drop-zone snap targets. The tens zone sits on the left, the ones
@@ -139,8 +139,8 @@ export function unitHomes(): Array<{ x: number; y: number }> {
   const perRow = trayPerRow();
   const top = unitRowTop();
   return Array.from({ length: UNIT_HOMES }, (_, i) => ({
-    x: UNIT / 2 + (i % perRow) * TRAY_PITCH,
-    y: top + Math.floor(i / perRow) * (UNIT + 12),
+    x: Math.max(UNIT, 34) / 2 + (i % perRow) * TRAY_PITCH,
+    y: top + Math.floor(i / perRow) * 56,
   }));
 }
 
@@ -162,7 +162,7 @@ function trayPerRow(): number {
 function unitRowTop(): number {
   const trayTop = PAD + 24 + ZONE_H + TRAY_GAP + ROD_H / 2;
   // rod y is a centre: the last rod row ends half a rod below it
-  return trayTop + (Math.ceil(MAX_PLACE / trayPerRow()) - 1) * (ROD_H + 12) + ROD_H / 2 + 16 + UNIT / 2;
+  return trayTop + (Math.ceil(MAX_PLACE / trayPerRow()) - 1) * (ROD_H + 16) + ROD_H / 2 + 24 + Math.max(UNIT, 34) / 2;
 }
 
 /**
@@ -176,7 +176,7 @@ function unitRowTop(): number {
  */
 function buildTray(tier: SceneTier): Entity[] {
   const rodShape = { type: "rect" as const, w: ROD_W, h: ROD_H };
-  const unitSide = markSize(UNIT, tier);
+  const unitSide = tier === "concrete" ? Math.max(markSize(UNIT, tier), 34) : markSize(UNIT, tier);
   const trayTop = PAD + 24 + ZONE_H + TRAY_GAP + ROD_H / 2;
   const pieces: Entity[] = [];
 
@@ -192,7 +192,7 @@ function buildTray(tier: SceneTier): Entity[] {
     pieces.push({
       id: `rod-src-${i}`,
       kind: "rod",
-      pos: { x: ROD_W / 2 + col * TRAY_PITCH, y: trayTop + row * (ROD_H + 12) },
+      pos: { x: ROD_W / 2 + col * TRAY_PITCH, y: trayTop + row * (ROD_H + 16) },
       shape: { ...rodShape },
       draggable: true,
       occupies: null,

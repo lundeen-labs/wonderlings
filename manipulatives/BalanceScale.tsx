@@ -95,12 +95,12 @@ function RealRiverLog({ cx, cy, half }: { cx: number; cy: number; half: number }
   return <image data-testid="real-river-log" href={RIVER_LOG_URL} x={cx - w / 2} y={cy - h / 2} width={w} height={h} preserveAspectRatio="xMidYMid meet" />;
 }
 
-/** Natural flat timber resting platform anchored to a seesaw beam end (no cartoon hanging wicker basket). */
-function TimberPad({ x, top, panY, halfWidth }: { x: number; top: number; panY: number; halfWidth: number }) {
+/** Natural flat timber cradle integrated straight at a seesaw beam end (no dangling vertical rope/post). */
+function TimberPad({ x, panY, halfWidth }: { x: number; top: number; panY: number; halfWidth: number }) {
   return (
     <g data-pan="river">
-      <line x1={x} y1={top + 8} x2={x} y2={panY} stroke="#5B3A1E" strokeWidth={5} strokeLinecap="round" opacity={0.85} />
-      <rect x={x - halfWidth} y={panY - 2} width={halfWidth * 2} height={10} rx={5} fill="#A8723F" fillOpacity={0.88} stroke="#3D2410" strokeWidth={2.2} />
+      <rect x={x - halfWidth} y={panY - 4} width={halfWidth * 2} height={12} rx={6} fill="#A8723F" fillOpacity={0.92} stroke="#3D2410" strokeWidth={2.2} />
+      <rect x={x - halfWidth + 6} y={panY - 1} width={halfWidth * 2 - 12} height={4} rx={2} fill="#D7A169" fillOpacity={0.65} />
     </g>
   );
 }
@@ -160,8 +160,8 @@ export default function BalanceScale(props: BalanceScaleProps) {
   const level = props.cpaLevel ?? props.activity.cpa;
   const spec = useMemo(() => asBalance(props.activity), [props.activity]);
   const river = resolveBalanceTheme(props.activity) === "river";
-  // Seat Seesaw River's live painted wooden log squarely on `river_stage_base.webp`'s mossy boulder posts.
-  const riverCls = river && !spec.judge && level !== "abstract" ? "flex h-full min-h-0 flex-col items-center justify-end pt-[clamp(48px,10vh,76px)] sm:pl-14 sm:pt-[clamp(110px,20vh,170px)] short:pl-8 short:pt-[clamp(6px,4vh,20px)]" : undefined;
+  // Seat Seesaw River's live painted wooden log across the mossy boulder's two fulcrum posts.
+  const riverCls = river && !spec.judge && level !== "abstract" ? "flex h-full min-h-0 flex-col items-center justify-center sm:pl-12 sm:pt-[clamp(48px,8vh,88px)] short:pl-6 short:pt-2" : undefined;
   return (
     <div data-testid="balance" data-tier={level} className={riverCls}>
       {spec.judge ? (

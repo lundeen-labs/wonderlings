@@ -11,6 +11,9 @@ Pure builder functions translating `(activity, cpaLevel)` pairs into backend-agn
 
 ## Progress Log
 
+### 2026-12-29
+- Widened Seesaw River (`balanceScene.ts`: `WEIGHT_R = 16`, `TRAY_PER_ROW = 6`, `TRAY_PITCH = 58`, row pitch `56`) and Tower Cliffs (`baseTenScene.ts`: `BUILD_W >= 560`, `TRAY_PITCH = 56`, concrete bamboo shoots `>= 34 px`, row pitch `56`) trays so every piece has an unoccluded `56 px` hitbox and remains ArrowUp-reachable.
+
 ### 2026-12-28
 - Added `sim/` subfolder (`scienceSim.ts`, `scienceSim.test.ts`, `README.md`) for deterministic, zero-RNG science inquiry simulation state evaluation.
 - Hardened `balanceScene.ts` weight-supply clamping for larger Grade 3–4 or non-finite expression values while keeping the single-pan `Stage` contract intact.

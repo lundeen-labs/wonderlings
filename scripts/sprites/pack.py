@@ -72,11 +72,45 @@ def place(im: Image.Image, scale: float, cx: float, feet: float) -> Image.Image:
     return canvas
 
 
+def defringe_white_remnants(im: Image.Image) -> Image.Image:
+    """Clear exterior connected near-white background sticker remnants touching transparent borders.
+
+    Only pixels reachable from alpha == 0 through near-white, low-saturation pixels (R,G,B >= 230
+    and channel spread <= 22) are cleared, preserving interior white plumage/eyes sealed inside dark outlines.
+    """
+    try:
+        from scipy import ndimage
+    except Exception:
+        return im
+    rgba = np.asarray(im.convert("RGBA")).copy()
+    alpha = rgba[..., 3]
+    rgb = rgba[..., :3].astype(np.int16)
+    transparent = alpha < 24
+    if not transparent.any():
+        return im
+    near_white = (rgb.min(axis=2) >= 230) & ((rgb.max(axis=2) - rgb.min(axis=2)) <= 22)
+    walkable = transparent | near_white
+    # Seed flood-fill from image border + already-transparent pixels that touch near-white regions.
+    seed = np.zeros_like(transparent)
+    seed[0, :] = transparent[0, :]
+    seed[-1, :] = transparent[-1, :]
+    seed[:, 0] = transparent[:, 0]
+    seed[:, -1] = transparent[:, -1]
+    if not seed.any():
+        seed = transparent
+    exterior = ndimage.binary_propagation(seed, mask=walkable, structure=np.ones((3, 3), dtype=bool))
+    remove = exterior & near_white & (~transparent)
+    if remove.any():
+        rgba[..., 3][remove] = 0
+        return Image.fromarray(rgba, "RGBA")
+    return im
+
+
 def clean(im: Image.Image) -> Image.Image:
-    """Drop faint halo pixels the cut-out leaves at the edge (alpha under 6%)."""
+    """Drop faint halo pixels (alpha under 6%) and clear exterior white sticker remnants."""
     r, g, b, a = im.split()
     a = a.point(lambda v: 0 if v < 16 else v)
-    return Image.merge("RGBA", (r, g, b, a))
+    return defringe_white_remnants(Image.merge("RGBA", (r, g, b, a)))
 
 
 def head(im: Image.Image) -> tuple[float, float, float]:
@@ -166,7 +200,7 @@ def pack_animal(animal: str, seqs: dict | None = None) -> None:
                 # still far off (a head measured wrongly and no fallback possible) is drawn again.
                 if not 0.6 < tall(out) < 1.6:
                     problems.append(f"{f.name}: drawn at {tall(out):.0%} of the base's height")
-            out.save(p, "WEBP", quality=82, method=6)
+            out.save(p, "WEBP", quality=85, alpha_quality=100, method=6)
             total += p.stat().st_size
     print(f"{animal}: {total // 1024} KB")
     for line in problems:
@@ -464,7 +498,7 @@ def pack_mouths(animal: str) -> None:
         out = rest.copy()
         out.paste(Image.fromarray(moved.clip(0, 255).astype(np.uint8), "RGBA"), (0, 0), alpha)
         p = dest / f"mouth_{shape}.webp"
-        out.save(p, "WEBP", quality=82, method=6)
+        out.save(p, "WEBP", quality=85, alpha_quality=100, method=6)
         total += p.stat().st_size
         print(f"  mouth_{shape}: shift {shift}, mouth area {int(keep.sum())} px")
     print(f"{animal} mouths: {total // 1024} KB")

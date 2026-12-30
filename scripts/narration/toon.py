@@ -34,13 +34,14 @@ import numpy as np
 import parselmouth  # Praat: pitch analysis and PSOLA resynthesis
 from parselmouth.praat import call  # runs a Praat command on a Praat object
 
-VERSION = 3  # bump when cartoonise changes, so every cartoon copy is made again (3: pitch floor tied to each clip's median)
+VERSION = 4  # bump when cartoonise changes (4: human-warm expressive profile eliminating metallic chipmunk/robot artifacts)
 PITCH_FLOOR_HZ, PITCH_CEILING_HZ = 60.0, 500.0  # the pitch range Praat searches; covers every reader, deepest to highest
 
-# The pitch range the cartoon voices span, in Hz: the deepest animal (a 95 Hz elephant) lands near LOW_HZ and the
-# smallest (a 270 Hz hummingbird) near HIGH_HZ, so every animal is raised but their order by size is kept.
-LOW_HZ, HIGH_HZ = 165.0, 390.0
+# Target pitch span in Hz for VERSION 4: gentle human-warm differentiation keeping character size order
+# without extreme +6.5 to +9.5 semitone PSOLA chipmunk/metallic distortion.
+LOW_HZ, HIGH_HZ = 125.0, 295.0
 DEEPEST, HIGHEST = 95.0, 270.0  # the natural pitches of the deepest and highest readers (voices.json target_hz)
+MAX_PITCH_DOWN, MAX_PITCH_UP = -1.5, 3.5  # clamped semitone bounds for natural human warmth
 
 # The storyteller's settings: the human voice unchanged, only slowed.
 HUMAN = {"pitch": 0.0, "formant": 1.0, "bounce": 1.0}
@@ -52,10 +53,11 @@ def toon_settings(target_hz: float, energy: float = 1.0) -> dict[str, float]:
     throat shrink, bounce: intonation widening}. Big (deep) animals get the largest lift and the least throat shrink,
     small ones a smaller lift and the most, so a bear still sounds bigger than a bee; lively animals bounce most."""
     size = min(1.0, max(0.0, (target_hz - DEEPEST) / (HIGHEST - DEEPEST)))  # 0 = the deepest reader, 1 = the highest
-    cartoon_hz = LOW_HZ + size * (HIGH_HZ - LOW_HZ)  # where this animal's average pitch should land
-    pitch = 12.0 * math.log2(cartoon_hz / target_hz)  # the lift that takes it there, in semitones
-    formant = 1.10 + 0.08 * size  # 10% smaller throat for the biggest animal, 18% for the smallest
-    bounce = 1.3 + 0.2 * (energy - 0.8) / 0.45  # 1.3 for calm animals, 1.5 for lively ones
+    cartoon_hz = LOW_HZ + size * (HIGH_HZ - LOW_HZ)  # gentle warm target pitch preserving character size order
+    raw_pitch = 12.0 * math.log2(cartoon_hz / target_hz)
+    pitch = min(MAX_PITCH_UP, max(MAX_PITCH_DOWN, raw_pitch))  # clamp shift to avoid metallic chipmunk timbre
+    formant = 1.00 + 0.05 * size  # subtle 0-5% warmth lift (no hollow throat distortion)
+    bounce = 1.06 + 0.10 * (energy - 0.8) / 0.45  # gentle expressive inflection (1.06-1.16)
     return {"pitch": round(pitch, 2), "formant": round(formant, 3), "bounce": round(bounce, 3)}
 
 

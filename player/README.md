@@ -27,6 +27,7 @@ The activity-playing engine that sits between the app shell and the manipulative
 ## Progress Log
 
 ### 2026-12-29
+- Suppressed stale abstract correction banners immediately after switching to `"Show me with ..."` (`forcedConcreteAtMiss` in `ActivityPlayer.tsx`), tightened `PlayWords.tsx` stack gap with `bg-white/95` readability, and kept hint/correction replay buttons inline with zero line-wrap.
 - Routed `hintVoice` to the active place's own `guide` (eliminating Newton hijack), mounted `StageHost` in a non-overlapping row beside the board (suppressed only when the guide itself is the hopping board piece), enabled `Journey`'s `celebrate3` flight across all 14 open lands, and cleaned `PlayWords.tsx` down to the crisp repeat-audio icon button without duplicate tiny animal heads (`ActivityPlayer.test.tsx`, `PlayWords.test.tsx`).
 
 ### 2026-12-28

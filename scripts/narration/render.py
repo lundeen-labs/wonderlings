@@ -593,6 +593,70 @@ def cartoon_clips(lines: list[dict], paths: dict[str, Path], speed: float, worke
     return out
 
 
+GEMINI_VOICES = ("Kore", "Puck", "Aoede", "Fenrir", "Leda", "Zephyr", "Charon", "Orus")
+GEMINI_STYLE_BY_KIND = {
+    "praise": "warm, joyful, encouraging preschool teacher praising a child's effort",
+    "story": "friendly, animated, expressive storybook narrator speaking to young children",
+    "ask": "warm, patient, clear, cheerful guide inviting a young child to try",
+    "reread": "warm, patient, clear, cheerful guide inviting a young child to try",
+    "hint": "calm, gentle, supportive guide offering a simple helpful clue",
+    "correction": "calm, gentle, reassuring guide helping a child try again kindly",
+}
+
+
+def _gemini_voice_for(speaker: str, voices: dict[str, dict]) -> str:
+    """Deterministically assign a natural Google preset voice from a speaker's profile."""
+    profile = str(voices.get(speaker, {}).get("profile", "")).lower()
+    if any(w in profile for w in ("deep", "wise", "grand", "steady")):
+        return "Charon" if "deep" in profile else "Orus"
+    if any(w in profile for w in ("excited", "cheerful", "playful", "bouncy", "zippy")):
+        return "Puck"
+    if any(w in profile for w in ("musical", "sing", "artistic")):
+        return "Aoede"
+    if any(w in profile for w in ("gentle", "soft", "soothing", "calm", "sweet")):
+        return "Leda"
+    if any(w in profile for w in ("proud", "brave", "strong")):
+        return "Fenrir"
+    idx = int(hashlib.sha256(speaker.encode("utf-8")).hexdigest()[:4], 16) % len(GEMINI_VOICES)
+    return GEMINI_VOICES[idx]
+
+
+def synthesise_gemini(lines: list[dict], cache: Path, voices: dict[str, dict]) -> dict[str, Path]:
+    """Offline build-time synthesis via Google's `gemini-api tts` CLI (`gemini-3.8-flash-tts`, 24 kHz mono WAV).
+
+    Strictly offline build-time generation cached outside the repo (`E:/tools/gemini-tts-cache`); zero runtime
+    network or cloud calls leave the child's device.
+    """
+    gemini_cache = Path(os.environ.get("GEMINI_TTS_CACHE", "E:/tools/gemini-tts-cache"))
+    gemini_cache.mkdir(parents=True, exist_ok=True)
+    paths: dict[str, Path] = {}
+    rendered = 0
+    for line in lines:
+        speaker = line.get("speaker", STORYTELLER)
+        voice = _gemini_voice_for(speaker, voices)
+        kind = str(line.get("kind", "ask")).lower()
+        style = GEMINI_STYLE_BY_KIND.get(kind, GEMINI_STYLE_BY_KIND["ask"])
+        text = spoken_form(line["text"])
+        key = hashlib.sha256(json.dumps(["gemini-3.8-flash-tts", voice, style, text]).encode("utf-8")).hexdigest()[:16]
+        out_wav = gemini_cache / f"{line['id']}_{key}.wav"
+        paths[line["id"]] = out_wav
+        if out_wav.exists():
+            continue
+        raw_wav = cache / f"{line['id']}_{key}.raw.wav"
+        subprocess.run(
+            ["gemini-api", "tts", text, "-m", "gemini-3.8-flash-tts", "-v", voice, "--style", style, "--out", str(raw_wav)],
+            check=True,
+        )
+        subprocess.run(
+            ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(raw_wav), "-ar", str(SAMPLE_RATE), "-ac", "1", str(out_wav)],
+            check=True,
+        )
+        raw_wav.unlink(missing_ok=True)
+        rendered += 1
+    print(f"gemini-tts: {len(lines)} clips, {len(lines) - rendered} cached, {rendered} rendered")
+    return paths
+
+
 def main() -> int:
     root = Path(__file__).resolve().parents[2]
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -605,7 +669,7 @@ def main() -> int:
         help="clip cache, kept outside the repo (env NARRATION_CACHE)",
     )
     parser.add_argument("--voices", type=Path, default=root / "scripts/narration/voices.json")
-    parser.add_argument("--engine", choices=["kokoro", "chatterbox"], default="kokoro", help="which TTS renders the clips")  # Kokoro stays available
+    parser.add_argument("--engine", choices=["kokoro", "chatterbox", "gemini"], default="kokoro", help="which offline build-time TTS renders the clips")  # Kokoro, Chatterbox, or offline Gemini TTS
     parser.add_argument("--ref-dir", type=Path, default=None, help="chatterbox: per-speaker reference WAVs (<speaker>.wav); omit for the built-in voice")
     parser.add_argument("--tempo", type=float, default=1.0, help="chatterbox: speech tempo baked into the clips (0.5 = half speed)")
     parser.add_argument("--stretch", choices=["rubberband", "atempo", "none"], default="rubberband", help="chatterbox: how the tempo is applied")
@@ -622,7 +686,9 @@ def main() -> int:
     if missing:
         raise SystemExit("voices.json has no voice for: " + ", ".join(missing))
     args.cache.mkdir(parents=True, exist_ok=True)
-    if args.engine == "chatterbox":  # natural voices with per-line emotion and the slow speed baked in
+    if args.engine == "gemini":  # offline build-time Google Gemini TTS studio voices (zero runtime cloud calls)
+        paths = synthesise_gemini(lines, args.cache, voices)
+    elif args.engine == "chatterbox":  # natural voices with per-line emotion and the slow speed baked in
         if args.ref_dir:  # every speaker needs its reference clip before hours of rendering start
             absent = sorted({line.get("speaker", "narrator") for line in lines if not (args.ref_dir / f"{line.get('speaker', 'narrator')}.wav").exists()})
             if absent:

@@ -7,6 +7,7 @@
 
 import type { CSSProperties } from "react";
 import { type AnimalId, Character, type CharacterState } from "../characters";
+import { castInfo } from "../characters/roster";
 import { useMediaQuery, useShortScreen } from "../viewport";
 
 export interface StageHostProps {
@@ -60,7 +61,7 @@ export function StageHost({
       data-animal={animal}
       data-side={side}
       data-speaking={speaking ? "true" : "false"}
-      aria-label="Hear what to do again"
+      aria-label={`${castInfo(animal).name}, tap to hear again`}
       onClick={onTap}
       className="group relative flex shrink-0 cursor-pointer flex-col items-center justify-end self-end border-0 bg-transparent p-0 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-jg-ink"
       style={{ width: size, height: size + 8 }}

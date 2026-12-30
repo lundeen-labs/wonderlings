@@ -12,6 +12,9 @@ Presentational feedback overlays rendered by `ActivityPlayer` for celebration pa
 
 ## Progress Log
 
+### 2026-12-29
+- Switched `HintPanel.tsx` to a compact horizontal flex row (`shrink-0` replay button aligned beside the caption; worked steps full-width below) and tightened `CorrectionPanel.tsx` padding/shadow with `shrink-0` replay so stacked wrong-answer banners never push `Done` off-screen at `1280×800`.
+
 ### 2026-12-28
 - Extracted `CalmBreath.tsx` (with spoken breathing instruction and zero cross-land Zen bleed) and added `ConsequenceBanner.tsx` (`describeConsequence`) for the optional skippable consequence beat.
 

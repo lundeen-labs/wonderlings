@@ -264,13 +264,11 @@ export function Branch({ branches }: { branches: readonly { y: number; x0: numbe
   );
 }
 
-/** The plain board the pieces lie on: canopy green under the story pieces, white paper under marks. */
+/** Translucent sunlit canopy wash letting the painted treetops show cleanly behind the branches. */
 export function Canopy({ x, y, w, h }: { x: number; y: number; w: number; h: number; pictorial: boolean }) {
   return (
     <g data-canopy="">
-      {/* soft canopy light behind the board: plain, so nothing on it looks like a piece */}
-      <rect x={x} y={y} width={w} height={h} rx={26} fill="#CDEBC0" stroke={INK} strokeWidth={3} opacity={0.92} />
-      <rect x={x + 10} y={y + 10} width={w - 20} height={h - 20} rx={18} fill="none" stroke="#9CCB84" strokeWidth={3} strokeDasharray="2 10" strokeLinecap="round" />
+      <rect x={x} y={y} width={w} height={h} rx={26} fill="#F2FCE8" fillOpacity={0.22} stroke="none" />
     </g>
   );
 }

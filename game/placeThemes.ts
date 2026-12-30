@@ -79,7 +79,7 @@ const SPECS: Readonly<Record<string, CompactSpec>> = {
   jaguar_rocks: ["moss", "l", "stone", "stones", "sunny rock"],
   toucan_treetops: ["canopy", "l", "feather", "feathers", "treetop branch"],
   number_meadow: ["timber", "l", "banana", "bananas", "wooden stage"],
-  hammock_hollow: ["hammock", "r", "coconut", "coconuts", "braided hammock"],
+  hammock_hollow: ["hammock", "l", "coconut", "coconuts", "braided hammock"],
   fact_forest: ["pond", "l", "coconut", "coconuts", "giant lily pad"],
   place_valley: ["cliff", "l", "bamboo shoot", "bamboo shoots", "cliff terrace"],
   balance_bay: ["river", "r", "river stone", "river stones", "log seesaw"],

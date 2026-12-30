@@ -13,6 +13,9 @@ Handles narration line export, neural voice rendering (`PIPELINE.md`), voice def
 
 ## Progress Log
 
+### 2026-12-29
+- Tuned `toon.py` to `VERSION = 4` (warm expressive range `125–295 Hz`, pitch clamped `[-1.5, +3.5]` semitones, subtle `1.00–1.05` formant lift, `1.06–1.16` bounce) eliminating metallic chipmunk/robot PSOLA artifacts verified by direct by-ear audition, and added optional offline build-time `--engine gemini` (`gemini-3.8-flash-tts`, 24 kHz mono WAV cached outside the repo) to `render.py`.
+
 ### 2026-12-28
 - Added `LAND_MOTION_ROUTE` (`CacheFirst`, `cacheName: "land-motion"`, `maxEntries: 150`, rejecting HTML 200 fallbacks) in `workbox.ts` (`workbox.test.ts`) so visited Godot-parity moving-land packs cache offline without bloating the initial precache.
 

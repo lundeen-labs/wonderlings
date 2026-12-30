@@ -74,7 +74,7 @@ export default function BoardConfetti({
       data-motion={still ? "still" : "burst"}
       data-big={bigCelebration ? "true" : "false"}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-x-0 top-12 z-30 flex justify-center overflow-hidden"
+      className="pointer-events-none fixed inset-x-0 top-12 z-10 flex justify-center overflow-hidden"
       style={{ height: bigCelebration ? 180 : 120 }}
     >
       {still ? (

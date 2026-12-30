@@ -52,8 +52,8 @@ GESTURE = {
                    think="touching his trunk to his chin, thinking", wave="waving his trunk hello",
                    habit="slowly swaying his trunk", demo="counting on the tip of his trunk"),
     "palette": dict(cheer="spreading both wings in a graceful flourish", big="splashing colorful paint dots into the air",
-                    nod="bowing like an artist", point="pointing with its beak", think="tilting its head curiously with a gentle smile",
-                    wave="waving one wing", habit="fluffing its feathers", demo="painting a stroke with its wing tip"),
+                    nod="bowing like an artist", point="tilting its beak forward to point", think="tilting its head curiously with a gentle smile",
+                    wave="fluttering one feathered wing hello", habit="fluffing its feathers", demo="nodding its big beak happily toward the viewer"),
     "sage": dict(cheer="pouncing playfully with paws up", big="striking a proud victory pose with the book held high",
                  nod="doing a storyteller bow", point="pointing with one paw", think="peering over its glasses curiously",
                  wave="waving one paw", habit="turning a page of the storybook", demo="opening the storybook toward the viewer"),
@@ -64,8 +64,8 @@ GESTURE = {
                 nod="slowly nodding its raised head while lying back in a gentle curved reclining pose", point="slowly reaching one relaxed paw upward while lying back in a gentle curved reclining pose", think="breathing in slowly with eyes closed while lying back in a gentle curved reclining pose",
                 wave="slowly waving one relaxed paw hello while lying back in a gentle curved reclining pose", habit="resting peacefully with a tiny cozy stretch while lying back in a gentle curved reclining pose", demo="slowly taking a calm deep breath while lying back in a gentle curved reclining pose"),
     "echo": dict(cheer="flapping both wings happily", big="spinning with wings wide and feathers fluffed",
-                 nod="bobbing its head", point="pointing with one wing", think="tilting its head and listening",
-                 wave="waving one wing", habit="bobbing its head", demo="opening its beak to speak clearly"),
+                 nod="bobbing its head", point="tilting its beak forward to point", think="tilting its head and listening",
+                 wave="fluttering one feathered wing hello", habit="bobbing its head", demo="opening its beak to speak clearly"),
     "atlas": dict(cheer="raising both arms gently in joy while standing planted on both feet", big="flexing both friendly arms proudly while standing planted on both feet",
                   nod="giving a gentle thumbs up while standing firmly on both feet", point="pointing forward carefully with relaxed smile while standing on both feet", think="touching his chin gently with kind relaxed eyes while standing on both feet",
                   wave="waving one big hand warmly while standing firmly on both feet", habit="patting his peach chest softly with both kind hands while standing firmly on both feet", demo="counting calmly on his open fingers while standing firmly on both feet"),
@@ -89,9 +89,9 @@ NATIVES = {
     "clementine": ("Bubbly Clownfish", "bubbly bright orange clownfish with three white stripes edged in black, round orange pectoral fins and tail fin, swimming smoothly as a real fish", "fin", "wiggling its orange tail fin happily", "swimming gently forward while fluttering one orange side fin", "doing a joyful tilted swimming loop with fins fluttering", "flicking both orange side fins and tail fin happily"),
     "inky": ("Clever Octopus", "clever soft purple octopus with eight curly tentacles dotted with pink suckers", "tentacle", "waving his tentacles one after another", "pointing with two tentacles at once", "spinning with all eight tentacles out", "raising four tentacles up"),
     # Sky Isles
-    "bluebell": ("Sweet Bluebird", "sweet sky blue bluebird with a warm orange chest, perched on a small white cloud", "wing", "fluffing her feathers", "fluttering one wing", "singing happily with her beak wide open", "flapping both wings"),
-    "albert": ("Grand Albatross", "grand white albatross with long grey wings and a soft pink hooked beak", "wing", "stretching his long wings", "gliding with wings spread", "soaring in a circle", "spreading his huge wings"),
-    "hummy": ("Tiny Hummingbird", "tiny emerald green hummingbird with a ruby pink throat and a long thin beak, hovering", "wing", "hovering in place with blurred wings", "pointing with her long beak", "hovering happily with wings wide", "buzzing her wings fast"),
+    "bluebell": ("Sweet Bluebird", "sweet sky blue bluebird with a warm orange chest, standing on its two little brown feet", "wing", "fluffing her feathers", "fluttering one feathered wing", "singing happily with her beak wide open", "flapping both wings"),
+    "albert": ("Grand Albatross", "grand white albatross with exactly two long grey feathered wings (one on each side, full wingspan cleanly inside the frame) and a soft pink hooked beak", "wing", "stretching his long wings", "gliding with wings spread", "soaring in a circle", "spreading his huge wings"),
+    "hummy": ("Tiny Hummingbird", "tiny emerald green hummingbird with a ruby pink throat, one single long thin beak centered on its face below both eyes, and two symmetrical feathered wings, hovering", "wing", "hovering in place with blurred wings", "pointing with her long beak", "hovering happily with wings wide", "buzzing her wings fast"),
     "gus": ("Friendly Goose", "friendly grey goose with a black neck, a white chin strap and an orange beak", "wing", "waddling in place", "honking with wings half open", "flapping his big wings and honking", "flapping both wings"),
     # Sunny Desert
     "cammie": ("Calm Camel", "calm sandy tan baby camel with one round hump, long eyelashes and a striped saddle blanket", "hoof", "chewing slowly with a long blink", "nodding toward something with her nose", "swaying happily side to side", "lifting one front hoof"),
@@ -120,7 +120,7 @@ NATIVES = {
     "twinkle": ("Sparkly Firefly", "sparkly little firefly with a round lemon yellow glowing tail, black body and clear wings", "wing", "flashing her glow on and off", "pointing with one antenna", "flashing a bright happy glow", "buzzing her wings"),
     # Word Waterfall
     "dash": ("Bouncy Dipper", "bouncy round slate grey dipper bird with a short tail", "wing", "bobbing up and down", "pointing with his beak", "hopping with wings flapping", "bobbing fast"),
-    "kip": ("Sharp Kingfisher", "sharp blue grey belted kingfisher with a shaggy crest, white collar and a long dark beak", "wing", "raising his shaggy crest", "pointing with his long beak", "diving pose with wings back", "flapping both wings"),
+    "kip": ("Sharp Kingfisher", "sharp blue grey kingfisher with a shaggy crest, white collar, natural blue-grey feathered chest band, and one long straight dark kingfisher beak", "wing", "raising his shaggy crest", "pointing with his long beak", "diving pose with wings back", "flapping both wings"),
     "paddle": ("Quirky Platypus", "quirky brown platypus with a soft grey duck bill, webbed feet and a flat tail", "paw", "patting the water with her flat tail", "pointing with her bill", "wiggling her flat tail happily", "clapping her webbed feet"),
     "sal": ("Determined Salmon", "determined silver and rosy pink salmon with a green back, leaping", "fin", "flicking her tail", "pointing with one fin", "leaping high with a happy curved tail", "wiggling her fins"),
     "ripple": ("Giggly River Otter", "giggly sleek brown river otter with a pale throat, whiskers and a long tail", "paw", "rolling playfully", "holding a smooth river pebble", "sliding forward on her belly", "clapping her paws"),
@@ -146,7 +146,7 @@ NATIVES = {
     "bruno": ("Bold Bighorn Sheep", "bold sturdy bighorn ram with big curly golden horns and a cream muzzle", "hoof", "lowering his curly horns", "pointing with one front hoof", "leaping high into the air with all four hooves tucked", "stamping his hooves"),
     "sunny": ("Laid-back Lizard", "laid-back orange and teal collared lizard with a striped collar and a long tail", "foot", "doing little push-ups", "pointing with one front foot", "doing a happy wiggle with tail up", "lifting both front feet"),
     "ringo": ("Shy Ringtail", "shy tan ringtail with huge dark eyes, big ears and a long black and white ringed tail", "paw", "swishing his ringed tail", "pointing with one paw", "curling his tail in a loop", "raising both paws"),
-    "tucker": ("Rhythmic Woodpecker", "rhythmic black and white acorn woodpecker with a red cap and a strong beak", "wing", "bobbing his red-capped head", "pointing with his beak", "bobbing his head fast like a happy drummer", "flapping both wings"),
+    "tucker": ("Rhythmic Woodpecker", "rhythmic black and white acorn woodpecker with a red cap and a strong beak", "wing", "bobbing his red-capped head", "pointing with his beak", "bobbing his red-capped head fast to a cheerful beat with wings tucked", "flapping both wings"),
     "patch": ("Excited Pack Rat", "excited fluffy grey pack rat with big round ears and a fuzzy tail, holding a shiny button", "paw", "holding up a shiny find", "showing a shiny button", "tossing shiny things up happily", "clapping her paws"),
     # Rainy Wetlands
     "hattie": ("Poised Heron", "poised great blue heron with blue grey feathers, a long neck and long legs", "wing", "standing on one leg", "pointing with her long beak", "spreading her wings wide", "lifting one wing"),
@@ -157,7 +157,7 @@ NATIVES = {
 
 # How each body plan waves, points and thinks, so every gesture is one the animal can make.
 _BODY = {
-    "wing": dict(wave="waving one wing", point="pointing with one wing", think="tilting its head curiously with a gentle smile", nod="nodding its head"),
+    "wing": dict(wave="fluttering one feathered wing hello", point="tilting its beak forward to point", think="tilting its head curiously with a gentle smile", nod="nodding its head"),
     "fin": dict(wave="fluttering one smooth rounded side fin", point="tilting its nose forward happily", think="floating still with a curious look", nod="nodding happily"),
     "paw": dict(wave="waving one paw", point="pointing with one paw", think="tapping its chin with a paw", nod="giving a happy nod"),
     "hoof": dict(wave="lifting one front hoof hello", point="pointing with its nose", think="tilting its head thoughtfully", nod="giving a happy nod"),
@@ -178,44 +178,123 @@ STILL = ("exactly the same pose, head angle, face, the same happy open smile, op
          "no breath clouds, no added effects; ")
 
 
+_JUNGLE_BODY = {
+    "palette": "wing",
+    "echo": "wing",
+    "journey": "wing",
+    "newton": "trunk",
+    "pixel": "foot",
+    "beaker": "paw",
+    "sage": "paw",
+    "rhythm": "paw",
+    "zen": "paw",
+    "atlas": "paw",
+}
+
+
+def _body_plan(a: str) -> str:
+    """Return the true anatomy plan for any animal so prompts never ask birds/fish/etc. for human hands."""
+    if a in _JUNGLE_BODY:
+        return _JUNGLE_BODY[a]
+    if a in NATIVES:
+        return NATIVES[a][2]
+    return "paw"
+
+
 def sequences(a: str) -> dict[str, list[str]]:
     g = GESTURE[a]
-    is_fish = a in ("clementine", "sal", "bella")
-    welcome_end = (
-        "returning to calm horizontal swimming pose with fins relaxed gently at its sides, smiling warmly at the viewer, ready to play, welcome frame 6 of 6"
-        if is_fish
-        else "returning to natural attentive pose with empty hands, smiling warmly at the viewer, ready to play, welcome frame 6 of 6"
-    )
-    hint_smile = (
-        "smiling delightedly with friendly eyes while floating calmly, hint frame 4 of 6"
-        if is_fish
-        else "smiling delightedly with friendly eyes, empty hands, frame 4 of 6"
-    )
-    support_breathe = (
-        "cheeks gently puffed with a calm bubble breath, fins relaxed gently at its sides, frame 3 of 8"
-        if is_fish
-        else "cheeks gently puffed with a calm deep breath, arms relaxed and empty, frame 3 of 8"
-    )
-    support_heart = (
-        "tucking one side fin gently against its body, frame 5 of 8"
-        if is_fish
-        else "placing a hand on its heart kindly, frame 5 of 8"
-    )
-    idle_rest = (
-        "completely unchanged horizontal swimming pose with fins relaxed at its sides, idle breathing position 1 of 4"
-        if is_fish
-        else "completely unchanged resting pose with arms relaxed at the sides, idle breathing position 1 of 4"
-    )
-    idle_peak = (
-        "the gill covers and belly gently expanded at peak breath intake, fins steady, idle breathing position 3 of 4"
-        if is_fish
-        else "the chest is gently fully expanded at peak breath intake, shoulders raised a tiny bit, idle breathing position 3 of 4"
-    )
-    support_relax = (
-        "relaxed with a soft calm smile, floating level with fins resting, frame 4 of 8"
-        if is_fish
-        else "relaxed with a soft calm smile, shoulders down, frame 4 of 8"
-    )
+    body = _body_plan(a)
+    _STATE_COPY = {
+        "wing": dict(
+            idle_rest="completely unchanged standing pose with both feathered wings folded calmly at its sides, idle breathing position 1 of 4",
+            idle_peak="the chest is gently expanded at peak breath intake, both feathered wings steady at its sides, idle breathing position 3 of 4",
+            welcome_end="returning to calm standing pose with both feathered wings folded neatly at its sides, smiling warmly at the viewer, ready to play, welcome frame 6 of 6",
+            hint_smile="smiling delightedly with friendly eyes and feathered wings folded neatly, hint frame 4 of 6",
+            support_breathe="cheeks gently puffed with a calm deep breath, feathered wings resting calmly at its sides, frame 3 of 8",
+            support_relax="relaxed with a soft calm smile, feathered wings resting gently at its sides, frame 4 of 8",
+            support_heart="tucking one soft feathered wing gently against its chest kindly, frame 5 of 8",
+        ),
+        "fin": dict(
+            idle_rest="completely unchanged horizontal swimming pose with fins relaxed at its sides, idle breathing position 1 of 4",
+            idle_peak="the gill covers and belly gently expanded at peak breath intake, fins steady, idle breathing position 3 of 4",
+            welcome_end="returning to calm horizontal swimming pose with fins relaxed gently at its sides, smiling warmly at the viewer, ready to play, welcome frame 6 of 6",
+            hint_smile="smiling delightedly with friendly eyes while floating calmly, hint frame 4 of 6",
+            support_breathe="cheeks gently puffed with a calm bubble breath, fins relaxed gently at its sides, frame 3 of 8",
+            support_relax="relaxed with a soft calm smile, floating level with fins resting, frame 4 of 8",
+            support_heart="tucking one side fin gently against its body, frame 5 of 8",
+        ),
+        "hoof": dict(
+            idle_rest="completely unchanged standing pose with all four hooves planted calmly, idle breathing position 1 of 4",
+            idle_peak="the chest is gently expanded at peak breath intake, hooves steady, idle breathing position 3 of 4",
+            welcome_end="returning to calm standing pose with all four hooves planted, smiling warmly at the viewer, ready to play, welcome frame 6 of 6",
+            hint_smile="smiling delightedly with friendly eyes on all four hooves, hint frame 4 of 6",
+            support_breathe="cheeks gently puffed with a calm deep breath, standing steady on all four hooves, frame 3 of 8",
+            support_relax="relaxed with a soft calm smile, standing comfortably, frame 4 of 8",
+            support_heart="lifting one front hoof gently near its chest kindly, frame 5 of 8",
+        ),
+        "foot": dict(
+            idle_rest="completely unchanged grounded pose with feet resting calmly, idle breathing position 1 of 4",
+            idle_peak="the chest is gently expanded at peak breath intake, feet steady, idle breathing position 3 of 4",
+            welcome_end="returning to calm grounded pose with feet resting neatly, smiling warmly at the viewer, ready to play, welcome frame 6 of 6",
+            hint_smile="smiling delightedly with friendly eyes in a calm grounded pose, hint frame 4 of 6",
+            support_breathe="cheeks gently puffed with a calm deep breath, grounded calmly, frame 3 of 8",
+            support_relax="relaxed with a soft calm smile, grounded comfortably, frame 4 of 8",
+            support_heart="tucking one small front foot gently near its chest kindly, frame 5 of 8",
+        ),
+        "claw": dict(
+            idle_rest="completely unchanged standing pose with claws resting calmly, idle breathing position 1 of 4",
+            idle_peak="the body is gently lifted at peak breath intake, claws steady, idle breathing position 3 of 4",
+            welcome_end="returning to calm pose with claws resting neatly, smiling warmly at the viewer, ready to play, welcome frame 6 of 6",
+            hint_smile="smiling delightedly with friendly eyes and claws relaxed, hint frame 4 of 6",
+            support_breathe="gentle calm deep breath, claws relaxed at its sides, frame 3 of 8",
+            support_relax="relaxed with a soft calm smile, claws resting low, frame 4 of 8",
+            support_heart="tucking one claw gently near its shell kindly, frame 5 of 8",
+        ),
+        "tentacle": dict(
+            idle_rest="completely unchanged resting pose with all eight curly tentacles relaxed, idle breathing position 1 of 4",
+            idle_peak="the mantle is gently expanded at peak breath intake, tentacles steady, idle breathing position 3 of 4",
+            welcome_end="returning to calm resting pose with all eight curly tentacles relaxed, smiling warmly at the viewer, ready to play, welcome frame 6 of 6",
+            hint_smile="smiling delightedly with friendly eyes and curly tentacles relaxed, hint frame 4 of 6",
+            support_breathe="cheeks gently puffed with a calm deep breath, tentacles relaxed, frame 3 of 8",
+            support_relax="relaxed with a soft calm smile, tentacles resting calmly, frame 4 of 8",
+            support_heart="curling one tentacle gently over its chest kindly, frame 5 of 8",
+        ),
+        "worm": dict(
+            idle_rest="completely unchanged resting pose on its belly, idle breathing position 1 of 4",
+            idle_peak="the soft segmented body gently expanded at peak breath intake, idle breathing position 3 of 4",
+            welcome_end="returning to calm resting pose, smiling warmly at the viewer, ready to play, welcome frame 6 of 6",
+            hint_smile="smiling delightedly with friendly eyes in a gentle arch, hint frame 4 of 6",
+            support_breathe="cheeks gently puffed with a calm deep breath, body relaxed, frame 3 of 8",
+            support_relax="relaxed with a soft calm smile, resting calmly, frame 4 of 8",
+            support_heart="curling its front segment softly inward in a calm gesture, frame 5 of 8",
+        ),
+        "trunk": dict(
+            idle_rest="completely unchanged standing pose with trunk relaxed gently downward, idle breathing position 1 of 4",
+            idle_peak="the chest is gently expanded at peak breath intake, trunk steady, idle breathing position 3 of 4",
+            welcome_end="returning to calm standing pose with trunk relaxed, smiling warmly at the viewer, ready to play, welcome frame 6 of 6",
+            hint_smile="smiling delightedly with friendly eyes and trunk relaxed, hint frame 4 of 6",
+            support_breathe="cheeks gently puffed with a calm deep breath, trunk relaxed downward, frame 3 of 8",
+            support_relax="relaxed with a soft calm smile, shoulders down and trunk calm, frame 4 of 8",
+            support_heart="curling the tip of its trunk gently against its chest kindly, frame 5 of 8",
+        ),
+        "paw": dict(
+            idle_rest="completely unchanged resting pose with paws relaxed at its sides, idle breathing position 1 of 4",
+            idle_peak="the chest is gently fully expanded at peak breath intake, shoulders raised a tiny bit, idle breathing position 3 of 4",
+            welcome_end="returning to natural attentive pose with empty paws, smiling warmly at the viewer, ready to play, welcome frame 6 of 6",
+            hint_smile="smiling delightedly with friendly eyes, empty paws, frame 4 of 6",
+            support_breathe="cheeks gently puffed with a calm deep breath, paws relaxed and empty, frame 3 of 8",
+            support_relax="relaxed with a soft calm smile, shoulders down, frame 4 of 8",
+            support_heart="placing one soft paw on its heart kindly, frame 5 of 8",
+        ),
+    }
+    sc = _STATE_COPY[body]
+    welcome_end = sc["welcome_end"]
+    hint_smile = sc["hint_smile"]
+    support_breathe = sc["support_breathe"]
+    support_heart = sc["support_heart"]
+    idle_rest = sc["idle_rest"]
+    idle_peak = sc["idle_peak"]
+    support_relax = sc["support_relax"]
     return {
         "idle": [STILL + p for p in [
             idle_rest,
@@ -290,13 +369,25 @@ BARE = "bare body with no clothes, hats or accessories"
 KEEP = {
     # What each native keeps from its chosen base picture, so no frame drops or adds it (2026-11-02 review of all 57 bases).
     "yuki": f"woven red scarf and an otherwise {BARE}",  # the scarf is in her look
-    "kip": f"brown band across its orange chest and an otherwise {BARE}",  # the belted kingfisher's natural band, drawn as a belt
+    "kip": f"one long straight dark kingfisher beak centered on its face, shaggy crest, white collar, natural blue-grey feathered chest band, exactly two feathered wings with rounded feather tips (purely bird wings), standing on empty white space with a {BARE}",
+    "hummy": f"one single long thin needle beak centered on its face below both eyes, ruby pink throat, emerald green feathers, exactly two symmetrical feathered wings (purely bird wings), hovering cleanly on empty white space with a {BARE}",
+    "albert": f"grand white albatross with exactly two long grey feathered wings (one on each side, full wingspan cleanly inside the frame, purely bird wings), soft pink hooked beak, standing cleanly on empty white space with a {BARE}",
+    "bluebell": f"sky blue feathers, warm orange chest, small yellow beak, exactly two feathered wings (purely bird wings), standing on two little brown feet on empty white space with a {BARE}",
+    "gus": f"grey feathers, black neck band, white chin strap, orange beak, exactly two feathered wings (purely bird wings), standing on two orange webbed feet on empty white space with a {BARE}",
+    "rory": f"brown head and wings, bright orange-red chest, white lower belly, yellow beak, exactly two feathered wings (purely bird wings), standing on empty white space with a {BARE}",
+    "dabble": f"green mallard head, white neck ring, warm brown chest, orange bill, exactly two feathered wings (purely bird wings), standing on empty white space with a {BARE}",
+    "penny": f"soft grey pigeon body, shimmering green-and-purple neck ruff, exactly two feathered wings (purely bird wings), standing on empty white space with a {BARE}",
+    "poppy": f"black back, white face, bright orange-and-yellow striped puffin beak, exactly two feathered wings (purely bird wings), standing on empty white space with a {BARE}",
+    "orbit": f"soft brown owl feathers, ear tufts, cream speckled chest, golden eyes, exactly two feathered wings (purely bird wings), standing on empty white space with a {BARE}",
+    "rosie": f"brown-and-cream speckled roadrunner body, blue crest, long tail, exactly two feathered wings (purely bird wings), standing on empty white space with a {BARE}",
+    "mimi": f"soft grey mockingbird body, white wing patches, long raised tail, exactly two feathered wings (purely bird wings), standing on empty white space with a {BARE}",
+    "tucker": f"black-and-white acorn woodpecker body, bright red cap, strong dark beak, exactly two feathered wings (purely bird wings), standing alone on empty white space with a {BARE}",
     "sunny": f"striped teal collar marking and an otherwise {BARE}",  # the collared lizard's marking, drawn as a collar
     "nutmeg": f"acorn held in her paws and an otherwise {BARE}",  # the acorn is in her look
     "patch": f"big bushy grey squirrel-like tail (never a thin pink mouse tail), shiny button held in his paws and an otherwise {BARE}",  # the button and the bushy pack-rat tail are in his look
     "clover": f"long floppy lop ears hanging down beside her face (never standing up), round chubby body and a {BARE}",  # a lop bunny
-    "hattie": f"round chibi body with a short neck and short orange legs, slate blue-grey feathers and a {BARE}",  # her base is a round chick, not a long-necked heron
-    "dash": f"round slate grey body with a short tail and a {BARE}, with nothing under its feet",  # the base stands on nothing
+    "hattie": f"blue-grey heron feathers, consistent neck length and crest tufts, long yellow beak, exactly two feathered wings (purely bird wings), standing on empty white space with a {BARE}",
+    "dash": f"round slate grey body, short tail, short orange beak, exactly two clean dry feathered wings (purely bird wings), standing cleanly on empty white space with a {BARE}",
     "clementine": f"horizontal swimming clownfish body with orange pectoral fins, dorsal fin, and tail fin, three white stripes edged in black, purely a swimming fish with fins only, and a {BARE}",
     "sal": f"fins and tail, with no legs, feet or hands, and a {BARE}",  # a fish
     "bella": f"flippers and tail, with no legs, feet or hands, and a {BARE}",  # a beluga
@@ -306,8 +397,8 @@ KEEP = {
     "newton": f"dark purple graduation cap with a golden tassel and an otherwise {BARE}",
     "sage": "round reading glasses, storybook and a bare spotted body with no clothes or hats",
     "palette": "very big curved bright orange toucan beak covered in colorful paint splatter dots with a black tip "
-               f"(the same big orange beak in every view, also from the front), standing upright on its two orange feet with a {BARE}",
-    "echo": f"two yellow feet standing on empty white space and a {BARE}",
+               f"(the same big orange beak in every view, also from the front), exactly two feathered wings (purely bird wings), standing upright on its two orange feet on empty white space with a {BARE}",
+    "echo": f"coral pink feathers, yellow and sky blue wings, small crest, exactly two feathered wings (purely bird wings), two yellow feet standing on empty white space with a {BARE}",
     "pixel": f"one single curled tail behind it, four turquoise feet standing on empty white space and a {BARE}",
     "zen": f"gentle U-shaped reclining body alone on empty white space, relaxed peach-brown paws, gentle sleepy smile, and a {BARE}",
     "rhythm": f"green lily pad it sits on and a {BARE}",

@@ -20,7 +20,7 @@ vi.mock("./sprite", () => ({
   spritePositionMs: () => 0,
 }));
 
-import { narrationDurationMs, speakPrompt, speakText, stopSpeaking } from "./narration";
+import { narrationDurationMs, pickVoice, speakPrompt, speakText, stopSpeaking } from "./narration";
 import { narrationLineId } from "./lineId";
 import { storyFor } from "../game/story";
 
@@ -105,6 +105,19 @@ describe("speakText", () => {
     const [utterance] = spoken(synth);
     expect(utterance.text).toBe(LINE);
     expect(utterance.voice).toBe(LOCAL_VOICE);
+  });
+
+  it("prefers neural/natural local voices over legacy Zira and uses natural fallback rate and pitch", async () => {
+    const zira: FakeVoice = { name: "Microsoft Zira Desktop", lang: "en-US", localService: true };
+    const aria: FakeVoice = { name: "Microsoft Aria Online (Natural)", lang: "en-US", localService: true };
+    const chosen = pickVoice([zira, aria] as unknown as SpeechSynthesisVoice[]);
+    expect(chosen?.name).toBe(aria.name);
+
+    const synth = installSpeech([zira]);
+    await speakText(LINE);
+    const [utterance] = spoken(synth) as unknown as Array<{ rate: number; pitch: number }>;
+    expect(utterance.rate).toBeGreaterThanOrEqual(0.9);
+    expect(utterance.pitch).toBeLessThanOrEqual(1.05);
   });
 
   it("never uses a remote voice: with only remote voices it stays silent", async () => {

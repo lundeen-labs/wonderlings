@@ -47,22 +47,14 @@ export function HintPanel({ hint, audioEnabled, onReplay, onSpeak }: HintPanelPr
       role="status"
       data-testid="hint-panel"
       data-hint-step={hint.step}
-      className="flex flex-col items-start gap-3 rounded-[24px] border-[3px] border-jg-ink bg-[#F5F0FF] px-5 py-4 text-jg-ink"
+      className="flex flex-row flex-wrap items-center gap-3 rounded-[22px] border-[3px] border-jg-ink bg-[#F5F0FF] px-4 py-2 text-jg-ink shadow-[0_3px_0_var(--color-jg-ink)]"
     >
-      <p className="m-0 flex items-center gap-2 text-xl font-bold">
+      <p className="m-0 flex min-w-0 flex-1 items-center gap-2 text-lg font-bold">
         <span aria-hidden="true" className="text-2xl">
           {hint.icon}
         </span>
         <span>{hint.caption}</span>
       </p>
-
-      {isWorked && (
-        <ol className="m-0 flex list-inside list-decimal flex-col gap-1 self-stretch text-left text-lg">
-          {hint.workedExample!.steps.map((step, i) => (
-            <li key={i}>{step}</li>
-          ))}
-        </ol>
-      )}
 
       {onReplay && (
         <button
@@ -70,10 +62,18 @@ export function HintPanel({ hint, audioEnabled, onReplay, onSpeak }: HintPanelPr
           data-testid="hint-replay"
           aria-label="Hear the hint"
           onClick={onReplay}
-          className="flex min-h-12 min-w-12 cursor-pointer items-center justify-center rounded-full border-[3px] border-jg-ink bg-jg-lavender text-xl text-jg-ink transition-all duration-150 hover:scale-105 active:scale-95"
+          className="flex min-h-12 min-w-12 shrink-0 cursor-pointer items-center justify-center rounded-full border-[3px] border-jg-ink bg-jg-lavender text-xl text-jg-ink transition-all duration-150 hover:scale-105 active:scale-95"
         >
           <span aria-hidden="true">🔊</span>
         </button>
+      )}
+
+      {isWorked && (
+        <ol className="m-0 flex w-full list-inside list-decimal flex-col gap-1 self-stretch text-left text-lg">
+          {hint.workedExample!.steps.map((step, i) => (
+            <li key={i}>{step}</li>
+          ))}
+        </ol>
       )}
     </div>
   );

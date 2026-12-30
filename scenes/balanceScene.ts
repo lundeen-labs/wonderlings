@@ -33,15 +33,14 @@ import {
   PIVOT_Y,
   BEAM_HALF,
   PAN_DROP,
-  DISC_R,
 } from "../manipulatives/balanceLayout";
 import { sceneTier, type SceneTier } from "./tier";
 
 /** The stable id of the single missing-side pan snap. */
 export const PAN_SNAP_ID = "missing-pan";
 
-/** Weight disc radius for the draggable entities (matches the layout's disc size). */
-const WEIGHT_R = DISC_R + 4; // a touch larger than a stacked disc so it's grabbable
+/** Weight disc radius for the draggable entities (sized clearly above tiny pebbles). */
+const WEIGHT_R = 16;
 
 /**
  * Magnetic capture radius for the pan. Generous so an imprecise child drop still
@@ -57,8 +56,8 @@ const PAN_CAPACITY = 20;
 
 /** Gap between the bottom of the scene and the tray row of weights. */
 const TRAY_GAP = 26;
-/** Horizontal pitch of weights laid out in the tray. */
-const TRAY_PITCH = WEIGHT_R * 2 + 10;
+/** Horizontal pitch of weights laid out in the tray (clears 56 px touch targets without occlusion). */
+const TRAY_PITCH = 58;
 
 /**
  * Pan-center x for a side. The beam runs ±{@link BEAM_HALF} from {@link PIVOT_X};
@@ -91,8 +90,8 @@ function buildPan(missing: "left" | "right"): SnapTarget {
   };
 }
 
-/** Weights per tray row before stacking downward. */
-const TRAY_PER_ROW = 4;
+/** Weights per tray row before stacking downward (2 spacious rows of 6 keeps |dx| < |dy| for ArrowUp). */
+const TRAY_PER_ROW = 6;
 
 /**
  * Build the tray of draggable weights below the scene, CENTERED under the missing
@@ -118,7 +117,7 @@ function buildTray(supply: number, panX: number, _tier: SceneTier): Entity[] {
       kind: "weight",
       pos: {
         x: startX + col * TRAY_PITCH,
-        y: trayTop + row * (WEIGHT_R * 2 + 10),
+        y: trayTop + row * 56,
       },
       shape: { type: "circle", r },
       draggable: true,

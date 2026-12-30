@@ -27,6 +27,7 @@ Renders parallax land backdrops, interactive living scenes, and sprite-loop sunb
 ## Progress Log
 
 ### 2026-12-29
+- Updated `StageHost.tsx`'s accessible label to `${castInfo(animal).name}, tap to hear again` so it no longer duplicates `PlayWords`'s `"Hear what to do again"` button label.
 - Added `PlaceBackdrop.tsx`, `StageHost.tsx`, and `EnvironmentSurface.tsx` (exported via `index.ts`), pointed `JungleBackdrop.tsx`'s river close-up at `river_stage_base.webp` (the log-free painted boulder fulcrum scene), and removed hover/active `scale(...)` transforms from `StageHost.tsx` and `@keyframes journey-flight` in `game/jungle.css`.
 
 ### 2026-12-28
