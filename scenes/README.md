@@ -12,6 +12,7 @@ Pure builder functions translating `(activity, cpaLevel)` pairs into backend-agn
 ## Progress Log
 
 ### 2026-12-29
+- Aligned `unitHomesBounds()` padding in `baseTenScene.ts` to `Math.max(UNIT, 34) / 2` matching `unitHomes()` and concrete tray piece dimensions.
 - Widened Seesaw River (`balanceScene.ts`: `WEIGHT_R = 16`, `TRAY_PER_ROW = 6`, `TRAY_PITCH = 58`, row pitch `56`) and Tower Cliffs (`baseTenScene.ts`: `BUILD_W >= 560`, `TRAY_PITCH = 56`, concrete bamboo shoots `>= 34 px`, row pitch `56`) trays so every piece has an unoccluded `56 px` hitbox and remains ArrowUp-reachable.
 
 ### 2026-12-28

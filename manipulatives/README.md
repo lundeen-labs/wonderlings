@@ -118,6 +118,7 @@ no two manipulatives share mutable geometry.
 ## Progress Log
 
 ### 2026-12-29
+- Seated Seesaw River's live painted log beam across the mossy boulder's fulcrum posts (`sm:pl-12 sm:pt-[clamp(48px,8vh,88px)]`, verified live before and after hints) and removed the unused `top` prop from `TimberPad`.
 - Lowered `BoardConfetti.tsx` to `z-10` (behind `PlayWords` `z-20`), backed `AbstractPad.tsx`'s equation on a crisp translucent card (`bg-white/90`), centered `BalanceScale.tsx`'s Seesaw River layout without fragile top padding so hints never detach the log from its painted posts, and turned `TimberPad` into a clean beam-end cradle with no dangling vertical post.
 - Added vertical flex wrappers in `BaseTenBlocks.tsx` / `NumberBond.tsx` (compact narrow `bond-count` pill) and responsive Seesaw River padding in `BalanceScale.tsx` aligned with `river_stage_base.webp`'s mossy boulder posts (paired with `balance_equation` in `WIDE_BOARDS`).
 - Upgraded Seesaw River in `BalanceScale.tsx` to pivot the real painted wooden log plank (`prop_river_log.webp`) directly over `river_stage_base.webp`'s mossy boulder fulcrum with painted river stone weights, removing duplicate generic SVG seesaw/boulder/river-bed/wicker-pan/PixelOnLog art (and removing wrong PixelOnLog overlays from `snow`/`baobab`).
