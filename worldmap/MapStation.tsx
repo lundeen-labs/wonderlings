@@ -131,9 +131,8 @@ export function MapStation({
   const style = {
     left: pctX(layout, stage.x),
     top: pctY(layout, stage.y),
-    transform: `translate(-50%, -100%)${focused ? " scale(1.06)" : ""}`,
+    transform: "translate(-50%, -100%)",
     transformOrigin: "50% 100%",
-    transition: still ? "none" : "transform 260ms cubic-bezier(.34,1.56,.64,1)",
     "--i": index,
   } as CSSProperties;
 
@@ -221,7 +220,7 @@ export function MapStation({
             filter: open ? (calm ? undefined : climate.ambientFilter) : "saturate(0.45)",
             transform: still
               ? `translate3d(0px, ${footDropPx}px, 0)`
-              : `translate3d(${pose.dx.toFixed(1)}px, ${(pose.dy + footDropPx).toFixed(1)}px, 0) rotate(${pose.rotDeg.toFixed(2)}deg) scale(${pose.scaleX.toFixed(3)}, ${pose.scaleY.toFixed(3)})`,
+              : `translate3d(${pose.dx.toFixed(1)}px, ${(pose.dy + footDropPx).toFixed(1)}px, 0) rotate(${pose.rotDeg.toFixed(2)}deg)`,
             transformOrigin: "50% 94%",
             transition: still ? "none" : "transform 64ms linear",
           }}

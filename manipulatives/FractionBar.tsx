@@ -11,6 +11,7 @@ import type { Activity } from "../core/types";
 import type { RendererProps } from "../player/kernel";
 import DoneButton from "../game/DoneButton";
 import BoardConfetti from "./BoardConfetti";
+import { activitySurfaceStyle } from "../game/environment/EnvironmentSurface";
 
 type FractionSpec = Extract<Activity, { type: "fraction_bar" }>;
 
@@ -154,7 +155,7 @@ export default function FractionBar({
 
       {spec.mode === "compare" && (
         <>
-          <div className="flex w-full max-w-md flex-col gap-3 rounded-3xl border-[3px] border-[#2B2340] bg-white p-4">
+          <div className="flex w-full max-w-md flex-col gap-3 rounded-3xl border-[3px] p-4" style={activitySurfaceStyle(spec)}>
             <StaticBar numerator={spec.numerator} denominator={spec.denominator} color={OK_BLUE} label="Bar A" />
             <StaticBar numerator={otherNum} denominator={otherDen} color={OK_ORANGE} label="Bar B" />
           </div>
@@ -181,13 +182,13 @@ export default function FractionBar({
           )}
 
           {spec.mode === "equivalent" && (
-            <div className="w-full max-w-md rounded-3xl border-[3px] border-[#2B2340] bg-white p-4">
+            <div className="w-full max-w-md rounded-3xl border-[3px] p-4" style={activitySurfaceStyle(spec)}>
               <StaticBar numerator={spec.numerator} denominator={spec.denominator} color={OK_BLUE} label="Match this length" />
             </div>
           )}
 
           {spec.mode === "add_unlike" && (
-            <div className="flex w-full max-w-md flex-col gap-3 rounded-3xl border-[3px] border-[#2B2340] bg-white p-4">
+            <div className="flex w-full max-w-md flex-col gap-3 rounded-3xl border-[3px] p-4" style={activitySurfaceStyle(spec)}>
               <StaticBar
                 numerator={spec.numerator}
                 denominator={spec.denominator}
@@ -217,7 +218,8 @@ export default function FractionBar({
           )}
 
           <div
-            className={`w-full max-w-md rounded-3xl border-[3px] border-[#2B2340] bg-white p-4 ${hasHint ? "ring-4 ring-dashed ring-[#E69F00]" : ""} ${hasHint && motion ? "hint-ring-pulse" : ""}`}
+            className={`w-full max-w-md rounded-3xl border-[3px] p-4 ${hasHint ? "ring-4 ring-dashed ring-[#E69F00]" : ""} ${hasHint && motion ? "hint-ring-pulse" : ""}`}
+            style={activitySurfaceStyle(spec)}
           >
             <div className="mb-2 flex items-center justify-between text-lg font-black">
               <span>Your bar</span>

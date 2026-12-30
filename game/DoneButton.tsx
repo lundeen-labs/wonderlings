@@ -32,7 +32,7 @@ export default function DoneButton({
   };
 
   return (
-    <div className="flex justify-center pt-4 short:pt-2">
+    <div className="flex justify-center pt-2 sm:pt-3 short:pt-1">
       <button
         type="button"
         data-testid={testId}

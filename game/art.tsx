@@ -21,6 +21,7 @@ import type { SnapTarget } from "../interaction/scene";
 import type { BoardTheme } from "./guides";
 import { PALETTE } from "./palette";
 import type { PieceSkin } from "./story";
+import { pieceSprite, SpriteImage } from "./pieceSprites";
 import { type NumberLook, NumberShapeArt, NumberStop } from "./padArt"; // the reef's numbers: clams and bubbles
 // Coral Garden's fish and anemone rooms load with the garden's boards (a lazy chunk), not with the app entry.
 const FishArt = lazy(() => import("./gardenArt").then((m) => ({ default: m.FishArt })));
@@ -269,6 +270,82 @@ export function LittleMonkey({ locked = false }: { locked?: boolean }) {
   );
 }
 
+/** A smooth sunny palm date from Oasis in the Sunny Desert. */
+function PalmDate() {
+  return (
+    <g>
+      <ellipse cx={50} cy={54} rx={30} ry={38} fill="#8C4A27" stroke={INK} strokeWidth={OUT} transform="rotate(-18 50 54)" />
+      <path d="M 38 22 Q 48 54 60 84" fill="none" stroke="#5A2A12" strokeWidth={3} strokeLinecap="round" opacity={0.55} />
+      <Gloss cx={38} cy={38} rx={7} ry={12} rotate={-18} />
+    </g>
+  );
+}
+
+/** A woody pinecone from Pine Hollow in the Snowy Mountains. */
+function Pinecone() {
+  return (
+    <g strokeLinejoin="round">
+      <path d="M 50 10 C 74 22, 82 52, 74 78 C 66 92, 34 92, 26 78 C 18 52, 26 22, 50 10 Z" fill="#8B5A2B" stroke={INK} strokeWidth={OUT} />
+      <path d="M 30 38 Q 50 50 70 38 M 26 56 Q 50 68 74 56 M 32 74 Q 50 82 68 74" fill="none" stroke={INK} strokeWidth={3} opacity={0.65} />
+      <Gloss cx={40} cy={32} rx={7} ry={5} rotate={-25} />
+    </g>
+  );
+}
+
+/** A golden-brown acacia/baobab pod from the Sunny Savanna. */
+function Pod() {
+  return (
+    <g strokeLinejoin="round">
+      <path d="M 16 64 C 24 28, 62 12, 86 24 C 78 58, 44 86, 16 64 Z" fill="#D99B38" stroke={INK} strokeWidth={OUT} />
+      <path d="M 28 54 Q 52 44 74 30" fill="none" stroke="#7A4E16" strokeWidth={3} strokeLinecap="round" opacity={0.65} />
+      <Gloss cx={42} cy={36} rx={9} ry={4} rotate={-28} />
+    </g>
+  );
+}
+
+/** A frosty packed snowball from Snow Lodge. */
+function Snowball() {
+  return (
+    <g>
+      <circle cx={50} cy={50} r={38} fill="#F2F9FF" stroke="#0072B2" strokeWidth={OUT} />
+      <path d="M 28 66 Q 50 80 72 64" fill="none" stroke="#BAE6FD" strokeWidth={6} strokeLinecap="round" />
+      <Gloss cx={36} cy={34} rx={10} ry={6} rotate={-30} />
+    </g>
+  );
+}
+
+/** A glowing starlight crystal from Starlit Space. */
+function StarCrystal() {
+  return (
+    <g strokeLinejoin="round">
+      <path d="M 50 8 L 62 36 L 92 40 L 70 60 L 76 90 L 50 74 L 24 90 L 30 60 L 8 40 L 38 36 Z" fill="#E69F00" stroke={INK} strokeWidth={OUT * 0.9} />
+      <circle cx={42} cy={44} r={7} fill="#FFF7C2" opacity={0.75} />
+    </g>
+  );
+}
+
+/** A warm floating sky lantern from Balloon Port / Kite Ridge. */
+function SkyLantern() {
+  return (
+    <g strokeLinejoin="round">
+      <path d="M 30 22 Q 50 12 70 22 L 74 62 Q 50 78 26 62 Z" fill="#FFB347" stroke={INK} strokeWidth={OUT} />
+      <path d="M 40 20 Q 50 48 40 68 M 60 20 Q 50 48 60 68" fill="none" stroke="#D55E00" strokeWidth={2.4} opacity={0.65} />
+      <rect x={42} y={70} width={16} height={14} rx={3} fill={PALETTE.bark} stroke={INK} strokeWidth={3} />
+      <Gloss cx={39} cy={36} rx={6} ry={10} rotate={-10} />
+    </g>
+  );
+}
+
+/** A soft sky cloud puff from Cloud Meadow. */
+function CloudPuff() {
+  return (
+    <g strokeLinejoin="round">
+      <path d="M 24 72 C 10 72, 10 48, 28 46 C 32 24, 62 22, 70 40 C 88 40, 92 72, 74 72 Z" fill="#F0F9FF" stroke="#0072B2" strokeWidth={OUT} />
+      <Gloss cx={44} cy={44} rx={9} ry={5} rotate={-18} />
+    </g>
+  );
+}
+
 export function PieceArt({
   skin,
   w,
@@ -309,19 +386,50 @@ export function PieceArt({
     ); // Toucan Treetops draws its own pieces
   else switch (skin) {
     case "banana":
-      art = square(<Banana locked={locked} />);
+      art = pieceSprite("banana")
+        ? square(<SpriteImage id="banana" x={4} y={4} width={92} height={92} />)
+        : square(<Banana locked={locked} />);
       break;
-    case "coconut":
-      art = square(<Coconut locked={locked} />);
+    case "coconut": {
+      const state = locked ? "locked" : undefined;
+      art = pieceSprite("coconut", state)
+        ? square(<SpriteImage id="coconut" state={state} x={4} y={4} width={92} height={92} />)
+        : square(<Coconut locked={locked} />);
       break;
+    }
     case "shoot":
       art = square(<BambooShoot />);
       break;
     case "stone":
-      art = square(<Stone />);
+      art = pieceSprite("stone")
+        ? square(<SpriteImage id="stone" x={4} y={4} width={92} height={92} />)
+        : square(<Stone />);
       break;
     case "shell":
-      art = square(<Shell />);
+      art = pieceSprite("shell")
+        ? square(<SpriteImage id="shell" x={4} y={4} width={92} height={92} />)
+        : square(<Shell />);
+      break;
+    case "date":
+      art = square(<PalmDate />);
+      break;
+    case "pinecone":
+      art = square(<Pinecone />);
+      break;
+    case "pod":
+      art = square(<Pod />);
+      break;
+    case "snowball":
+      art = square(<Snowball />);
+      break;
+    case "star_crystal":
+      art = square(<StarCrystal />);
+      break;
+    case "lantern":
+      art = square(<SkyLantern />);
+      break;
+    case "raindrop":
+      art = square(<CloudPuff />);
       break;
     case "shelly":
     case "otto":
@@ -338,7 +446,9 @@ export function PieceArt({
       );
       break;
     case "bamboo":
-      art = pixels(<Bamboo w={w} h={h} />);
+      art = pieceSprite("bamboo")
+        ? pixels(<SpriteImage id="bamboo" x={0} y={0} width={w} height={h} preserveAspectRatio="none" />)
+        : pixels(<Bamboo w={w} h={h} />);
       break;
     case "frog":
       art = <GuidePiece animal="rhythm" w={w} h={h} />;
@@ -551,8 +661,7 @@ export function SnapArt({ snap, box, hot, caption, theme = "basket" }: SnapArtPr
         </text>
       );
     if (theme === "river" || theme === "clam") {
-      // The space above the woven pan where the stones pile: a soft dashed outline, so the pan
-      // itself stays the thing the child sees.
+      // Subtle translucent landing notch directly over the real painted wooden seesaw (or clam pan).
       return (
         <g className={hot ? "slot-hot" : undefined}>
           {hot && <HotRing x={left} y={top} w={box.w} h={box.h} rx={18} />}
@@ -562,18 +671,18 @@ export function SnapArt({ snap, box, hot, caption, theme = "basket" }: SnapArtPr
             width={box.w}
             height={box.h}
             rx={18}
-            fill="#FFFFFF"
-            fillOpacity={0.35}
-            stroke={INK}
-            strokeOpacity={0.45}
-            strokeWidth={2}
-            strokeDasharray="8 7"
+            fill={theme === "river" ? "#FFF7E0" : "#FFFFFF"}
+            fillOpacity={theme === "river" ? 0.18 : 0.30}
+            stroke={theme === "river" ? "#5B3A1E" : INK}
+            strokeOpacity={0.55}
+            strokeWidth={2.2}
+            strokeDasharray="8 6"
           />
           {label}
         </g>
       );
     }
-    // Tower Cliffs: the tens rest on a bamboo mat, the ones in a wooden shoot bowl.
+    // Tower Cliffs: translucent natural ground mats seated straight on the painted grassy ledge & clearing.
     const bowl = box.w < 120;
     return (
       <g className={hot ? "slot-hot" : undefined}>
@@ -585,6 +694,7 @@ export function SnapArt({ snap, box, hot, caption, theme = "basket" }: SnapArtPr
           height={box.h}
           rx={18}
           fill={bowl ? "#FBE7CF" : "#F2FBF5"}
+          fillOpacity={0.56}
           stroke={PALETTE.bark}
           strokeWidth={3}
           strokeDasharray={filled ? undefined : "10 7"}
@@ -632,31 +742,17 @@ export function SnapArt({ snap, box, hot, caption, theme = "basket" }: SnapArtPr
   const ch = box.h - inset * 2;
   const cell =
     theme === "crate"
-      ? { fill: "#FBE3C6", rx: 8 }
+      ? { fill: "#FBE3C6", opacity: 0.72, rx: 8 }
       : theme === "raft"
-        ? { fill: "#FFF1DD", rx: Math.min(cw, ch) / 2 }
-        : { fill: "#FFF4D6", rx: 14 };
+        ? { fill: "#E6FAF0", opacity: 0.38, rx: Math.min(cw, ch) / 2 }
+        : { fill: "#FFF7E0", opacity: 0.44, rx: 14 };
   return (
     <g className={hot ? "slot-hot" : undefined}>
       {hot && <HotRing x={cx} y={cy} w={cw} h={ch} rx={cell.rx} />}
-      <rect
-        x={cx}
-        y={cy}
-        width={cw}
-        height={ch}
-        rx={cell.rx}
-        fill={cell.fill}
-        stroke={PALETTE.bark}
-        strokeWidth={2.6}
-        strokeDasharray={filled ? undefined : "6 5"}
-      />
+      <rect x={cx} y={cy} width={cw} height={ch} rx={cell.rx} fill={cell.fill} fillOpacity={cell.opacity} stroke={theme === "raft" ? "#265D4B" : PALETTE.bark} strokeWidth={2.6} strokeDasharray={filled ? undefined : "6 5"} />
       {/* a soft inner shadow so the pocket reads as a hollow */}
       <rect x={cx + 5} y={cy + ch * 0.58} width={cw - 10} height={ch * 0.28} rx={Math.min(cell.rx, 10)} fill={PALETTE.bark} opacity={0.08} />
-      {caption !== undefined && (
-        <text x={x} y={y + box.h / 2 + 16} textAnchor="middle" style={{ fontSize: readable(14) }} fontWeight={800} fill={INK}>
-          {caption}
-        </text>
-      )}
+      {caption !== undefined && <text x={x} y={y + box.h / 2 + 16} textAnchor="middle" style={{ fontSize: readable(14) }} fontWeight={800} fill={INK}>{caption}</text>}
     </g>
   );
 }

@@ -14,4 +14,7 @@ export {
   sceneUrl,
 } from "./JungleBackdrop";
 export { layerOffset, PARALLAX_REACH, useParallaxCamera } from "./parallax";
+export { PlaceBackdrop, type PlaceBackdropProps } from "./PlaceBackdrop";
+export { StageHost, type StageHostProps } from "./StageHost";
+export { activitySurfaceStyle, envSurfaceStyle } from "./EnvironmentSurface";
 export { jungleFrameUrl, sequenceFrame } from "./SpriteLoop";

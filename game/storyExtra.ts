@@ -44,6 +44,13 @@ export const CONCRETE_NOUN: Record<PieceSkin, string> = {
   monkey: "little monkeys",
   stone: "stones",
   shell: "shells",
+  date: "palm dates",
+  pinecone: "pinecones",
+  pod: "baobab pods",
+  snowball: "snowballs",
+  star_crystal: "star crystals",
+  lantern: "sky lanterns",
+  raindrop: "cloud puffs",
   shelly: "Shelly's shells",
   otto: "Otto's bubbles",
   inky: "Inky's pearls",
@@ -203,7 +210,8 @@ export function storyExtraFor(activity: ExtraActivity, sound: string, _level: Cp
             : activity.mode === "medial"
               ? "middle sound"
               : "special sound";
-      return { ask: `${prefix}Sort each word into its ${label} pool.`, icon: "🔊", prop: "shell", pieces: "words" };
+      const spot = activity.place === "digraph_docks" ? "dock" : "pool";
+      return { ask: `${prefix}Sort each word into its ${label} ${spot}.`, icon: "🔊", prop: activity.place === "digraph_docks" ? "stone" : "shell", pieces: "words" };
     }
     case "sound_boxes":
       return { ask: `${prefix}Push one pebble for each sound in ${activity.word}.`, icon: "🪨", prop: "stone", pieces: "pebbles" };

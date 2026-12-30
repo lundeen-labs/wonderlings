@@ -10,6 +10,7 @@ import type { Activity } from "../core/types";
 import type { RendererProps } from "../player/kernel";
 import { speakText } from "../audio/narration";
 import DoneButton from "../game/DoneButton";
+import { activitySurfaceStyle } from "../game/environment/EnvironmentSurface";
 
 type WordSpec = Extract<Activity, { type: "word_build" }>;
 
@@ -72,8 +73,8 @@ export default function WordBuild({
       className="mx-auto flex w-full max-w-2xl flex-col items-center gap-4 px-2 py-2"
     >
       <div
-        className="flex w-full items-center justify-between gap-3 rounded-[24px] border-[3px] border-jg-ink bg-white px-5 py-3 shadow-[0_5px_0_var(--color-jg-ink)]"
-        style={{ borderTopWidth: 8, borderTopColor: meta.accent }}
+        className="flex w-full items-center justify-between gap-3 rounded-[24px] border-[3px] px-5 py-3 shadow-[0_5px_0_var(--color-jg-ink)]"
+        style={activitySurfaceStyle(activity, { borderTopWidth: 8, borderTopColor: meta.accent })}
       >
         <div className="min-w-0">
           <p className="text-sm font-bold text-jg-ink/80">{meta.label}</p>
@@ -129,7 +130,8 @@ export default function WordBuild({
       {/* Tile bank */}
       <fieldset
         aria-label="Available letter tiles"
-        className="m-0 flex w-full min-w-0 flex-wrap items-center justify-center gap-2.5 rounded-[24px] border-[3px] border-dashed border-jg-ink/60 bg-white/95 p-4"
+        className="m-0 flex w-full min-w-0 flex-wrap items-center justify-center gap-2.5 rounded-[24px] border-[3px] border-dashed p-4"
+        style={activitySurfaceStyle(activity)}
       >
         {activity.tiles.map((tile, idx) => {
           const used = selectedIndices.includes(idx);

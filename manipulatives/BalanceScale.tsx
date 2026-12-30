@@ -9,7 +9,7 @@
  *     buttons committing `{ kind: "choice", value: "true" | "false" }`.
  *   - Pixel the Chameleon & balance glow synced to the lever's resting angle.
  */
-import { useId, useMemo } from "react";
+import { useMemo } from "react";
 import type { LeverView, StageLever } from "../game/usePhysics";
 import type { Activity } from "../core/types";
 import type { RendererProps } from "../player/kernel";
@@ -37,11 +37,13 @@ import Stage from "../game/Stage";
 import DoneButton from "../game/DoneButton";
 import AbstractPad from "./AbstractPad";
 import BoardConfetti from "./BoardConfetti";
-import { Boulder, ClamPan, LogBeam, PixelOnLog, RiverBed, SeaFloor, WovenPan } from "../game/boards";
+import { Boulder, ClamPan, LogBeam, SeaFloor } from "../game/boards";
+import { pieceSprite } from "../game/pieceSprites";
 import { boardThemeFor } from "../game/guides";
 import { PALETTE } from "../game/palette";
 
 const INK = PALETTE.ink;
+const RIVER_LOG_URL = `${import.meta.env.BASE_URL}sprites/jungle/prop_river_log.webp`;
 
 type BalanceTheme = "river" | "clam" | "snow" | "baobab";
 type BalanceState = "balanced" | "needs more" | "too many";
@@ -86,10 +88,25 @@ function BaobabFloor({ width, floorY }: { width: number; floorY: number }) {
   );
 }
 
+/** Painted wooden log beam from `river_01.webp` (straightened horizontally, lossless transparent WebP). */
+function RealRiverLog({ cx, cy, half }: { cx: number; cy: number; half: number }) {
+  const w = (half + 34) * 2;
+  const h = Math.round(w * (121 / 960));
+  return <image data-testid="real-river-log" href={RIVER_LOG_URL} x={cx - w / 2} y={cy - h / 2} width={w} height={h} preserveAspectRatio="xMidYMid meet" />;
+}
+
+/** Natural flat timber resting platform anchored to a seesaw beam end (no cartoon hanging wicker basket). */
+function TimberPad({ x, top, panY, halfWidth }: { x: number; top: number; panY: number; halfWidth: number }) {
+  return (
+    <g data-pan="river">
+      <line x1={x} y1={top + 8} x2={x} y2={panY} stroke="#5B3A1E" strokeWidth={5} strokeLinecap="round" opacity={0.85} />
+      <rect x={x - halfWidth} y={panY - 2} width={halfWidth * 2} height={10} rx={5} fill="#A8723F" fillOpacity={0.88} stroke="#3D2410" strokeWidth={2.2} />
+    </g>
+  );
+}
+
 function ThemePan({ theme, x, panY }: { theme: BalanceTheme; x: number; panY: number }) {
-  if (theme === "clam") {
-    return <ClamPan x={x} top={PIVOT_Y} panY={panY} halfWidth={PAN_HALF_W} height={PAN_H} />;
-  }
+  if (theme === "clam") return <ClamPan x={x} top={PIVOT_Y} panY={panY} halfWidth={PAN_HALF_W} height={PAN_H} />;
   if (theme === "snow") {
     return (
       <g data-pan="snow">
@@ -106,11 +123,13 @@ function ThemePan({ theme, x, panY }: { theme: BalanceTheme; x: number; panY: nu
       </g>
     );
   }
-  return <WovenPan x={x} top={PIVOT_Y} panY={panY} halfWidth={PAN_HALF_W} height={PAN_H} />;
+  return <TimberPad x={x} top={PIVOT_Y} panY={panY} halfWidth={PAN_HALF_W} />;
 }
 
 function PanWeight({ theme, x, y, i }: { theme: BalanceTheme; x: number; y: number; i: number }) {
   if (theme === "clam") {
+    const sp = pieceSprite("shell");
+    if (sp) return <image key={i} href={sp.url} x={x - DISC_R} y={y - DISC_R} width={DISC_R * 2} height={DISC_R * 2} />;
     return (
       <g key={i} transform={`translate(${x} ${y})`}>
         <path d={`M 0 ${DISC_R} C ${-DISC_R * 1.2} ${DISC_R}, ${-DISC_R * 1.2} ${-DISC_R}, 0 ${-DISC_R} C ${DISC_R * 1.2} ${-DISC_R}, ${DISC_R * 1.2} ${DISC_R}, 0 ${DISC_R} Z`} fill={PALETTE.peach} stroke={INK} strokeWidth={1.8} />
@@ -118,12 +137,10 @@ function PanWeight({ theme, x, y, i }: { theme: BalanceTheme; x: number; y: numb
       </g>
     );
   }
-  if (theme === "snow") {
-    return <circle key={i} cx={x} cy={y} r={DISC_R * 0.9} fill="#F8FAFC" stroke="#0072B2" strokeWidth={2} />;
-  }
-  if (theme === "baobab") {
-    return <rect key={i} x={x - DISC_R * 0.85} y={y - DISC_R * 0.75} width={DISC_R * 1.7} height={DISC_R * 1.5} rx={4} fill="#E69F00" stroke={INK} strokeWidth={1.8} />;
-  }
+  if (theme === "snow") return <circle key={i} cx={x} cy={y} r={DISC_R * 0.9} fill="#F8FAFC" stroke="#0072B2" strokeWidth={2} />;
+  if (theme === "baobab") return <path key={i} d={`M ${x - DISC_R * 0.8} ${y + DISC_R * 0.5} C ${x - DISC_R * 0.5} ${y - DISC_R}, ${x + DISC_R * 0.6} ${y - DISC_R}, ${x + DISC_R} ${y - DISC_R * 0.4} C ${x + DISC_R * 0.7} ${y + DISC_R * 0.7}, ${x - DISC_R * 0.2} ${y + DISC_R}, ${x - DISC_R * 0.8} ${y + DISC_R * 0.5} Z`} fill="#E69F00" stroke={INK} strokeWidth={1.8} />;
+  const sp = pieceSprite("stone");
+  if (sp) return <image key={i} href={sp.url} x={x - DISC_R * 1.15} y={y - DISC_R * 1.15} width={DISC_R * 2.3} height={DISC_R * 2.3} />;
   return <ellipse key={i} cx={x} cy={y} rx={DISC_R} ry={DISC_R * 0.82} fill="#B7C0CB" stroke={INK} strokeWidth={1.8} />;
 }
 
@@ -131,7 +148,7 @@ function ThemeFloor({ theme }: { theme: BalanceTheme }) {
   if (theme === "clam") return <SeaFloor width={SCENE_W} floorY={FLOOR_Y} />;
   if (theme === "snow") return <SnowFloor width={SCENE_W} floorY={FLOOR_Y} />;
   if (theme === "baobab") return <BaobabFloor width={SCENE_W} floorY={FLOOR_Y} />;
-  return <RiverBed width={SCENE_W} floorY={FLOOR_Y} />;
+  return null; // Seesaw River uses the real painted river & mossy boulder backdrop directly
 }
 
 export interface BalanceScaleProps extends RendererProps {
@@ -142,8 +159,11 @@ export interface BalanceScaleProps extends RendererProps {
 export default function BalanceScale(props: BalanceScaleProps) {
   const level = props.cpaLevel ?? props.activity.cpa;
   const spec = useMemo(() => asBalance(props.activity), [props.activity]);
+  const river = resolveBalanceTheme(props.activity) === "river";
+  // Seat Seesaw River's live painted wooden log squarely on `river_stage_base.webp`'s mossy boulder posts.
+  const riverCls = river && !spec.judge && level !== "abstract" ? "flex h-full min-h-0 flex-col items-center justify-end pt-[clamp(48px,10vh,76px)] sm:pl-14 sm:pt-[clamp(110px,20vh,170px)] short:pl-8 short:pt-[clamp(6px,4vh,20px)]" : undefined;
   return (
-    <div data-testid="balance" data-tier={level}>
+    <div data-testid="balance" data-tier={level} className={riverCls}>
       {spec.judge ? (
         <BalanceJudgeBoard {...props} spec={spec} />
       ) : level === "abstract" ? (
@@ -164,7 +184,6 @@ function BalanceJudgeBoard({
   bigCelebration = false,
   onAnswer,
 }: BalanceScaleProps & { spec: BalanceSpec }) {
-  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const theme = resolveBalanceTheme(activity);
   const diff = spec.rightValue - spec.leftValue;
   const angle = diff === 0 ? 0 : Math.max(-14, Math.min(14, diff * 2.5));
@@ -177,33 +196,29 @@ function BalanceJudgeBoard({
   return (
     <div data-testid="balance-judge" className="flex flex-col items-center gap-4 px-2 pb-2">
       <BoardConfetti celebrating={celebrating} bigCelebration={bigCelebration} reducedMotion={reducedMotion} calmMode={calmMode} />
-      <div className="rounded-2xl border-[3px] border-jg-ink bg-white px-5 py-2 text-2xl font-black text-jg-ink">
+      <div className="rounded-2xl border-[3px] border-jg-ink bg-white/90 px-5 py-2 text-2xl font-black text-jg-ink backdrop-blur-sm">
         {spec.leftLabel} = {spec.rightLabel}
       </div>
-      <svg viewBox={`0 0 ${SCENE_W} ${SCENE_H}`} width={360} height={240} role="img" aria-label={`Balance scale comparing ${spec.leftLabel} and ${spec.rightLabel}`} className="h-auto w-full max-w-md">
+      <svg viewBox={`0 0 ${SCENE_W} ${SCENE_H}`} width={360} height={240} role="img" aria-label={`Balance scale comparing ${spec.leftLabel} and ${spec.rightLabel}`} className="h-auto w-full max-w-md overflow-visible">
         <ThemeFloor theme={theme} />
-        <Boulder cx={PIVOT_X} top={PIVOT_Y} bottom={FLOOR_Y + 4} halfWidth={FULCRUM_HALF_W + 6} />
+        {theme !== "river" && <Boulder cx={PIVOT_X} top={PIVOT_Y} bottom={FLOOR_Y + 4} halfWidth={FULCRUM_HALF_W + 6} />}
         <g data-testid="balance-beam" data-angle={angle} transform={`rotate(${angle.toFixed(2)} ${PIVOT_X} ${PIVOT_Y})`}>
-          <LogBeam cx={PIVOT_X} cy={PIVOT_Y} half={BEAM_HALF} thick={BEAM_H} />
-          {theme !== "clam" && (
-            <>
-              {spec.isBalanced && (
-                <ellipse cx={PIVOT_X} cy={PIVOT_Y - 26} rx={58} ry={22} fill="#009E73" opacity={0.22} />
-              )}
-              <PixelOnLog cx={PIVOT_X} cy={PIVOT_Y - BEAM_H / 2 - 1} balanced={spec.isBalanced} uid={uid} />
-            </>
+          {theme === "river" ? (
+            <RealRiverLog cx={PIVOT_X} cy={PIVOT_Y} half={BEAM_HALF} />
+          ) : (
+            <LogBeam cx={PIVOT_X} cy={PIVOT_Y} half={BEAM_HALF} thick={BEAM_H} />
           )}
         </g>
         <g transform={`translate(0 ${(-dy).toFixed(2)})`}>
-          <ThemePan theme={theme} x={leftX} panY={panY} />
+          {theme !== "river" && <ThemePan theme={theme} x={leftX} panY={panY} />}
           {discPositions(Math.min(15, Math.max(0, Math.round(spec.leftValue)))).map((p, i) => (
-            <PanWeight key={i} theme={theme} x={leftX + p.x} y={panY + PAN_H / 2 + p.y} i={i} />
+            <PanWeight key={i} theme={theme} x={leftX + p.x} y={(theme === "river" ? PIVOT_Y - 14 : panY + PAN_H / 2) + p.y + (theme === "river" ? 12 : 0)} i={i} />
           ))}
         </g>
         <g transform={`translate(0 ${dy.toFixed(2)})`}>
-          <ThemePan theme={theme} x={rightX} panY={panY} />
+          {theme !== "river" && <ThemePan theme={theme} x={rightX} panY={panY} />}
           {discPositions(Math.min(15, Math.max(0, Math.round(spec.rightValue)))).map((p, i) => (
-            <PanWeight key={i} theme={theme} x={rightX + p.x} y={panY + PAN_H / 2 + p.y} i={i} />
+            <PanWeight key={i} theme={theme} x={rightX + p.x} y={(theme === "river" ? PIVOT_Y - 14 : panY + PAN_H / 2) + p.y + (theme === "river" ? 12 : 0)} i={i} />
           ))}
         </g>
       </svg>
@@ -254,7 +269,6 @@ function BalanceBoard({
     onEvent: onSceneEvent,
   });
   const { scene } = interaction;
-  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const pan = scene.snaps.find((s) => s.id === PAN_SNAP_ID);
   const placed = pan ? pan.occupants.length : 0;
   const state = balanceState(placed, spec.shownValue);
@@ -300,20 +314,19 @@ function BalanceBoard({
     return (
       <g>
         <ThemeFloor theme={theme} />
-        <Boulder cx={PIVOT_X} top={PIVOT_Y} bottom={FLOOR_Y + 4} halfWidth={FULCRUM_HALF_W + 6} />
+        {theme !== "river" && <Boulder cx={PIVOT_X} top={PIVOT_Y} bottom={FLOOR_Y + 4} halfWidth={FULCRUM_HALF_W + 6} />}
         {beam(
           view,
-          <>
+          theme === "river" ? (
+            <>
+              {restBalanced && (
+                <ellipse cx={PIVOT_X} cy={PIVOT_Y} rx={165} ry={28} fill="#009E73" opacity={0.18} />
+              )}
+              <RealRiverLog cx={PIVOT_X} cy={PIVOT_Y} half={BEAM_HALF} />
+            </>
+          ) : (
             <LogBeam cx={PIVOT_X} cy={PIVOT_Y} half={BEAM_HALF} thick={BEAM_H} />
-            {!clam && (
-              <>
-                {restBalanced && (
-                  <ellipse cx={PIVOT_X} cy={PIVOT_Y - 26} rx={58} ry={22} fill="#009E73" opacity={0.22} />
-                )}
-                <PixelOnLog cx={PIVOT_X} cy={PIVOT_Y - BEAM_H / 2 - 1} balanced={restBalanced} uid={uid} />
-              </>
-            )}
-          </>,
+          ),
         )}
         {[PIVOT_X - BEAM_HALF, PIVOT_X + BEAM_HALF].map((x) =>
           hangPan(
@@ -355,7 +368,11 @@ function BalanceBoard({
         label={
           clam
             ? `Clam seesaw: ${spec.shownLabel} on the ${spec.shownSide} side, an empty pan on the ${spec.missing} side, and shells to put on it`
-            : `Log seesaw: ${spec.shownLabel} on the ${spec.shownSide} side, an empty pan on the ${spec.missing} side, and river stones to put on it`
+            : theme === "snow"
+              ? `Alpine seesaw: ${spec.shownLabel} on the ${spec.shownSide} side, an empty pan on the ${spec.missing} side, and snowballs to put on it`
+              : theme === "baobab"
+                ? `Baobab seesaw: ${spec.shownLabel} on the ${spec.shownSide} side, an empty pan on the ${spec.missing} side, and pods to put on it`
+                : `Log seesaw: ${spec.shownLabel} on the ${spec.shownSide} side, an empty resting pad on the ${spec.missing} side, and river stones to put on it`
         }
         decor={decor}
         lever={lever}

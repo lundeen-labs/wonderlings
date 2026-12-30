@@ -16,6 +16,7 @@ import { CONFETTI_STILL_MS, confettiAt, starPath } from "./confetti";
 import { usePoseOnly } from "./motionGate";
 import { prefetch, prefetchAnimal, useShownUrl } from "./registry";
 import { useMouth } from "../../audio/mouth";
+import { useFrameScale } from "./frameScale";
 import { frameUrl, MOUTH_FRAMES, mouthUrl, SEQUENCE_FRAMES, type SpriteFrame, spriteAt, staggerMs } from "./sprites";
 import { extraFrames, useExtras } from "./extras"; // the animal's shipped extended library (variants of each state)
 import { type AnimalId, type CharacterState, STATE_DURATION_MS } from "./types";
@@ -161,6 +162,9 @@ function SpriteView({ animal, state, size, pulse = 0, reducedMotion, calm, tint,
   // While this animal speaks, it holds its resting pose and its mouth follows the words (lip sync).
   const mouth = useMouth(animal);
   const exprMouth = mouth ?? (!still && shown === "idle" && frame.sequence === "idle" ? livelyMouth : null);
+  const frameKey = exprMouth ? `mouth_${exprMouth}` : `${frame.sequence}_${String(frame.n).padStart(2, "0")}`;
+  const frameScale = useFrameScale(animal, frameKey);
+  const scaleTransform = frameScale !== 1 ? `scale(${frameScale})` : undefined;
   const src = useShownUrl(exprMouth ? mouthUrl(animal, exprMouth) : frameUrl(animal, frame.sequence, frame.n));
   if (!src) {
     // Its first frame is still on its way: hold the square so the layout never jumps.
@@ -181,7 +185,7 @@ function SpriteView({ animal, state, size, pulse = 0, reducedMotion, calm, tint,
       data-testid="character"
       data-animal={animal}
       data-state={shown}
-      data-frame={exprMouth ? `mouth_${exprMouth}` : `${frame.sequence}_${String(frame.n).padStart(2, "0")}`}
+      data-frame={frameKey}
       data-face={mouth ? "mouth" : exprMouth ? "lively" : "core"}
       data-speaking={mouth ? "true" : undefined}
       data-still={still ? "true" : "false"}
@@ -193,7 +197,14 @@ function SpriteView({ animal, state, size, pulse = 0, reducedMotion, calm, tint,
         width={size}
         height={size}
         draggable={false}
-        style={{ display: "block", width: size, height: size, userSelect: "none" }}
+        style={{
+          display: "block",
+          width: size,
+          height: size,
+          userSelect: "none",
+          transform: scaleTransform,
+          transformOrigin: "50% 93%",
+        }}
       />
       {tint && (
         <div
@@ -208,6 +219,8 @@ function SpriteView({ animal, state, size, pulse = 0, reducedMotion, calm, tint,
             WebkitMaskSize: "100% 100%",
             maskSize: "100% 100%",
             pointerEvents: "none",
+            transform: scaleTransform,
+            transformOrigin: "50% 93%",
           }}
         />
       )}

@@ -10,6 +10,7 @@ import type { RendererProps } from "../player/kernel";
 import { speakText } from "../audio/narration";
 import { SIM_CATALOG, simulateScienceRun, type SimOutcome } from "../scenes/sim/scienceSim";
 import DoneButton from "../game/DoneButton";
+import { activitySurfaceStyle } from "../game/environment/EnvironmentSurface";
 
 function SimVisual({ outcome, allowMotion }: { outcome: SimOutcome; allowMotion: boolean }) {
   const tr = allowMotion ? "all 450ms cubic-bezier(0.22, 1, 0.36, 1)" : "none";
@@ -228,8 +229,8 @@ export default function ScienceLab({
     >
       {/* Header & Predict step */}
       <div
-        className="flex flex-col gap-2 rounded-[26px] border-[3px] border-jg-ink bg-white p-4 shadow-[0_5px_0_var(--color-jg-ink)]"
-        style={{ borderTopWidth: 8, borderTopColor: meta.accent }}
+        className="flex flex-col gap-2 rounded-[26px] border-[3px] p-4 shadow-[0_5px_0_var(--color-jg-ink)]"
+        style={activitySurfaceStyle(activity, { borderTopWidth: 8, borderTopColor: meta.accent })}
       >
         <div className="flex items-center justify-between gap-2">
           <p className="text-sm font-black text-jg-ink/80">
@@ -274,7 +275,7 @@ export default function ScienceLab({
       </div>
 
       {/* Step 2: Run Experiment controls */}
-      <div className="flex flex-col gap-3 rounded-[26px] border-[3px] border-jg-ink bg-[#FFF7E3] p-4 shadow-[0_5px_0_var(--color-jg-ink)]">
+      <div className="flex flex-col gap-3 rounded-[26px] border-[3px] p-4 shadow-[0_5px_0_var(--color-jg-ink)]" style={activitySurfaceStyle(activity)}>
         <p className="text-lg font-black text-jg-ink">2. Test: {activity.controlLabel}</p>
         <fieldset className="m-0 grid min-w-0 grid-cols-1 gap-2 border-0 p-0 sm:grid-cols-3" aria-label={activity.controlLabel}>
           {activity.options.map((opt) => {
@@ -327,9 +328,10 @@ export default function ScienceLab({
           key={allowMotion ? replayCount : 0}
           data-testid="lab-observe"
           aria-live="polite"
-          className={`flex flex-col items-center gap-3 rounded-[26px] border-[3px] border-jg-ink bg-white p-4 shadow-[0_5px_0_var(--color-jg-ink)] ${
+          className={`flex flex-col items-center gap-3 rounded-[26px] border-[3px] p-4 shadow-[0_5px_0_var(--color-jg-ink)] ${
             allowMotion ? "jg-pop" : ""
           }`}
+          style={activitySurfaceStyle(activity)}
         >
           <p className="self-start text-lg font-black text-jg-ink">
             3. Observe: {activeRun.outcome.headline}

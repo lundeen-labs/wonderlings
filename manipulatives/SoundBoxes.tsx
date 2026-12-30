@@ -9,6 +9,7 @@ import { useState } from "react";
 import type { RendererProps } from "../player/kernel";
 import { speakText } from "../audio/narration";
 import DoneButton from "../game/DoneButton";
+import { activitySurfaceStyle } from "../game/environment/EnvironmentSurface";
 
 const PEBBLE_COLORS = ["#0072B2", "#E69F00", "#009E73", "#CC79A7", "#56B4E9", "#D55E00"] as const;
 
@@ -73,7 +74,7 @@ export default function SoundBoxes({
       data-testid="sound-boxes"
       className="mx-auto flex w-full max-w-2xl flex-col items-center gap-4 px-2 py-2"
     >
-      <div className="flex w-full items-center justify-between gap-3 rounded-[24px] border-[3px] border-jg-ink bg-white px-5 py-3 shadow-[0_5px_0_var(--color-jg-ink)]">
+      <div className="flex w-full items-center justify-between gap-3 rounded-[24px] border-[3px] px-5 py-3 shadow-[0_5px_0_var(--color-jg-ink)]" style={activitySurfaceStyle(activity)}>
         <div>
           <p className="text-sm font-bold text-jg-ink/80">Box Bridge · One pebble per sound</p>
           <p className="text-3xl font-black text-jg-ink" data-testid="box-word">{activity.word}</p>

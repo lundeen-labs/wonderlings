@@ -2,6 +2,8 @@ import { useCallback } from "react";
 import type { Activity } from "../core/types";
 import type { Answer, RendererProps } from "../player/kernel";
 import { PieceArt } from "../game/art";
+import { activitySurfaceStyle } from "../game/environment/EnvironmentSurface";
+import type { PieceSkin } from "../game/story";
 import { useMediaQuery } from "../game/viewport";
 import BoardConfetti from "./BoardConfetti";
 
@@ -34,6 +36,9 @@ function Bunch({
   count,
   mat,
   banana,
+  skin,
+  nounOne,
+  nounMany,
   numeralsOnly,
   highlighted,
   pulse,
@@ -45,12 +50,15 @@ function Bunch({
   count: number;
   mat: string;
   banana: number;
+  skin: PieceSkin;
+  nounOne: string;
+  nounMany: string;
   numeralsOnly: boolean;
   highlighted: boolean;
   pulse: boolean;
   onChoose: () => void;
 }) {
-  const noun = count === 1 ? "banana" : "bananas";
+  const noun = count === 1 ? nounOne : nounMany;
   const aria = numeralsOnly
     ? `${displayLabel} is ${count}. ${displayLabel} has more`
     : `bunch ${label} has ${count} ${noun}. Bunch ${label} has more`;
@@ -62,7 +70,7 @@ function Bunch({
       data-highlight={highlighted ? "true" : undefined}
       aria-label={aria}
       onClick={onChoose}
-      className={`relative m-0 flex min-w-0 flex-1 cursor-pointer flex-col items-center gap-1 rounded-[24px] border-[3px] border-jg-ink px-2 pb-2 pt-1 text-jg-ink transition-transform duration-100 hover:scale-[1.03] focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-jg-ink active:translate-y-1 active:scale-95 sm:max-w-64 sm:px-4 ${highlighted ? "ring-4 ring-dashed ring-[#E69F00]" : ""} ${highlighted && pulse ? "hint-ring-pulse" : ""}`}
+      className={`relative m-0 flex min-w-0 flex-1 cursor-pointer flex-col items-center gap-1 rounded-[24px] border-[3px] border-jg-ink px-2 pb-2 pt-1 text-jg-ink backdrop-blur-sm transition-transform duration-100 hover:scale-[1.03] focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-jg-ink active:translate-y-1 active:scale-95 sm:max-w-64 sm:px-4 ${highlighted ? "ring-4 ring-dashed ring-[#E69F00]" : ""} ${highlighted && pulse ? "hint-ring-pulse" : ""}`}
       style={{ background: mat, boxShadow: "0 5px 0 var(--color-jg-ink)" }}
     >
       <span aria-hidden="true" className="text-lg font-black">
@@ -86,7 +94,7 @@ function Bunch({
               className="flex items-center justify-center rounded-2xl border-[3px] border-dashed border-jg-ink/60 px-3 text-center text-base font-bold"
               style={{ minHeight: banana * 2, minWidth: banana * 3 }}
             >
-              no bananas
+              no {nounMany}
             </span>
           ) : (
             <span
@@ -102,7 +110,7 @@ function Bunch({
             >
               {Array.from({ length: count }, (_, i) => (
                 <span key={i} data-testid={`${side}-dot`} style={{ width: banana, height: banana }}>
-                  <PieceArt skin="banana" w={banana} h={banana} />
+                  <PieceArt skin={skin} w={banana} h={banana} />
                 </span>
               ))}
             </span>
@@ -141,8 +149,13 @@ export default function Counters({
   const phone = useMediaQuery("(max-width: 639px), (max-height: 500px)");
   const banana = phone ? BANANA_SMALL : BANANA;
   const numeralsOnly = spec.mode === "numerals";
-  const labelA = spec.aLabel ?? "Bunch A";
-  const labelB = spec.bLabel ?? "Bunch B";
+  const isOasis = activity.place === "oasis";
+  const skin: PieceSkin = isOasis ? "date" : "banana";
+  const nounOne = isOasis ? "palm date" : "banana";
+  const nounMany = isOasis ? "palm dates" : "bananas";
+  const surface = activitySurfaceStyle(activity);
+  const labelA = spec.aLabel ?? (isOasis ? "Oasis A" : "Bunch A");
+  const labelB = spec.bLabel ?? (isOasis ? "Oasis B" : "Bunch B");
   const highlighted = hintHighlight !== undefined;
   const pulse = !reducedMotion && !calmMode;
 
@@ -160,8 +173,11 @@ export default function Counters({
           label="A"
           displayLabel={labelA}
           count={spec.a}
-          mat="#FFF9DA"
+          mat={isOasis ? (surface.background as string) : "rgba(255, 249, 218, 0.84)"}
           banana={banana}
+          skin={skin}
+          nounOne={nounOne}
+          nounMany={nounMany}
           numeralsOnly={numeralsOnly}
           highlighted={highlighted}
           pulse={pulse}
@@ -172,8 +188,11 @@ export default function Counters({
           label="B"
           displayLabel={labelB}
           count={spec.b}
-          mat="#F3EEFF"
+          mat={isOasis ? "rgba(254, 240, 218, 0.84)" : "rgba(243, 238, 255, 0.84)"}
           banana={banana}
+          skin={skin}
+          nounOne={nounOne}
+          nounMany={nounMany}
           numeralsOnly={numeralsOnly}
           highlighted={highlighted}
           pulse={pulse}

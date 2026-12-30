@@ -65,6 +65,15 @@ function BarModelBoard({
   const trayYs = [...interaction.scene.entities.values()].map((e) => e.data?._originY).filter((y): y is number => typeof y === "number");
   const floorY = Math.max(barBox(0).cy + barBox(0).h / 2, ...trayYs) + FISH.h / 2 + 4;
 
+  const isPine = activity.place === "pine_hollow";
+  const isTermite = activity.place === "termite_towers";
+  const pieceSkin = isPine ? () => "pinecone" as const : isTermite ? () => "pod" as const : gardenFishSkin;
+  const label = isPine
+    ? "Marty's pine log: a big room for all pinecones, two rooms for the parts, and pinecones to place"
+    : isTermite
+      ? "Ziggy's mound steps: a big room for all acacia pods, two rooms for the parts, and pods to place"
+      : "Clementine's coral garden: a big room for the whole school, two rooms for the parts, and fish to swim into the room with the question mark";
+
   return (
     <>
       <Stage
@@ -77,11 +86,11 @@ function BarModelBoard({
         demonstrating={demonstrating}
         tier={tier}
         hintHighlight={hintHighlight}
-        pieceSkin={gardenFishSkin}
-        label={`Clementine's coral garden: a big room for the whole school, two rooms for the parts, and fish to swim into the room with the question mark`}
+        pieceSkin={pieceSkin}
+        label={label}
         decor={
           <g>
-            <GardenFloor width={BAR_SCENE_W} y={floorY} />
+            {!isPine && !isTermite && <GardenFloor width={BAR_SCENE_W} y={floorY} />}
             {(["whole", 0, 1] as const).map((slot) => {
               const b = barBox(slot);
               const value = labels[String(slot) as "whole" | "0" | "1"];

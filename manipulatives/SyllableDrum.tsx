@@ -12,6 +12,7 @@ import { useState } from "react";
 import type { RendererProps } from "../player/kernel";
 import { speakText } from "../audio/narration";
 import DoneButton from "../game/DoneButton";
+import { activitySurfaceStyle } from "../game/environment/EnvironmentSurface";
 
 function splitByCuts(word: string, cuts: readonly number[]): string[] {
   const sorted = [...cuts].filter((c) => c > 0 && c < word.length).sort((a, b) => a - b);
@@ -66,7 +67,7 @@ export default function SyllableDrum({
         data-mode="clap"
         className="mx-auto flex w-full max-w-xl flex-col items-center gap-4 px-2 py-2"
       >
-        <div className="flex w-full items-center justify-between gap-3 rounded-[24px] border-[3px] border-jg-ink bg-white px-5 py-3 shadow-[0_5px_0_var(--color-jg-ink)]">
+        <div className="flex w-full items-center justify-between gap-3 rounded-[24px] border-[3px] px-5 py-3 shadow-[0_5px_0_var(--color-jg-ink)]" style={activitySurfaceStyle(activity)}>
           <div>
             <p className="text-sm font-bold text-jg-ink/80">Drum Ledge · Tap each beat</p>
             <p className="text-3xl font-black text-jg-ink" data-testid="drum-word">{activity.word}</p>
@@ -189,7 +190,7 @@ export default function SyllableDrum({
       data-mode="split"
       className="mx-auto flex w-full max-w-2xl flex-col items-center gap-4 px-2 py-2"
     >
-      <div className="flex w-full items-center justify-between gap-3 rounded-[24px] border-[3px] border-jg-ink bg-white px-5 py-3 shadow-[0_5px_0_var(--color-jg-ink)]">
+      <div className="flex w-full items-center justify-between gap-3 rounded-[24px] border-[3px] px-5 py-3 shadow-[0_5px_0_var(--color-jg-ink)]" style={activitySurfaceStyle(activity)}>
         <div>
           <p className="text-sm font-bold text-jg-ink/80">Syllable Mill · Split the parts</p>
           <p className="text-2xl font-black text-jg-ink">{activity.word}</p>
@@ -207,7 +208,8 @@ export default function SyllableDrum({
 
       <fieldset
         aria-label="Syllable splitter blades"
-        className="m-0 flex min-w-0 flex-wrap items-center justify-center gap-1 rounded-[24px] border-[3px] border-jg-ink bg-[#FFF7E3] px-3 py-4"
+        className="m-0 flex min-w-0 flex-wrap items-center justify-center gap-1 rounded-[24px] border-[3px] px-3 py-4"
+        style={activitySurfaceStyle(activity)}
       >
         {chars.map((ch, idx) => (
           <span key={idx} className="inline-flex items-center gap-1">

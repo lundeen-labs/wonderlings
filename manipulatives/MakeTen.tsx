@@ -67,7 +67,7 @@ function MakeTenBoard({
         demonstrating={demonstrating}
         tier={tier}
         hintHighlight={hintHighlight}
-        label="Bamboo raft with ten spaces, some coconuts already on it, and coconuts to add"
+        label="Giant lily pad with ten dew cups, some coconuts already on it, and coconuts to add"
         decor={<RaftFrame x={2} y={2} w={width - 4} h={height - 4} />}
         decorBounds={{ x: 0, y: 0, w: width, h: height }}
       />

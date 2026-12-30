@@ -10,6 +10,7 @@ import type { Activity } from "../core/types";
 import type { RendererProps } from "../player/kernel";
 import { speakText } from "../audio/narration";
 import DoneButton from "../game/DoneButton";
+import { activitySurfaceStyle } from "../game/environment/EnvironmentSurface";
 
 type ScienceSortSpec = Extract<Activity, { type: "science_sort" }>;
 
@@ -98,8 +99,8 @@ export default function ScienceSort({
       className="mx-auto flex w-full max-w-3xl flex-col gap-4 px-2 py-2"
     >
       <div
-        className="rounded-[24px] border-[3px] border-jg-ink bg-white px-4 py-3 text-center shadow-[0_4px_0_var(--color-jg-ink)]"
-        style={{ borderTopWidth: 8, borderTopColor: meta.accent }}
+        className="rounded-[24px] border-[3px] px-4 py-3 text-center shadow-[0_4px_0_var(--color-jg-ink)]"
+        style={activitySurfaceStyle(activity, { borderTopWidth: 8, borderTopColor: meta.accent })}
       >
         <p className="text-sm font-black text-jg-ink/80">
           <span aria-hidden="true" className="mr-1">{meta.icon}</span>
@@ -116,7 +117,8 @@ export default function ScienceSort({
       <fieldset
         aria-label="Science cards to sort"
         data-testid="science-sort-tray"
-        className="m-0 grid min-w-0 grid-cols-1 gap-2.5 rounded-[24px] border-[3px] border-dashed border-jg-ink/60 bg-white/95 p-3 sm:grid-cols-2"
+        className="m-0 grid min-w-0 grid-cols-1 gap-2.5 rounded-[24px] border-[3px] border-dashed p-3 sm:grid-cols-2"
+        style={activitySurfaceStyle(activity)}
       >
         {unplaced.length === 0 ? (
           <p className="col-span-full py-2 text-center text-base font-bold text-jg-ink/70">

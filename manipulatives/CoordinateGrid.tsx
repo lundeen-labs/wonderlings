@@ -10,6 +10,7 @@ import type { Activity } from "../core/types";
 import type { RendererProps } from "../player/kernel";
 import DoneButton from "../game/DoneButton";
 import BoardConfetti from "./BoardConfetti";
+import { activitySurfaceStyle } from "../game/environment/EnvironmentSurface";
 
 type GridSpec = Extract<Activity, { type: "coordinate_grid" }>;
 
@@ -114,7 +115,8 @@ export default function CoordinateGrid({
       </div>
 
       <div
-        className={`rounded-3xl border-[3px] border-[#2B2340] bg-[#F8FBFF] p-2 ${hasHint ? "ring-4 ring-dashed ring-[#E69F00]" : ""} ${hasHint && motion ? "hint-ring-pulse" : ""}`}
+        className={`rounded-3xl border-[3px] p-2 ${hasHint ? "ring-4 ring-dashed ring-[#E69F00]" : ""} ${hasHint && motion ? "hint-ring-pulse" : ""}`}
+        style={activitySurfaceStyle(spec)}
       >
         {/* biome-ignore lint/a11y/useSemanticElements: interactive SVG coordinate grid cannot use HTML <fieldset> */}
         <svg
@@ -206,13 +208,13 @@ export default function CoordinateGrid({
 
       {spec.mode === "read" ? (
         <div className="flex flex-wrap items-center justify-center gap-4">
-          <div className="flex items-center gap-2 rounded-2xl border-[3px] border-[#2B2340] bg-white px-3 py-2">
+          <div className="flex items-center gap-2 rounded-2xl border-[3px] px-3 py-2" style={activitySurfaceStyle(spec)}>
             <span className="font-black text-[#0072B2]">x:</span>
             <button type="button" data-testid="grid-x-minus" aria-label="Decrease x" onClick={() => setSelX((v) => Math.max(0, v - 1))} className="min-h-12 min-w-12 cursor-pointer rounded-xl border-2 border-[#2B2340] bg-[#FFEBD6] font-black">−</button>
             <span data-testid="grid-x-val" className="w-8 text-center text-2xl font-black tabular-nums">{selX}</span>
             <button type="button" data-testid="grid-x-plus" aria-label="Increase x" onClick={() => setSelX((v) => Math.min(max, v + 1))} className="min-h-12 min-w-12 cursor-pointer rounded-xl border-2 border-[#2B2340] bg-[#E6F4FB] font-black">+</button>
           </div>
-          <div className="flex items-center gap-2 rounded-2xl border-[3px] border-[#2B2340] bg-white px-3 py-2">
+          <div className="flex items-center gap-2 rounded-2xl border-[3px] px-3 py-2" style={activitySurfaceStyle(spec)}>
             <span className="font-black text-[#E69F00]">y:</span>
             <button type="button" data-testid="grid-y-minus" aria-label="Decrease y" onClick={() => setSelY((v) => Math.max(0, v - 1))} className="min-h-12 min-w-12 cursor-pointer rounded-xl border-2 border-[#2B2340] bg-[#FFEBD6] font-black">−</button>
             <span data-testid="grid-y-val" className="w-8 text-center text-2xl font-black tabular-nums">{selY}</span>
@@ -220,7 +222,7 @@ export default function CoordinateGrid({
           </div>
         </div>
       ) : (
-        <div data-testid="grid-readout" aria-live="polite" className="rounded-2xl border-[3px] border-[#2B2340] bg-white px-5 py-1.5 text-xl font-black tabular-nums">
+        <div data-testid="grid-readout" aria-live="polite" className="rounded-2xl border-[3px] px-5 py-1.5 text-xl font-black tabular-nums" style={activitySurfaceStyle(spec)}>
           {spec.mode === "plot" ? `Selected: (${selX}, ${selY})` : `Plotted: ${plotted.length} points`}
         </div>
       )}

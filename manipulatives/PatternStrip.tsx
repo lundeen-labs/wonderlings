@@ -35,7 +35,8 @@ function PatternBoard({ activity, reducedMotion, calmMode, celebrating, onUntouc
   const unit = activity.unit;
   const letters = patternLetters(unit);
   const layout = patternLayout(activity);
-  const said = level === "abstract" ? "letter tiles" : "feathers, berries, flowers and leaves";
+  const isSpace = activity.place === "star_bridge";
+  const said = level === "abstract" ? "letter tiles" : isSpace ? "starlight gems" : "feathers, berries, flowers and leaves";
   return (
     <>
       <Stage
@@ -48,14 +49,24 @@ function PatternBoard({ activity, reducedMotion, calmMode, celebrating, onUntouc
         demonstrating={demonstrating}
         tier={level === "abstract" ? "pictorial" : "concrete"}
         hintHighlight={hintHighlight}
-        label={`Palette's branch: her pattern in her nests, your empty nests, and ${said} to put in them`}
-        pieceSkin={(e) => treetopSkin(pieceOfEntity(e) ?? unit[0], level)}
+        label={
+          isSpace
+            ? `Twinkle's star bridge: a star pattern, your empty spots, and ${said} to put in them`
+            : `Palette's branch: her pattern in her nests, your empty nests, and ${said} to put in them`
+        }
+        pieceSkin={(e) => (isSpace && level !== "abstract" ? "star_crystal" : treetopSkin(pieceOfEntity(e) ?? unit[0], level))}
         pieceCaption={level === "abstract" ? (e) => letters.get(pieceOfEntity(e) ?? unit[0]) : undefined}
         decor={
-          <g>
-            <Canopy x={0} y={0} w={layout.width} h={layout.height} pictorial={false} />
-            <Branch branches={layout.branches} pictorial={false} />
-          </g>
+          isSpace ? (
+            <g data-board="star-bridge">
+              <rect x={4} y={4} width={layout.width - 8} height={layout.height - 8} rx={22} fill="#1E294A" fillOpacity={0.38} stroke="#CC79A7" strokeWidth={3} />
+            </g>
+          ) : (
+            <g>
+              <Canopy x={0} y={0} w={layout.width} h={layout.height} pictorial={false} />
+              <Branch branches={layout.branches} pictorial={false} />
+            </g>
+          )
         }
         decorBounds={{ x: -8, y: -16, w: layout.width + 16, h: layout.height + 20 }}
       />

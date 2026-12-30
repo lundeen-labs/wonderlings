@@ -281,30 +281,33 @@ export default function Stage({
   useLayoutEffect(() => {
     const el = outerRef.current;
     if (!el) return;
+    // Parent's ref attaches after this child's layout effect on initial mount: fall back to DOM ancestor lookup.
+    const resolveBox = () => fitBox?.current ?? el.closest<HTMLElement>('[data-testid="board"]');
     const fit = () => {
       const w = el.clientWidth;
       if (!w) return;
       const byWidth = w / bounds.w;
-      const box = fitBox?.current; // the box the whole board must fit inside, when the screen provides one
-      const room = box ? sceneRoomInBox(box, el) : null; // the height left for the scene in that box
-      let byHeight: number; // the largest scale the height allows
+      const box = resolveBox();
+      const room = box ? sceneRoomInBox(box, el) : null;
+      let byHeight: number;
       if (room !== null) {
-        byHeight = room / bounds.h; // fill the box exactly: no scrolling, Done always on screen
+        byHeight = room / bounds.h;
       } else {
-        // No box: estimate from the window. Half of it leaves room for the prompt and Done on a tablet;
-        // on a sideways phone the board takes the height left after the padding and the Done button.
-        const vh = typeof window !== "undefined" ? window.innerHeight : 0; // window height
-        const boardHeight = matchesMedia(SHORT_SCREEN_QUERY) ? vh - SHORT_SCREEN_CHROME_PX : vh * 0.5; // estimated room
+        const vh = typeof window !== "undefined" ? window.innerHeight : 0;
+        const boardHeight = matchesMedia(SHORT_SCREEN_QUERY) ? vh - SHORT_SCREEN_CHROME_PX : vh * 0.5;
         byHeight = vh > 0 ? Math.max(0, boardHeight) / bounds.h : Infinity;
       }
-      setScale(Math.max(MIN_FIT_SCALE, Math.min(MAX_SCALE, byWidth, byHeight))); // never so small the pieces vanish
+      setScale(Math.max(MIN_FIT_SCALE, Math.min(MAX_SCALE, byWidth, byHeight)));
     };
     fit();
     if (typeof ResizeObserver === "undefined") return;
-    const ro = new ResizeObserver(fit); // refit when the stage or its box changes size (rotation, a bubble, the keyboard)
+    let raf = 0;
+    const scheduleFit = () => { if (raf) cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { raf = 0; fit(); }); };
+    const ro = new ResizeObserver(scheduleFit);
     ro.observe(el);
-    if (fitBox?.current) ro.observe(fitBox.current);
-    return () => ro.disconnect();
+    const box = resolveBox();
+    if (box) ro.observe(box);
+    return () => { if (raf) cancelAnimationFrame(raf); ro.disconnect(); };
   }, [bounds, fitBox]);
 
   // Hit boxes are sized in scene px, so a board drawn at 60% needs bigger ones to stay 56 px on

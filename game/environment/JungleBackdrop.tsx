@@ -40,6 +40,8 @@ export const SUNBEAM_FRAMES = 4;
 export const SUNBEAM_MS = 8000;
 
 export function sceneUrl(variant: JungleVariant, n: number): string {
+  // Seesaw River uses the log-free river base painting so the real painted wooden seesaw tilts live on top.
+  if (variant === "river") return `${import.meta.env.BASE_URL}sprites/jungle/river_stage_base.webp`;
   return `${import.meta.env.BASE_URL}sprites/jungle/${variant}_${String(n).padStart(2, "0")}.webp`;
 }
 

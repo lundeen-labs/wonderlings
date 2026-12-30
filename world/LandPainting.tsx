@@ -238,7 +238,7 @@ export function LandStation({
             filter: calm ? undefined : climate.ambientFilter,
             transform: still
               ? `translate3d(0px, ${footDropPx}px, 0)`
-              : `translate3d(${pose.dx.toFixed(1)}px, ${(pose.dy + footDropPx).toFixed(1)}px, 0) rotate(${pose.rotDeg.toFixed(2)}deg) scale(${pose.scaleX.toFixed(3)}, ${pose.scaleY.toFixed(3)})`,
+              : `translate3d(${pose.dx.toFixed(1)}px, ${(pose.dy + footDropPx).toFixed(1)}px, 0) rotate(${pose.rotDeg.toFixed(2)}deg)`,
             transformOrigin: "50% 94%",
             transition: "transform 64ms linear",
           }}

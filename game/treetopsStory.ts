@@ -65,15 +65,17 @@ function patternStory(p: PatternStrip, sound: string, level: CpaLevel): Story {
   const n = p.answer.length;
   const prop = treetopSkin(p.unit[0], level);
   const shown = p.mode === "grow" ? sayGroups(p, p.shown, level, letters) : say(p.shown, level, letters);
+  const isSpace = p.place === "star_bridge";
+  const spotWord = level === "abstract" ? "the empty spots" : isSpace ? "the star bridge" : "your nests";
   const ask =
     p.mode === "copy"
-      ? `${sound} I painted a pattern: ${shown}. Make one just like it ${level === "abstract" ? "in the empty spots" : "in your nests"}!`
+      ? `${sound} ${isSpace ? "Look at this star pattern:" : "I painted a pattern:"} ${shown}. Make one just like it in ${spotWord}!`
       : p.mode === "extend"
-        ? `${sound} ${shown.charAt(0).toUpperCase()}${shown.slice(1)}. What comes next? Fill the next ${spots(n, level)}!`
+        ? `${sound} ${shown.charAt(0).toUpperCase()}${shown.slice(1)}. What comes next? Fill the next ${isSpace ? `${n} ${n === 1 ? "spot" : "spots"}` : spots(n, level)}!`
         : p.mode === "unit"
-          ? `${sound} My pattern goes ${shown}. Which part repeats? Put it in the ${spots(n, level)}.`
-          : `${sound} My pattern grows! ${shown} What comes next? Fill the ${spots(n, level)}.`;
-  return { ask, icon: "🪶", prop, pieces: level === "abstract" ? "letters" : "pieces" };
+          ? `${sound} My pattern goes ${shown}. Which part repeats? Put it in the ${isSpace ? `${n} ${n === 1 ? "spot" : "spots"}` : spots(n, level)}.`
+          : `${sound} My pattern grows! ${shown} What comes next? Fill the ${isSpace ? `${n} ${n === 1 ? "spot" : "spots"}` : spots(n, level)}.`;
+  return { ask, icon: isSpace ? "⭐" : "🪶", prop: isSpace ? "star_crystal" : prop, pieces: level === "abstract" ? "letters" : "pieces" };
 }
 
 /** "mangoes and berries", "mangoes, berries and flowers". */
@@ -85,6 +87,16 @@ function sortStory(s: SortBins, sound: string, _tier: CpaLevel): Story {
   const letters = patternLetters(s.bins);
   const prop = treetopSkin(s.bins[0], "concrete");
   const pieces = "pieces";
+  if (s.place === "cloud_meadow") {
+    const groups = s.bins.map((kind) => nameAt(kind, "concrete", letters, true));
+    if (s.mode === "match") {
+      const n = s.bins.length;
+      const item = nameAt(s.bins[0], "concrete", letters);
+      const items = nameAt(s.bins[0], "concrete", letters, true);
+      return { ask: `${sound} ${n} cloud baskets! Put one ${item} in each cloud. How many ${items} in all?`, icon: "☁️", prop: "raindrop", pieces };
+    }
+    return { ask: `${sound} Sort the sky treasures into the cloud baskets: ${list(groups)}. Count how many in each!`, icon: "☁️", prop: "raindrop", pieces };
+  }
   if (s.mode === "match") {
     const n = s.bins.length;
     const item = nameAt(s.bins[0], "concrete", letters);
@@ -128,6 +140,7 @@ export function treetopPraise(activity: PatternStrip | SortBins, lead: string, t
     if (activity.mode === "match") {
       const n = activity.bins.length;
       const items = nameAt(activity.bins[0], "concrete", letters, true);
+      if (activity.place === "cloud_meadow") return `${lead}One ${nameAt(activity.bins[0], "concrete", letters)} in each cloud: ${n} clouds, ${n} ${items}!`;
       return `${lead}One ${nameAt(activity.bins[0], "concrete", letters)} for each chick: ${n} chicks, ${n} ${items}!`;
     }
     const tally = list(activity.bins.map((kind, i) => countOf(want[i], kind)));

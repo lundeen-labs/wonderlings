@@ -12,6 +12,7 @@ import type { Activity } from "../core/types";
 import type { RendererProps } from "../player/kernel";
 import DoneButton from "../game/DoneButton";
 import BoardConfetti from "./BoardConfetti";
+import { activitySurfaceStyle } from "../game/environment/EnvironmentSurface";
 
 type ShapeSpec = Extract<Activity, { type: "shape_forge" }>;
 
@@ -290,7 +291,8 @@ export default function ShapeForge({
       {isNumeric ? (
         <div className="flex flex-col items-center gap-4">
           <div
-            className={`rounded-3xl border-[3px] border-[#2B2340] bg-white p-4 ${hasHint ? "ring-4 ring-dashed ring-[#E69F00]" : ""} ${hasHint && motion ? "hint-ring-pulse" : ""}`}
+            className={`rounded-3xl border-[3px] p-4 ${hasHint ? "ring-4 ring-dashed ring-[#E69F00]" : ""} ${hasHint && motion ? "hint-ring-pulse" : ""}`}
+            style={activitySurfaceStyle(spec)}
           >
             <ShapeSvg name={primaryShape} size={180} showDetails highlightParts />
             <div className="mt-1 text-center text-lg font-black">{prettyName(primaryShape)}</div>
@@ -336,7 +338,7 @@ export default function ShapeForge({
         </div>
       ) : spec.mode === "dimension" ? (
         <div className="flex flex-col items-center gap-4">
-          <div className="rounded-3xl border-[3px] border-[#2B2340] bg-white p-4">
+          <div className="rounded-3xl border-[3px] p-4" style={activitySurfaceStyle(spec)}>
             <ShapeSvg name={primaryShape} size={180} showDetails />
             <div className="mt-1 text-center text-xl font-black">{prettyName(primaryShape)}</div>
           </div>

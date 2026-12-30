@@ -10,6 +10,7 @@ import type { Activity, CoinKind } from "../core/types";
 import type { RendererProps } from "../player/kernel";
 import DoneButton from "../game/DoneButton";
 import BoardConfetti from "./BoardConfetti";
+import { activitySurfaceStyle } from "../game/environment/EnvironmentSurface";
 
 type CoinSpec = Extract<Activity, { type: "coin_tray" }>;
 
@@ -154,7 +155,8 @@ export default function CoinTray({
       <fieldset
         data-testid="coin-placed-tray"
         aria-label="Coins on Yuki's tray"
-        className={`m-0 flex min-h-24 w-full max-w-lg flex-wrap items-center justify-center gap-2 rounded-3xl border-[3px] border-[#2B2340] bg-[#FFF8E7] p-3 ${hasHint ? "ring-4 ring-dashed ring-[#E69F00]" : ""} ${hasHint && motion ? "hint-ring-pulse" : ""}`}
+        className={`m-0 flex min-h-24 w-full max-w-lg flex-wrap items-center justify-center gap-2 rounded-3xl border-[3px] p-3 ${hasHint ? "ring-4 ring-dashed ring-[#E69F00]" : ""} ${hasHint && motion ? "hint-ring-pulse" : ""}`}
+        style={activitySurfaceStyle(spec)}
       >
         {tray.length === 0 ? (
           <span className="text-base font-bold opacity-70">Tap money below to put it on the tray</span>
@@ -179,7 +181,8 @@ export default function CoinTray({
         <div
           data-testid="coin-running-total"
           aria-live="polite"
-          className="rounded-2xl border-[3px] border-[#2B2340] bg-white px-5 py-1.5 text-2xl font-black tabular-nums text-[#0072B2]"
+          className="rounded-2xl border-[3px] px-5 py-1.5 text-2xl font-black tabular-nums text-[#0072B2]"
+          style={activitySurfaceStyle(spec)}
         >
           Total: {formatMoney(totalCents)}
         </div>

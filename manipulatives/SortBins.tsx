@@ -45,8 +45,12 @@ function SortBoard({ activity, reducedMotion, calmMode, celebrating, onUntouched
   const aliases = Object.fromEntries(interaction.scene.snaps.map((s) => [s.id.split("-").slice(0, 2).join("-"), [s.id]]));
   const setCount = (i: number, v: number) => setCounts((c) => c.map((x, j) => (j === i ? v : x)));
   const touched = interaction.touched || counts.some((c) => c !== null);
-  const label =
-    activity.mode === "sort"
+  const isSky = activity.place === "cloud_meadow";
+  const label = isSky
+    ? activity.mode === "sort"
+      ? `Bluebell's sky treasures and cloud baskets: ${activity.bins.map(kindMany).join(", ")}`
+      : `Bluebell's sky treasures and ${activity.bins.length} cloud baskets`
+    : activity.mode === "sort"
       ? `Palette's pile and the baskets: ${activity.bins.map(kindMany).join(", ")}`
       : `Palette's pile and ${activity.bins.length} hungry chicks`;
   return (
@@ -66,8 +70,14 @@ function SortBoard({ activity, reducedMotion, calmMode, celebrating, onUntouched
         hintHighlight={hintHighlight}
         snapAliases={aliases}
         label={label}
-        pieceSkin={(e) => treetopSkin(pieceOfEntity(e) ?? activity.bins[0], level)}
-        decor={<Canopy x={-24} y={-12} w={width + 48} h={bottom + 12} pictorial={false} />}
+        pieceSkin={(e) => (isSky ? "raindrop" : treetopSkin(pieceOfEntity(e) ?? activity.bins[0], level))}
+        decor={
+          isSky ? (
+            <rect x={-16} y={-8} width={width + 32} height={bottom + 8} rx={28} fill="#F0F9FF" fillOpacity={0.38} stroke="#2B4C7E" strokeWidth={3} />
+          ) : (
+            <Canopy x={-24} y={-12} w={width + 48} h={bottom + 12} pictorial={false} />
+          )
+        }
         decorBounds={{ x: -28, y: -16, w: width + 56, h: bottom + 20 }}
       />
       </div>
