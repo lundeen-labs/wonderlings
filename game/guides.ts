@@ -40,8 +40,6 @@ export const JUNGLE_REGIONS: Record<JungleRegionId, JungleRegion> = {
   balance_bay: { id: "balance_bay", name: "Seesaw River", guide: "pixel" },
 };
 
-/** The patient teacher who gives every hint (spec: "Wise Elephant ... patient teacher"). */
-export const HINT_GUIDE: AnimalId = "newton";
 /** Offers a slow breath after a third miss (spec: "Zen the Sloth ... breathing techniques, patience"). */
 export const CALMER: AnimalId = "zen";
 /** Flies in when a skill is mastered (spec: "celebrates learning milestones as personal growth"). */
