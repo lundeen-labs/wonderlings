@@ -21,13 +21,12 @@ import type { Activity, CpaLevel } from "../core/types";
 import { CONTENT } from "../content/index";
 import { hintsFor } from "../content/hintLibrary";
 import { CORRECTIONS } from "../content/misconceptions";
-import { guideFor, HINT_GUIDE } from "../game/guides";
+import { guideFor } from "../game/guides";
 import { TAP_ME_LINE } from "../player/guideTalk"; // the guide's offer to explain again
 import { praiseFor, storyFor } from "../game/story";
 import { isTreetopActivity } from "../game/treetopsStory"; // Toucan Treetops' boards play at every tier too
 import { abstractHint, isSpatialActivity } from "../manipulatives/abstractSentence";
 import { allStoryBeats, beatSpeech } from "../story/progress";
-import { openPlaceById } from "../story/lands";
 import { worldLines } from "../world/state"; // every line the World map, land pages and signposts speak
 import { nameLinePieces } from "../profile/nameLines"; // the pieces of the lines that carry the child's name
 import { narrationLineId, normalizeNarrationText } from "./lineId";
@@ -67,12 +66,10 @@ export function allNarrationLines(items: readonly Activity[] = CONTENT): Narrati
     if (!existing.kinds.includes(kind)) existing.kinds.push(kind);
   };
 
-  const isJungleItem = (item: Activity): boolean =>
-    item.place === undefined || openPlaceById(item.place)?.land.id === "jungle";
-
   for (const item of items) {
     const guide = guideFor(item);
-    const hintVoice = isJungleItem(item) ? HINT_GUIDE : guide;
+    // Every animal speaks hints and corrections in its own voice (no Newton hijack).
+    const hintVoice = guide;
     add(TAP_ME_LINE, guide, "nudge"); // the guide offers to explain again after quiet time
     // The ask as it is shown at every tier the item can be played at (tapping the guide says it again).
     for (const level of isSpatialActivity(item) || isTreetopActivity(item) ? LEVELS : (["concrete"] as const)) {
@@ -88,9 +85,9 @@ export function allNarrationLines(items: readonly Activity[] = CONTENT): Narrati
     }
   }
   // Every correction an item can be given (the tags it declares; content validation ties them to CORRECTIONS),
-  // routed to the place's own guide voice outside the Jungle and Newton inside the Jungle.
+  // spoken in the active place's own guide voice.
   for (const item of items) {
-    const hintVoice = isJungleItem(item) ? HINT_GUIDE : guideFor(item);
+    const hintVoice = guideFor(item);
     for (const tag of item.misconceptionTags ?? []) {
       const c = CORRECTIONS[tag];
       if (c) add(c.speech, hintVoice, "correction");

@@ -16,7 +16,7 @@ const REGION_SCENES := {
 	"number_meadow": "grove_01.webp",
 	"fact_forest": "pond_01.webp",
 	"place_valley": "cliffs_01.webp",
-	"balance_bay": "river_01.webp",
+	"balance_bay": "river_stage_base.webp",
 }
 
 var region_id := ""

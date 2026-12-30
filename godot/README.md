@@ -37,7 +37,7 @@ with `winget install GodotEngine.GodotEngine`.
 ## Progress Log
 
 ### 2026-12-29
-- Regenerated `data/story.json` via `npm run godot:data` (clearing cross-place palm-date leaks and keeping `number_meadow` banana copy aligned), and mirrored `assets/sprites/jungle/{river_stage_base,prop_river_log}.webp` and `assets/sprites/frame-scales.json` identically from `public/sprites/`.
+- Regenerated `data/story.json` via `npm run godot:data` (clearing cross-place palm-date leaks and keeping `number_meadow` banana copy aligned), wired `assets/sprites/jungle/river_stage_base.webp` into `scripts/ui/activity_screen.gd` for `balance_bay`, and dropped unwired Godot mirror copies of `frame-scales.json` and `prop_river_log.webp` until Godot's board-parity pass.
 
 ### 2026-12-26
 - All 14 lands move in the game: the Jungle trail map under its stations, and the other 13 behind an "All lands" button, each with its animals on their stages. Those 13 have no activities here yet. The Web pack grows from 36 MB to 51 MB. Not timed on a tablet or phone.

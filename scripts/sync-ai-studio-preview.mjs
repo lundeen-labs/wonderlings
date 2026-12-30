@@ -29,6 +29,11 @@ const PREVIEW_OVERRIDES = [
   "package.json",
   "README.md",
 ];
+const PREVIEW_EXTRA_KEEP = new Set([
+  "public/sprites/frame-scales.json",
+  "public/sprites/jungle/river_stage_base.webp",
+  "public/sprites/jungle/prop_river_log.webp",
+]);
 const APP_DOMAINS = new Set([
   "a11y", "audio", "content", "core", "game", "interaction", "manipulatives",
   "mastery", "parent", "persistence", "placement", "player", "profile", "rewards",
@@ -125,7 +130,7 @@ try {
 
   const unmerged = lines("git", ["ls-files", "-u"], worktree).map((row) => row.split("\t")[1]).filter(Boolean);
   const allTracked = new Set([...lines("git", ["ls-files"], worktree), ...unmerged]);
-  const toRemove = [...allTracked].filter((file) => !keep.has(file) && !isNewRuntimeFile(file));
+  const toRemove = [...allTracked].filter((file) => !keep.has(file) && !PREVIEW_EXTRA_KEEP.has(file) && !isNewRuntimeFile(file));
 
   for (let i = 0; i < toRemove.length; i += 100) {
     run("git", ["rm", "-f", "-q", "--", ...toRemove.slice(i, i + 100)], worktree);

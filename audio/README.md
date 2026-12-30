@@ -57,6 +57,9 @@ preview). Tests: `e2e/sound.spec.ts` with the fixture in `e2e/soundFixture.ts`, 
 
 ## Progress Log
 
+### 2026-12-29
+- Switched hint and correction speakers in `lines.ts` (`lines.test.ts`) from `HINT_GUIDE` (Newton) to each active place's own `guideFor(item)` voice so pre-generated narration IDs match `ActivityPlayer.tsx` with zero Newton hijack.
+
 ### 2026-12-28
 - Updated `playRetryChime()` in `chimes.ts` to a warm rising curious tone (G4→A4 sine, 6 dB under success, matching spec §1.7), added fallback chime speech offsets in `sound.ts` `beforeSpeech` so chimes never collide with voice onset, and updated `lines.ts` for `"bridge"` CPA and outside-Jungle guide hint/correction voices.
 

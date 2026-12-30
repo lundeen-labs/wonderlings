@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { CONTENT } from "../content/index";
 import { hintsFor } from "../content/hintLibrary";
 import { CORRECTIONS } from "../content/misconceptions";
-import { guideFor, HINT_GUIDE } from "../game/guides";
+import { guideFor } from "../game/guides";
 import { TAP_ME_LINE } from "../player/guideTalk";
 import { praiseFor, storyFor } from "../game/story";
 import { allStoryBeats, beatSpeech } from "../story/progress";
@@ -62,7 +62,7 @@ describe("allNarrationLines", () => {
     const heard = (text: string, speaker: string) => ids.has(narrationLineId(text, speaker));
     for (const item of CONTENT) {
       const guide = guideFor(item);
-      const hintVoice = item.place === undefined || openPlaceById(item.place)?.land.id === "jungle" ? HINT_GUIDE : guide;
+      const hintVoice = guide;
       expect(heard(storyFor(item).ask, guide), `ask for ${item.id}`).toBe(true);
       expect(heard(TAP_ME_LINE, guide), `the guide's "tap me" offer for ${item.id}`).toBe(true); // spoken after quiet time
       expect(heard(praiseFor(item, true), guide), `first-try praise for ${item.id}`).toBe(true);
@@ -72,7 +72,7 @@ describe("allNarrationLines", () => {
       }
     }
     for (const item of CONTENT) {
-      const hintVoice = item.place === undefined || openPlaceById(item.place)?.land.id === "jungle" ? HINT_GUIDE : guideFor(item);
+      const hintVoice = guideFor(item);
       for (const tag of item.misconceptionTags ?? []) {
         const correction = CORRECTIONS[tag];
         if (correction) expect(heard(correction.speech, hintVoice), `correction ${correction.tag} for ${item.id}`).toBe(true);
@@ -99,7 +99,7 @@ describe("allNarrationLines", () => {
     const first = CONTENT[0];
     const byId = new Map(lines.map((line) => [line.id, line]));
     const guide = guideFor(first);
-    const hintVoice = first.place === undefined || openPlaceById(first.place)?.land.id === "jungle" ? HINT_GUIDE : guide;
+    const hintVoice = guide;
     expect(byId.get(narrationLineId(storyFor(first).ask, guide))?.kinds).toContain("ask");
     expect(byId.get(narrationLineId(TAP_ME_LINE, guide))?.kinds).toContain("nudge"); // the guide's offer to explain again
     expect(byId.get(narrationLineId(praiseFor(first, false), guide))?.kinds).toContain("praise");
@@ -142,7 +142,14 @@ describe("narration pipeline outputs", () => {
   // A correction only a placed item's kind can call for (Octopus Cave's pearl path, Coral Garden's bar model and
   // three schools) is in the batch too: `allNarrationLines` lists a correction for each tag its items declare.
   const jungleTags = new Set(CONTENT.filter((item) => item.place === undefined).flatMap((item) => item.misconceptionTags ?? []));
-  const placedCorrections = new Set(Object.values(CORRECTIONS).filter((c) => !jungleTags.has(c.tag)).map((c) => narrationLineId(c.speech, HINT_GUIDE)));
+  const placedCorrections = new Set(
+    CONTENT.filter((item) => item.place !== undefined).flatMap((item) => {
+      const speaker = guideFor(item);
+      return (item.misconceptionTags ?? [])
+        .filter((tag) => !jungleTags.has(tag) && CORRECTIONS[tag])
+        .map((tag) => narrationLineId(CORRECTIONS[tag].speech, speaker));
+    }),
+  );
   const reefItemLine = (line: (typeof lines)[number]) => !jungleIds.has(line.id) || placedCorrections.has(line.id); // a line only a placed item says
   const reefBatch = (line: (typeof lines)[number]) =>
     reefItemLine(line) ||
