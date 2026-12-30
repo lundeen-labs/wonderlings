@@ -73,15 +73,14 @@ def place(im: Image.Image, scale: float, cx: float, feet: float) -> Image.Image:
 
 
 def defringe_white_remnants(im: Image.Image) -> Image.Image:
-    """Clear exterior connected near-white background sticker remnants touching transparent borders.
+    """Clear exterior connected near-white background sticker remnants touching transparent pixels.
 
-    Only pixels reachable from alpha == 0 through near-white, low-saturation pixels (R,G,B >= 230
-    and channel spread <= 22) are cleared, preserving interior white plumage/eyes sealed inside dark outlines.
+    Only pixels reachable from border transparent pixels (alpha < 24; falling back to all transparent
+    pixels if the border has none) through near-white, low-saturation pixels (R,G,B >= 230 and channel
+    spread <= 22) are cleared, preserving interior white plumage/eyes sealed inside dark outlines.
     """
-    try:
-        from scipy import ndimage
-    except Exception:
-        return im
+    from scipy import ndimage
+
     rgba = np.asarray(im.convert("RGBA")).copy()
     alpha = rgba[..., 3]
     rgb = rgba[..., :3].astype(np.int16)
@@ -90,7 +89,7 @@ def defringe_white_remnants(im: Image.Image) -> Image.Image:
         return im
     near_white = (rgb.min(axis=2) >= 230) & ((rgb.max(axis=2) - rgb.min(axis=2)) <= 22)
     walkable = transparent | near_white
-    # Seed flood-fill from image border + already-transparent pixels that touch near-white regions.
+    # Seed flood-fill from transparent image borders; fall back to all transparent pixels if none touch edges.
     seed = np.zeros_like(transparent)
     seed[0, :] = transparent[0, :]
     seed[-1, :] = transparent[-1, :]

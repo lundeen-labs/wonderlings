@@ -294,15 +294,17 @@ export function ActivityPlayer({
   if (rawMiss > tagSeen.current.miss) tagSeen.current = { miss: rawMiss, tag: rawTag, before: tagSeen.current.tag };
   const repeatedTag = rawTag !== undefined && tagSeen.current.before === rawTag;
   const rawCorrection = phase.name === "hinting" && !repeatedTag ? correctionFor(rawTag) : undefined;
+  const staleBaseTenCorrection = activity.type === "base_ten_compose" && forcedConcreteAtMiss === rawMiss;
+  const activeCorrection = !staleBaseTenCorrection ? rawCorrection : undefined;
   const [hintReadySerial, setHintReadySerial] = useState<number | null>(null);
-  const hintSpeakReady = !rawCorrection || !audioEnabled || hintReadySerial === hintSerial;
+  const hintSpeakReady = !activeCorrection || !audioEnabled || hintReadySerial === hintSerial;
   useEffect(() => {
-    if (phase.name !== "hinting" || !rawCorrection || !audioEnabled) return;
-    const waitMs = (narrationDurationMs(rawCorrection.speech, hintVoice) ?? CORRECTION_EST_MS) + CORRECTION_GAP_MS;
+    if (phase.name !== "hinting" || !activeCorrection || !audioEnabled) return;
+    const waitMs = (narrationDurationMs(activeCorrection.speech, hintVoice) ?? CORRECTION_EST_MS) + CORRECTION_GAP_MS;
     const serial = hintSerial;
     const id = setTimeout(() => setHintReadySerial(serial), waitMs);
     return () => clearTimeout(id);
-  }, [phase.name, hintSerial, rawCorrection, audioEnabled, hintVoice]);
+  }, [phase.name, hintSerial, activeCorrection, audioEnabled, hintVoice]);
 
   if (!Renderer) {
     // Safe fallback for an unregistered activity type (spec §17).
@@ -338,9 +340,7 @@ export function ActivityPlayer({
   const onPad = cpaLevel === "abstract" && isSpatialActivity(activity);
   const rung = phase.name === "hinting" ? selectHint(activity, phase.step) : null;
   const hint = rung !== null && onPad ? abstractHint(activity, rung) : rung;
-  // Dropping onto an empty base-ten board right after an abstract miss must not show stale "recount the singles" copy.
-  const staleBaseTenCorrection = activity.type === "base_ten_compose" && forcedConcreteAtMiss === rawMiss;
-  const correction = !onPad && !staleBaseTenCorrection ? rawCorrection : undefined;
+  const correction = !onPad ? activeCorrection : undefined;
   const hintMisses = phase.name === "hinting" ? phase.missCount : 0;
   const concreteProp = storyFor(activity).prop;
   const consequenceNode =

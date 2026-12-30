@@ -124,7 +124,7 @@ NATIVES = {
     "paddle": ("Quirky Platypus", "quirky brown platypus with a soft grey duck bill, webbed feet and a flat tail", "paw", "patting the water with her flat tail", "pointing with her bill", "wiggling her flat tail happily", "clapping her webbed feet"),
     "sal": ("Determined Salmon", "determined silver and rosy pink salmon with a green back, leaping", "fin", "flicking her tail", "pointing with one fin", "leaping high with a happy curved tail", "wiggling her fins"),
     "ripple": ("Giggly River Otter", "giggly sleek brown river otter with a pale throat, whiskers and a long tail", "paw", "rolling playfully", "holding a smooth river pebble", "sliding forward on her belly", "clapping her paws"),
-    "nell": ("Shy Newt", "shy little orange red newt with tiny dark spots and a curly tail", "foot", "wriggling her tail", "pointing with one tiny hand", "doing a happy little wiggle", "lifting both front feet"),
+    "nell": ("Shy Newt", "shy little orange red newt with tiny dark spots and a curly tail", "foot", "wriggling her tail", "pointing with one tiny front foot", "doing a happy little wiggle", "lifting both front feet"),
     # Alphabet Orchard
     "bea": ("Busy Honeybee", "busy fuzzy honeybee with yellow and black stripes, clear wings and short antennae", "wing", "waggle dancing", "pointing with one antenna", "dancing a happy figure eight", "buzzing her wings"),
     "nutmeg": ("Quick Squirrel", "quick red squirrel with tufted ears and a big bushy tail, holding an acorn", "paw", "flicking her bushy tail", "holding up an acorn", "spinning with her tail curled", "jumping up with the acorn"),
