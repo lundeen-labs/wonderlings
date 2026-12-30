@@ -125,6 +125,7 @@ try {
   const keep = new Set(lines("git", ["ls-tree", "-r", "--name-only", "HEAD"], worktree));
   run("git", ["merge", "--no-commit", "--no-ff", "-X", "theirs", "main"], worktree, { allowFail: true });
   run("git", ["checkout", "HEAD", "--", ...PREVIEW_OVERRIDES], worktree);
+  run("git", ["checkout", "main", "--", ...PREVIEW_EXTRA_KEEP], worktree);
   syncCadenceConstants(root, worktree);
   run("git", ["add", "--", "game/characters/types.ts", "game/characters/sprites.ts"], worktree);
 
